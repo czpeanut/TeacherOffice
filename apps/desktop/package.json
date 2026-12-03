@@ -1,0 +1,16 @@
+{
+  "name": "@lectern/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "build": "echo \"@lectern/desktop: run pnpm desktop:build to bundle .exe\"",
+    "typecheck": "echo \"@lectern/desktop: Rust/Tauri wrapper\"",
+    "test": "echo \"@lectern/desktop: tested via cargo check / tauri build\""
+  },
+  "dependencies": {
+    "@tauri-apps/cli": "^2.4.0"
+  }
+}
