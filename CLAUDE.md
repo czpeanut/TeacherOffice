@@ -5,8 +5,14 @@
 
 ## Monorepo 結構
 - `apps/web` (`@lectern/web`): React 18 + Vite + Tailwind + PWA 主程式
-- `apps/cli` (`@lectern/cli`): Node CLI（P2 實作 PDF 匯出、P6 實作匯入）
+- `apps/cli` (`@lectern/cli`): Node CLI（`lectern export` 列印 HTML 與 `lectern import` `.docx` 匯入）
 - `packages/model` (`@lectern/model`): Zod schema（專案、章節、白板）、版本遷移、`StorageAdapter`（IndexedDB + `.lectern` zip + File System Access API）
+- `packages/math` (`@lectern/math`): KaTeX（含 `mhchem` 化學式）、台灣記號巨集與快捷轉換
+- `packages/editor` (`@lectern/editor`): TipTap 編輯器、斜線指令 `/`、公式節點、考卷標頭／題組／填空／選擇題／詳解／作答空間／注音積木、學生／教師版切換
+- `packages/print` (`@lectern/print`): 講義／考卷雙欄／小冊子列印 CSS、學生版／教師版／獨立簡答表輸出
+- `packages/board` (`@lectern/board`): 向量白板與簡報（`perfect-freehand` 壓力筆、圖形辨識、直尺、遮罩揭曉、簡報版面、備忘錄、倒數計時、隨機抽籤、筆跡重播）
+- `packages/solid` (`@lectern/solid`): 3D 數學立體、三視圖、隱藏線、截面與 SVG 線稿匯出
+- `packages/packs` (`@lectern/packs`): 講義一鍵轉簡報、`.docx` 匯入、各科學科積木範本、個人本機題庫
 - `packages/ui` (`@lectern/ui`): 共用 React 18 UI 元件
 - `fonts/`: 本機授權字型放置處（不進版控，見 `fonts/README.md`）
 

@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest';
+import { ProjectMetaSchema, type ChapterDoc } from '@lectern/model';
+import { renderProjectToPrintHtml } from './index.js';
+
+describe('@lectern/print', () => {
+  const now = new Date().toISOString();
+  const project = ProjectMetaSchema.parse({
+    id: 'p1',
+    name: '高一數學段考',
+    authorCredit: '群翊數學 編製',
+    createdAt: now,
+    updatedAt: now,
+  });
+
+  const chapters: ChapterDoc[] = [
+    {
+      schemaVersion: 1,
+      id: 'ch-1',
+      title: '第一章',
+      type: 'doc',
+      content: [
+        {
+          type: 'exercise',
+          attrs: { id: 'q-1', points: 5 },
+          content: [
+            {
+              type: 'paragraph',
+              content: [
+                { type: 'text', text: '已知 ' },
+                { type: 'cloze', attrs: { answer: '平行' } },
+              ],
+            },
+            {
+              type: 'solution',
+              attrs: { teacherOnly: true, shortAnswer: '平行' },
+              content: [{ type: 'paragraph', content: [{ type: 'text', text: '兩線不相交' }] }],
+            },
+          ],
+        },
+      ],
+    },
+  ];
+
+  it('hides solutions in student edition and shows them in teacher edition', () => {
+    const studentHtml = renderProjectToPrintHtml(project, chapters, { edition: 'student' });
+    expect(studentHtml).not.toContain('兩線不相交');
+    expect(studentHtml).toContain('cloze-blank');
+
+    const teacherHtml = renderProjectToPrintHtml(project, chapters, { edition: 'teacher' });
+    expect(teacherHtml).toContain('兩線不相交');
+    expect(teacherHtml).toContain('cloze-answer');
+  });
+
+  it('generates independent answer-sheet edition', () => {
+    const sheetHtml = renderProjectToPrintHtml(project, chapters, { edition: 'answer-sheet' });
+    expect(sheetHtml).toContain('獨立簡答表');
+    expect(sheetHtml).toContain('第 1 題');
+    expect(sheetHtml).toContain('平行');
+  });
+});

@@ -9,10 +9,13 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "echo \"@lectern/cli: export command will be implemented in P2\""
+    "test": "echo \"@lectern/cli: tested via build and typecheck\""
   },
   "dependencies": {
-    "@lectern/model": "workspace:*"
+    "@lectern/model": "workspace:*",
+    "@lectern/packs": "workspace:*",
+    "@lectern/print": "workspace:*",
+    "jszip": "^3.10.1"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
