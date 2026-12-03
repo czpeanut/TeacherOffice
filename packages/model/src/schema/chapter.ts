@@ -1,0 +1,217 @@
+import { z } from 'zod';
+
+export const TextMarkSchema = z.object({
+  type: z.enum(['bold', 'italic', 'underline', 'strike', 'code', 'highlight', 'zhuyin']),
+  attrs: z.record(z.unknown()).optional(),
+});
+
+export const TextNodeSchema = z.object({
+  type: z.literal('text'),
+  text: z.string(),
+  marks: z.array(TextMarkSchema).optional(),
+});
+
+export const MathInlineNodeSchema = z.object({
+  type: z.literal('mathInline'),
+  attrs: z.object({
+    latex: z.string(),
+    chemistry: z.boolean().optional(),
+  }),
+});
+
+export const ClozeNodeSchema = z.object({
+  type: z.literal('cloze'),
+  attrs: z.object({
+    answer: z.string(),
+    index: z.number().int().positive().optional(),
+    widthCh: z.number().positive().optional(),
+  }),
+});
+
+export const ZhuyinNodeSchema = z.object({
+  type: z.literal('zhuyin'),
+  attrs: z.object({
+    base: z.string(),
+    bopomofo: z.string(),
+    vertical: z.boolean().optional(),
+  }),
+});
+
+export const InlineNodeSchema = z.union([
+  TextNodeSchema,
+  MathInlineNodeSchema,
+  ClozeNodeSchema,
+  ZhuyinNodeSchema,
+]);
+
+export const ParagraphNodeSchema = z.object({
+  type: z.literal('paragraph'),
+  content: z.array(InlineNodeSchema).optional(),
+});
+
+export const SectionHeadingNodeSchema = z.object({
+  type: z.literal('section'),
+  attrs: z.object({
+    level: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(2),
+    numbered: z.boolean().default(true),
+  }),
+  content: z.array(InlineNodeSchema).optional(),
+});
+
+export const ExamHeaderNodeSchema = z.object({
+  type: z.literal('examHeader'),
+  attrs: z.object({
+    schoolName: z.string().default(''),
+    examTitle: z.string().default(''),
+    subjectLabel: z.string().default(''),
+    showStudentFields: z.boolean().default(true),
+    showScoreBox: z.boolean().default(true),
+    bindingLine: z.boolean().default(false),
+  }),
+});
+
+export const MathBlockNodeSchema = z.object({
+  type: z.literal('mathBlock'),
+  attrs: z.object({
+    latex: z.string(),
+    numbered: z.boolean().default(false),
+    chemistry: z.boolean().optional(),
+  }),
+});
+
+export const AnswerSpaceNodeSchema = z.object({
+  type: z.literal('answerSpace'),
+  attrs: z.object({
+    mode: z.enum(['lines', 'cm', 'grid-chinese', 'four-line-english']).default('lines'),
+    amount: z.number().positive().default(4),
+  }),
+});
+
+export const FigureNodeSchema = z.object({
+  type: z.literal('figure'),
+  attrs: z.object({
+    kind: z.enum(['image', 'svg', 'solidSnapshot', 'geo', 'labeledMap']),
+    assetRef: z.string().optional(),
+    caption: z.string().optional(),
+    widthPercent: z.number().min(10).max(100).default(60),
+    labels: z
+      .array(
+        z.object({
+          id: z.string(),
+          x: z.number(),
+          y: z.number(),
+          text: z.string(),
+        }),
+      )
+      .optional(),
+  }),
+});
+
+export const ChoicesNodeSchema = z.object({
+  type: z.literal('choices'),
+  attrs: z.object({
+    multiple: z.boolean().default(false),
+    columns: z.union([z.literal(1), z.literal(2), z.literal(4)]).default(1),
+    items: z.array(
+      z.object({
+        id: z.string(),
+        content: z.array(InlineNodeSchema),
+        isCorrect: z.boolean().optional(),
+      }),
+    ),
+  }),
+});
+
+export const CalloutNodeSchema = z.object({
+  type: z.literal('callout'),
+  attrs: z.object({
+    variant: z.enum(['keypoint', 'formula', 'warning', 'classical-note']).default('keypoint'),
+    title: z.string().optional(),
+  }),
+  content: z.array(ParagraphNodeSchema).default([]),
+});
+
+export const PageBreakNodeSchema = z.object({
+  type: z.literal('pageBreak'),
+});
+
+// Forward declaration for recursive blocks (example, exercise, questionGroup, solution)
+export interface BlockNode {
+  type: string;
+  attrs?: Record<string, unknown>;
+  content?: unknown[];
+}
+
+export const SolutionNodeSchema = z.object({
+  type: z.literal('solution'),
+  attrs: z.object({
+    teacherOnly: z.literal(true).default(true),
+    shortAnswer: z.string().optional(),
+  }),
+  content: z.array(z.union([ParagraphNodeSchema, MathBlockNodeSchema, FigureNodeSchema])).default([]),
+});
+
+export const QuestionInnerBlockSchema = z.union([
+  ParagraphNodeSchema,
+  MathBlockNodeSchema,
+  ChoicesNodeSchema,
+  FigureNodeSchema,
+  AnswerSpaceNodeSchema,
+  SolutionNodeSchema,
+]);
+
+export const ExampleNodeSchema = z.object({
+  type: z.literal('example'),
+  attrs: z.object({
+    id: z.string().min(1),
+    title: z.string().optional(),
+  }),
+  content: z.array(QuestionInnerBlockSchema).default([]),
+});
+
+export const ExerciseNodeSchema = z.object({
+  type: z.literal('exercise'),
+  attrs: z.object({
+    id: z.string().min(1),
+    points: z.number().nonnegative().optional(),
+    difficulty: z.enum(['easy', 'medium', 'hard']).optional(),
+    tags: z.array(z.string()).optional(),
+  }),
+  content: z.array(QuestionInnerBlockSchema).default([]),
+});
+
+export const QuestionGroupNodeSchema = z.object({
+  type: z.literal('questionGroup'),
+  attrs: z.object({
+    id: z.string().min(1),
+    title: z.string().optional(),
+    keepTogether: z.boolean().default(true),
+  }),
+  content: z
+    .array(z.union([ParagraphNodeSchema, FigureNodeSchema, ExerciseNodeSchema]))
+    .default([]),
+});
+
+export const TopLevelBlockSchema = z.union([
+  ExamHeaderNodeSchema,
+  SectionHeadingNodeSchema,
+  ParagraphNodeSchema,
+  MathBlockNodeSchema,
+  ExampleNodeSchema,
+  ExerciseNodeSchema,
+  QuestionGroupNodeSchema,
+  CalloutNodeSchema,
+  FigureNodeSchema,
+  AnswerSpaceNodeSchema,
+  PageBreakNodeSchema,
+]);
+export type TopLevelBlock = z.infer<typeof TopLevelBlockSchema>;
+
+export const ChapterDocSchema = z.object({
+  schemaVersion: z.number().int().positive().default(1),
+  id: z.string().min(1),
+  title: z.string().min(1),
+  type: z.literal('doc').default('doc'),
+  content: z.array(TopLevelBlockSchema).default([]),
+});
+export type ChapterDoc = z.infer<typeof ChapterDocSchema>;

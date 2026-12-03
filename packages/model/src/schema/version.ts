@@ -1,0 +1,76 @@
+import { CURRENT_SCHEMA_VERSION, ProjectMetaSchema, type ProjectMeta } from './project.js';
+import { ChapterDocSchema, type ChapterDoc } from './chapter.js';
+import { BoardSchema, type Board } from './board.js';
+
+export type MigrationFn = (raw: Record<string, unknown>) => Record<string, unknown>;
+
+const projectMigrations: Record<number, MigrationFn> = {
+  // v0 (legacy/unversioned prototype) -> v1
+  0: (raw) => {
+    const now = new Date().toISOString();
+    return {
+      ...raw,
+      schemaVersion: 1,
+      subject: raw.subject ?? 'general',
+      enabledPacks: raw.enabledPacks ?? [],
+      createdAt: raw.createdAt ?? now,
+      updatedAt: raw.updatedAt ?? now,
+    };
+  },
+};
+
+export function migrateProjectMeta(rawInput: unknown): ProjectMeta {
+  if (typeof rawInput !== 'object' || rawInput === null) {
+    throw new Error('Invalid project metadata: expected object');
+  }
+
+  let current = { ...(rawInput as Record<string, unknown>) };
+  let version = typeof current.schemaVersion === 'number' ? current.schemaVersion : 0;
+
+  if (version > CURRENT_SCHEMA_VERSION) {
+    throw new Error(
+      `Project schemaVersion ${version} is newer than supported version ${CURRENT_SCHEMA_VERSION}`,
+    );
+  }
+
+  while (version < CURRENT_SCHEMA_VERSION) {
+    const migrate = projectMigrations[version];
+    if (!migrate) {
+      throw new Error(`No migration path from project schemaVersion ${version}`);
+    }
+    current = migrate(current);
+    version = typeof current.schemaVersion === 'number' ? current.schemaVersion : version + 1;
+  }
+
+  return ProjectMetaSchema.parse(current);
+}
+
+export function migrateChapterDoc(rawInput: unknown): ChapterDoc {
+  if (typeof rawInput !== 'object' || rawInput === null) {
+    throw new Error('Invalid chapter document: expected object');
+  }
+  const current = { ...(rawInput as Record<string, unknown>) };
+  const version = typeof current.schemaVersion === 'number' ? current.schemaVersion : 1;
+  current.schemaVersion = version;
+  if (version > CURRENT_SCHEMA_VERSION) {
+    throw new Error(
+      `Chapter schemaVersion ${version} is newer than supported version ${CURRENT_SCHEMA_VERSION}`,
+    );
+  }
+  return ChapterDocSchema.parse(current);
+}
+
+export function migrateBoard(rawInput: unknown): Board {
+  if (typeof rawInput !== 'object' || rawInput === null) {
+    throw new Error('Invalid board document: expected object');
+  }
+  const current = { ...(rawInput as Record<string, unknown>) };
+  const version = typeof current.schemaVersion === 'number' ? current.schemaVersion : 1;
+  current.schemaVersion = version;
+  if (version > CURRENT_SCHEMA_VERSION) {
+    throw new Error(
+      `Board schemaVersion ${version} is newer than supported version ${CURRENT_SCHEMA_VERSION}`,
+    );
+  }
+  return BoardSchema.parse(current);
+}

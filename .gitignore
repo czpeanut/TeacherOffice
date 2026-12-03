@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vite/
+*.local
+.DS_Store
+coverage/
+
+# Licensed fonts are not committed to git
+fonts/*.ttf
+fonts/*.otf
+fonts/*.ttc
+fonts/*.woff
+fonts/*.woff2

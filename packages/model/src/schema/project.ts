@@ -1,0 +1,90 @@
+import { z } from 'zod';
+
+export const CURRENT_SCHEMA_VERSION = 1;
+
+export const SubjectSchema = z.enum([
+  'general',
+  'chinese',
+  'english',
+  'math',
+  'science',
+  'social',
+]);
+export type Subject = z.infer<typeof SubjectSchema>;
+
+export const SubjectPackSchema = z.enum([
+  'math',
+  'science',
+  'chinese',
+  'english',
+  'social',
+]);
+export type SubjectPack = z.infer<typeof SubjectPackSchema>;
+
+export const LayoutPresetSchema = z.enum([
+  'handout',
+  'exam-a4',
+  'exam-b4',
+  'booklet',
+  'worksheet',
+]);
+export type LayoutPreset = z.infer<typeof LayoutPresetSchema>;
+
+export const NumberingModeSchema = z.enum(['continuous', 'per-chapter']);
+export type NumberingMode = z.infer<typeof NumberingModeSchema>;
+
+export const ChoiceStyleSchema = z.enum(['alpha', 'numeric']);
+export type ChoiceStyle = z.infer<typeof ChoiceStyleSchema>;
+
+export const ChapterMetaSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+});
+export type ChapterMeta = z.infer<typeof ChapterMetaSchema>;
+
+export const BoardMetaSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+});
+export type BoardMeta = z.infer<typeof BoardMetaSchema>;
+
+export const ProjectMetaSchema = z.object({
+  schemaVersion: z.number().int().positive().default(CURRENT_SCHEMA_VERSION),
+  id: z.string().min(1),
+  name: z.string().min(1),
+  subject: SubjectSchema.default('general'),
+  enabledPacks: z.array(SubjectPackSchema).default([]),
+  layout: LayoutPresetSchema.default('handout'),
+  authorCredit: z.string().default(''),
+  choiceStyle: ChoiceStyleSchema.default('alpha'),
+  numbering: z
+    .object({
+      chapter: NumberingModeSchema.default('continuous'),
+      example: NumberingModeSchema.default('per-chapter'),
+      exercise: NumberingModeSchema.default('per-chapter'),
+      figure: NumberingModeSchema.default('per-chapter'),
+    })
+    .default({}),
+  fonts: z
+    .object({
+      examChinese: z.string().default('DFYuanMedium'),
+      examLatin: z.string().default('Times New Roman'),
+      solutionChinese: z.string().default('Microsoft JhengHei'),
+      zhuyin: z.string().default('DFYuanChuIn'),
+    })
+    .default({}),
+  chapters: z.array(ChapterMetaSchema).default([]),
+  boards: z.array(BoardMetaSchema).default([]),
+  createdAt: z.string().datetime(),
+  updatedAt: z.string().datetime(),
+});
+export type ProjectMeta = z.infer<typeof ProjectMetaSchema>;
+
+export const RECOMMENDED_PACKS_BY_SUBJECT: Record<Subject, SubjectPack[]> = {
+  general: [],
+  chinese: ['chinese'],
+  english: ['english'],
+  math: ['math'],
+  science: ['science', 'math'],
+  social: ['social'],
+};
