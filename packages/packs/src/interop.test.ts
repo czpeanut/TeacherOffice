@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { generateSlidesFromChapter } from './interop.js';
+import { htmlToTipTapContent } from './docxImport.js';
 
 describe('@lectern/packs', () => {
   it('generates presentation slides from a chapter doc', () => {
@@ -25,5 +26,18 @@ describe('@lectern/packs', () => {
     expect(board.pages).toHaveLength(3);
     expect(board.pages[0].layout).toBe('title');
     expect(board.pages[1].notes).toContain('描寫父愛');
+  });
+
+  it('converts rich Word HTML into TipTap blocks preserving headings, formatting, and tables', () => {
+    const html = `
+      <h1>第一次段考</h1>
+      <p>請選出<strong>正確</strong>答案與<u>關鍵字</u>。</p>
+      <table><tr><th>題號</th><th>配分</th></tr><tr><td>1</td><td>5</td></tr></table>
+    `;
+    const blocks = htmlToTipTapContent(html);
+    expect(blocks).toHaveLength(3);
+    expect(blocks[0].type).toBe('heading');
+    expect(blocks[1].type).toBe('paragraph');
+    expect(blocks[2].type).toBe('table');
   });
 });

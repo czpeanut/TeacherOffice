@@ -7,7 +7,7 @@ import { renderProjectToPrintHtml, type PrintEdition } from '@lectern/print';
 import {
   extractPlainText,
   generateSlidesFromChapter,
-  importDocxToChapterDoc,
+  importWordFileToChapterDoc,
   QuestionBankStore,
   SUBJECT_PACK_SNIPPETS,
   type BankItem,
@@ -326,7 +326,7 @@ export function WorkspaceView({
     if (!file) return;
     try {
       const buf = await file.arrayBuffer();
-      const doc = await importDocxToChapterDoc(buf, file.name.replace(/\.docx$/i, ''));
+      const doc = await importWordFileToChapterDoc(buf, file.name);
       await storage.saveChapter(project.id, doc);
       const updatedMeta = await storage.saveProjectMeta({
         ...project,
@@ -334,6 +334,8 @@ export function WorkspaceView({
       });
       setProject(updatedMeta);
       setActiveChapterId(doc.id);
+    } catch (err) {
+      window.alert(err instanceof Error ? err.message : '匯入 Word 檔失敗');
     } finally {
       e.target.value = '';
     }
@@ -460,7 +462,7 @@ export function WorkspaceView({
                     <input
                       ref={docxInputRef}
                       type="file"
-                      accept=".docx"
+                      accept=".docx,.doc"
                       onChange={handleImportDocx}
                       className="hidden"
                     />
@@ -468,7 +470,7 @@ export function WorkspaceView({
                       type="button"
                       onClick={() => docxInputRef.current?.click()}
                       className="rounded p-1 text-slate-500 hover:bg-slate-100 cursor-pointer"
-                      title="匯入 .docx"
+                      title="匯入 Word (.docx / .doc)"
                     >
                       <FileUp className="h-3.5 w-3.5" />
                     </button>
@@ -566,6 +568,8 @@ export function WorkspaceView({
                   onSplitChapter={handleSplitChapter}
                   onSendToBoard={handleSendBlockToBoard}
                   onSaveToBank={handleSaveToBank}
+                  onImportWordClick={() => docxInputRef.current?.click()}
+                  onPrintClick={() => openPrintPreview('student')}
                   onEditorReady={(ed) => {
                     editorRef.current = ed;
                   }}

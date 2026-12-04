@@ -7,6 +7,7 @@ import {
   type ProjectMeta,
   type StorageAdapter,
 } from '@lectern/model';
+import { importWordFileToChapterDoc } from '@lectern/packs';
 import { Badge, Button, Card } from '@lectern/ui';
 import {
   Download,
@@ -43,6 +44,7 @@ export function App() {
   );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const wordInputRef = useRef<HTMLInputElement>(null);
 
   const fsSupported = isFileSystemAccessSupported();
 
@@ -97,6 +99,29 @@ export function App() {
       setCurrentProject(imported);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : '匯入 .lectern 檔案失敗');
+    } finally {
+      e.target.value = '';
+    }
+  };
+
+  const handleOpenWordFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setErrorMsg(null);
+    try {
+      const buffer = await file.arrayBuffer();
+      const doc = await importWordFileToChapterDoc(buffer, file.name);
+      const created = await idbStorage.createProject({ name: doc.title });
+      const updatedMeta = await idbStorage.saveProjectMeta({
+        ...created,
+        chapters: [{ id: doc.id, title: doc.title }],
+      });
+      await idbStorage.saveChapter(created.id, doc);
+      await refreshProjects();
+      setActiveStorage(idbStorage);
+      setCurrentProject(updatedMeta);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : '讀取 Word 檔案 (.docx / .doc) 失敗');
     } finally {
       e.target.value = '';
     }
@@ -190,6 +215,20 @@ export function App() {
               onChange={handleImportZipChange}
               className="hidden"
             />
+            <input
+              ref={wordInputRef}
+              type="file"
+              accept=".docx,.doc"
+              onChange={handleOpenWordFile}
+              className="hidden"
+            />
+            <Button
+              variant="secondary"
+              onClick={() => wordInputRef.current?.click()}
+            >
+              <FileArchive className="h-4 w-4 text-indigo-600" />
+              開啟 Word (.docx / .doc)
+            </Button>
             <Button
               variant="secondary"
               onClick={() => fileInputRef.current?.click()}
