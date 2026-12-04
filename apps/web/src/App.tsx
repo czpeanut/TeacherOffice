@@ -3,11 +3,10 @@ import {
   FileSystemStorageAdapter,
   IndexedDbStorageAdapter,
   isFileSystemAccessSupported,
-  type CreateProjectInput,
   type ProjectMeta,
   type StorageAdapter,
 } from '@lectern/model';
-import { importWordFileToChapterDoc } from '@lectern/packs';
+import { importWordFileToChapterDoc, PROJECT_TEMPLATES } from '@lectern/packs';
 import { Badge, Button, Card } from '@lectern/ui';
 import {
   Download,
@@ -19,7 +18,10 @@ import {
   Wifi,
   WifiOff,
 } from 'lucide-react';
-import { CreateProjectModal } from './components/CreateProjectModal.js';
+import {
+  CreateProjectModal,
+  type CreateProjectWithTemplateInput,
+} from './components/CreateProjectModal.js';
 import { WorkspaceView } from './components/WorkspaceView.js';
 import { LAYOUT_LABELS, PACK_LABELS, SUBJECT_LABELS } from './labels.js';
 
@@ -68,9 +70,19 @@ export function App() {
     };
   }, []);
 
-  const handleCreateProject = async (input: CreateProjectInput) => {
+  const handleCreateProject = async (input: CreateProjectWithTemplateInput) => {
     setErrorMsg(null);
     const created = await idbStorage.createProject(input);
+    const tpl = PROJECT_TEMPLATES.find((t) => t.id === input.templateId);
+    if (tpl) {
+      await idbStorage.saveChapter(created.id, {
+        schemaVersion: 1,
+        id: 'ch-1',
+        title: input.scope || created.name,
+        type: 'doc',
+        content: tpl.buildChapterContent(input.scope),
+      });
+    }
     await refreshProjects();
     setActiveStorage(idbStorage);
     setCurrentProject(created);

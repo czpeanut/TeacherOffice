@@ -6,14 +6,20 @@ import {
   type Subject,
   type SubjectPack,
 } from '@lectern/model';
+import { PROJECT_TEMPLATES, type ProjectTemplate } from '@lectern/packs';
 import { Button } from '@lectern/ui';
 import { X } from 'lucide-react';
 import { LAYOUT_LABELS, PACK_LABELS, SUBJECT_LABELS } from '../labels.js';
 
+export interface CreateProjectWithTemplateInput extends CreateProjectInput {
+  templateId: string;
+  scope: string;
+}
+
 interface CreateProjectModalProps {
   open: boolean;
   onClose: () => void;
-  onCreate: (input: CreateProjectInput) => Promise<void>;
+  onCreate: (input: CreateProjectWithTemplateInput) => Promise<void>;
 }
 
 const SUBJECTS = Object.keys(SUBJECT_LABELS) as Subject[];
@@ -21,14 +27,25 @@ const PACKS = Object.keys(PACK_LABELS) as SubjectPack[];
 const LAYOUTS = Object.keys(LAYOUT_LABELS) as LayoutPreset[];
 
 export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectModalProps) {
-  const [name, setName] = useState('');
-  const [subject, setSubject] = useState<Subject>('general');
-  const [enabledPacks, setEnabledPacks] = useState<SubjectPack[]>([]);
-  const [layout, setLayout] = useState<LayoutPreset>('handout');
+  const [selectedTpl, setSelectedTpl] = useState<ProjectTemplate>(PROJECT_TEMPLATES[1]); // default to Exam template or let user pick
+  const [name, setName] = useState(PROJECT_TEMPLATES[1].defaultScope);
+  const [scope, setScope] = useState(PROJECT_TEMPLATES[1].defaultScope);
+  const [subject, setSubject] = useState<Subject>(PROJECT_TEMPLATES[1].subject);
+  const [enabledPacks, setEnabledPacks] = useState<SubjectPack[]>(PROJECT_TEMPLATES[1].enabledPacks);
+  const [layout, setLayout] = useState<LayoutPreset>(PROJECT_TEMPLATES[1].layout);
   const [authorCredit, setAuthorCredit] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   if (!open) return null;
+
+  const handleSelectTemplate = (tpl: ProjectTemplate) => {
+    setSelectedTpl(tpl);
+    setSubject(tpl.subject);
+    setLayout(tpl.layout);
+    setEnabledPacks(tpl.enabledPacks);
+    setScope(tpl.defaultScope);
+    setName(tpl.defaultScope);
+  };
 
   const handleSubjectChange = (next: Subject) => {
     setSubject(next);
@@ -52,8 +69,9 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
         enabledPacks,
         layout,
         authorCredit: authorCredit.trim(),
+        templateId: selectedTpl.id,
+        scope: scope.trim() || name.trim(),
       });
-      setName('');
       onClose();
     } finally {
       setSubmitting(false);
@@ -61,41 +79,84 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
-        <div className="mb-4 flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 overflow-y-auto">
+      <div className="w-full max-w-2xl rounded-lg border border-slate-300 bg-white p-6">
+        <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-3">
           <h2 className="text-lg font-bold text-slate-900">新建教材／考卷專案</h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 cursor-pointer"
             aria-label="關閉"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
+          {/* Pre-built Templates */}
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">專案／教材名稱</label>
-            <input
-              type="text"
-              required
-              autoFocus
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="例如：114上高一國文第一次段考、國二數學總複習"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
-            />
+            <label className="mb-2 block text-sm font-bold text-slate-800">
+              1. 選擇預製範本（可直接套用或選空白）
+            </label>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {PROJECT_TEMPLATES.map((tpl) => {
+                const active = selectedTpl.id === tpl.id;
+                return (
+                  <button
+                    key={tpl.id}
+                    type="button"
+                    onClick={() => handleSelectTemplate(tpl)}
+                    className={`rounded-md border p-3 text-left transition-colors cursor-pointer ${
+                      active
+                        ? 'border-indigo-600 bg-indigo-50'
+                        : 'border-slate-300 bg-white hover:bg-slate-50'
+                    }`}
+                  >
+                    <div className="text-sm font-bold text-slate-900">{tpl.name}</div>
+                    <div className="mt-0.5 text-xs text-slate-600">{tpl.desc}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Scope & Project Name */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-sm font-semibold text-slate-700">
+                2. 專案／檔案名稱
+              </label>
+              <input
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="例如：114上高一國文第一次段考"
+                className="h-10 w-full rounded-md border border-slate-300 px-3 text-sm focus:border-indigo-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-sm font-semibold text-slate-700">
+                單元／考試範圍標題
+              </label>
+              <input
+                type="text"
+                value={scope}
+                onChange={(e) => setScope(e.target.value)}
+                placeholder="例如：第一章 多項式、第一～三課"
+                className="h-10 w-full rounded-md border border-slate-300 px-3 text-sm focus:border-indigo-600 focus:outline-none"
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">主要科目</label>
+              <label className="mb-1 block text-sm font-semibold text-slate-700">主要科目</label>
               <select
                 value={subject}
                 onChange={(e) => handleSubjectChange(e.target.value as Subject)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm focus:border-indigo-600 focus:outline-none"
               >
                 {SUBJECTS.map((s) => (
                   <option key={s} value={s}>
@@ -106,11 +167,11 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
             </div>
 
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">預設列印版型</label>
+              <label className="mb-1 block text-sm font-semibold text-slate-700">預設列印版型</label>
               <select
                 value={layout}
                 onChange={(e) => setLayout(e.target.value as LayoutPreset)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm focus:border-indigo-600 focus:outline-none"
               >
                 {LAYOUTS.map((l) => (
                   <option key={l} value={l}>
@@ -122,7 +183,7 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label className="mb-1.5 block text-sm font-semibold text-slate-700">
               啟用學科積木包（可複選）
             </label>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -131,17 +192,17 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
                 return (
                   <label
                     key={pack}
-                    className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-2.5 text-left transition-colors ${
+                    className={`flex cursor-pointer items-start gap-2.5 rounded-md border p-2.5 text-left ${
                       checked
-                        ? 'border-indigo-500 bg-indigo-50/70'
-                        : 'border-slate-200 hover:bg-slate-50'
+                        ? 'border-indigo-600 bg-indigo-50'
+                        : 'border-slate-300 hover:bg-slate-50'
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => togglePack(pack)}
-                      className="mt-0.5 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                      className="mt-0.5 h-5 w-5 accent-indigo-600"
                     />
                     <div>
                       <div className="text-sm font-medium text-slate-800">
@@ -156,7 +217,7 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">
+            <label className="mb-1 block text-sm font-semibold text-slate-700">
               編製署名（選填）
             </label>
             <input
@@ -164,16 +225,16 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
               value={authorCredit}
               onChange={(e) => setAuthorCredit(e.target.value)}
               placeholder="例如：群翊數學　編製"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              className="h-10 w-full rounded-md border border-slate-300 px-3 text-sm focus:border-indigo-600 focus:outline-none"
             />
           </div>
 
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="flex justify-end gap-2 border-t border-slate-200 pt-4">
             <Button type="button" variant="secondary" onClick={onClose}>
               取消
             </Button>
             <Button type="submit" disabled={!name.trim() || submitting}>
-              {submitting ? '建立中…' : '建立專案'}
+              {submitting ? '建立中…' : '套用範本並建立'}
             </Button>
           </div>
         </form>
