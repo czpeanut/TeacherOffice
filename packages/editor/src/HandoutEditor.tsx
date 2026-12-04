@@ -397,17 +397,17 @@ export function HandoutEditor({
 
   return (
     <EditorContext.Provider value={{ edition, choiceStyle, onSendToBoard, onSaveToBank }}>
-      <div className="flex flex-col overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm">
-        {/* Word-style Ribbon Header */}
+      <div className="flex flex-col overflow-hidden rounded-lg border border-slate-300 bg-white">
+        {/* Word-style Ribbon Header (Flat & Large Controls) */}
         <div className="sticky top-0 z-20 border-b border-slate-300 bg-slate-100">
           {/* Ribbon Tabs + Edition Toggle */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 pt-1.5">
-            <div className="flex items-center gap-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 pt-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => editor.chain().focus().undo().run()}
                 disabled={!editor.can().undo()}
-                className="rounded p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
                 title="復原 (Ctrl+Z)"
               >
                 <Undo2 className="h-4 w-4" />
@@ -416,12 +416,12 @@ export function HandoutEditor({
                 type="button"
                 onClick={() => editor.chain().focus().redo().run()}
                 disabled={!editor.can().redo()}
-                className="rounded p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
                 title="重做 (Ctrl+Y)"
               >
                 <Redo2 className="h-4 w-4" />
               </button>
-              <div className="mx-2 h-4 w-px bg-slate-300" />
+              <div className="mx-2 h-5 w-px bg-slate-300" />
               {(
                 [
                   { id: 'home', label: '常用' },
@@ -433,9 +433,9 @@ export function HandoutEditor({
                   key={t.id}
                   type="button"
                   onClick={() => setRibbonTab(t.id)}
-                  className={`border-b-2 px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`border-b-2 px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                     ribbonTab === t.id
-                      ? 'border-indigo-600 text-indigo-700 bg-indigo-50/50 rounded-t-md'
+                      ? 'border-indigo-600 text-indigo-700 bg-indigo-50 rounded-t-md'
                       : 'border-transparent text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -444,32 +444,32 @@ export function HandoutEditor({
               ))}
             </div>
 
-            <div className="mb-1 flex items-center gap-2">
-              <div className="flex items-center rounded-md border border-slate-200 bg-slate-50 p-0.5">
+            <div className="mb-1.5 flex items-center gap-2">
+              <div className="flex items-center rounded-md border border-slate-300 bg-slate-100 p-0.5">
                 <button
                   type="button"
                   onClick={() => onEditionChange('student')}
-                  className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium cursor-pointer ${
-                    edition === 'student' ? 'bg-slate-900 text-white' : 'text-slate-600'
+                  className={`inline-flex h-8 items-center gap-1.5 rounded px-3 text-sm font-medium cursor-pointer ${
+                    edition === 'student' ? 'bg-slate-900 text-white' : 'text-slate-700'
                   }`}
                 >
-                  <EyeOff className="h-3 w-3" /> 學生版
+                  <EyeOff className="h-4 w-4" /> 學生版
                 </button>
                 <button
                   type="button"
                   onClick={() => onEditionChange('teacher')}
-                  className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium cursor-pointer ${
-                    edition === 'teacher' ? 'bg-amber-500 text-white' : 'text-slate-600'
+                  className={`inline-flex h-8 items-center gap-1.5 rounded px-3 text-sm font-medium cursor-pointer ${
+                    edition === 'teacher' ? 'bg-amber-500 text-white' : 'text-slate-700'
                   }`}
                 >
-                  <Eye className="h-3 w-3" /> 教師版
+                  <Eye className="h-4 w-4" /> 教師版
                 </button>
               </div>
             </div>
           </div>
 
           {/* Ribbon Body */}
-          <div className="flex flex-wrap items-center gap-2 px-3 py-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2.5 px-3 py-2.5 text-sm">
             {ribbonTab === 'home' && (
               <>
                 {/* Style / Heading */}
@@ -480,7 +480,7 @@ export function HandoutEditor({
                     if (v === 'p') editor.chain().focus().setParagraph().run();
                     else editor.chain().focus().toggleHeading({ level: Number(v[1]) as 1 | 2 | 3 }).run();
                   }}
-                  className="h-7 rounded border border-slate-300 bg-white px-2 text-xs text-slate-800"
+                  className="h-9 rounded-md border border-slate-300 bg-white px-2.5 text-sm text-slate-800"
                   title="段落樣式"
                 >
                   <option value="p">內文</option>
@@ -496,7 +496,7 @@ export function HandoutEditor({
                     if (e.target.value) editor.chain().focus().setFontFamily(e.target.value).run();
                     else editor.chain().focus().unsetFontFamily().run();
                   }}
-                  className="h-7 w-36 rounded border border-slate-300 bg-white px-2 text-xs text-slate-800"
+                  className="h-9 w-40 rounded-md border border-slate-300 bg-white px-2.5 text-sm text-slate-800"
                   title="字型"
                 >
                   {FONT_FAMILIES.map((f) => (
@@ -510,7 +510,7 @@ export function HandoutEditor({
                 <select
                   value={currentFontSize}
                   onChange={(e) => editor.chain().focus().setFontSize(e.target.value).run()}
-                  className="h-7 w-18 rounded border border-slate-300 bg-white px-1.5 text-xs text-slate-800"
+                  className="h-9 w-22 rounded-md border border-slate-300 bg-white px-2 text-sm text-slate-800"
                   title="字體大小"
                 >
                   {FONT_SIZES.map((sz) => (
@@ -520,79 +520,75 @@ export function HandoutEditor({
                   ))}
                 </select>
 
-                <div className="h-5 w-px bg-slate-300" />
-
                 {/* Basic Formatting */}
-                <div className="flex items-center gap-0.5 rounded border border-slate-200 bg-white p-0.5">
+                <div className="flex items-center gap-1 rounded-md border border-slate-300 bg-white p-1">
                   <button
                     type="button"
                     onClick={() => editor.chain().focus().toggleBold().run()}
-                    className={`rounded p-1 cursor-pointer ${editor.isActive('bold') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded cursor-pointer ${editor.isActive('bold') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
                     title="粗體 (Ctrl+B)"
                   >
-                    <Bold className="h-3.5 w-3.5" />
+                    <Bold className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => editor.chain().focus().toggleItalic().run()}
-                    className={`rounded p-1 cursor-pointer ${editor.isActive('italic') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded cursor-pointer ${editor.isActive('italic') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
                     title="斜體 (Ctrl+I)"
                   >
-                    <Italic className="h-3.5 w-3.5" />
+                    <Italic className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => editor.chain().focus().toggleUnderline().run()}
-                    className={`rounded p-1 cursor-pointer ${editor.isActive('underline') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded cursor-pointer ${editor.isActive('underline') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
                     title="底線 (Ctrl+U)"
                   >
-                    <UnderlineIcon className="h-3.5 w-3.5" />
+                    <UnderlineIcon className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => editor.chain().focus().toggleStrike().run()}
-                    className={`rounded p-1 cursor-pointer ${editor.isActive('strike') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded cursor-pointer ${editor.isActive('strike') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
                     title="刪除線"
                   >
-                    <Strikethrough className="h-3.5 w-3.5" />
+                    <Strikethrough className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => editor.chain().focus().toggleSuperscript().run()}
-                    className={`rounded p-1 cursor-pointer ${editor.isActive('superscript') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded cursor-pointer ${editor.isActive('superscript') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
                     title="上標"
                   >
-                    <SuperscriptIcon className="h-3.5 w-3.5" />
+                    <SuperscriptIcon className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => editor.chain().focus().toggleSubscript().run()}
-                    className={`rounded p-1 cursor-pointer ${editor.isActive('subscript') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded cursor-pointer ${editor.isActive('subscript') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
                     title="下標"
                   >
-                    <SubscriptIcon className="h-3.5 w-3.5" />
+                    <SubscriptIcon className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => editor.chain().focus().unsetAllMarks().run()}
-                    className="rounded p-1 hover:bg-slate-100 cursor-pointer"
+                    className="flex h-8 w-8 items-center justify-center rounded hover:bg-slate-100 cursor-pointer"
                     title="清除所有文字格式"
                   >
-                    <Eraser className="h-3.5 w-3.5" />
+                    <Eraser className="h-4 w-4" />
                   </button>
                 </div>
 
-                <div className="h-5 w-px bg-slate-300" />
-
                 {/* Text Color & Highlight */}
-                <div className="flex items-center gap-1 rounded border border-slate-200 bg-white px-1.5 py-0.5">
-                  <span className="text-[11px] font-bold text-slate-500">A</span>
+                <div className="flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2 py-1">
+                  <span className="text-xs font-bold text-slate-600">字色</span>
                   {TEXT_COLORS.map((c) => (
                     <button
                       key={c}
                       type="button"
                       onClick={() => editor.chain().focus().setColor(c).run()}
-                      className="h-4 w-4 rounded-full border border-slate-200 cursor-pointer hover:scale-110"
+                      className="h-6 w-6 rounded-full border border-slate-300 cursor-pointer hover:scale-110"
                       style={{ backgroundColor: c }}
                       title={`文字顏色 ${c}`}
                     />
@@ -600,19 +596,19 @@ export function HandoutEditor({
                   <input
                     type="color"
                     onChange={(e) => editor.chain().focus().setColor(e.target.value).run()}
-                    className="h-4 w-5 cursor-pointer border-0 bg-transparent p-0"
+                    className="h-6 w-7 cursor-pointer border-0 bg-transparent p-0"
                     title="自訂文字顏色"
                   />
                 </div>
 
-                <div className="flex items-center gap-1 rounded border border-slate-200 bg-white px-1.5 py-0.5">
-                  <Highlighter className="h-3.5 w-3.5 text-slate-500" />
+                <div className="flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2 py-1">
+                  <Highlighter className="h-4 w-4 text-slate-600" />
                   {HIGHLIGHT_COLORS.map((h) => (
                     <button
                       key={h.value}
                       type="button"
                       onClick={() => editor.chain().focus().toggleHighlight({ color: h.value }).run()}
-                      className="h-4 w-4 rounded border border-slate-300 cursor-pointer"
+                      className="h-6 w-6 rounded border border-slate-300 cursor-pointer"
                       style={{ backgroundColor: h.value }}
                       title={`螢光標記：${h.label}`}
                     />
@@ -620,64 +616,62 @@ export function HandoutEditor({
                   <button
                     type="button"
                     onClick={() => editor.chain().focus().unsetHighlight().run()}
-                    className="text-[10px] text-slate-500 hover:text-slate-800 px-1 cursor-pointer"
+                    className="px-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
                   >
                     無
                   </button>
                 </div>
 
-                <div className="h-5 w-px bg-slate-300" />
-
                 {/* Alignment & Lists */}
-                <div className="flex items-center gap-0.5 rounded border border-slate-200 bg-white p-0.5">
+                <div className="flex items-center gap-1 rounded-md border border-slate-300 bg-white p-1">
                   <button
                     type="button"
                     onClick={() => editor.chain().focus().setTextAlign('left').run()}
-                    className={`rounded p-1 cursor-pointer ${editor.isActive({ textAlign: 'left' }) ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded cursor-pointer ${editor.isActive({ textAlign: 'left' }) ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
                     title="靠左對齊"
                   >
-                    <AlignLeft className="h-3.5 w-3.5" />
+                    <AlignLeft className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => editor.chain().focus().setTextAlign('center').run()}
-                    className={`rounded p-1 cursor-pointer ${editor.isActive({ textAlign: 'center' }) ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded cursor-pointer ${editor.isActive({ textAlign: 'center' }) ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
                     title="置中對齊"
                   >
-                    <AlignCenter className="h-3.5 w-3.5" />
+                    <AlignCenter className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => editor.chain().focus().setTextAlign('right').run()}
-                    className={`rounded p-1 cursor-pointer ${editor.isActive({ textAlign: 'right' }) ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded cursor-pointer ${editor.isActive({ textAlign: 'right' }) ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
                     title="靠右對齊"
                   >
-                    <AlignRight className="h-3.5 w-3.5" />
+                    <AlignRight className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => editor.chain().focus().setTextAlign('justify').run()}
-                    className={`rounded p-1 cursor-pointer ${editor.isActive({ textAlign: 'justify' }) ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded cursor-pointer ${editor.isActive({ textAlign: 'justify' }) ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
                     title="左右對齊"
                   >
-                    <AlignJustify className="h-3.5 w-3.5" />
+                    <AlignJustify className="h-4 w-4" />
                   </button>
-                  <div className="mx-0.5 h-4 w-px bg-slate-200" />
+                  <div className="mx-0.5 h-5 w-px bg-slate-200" />
                   <button
                     type="button"
                     onClick={() => editor.chain().focus().toggleBulletList().run()}
-                    className={`rounded p-1 cursor-pointer ${editor.isActive('bulletList') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded cursor-pointer ${editor.isActive('bulletList') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
                     title="項目符號"
                   >
-                    <List className="h-3.5 w-3.5" />
+                    <List className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => editor.chain().focus().toggleOrderedList().run()}
-                    className={`rounded p-1 cursor-pointer ${editor.isActive('orderedList') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded cursor-pointer ${editor.isActive('orderedList') ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-slate-100'}`}
                     title="編號清單"
                   >
-                    <ListOrdered className="h-3.5 w-3.5" />
+                    <ListOrdered className="h-4 w-4" />
                   </button>
                 </div>
               </>
@@ -695,39 +689,39 @@ export function HandoutEditor({
                 <button
                   type="button"
                   onClick={() => imageInputRef.current?.click()}
-                  className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 hover:bg-slate-50 cursor-pointer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm hover:bg-slate-50 cursor-pointer"
                 >
-                  <ImagePlus className="h-3.5 w-3.5 text-indigo-600" /> 圖片
+                  <ImagePlus className="h-4 w-4 text-indigo-600" /> 圖片
                 </button>
                 <button
                   type="button"
                   onClick={() =>
                     editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()
                   }
-                  className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 hover:bg-slate-50 cursor-pointer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm hover:bg-slate-50 cursor-pointer"
                 >
-                  <TableIcon className="h-3.5 w-3.5 text-indigo-600" /> 表格 3×3
+                  <TableIcon className="h-4 w-4 text-indigo-600" /> 表格 3×3
                 </button>
                 {editor.isActive('table') && (
-                  <div className="flex items-center gap-1 rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5">
+                  <div className="flex h-9 items-center gap-2 rounded-md border border-indigo-300 bg-indigo-50 px-3 text-sm">
                     <button
                       type="button"
                       onClick={() => editor.chain().focus().addRowAfter().run()}
-                      className="hover:underline cursor-pointer"
+                      className="font-medium hover:underline cursor-pointer"
                     >
                       +列
                     </button>
                     <button
                       type="button"
                       onClick={() => editor.chain().focus().addColumnAfter().run()}
-                      className="hover:underline cursor-pointer"
+                      className="font-medium hover:underline cursor-pointer"
                     >
                       +欄
                     </button>
                     <button
                       type="button"
                       onClick={() => editor.chain().focus().deleteTable().run()}
-                      className="text-rose-600 hover:underline cursor-pointer"
+                      className="font-medium text-rose-600 hover:underline cursor-pointer"
                     >
                       刪表
                     </button>
@@ -738,9 +732,9 @@ export function HandoutEditor({
                   onClick={() =>
                     editor.chain().focus().insertContent({ type: 'mathInline', attrs: { latex: '' } }).run()
                   }
-                  className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 hover:bg-slate-50 cursor-pointer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm hover:bg-slate-50 cursor-pointer"
                 >
-                  <Sigma className="h-3.5 w-3.5 text-indigo-600" /> 行內公式
+                  <Sigma className="h-4 w-4 text-indigo-600" /> 行內公式
                 </button>
                 <div className="h-5 w-px bg-slate-300" />
                 {SLASH_COMMANDS.slice(0, 9).map((cmd) => (
@@ -748,7 +742,7 @@ export function HandoutEditor({
                     key={cmd.id}
                     type="button"
                     onClick={() => cmd.run(editor)}
-                    className="rounded border border-slate-200 bg-white px-2 py-1 hover:border-indigo-400 hover:bg-indigo-50 cursor-pointer"
+                    className="h-9 rounded-md border border-slate-300 bg-white px-3 text-sm hover:border-indigo-500 hover:bg-indigo-50 cursor-pointer"
                   >
                     + {cmd.label}
                   </button>
@@ -756,7 +750,7 @@ export function HandoutEditor({
                 <button
                   type="button"
                   onClick={() => setSlashOpen((v) => !v)}
-                  className="rounded bg-indigo-600 px-2.5 py-1 font-medium text-white hover:bg-indigo-700 cursor-pointer"
+                  className="h-9 rounded-md bg-indigo-600 px-3.5 text-sm font-semibold text-white hover:bg-indigo-700 cursor-pointer"
                 >
                   更多積木 (/)
                 </button>
@@ -769,33 +763,33 @@ export function HandoutEditor({
                   <button
                     type="button"
                     onClick={onImportWordClick}
-                    className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 font-medium text-slate-700 hover:bg-indigo-50 cursor-pointer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3.5 text-sm font-medium text-slate-800 hover:bg-indigo-50 cursor-pointer"
                   >
-                    <FileUp className="h-3.5 w-3.5 text-indigo-600" /> 匯入 Word (.docx / .doc)
+                    <FileUp className="h-4 w-4 text-indigo-600" /> 匯入 Word (.docx / .doc)
                   </button>
                 )}
                 {onPrintClick && (
                   <button
                     type="button"
                     onClick={onPrintClick}
-                    className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 font-medium text-slate-700 hover:bg-indigo-50 cursor-pointer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3.5 text-sm font-medium text-slate-800 hover:bg-indigo-50 cursor-pointer"
                   >
-                    <Printer className="h-3.5 w-3.5 text-indigo-600" /> 列印 / 匯出 PDF
+                    <Printer className="h-4 w-4 text-indigo-600" /> 列印 / 匯出 PDF
                   </button>
                 )}
                 {onSplitChapter && (
                   <button
                     type="button"
                     onClick={handleSplitAtCursor}
-                    className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-slate-700 hover:bg-slate-50 cursor-pointer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3.5 text-sm text-slate-800 hover:bg-slate-50 cursor-pointer"
                   >
-                    <Scissors className="h-3.5 w-3.5" /> 從游標處分割成新章節
+                    <Scissors className="h-4 w-4" /> 從游標處分割成新章節
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => editor.chain().focus().insertContent({ type: 'pageBreak' }).run()}
-                  className="rounded border border-slate-300 bg-white px-2.5 py-1 hover:bg-slate-50 cursor-pointer"
+                  className="h-9 rounded-md border border-slate-300 bg-white px-3.5 text-sm hover:bg-slate-50 cursor-pointer"
                 >
                   插入分頁符號
                 </button>
@@ -806,40 +800,40 @@ export function HandoutEditor({
 
         {/* Slash Command Palette */}
         {slashOpen && (
-          <div className="border-b border-indigo-100 bg-indigo-50/40 p-3">
-            <div className="mb-2 flex items-center justify-between text-xs font-medium text-indigo-800">
-              <span className="inline-flex items-center gap-1">
-                <Sparkles className="h-3.5 w-3.5" /> 選擇要插入的教材積木
+          <div className="border-b border-indigo-200 bg-indigo-50 p-3.5">
+            <div className="mb-2 flex items-center justify-between text-sm font-medium text-indigo-900">
+              <span className="inline-flex items-center gap-1.5">
+                <Sparkles className="h-4 w-4" /> 選擇要插入的教材積木
                 {slashQuery ? `（篩選：${slashQuery}）` : ''}
               </span>
               <button
                 type="button"
                 onClick={() => setSlashOpen(false)}
-                className="text-slate-500 hover:text-slate-800 cursor-pointer"
+                className="text-slate-600 hover:text-slate-900 cursor-pointer"
               >
                 關閉
               </button>
             </div>
-            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
               {filteredSlash.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => runSlashItem(item)}
-                  className="flex flex-col items-start rounded-lg border border-slate-200 bg-white p-2 text-left hover:border-indigo-400 hover:bg-indigo-50/50 cursor-pointer"
+                  className="flex flex-col items-start rounded-md border border-slate-300 bg-white p-2.5 text-left hover:border-indigo-500 hover:bg-indigo-50 cursor-pointer"
                 >
-                  <span className="text-xs font-semibold text-slate-800">{item.label}</span>
-                  <span className="text-[11px] text-slate-500 line-clamp-1">{item.desc}</span>
+                  <span className="text-sm font-semibold text-slate-800">{item.label}</span>
+                  <span className="text-xs text-slate-500 line-clamp-1">{item.desc}</span>
                 </button>
               ))}
             </div>
           </div>
         )}
 
-        {/* Word-style A4 Paper Desk */}
-        <div className="overflow-auto bg-slate-200/75 p-4 sm:p-8">
+        {/* Word-style A4 Paper Desk (Flat) */}
+        <div className="overflow-auto bg-slate-200 p-4 sm:p-8">
           <div
-            className="mx-auto min-h-[900px] max-w-[820px] origin-top rounded-sm border border-slate-300 bg-white px-8 py-10 shadow-md sm:px-14 sm:py-12 transition-transform"
+            className="mx-auto min-h-[900px] max-w-[820px] origin-top border border-slate-300 bg-white px-8 py-10 sm:px-14 sm:py-12 transition-transform"
             style={{ transform: `scale(${zoom / 100})` }}
           >
             <EditorContent
@@ -850,7 +844,7 @@ export function HandoutEditor({
         </div>
 
         {/* Word-style Bottom Status Bar */}
-        <div className="flex items-center justify-between border-t border-slate-200 bg-slate-100 px-4 py-1 text-[11px] text-slate-600">
+        <div className="flex items-center justify-between border-t border-slate-300 bg-slate-100 px-4 py-1.5 text-xs text-slate-700">
           <div className="flex items-center gap-4">
             <span>字數：{wordCount} 字</span>
             <span>目前檢視：{edition === 'teacher' ? '教師版（含答案與詳解）' : '學生版'}</span>
@@ -859,19 +853,19 @@ export function HandoutEditor({
             <button
               type="button"
               onClick={() => setZoom((z) => Math.max(70, z - 10))}
-              className="rounded p-0.5 hover:bg-slate-200 cursor-pointer"
+              className="rounded p-1 hover:bg-slate-200 cursor-pointer"
               title="縮小"
             >
-              <ZoomOut className="h-3.5 w-3.5" />
+              <ZoomOut className="h-4 w-4" />
             </button>
-            <span className="w-10 text-center font-medium">{zoom}%</span>
+            <span className="w-12 text-center font-semibold">{zoom}%</span>
             <button
               type="button"
               onClick={() => setZoom((z) => Math.min(150, z + 10))}
-              className="rounded p-0.5 hover:bg-slate-200 cursor-pointer"
+              className="rounded p-1 hover:bg-slate-200 cursor-pointer"
               title="放大"
             >
-              <ZoomIn className="h-3.5 w-3.5" />
+              <ZoomIn className="h-4 w-4" />
             </button>
           </div>
         </div>

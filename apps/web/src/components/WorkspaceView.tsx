@@ -392,55 +392,55 @@ export function WorkspaceView({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex rounded-lg border border-slate-200 bg-slate-100 p-0.5">
+            <div className="flex rounded-md border border-slate-300 bg-slate-100 p-1">
               <button
                 type="button"
                 onClick={() => setActiveTab('editor')}
-                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
-                  activeTab === 'editor' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600'
+                className={`flex h-9 items-center gap-1.5 rounded px-3.5 text-sm font-medium cursor-pointer ${
+                  activeTab === 'editor' ? 'bg-white text-indigo-700 border border-slate-200' : 'text-slate-700'
                 }`}
               >
-                <BookOpen className="h-3.5 w-3.5" /> 教材編輯器
+                <BookOpen className="h-4 w-4" /> 教材編輯器
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('board')}
-                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
-                  activeTab === 'board' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600'
+                className={`flex h-9 items-center gap-1.5 rounded px-3.5 text-sm font-medium cursor-pointer ${
+                  activeTab === 'board' ? 'bg-white text-indigo-700 border border-slate-200' : 'text-slate-700'
                 }`}
               >
-                <Presentation className="h-3.5 w-3.5" /> 白板與簡報
+                <Presentation className="h-4 w-4" /> 白板與簡報
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('solid')}
-                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
-                  activeTab === 'solid' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600'
+                className={`flex h-9 items-center gap-1.5 rounded px-3.5 text-sm font-medium cursor-pointer ${
+                  activeTab === 'solid' ? 'bg-white text-indigo-700 border border-slate-200' : 'text-slate-700'
                 }`}
               >
-                <Box className="h-3.5 w-3.5" /> 3D 立體
+                <Box className="h-4 w-4" /> 3D 立體
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('bank')}
-                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
-                  activeTab === 'bank' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600'
+                className={`flex h-9 items-center gap-1.5 rounded px-3.5 text-sm font-medium cursor-pointer ${
+                  activeTab === 'bank' ? 'bg-white text-indigo-700 border border-slate-200' : 'text-slate-700'
                 }`}
               >
-                <Bookmark className="h-3.5 w-3.5" /> 個人題庫
+                <Bookmark className="h-4 w-4" /> 個人題庫
               </button>
             </div>
 
             <Button variant="secondary" size="sm" onClick={handleGenerateSlides}>
-              <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
+              <Sparkles className="h-4 w-4 text-indigo-600" />
               一鍵轉簡報
             </Button>
             <Button variant="secondary" size="sm" onClick={() => openPrintPreview('student')}>
-              <Printer className="h-3.5 w-3.5" />
+              <Printer className="h-4 w-4" />
               列印／PDF
             </Button>
             <Button variant="secondary" size="sm" onClick={() => onExportZip(project)}>
-              <Download className="h-3.5 w-3.5" />
+              <Download className="h-4 w-4" />
               匯出 .lectern
             </Button>
           </div>
@@ -458,7 +458,7 @@ export function WorkspaceView({
                   <h2 className="text-xs font-bold uppercase tracking-wide text-slate-500">
                     章節目錄 ({project.chapters.length})
                   </h2>
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1.5">
                     <input
                       ref={docxInputRef}
                       type="file"
@@ -469,45 +469,45 @@ export function WorkspaceView({
                     <button
                       type="button"
                       onClick={() => docxInputRef.current?.click()}
-                      className="rounded p-1 text-slate-500 hover:bg-slate-100 cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer"
                       title="匯入 Word (.docx / .doc)"
                     >
-                      <FileUp className="h-3.5 w-3.5" />
+                      <FileUp className="h-4 w-4" />
                     </button>
                     <button
                       type="button"
                       onClick={handleAddChapter}
-                      className="rounded bg-indigo-600 p-1 text-white hover:bg-indigo-700 cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center rounded-md bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer"
                       title="新增章節"
                     >
-                      <Plus className="h-3.5 w-3.5" />
+                      <Plus className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   {project.chapters.map((ch, idx) => (
                     <div
                       key={ch.id}
                       onClick={() => setActiveChapterId(ch.id)}
                       onDoubleClick={() => handleRenameChapter(ch.id)}
-                      className={`group flex items-center justify-between rounded-lg px-2.5 py-2 text-xs cursor-pointer ${
+                      className={`group flex items-center justify-between rounded-md px-3 py-2.5 text-sm cursor-pointer ${
                         ch.id === activeChapterId
-                          ? 'bg-indigo-50 font-semibold text-indigo-800'
-                          : 'text-slate-700 hover:bg-slate-50'
+                          ? 'bg-indigo-50 font-semibold text-indigo-800 border border-indigo-200'
+                          : 'text-slate-700 hover:bg-slate-100 border border-transparent'
                       }`}
                     >
                       <span className="truncate">{ch.title}</span>
-                      <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100">
+                      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100">
                         <button
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
                             handleMoveChapter(idx, -1);
                           }}
-                          className="rounded p-0.5 hover:bg-white cursor-pointer"
+                          className="rounded p-1 hover:bg-white cursor-pointer"
                         >
-                          <ArrowUp className="h-3 w-3" />
+                          <ArrowUp className="h-3.5 w-3.5" />
                         </button>
                         <button
                           type="button"
@@ -515,9 +515,9 @@ export function WorkspaceView({
                             e.stopPropagation();
                             handleMoveChapter(idx, 1);
                           }}
-                          className="rounded p-0.5 hover:bg-white cursor-pointer"
+                          className="rounded p-1 hover:bg-white cursor-pointer"
                         >
-                          <ArrowDown className="h-3 w-3" />
+                          <ArrowDown className="h-3.5 w-3.5" />
                         </button>
                       </div>
                     </div>
@@ -528,27 +528,27 @@ export function WorkspaceView({
                   <button
                     type="button"
                     onClick={handleMergeWithNext}
-                    className="mt-2.5 inline-flex w-full items-center justify-center gap-1 rounded-lg border border-slate-200 px-2 py-1 text-[11px] text-slate-600 hover:bg-slate-50 cursor-pointer"
+                    className="mt-3 inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
                   >
-                    <Merge className="h-3 w-3" /> 與下一章合併
+                    <Merge className="h-3.5 w-3.5" /> 與下一章合併
                   </button>
                 )}
               </Card>
 
-              <Card className="p-3.5">
-                <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+              <Card className="p-4">
+                <h2 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-slate-500">
                   學科積木快捷
                 </h2>
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   {activePackSnippets.map((snip) => (
                     <button
                       key={snip.id}
                       type="button"
                       onClick={() => editorRef.current?.chain().focus().insertContent(snip.node).run()}
-                      className="w-full rounded-lg border border-slate-200 bg-white p-2 text-left hover:border-indigo-400 hover:bg-indigo-50/40 cursor-pointer"
+                      className="w-full rounded-md border border-slate-300 bg-white p-2.5 text-left hover:border-indigo-500 hover:bg-indigo-50 cursor-pointer"
                     >
-                      <div className="text-xs font-semibold text-slate-800">{snip.label}</div>
-                      <div className="text-[11px] text-slate-500">{snip.desc}</div>
+                      <div className="text-sm font-semibold text-slate-800">{snip.label}</div>
+                      <div className="text-xs text-slate-500">{snip.desc}</div>
                     </button>
                   ))}
                 </div>

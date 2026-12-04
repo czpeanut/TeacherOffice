@@ -373,21 +373,21 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
 
   return (
     <div
-      className={`flex flex-col rounded-2xl border border-slate-200 bg-white shadow-xs ${
+      className={`flex flex-col rounded-lg border border-slate-300 bg-white ${
         presentMode ? 'fixed inset-0 z-50 rounded-none border-0 bg-slate-950' : ''
       }`}
     >
       {/* Top Toolbar */}
       <div
-        className={`flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 ${
-          presentMode ? 'border-slate-800 bg-slate-900 text-slate-100' : 'border-slate-200 bg-slate-50 rounded-t-2xl'
+        className={`flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2.5 ${
+          presentMode ? 'border-slate-800 bg-slate-900 text-slate-100' : 'border-slate-300 bg-slate-100 rounded-t-lg'
         }`}
       >
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => setTool('select')}
-            className={`rounded p-1.5 cursor-pointer ${tool === 'select' ? 'bg-indigo-600 text-white' : 'hover:bg-slate-200/70'}`}
+            className={`flex h-9 w-9 items-center justify-center rounded-md cursor-pointer ${tool === 'select' ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-300 hover:bg-slate-50'}`}
             title="選取／移動"
           >
             <MousePointer className="h-4 w-4" />
@@ -395,7 +395,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
           <button
             type="button"
             onClick={() => setTool('pen')}
-            className={`rounded p-1.5 cursor-pointer ${tool === 'pen' ? 'bg-indigo-600 text-white' : 'hover:bg-slate-200/70'}`}
+            className={`flex h-9 w-9 items-center justify-center rounded-md cursor-pointer ${tool === 'pen' ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-300 hover:bg-slate-50'}`}
             title="手寫筆"
           >
             <Pen className="h-4 w-4" />
@@ -403,7 +403,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
           <button
             type="button"
             onClick={() => setTool('highlighter')}
-            className={`rounded p-1.5 cursor-pointer ${tool === 'highlighter' ? 'bg-amber-500 text-white' : 'hover:bg-slate-200/70'}`}
+            className={`flex h-9 w-9 items-center justify-center rounded-md cursor-pointer ${tool === 'highlighter' ? 'bg-amber-500 text-white' : 'bg-white border border-slate-300 hover:bg-slate-50'}`}
             title="螢光筆"
           >
             <Highlighter className="h-4 w-4" />
@@ -411,7 +411,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
           <button
             type="button"
             onClick={() => setTool('eraser')}
-            className={`rounded p-1.5 cursor-pointer ${tool === 'eraser' ? 'bg-rose-600 text-white' : 'hover:bg-slate-200/70'}`}
+            className={`flex h-9 w-9 items-center justify-center rounded-md cursor-pointer ${tool === 'eraser' ? 'bg-rose-600 text-white' : 'bg-white border border-slate-300 hover:bg-slate-50'}`}
             title="物件橡皮擦（點擊物件刪除）"
           >
             <Eraser className="h-4 w-4" />
@@ -419,20 +419,20 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
           <button
             type="button"
             onClick={() => setTool('laser')}
-            className={`rounded px-2 py-1 text-xs font-medium cursor-pointer ${tool === 'laser' ? 'bg-rose-600 text-white' : 'hover:bg-slate-200/70'}`}
+            className={`h-9 rounded-md px-3 text-sm font-medium cursor-pointer ${tool === 'laser' ? 'bg-rose-600 text-white' : 'bg-white border border-slate-300 hover:bg-slate-50'}`}
             title="雷射筆"
           >
             雷射
           </button>
 
-          <div className="mx-1 h-4 w-px bg-slate-300" />
+          <div className="mx-1 h-5 w-px bg-slate-300" />
           {PEN_COLORS.map((c) => (
             <button
               key={c}
               type="button"
               onClick={() => setColor(c)}
-              className={`h-5 w-5 rounded-full border-2 cursor-pointer ${
-                color === c ? 'border-indigo-500 scale-110' : 'border-white'
+              className={`h-7 w-7 rounded-full border-2 cursor-pointer ${
+                color === c ? 'border-indigo-600 scale-110' : 'border-white'
               }`}
               style={{ backgroundColor: c }}
             />
@@ -442,86 +442,86 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
               key={w}
               type="button"
               onClick={() => setWidth(w)}
-              className={`rounded px-1.5 py-0.5 text-xs cursor-pointer ${
-                width === w ? 'bg-indigo-100 text-indigo-800 font-bold' : 'text-slate-500'
+              className={`h-9 rounded-md px-2.5 text-sm cursor-pointer ${
+                width === w ? 'bg-indigo-100 text-indigo-800 font-bold border border-indigo-300' : 'bg-white border border-slate-300 text-slate-600'
               }`}
             >
               {w}px
             </button>
           ))}
 
-          <div className="mx-1 h-4 w-px bg-slate-300" />
+          <div className="mx-1 h-5 w-px bg-slate-300" />
           <button
             type="button"
             onClick={addTextObject}
-            className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs hover:bg-slate-200/70 cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm hover:bg-slate-50 cursor-pointer"
           >
-            <Type className="h-3.5 w-3.5" /> 文字
+            <Type className="h-4 w-4" /> 文字
           </button>
           <button
             type="button"
             onClick={addMathObject}
-            className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs hover:bg-slate-200/70 cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm hover:bg-slate-50 cursor-pointer"
           >
-            <Sigma className="h-3.5 w-3.5" /> 公式
+            <Sigma className="h-4 w-4" /> 公式
           </button>
           <button
             type="button"
             onClick={addRevealMask}
-            className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs hover:bg-slate-200/70 cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm hover:bg-slate-50 cursor-pointer"
           >
-            <EyeOff className="h-3.5 w-3.5" /> 遮罩揭曉
+            <EyeOff className="h-4 w-4" /> 遮罩揭曉
           </button>
           <button
             type="button"
             onClick={() => setShapeAssist((v) => !v)}
-            className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs cursor-pointer ${
-              shapeAssist ? 'bg-emerald-100 text-emerald-800' : 'text-slate-500'
+            className={`inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-sm cursor-pointer ${
+              shapeAssist ? 'border-emerald-300 bg-emerald-100 text-emerald-900 font-medium' : 'border-slate-300 bg-white text-slate-600'
             }`}
           >
-            <Sparkles className="h-3.5 w-3.5" /> 圖形修正
+            <Sparkles className="h-4 w-4" /> 圖形修正
           </button>
           <button
             type="button"
             onClick={() => setShowRuler((v) => !v)}
-            className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs cursor-pointer ${
-              showRuler ? 'bg-indigo-100 text-indigo-800' : 'hover:bg-slate-200/70'
+            className={`inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-sm cursor-pointer ${
+              showRuler ? 'border-indigo-300 bg-indigo-100 text-indigo-900 font-medium' : 'border-slate-300 bg-white hover:bg-slate-50'
             }`}
           >
-            <Ruler className="h-3.5 w-3.5" /> 直尺
+            <Ruler className="h-4 w-4" /> 直尺
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={startInkReplay}
             disabled={replaying}
-            className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-700 hover:bg-slate-50 cursor-pointer"
           >
-            <Play className="h-3.5 w-3.5" /> 重播板書
+            <Play className="h-4 w-4" /> 重播板書
           </button>
           <button
             type="button"
             onClick={() => setTimerOpen((v) => !v)}
-            className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-700 hover:bg-slate-50 cursor-pointer"
           >
-            <Clock className="h-3.5 w-3.5" />
+            <Clock className="h-4 w-4" />
             {Math.floor(timerSec / 60)}:{String(timerSec % 60).padStart(2, '0')}
           </button>
           <button
             type="button"
             onClick={() => setPickedNum(Math.floor(Math.random() * pickerMax) + 1)}
-            className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-700 hover:bg-slate-50 cursor-pointer"
           >
-            <Dices className="h-3.5 w-3.5" />
+            <Dices className="h-4 w-4" />
             {pickedNum ? `抽中 ${pickedNum} 號` : '抽籤'}
           </button>
           {onExportNotesHtml && (
             <button
               type="button"
               onClick={() => onExportNotesHtml(board)}
-              className="rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 cursor-pointer"
+              className="h-9 rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-700 hover:bg-slate-50 cursor-pointer"
             >
               匯出筆記
             </button>
@@ -532,9 +532,9 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
               setPresentMode((v) => !v);
               setCurrentStep(presentMode ? Infinity : 0);
             }}
-            className="inline-flex items-center gap-1 rounded bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-indigo-700 cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-indigo-600 px-3.5 text-sm font-semibold text-white hover:bg-indigo-700 cursor-pointer"
           >
-            {presentMode ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+            {presentMode ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
             {presentMode ? '結束簡報' : '上課簡報'}
           </button>
         </div>
