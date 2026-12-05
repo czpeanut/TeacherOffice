@@ -112,7 +112,7 @@ export class IndexedDbStorageAdapter implements StorageAdapter {
       type: 'doc',
       content: [
         {
-          type: 'section',
+          type: 'heading',
           attrs: { level: 1, numbered: true },
           content: [{ type: 'text', text: '第 1 章' }],
         },

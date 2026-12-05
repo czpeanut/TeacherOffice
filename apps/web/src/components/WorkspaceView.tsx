@@ -495,9 +495,9 @@ export function WorkspaceView({
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-100">
-      {/* Full-width Flat App Title Bar */}
-      <header className="flex flex-wrap items-center justify-between gap-3 bg-slate-900 px-4 py-2 text-white">
+    <div className="flex h-screen flex-col overflow-hidden bg-slate-100">
+      {/* Full-width Flat App Title Bar (Fixed at top) */}
+      <header className="shrink-0 flex flex-wrap items-center justify-between gap-3 bg-slate-900 px-4 py-2 text-white">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -611,7 +611,7 @@ export function WorkspaceView({
           ))}
 
         {activeTab === 'board' && (
-          <div className="p-4">
+          <div className="flex-1 overflow-y-auto p-4">
             {board ? (
               <BoardWorkspace
                 board={board}
@@ -636,13 +636,16 @@ export function WorkspaceView({
         )}
 
         {activeTab === 'solid' && (
-          <div className="mx-auto w-full max-w-6xl p-4 sm:p-6">
-            <SolidStudio onInsertSvgToHandout={handleInsertSolidSvg} />
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+            <div className="mx-auto w-full max-w-6xl">
+              <SolidStudio onInsertSvgToHandout={handleInsertSolidSvg} />
+            </div>
           </div>
         )}
 
         {activeTab === 'bank' && (
-          <div className="mx-auto w-full max-w-7xl p-4 sm:p-6">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+            <div className="mx-auto w-full max-w-7xl">
             <QuestionBankPanel
               onInsertNodesToEditor={async (nodes) => {
                 if (!chapter) return;
@@ -658,6 +661,7 @@ export function WorkspaceView({
                 setActiveTab('editor');
               }}
             />
+            </div>
           </div>
         )}
       </main>

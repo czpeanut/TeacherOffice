@@ -22,6 +22,7 @@ export function QuestionBankPanel({ onInsertNodesToEditor }: QuestionBankPanelPr
   // GitHub OLE-QS state
   const [repo, setRepo] = useState('czpeanut/OLE-QS');
   const [files, setFiles] = useState<OleqsBankFileMeta[]>([]);
+  const [subjectFilter, setSubjectFilter] = useState('');
   const [gradeFilter, setGradeFilter] = useState('');
   const [examFilter, setExamFilter] = useState('');
   const [fileSearch, setFileSearch] = useState('');
@@ -80,6 +81,7 @@ export function QuestionBankPanel({ onInsertNodesToEditor }: QuestionBankPanelPr
   const filteredFiles = useMemo(() => {
     const q = fileSearch.trim().toLowerCase();
     return files.filter((f) => {
+      if (subjectFilter && !f.subject.includes(subjectFilter)) return false;
       if (gradeFilter && f.grade !== gradeFilter) return false;
       if (examFilter && f.examSeq !== examFilter) return false;
       if (q && !f.filename.toLowerCase().includes(q) && !f.school.includes(q) && !f.city.includes(q)) {
@@ -87,7 +89,7 @@ export function QuestionBankPanel({ onInsertNodesToEditor }: QuestionBankPanelPr
       }
       return true;
     });
-  }, [files, gradeFilter, examFilter, fileSearch]);
+  }, [files, subjectFilter, gradeFilter, examFilter, fileSearch]);
 
   const handleLoadFile = async (file: OleqsBankFileMeta) => {
     setLoadingQuestions(true);
@@ -202,26 +204,38 @@ export function QuestionBankPanel({ onInsertNodesToEditor }: QuestionBankPanelPr
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-3 gap-2">
+              <select
+                value={subjectFilter}
+                onChange={(e) => setSubjectFilter(e.target.value)}
+                className="h-10 rounded-md border border-slate-300 bg-white px-2 text-sm"
+              >
+                <option value="">全部科目</option>
+                <option value="數學">數學</option>
+                <option value="國文">國文</option>
+                <option value="英語">英語</option>
+                <option value="自然">自然</option>
+                <option value="社會">社會</option>
+              </select>
               <select
                 value={gradeFilter}
                 onChange={(e) => setGradeFilter(e.target.value)}
-                className="h-10 rounded-md border border-slate-300 bg-white px-2.5 text-sm"
+                className="h-10 rounded-md border border-slate-300 bg-white px-2 text-sm"
               >
                 <option value="">全部年級</option>
-                <option value="7">7 年級（國一）</option>
-                <option value="8">8 年級（國二）</option>
-                <option value="9">9 年級（國三）</option>
+                <option value="7">7 年級</option>
+                <option value="8">8 年級</option>
+                <option value="9">9 年級</option>
               </select>
               <select
                 value={examFilter}
                 onChange={(e) => setExamFilter(e.target.value)}
-                className="h-10 rounded-md border border-slate-300 bg-white px-2.5 text-sm"
+                className="h-10 rounded-md border border-slate-300 bg-white px-2 text-sm"
               >
                 <option value="">全部段考</option>
-                <option value="1">第 1 次段考</option>
-                <option value="2">第 2 次段考</option>
-                <option value="3">第 3 次段考</option>
+                <option value="1">第 1 次</option>
+                <option value="2">第 2 次</option>
+                <option value="3">第 3 次</option>
               </select>
             </div>
 

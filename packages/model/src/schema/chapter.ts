@@ -50,11 +50,13 @@ export const ParagraphNodeSchema = z.object({
 });
 
 export const SectionHeadingNodeSchema = z.object({
-  type: z.literal('section'),
-  attrs: z.object({
-    level: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(2),
-    numbered: z.boolean().default(true),
-  }),
+  type: z.enum(['section', 'heading']),
+  attrs: z
+    .object({
+      level: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(2),
+      numbered: z.boolean().default(true),
+    })
+    .default({}),
   content: z.array(InlineNodeSchema).optional(),
 });
 

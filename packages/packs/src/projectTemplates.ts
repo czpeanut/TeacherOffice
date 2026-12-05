@@ -33,7 +33,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
         },
       },
       {
-        type: 'section',
+        type: 'heading',
         attrs: { level: 2, numbered: true },
         content: [{ type: 'text', text: '一、單一選擇題（每題 4 分，共 12 分）' }],
       },
@@ -130,7 +130,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
         ],
       },
       {
-        type: 'section',
+        type: 'heading',
         attrs: { level: 2, numbered: true },
         content: [{ type: 'text', text: '二、填充題（每格 4 分）' }],
       },
@@ -163,7 +163,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
         ],
       },
       {
-        type: 'section',
+        type: 'heading',
         attrs: { level: 2, numbered: true },
         content: [{ type: 'text', text: '三、素養題組與計算題' }],
       },
@@ -213,7 +213,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
     defaultScope: '第一章：乘法公式與多項式',
     buildChapterContent: (scope) => [
       {
-        type: 'section',
+        type: 'heading',
         attrs: { level: 1, numbered: true },
         content: [{ type: 'text', text: scope || '第一章：乘法公式與多項式' }],
       },
@@ -318,7 +318,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
     defaultScope: '第一課：論語選讀',
     buildChapterContent: (scope) => [
       {
-        type: 'section',
+        type: 'heading',
         attrs: { level: 1, numbered: true },
         content: [{ type: 'text', text: scope || '第一課：論語選讀' }],
       },
@@ -377,7 +377,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
     defaultScope: 'Unit 1: Reading & Cloze Practice',
     buildChapterContent: (scope) => [
       {
-        type: 'section',
+        type: 'heading',
         attrs: { level: 1, numbered: true },
         content: [{ type: 'text', text: scope || 'Unit 1: Reading & Grammar' }],
       },
@@ -448,7 +448,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
     defaultScope: '單元三：酸鹼中和與反應熱',
     buildChapterContent: (scope) => [
       {
-        type: 'section',
+        type: 'heading',
         attrs: { level: 1, numbered: true },
         content: [{ type: 'text', text: scope || '單元三：酸鹼中和反應' }],
       },

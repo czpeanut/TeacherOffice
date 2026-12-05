@@ -1,4 +1,5 @@
 import yaml from 'js-yaml';
+import oleqsIndex from './oleqsIndex.json' with { type: 'json' };
 
 export interface OleqsBankFileMeta {
   path: string;
@@ -50,8 +51,8 @@ export interface OleqsBankDocument {
 
 export function parseOleqsFilename(path: string): OleqsBankFileMeta {
   const filename = path.split('/').pop() ?? path;
-  // e.g. doc_111_台中_五權_數學_g8s1e1.yaml
-  const m = filename.match(/^doc_(\d+)_([^_]+)_([^_]+)_([^_]+)_g(\d+)s(\d+)e(\d+)\.yaml$/);
+  // e.g. doc_111_台中_五權_數學_g8s1e1.yaml or doc_113_高雄_鼎金_社會_地理_g7s1e1.yaml
+  const m = filename.match(/^doc_(\d+)_([^_]+)_([^_]+)_(.+)_g(\d+)s(\d+)e(\d+)\.yaml$/);
   if (m) {
     return {
       path,
@@ -79,6 +80,10 @@ export function parseOleqsFilename(path: string): OleqsBankFileMeta {
 }
 
 export async function listOleqsBankFiles(repo = 'czpeanut/OLE-QS'): Promise<OleqsBankFileMeta[]> {
+  if (repo === 'czpeanut/OLE-QS' && Array.isArray(oleqsIndex)) {
+    return (oleqsIndex as string[]).map((p) => parseOleqsFilename(p));
+  }
+
   const res = await fetch(`https://api.github.com/repos/${repo}/git/trees/HEAD?recursive=1`);
   if (!res.ok) {
     throw new Error(`無法讀取 GitHub 題庫 (${repo})：HTTP ${res.status}`);
