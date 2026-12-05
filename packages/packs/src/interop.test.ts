@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { generateSlidesFromChapter } from './interop.js';
 import { htmlToTipTapContent } from './docxImport.js';
+import { drawRandomQuestions, oleqsQuestionToTipTapNode } from './oleqsClient.js';
 
 describe('@lectern/packs', () => {
   it('generates presentation slides from a chapter doc', () => {
@@ -39,5 +40,21 @@ describe('@lectern/packs', () => {
     expect(blocks[0].type).toBe('heading');
     expect(blocks[1].type).toBe('paragraph');
     expect(blocks[2].type).toBe('table');
+  });
+
+  it('converts OLE-QS question with inline math and draws random questions', () => {
+    const node = oleqsQuestionToTipTapNode({
+      id: 'q1',
+      type: 'single',
+      stem: '計算 $1 + 1$ 的值？',
+      options: [
+        { label: 'A', content: '1' },
+        { label: 'B', content: '2' },
+      ],
+      answer: ['B'],
+    });
+    expect(node.type).toBe('exercise');
+    const drawn = drawRandomQuestions([1, 2, 3, 4, 5], 3);
+    expect(drawn).toHaveLength(3);
   });
 });

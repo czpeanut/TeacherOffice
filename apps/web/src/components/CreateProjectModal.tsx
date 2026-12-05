@@ -27,12 +27,12 @@ const PACKS = Object.keys(PACK_LABELS) as SubjectPack[];
 const LAYOUTS = Object.keys(LAYOUT_LABELS) as LayoutPreset[];
 
 export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectModalProps) {
-  const [selectedTpl, setSelectedTpl] = useState<ProjectTemplate>(PROJECT_TEMPLATES[1]); // default to Exam template or let user pick
-  const [name, setName] = useState(PROJECT_TEMPLATES[1].defaultScope);
-  const [scope, setScope] = useState(PROJECT_TEMPLATES[1].defaultScope);
-  const [subject, setSubject] = useState<Subject>(PROJECT_TEMPLATES[1].subject);
-  const [enabledPacks, setEnabledPacks] = useState<SubjectPack[]>(PROJECT_TEMPLATES[1].enabledPacks);
-  const [layout, setLayout] = useState<LayoutPreset>(PROJECT_TEMPLATES[1].layout);
+  const [selectedTpl, setSelectedTpl] = useState<ProjectTemplate>(PROJECT_TEMPLATES[0]);
+  const [name, setName] = useState(PROJECT_TEMPLATES[0].defaultScope);
+  const [scope, setScope] = useState(PROJECT_TEMPLATES[0].defaultScope);
+  const [subject, setSubject] = useState<Subject>(PROJECT_TEMPLATES[0].subject);
+  const [enabledPacks, setEnabledPacks] = useState<SubjectPack[]>(PROJECT_TEMPLATES[0].enabledPacks);
+  const [layout, setLayout] = useState<LayoutPreset>(PROJECT_TEMPLATES[0].layout);
   const [authorCredit, setAuthorCredit] = useState('');
   const [submitting, setSubmitting] = useState(false);
 

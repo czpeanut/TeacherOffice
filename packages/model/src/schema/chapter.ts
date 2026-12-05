@@ -115,7 +115,8 @@ export const ChoicesNodeSchema = z.object({
     items: z.array(
       z.object({
         id: z.string(),
-        content: z.array(InlineNodeSchema),
+        text: z.string().optional(),
+        content: z.array(InlineNodeSchema).optional(),
         isCorrect: z.boolean().optional(),
       }),
     ),

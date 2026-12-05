@@ -390,8 +390,17 @@ export const AnswerSpaceExtension = Node.create({
 // 5. Choices (選擇題選項)
 interface ChoiceItem {
   id: string;
-  text: string;
+  text?: string;
+  content?: Array<{ text?: string }>;
   isCorrect?: boolean;
+}
+
+function getChoiceText(item: ChoiceItem): string {
+  if (typeof item.text === 'string') return item.text;
+  if (Array.isArray(item.content)) {
+    return item.content.map((c) => c.text ?? '').join('');
+  }
+  return '';
 }
 
 function ChoicesView({ node, updateAttributes, deleteNode }: NodeViewProps) {
@@ -469,8 +478,8 @@ function ChoicesView({ node, updateAttributes, deleteNode }: NodeViewProps) {
             </button>
             <input
               type="text"
-              value={item.text}
-              onChange={(e) => updateItem(idx, { text: e.target.value })}
+              value={getChoiceText(item)}
+              onChange={(e) => updateItem(idx, { text: e.target.value, content: undefined })}
               className="flex-1 bg-transparent text-sm focus:outline-none"
             />
           </div>

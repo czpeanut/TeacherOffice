@@ -10,7 +10,6 @@ import {
   importWordFileToChapterDoc,
   QuestionBankStore,
   SUBJECT_PACK_SNIPPETS,
-  type BankItem,
 } from '@lectern/packs';
 import { Badge, Button, Card } from '@lectern/ui';
 import {
@@ -27,10 +26,10 @@ import {
   Presentation,
   Printer,
   Sparkles,
-  Trash2,
   X,
 } from 'lucide-react';
 import { LAYOUT_LABELS, PACK_LABELS, SUBJECT_LABELS } from '../labels.js';
+import { QuestionBankPanel } from './QuestionBankPanel.js';
 
 interface WorkspaceViewProps {
   project: ProjectMeta;
@@ -62,10 +61,8 @@ export function WorkspaceView({
   const [printEdition, setPrintEdition] = useState<PrintEdition>('student');
   const [printHtml, setPrintHtml] = useState('');
 
-  // Question Bank state
+  // Question Bank store (for saving blocks from editor)
   const bankStore = useMemo(() => new QuestionBankStore(), []);
-  const [bankItems, setBankItems] = useState<BankItem[]>([]);
-  const [bankQuery, setBankQuery] = useState('');
 
   const editorRef = useRef<Editor | null>(null);
   const docxInputRef = useRef<HTMLInputElement>(null);
@@ -97,20 +94,6 @@ export function WorkspaceView({
       cancelled = true;
     };
   }, [project.id, project.boards, storage]);
-
-  const refreshBank = useCallback(
-    async (q = bankQuery) => {
-      const items = await bankStore.listItems(q);
-      setBankItems(items);
-    },
-    [bankStore, bankQuery],
-  );
-
-  useEffect(() => {
-    if (activeTab === 'bank') {
-      refreshBank();
-    }
-  }, [activeTab, refreshBank]);
 
   const handleChapterChange = useCallback(
     async (docJson: Record<string, unknown>) => {
@@ -608,76 +591,21 @@ export function WorkspaceView({
         )}
 
         {activeTab === 'bank' && (
-          <Card className="p-5">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="text-base font-bold text-slate-900">個人本機題庫</h2>
-                <p className="text-xs text-slate-500">
-                  在教材編輯器點擊題目右上角「存題庫」，即可在此搜尋並一鍵插入新考卷。
-                </p>
-              </div>
-              <input
-                type="search"
-                value={bankQuery}
-                onChange={(e) => {
-                  setBankQuery(e.target.value);
-                  refreshBank(e.target.value);
-                }}
-                placeholder="搜尋題目關鍵字或標籤…"
-                className="w-64 rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-indigo-500 focus:outline-none"
-              />
-            </div>
-
-            {bankItems.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-200 p-10 text-center text-sm text-slate-400">
-                題庫尚無題目
-              </div>
-            ) : (
-              <div className="space-y-2.5">
-                {bankItems.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-center justify-between rounded-xl border border-slate-200 p-3.5"
-                  >
-                    <div>
-                      <div className="text-sm font-semibold text-slate-800">{item.title}</div>
-                      <div className="mt-1 flex gap-1.5">
-                        {item.tags.map((t) => (
-                          <Badge key={t} tone="slate">
-                            {t}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Button
-                        size="sm"
-                        onClick={() => {
-                          if (editorRef.current) {
-                            editorRef.current.chain().focus().insertContent(item.nodeJson).run();
-                            setActiveTab('editor');
-                          }
-                        }}
-                      >
-                        插入講義
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={async () => {
-                          await bankStore.deleteItem(item.id);
-                          refreshBank();
-                        }}
-                        className="text-rose-600"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </Card>
+          <QuestionBankPanel
+            onInsertNodesToEditor={async (nodes) => {
+              if (!chapter) return;
+              const nextChapter: ChapterDoc = {
+                ...chapter,
+                content: [
+                  ...chapter.content,
+                  ...(nodes as ChapterDoc['content']),
+                ],
+              };
+              await storage.saveChapter(project.id, nextChapter);
+              setChapter(nextChapter);
+              setActiveTab('editor');
+            }}
+          />
         )}
       </main>
 
