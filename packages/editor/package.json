@@ -37,7 +37,9 @@
     "@tiptap/pm": "^2.11.5",
     "@tiptap/react": "^2.11.5",
     "@tiptap/starter-kit": "^2.11.5",
-    "lucide-react": "^0.483.0"
+    "katex": "^0.16.21",
+    "lucide-react": "^0.483.0",
+    "mathlive": "^0.105.0"
   },
   "peerDependencies": {
     "react": "^18.3.1",
