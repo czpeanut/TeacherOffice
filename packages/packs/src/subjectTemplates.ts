@@ -10,6 +10,91 @@ export interface PackSnippet {
 
 export const SUBJECT_PACK_SNIPPETS: PackSnippet[] = [
   {
+    id: 'math-example',
+    pack: 'math',
+    label: '數學例題＋詳解',
+    desc: '插入含公式與教師詳解的例題區塊',
+    node: {
+      type: 'example',
+      attrs: { title: '例題演練' },
+      content: [
+        {
+          type: 'paragraph',
+          content: [
+            { type: 'text', text: '計算 ' },
+            { type: 'mathInline', attrs: { latex: '(a+b)^2 - (a-b)^2' } },
+            { type: 'text', text: ' 的值。' },
+          ],
+        },
+        {
+          type: 'solution',
+          attrs: { teacherOnly: true, shortAnswer: '4ab' },
+          content: [
+            {
+              type: 'paragraph',
+              content: [{ type: 'mathInline', attrs: { latex: '= (a^2+2ab+b^2) - (a^2-2ab+b^2) = 4ab' } }],
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'math-exercise-choices',
+    pack: 'math',
+    label: '數學單選題',
+    desc: '插入含四選一選項與配分的考題',
+    node: {
+      type: 'exercise',
+      attrs: { points: 4 },
+      content: [
+        {
+          type: 'paragraph',
+          content: [
+            { type: 'text', text: '若 ' },
+            { type: 'mathInline', attrs: { latex: 'x = \\sqrt{3} + 1' } },
+            { type: 'text', text: '，則 ' },
+            { type: 'mathInline', attrs: { latex: 'x^2 - 2x + 1' } },
+            { type: 'text', text: ' 之值為何？' },
+          ],
+        },
+        {
+          type: 'choices',
+          attrs: {
+            columns: 4,
+            items: [
+              { id: 'a', text: '1', isCorrect: false },
+              { id: 'b', text: '2', isCorrect: false },
+              { id: 'c', text: '3', isCorrect: true },
+              { id: 'd', text: '4', isCorrect: false },
+            ],
+          },
+        },
+      ],
+    },
+  },
+  {
+    id: 'math-formula-box',
+    pack: 'math',
+    label: '核心公式重點框',
+    desc: '插入一元二次方程式公式解整理框',
+    node: {
+      type: 'callout',
+      attrs: { variant: 'formula', title: '核心公式' },
+      content: [
+        {
+          type: 'paragraph',
+          content: [
+            { type: 'text', text: '若 ' },
+            { type: 'mathInline', attrs: { latex: 'ax^2+bx+c=0' } },
+            { type: 'text', text: '，則 ' },
+            { type: 'mathInline', attrs: { latex: 'x = \\dfrac{-b \\pm \\sqrt{b^2-4ac}}{2a}' } },
+          ],
+        },
+      ],
+    },
+  },
+  {
     id: 'chinese-classical',
     pack: 'chinese',
     label: '古文原文與注釋框',
@@ -18,8 +103,8 @@ export const SUBJECT_PACK_SNIPPETS: PackSnippet[] = [
       type: 'callout',
       attrs: { variant: 'classical-note', title: '原文與注釋對照' },
       content: [
-        { type: 'paragraph', content: [{ type: 'text', text: '【原文】請輸入古文段落…' }] },
-        { type: 'paragraph', content: [{ type: 'text', text: '【注釋】重點字詞解釋…' }] },
+        { type: 'paragraph', content: [{ type: 'text', text: '【原文】子曰：「學而時習之，不亦說乎？」' }] },
+        { type: 'paragraph', content: [{ type: 'text', text: '【注釋】說：音 ㄩㄝˋ，通「悅」，喜悅。' }] },
       ],
     },
   },

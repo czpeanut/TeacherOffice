@@ -84,6 +84,7 @@ export interface HandoutEditorProps {
   onImportWordClick?: () => void;
   onPrintClick?: () => void;
   onEditorReady?: (editor: Editor) => void;
+  leftSidebar?: ReactNode;
 }
 
 type RibbonTab = 'home' | 'insert' | 'layout' | 'view';
@@ -284,8 +285,10 @@ export function HandoutEditor({
   onImportWordClick,
   onPrintClick,
   onEditorReady,
+  leftSidebar,
 }: HandoutEditorProps) {
   const [ribbonTab, setRibbonTab] = useState<RibbonTab>('home');
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [zoom, setZoom] = useState(100);
   const [marginPreset, setMarginPreset] = useState<MarginPreset>('normal');
   const [paperSize, setPaperSize] = useState<PaperSize>('A4');
@@ -1102,66 +1105,74 @@ export function HandoutEditor({
           </div>
         )}
 
-        {/* Word-style Horizontal Ruler */}
-        {showRuler && (
-          <div className="hidden sm:flex justify-center border-b border-slate-300 bg-slate-100 py-1 overflow-x-auto">
-            <div
-              className="relative h-5 border border-slate-300 bg-white flex items-center text-[10px] text-slate-500 select-none"
-              style={{ width: `${Math.round((paperWidthPx * zoom) / 100)}px` }}
-            >
-              {/* Left & Right Margin Shading */}
-              <div
-                className="absolute inset-y-0 left-0 bg-slate-200/80 border-r border-slate-400"
-                style={{ width: `${Math.round((marginCfg.px * zoom) / 100)}px` }}
-              />
-              <div
-                className="absolute inset-y-0 right-0 bg-slate-200/80 border-l border-slate-400"
-                style={{ width: `${Math.round((marginCfg.px * zoom) / 100)}px` }}
-              />
-              {/* CM Ticks */}
-              <div className="relative z-10 flex w-full justify-between px-2">
-                {Array.from({ length: Math.floor(paperDims.cmW) + 1 }).map((_, cm) => (
-                  <span key={cm} className="font-mono">
-                    {cm}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
+        {/* Main Workspace: Collapsible Left Sidebar + Centered Paper Desk */}
+        <div className="flex flex-1 min-h-0 overflow-hidden">
+          {leftSidebar && sidebarOpen && (
+            <aside className="w-64 shrink-0 overflow-y-auto border-r border-slate-300 bg-white p-3 space-y-4">
+              {leftSidebar}
+            </aside>
+          )}
 
-        {/* Word-style Paper Desk */}
-        <div className="overflow-auto bg-slate-200 p-4 sm:p-8">
-          <div
-            className="relative mx-auto origin-top border border-slate-300 bg-white transition-all"
-            style={{
-              width: `${paperWidthPx}px`,
-              minHeight: `${paperMinHeightPx}px`,
-              padding: `${marginCfg.px}px`,
-              transform: `scale(${zoom / 100})`,
-            }}
-          >
-            {/* Subtle Word-style Margin Crop Marks */}
-            <div
-              className="pointer-events-none absolute border-b border-r border-slate-300"
-              style={{ top: marginCfg.px - 10, left: marginCfg.px - 10, width: 10, height: 10 }}
-            />
-            <div
-              className="pointer-events-none absolute border-b border-l border-slate-300"
-              style={{ top: marginCfg.px - 10, right: marginCfg.px - 10, width: 10, height: 10 }}
-            />
-
-            {pageHeaderText && (
-              <div className="mb-4 border-b border-slate-200 pb-1 text-right text-xs text-slate-400 select-none">
-                {pageHeaderText}
+          <div className="flex flex-1 flex-col min-w-0 overflow-hidden bg-slate-200">
+            {/* Word-style Horizontal Ruler */}
+            {showRuler && (
+              <div className="hidden sm:flex justify-center border-b border-slate-300 bg-slate-100 py-1 overflow-x-auto">
+                <div
+                  className="relative h-5 border border-slate-300 bg-white flex items-center text-[10px] text-slate-500 select-none"
+                  style={{ width: `${Math.round((paperWidthPx * zoom) / 100)}px` }}
+                >
+                  <div
+                    className="absolute inset-y-0 left-0 bg-slate-200/80 border-r border-slate-400"
+                    style={{ width: `${Math.round((marginCfg.px * zoom) / 100)}px` }}
+                  />
+                  <div
+                    className="absolute inset-y-0 right-0 bg-slate-200/80 border-l border-slate-400"
+                    style={{ width: `${Math.round((marginCfg.px * zoom) / 100)}px` }}
+                  />
+                  <div className="relative z-10 flex w-full justify-between px-2">
+                    {Array.from({ length: Math.floor(paperDims.cmW) + 1 }).map((_, cm) => (
+                      <span key={cm} className="font-mono">
+                        {cm}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             )}
 
-            <div className={twoColumns ? 'columns-2 gap-8 [column-rule:1px_solid_#e2e8f0]' : ''}>
-              <EditorContent
-                editor={editor}
-                className="prose prose-slate max-w-none focus:outline-none [&_.ProseMirror]:min-h-[780px] [&_.ProseMirror]:outline-none [&_.ProseMirror_table]:border-collapse [&_.ProseMirror_table]:w-full [&_.ProseMirror_td]:border [&_.ProseMirror_td]:border-slate-400 [&_.ProseMirror_td]:p-2 [&_.ProseMirror_th]:border [&_.ProseMirror_th]:border-slate-400 [&_.ProseMirror_th]:bg-slate-100 [&_.ProseMirror_th]:p-2 [&_.ProseMirror_img]:max-w-full [&_.ProseMirror_img]:rounded"
-              />
+            {/* Word-style Centered Paper Desk */}
+            <div className="flex-1 overflow-auto p-4 sm:p-8 flex justify-center items-start">
+              <div
+                className="relative origin-top border border-slate-300 bg-white transition-all shrink-0"
+                style={{
+                  width: `${paperWidthPx}px`,
+                  minHeight: `${paperMinHeightPx}px`,
+                  padding: `${marginCfg.px}px`,
+                  transform: `scale(${zoom / 100})`,
+                }}
+              >
+                <div
+                  className="pointer-events-none absolute border-b border-r border-slate-300"
+                  style={{ top: marginCfg.px - 10, left: marginCfg.px - 10, width: 10, height: 10 }}
+                />
+                <div
+                  className="pointer-events-none absolute border-b border-l border-slate-300"
+                  style={{ top: marginCfg.px - 10, right: marginCfg.px - 10, width: 10, height: 10 }}
+                />
+
+                {pageHeaderText && (
+                  <div className="mb-4 border-b border-slate-200 pb-1 text-right text-xs text-slate-400 select-none">
+                    {pageHeaderText}
+                  </div>
+                )}
+
+                <div className={twoColumns ? 'columns-2 gap-8 [column-rule:1px_solid_#e2e8f0]' : ''}>
+                  <EditorContent
+                    editor={editor}
+                    className="prose prose-slate max-w-none focus:outline-none [&_.ProseMirror]:min-h-[780px] [&_.ProseMirror]:outline-none [&_.ProseMirror_table]:border-collapse [&_.ProseMirror_table]:w-full [&_.ProseMirror_td]:border [&_.ProseMirror_td]:border-slate-400 [&_.ProseMirror_td]:p-2 [&_.ProseMirror_th]:border [&_.ProseMirror_th]:border-slate-400 [&_.ProseMirror_th]:bg-slate-100 [&_.ProseMirror_th]:p-2 [&_.ProseMirror_img]:max-w-full [&_.ProseMirror_img]:rounded"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1169,6 +1180,15 @@ export function HandoutEditor({
         {/* Word-style Bottom Status Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-300 bg-slate-100 px-4 py-1.5 text-xs text-slate-700">
           <div className="flex flex-wrap items-center gap-4">
+            {leftSidebar && (
+              <button
+                type="button"
+                onClick={() => setSidebarOpen((v) => !v)}
+                className="rounded border border-slate-300 bg-white px-2 py-0.5 font-medium hover:bg-slate-50 cursor-pointer"
+              >
+                {sidebarOpen ? '隱藏左側欄' : '顯示左側欄'}
+              </button>
+            )}
             <span>字數：{wordCount} 字</span>
             <span>
               紙張：{paperSize} {orientation === 'portrait' ? '直向' : '橫向'} · 邊界：

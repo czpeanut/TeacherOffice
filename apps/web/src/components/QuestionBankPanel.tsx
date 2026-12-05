@@ -57,6 +57,15 @@ export function QuestionBankPanel({ onInsertNodesToEditor }: QuestionBankPanelPr
     try {
       const list = await listOleqsBankFiles(repo.trim());
       setFiles(list);
+      if (list.length > 0) {
+        setLoadingQuestions(true);
+        try {
+          const doc = await fetchOleqsBankDocument(repo.trim(), list[0].path);
+          setLoadedQuestions(doc.questions);
+        } finally {
+          setLoadingQuestions(false);
+        }
+      }
     } catch (err) {
       setGithubError(err instanceof Error ? err.message : '讀取 GitHub 題庫失敗');
     } finally {

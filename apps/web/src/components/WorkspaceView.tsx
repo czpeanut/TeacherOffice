@@ -8,6 +8,7 @@ import {
   extractPlainText,
   generateSlidesFromChapter,
   importWordFileToChapterDoc,
+  PROJECT_TEMPLATES,
   QuestionBankStore,
   SUBJECT_PACK_SNIPPETS,
 } from '@lectern/packs';
@@ -28,7 +29,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { LAYOUT_LABELS, PACK_LABELS, SUBJECT_LABELS } from '../labels.js';
+import { SUBJECT_LABELS } from '../labels.js';
 import { QuestionBankPanel } from './QuestionBankPanel.js';
 
 interface WorkspaceViewProps {
@@ -339,273 +340,325 @@ export function WorkspaceView({
     setPrintOpen(true);
   };
 
-  const activePackSnippets = useMemo(
-    () =>
+  const activePackSnippets = useMemo(() => {
+    const matched =
       project.enabledPacks.length > 0
         ? SUBJECT_PACK_SNIPPETS.filter((s) => project.enabledPacks.includes(s.pack))
-        : SUBJECT_PACK_SNIPPETS,
-    [project.enabledPacks],
+        : SUBJECT_PACK_SNIPPETS;
+    return matched.length > 0 ? matched : SUBJECT_PACK_SNIPPETS;
+  }, [project.enabledPacks]);
+
+  const handleApplyTemplate = async (templateId: string) => {
+    if (!chapter) return;
+    const tpl = PROJECT_TEMPLATES.find((t) => t.id === templateId);
+    if (!tpl) return;
+    const nextContent = tpl.buildChapterContent(chapter.title);
+    const nextChapter: ChapterDoc = {
+      ...chapter,
+      content: nextContent,
+    };
+    await storage.saveChapter(project.id, nextChapter);
+    setChapter(nextChapter);
+    if (editorRef.current) {
+      editorRef.current.commands.setContent({ type: 'doc', content: nextContent }, false);
+    }
+  };
+
+  const editorLeftSidebar = (
+    <>
+      <div>
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-xs font-bold uppercase tracking-wide text-slate-500">
+            章節目錄 ({project.chapters.length})
+          </h2>
+          <div className="flex items-center gap-1.5">
+            <input
+              ref={docxInputRef}
+              type="file"
+              accept=".docx,.doc"
+              onChange={handleImportDocx}
+              className="hidden"
+            />
+            <button
+              type="button"
+              onClick={() => docxInputRef.current?.click()}
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer"
+              title="匯入 Word (.docx / .doc)"
+            >
+              <FileUp className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={handleAddChapter}
+              className="flex h-8 w-8 items-center justify-center rounded-md bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer"
+              title="新增章節"
+            >
+              <Plus className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        <div className="space-y-1">
+          {project.chapters.map((ch, idx) => (
+            <div
+              key={ch.id}
+              onClick={() => setActiveChapterId(ch.id)}
+              onDoubleClick={() => handleRenameChapter(ch.id)}
+              className={`group flex items-center justify-between rounded-md px-3 py-2 text-sm cursor-pointer ${
+                ch.id === activeChapterId
+                  ? 'bg-indigo-50 font-semibold text-indigo-800 border border-indigo-200'
+                  : 'text-slate-700 hover:bg-slate-100 border border-transparent'
+              }`}
+            >
+              <span className="truncate">{ch.title}</span>
+              <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleMoveChapter(idx, -1);
+                  }}
+                  className="rounded p-1 hover:bg-white cursor-pointer"
+                >
+                  <ArrowUp className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleMoveChapter(idx, 1);
+                  }}
+                  className="rounded p-1 hover:bg-white cursor-pointer"
+                >
+                  <ArrowDown className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {project.chapters.length > 1 && (
+          <button
+            type="button"
+            onClick={handleMergeWithNext}
+            className="mt-2 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+          >
+            <Merge className="h-3.5 w-3.5" /> 與下一章合併
+          </button>
+        )}
+      </div>
+
+      <div className="border-t border-slate-200 pt-3">
+        <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+          載入範例範本
+        </h2>
+        <select
+          defaultValue=""
+          onChange={(e) => {
+            if (e.target.value) {
+              handleApplyTemplate(e.target.value);
+              e.target.value = '';
+            }
+          }}
+          className="h-9 w-full rounded-md border border-slate-300 bg-white px-2.5 text-sm text-slate-800"
+        >
+          <option value="" disabled>
+            選擇套用真實範例…
+          </option>
+          {PROJECT_TEMPLATES.filter((t) => t.id !== 'blank').map((tpl) => (
+            <option key={tpl.id} value={tpl.id}>
+              {tpl.name}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="border-t border-slate-200 pt-3">
+        <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+          學科積木快捷
+        </h2>
+        <div className="space-y-1.5">
+          {activePackSnippets.map((snip) => (
+            <button
+              key={snip.id}
+              type="button"
+              onClick={() => editorRef.current?.chain().focus().insertContent(snip.node).run()}
+              className="w-full rounded-md border border-slate-300 bg-white p-2.5 text-left hover:border-indigo-500 hover:bg-indigo-50 cursor-pointer"
+            >
+              <div className="text-sm font-semibold text-slate-800">{snip.label}</div>
+              <div className="text-xs text-slate-500">{snip.desc}</div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </>
   );
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      {/* Top Bar */}
-      <header className="border-b border-slate-200 bg-white px-4 py-2.5 sm:px-6">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" size="sm" onClick={onBack}>
-              <ArrowLeft className="h-4 w-4" />
-              專案列表
-            </Button>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base font-bold text-slate-900">{project.name}</h1>
-                <Badge tone="indigo">{SUBJECT_LABELS[project.subject]}</Badge>
-                <Badge tone="slate">{LAYOUT_LABELS[project.layout]}</Badge>
-                <span className="text-xs text-slate-400">
-                  {saveStatus === 'saving' ? '儲存中…' : '已自動儲存'}
-                </span>
-              </div>
-              {project.enabledPacks.length > 0 && (
-                <p className="text-[11px] text-slate-500">
-                  已啟用積木包：{project.enabledPacks.map((p) => PACK_LABELS[p].name).join('、')}
-                </p>
-              )}
-            </div>
+    <div className="flex min-h-screen flex-col bg-slate-100">
+      {/* Full-width Flat App Title Bar */}
+      <header className="flex flex-wrap items-center justify-between gap-3 bg-slate-900 px-4 py-2 text-white">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-slate-800 px-3 text-sm font-medium text-slate-100 hover:bg-slate-700 cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            專案列表
+          </button>
+          <div className="flex items-center gap-2">
+            <h1 className="text-base font-bold text-white">{project.name}</h1>
+            <Badge tone="indigo">{SUBJECT_LABELS[project.subject]}</Badge>
+            <span className="text-xs text-slate-400">
+              {saveStatus === 'saving' ? '儲存中…' : '已儲存'}
+            </span>
           </div>
+        </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex rounded-md border border-slate-300 bg-slate-100 p-1">
-              <button
-                type="button"
-                onClick={() => setActiveTab('editor')}
-                className={`flex h-9 items-center gap-1.5 rounded px-3.5 text-sm font-medium cursor-pointer ${
-                  activeTab === 'editor' ? 'bg-white text-indigo-700 border border-slate-200' : 'text-slate-700'
-                }`}
-              >
-                <BookOpen className="h-4 w-4" /> 教材編輯器
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('board')}
-                className={`flex h-9 items-center gap-1.5 rounded px-3.5 text-sm font-medium cursor-pointer ${
-                  activeTab === 'board' ? 'bg-white text-indigo-700 border border-slate-200' : 'text-slate-700'
-                }`}
-              >
-                <Presentation className="h-4 w-4" /> 白板與簡報
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('solid')}
-                className={`flex h-9 items-center gap-1.5 rounded px-3.5 text-sm font-medium cursor-pointer ${
-                  activeTab === 'solid' ? 'bg-white text-indigo-700 border border-slate-200' : 'text-slate-700'
-                }`}
-              >
-                <Box className="h-4 w-4" /> 3D 立體
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('bank')}
-                className={`flex h-9 items-center gap-1.5 rounded px-3.5 text-sm font-medium cursor-pointer ${
-                  activeTab === 'bank' ? 'bg-white text-indigo-700 border border-slate-200' : 'text-slate-700'
-                }`}
-              >
-                <Bookmark className="h-4 w-4" /> 個人題庫
-              </button>
-            </div>
+        {/* 4 Main Mode Tabs */}
+        <div className="flex flex-wrap items-center gap-1 rounded-md bg-slate-800 p-1">
+          <button
+            type="button"
+            onClick={() => setActiveTab('editor')}
+            className={`flex h-9 items-center gap-1.5 rounded px-4 text-sm font-semibold cursor-pointer ${
+              activeTab === 'editor' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <BookOpen className="h-4 w-4" /> 教材編輯
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('board')}
+            className={`flex h-9 items-center gap-1.5 rounded px-4 text-sm font-semibold cursor-pointer ${
+              activeTab === 'board' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <Presentation className="h-4 w-4" /> 白板簡報
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('solid')}
+            className={`flex h-9 items-center gap-1.5 rounded px-4 text-sm font-semibold cursor-pointer ${
+              activeTab === 'solid' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <Box className="h-4 w-4" /> 3D 立體
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('bank')}
+            className={`flex h-9 items-center gap-1.5 rounded px-4 text-sm font-semibold cursor-pointer ${
+              activeTab === 'bank' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <Bookmark className="h-4 w-4" /> 題庫抽題 (OLE-QS)
+          </button>
+        </div>
 
-            <Button variant="secondary" size="sm" onClick={handleGenerateSlides}>
-              <Sparkles className="h-4 w-4 text-indigo-600" />
-              一鍵轉簡報
-            </Button>
-            <Button variant="secondary" size="sm" onClick={() => openPrintPreview('student')}>
-              <Printer className="h-4 w-4" />
-              列印／PDF
-            </Button>
-            <Button variant="secondary" size="sm" onClick={() => onExportZip(project)}>
-              <Download className="h-4 w-4" />
-              匯出 .lectern
-            </Button>
-          </div>
+        {/* Right Actions */}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleGenerateSlides}
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-slate-800 px-3 text-sm font-medium text-slate-100 hover:bg-slate-700 cursor-pointer"
+          >
+            <Sparkles className="h-4 w-4 text-amber-400" />
+            一鍵轉簡報
+          </button>
+          <button
+            type="button"
+            onClick={() => openPrintPreview('student')}
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-slate-800 px-3 text-sm font-medium text-slate-100 hover:bg-slate-700 cursor-pointer"
+          >
+            <Printer className="h-4 w-4" />
+            列印／PDF
+          </button>
+          <button
+            type="button"
+            onClick={() => onExportZip(project)}
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-slate-800 px-3 text-sm font-medium text-slate-100 hover:bg-slate-700 cursor-pointer"
+          >
+            <Download className="h-4 w-4" />
+            匯出 .lectern
+          </button>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-7xl p-4 sm:p-6">
-        {activeTab === 'editor' && (
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            {/* Chapter Tree + Subject Pack Snippets Sidebar */}
-            <aside className="space-y-4 lg:col-span-3">
-              <Card className="p-3.5">
-                <div className="mb-2.5 flex items-center justify-between">
-                  <h2 className="text-xs font-bold uppercase tracking-wide text-slate-500">
-                    章節目錄 ({project.chapters.length})
-                  </h2>
-                  <div className="flex items-center gap-1.5">
-                    <input
-                      ref={docxInputRef}
-                      type="file"
-                      accept=".docx,.doc"
-                      onChange={handleImportDocx}
-                      className="hidden"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => docxInputRef.current?.click()}
-                      className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer"
-                      title="匯入 Word (.docx / .doc)"
-                    >
-                      <FileUp className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleAddChapter}
-                      className="flex h-8 w-8 items-center justify-center rounded-md bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer"
-                      title="新增章節"
-                    >
-                      <Plus className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
+      <main className="flex flex-1 flex-col min-h-0">
+        {activeTab === 'editor' &&
+          (chapter ? (
+            <HandoutEditor
+              chapterId={chapter.id}
+              initialContent={{ type: 'doc', content: chapter.content }}
+              edition={edition}
+              onEditionChange={setEdition}
+              choiceStyle={project.choiceStyle}
+              onChange={handleChapterChange}
+              onSplitChapter={handleSplitChapter}
+              onSendToBoard={handleSendBlockToBoard}
+              onSaveToBank={handleSaveToBank}
+              onImportWordClick={() => docxInputRef.current?.click()}
+              onPrintClick={() => openPrintPreview('student')}
+              onEditorReady={(ed) => {
+                editorRef.current = ed;
+              }}
+              leftSidebar={editorLeftSidebar}
+            />
+          ) : (
+            <div className="p-8 text-center text-sm text-slate-500">載入章節中…</div>
+          ))}
 
-                <div className="space-y-1.5">
-                  {project.chapters.map((ch, idx) => (
-                    <div
-                      key={ch.id}
-                      onClick={() => setActiveChapterId(ch.id)}
-                      onDoubleClick={() => handleRenameChapter(ch.id)}
-                      className={`group flex items-center justify-between rounded-md px-3 py-2.5 text-sm cursor-pointer ${
-                        ch.id === activeChapterId
-                          ? 'bg-indigo-50 font-semibold text-indigo-800 border border-indigo-200'
-                          : 'text-slate-700 hover:bg-slate-100 border border-transparent'
-                      }`}
-                    >
-                      <span className="truncate">{ch.title}</span>
-                      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleMoveChapter(idx, -1);
-                          }}
-                          className="rounded p-1 hover:bg-white cursor-pointer"
-                        >
-                          <ArrowUp className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleMoveChapter(idx, 1);
-                          }}
-                          className="rounded p-1 hover:bg-white cursor-pointer"
-                        >
-                          <ArrowDown className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {project.chapters.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={handleMergeWithNext}
-                    className="mt-3 inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
-                  >
-                    <Merge className="h-3.5 w-3.5" /> 與下一章合併
-                  </button>
-                )}
-              </Card>
-
-              <Card className="p-4">
-                <h2 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-slate-500">
-                  學科積木快捷
-                </h2>
-                <div className="space-y-2">
-                  {activePackSnippets.map((snip) => (
-                    <button
-                      key={snip.id}
-                      type="button"
-                      onClick={() => editorRef.current?.chain().focus().insertContent(snip.node).run()}
-                      className="w-full rounded-md border border-slate-300 bg-white p-2.5 text-left hover:border-indigo-500 hover:bg-indigo-50 cursor-pointer"
-                    >
-                      <div className="text-sm font-semibold text-slate-800">{snip.label}</div>
-                      <div className="text-xs text-slate-500">{snip.desc}</div>
-                    </button>
-                  ))}
-                </div>
-              </Card>
-            </aside>
-
-            {/* TipTap Handout Editor */}
-            <section className="lg:col-span-9">
-              {chapter ? (
-                <HandoutEditor
-                  chapterId={chapter.id}
-                  initialContent={{ type: 'doc', content: chapter.content }}
-                  edition={edition}
-                  onEditionChange={setEdition}
-                  choiceStyle={project.choiceStyle}
-                  onChange={handleChapterChange}
-                  onSplitChapter={handleSplitChapter}
-                  onSendToBoard={handleSendBlockToBoard}
-                  onSaveToBank={handleSaveToBank}
-                  onImportWordClick={() => docxInputRef.current?.click()}
-                  onPrintClick={() => openPrintPreview('student')}
-                  onEditorReady={(ed) => {
-                    editorRef.current = ed;
-                  }}
-                />
-              ) : (
-                <Card className="p-8 text-center text-sm text-slate-400">載入章節中…</Card>
-              )}
-            </section>
+        {activeTab === 'board' && (
+          <div className="p-4">
+            {board ? (
+              <BoardWorkspace
+                board={board}
+                onChange={handleBoardChange}
+                onExportNotesHtml={(b) => {
+                  const html = `<!doctype html><html><head><meta charset="utf-8"><title>${b.title}</title></head><body><h1>${b.title}</h1>${b.pages
+                    .map(
+                      (p, i) =>
+                        `<section style="border:1px solid #cbd5e1;padding:12px;margin:12px 0;"><h3>第 ${
+                          i + 1
+                        } 頁</h3><p>${p.notes || '（無備忘錄）'}</p></section>`,
+                    )
+                    .join('')}</body></html>`;
+                  setPrintHtml(html);
+                  setPrintOpen(true);
+                }}
+              />
+            ) : (
+              <Card className="p-8 text-center text-sm text-slate-400">載入白板中…</Card>
+            )}
           </div>
         )}
 
-        {activeTab === 'board' &&
-          (board ? (
-            <BoardWorkspace
-              board={board}
-              onChange={handleBoardChange}
-              onExportNotesHtml={(b) => {
-                const html = `<!doctype html><html><head><meta charset="utf-8"><title>${b.title}</title></head><body><h1>${b.title}</h1>${b.pages
-                  .map(
-                    (p, i) =>
-                      `<section style="border:1px solid #cbd5e1;padding:12px;margin:12px 0;"><h3>第 ${
-                        i + 1
-                      } 頁</h3><p>${p.notes || '（無備忘錄）'}</p></section>`,
-                  )
-                  .join('')}</body></html>`;
-                setPrintHtml(html);
-                setPrintOpen(true);
-              }}
-            />
-          ) : (
-            <Card className="p-8 text-center text-sm text-slate-400">載入白板中…</Card>
-          ))}
-
         {activeTab === 'solid' && (
-          <SolidStudio onInsertSvgToHandout={handleInsertSolidSvg} />
+          <div className="mx-auto w-full max-w-6xl p-4 sm:p-6">
+            <SolidStudio onInsertSvgToHandout={handleInsertSolidSvg} />
+          </div>
         )}
 
         {activeTab === 'bank' && (
-          <QuestionBankPanel
-            onInsertNodesToEditor={async (nodes) => {
-              if (!chapter) return;
-              const nextChapter: ChapterDoc = {
-                ...chapter,
-                content: [
-                  ...chapter.content,
-                  ...(nodes as ChapterDoc['content']),
-                ],
-              };
-              await storage.saveChapter(project.id, nextChapter);
-              setChapter(nextChapter);
-              setActiveTab('editor');
-            }}
-          />
+          <div className="mx-auto w-full max-w-7xl p-4 sm:p-6">
+            <QuestionBankPanel
+              onInsertNodesToEditor={async (nodes) => {
+                if (!chapter) return;
+                const nextChapter: ChapterDoc = {
+                  ...chapter,
+                  content: [
+                    ...chapter.content,
+                    ...(nodes as ChapterDoc['content']),
+                  ],
+                };
+                await storage.saveChapter(project.id, nextChapter);
+                setChapter(nextChapter);
+                setActiveTab('editor');
+              }}
+            />
+          </div>
         )}
       </main>
 
