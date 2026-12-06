@@ -341,11 +341,14 @@ export function WorkspaceView({
   };
 
   const activePackSnippets = useMemo(() => {
-    const matched =
+    const common = SUBJECT_PACK_SNIPPETS.filter((s) => s.pack === 'common');
+    const subjectSpecific =
       project.enabledPacks.length > 0
-        ? SUBJECT_PACK_SNIPPETS.filter((s) => project.enabledPacks.includes(s.pack))
-        : SUBJECT_PACK_SNIPPETS;
-    return matched.length > 0 ? matched : SUBJECT_PACK_SNIPPETS;
+        ? SUBJECT_PACK_SNIPPETS.filter(
+            (s) => s.pack !== 'common' && project.enabledPacks.includes(s.pack),
+          )
+        : SUBJECT_PACK_SNIPPETS.filter((s) => s.pack !== 'common');
+    return [...common, ...(subjectSpecific.length > 0 ? subjectSpecific : SUBJECT_PACK_SNIPPETS.filter((s) => s.pack !== 'common'))];
   }, [project.enabledPacks]);
 
   const handleApplyTemplate = async (templateId: string) => {

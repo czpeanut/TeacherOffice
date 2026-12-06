@@ -2,13 +2,99 @@ import type { SubjectPack } from '@lectern/model';
 
 export interface PackSnippet {
   id: string;
-  pack: SubjectPack;
+  pack: SubjectPack | 'common';
   label: string;
   desc: string;
   node: Record<string, unknown>;
 }
 
 export const SUBJECT_PACK_SNIPPETS: PackSnippet[] = [
+  {
+    id: 'common-title-bar',
+    pack: 'common',
+    label: '標題列（講義單元標頭）',
+    desc: '單元徽章＋主標題＋年級教師資訊，黑白印刷高對比',
+    node: {
+      type: 'titleBar',
+      attrs: {
+        unitLabel: '單元 1',
+        title: '乘法公式與多項式',
+        subtitle: '8年級數學｜教師講義',
+      },
+    },
+  },
+  {
+    id: 'common-subtitle-bar',
+    pack: 'common',
+    label: '副標列（段落分隔標頭）',
+    desc: '段次標籤＋副標題＋備註欄，黑白印刷清楚分區',
+    node: {
+      type: 'subtitleBar',
+      attrs: {
+        tag: '壹',
+        title: '核心觀念整理',
+        note: '重點必考',
+      },
+    },
+  },
+  {
+    id: 'common-concept-box',
+    pack: 'common',
+    label: '觀念框（重點觀念整理）',
+    desc: '純白底黑框高對比觀念框，含標題與條列範例',
+    node: {
+      type: 'callout',
+      attrs: { variant: 'concept', title: '核心觀念：和與差的平方公式' },
+      content: [
+        {
+          type: 'paragraph',
+          content: [
+            { type: 'text', text: '1. 和的平方：' },
+            { type: 'mathInline', attrs: { latex: '(a + b)^2 = a^2 + 2ab + b^2' } },
+          ],
+        },
+        {
+          type: 'paragraph',
+          content: [
+            { type: 'text', text: '2. 差的平方：' },
+            { type: 'mathInline', attrs: { latex: '(a - b)^2 = a^2 - 2ab + b^2' } },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'common-example-area',
+    pack: 'common',
+    label: '例題區（題幹＋作答＋詳解）',
+    desc: '含題目標題、範例算式與教師版詳解的完整例題區',
+    node: {
+      type: 'example',
+      attrs: { title: '基礎觀念演練' },
+      content: [
+        {
+          type: 'paragraph',
+          content: [
+            { type: 'text', text: '利用乘法公式計算 ' },
+            { type: 'mathInline', attrs: { latex: '199^2' } },
+            { type: 'text', text: ' 的值。' },
+          ],
+        },
+        {
+          type: 'solution',
+          attrs: { teacherOnly: true, shortAnswer: '39601' },
+          content: [
+            {
+              type: 'paragraph',
+              content: [
+                { type: 'mathInline', attrs: { latex: '(200 - 1)^2 = 40000 - 400 + 1 = 39601' } },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  },
   {
     id: 'math-example',
     pack: 'math',

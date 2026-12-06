@@ -68,6 +68,8 @@ import {
   PageBreakExtension,
   QuestionGroupExtension,
   SolutionExtension,
+  SubtitleBarExtension,
+  TitleBarExtension,
   ZhuyinExtension,
 } from './extensions/TeacherNodes.js';
 
@@ -137,6 +139,49 @@ interface SlashCommandItem {
 
 const SLASH_COMMANDS: SlashCommandItem[] = [
   {
+    id: 'titleBar',
+    label: '標題列',
+    desc: '單元徽章＋講義主標題＋年級教師資訊列',
+    run: (ed) =>
+      ed
+        .chain()
+        .focus()
+        .insertContent({
+          type: 'titleBar',
+          attrs: { unitLabel: '單元 1', title: '單元主標題', subtitle: '國中數學｜教師講義' },
+        })
+        .run(),
+  },
+  {
+    id: 'subtitleBar',
+    label: '副標列',
+    desc: '段次標籤＋副標題分隔列（黑白印刷高對比）',
+    run: (ed) =>
+      ed
+        .chain()
+        .focus()
+        .insertContent({
+          type: 'subtitleBar',
+          attrs: { tag: '壹', title: '核心觀念整理', note: '' },
+        })
+        .run(),
+  },
+  {
+    id: 'conceptCallout',
+    label: '觀念框',
+    desc: '黑白印刷高對比觀念重點框',
+    run: (ed) =>
+      ed
+        .chain()
+        .focus()
+        .insertContent({
+          type: 'callout',
+          attrs: { variant: 'concept', title: '核心觀念' },
+          content: [{ type: 'paragraph', content: [{ type: 'text', text: '在此輸入核心觀念說明…' }] }],
+        })
+        .run(),
+  },
+  {
     id: 'examHeader',
     label: '考卷標頭',
     desc: '校名、考試別、班級座號姓名欄、總分欄',
@@ -144,8 +189,8 @@ const SLASH_COMMANDS: SlashCommandItem[] = [
   },
   {
     id: 'example',
-    label: '例題',
-    desc: '自動編號例題區塊',
+    label: '例題區',
+    desc: '自動編號例題區塊（含題目與詳解）',
     run: (ed) =>
       ed
         .chain()
@@ -332,6 +377,8 @@ export function HandoutEditor({
       MathInlineExtension,
       MathBlockExtension,
       ExamHeaderExtension,
+      TitleBarExtension,
+      SubtitleBarExtension,
       ClozeExtension,
       ZhuyinExtension,
       AnswerSpaceExtension,

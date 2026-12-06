@@ -210,16 +210,27 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
     subject: 'math',
     layout: 'handout',
     enabledPacks: ['math'],
-    defaultScope: '第一章：乘法公式與多項式',
+    defaultScope: '乘法公式與多項式',
     buildChapterContent: (scope) => [
       {
-        type: 'heading',
-        attrs: { level: 1, numbered: true },
-        content: [{ type: 'text', text: scope || '第一章：乘法公式與多項式' }],
+        type: 'titleBar',
+        attrs: {
+          unitLabel: '單元 1',
+          title: scope || '乘法公式與多項式',
+          subtitle: '8年級數學｜教師講義',
+        },
+      },
+      {
+        type: 'subtitleBar',
+        attrs: {
+          tag: '壹',
+          title: '重點觀念與核心公式',
+          note: '必考觀念',
+        },
       },
       {
         type: 'callout',
-        attrs: { variant: 'formula', title: '重點一：和與差的平方公式' },
+        attrs: { variant: 'concept', title: '觀念一：和與差的平方公式' },
         content: [
           {
             type: 'paragraph',
@@ -243,6 +254,14 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
             ],
           },
         ],
+      },
+      {
+        type: 'subtitleBar',
+        attrs: {
+          tag: '貳',
+          title: '精選例題演練',
+          note: '教師講解＋學生演練',
+        },
       },
       {
         type: 'example',

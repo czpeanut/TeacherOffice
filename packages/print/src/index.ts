@@ -31,7 +31,8 @@ export function getPrintCss(options: PrintRenderOptions): string {
     * { box-sizing: border-box; }
     body {
       font-family: "Times New Roman", "DFYuanMedium", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      color: #111827;
+      color: #000000;
+      background: #ffffff;
       font-size: 10.5pt;
       line-height: 1.55;
       margin: 0;
@@ -39,33 +40,106 @@ export function getPrintCss(options: PrintRenderOptions): string {
       ${options.chineseVertical ? 'writing-mode: vertical-rl;' : ''}
     }
     .lectern-doc {
-      ${isTwoCol ? 'column-count: 2; column-gap: 9mm; column-rule: 0.5pt solid #cbd5e1;' : ''}
+      ${isTwoCol ? 'column-count: 2; column-gap: 9mm; column-rule: 0.75pt solid #334155;' : ''}
     }
     .exam-header {
       column-span: all;
-      border: 1.5pt solid #111827;
+      border: 1.5pt solid #000000;
       padding: 8px 12px;
       margin-bottom: 12px;
+      background: #ffffff;
     }
     .exam-header-title { text-align: center; font-weight: 700; font-size: 13pt; }
     .exam-header-sub { text-align: center; font-weight: 600; font-size: 11pt; margin-top: 2px; }
     .exam-student-row {
       display: flex;
       justify-content: space-between;
-      border-top: 0.75pt solid #475569;
+      border-top: 0.75pt solid #000000;
       margin-top: 6px;
       padding-top: 4px;
       font-size: 9.5pt;
+    }
+    .title-bar {
+      column-span: all;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-top: 2pt solid #000000;
+      border-bottom: 2pt solid #000000;
+      padding: 7px 4px;
+      margin: 0 0 10px 0;
+      background: #ffffff;
+      break-after: avoid;
+    }
+    .title-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .title-bar-unit {
+      border: 1.25pt solid #000000;
+      padding: 1px 6px;
+      font-size: 9pt;
+      font-weight: 700;
+      background: #ffffff;
+    }
+    .title-bar-main {
+      font-size: 13pt;
+      font-weight: 700;
+    }
+    .title-bar-sub {
+      font-size: 9pt;
+      color: #111827;
+    }
+    .subtitle-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-left: 3.5pt solid #000000;
+      border-bottom: 1pt solid #000000;
+      padding: 3px 8px;
+      margin: 10px 0 6px 0;
+      background: #ffffff;
+      break-after: avoid;
+    }
+    .subtitle-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .subtitle-bar-tag {
+      border: 1pt solid #000000;
+      padding: 0 5px;
+      font-size: 9pt;
+      font-weight: 700;
+    }
+    .subtitle-bar-main {
+      font-size: 11pt;
+      font-weight: 700;
+    }
+    .subtitle-bar-note {
+      font-size: 9pt;
+      color: #334155;
     }
     .block-example, .block-exercise, .block-question-group {
       break-inside: avoid;
       page-break-inside: avoid;
       margin-bottom: 10px;
     }
+    .block-example {
+      border: 0.75pt solid #000000;
+      border-left: 3pt solid #000000;
+      padding: 6px 10px;
+      background: #ffffff;
+    }
     .block-badge {
       display: inline-block;
       font-weight: 700;
-      border: 1pt solid #111827;
+      border: 1pt solid #000000;
+      background: #ffffff;
+      color: #000000;
       padding: 0 5px;
       margin-right: 6px;
       font-size: 9.5pt;
@@ -73,14 +147,14 @@ export function getPrintCss(options: PrintRenderOptions): string {
     .cloze-blank {
       display: inline-block;
       min-width: 3.5em;
-      border-bottom: 1pt solid #111827;
+      border-bottom: 1pt solid #000000;
       text-align: center;
       margin: 0 3px;
     }
     .cloze-answer {
       display: inline-block;
-      border-bottom: 1pt solid #b91c1c;
-      color: #b91c1c;
+      border-bottom: 1.5pt double #000000;
+      color: #000000;
       font-weight: 700;
       padding: 0 4px;
       margin: 0 3px;
@@ -92,23 +166,40 @@ export function getPrintCss(options: PrintRenderOptions): string {
     }
     .choice-correct { font-weight: 700; text-decoration: underline; }
     .solution-box {
-      border-left: 2pt solid #334155;
-      background: #f8fafc;
+      border: 0.75pt dashed #000000;
+      border-left: 2.5pt solid #000000;
+      background: #ffffff;
       padding: 4px 8px;
       margin-top: 4px;
       font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
       font-size: 9.5pt;
     }
     .answer-space {
-      border: 0.5pt dashed #94a3b8;
+      border: 0.75pt dashed #475569;
       margin: 4px 0;
     }
     .callout-box {
-      border: 1pt solid #334155;
-      border-left-width: 3pt;
+      border: 0.75pt solid #000000;
+      border-left: 3.5pt solid #000000;
+      background: #ffffff;
       padding: 6px 10px;
       margin: 8px 0;
       break-inside: avoid;
+    }
+    .callout-box[data-variant="formula"] {
+      border: 1.25pt solid #000000;
+    }
+    .callout-box[data-variant="warning"] {
+      border-style: dashed;
+      border-left-style: solid;
+    }
+    .callout-badge {
+      display: inline-block;
+      border: 0.75pt solid #000000;
+      padding: 0 4px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      margin-right: 6px;
     }
     .page-break {
       break-after: page;
@@ -120,7 +211,7 @@ export function getPrintCss(options: PrintRenderOptions): string {
       margin-top: 10px;
     }
     .answer-sheet-table th, .answer-sheet-table td {
-      border: 0.75pt solid #111827;
+      border: 0.75pt solid #000000;
       padding: 5px 8px;
       text-align: left;
       font-size: 10pt;
@@ -129,7 +220,7 @@ export function getPrintCss(options: PrintRenderOptions): string {
       margin-top: 14px;
       text-align: right;
       font-size: 8.5pt;
-      color: #475569;
+      color: #334155;
     }
   `;
 }
@@ -215,9 +306,29 @@ export function renderNodeToHtml(
           : '';
       return `<div class="exam-header"><div class="exam-header-title">${school}</div><div class="exam-header-sub">${title} ${subject}</div>${studentRow}</div>`;
     }
+    case 'titleBar': {
+      const unitLabel = escapeHtml(String(node.attrs?.unitLabel ?? ''));
+      const title = escapeHtml(String(node.attrs?.title ?? ''));
+      const subtitle = escapeHtml(String(node.attrs?.subtitle ?? ''));
+      return `<div class="title-bar"><div class="title-bar-left">${
+        unitLabel ? `<span class="title-bar-unit">${unitLabel}</span>` : ''
+      }<span class="title-bar-main">${title}</span></div>${
+        subtitle ? `<span class="title-bar-sub">${subtitle}</span>` : ''
+      }</div>`;
+    }
+    case 'subtitleBar': {
+      const tag = escapeHtml(String(node.attrs?.tag ?? ''));
+      const title = escapeHtml(String(node.attrs?.title ?? ''));
+      const note = escapeHtml(String(node.attrs?.note ?? ''));
+      return `<div class="subtitle-bar"><div class="subtitle-bar-left">${
+        tag ? `<span class="subtitle-bar-tag">${tag}</span>` : ''
+      }<span class="subtitle-bar-main">${title}</span></div>${
+        note ? `<span class="subtitle-bar-note">${note}</span>` : ''
+      }</div>`;
+    }
     case 'example': {
       counters.example += 1;
-      const title = node.attrs?.title ? ` ${escapeHtml(String(node.attrs.title))}` : '';
+      const title = node.attrs?.title ? ` <strong>${escapeHtml(String(node.attrs.title))}</strong>` : '';
       return `<div class="block-example"><span class="block-badge">例題 ${counters.example}</span>${title}${childrenHtml}</div>`;
     }
     case 'exercise': {
@@ -250,10 +361,20 @@ export function renderNodeToHtml(
       const heightPx = Math.max(amount, 1) * 24;
       return `<div class="answer-space" style="height:${heightPx}px;"></div>`;
     }
-    case 'callout':
-      return `<div class="callout-box">${
+    case 'callout': {
+      const variant = String(node.attrs?.variant ?? 'concept');
+      const badgeMap: Record<string, string> = {
+        concept: '觀念框',
+        keypoint: '重點整理',
+        formula: '核心公式',
+        warning: '注意事項',
+        'classical-note': '原文注釋',
+      };
+      const badge = badgeMap[variant] ?? '觀念框';
+      return `<div class="callout-box" data-variant="${escapeHtml(variant)}"><div style="margin-bottom:4px;"><span class="callout-badge">${badge}</span>${
         node.attrs?.title ? `<strong>${escapeHtml(String(node.attrs.title))}</strong>` : ''
-      }${childrenHtml}</div>`;
+      }</div>${childrenHtml}</div>`;
+    }
     case 'figure': {
       const svg = String(node.attrs?.svgMarkup ?? '');
       const caption = node.attrs?.caption ? `<figcaption>${escapeHtml(String(node.attrs.caption))}</figcaption>` : '';

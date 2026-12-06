@@ -3,3 +3,18 @@
 @source "../../../packages/editor/src";
 @source "../../../packages/board/src";
 @source "../../../packages/solid/src";
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    box-shadow: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  header, aside, nav, .print\:hidden {
+    display: none !important;
+  }
+}

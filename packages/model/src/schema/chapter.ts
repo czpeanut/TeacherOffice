@@ -72,6 +72,24 @@ export const ExamHeaderNodeSchema = z.object({
   }),
 });
 
+export const TitleBarNodeSchema = z.object({
+  type: z.literal('titleBar'),
+  attrs: z.object({
+    unitLabel: z.string().default('單元 1'),
+    title: z.string().default(''),
+    subtitle: z.string().default(''),
+  }),
+});
+
+export const SubtitleBarNodeSchema = z.object({
+  type: z.literal('subtitleBar'),
+  attrs: z.object({
+    tag: z.string().default('壹'),
+    title: z.string().default(''),
+    note: z.string().default(''),
+  }),
+});
+
 export const MathBlockNodeSchema = z.object({
   type: z.literal('mathBlock'),
   attrs: z.object({
@@ -128,7 +146,7 @@ export const ChoicesNodeSchema = z.object({
 export const CalloutNodeSchema = z.object({
   type: z.literal('callout'),
   attrs: z.object({
-    variant: z.enum(['keypoint', 'formula', 'warning', 'classical-note']).default('keypoint'),
+    variant: z.enum(['concept', 'keypoint', 'formula', 'warning', 'classical-note']).default('concept'),
     title: z.string().optional(),
   }),
   content: z.array(ParagraphNodeSchema).default([]),
@@ -197,6 +215,8 @@ export const QuestionGroupNodeSchema = z.object({
 
 export const TopLevelBlockSchema = z.union([
   ExamHeaderNodeSchema,
+  TitleBarNodeSchema,
+  SubtitleBarNodeSchema,
   SectionHeadingNodeSchema,
   ParagraphNodeSchema,
   MathBlockNodeSchema,
