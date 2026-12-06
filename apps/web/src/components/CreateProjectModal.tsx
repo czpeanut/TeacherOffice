@@ -6,7 +6,11 @@ import {
   type Subject,
   type SubjectPack,
 } from '@lectern/model';
-import { PROJECT_TEMPLATES, type ProjectTemplate } from '@lectern/packs';
+import {
+  CURRICULUM_CONCEPTS,
+  PROJECT_TEMPLATES,
+  type ProjectTemplate,
+} from '@lectern/packs';
 import { Button } from '@lectern/ui';
 import { X } from 'lucide-react';
 import { LAYOUT_LABELS, PACK_LABELS, SUBJECT_LABELS } from '../labels.js';
@@ -14,6 +18,7 @@ import { LAYOUT_LABELS, PACK_LABELS, SUBJECT_LABELS } from '../labels.js';
 export interface CreateProjectWithTemplateInput extends CreateProjectInput {
   templateId: string;
   scope: string;
+  conceptId?: string;
 }
 
 interface CreateProjectModalProps {
@@ -28,6 +33,7 @@ const LAYOUTS = Object.keys(LAYOUT_LABELS) as LayoutPreset[];
 
 export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectModalProps) {
   const [selectedTpl, setSelectedTpl] = useState<ProjectTemplate>(PROJECT_TEMPLATES[0]);
+  const [selectedConceptId, setSelectedConceptId] = useState('');
   const [name, setName] = useState(PROJECT_TEMPLATES[0].defaultScope);
   const [scope, setScope] = useState(PROJECT_TEMPLATES[0].defaultScope);
   const [subject, setSubject] = useState<Subject>(PROJECT_TEMPLATES[0].subject);
@@ -40,11 +46,24 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
 
   const handleSelectTemplate = (tpl: ProjectTemplate) => {
     setSelectedTpl(tpl);
+    setSelectedConceptId('');
     setSubject(tpl.subject);
     setLayout(tpl.layout);
     setEnabledPacks(tpl.enabledPacks);
     setScope(tpl.defaultScope);
     setName(tpl.defaultScope);
+  };
+
+  const handleSelectConcept = (conceptId: string) => {
+    setSelectedConceptId(conceptId);
+    const concept = CURRICULUM_CONCEPTS.find((c) => c.id === conceptId);
+    if (!concept) return;
+    setSubject(concept.subject);
+    setEnabledPacks(RECOMMENDED_PACKS_BY_SUBJECT[concept.subject]);
+    setLayout('handout');
+    const title = `${concept.gradeLabel}｜${concept.conceptTitle}`;
+    setName(title);
+    setScope(title);
   };
 
   const handleSubjectChange = (next: Subject) => {
@@ -71,6 +90,7 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
         authorCredit: authorCredit.trim(),
         templateId: selectedTpl.id,
         scope: scope.trim() || name.trim(),
+        conceptId: selectedConceptId || undefined,
       });
       onClose();
     } finally {
@@ -119,6 +139,33 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
                 );
               })}
             </div>
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-sm font-bold text-slate-800">
+              或直接選擇國高中章節觀念（自動生成基礎觀念講義）
+            </label>
+            <select
+              value={selectedConceptId}
+              onChange={(e) => handleSelectConcept(e.target.value)}
+              className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none"
+            >
+              <option value="">（選填）依國高中章節觀念建立基礎講義…</option>
+              <optgroup label="國中（7–9 年級）">
+                {CURRICULUM_CONCEPTS.filter((c) => c.stage === 'junior').map((c) => (
+                  <option key={c.id} value={c.id}>
+                    【{c.gradeLabel}・{c.subjectLabel}】{c.chapter} — {c.conceptTitle}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="高中（10–12 年級）">
+                {CURRICULUM_CONCEPTS.filter((c) => c.stage === 'senior').map((c) => (
+                  <option key={c.id} value={c.id}>
+                    【{c.gradeLabel}・{c.subjectLabel}】{c.chapter} — {c.conceptTitle}
+                  </option>
+                ))}
+              </optgroup>
+            </select>
           </div>
 
           {/* Scope & Project Name */}

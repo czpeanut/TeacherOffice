@@ -5,12 +5,15 @@ import { BoardWorkspace } from '@lectern/board';
 import { SolidStudio } from '@lectern/solid';
 import { renderProjectToPrintHtml, type PrintEdition } from '@lectern/print';
 import {
+  buildConceptHandoutContent,
+  CURRICULUM_CONCEPTS,
   extractPlainText,
   generateSlidesFromChapter,
   importWordFileToChapterDoc,
   PROJECT_TEMPLATES,
   QuestionBankStore,
   SUBJECT_PACK_SNIPPETS,
+  type SchoolStage,
 } from '@lectern/packs';
 import { Badge, Button, Card } from '@lectern/ui';
 import {
@@ -61,6 +64,10 @@ export function WorkspaceView({
   const [printOpen, setPrintOpen] = useState(false);
   const [printEdition, setPrintEdition] = useState<PrintEdition>('student');
   const [printHtml, setPrintHtml] = useState('');
+
+  // Curriculum concept selector state
+  const [conceptStage, setConceptStage] = useState<'all' | SchoolStage>('all');
+  const [selectedConceptId, setSelectedConceptId] = useState('');
 
   // Question Bank store (for saving blocks from editor)
   const bankStore = useMemo(() => new QuestionBankStore(), []);
@@ -367,6 +374,37 @@ export function WorkspaceView({
     }
   };
 
+  const filteredConcepts = useMemo(() => {
+    return CURRICULUM_CONCEPTS.filter((c) => {
+      if (conceptStage !== 'all' && c.stage !== conceptStage) return false;
+      return true;
+    });
+  }, [conceptStage]);
+
+  const handleSelectConcept = async (
+    conceptId: string,
+    mode: 'replace' | 'insert' = 'replace',
+  ) => {
+    setSelectedConceptId(conceptId);
+    const concept = CURRICULUM_CONCEPTS.find((c) => c.id === conceptId);
+    if (!concept || !chapter) return;
+    const nextContent = buildConceptHandoutContent(concept);
+    if (mode === 'insert' && editorRef.current) {
+      editorRef.current.chain().focus().insertContent(nextContent).run();
+      return;
+    }
+    const nextChapter: ChapterDoc = {
+      ...chapter,
+      title: `${concept.gradeLabel}｜${concept.conceptTitle}`,
+      content: nextContent,
+    };
+    await storage.saveChapter(project.id, nextChapter);
+    setChapter(nextChapter);
+    if (editorRef.current) {
+      editorRef.current.commands.setContent({ type: 'doc', content: nextContent }, false);
+    }
+  };
+
   const editorLeftSidebar = (
     <>
       <div>
@@ -447,6 +485,63 @@ export function WorkspaceView({
             className="mt-2 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
           >
             <Merge className="h-3.5 w-3.5" /> 與下一章合併
+          </button>
+        )}
+      </div>
+
+      <div className="border-t border-slate-200 pt-3">
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-xs font-bold uppercase tracking-wide text-slate-500">
+            國高中章節觀念講義
+          </h2>
+          <div className="flex items-center gap-1">
+            {(
+              [
+                { id: 'all', label: '全部' },
+                { id: 'junior', label: '國中' },
+                { id: 'senior', label: '高中' },
+              ] as const
+            ).map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setConceptStage(s.id)}
+                className={`rounded px-1.5 py-0.5 text-[11px] font-medium cursor-pointer ${
+                  conceptStage === s.id
+                    ? 'bg-slate-900 text-white'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <select
+          value={selectedConceptId}
+          onChange={(e) => {
+            if (e.target.value) {
+              handleSelectConcept(e.target.value, 'replace');
+            }
+          }}
+          className="h-9 w-full rounded-md border border-slate-300 bg-white px-2.5 text-sm text-slate-800"
+        >
+          <option value="" disabled>
+            選擇章節觀念（自動生成基礎講義）…
+          </option>
+          {filteredConcepts.map((c) => (
+            <option key={c.id} value={c.id}>
+              【{c.gradeLabel}・{c.subjectLabel}】{c.chapter} — {c.conceptTitle}
+            </option>
+          ))}
+        </select>
+        {selectedConceptId && (
+          <button
+            type="button"
+            onClick={() => handleSelectConcept(selectedConceptId, 'insert')}
+            className="mt-1.5 inline-flex h-7 w-full items-center justify-center rounded border border-slate-300 bg-white px-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+          >
+            ＋ 追加插入此觀念講義到游標處
           </button>
         )}
       </div>

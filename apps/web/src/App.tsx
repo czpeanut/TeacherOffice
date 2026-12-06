@@ -6,7 +6,12 @@ import {
   type ProjectMeta,
   type StorageAdapter,
 } from '@lectern/model';
-import { importWordFileToChapterDoc, PROJECT_TEMPLATES } from '@lectern/packs';
+import {
+  buildConceptHandoutContent,
+  CURRICULUM_CONCEPTS,
+  importWordFileToChapterDoc,
+  PROJECT_TEMPLATES,
+} from '@lectern/packs';
 import { Badge, Button, Card } from '@lectern/ui';
 import {
   Download,
@@ -73,8 +78,19 @@ export function App() {
   const handleCreateProject = async (input: CreateProjectWithTemplateInput) => {
     setErrorMsg(null);
     const created = await idbStorage.createProject(input);
+    const concept = input.conceptId
+      ? CURRICULUM_CONCEPTS.find((c) => c.id === input.conceptId)
+      : undefined;
     const tpl = PROJECT_TEMPLATES.find((t) => t.id === input.templateId);
-    if (tpl) {
+    if (concept) {
+      await idbStorage.saveChapter(created.id, {
+        schemaVersion: 1,
+        id: 'ch-1',
+        title: `${concept.gradeLabel}｜${concept.conceptTitle}`,
+        type: 'doc',
+        content: buildConceptHandoutContent(concept),
+      });
+    } else if (tpl) {
       await idbStorage.saveChapter(created.id, {
         schemaVersion: 1,
         id: 'ch-1',
