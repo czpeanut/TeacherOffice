@@ -463,5 +463,5 @@ export function renderProjectToPrintHtml(
 
   return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>${escapeHtml(
     project.name,
-  )}</title><style>${css}</style></head><body><div class="lectern-doc">${bodyHtml}</div>${credit}</body></html>`;
+  )}</title><link rel="stylesheet" href="./katex/katex.min.css"><style>${css}</style></head><body><div class="lectern-doc">${bodyHtml}</div>${credit}</body></html>`;
 }

@@ -697,9 +697,13 @@ export function WorkspaceView({
                   onClick={() => {
                     const w = window.open('', '_blank');
                     if (w) {
-                      w.document.write(printHtml);
+                      const htmlWithBase = printHtml.replace(
+                        '<head>',
+                        `<head><base href="${document.baseURI}">`,
+                      );
+                      w.document.write(htmlWithBase);
                       w.document.close();
-                      w.print();
+                      w.onload = () => w.print();
                     }
                   }}
                 >
