@@ -1,11 +1,12 @@
 import { renderMathToHtml } from '@lectern/math';
-import type { ChapterDoc, LayoutPreset, ProjectMeta } from '@lectern/model';
+import type { ChapterDoc, DocumentStyleTheme, LayoutPreset, ProjectMeta } from '@lectern/model';
 
 export type PrintEdition = 'student' | 'teacher' | 'answer-sheet';
 
 export interface PrintRenderOptions {
   edition: PrintEdition;
   layout?: LayoutPreset;
+  theme?: DocumentStyleTheme;
   chineseVertical?: boolean;
 }
 
@@ -230,6 +231,58 @@ export function getPrintCss(options: PrintRenderOptions): string {
       height: 1px;
       width: 1px;
       overflow: hidden;
+    }
+    ${
+      options.theme === 'academic-blue'
+        ? `
+      .title-bar { background: #172554; color: #ffffff; border: 1pt solid #1e3a8a; border-radius: 6px; padding: 8px 12px; }
+      .title-bar-unit { background: #3b82f6; color: #ffffff; border-color: #60a5fa; border-radius: 4px; }
+      .title-bar-sub { color: #dbeafe; }
+      .subtitle-bar { border-left-color: #1d4ed8; border-bottom: 1.5pt solid #1d4ed8; background: #eff6ff; color: #172554; }
+      .subtitle-bar-tag { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; border-radius: 3px; }
+      .callout-box { border-color: #bfdbfe; border-left: 3.5pt solid #1d4ed8; background: #eff6ff; border-radius: 6px; }
+      .callout-badge { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; border-radius: 3px; }
+      .block-example { border-color: #c7d2fe; border-left: 3pt solid #4f46e5; background: #eef2ff; border-radius: 6px; }
+      .block-example .block-badge { background: #4f46e5; color: #ffffff; border-color: #4f46e5; border-radius: 3px; }
+      .solution-box { border-color: #fde68a; border-left: 2.5pt solid #d97706; background: #fffbeb; border-radius: 4px; }
+    `
+        : options.theme === 'warm-editorial'
+          ? `
+      body { background: #fcfaf4; color: #1c1917; font-family: "PMingLiU", "Noto Serif TC", "Times New Roman", serif; }
+      .title-bar { border-top: 2.5pt double #292524; border-bottom: 2.5pt double #292524; background: #f6f1e6; padding: 8px 6px; }
+      .title-bar-unit { background: #292524; color: #fcfaf4; border-color: #292524; }
+      .subtitle-bar { border-left-color: #14532d; border-bottom-color: #a8a29e; background: #f7f4eb; }
+      .subtitle-bar-tag { background: #14532d; color: #ffffff; border-color: #14532d; }
+      .callout-box { border-color: #d6d3d1; border-left: 3.5pt solid #14532d; background: #f7f4eb; }
+      .block-example { border-color: #d6d3d1; border-left: 3pt solid #78350f; background: #ffffff; }
+      .block-example .block-badge { background: #78350f; color: #fcfaf4; border-color: #78350f; }
+      .solution-box { border: 0.75pt dashed #92400e; background: #faf5ea; }
+    `
+          : options.theme === 'coral-note'
+            ? `
+      .title-bar { border: 1.5pt solid #f97316; background: #fff7ed; border-radius: 8px; padding: 8px 12px; }
+      .title-bar-unit { background: #f97316; color: #ffffff; border-color: #f97316; border-radius: 999px; }
+      .subtitle-bar { border-left-color: #f97316; border-bottom: 1.5pt solid #10b981; background: #ecfdf5; }
+      .subtitle-bar-tag { background: #059669; color: #ffffff; border-color: #059669; border-radius: 999px; }
+      .callout-box { border: 1.25pt solid #6ee7b7; background: #ecfdf5; border-radius: 8px; }
+      .callout-badge { background: #059669; color: #ffffff; border-color: #059669; border-radius: 999px; }
+      .block-example { border: 1.25pt solid #fed7aa; background: #fff7ed; border-radius: 8px; }
+      .block-example .block-badge { background: #f97316; color: #ffffff; border-color: #f97316; border-radius: 999px; }
+      .solution-box { border: 1pt dashed #fb923c; background: #fff7ed; border-radius: 6px; }
+    `
+            : options.theme === 'minimal-clean'
+              ? `
+      .title-bar { border-top: none; border-bottom: 1.5pt solid #0f172a; padding: 4px 0 8px 0; }
+      .title-bar-unit { background: #0f172a; color: #ffffff; }
+      .subtitle-bar { border-left: none; border-bottom: 0.75pt solid #cbd5e1; padding: 4px 0; }
+      .subtitle-bar-tag { background: #e2e8f0; border-color: transparent; }
+      .callout-box { border: none; border-left: 2pt solid #0f172a; background: #f8fafc; padding: 6px 12px; }
+      .callout-badge { background: #0f172a; color: #ffffff; }
+      .block-example { border: none; border-top: 0.75pt solid #e2e8f0; border-bottom: 0.75pt solid #e2e8f0; padding: 8px 0; }
+      .block-example .block-badge { background: #0f172a; color: #ffffff; }
+      .solution-box { border: none; border-left: 1.5pt solid #94a3b8; background: #f8fafc; }
+    `
+              : ''
     }
   `;
 }

@@ -15,7 +15,7 @@ import TextAlign from '@tiptap/extension-text-align';
 import Subscript from '@tiptap/extension-subscript';
 import Superscript from '@tiptap/extension-superscript';
 import Image from '@tiptap/extension-image';
-import type { ChoiceStyle } from '@lectern/model';
+import type { ChoiceStyle, DocumentStyleTheme } from '@lectern/model';
 import {
   AlignCenter,
   AlignJustify,
@@ -53,6 +53,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import { EditorContext, type EditionMode } from './EditorContext.js';
+import { DOCUMENT_STYLE_THEME_LIST, DOCUMENT_STYLE_THEMES } from './themePresets.js';
 import { FontSizeExtension } from './extensions/FontSize.js';
 import { IndentExtension, LineHeightExtension } from './extensions/WordParagraph.js';
 import { MathBlockExtension, MathInlineExtension } from './extensions/MathNodes.js';
@@ -79,6 +80,8 @@ export interface HandoutEditorProps {
   edition: EditionMode;
   onEditionChange: (mode: EditionMode) => void;
   choiceStyle: ChoiceStyle;
+  styleTheme?: DocumentStyleTheme;
+  onStyleThemeChange?: (theme: DocumentStyleTheme) => void;
   onChange: (docJson: Record<string, unknown>) => void;
   onSplitChapter?: (beforeContent: unknown[], afterContent: unknown[]) => void;
   onSendToBoard?: (nodeJson: Record<string, unknown>, label: string) => void;
@@ -323,6 +326,8 @@ export function HandoutEditor({
   edition,
   onEditionChange,
   choiceStyle,
+  styleTheme = 'classic-bw',
+  onStyleThemeChange,
   onChange,
   onSplitChapter,
   onSendToBoard,
@@ -502,8 +507,12 @@ export function HandoutEditor({
   const paperMinHeightPx = orientation === 'portrait' ? paperDims.h : paperDims.w;
   const marginCfg = MARGIN_PRESETS[marginPreset];
 
+  const activeThemePreset = DOCUMENT_STYLE_THEMES[styleTheme] ?? DOCUMENT_STYLE_THEMES['classic-bw'];
+
   return (
-    <EditorContext.Provider value={{ edition, choiceStyle, onSendToBoard, onSaveToBank }}>
+    <EditorContext.Provider
+      value={{ edition, choiceStyle, styleTheme, onSendToBoard, onSaveToBank }}
+    >
       <div className="flex flex-1 min-h-0 flex-col overflow-hidden bg-white">
         {/* Word-style Grouped Ribbon (Fixed, never scrolls away) */}
         <div className="shrink-0 z-20 border-b border-slate-300 bg-slate-100">
@@ -533,7 +542,41 @@ export function HandoutEditor({
               ))}
             </div>
 
-            <div className="mb-1.5 flex items-center gap-2">
+            <div className="mb-1.5 flex flex-wrap items-center gap-2">
+              {onStyleThemeChange && (
+                <div
+                  className="flex items-center gap-1 rounded-md border border-slate-300 bg-slate-50 px-1.5 py-0.5"
+                  title="切換講義版型風格（5 種）"
+                >
+                  <span className="px-1 text-[11px] font-semibold text-slate-500">風格：</span>
+                  {DOCUMENT_STYLE_THEME_LIST.map((preset) => {
+                    const active = styleTheme === preset.id;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => onStyleThemeChange(preset.id)}
+                        title={preset.desc}
+                        className={`inline-flex h-7 items-center gap-1 rounded px-2 text-xs font-medium transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-slate-900 text-white'
+                            : 'text-slate-700 hover:bg-slate-200/70'
+                        }`}
+                      >
+                        <span
+                          className="h-2.5 w-2.5 rounded-full border"
+                          style={{
+                            backgroundColor: preset.swatchBg,
+                            borderColor: preset.swatchAccent,
+                          }}
+                        />
+                        {preset.shortName}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
               <div className="flex items-center rounded-md border border-slate-300 bg-slate-100 p-0.5">
                 <button
                   type="button"
@@ -1190,7 +1233,7 @@ export function HandoutEditor({
             {/* Word-style Centered Paper Desk */}
             <div className="flex-1 overflow-auto p-4 sm:p-8 flex justify-center items-start">
               <div
-                className="relative origin-top border border-slate-300 bg-white transition-all shrink-0"
+                className={`relative origin-top border border-slate-300 transition-all shrink-0 ${activeThemePreset.paperClass}`}
                 style={{
                   width: `${paperWidthPx}px`,
                   minHeight: `${paperMinHeightPx}px`,

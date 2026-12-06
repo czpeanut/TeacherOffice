@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
-import type { Board, ChapterDoc, ProjectMeta, StorageAdapter } from '@lectern/model';
+import type {
+  Board,
+  ChapterDoc,
+  DocumentStyleTheme,
+  ProjectMeta,
+  StorageAdapter,
+} from '@lectern/model';
 import { HandoutEditor, type EditionMode, type Editor } from '@lectern/editor';
 import { BoardWorkspace } from '@lectern/board';
 import { SolidStudio } from '@lectern/solid';
@@ -341,10 +347,16 @@ export function WorkspaceView({
     const html = renderProjectToPrintHtml(project, allChapters, {
       edition: ed,
       layout: project.layout,
+      theme: project.styleTheme ?? 'classic-bw',
     });
     setPrintEdition(ed);
     setPrintHtml(html);
     setPrintOpen(true);
+  };
+
+  const handleStyleThemeChange = async (nextTheme: DocumentStyleTheme) => {
+    const updated = await storage.saveProjectMeta({ ...project, styleTheme: nextTheme });
+    setProject(updated);
   };
 
   const activePackSnippets = useMemo(() => {
@@ -693,6 +705,8 @@ export function WorkspaceView({
               edition={edition}
               onEditionChange={setEdition}
               choiceStyle={project.choiceStyle}
+              styleTheme={project.styleTheme ?? 'classic-bw'}
+              onStyleThemeChange={handleStyleThemeChange}
               onChange={handleChapterChange}
               onSplitChapter={handleSplitChapter}
               onSendToBoard={handleSendBlockToBoard}

@@ -16,6 +16,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useEditorContext } from '../EditorContext.js';
+import { DOCUMENT_STYLE_THEMES } from '../themePresets.js';
 
 function genId(prefix: string) {
   return `${prefix}-${Math.random().toString(36).slice(2, 8)}`;
@@ -143,18 +144,20 @@ export const ExamHeaderExtension = Node.create({
   },
 });
 
-// 1b. TitleBar (講義標題列 — 黑白印刷高對比)
+// 1b. TitleBar (講義標題列 — 支援 5 種版型風格)
 function TitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) {
+  const { styleTheme } = useEditorContext();
+  const theme = DOCUMENT_STYLE_THEMES[styleTheme] ?? DOCUMENT_STYLE_THEMES['classic-bw'];
   const unitLabel = (node.attrs.unitLabel as string) ?? '單元 1';
   const title = (node.attrs.title as string) ?? '';
   const subtitle = (node.attrs.subtitle as string) ?? '';
 
   return (
     <NodeViewWrapper
-      className="my-3 border-y-2 border-slate-900 bg-white px-3 py-2.5 text-slate-900"
+      className={`my-3 px-3 py-2.5 transition-colors ${theme.titleBarClass}`}
       contentEditable={false}
     >
-      <div className="mb-1 flex items-center justify-between text-[11px] text-slate-400 print:hidden">
+      <div className="mb-1 flex items-center justify-between text-[11px] opacity-60 print:hidden">
         <span>標題列</span>
         <button
           type="button"
@@ -172,14 +175,14 @@ function TitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) {
             value={unitLabel}
             onChange={(e) => updateAttributes({ unitLabel: e.target.value })}
             placeholder="單元 1"
-            className="w-20 shrink-0 border-2 border-slate-900 bg-white px-2 py-0.5 text-center text-xs font-bold tracking-wide text-slate-900 focus:outline-none"
+            className={`w-20 shrink-0 px-2 py-0.5 text-center text-xs font-bold tracking-wide focus:outline-none ${theme.titleUnitClass}`}
           />
           <input
             type="text"
             value={title}
             onChange={(e) => updateAttributes({ title: e.target.value })}
             placeholder="輸入單元／講義主標題（例：乘法公式與多項式）"
-            className="min-w-0 flex-1 bg-transparent text-lg font-bold text-slate-950 focus:bg-slate-50 focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent text-lg font-bold text-inherit focus:outline-none"
           />
         </div>
         <input
@@ -187,7 +190,7 @@ function TitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) {
           value={subtitle}
           onChange={(e) => updateAttributes({ subtitle: e.target.value })}
           placeholder="年級／科目／教師（選填）"
-          className="w-48 bg-transparent text-right text-xs font-medium text-slate-700 focus:bg-slate-50 focus:outline-none"
+          className="w-48 bg-transparent text-right text-xs font-medium text-inherit opacity-85 focus:outline-none"
         />
       </div>
     </NodeViewWrapper>
@@ -216,15 +219,17 @@ export const TitleBarExtension = Node.create({
   },
 });
 
-// 1c. SubtitleBar (講義副標列 — 黑白印刷高對比)
+// 1c. SubtitleBar (講義副標列 — 支援 5 種版型風格)
 function SubtitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) {
+  const { styleTheme } = useEditorContext();
+  const theme = DOCUMENT_STYLE_THEMES[styleTheme] ?? DOCUMENT_STYLE_THEMES['classic-bw'];
   const tag = (node.attrs.tag as string) ?? '壹';
   const title = (node.attrs.title as string) ?? '';
   const note = (node.attrs.note as string) ?? '';
 
   return (
     <NodeViewWrapper
-      className="my-3 flex items-center justify-between gap-2 border-b border-slate-900 border-l-4 bg-white py-1.5 pl-3 pr-2 text-slate-900"
+      className={`my-3 flex items-center justify-between gap-2 py-1.5 pl-3 pr-2 transition-colors ${theme.subtitleBarClass}`}
       contentEditable={false}
     >
       <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -233,14 +238,14 @@ function SubtitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) 
           value={tag}
           onChange={(e) => updateAttributes({ tag: e.target.value })}
           placeholder="壹"
-          className="w-12 shrink-0 border border-slate-900 bg-white px-1.5 py-0.5 text-center text-xs font-bold text-slate-900 focus:outline-none"
+          className={`w-12 shrink-0 px-1.5 py-0.5 text-center text-xs font-bold focus:outline-none ${theme.subtitleTagClass}`}
         />
         <input
           type="text"
           value={title}
           onChange={(e) => updateAttributes({ title: e.target.value })}
           placeholder="輸入副標題（例：核心觀念整理）"
-          className="min-w-0 flex-1 bg-transparent text-base font-bold text-slate-900 focus:bg-slate-50 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent text-base font-bold text-inherit focus:outline-none"
         />
       </div>
       <div className="flex items-center gap-1.5">
@@ -249,7 +254,7 @@ function SubtitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) 
           value={note}
           onChange={(e) => updateAttributes({ note: e.target.value })}
           placeholder="備註／頁碼（選填）"
-          className="w-32 bg-transparent text-right text-xs text-slate-600 focus:bg-slate-50 focus:outline-none"
+          className="w-32 bg-transparent text-right text-xs text-inherit opacity-75 focus:outline-none"
         />
         <button
           type="button"
@@ -663,7 +668,8 @@ export const ChoicesExtension = Node.create({
 
 // 6. Solution (教師詳解)
 function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
-  const { edition } = useEditorContext();
+  const { edition, styleTheme } = useEditorContext();
+  const theme = DOCUMENT_STYLE_THEMES[styleTheme] ?? DOCUMENT_STYLE_THEMES['classic-bw'];
   const shortAnswer = (node.attrs.shortAnswer as string) ?? '';
 
   if (edition === 'student') {
@@ -675,10 +681,10 @@ function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   }
 
   return (
-    <NodeViewWrapper className="my-2 rounded-lg border border-dashed border-slate-800 border-l-4 border-l-slate-900 bg-white p-3">
+    <NodeViewWrapper className={`my-2 p-3 transition-colors ${theme.solutionClass}`}>
       <div className="mb-1.5 flex items-center justify-between gap-2 text-xs" contentEditable={false}>
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded border border-slate-900 bg-white px-2 py-0.5 font-bold text-slate-900">
+          <span className={`inline-flex items-center gap-1 px-2 py-0.5 font-bold ${theme.solutionBadgeClass}`}>
             <Eye className="h-3 w-3" /> 詳解（僅教師版）
           </span>
           <input
@@ -727,7 +733,8 @@ function QuestionBlockView({
   editor,
   getPos,
 }: NodeViewProps) {
-  const { edition, onSendToBoard, onSaveToBank } = useEditorContext();
+  const { edition, styleTheme, onSendToBoard, onSaveToBank } = useEditorContext();
+  const theme = DOCUMENT_STYLE_THEMES[styleTheme] ?? DOCUMENT_STYLE_THEMES['classic-bw'];
   const isExample = node.type.name === 'example';
   const isGroup = node.type.name === 'questionGroup';
   const points = node.attrs.points as number | undefined;
@@ -743,27 +750,22 @@ function QuestionBlockView({
     editor.chain().focus().insertContentAt(pos + node.nodeSize, json).run();
   };
 
+  const containerClass = isExample
+    ? theme.exampleClass
+    : isGroup
+      ? theme.groupClass
+      : theme.exerciseClass;
+  const badgeClass = isExample
+    ? theme.exampleBadgeClass
+    : isGroup
+      ? theme.groupBadgeClass
+      : theme.exerciseBadgeClass;
+
   return (
-    <NodeViewWrapper
-      className={`my-3 rounded-lg bg-white p-4 transition-colors ${
-        isExample
-          ? 'border border-slate-900 border-l-4'
-          : isGroup
-            ? 'border-2 border-slate-800'
-            : 'border border-slate-400'
-      }`}
-    >
+    <NodeViewWrapper className={`my-3 p-4 transition-colors ${containerClass}`}>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2" contentEditable={false}>
         <div className="flex items-center gap-2">
-          <span
-            className={`rounded px-2 py-0.5 text-xs font-bold ${
-              isExample
-                ? 'border-2 border-slate-900 bg-white text-slate-900'
-                : isGroup
-                  ? 'border border-slate-900 bg-slate-100 text-slate-900'
-                  : 'border border-slate-700 bg-white text-slate-900'
-            }`}
-          >
+          <span className={`px-2 py-0.5 text-xs font-bold ${badgeClass}`}>
             {label}
           </span>
           {(isExample || isGroup) && (
@@ -920,15 +922,23 @@ const CALLOUT_LABELS: Record<string, { label: string; style: string }> = {
 };
 
 function CalloutView({ node, updateAttributes, deleteNode }: NodeViewProps) {
+  const { styleTheme } = useEditorContext();
+  const theme = DOCUMENT_STYLE_THEMES[styleTheme] ?? DOCUMENT_STYLE_THEMES['classic-bw'];
   const variant = (node.attrs.variant as string) ?? 'concept';
   const title = (node.attrs.title as string) ?? '';
   const meta = CALLOUT_LABELS[variant] ?? CALLOUT_LABELS.concept;
+  const extraBorder =
+    variant === 'warning'
+      ? 'border-dashed'
+      : variant === 'classical-note'
+        ? 'border-double'
+        : '';
 
   return (
-    <NodeViewWrapper className={`my-3 rounded-lg border p-3.5 ${meta.style}`}>
+    <NodeViewWrapper className={`my-3 p-3.5 transition-colors ${theme.calloutClass} ${extraBorder}`}>
       <div className="mb-1.5 flex items-center justify-between gap-2" contentEditable={false}>
         <div className="flex items-center gap-2">
-          <span className="inline-block border border-slate-900 bg-white px-1.5 py-0.5 text-xs font-bold text-slate-900">
+          <span className={`inline-block px-1.5 py-0.5 text-xs font-bold ${theme.calloutBadgeClass}`}>
             {meta.label}
           </span>
           <select

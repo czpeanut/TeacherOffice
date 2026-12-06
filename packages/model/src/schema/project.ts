@@ -36,6 +36,15 @@ export type NumberingMode = z.infer<typeof NumberingModeSchema>;
 export const ChoiceStyleSchema = z.enum(['alpha', 'numeric']);
 export type ChoiceStyle = z.infer<typeof ChoiceStyleSchema>;
 
+export const DocumentStyleThemeSchema = z.enum([
+  'classic-bw',
+  'academic-blue',
+  'warm-editorial',
+  'coral-note',
+  'minimal-clean',
+]);
+export type DocumentStyleTheme = z.infer<typeof DocumentStyleThemeSchema>;
+
 export const ChapterMetaSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -55,6 +64,7 @@ export const ProjectMetaSchema = z.object({
   subject: SubjectSchema.default('general'),
   enabledPacks: z.array(SubjectPackSchema).default([]),
   layout: LayoutPresetSchema.default('handout'),
+  styleTheme: DocumentStyleThemeSchema.default('classic-bw'),
   authorCredit: z.string().default(''),
   choiceStyle: ChoiceStyleSchema.default('alpha'),
   numbering: z
