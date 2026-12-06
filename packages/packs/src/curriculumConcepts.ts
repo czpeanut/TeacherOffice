@@ -18,6 +18,14 @@ export interface CurriculumConcept {
   exampleSolution: string;
   practiceStem: string;
   practiceAnswer: string;
+  table?: {
+    headers: string[];
+    rows: string[][];
+  };
+  diagramSvg?: {
+    caption: string;
+    svgMarkup: string;
+  };
 }
 
 export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
@@ -41,6 +49,10 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
     exampleSolution: '$|-3| = 3$，$-|-4| = -4$，故 $-5 < -4 < 0 < 3$；$-4$ 的相反數為 $4$。',
     practiceStem: '若 $|x - 2| = 5$，求 $x$ 的所有可能值。',
     practiceAnswer: '$7$ 或 $-3$',
+    diagramSvg: {
+      caption: '圖解：數線上相反數與絕對值（到原點距離）示意圖',
+      svgMarkup: `<svg viewBox="0 0 320 75" width="300" height="70" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="45" x2="295" y2="45" stroke="#0f172a" stroke-width="2"/><polygon points="295,41 305,45 295,49" fill="#0f172a"/><line x1="70" y1="39" x2="70" y2="51" stroke="#0f172a" stroke-width="1.5"/><line x1="160" y1="37" x2="160" y2="53" stroke="#0f172a" stroke-width="2"/><line x1="250" y1="39" x2="250" y2="51" stroke="#0f172a" stroke-width="1.5"/><text x="70" y="66" text-anchor="middle" font-size="11">-a</text><text x="160" y="66" text-anchor="middle" font-size="11" font-weight="bold">0 (原點)</text><text x="250" y="66" text-anchor="middle" font-size="11">+a</text><path d="M 70 35 Q 115 12 160 35" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M 160 35 Q 205 12 250 35" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="3 2"/><text x="115" y="18" text-anchor="middle" font-size="11">|-a| = a</text><text x="205" y="18" text-anchor="middle" font-size="11">|a| = a</text></svg>`,
+    },
   },
   {
     id: 'jm-7a-2',
@@ -181,6 +193,18 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
     exampleSolution: '(1) $(200-1)^2 = 40000 - 400 + 1 = 39601$；(2) $(200+3)(200-3) = 40000 - 9 = 39991$。',
     practiceStem: '計算 $998^2 - 4$ 的值。',
     practiceAnswer: '$996000$',
+    diagramSvg: {
+      caption: '圖解：$(a+b)^2 = a^2 + 2ab + b^2$ 幾何面積分割',
+      svgMarkup: `<svg viewBox="0 0 260 175" width="240" height="160" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="20" width="140" height="140" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><line x1="130" y1="20" x2="130" y2="160" stroke="#0f172a" stroke-width="1.5"/><line x1="40" y1="110" x2="180" y2="110" stroke="#0f172a" stroke-width="1.5"/><rect x="130" y="20" width="50" height="90" fill="#f1f5f9" stroke="#0f172a" stroke-width="1"/><rect x="40" y="110" width="90" height="50" fill="#f1f5f9" stroke="#0f172a" stroke-width="1"/><text x="85" y="13" text-anchor="middle" font-size="12" font-weight="bold">a</text><text x="155" y="13" text-anchor="middle" font-size="12" font-weight="bold">b</text><text x="27" y="68" text-anchor="middle" font-size="12" font-weight="bold">a</text><text x="27" y="138" text-anchor="middle" font-size="12" font-weight="bold">b</text><text x="85" y="70" text-anchor="middle" font-size="15" font-weight="bold">a²</text><text x="155" y="70" text-anchor="middle" font-size="13">ab</text><text x="85" y="140" text-anchor="middle" font-size="13">ab</text><text x="155" y="140" text-anchor="middle" font-size="13" font-weight="bold">b²</text></svg>`,
+    },
+    table: {
+      headers: ['公式名稱', '展開式', '易錯提醒'],
+      rows: [
+        ['和的平方', '$(a+b)^2 = a^2+2ab+b^2$', '不可漏掉 $+2ab$'],
+        ['差的平方', '$(a-b)^2 = a^2-2ab+b^2$', '末項為 $+b^2$'],
+        ['平方差', '$(a+b)(a-b) = a^2-b^2$', '只有兩項，無 $2ab$'],
+      ],
+    },
   },
   {
     id: 'jm-8a-2',
@@ -201,6 +225,19 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
     exampleSolution: '$\\sqrt{48}-\\sqrt{12}+\\sqrt{27} = 4\\sqrt{3}-2\\sqrt{3}+3\\sqrt{3}=5\\sqrt{3}$；斜邊 $= \\sqrt{6^2+8^2}=10$。',
     practiceStem: '坐標平面上兩點 $A(1, 2)$ 與 $B(4, 6)$ 的距離 $\\overline{AB}$ 為何？',
     practiceAnswer: '$5$',
+    diagramSvg: {
+      caption: '圖解：直角三角形畢氏定理 $a^2 + b^2 = c^2$',
+      svgMarkup: `<svg viewBox="0 0 240 150" width="220" height="138" xmlns="http://www.w3.org/2000/svg"><polygon points="45,120 185,120 45,30" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/><polyline points="45,105 60,105 60,120" fill="none" stroke="#0f172a" stroke-width="1.5"/><text x="30" y="78" text-anchor="middle" font-size="13" font-weight="bold">a</text><text x="115" y="138" text-anchor="middle" font-size="13" font-weight="bold">b</text><text x="125" y="68" text-anchor="middle" font-size="13" font-weight="bold">c (斜邊)</text></svg>`,
+    },
+    table: {
+      headers: ['常見畢氏數', '兩股比例', '斜邊'],
+      rows: [
+        ['3, 4, 5', '3 : 4', '5（如 6, 8, 10）'],
+        ['5, 12, 13', '5 : 12', '13'],
+        ['7, 24, 25', '7 : 24', '25'],
+        ['8, 15, 17', '8 : 15', '17'],
+      ],
+    },
   },
   {
     id: 'jm-8a-3',
@@ -772,6 +809,358 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
     practiceStem: '完成假設語氣句子：If I _______ (know) the answer yesterday, I would have told you.',
     practiceAnswer: 'had known',
   },
+
+  // ==================== 國中國文／高中國文（補充完整） ====================
+  {
+    id: 'jc-7-1',
+    stage: 'junior',
+    gradeLabel: '國七國文',
+    subject: 'chinese',
+    subjectLabel: '國文',
+    chapter: '白話散文與論語',
+    conceptTitle: '記敘文六何法、順敘倒敘與論語處世觀',
+    keyPoints: [
+      '1. 記敘文六何法（5W1H）：何人、何事、何時、何地、為何、如何；敘事順序分為順敘、倒敘、插敘與補敘。',
+      '2. 《論語》為儒家語錄體經典，記錄孔子與弟子言行；「己所不欲，勿施於人」體現「恕道」。',
+      '3. 借景抒情：透過描寫自然景物來襯托或寄託作者內心情感（如「感時花濺淚」）。',
+    ],
+    exampleTitle: '敘事順序與修辭判別',
+    exampleStem: '朱自清〈背影〉開頭寫道：「我與父親不相見已二年餘了，我最不能忘記的是他的背影。」此處運用了哪一種敘事順序？',
+    exampleAnswer: '倒敘法',
+    exampleSolution: '文章先點出最難忘的「背影」結果，再回憶兩年前浦口車站送別經過，屬於倒敘法，能開門見山吸引讀者。',
+    practiceStem: '請寫出「己所不欲，勿施於人」所代表的儒家核心德目。',
+    practiceAnswer: '恕道（推己及人）',
+  },
+  {
+    id: 'jc-9-1',
+    stage: 'junior',
+    gradeLabel: '國九國文',
+    subject: 'chinese',
+    subjectLabel: '國文',
+    chapter: '議論文與宋詞元曲',
+    conceptTitle: '議論文三要素（論點、論據、論證）與詞曲比較',
+    keyPoints: [
+      '1. 議論文三要素：論點（作者主張）、論據（舉例、名言、數據）、論證（舉例論證、正反對比、因果推論）。',
+      '2. 宋詞依字數分為小令（58字以內）、中調（59–90字）、長調（91字以上）；風格分婉約派（李清照）與豪放派（蘇軾、辛棄疾）。',
+      '3. 元曲包含散曲（小令、套數）與雜劇，特色為可加「襯字」以使語氣生動自然。',
+    ],
+    exampleTitle: '宋詞派別與襯字概念',
+    exampleStem: '「大江東去，浪淘盡，千古風流人物。」出自蘇軾〈念奴嬌〉，屬於哪一種詞風？〈念奴嬌〉是詞牌名還是題目？',
+    exampleAnswer: '豪放派；〈念奴嬌〉是詞牌名',
+    exampleSolution: '蘇軾開創豪放詞風；〈念奴嬌〉規定詞的字數、平仄與押韻，屬於詞牌名，與內容無直接關係。',
+    practiceStem: '議論文的三大構成要素為何？',
+    practiceAnswer: '論點、論據、論證',
+  },
+  {
+    id: 'sc-11-1',
+    stage: 'senior',
+    gradeLabel: '高中國文',
+    subject: 'chinese',
+    subjectLabel: '國文',
+    chapter: '核心古文選讀',
+    conceptTitle: '蘇軾〈赤壁賦〉：主客問答與「變與不變」哲思',
+    keyPoints: [
+      '1. 賦體特色：採「主客問答」形式，抑客伸主，表達作者在貶謫困境中的自我開解。',
+      '2. 「變」與「不變」：「蓋將自其變者而觀之，則天地曾不能以一瞬；自其不變者而觀之，則物與我皆無盡也。」',
+      '3. 達觀人生態度：與「江上之清風，與山間之明月」同樂，取之無禁、用之不竭。',
+    ],
+    exampleTitle: '〈赤壁賦〉哲理主旨分析',
+    exampleStem: '〈赤壁賦〉中「客」為何感到悲傷？蘇軾如何用「水與月」開導客？',
+    exampleAnswer: '客感嘆人生短暫、生命無常；蘇軾指出水月雖逝卻未曾消逝，萬物與我皆無盡',
+    exampleSolution: '客因曹操一世之雄而今安在，感到「哀吾生之須臾」；蘇軾以「逝者如斯，而未嘗往也」說明物我皆永恆，不必羨慕長江無窮。',
+    practiceStem: '寫出〈赤壁賦〉中「取之無禁，用之不竭」所指的兩樣自然景物。',
+    practiceAnswer: '江上之清風、山間之明月',
+  },
+  {
+    id: 'sc-12-1',
+    stage: 'senior',
+    gradeLabel: '高三國文',
+    subject: 'chinese',
+    subjectLabel: '國文',
+    chapter: '現代詩與混合題策略',
+    conceptTitle: '現代詩意象分析與文意歸納判讀',
+    keyPoints: [
+      '1. 現代詩不拘格律與押韻，重視「意象」（具體事物＋主觀情感）與留白、跨行節奏。',
+      '2. 混合題作答步驟：先定位題幹關鍵詞 → 回原文圈選對應句段 → 依字數限制精簡轉譯，避免照抄冗字。',
+      '3. 雙文本比較：找出兩篇文章的共同主題，再比較觀點、立場或寫作視角差異。',
+    ],
+    exampleTitle: '現代詩意象解讀',
+    exampleStem: '鄭愁予〈錯誤〉：「我達達的馬蹄是美麗的錯誤／我不是歸人，是個過客……」此處「馬蹄聲」與「過客」傳達出什麼樣的情感落差？',
+    exampleAnswer: '思婦滿懷期待卻落空的惆悵與無奈',
+    exampleSolution: '馬蹄聲帶來歸來的希望，但「過客」打破期待，形成「美麗的錯誤」之張力。',
+    practiceStem: '解答學測國文混合題時，除了找出原文依據，還必須特別注意題目規定的哪兩項限制？',
+    practiceAnswer: '字數限制與作答角度（是否要求用自己的話或擷取關鍵詞）',
+  },
+
+  // ==================== 國中英文／高中英文（補充完整） ====================
+  {
+    id: 'je-7-1',
+    stage: 'junior',
+    gradeLabel: '國中英文',
+    subject: 'english',
+    subjectLabel: '英文',
+    chapter: '基礎時態與名詞',
+    conceptTitle: '現在簡單式、現在進行式與可數／不可數名詞',
+    keyPoints: [
+      '1. 現在簡單式表「習慣、事實、真理」，第三人稱單數主詞動詞加 `-s / -es`（否定與疑問用 `does / doesn\'t`）。',
+      '2. 現在進行式：`be + V-ing`，表「此刻正在進行的動作」，常搭配 `now, look, listen`。',
+      '3. 不可數名詞（如 `water, money, homework, advice`）恆為單數，不可加 `a/an` 或 `-s`，搭配 `much / a little`。',
+    ],
+    exampleTitle: '時態與數量詞選擇',
+    exampleStem: '填入正確形式：(1) Listen! Someone _______ (sing) in the room. (2) He _______ (go) to school by bus every day.',
+    exampleAnswer: '(1) is singing (2) goes',
+    exampleSolution: '(1) `Listen!` 提示現在進行式，`Someone` 視作單數故填 `is singing`；(2) `every day` 為習慣，主詞 `He` 為三單故填 `goes`。',
+    practiceStem: '選出正確名詞與數量詞：There is _______ (many / much) homework today.',
+    practiceAnswer: 'much',
+  },
+  {
+    id: 'je-9-1',
+    stage: 'junior',
+    gradeLabel: '國中英文',
+    subject: 'english',
+    subjectLabel: '英文',
+    chapter: '形容詞比較級與關係代名詞',
+    conceptTitle: '比較級／最高級變化與關係代名詞 who / which / that',
+    keyPoints: [
+      '1. 比較級：`A + be + 形容詞比較級 (-er / more...) + than + B`；最高級：`the + 形容詞最高級 (-est / most...) + in/of...`。',
+      '2. 關係代名詞引導形容詞子句修飾先行詞：先行詞為人用 `who / that`；為事物用 `which / that`。',
+      '3. 先行詞包含「人與物」或前有「最高級、序數、all / the only」時，關代限定用 `that`。',
+    ],
+    exampleTitle: '關係代名詞合併句子',
+    exampleStem: '用關係代名詞合併兩句：I know the girl. The girl is wearing a red dress.',
+    exampleAnswer: 'I know the girl who/that is wearing a red dress.',
+    exampleSolution: '先行詞 `the girl` 為人且在從屬子句中當主詞，故用 `who` 或 `that` 連接。',
+    practiceStem: '填入正確比較級：Math is _______ (difficult) than English for me.',
+    practiceAnswer: 'more difficult',
+  },
+  {
+    id: 'se-11-1',
+    stage: 'senior',
+    gradeLabel: '高中英文',
+    subject: 'english',
+    subjectLabel: '英文',
+    chapter: '進階子句與特殊句型',
+    conceptTitle: '關係副詞 (where / when / why) 與強調句型 It is... that...',
+    keyPoints: [
+      '1. 關係副詞：`where (= in/at/on which)`、`when (= in/on/at which)`、`why (= for which)`，其後必須接「完整子句」（不缺主詞或受詞）。',
+      '2. 判斷口訣：子句缺主詞／受詞用關係代名詞（which/that）；子句完整表時間／地點用關係副詞（when/where）。',
+      '3. 強調句型：`It is/was + 被強調部分 + that/who + 其餘部分`，去掉 `It is... that` 後原句仍成立。',
+    ],
+    exampleTitle: '關代 vs. 關係副詞判斷',
+    exampleStem: '填入 `which` 或 `where`：(1) This is the town _______ I grew up. (2) This is the town _______ I visited last year.',
+    exampleAnswer: '(1) where (2) which',
+    exampleSolution: '(1) `I grew up` 為主詞＋不及物動詞之完整子句，缺地點副詞故用 `where`；(2) `visited` 缺受詞，故用 `which`。',
+    practiceStem: '將畫線部分改寫為強調句：Tom broke the window yesterday. (強調 Tom)',
+    practiceAnswer: 'It was Tom who/that broke the window yesterday.',
+  },
+
+  // ==================== 國中自然（光、熱、地球科學補充） ====================
+  {
+    id: 'js-8a-2',
+    stage: 'junior',
+    gradeLabel: '國八理化',
+    subject: 'science',
+    subjectLabel: '自然（理化）',
+    chapter: '第 4 章 光、折射與透鏡成像',
+    conceptTitle: '光的反射、折射定律與凸透鏡成像規律',
+    keyPoints: [
+      '1. 光的反射定律：入射角等於反射角；平面鏡成「正立相等虛像」，物距等於像距。',
+      '2. 折射規律：光從「快介質（空氣）」進入「慢介質（水、玻璃）」時，折射角小於入射角（偏向法線）。',
+      '3. 凸透鏡成像（焦距 $f$）：物在 $2f$ 外成縮小倒立實像；在 $f\\sim 2f$ 成放大倒立實像；在 $f$ 內成放大正立虛像（放大鏡）。',
+    ],
+    exampleTitle: '凸透鏡成像位置判別',
+    exampleStem: '一凸透鏡焦距為 $10\\text{ cm}$，若將燭火置於鏡前 $15\\text{ cm}$ 處，紙屏上會呈現何種性質的像？',
+    exampleAnswer: '放大、倒立、實像',
+    exampleSolution: '焦距 $f = 10\\text{ cm}$，$2f = 20\\text{ cm}$，物距 $15\\text{ cm}$ 介於 $f$ 與 $2f$ 之間，故成放大倒立實像（投影機原理）。',
+    practiceStem: '近視眼應配戴凹透鏡還是凸透鏡來矯正視力？',
+    practiceAnswer: '凹透鏡',
+  },
+  {
+    id: 'js-9e-1',
+    stage: 'junior',
+    gradeLabel: '國九地科',
+    subject: 'science',
+    subjectLabel: '自然（地科）',
+    chapter: '板塊構造與天氣系統',
+    conceptTitle: '板塊交界類型與台灣天氣系統（氣壓、鋒面）',
+    keyPoints: [
+      '1. 板塊三種邊界：張裂性（中洋脊、形成新海洋地殼）、聚合性（海溝、島弧、造山，如台灣為菲律賓海與歐亞板塊聚合）、錯動性（轉形斷層）。',
+      '2. 高氣壓中心氣流「下沉、順時針向外旋出」（北半球），多為晴朗好天氣；低氣壓中心「上升、逆時針向內旋入」，易成雲致雨。',
+      '3. 台灣 5–6 月梅雨受「滯留鋒」影響，夏季常受太平洋高壓與颱風影響。',
+    ],
+    exampleTitle: '台灣板塊運動與低氣壓',
+    exampleStem: '說明台灣島主要是由哪兩個板塊擠壓抬升而成？北半球低氣壓中心的氣流垂直運動方向為何？',
+    exampleAnswer: '歐亞板塊與菲律賓海板塊；氣流上升',
+    exampleSolution: '菲律賓海板塊向西北擠壓歐亞板塊形成台灣造山帶；低氣壓中心空氣輻合上升，冷卻凝結易降雨。',
+    practiceStem: '地震「規模」與「震度」有何不同？哪一個在同一次地震中各地皆相同？',
+    practiceAnswer: '規模代表地震釋放的總能量，各地皆相同；震度代表各地搖晃程度，各地不同',
+  },
+
+  // ==================== 高中生物／化學補充 ====================
+  {
+    id: 'ss-11-bio-1',
+    stage: 'senior',
+    gradeLabel: '高中生物',
+    subject: 'science',
+    subjectLabel: '生物',
+    chapter: '遺傳與分子生物學',
+    conceptTitle: '中心法則：DNA 複製、轉錄與轉譯',
+    keyPoints: [
+      '1. 中心法則（Central Dogma）：$\\text{DNA} \\xrightarrow{\\text{轉錄}} \\text{mRNA} \\xrightarrow{\\text{轉譯}} \\text{蛋白質}$。',
+      '2. 鹼基互補配對：DNA 中 $A=T、C\\equiv G$；轉錄為 RNA 時，$A$ 對應 $U$（尿嘧啶）而非 $T$。',
+      '3. 轉譯於細胞質的「核糖體」進行，每三個連續核苷酸構成一個「密碼子」，決定一個胺基酸。',
+    ],
+    exampleTitle: 'DNA 轉錄為 mRNA 序列',
+    exampleStem: '若 DNA 模板股的鹼基序列為 $3\'-\\text{TACGGT}-5\'$，則轉錄出的 mRNA 序列為何？可轉譯出幾個胺基酸？',
+    exampleAnswer: '$5\'-\\text{AUGCCA}-3\'$；$2$ 個胺基酸',
+    exampleSolution: '依互補原則（$T\\to A, A\\to U, C\\to G, G\\to C$）得 $5\'-\\text{AUGCCA}-3\'$，共 $6$ 個鹼基 $= 2$ 個密碼子，決定 $2$ 個胺基酸。',
+    practiceStem: '真核細胞中「轉錄」與「轉譯」分別發生在細胞的哪個部位？',
+    practiceAnswer: '轉錄在細胞核；轉譯在細胞質（核糖體）',
+  },
+  {
+    id: 'ss-11-chem-2',
+    stage: 'senior',
+    gradeLabel: '高中化學',
+    subject: 'science',
+    subjectLabel: '化學',
+    chapter: '化學平衡',
+    conceptTitle: '勒沙特列原理（濃度、壓力、溫度對平衡之影響）',
+    keyPoints: [
+      '1. 勒沙特列原理：當可逆反應達平衡時，若改變外部條件（濃度、壓力、溫度），平衡會向「抵銷該改變」的方向移動。',
+      '2. 壓力影響：加壓（縮小體積）使平衡向「氣體總莫耳數較少」的一方移動。',
+      '3. 催化劑只能同等加快正逆反應速率、縮短達平衡時間，**不會**改變平衡常數 $K$ 與平衡移動方向。',
+    ],
+    exampleTitle: '哈柏法製氨平衡移動判斷',
+    exampleStem: '在可逆放熱反應 $\\text{N}_{2(g)} + 3\\text{H}_{2(g)} \\rightleftharpoons 2\\text{NH}_{3(g)} + \\text{熱量}$ 中，若「加壓」與「降溫」，平衡分別向哪一方移動？',
+    exampleAnswer: '皆向右（生成氨的方向）移動',
+    exampleSolution: '左方氣體共 $1+3=4\\text{ mol}$，右方 $2\\text{ mol}$，加壓向莫耳數少（右）移動；正反應放熱，降溫向放熱方向（右）移動。',
+    practiceStem: '在上述平衡系統中加入鐵粉催化劑，氨氣的最終產率會增加、減少或不變？',
+    practiceAnswer: '不變（僅加快達平衡速率）',
+  },
+
+  // ==================== 國中社會（歷史／地理／公民） ====================
+  {
+    id: 'jsoc-7-hist',
+    stage: 'junior',
+    gradeLabel: '國中歷史',
+    subject: 'social',
+    subjectLabel: '社會（歷史）',
+    chapter: '臺灣史核心脈絡',
+    conceptTitle: '荷西時期、清領開港通商與日治時期現代化',
+    keyPoints: [
+      '1. 荷西時期（17世紀）：荷蘭占領南臺灣（熱蘭遮城），輸出鹿皮與蔗糖；西班牙占領北臺灣（雞籠、淡水）。',
+      '2. 清領後期（1860年代）：《天津條約》《北京條約》後臺灣開港通商（安平、打狗、淡水、雞籠），茶、糖、樟腦成為三大出口商品，經濟重心北移。',
+      '3. 日治時期：前期武裝抗日（噍吧哖事件）與霧社事件，1920年代轉為非武裝政治社會運動（臺灣文化協會、臺灣議會設置請願運動）。',
+    ],
+    exampleTitle: '清領開港通商的影響',
+    exampleStem: '1860 年代臺灣開港通商後，哪三項商品大量出口並帶動中北部山區開發與台北大稻埕崛起？',
+    exampleAnswer: '茶葉、蔗糖、樟腦',
+    exampleSolution: '北部的茶葉與樟腦外銷激增，使臺灣經濟重心由南部府城轉移至北部台北（大稻埕）。',
+    practiceStem: '日治時期由林獻堂、蔣渭水等人推動、啟蒙臺灣民智的重要組織為何？',
+    practiceAnswer: '臺灣文化協會',
+  },
+  {
+    id: 'jsoc-8-geo',
+    stage: 'junior',
+    gradeLabel: '國中地理',
+    subject: 'social',
+    subjectLabel: '社會（地理）',
+    chapter: '臺灣地形、氣候與經緯度時區',
+    conceptTitle: '經緯度判讀、時區計算與臺灣季風氣候',
+    keyPoints: [
+      '1. 緯度（橫線）以赤道 $0^\\circ$ 分南北半球；經度（縱線）以本初經線 $0^\\circ$ 分東西半球，全球共分 24 時區，每差 $15^\\circ$ 經度相差 $1$ 小時（東加西減）。',
+      '2. 臺灣因北回歸線（$23.5^\\circ\\text{N}$）通過嘉義、花蓮，北部屬副熱帶季風、南部屬熱帶季風氣候。',
+      '3. 地形作用力：冬季東北季風迎風面（基隆、宜蘭）多地形雨；夏季西南季風使中南部多雨，冬季中南部為背風面乾季。',
+    ],
+    exampleTitle: '時區計算練習',
+    exampleStem: '臺灣位於東經 $120^\\circ$（東八區），倫敦位於經度 $0^\\circ$。當臺灣時間為上午 10:00 時，倫敦時間為幾點？',
+    exampleAnswer: '同日凌晨 02:00',
+    exampleSolution: '兩地經度差 $120^\\circ \\div 15^\\circ = 8$ 小時；倫敦在臺灣西方（東加西減），故 $10 - 8 = 2$，為同日凌晨 02:00。',
+    practiceStem: '北回歸線通過臺灣哪兩個縣市（寫出代表地標縣市即可）？',
+    practiceAnswer: '嘉義縣（水上）與花蓮縣（瑞穗／豐濱）',
+  },
+  {
+    id: 'jsoc-9-civ',
+    stage: 'junior',
+    gradeLabel: '國中公民',
+    subject: 'social',
+    subjectLabel: '社會（公民）',
+    chapter: '法律責任與經濟學基礎',
+    conceptTitle: '權力分立、民法刑事責任年齡與供需法則',
+    keyPoints: [
+      '1. 權力分立與制衡：我國中央政府分為行政、立法、司法、考試、監察五院（立法院負責制定法律與審查預算，大法官負責憲法解釋）。',
+      '2. 刑事責任年齡：未滿 14 歲無責任能力不罰；14～18 歲為限制責任能力（得減輕其刑）；18 歲以上為完全責任能力。民事完全行為能力為 18 歲。',
+      '3. 經濟基本概念：機會成本為「放棄的選擇中價值最高者」；需求法則為價格越高、需求量越少（呈反向變動）。',
+    ],
+    exampleTitle: '機會成本判斷',
+    exampleStem: '小明週六下午有三個選擇：打工可賺 600 元、看電影花 300 元、在家讀書（心理價值 500 元）。若小明選擇去打工，他的機會成本（不含外顯支出）為何？',
+    exampleAnswer: '在家讀書（價值 500 元）',
+    exampleSolution: '機會成本是未選擇方案中「價值最高者」，放棄看電影與讀書中，讀書的價值 500 元高於看電影，故機會成本為 500 元。',
+    practiceStem: '我國《民法》現行規定滿幾歲即為成年人，具備完全行為能力？',
+    practiceAnswer: '18 歲',
+  },
+
+  // ==================== 高中社會（歷史／地理／公民） ====================
+  {
+    id: 'ssoc-10-hist',
+    stage: 'senior',
+    gradeLabel: '高中歷史',
+    subject: 'social',
+    subjectLabel: '社會（歷史）',
+    chapter: '東亞與現代世界秩序',
+    conceptTitle: '冷戰兩極格局、美蘇對抗與全球化發展',
+    keyPoints: [
+      '1. 二戰後形成美蘇冷戰（1947–1991）：美國推行馬歇爾計畫、成立北約（NATO）；蘇聯成立華沙公約組織，形成資本主義與共產主義兩大陣營。',
+      '2. 東亞冷戰前線：韓戰（1950）爆發後，美國派遣第七艦隊協防臺灣海峽，將臺灣納入西太平洋反共防線。',
+      '3. 1991 年蘇聯解體標誌冷戰結束，國際政治轉向多極化與區域經濟整合（如歐盟、APEC）。',
+    ],
+    exampleTitle: '冷戰時期關鍵事件因果',
+    exampleStem: '說明 1950 年「韓戰」爆發如何直接影響美國對中華民國（臺灣）的政策轉向？',
+    exampleAnswer: '美國改採「圍堵政策」，派第七艦隊巡防台海並提供美援',
+    exampleSolution: '韓戰使美國意識到東亞防線危機，一改先前「袖手旁觀」政策，派第七艦隊協防台灣海峽並展開長期軍事與經濟援助。',
+    practiceStem: '冷戰時期以美國為首與蘇聯為首的兩大軍事同盟分別為何？',
+    practiceAnswer: '北大西洋公約組織（NATO）與華沙公約組織',
+  },
+  {
+    id: 'ssoc-11-geo',
+    stage: 'senior',
+    gradeLabel: '高中地理',
+    subject: 'social',
+    subjectLabel: '社會（地理）',
+    chapter: '地理資訊與人口都市化',
+    conceptTitle: 'GIS 空間分析（疊圖／環域）與人口轉型模式',
+    keyPoints: [
+      '1. GIS 核心分析功能：環域分析（Buffer，劃定距離範圍如學校 500m 禁菸區）、疊圖分析（Overlay，多層圖資交集找最適區位）、路網分析（最短路徑）。',
+      '2. 人口轉型四階段：高出生高死亡（低成長）→ 高出生低死亡（人口爆炸）→ 出生率下降（成長趨緩）→ 低出生低死亡（高齡少子化）。',
+      '3. 都市化指標為「都市人口占總人口比例」，發展中國家常出現「假性都市化」與貧民窟問題。',
+    ],
+    exampleTitle: 'GIS 分析方法選擇',
+    exampleStem: '政府欲評估某條河川「沿岸 100 公尺內」有哪些「坡度超過 30 度」的敏感住宅區，應依序使用哪兩種 GIS 空間分析功能？',
+    exampleAnswer: '環域分析（Buffer）與疊圖分析（Overlay）',
+    exampleSolution: '先用「環域分析」圈出河川沿岸 100 公尺範圍，再與坡度圖層、住宅區圖層進行「疊圖分析」找出交集區域。',
+    practiceStem: '台灣目前處於人口轉型模式的第幾階段？面臨的主要人口結構挑戰為何？',
+    practiceAnswer: '第四階段（低穩定階段）；少子化與高齡化',
+  },
+  {
+    id: 'ssoc-12-civ',
+    stage: 'senior',
+    gradeLabel: '高中公民',
+    subject: 'social',
+    subjectLabel: '社會（公民）',
+    chapter: '憲法基本權與總體經濟',
+    conceptTitle: '比例原則（三階審查）與總體經濟指標（GDP／CPI）',
+    keyPoints: [
+      '1. 憲法第 23 條「比例原則」三子原則：適當性（手段能達成目的）、必要性（最小侵害手段）、衡量性（手段與目的不能顯失均衡）。',
+      '2. 國內生產毛額（GDP）：一國「境內」在一定期間內生產的所有「最終」商品與勞務的市場價值總和（不含中間財與二手交易）。',
+      '3. 消費者物價指數（CPI）用來衡量通貨膨脹；央行常透過調升利率（緊縮性貨幣政策）來抑制通膨。',
+    ],
+    exampleTitle: 'GDP 計算項目判斷',
+    exampleStem: '下列哪一項應計入台灣今年的 GDP？(A) 小明買進台積電股票 10 萬元 (B) 麵包店購買麵粉 5000 元 (C) 消費者在超商購買現煮咖啡 55 元 (D) 買賣二手汽車 30 萬元。',
+    exampleAnswer: '(C) 消費者在超商購買現煮咖啡 55 元',
+    exampleSolution: '(A) 屬金融資產轉移；(B) 麵粉為中間財（避免重複計算）；(D) 二手交易非當期生產；僅 (C) 為當期最終商品消費，計入 GDP。',
+    practiceStem: '當政府限制人民自由時，必須選擇「侵害最小」的手段，這符合比例原則中的哪一項子原則？',
+    practiceAnswer: '必要性原則（最小侵害原則）',
+  },
 ];
 
 export function buildConceptHandoutContent(concept: CurriculumConcept): ChapterDoc['content'] {
@@ -804,6 +1193,41 @@ export function buildConceptHandoutContent(concept: CurriculumConcept): ChapterD
         content: parseStemWithInlineMath(pt),
       })),
     },
+    ...(concept.diagramSvg
+      ? [
+          {
+            type: 'figure',
+            attrs: {
+              kind: 'svg',
+              caption: concept.diagramSvg.caption,
+              svgMarkup: concept.diagramSvg.svgMarkup,
+            },
+          },
+        ]
+      : []),
+    ...(concept.table
+      ? [
+          {
+            type: 'table',
+            content: [
+              {
+                type: 'tableRow',
+                content: concept.table.headers.map((h) => ({
+                  type: 'tableHeader',
+                  content: [{ type: 'paragraph', content: parseStemWithInlineMath(h) }],
+                })),
+              },
+              ...concept.table.rows.map((row) => ({
+                type: 'tableRow',
+                content: row.map((cell) => ({
+                  type: 'tableCell',
+                  content: [{ type: 'paragraph', content: parseStemWithInlineMath(cell) }],
+                })),
+              })),
+            ],
+          },
+        ]
+      : []),
     {
       type: 'subtitleBar',
       attrs: {

@@ -53,7 +53,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import { EditorContext, type EditionMode } from './EditorContext.js';
-import { DOCUMENT_STYLE_THEME_LIST, DOCUMENT_STYLE_THEMES } from './themePresets.js';
+import { DOCUMENT_STYLE_THEME_LIST, DOCUMENT_STYLE_THEMES, resolveStyleTheme } from './themePresets.js';
 import { FontSizeExtension } from './extensions/FontSize.js';
 import { IndentExtension, LineHeightExtension } from './extensions/WordParagraph.js';
 import { MathBlockExtension, MathInlineExtension } from './extensions/MathNodes.js';
@@ -326,7 +326,7 @@ export function HandoutEditor({
   edition,
   onEditionChange,
   choiceStyle,
-  styleTheme = 'classic-bw',
+  styleTheme = 'buxiban',
   onStyleThemeChange,
   onChange,
   onSplitChapter,
@@ -507,11 +507,12 @@ export function HandoutEditor({
   const paperMinHeightPx = orientation === 'portrait' ? paperDims.h : paperDims.w;
   const marginCfg = MARGIN_PRESETS[marginPreset];
 
-  const activeThemePreset = DOCUMENT_STYLE_THEMES[styleTheme] ?? DOCUMENT_STYLE_THEMES['classic-bw'];
+  const activeTheme = resolveStyleTheme(styleTheme);
+  const activeThemePreset = DOCUMENT_STYLE_THEMES[activeTheme];
 
   return (
     <EditorContext.Provider
-      value={{ edition, choiceStyle, styleTheme, onSendToBoard, onSaveToBank }}
+      value={{ edition, choiceStyle, styleTheme: activeTheme, onSendToBoard, onSaveToBank }}
     >
       <div className="flex flex-1 min-h-0 flex-col overflow-hidden bg-white">
         {/* Word-style Grouped Ribbon (Fixed, never scrolls away) */}
@@ -550,7 +551,7 @@ export function HandoutEditor({
                 >
                   <span className="px-1 text-[11px] font-semibold text-slate-500">風格：</span>
                   {DOCUMENT_STYLE_THEME_LIST.map((preset) => {
-                    const active = styleTheme === preset.id;
+                    const active = activeTheme === preset.id;
                     return (
                       <button
                         key={preset.id}

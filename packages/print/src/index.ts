@@ -233,56 +233,62 @@ export function getPrintCss(options: PrintRenderOptions): string {
       overflow: hidden;
     }
     ${
-      options.theme === 'academic-blue'
+      options.theme === 'magazine'
         ? `
-      .title-bar { background: #172554; color: #ffffff; border: 1pt solid #1e3a8a; border-radius: 6px; padding: 8px 12px; }
-      .title-bar-unit { background: #3b82f6; color: #ffffff; border-color: #60a5fa; border-radius: 4px; }
-      .title-bar-sub { color: #dbeafe; }
-      .subtitle-bar { border-left-color: #1d4ed8; border-bottom: 1.5pt solid #1d4ed8; background: #eff6ff; color: #172554; }
-      .subtitle-bar-tag { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; border-radius: 3px; }
-      .callout-box { border-color: #bfdbfe; border-left: 3.5pt solid #1d4ed8; background: #eff6ff; border-radius: 6px; }
-      .callout-badge { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; border-radius: 3px; }
-      .block-example { border-color: #c7d2fe; border-left: 3pt solid #4f46e5; background: #eef2ff; border-radius: 6px; }
-      .block-example .block-badge { background: #4f46e5; color: #ffffff; border-color: #4f46e5; border-radius: 3px; }
-      .solution-box { border-color: #fde68a; border-left: 2.5pt solid #d97706; background: #fffbeb; border-radius: 4px; }
+      body { background: #faf7f0; color: #1c1917; font-family: "PMingLiU", "Noto Serif TC", "Times New Roman", serif; }
+      .title-bar { border: none; padding: 8px 0; }
+      .title-bar-unit { font-size: 24pt; border: none; border-right: 1pt solid #a8a29e; padding-right: 12px; }
+      .subtitle-bar { border-left: none; border-bottom: 0.75pt solid #a8a29e; padding: 4px 0; }
+      .subtitle-bar-tag { border: none; font-size: 8pt; letter-spacing: 0.1em; color: #78716c; padding: 0; }
+      .callout-box { border: none; border-top: 2.5pt double #44403c; border-bottom: 2.5pt double #44403c; padding: 10px 6px; }
+      .block-example { border: none; border-bottom: 0.75pt solid #d6d3d1; padding: 6px 0 10px 0; }
+      .block-example .block-badge { border-radius: 999px; border: 0.75pt solid #292524; }
     `
-        : options.theme === 'warm-editorial'
+        : options.theme === 'notebook'
           ? `
-      body { background: #fcfaf4; color: #1c1917; font-family: "PMingLiU", "Noto Serif TC", "Times New Roman", serif; }
-      .title-bar { border-top: 2.5pt double #292524; border-bottom: 2.5pt double #292524; background: #f6f1e6; padding: 8px 6px; }
-      .title-bar-unit { background: #292524; color: #fcfaf4; border-color: #292524; }
-      .subtitle-bar { border-left-color: #14532d; border-bottom-color: #a8a29e; background: #f7f4eb; }
-      .subtitle-bar-tag { background: #14532d; color: #ffffff; border-color: #14532d; }
-      .callout-box { border-color: #d6d3d1; border-left: 3.5pt solid #14532d; background: #f7f4eb; }
-      .block-example { border-color: #d6d3d1; border-left: 3pt solid #78350f; background: #ffffff; }
-      .block-example .block-badge { background: #78350f; color: #fcfaf4; border-color: #78350f; }
-      .solution-box { border: 0.75pt dashed #92400e; background: #faf5ea; }
+      body { background: #fffefb; color: #0f172a; }
+      .title-bar { border: 1.5pt dashed #334155; background: #fef9e7; box-shadow: 3px 3px 0 #1e293b; padding: 8px 12px; }
+      .title-bar-unit { border-radius: 999px; background: #fde68a; border: 1.25pt solid #1e293b; }
+      .subtitle-bar { border: none; }
+      .subtitle-bar-tag { border-radius: 999px; background: #fde68a; border: 1.25pt solid #1e293b; }
+      .subtitle-bar-main { background: linear-gradient(transparent 55%, #fde68a 55%); }
+      .callout-box { border: 1.5pt solid #1e293b; border-radius: 8px; box-shadow: 2px 2px 0 #1e293b; background: #fffef5; }
+      .callout-badge { background: #14b8a6; color: #ffffff; border: 1pt solid #1e293b; border-radius: 0 999px 999px 0; }
+      .block-example { border: 1.5pt solid #1e293b; border-radius: 10px; box-shadow: 2px 2px 0 #1e293b; background: #fffdf7; }
+      .block-example .block-badge { border-radius: 999px; background: #e0f2fe; border: 1.25pt solid #1e293b; }
+      .solution-box { border: 1.25pt dashed #0369a1; border-radius: 6px; background: #f0f9ff; }
     `
-          : options.theme === 'coral-note'
+          : options.theme === 'textbook'
             ? `
-      .title-bar { border: 1.5pt solid #f97316; background: #fff7ed; border-radius: 8px; padding: 8px 12px; }
-      .title-bar-unit { background: #f97316; color: #ffffff; border-color: #f97316; border-radius: 999px; }
-      .subtitle-bar { border-left-color: #f97316; border-bottom: 1.5pt solid #10b981; background: #ecfdf5; }
-      .subtitle-bar-tag { background: #059669; color: #ffffff; border-color: #059669; border-radius: 999px; }
-      .callout-box { border: 1.25pt solid #6ee7b7; background: #ecfdf5; border-radius: 8px; }
-      .callout-badge { background: #059669; color: #ffffff; border-color: #059669; border-radius: 999px; }
-      .block-example { border: 1.25pt solid #fed7aa; background: #fff7ed; border-radius: 8px; }
-      .block-example .block-badge { background: #f97316; color: #ffffff; border-color: #f97316; border-radius: 999px; }
-      .solution-box { border: 1pt dashed #fb923c; background: #fff7ed; border-radius: 6px; }
+      .title-bar { border: 1pt solid #164e63; border-radius: 6px; overflow: hidden; padding: 0; }
+      .title-bar-unit { background: #164e63; color: #ffffff; border: none; padding: 10px 14px; }
+      .subtitle-bar { border-left: none; border-bottom: 1.5pt solid #155e75; }
+      .subtitle-bar-tag { border-radius: 999px; background: #155e75; color: #ffffff; border-color: #155e75; }
+      .callout-box { border: 1pt solid #155e75; border-radius: 6px; background: #ecfeff; }
+      .callout-badge { background: #155e75; color: #ffffff; border-color: #155e75; }
+      .block-example { border: 1pt solid #155e75; border-radius: 6px; background: #ffffff; }
+      .block-example .block-badge { background: #164e63; color: #ffffff; border-color: #164e63; }
+      .solution-box { border: none; border-left: 3pt solid #0e7490; background: #ecfeff; }
     `
-            : options.theme === 'minimal-clean'
+            : options.theme === 'academic'
               ? `
-      .title-bar { border-top: none; border-bottom: 1.5pt solid #0f172a; padding: 4px 0 8px 0; }
-      .title-bar-unit { background: #0f172a; color: #ffffff; }
-      .subtitle-bar { border-left: none; border-bottom: 0.75pt solid #cbd5e1; padding: 4px 0; }
-      .subtitle-bar-tag { background: #e2e8f0; border-color: transparent; }
-      .callout-box { border: none; border-left: 2pt solid #0f172a; background: #f8fafc; padding: 6px 12px; }
-      .callout-badge { background: #0f172a; color: #ffffff; }
-      .block-example { border: none; border-top: 0.75pt solid #e2e8f0; border-bottom: 0.75pt solid #e2e8f0; padding: 8px 0; }
-      .block-example .block-badge { background: #0f172a; color: #ffffff; }
-      .solution-box { border: none; border-left: 1.5pt solid #94a3b8; background: #f8fafc; }
+      body { font-family: "PMingLiU", "Noto Serif TC", "Times New Roman", serif; }
+      .title-bar { border-top: none; border-bottom: 0.75pt solid #0f172a; padding: 4px 0 6px 0; }
+      .title-bar-unit { border: none; }
+      .subtitle-bar { border: none; padding: 4px 0; }
+      .subtitle-bar-tag { border: none; }
+      .callout-box { border: none; border-left: 1.5pt solid #0f172a; padding: 2px 0 2px 10px; }
+      .callout-badge { border: none; padding: 0; }
+      .block-example { border: none; padding: 4px 0; }
+      .block-example .block-badge { border: none; padding: 0; }
+      .solution-box { border: none; border-left: 1pt solid #64748b; padding: 2px 0 2px 8px; }
     `
-              : ''
+              : `
+      .subtitle-bar { border-left: none; border-bottom: 3pt double #000000; padding: 2px 0; }
+      .subtitle-bar-tag { background: #000000; color: #ffffff; padding: 1px 10px; }
+      .block-example { border: none; border-left: 4pt solid #cbd5e1; padding: 4px 0 4px 12px; }
+      .solution-box { border: 1pt dotted #000000; border-radius: 8px; }
+    `
     }
   `;
 }
@@ -358,6 +364,14 @@ export function renderNodeToHtml(
       return `<ol style="margin:4px 0;padding-left:18px;">${childrenHtml}</ol>`;
     case 'listItem':
       return `<li>${childrenHtml}</li>`;
+    case 'table':
+      return `<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:9.5pt;break-inside:avoid;">${childrenHtml}</table>`;
+    case 'tableRow':
+      return `<tr>${childrenHtml}</tr>`;
+    case 'tableHeader':
+      return `<th style="border:0.75pt solid #111827;background:#f1f5f9;padding:5px 8px;text-align:left;font-weight:700;">${childrenHtml}</th>`;
+    case 'tableCell':
+      return `<td style="border:0.75pt solid #111827;padding:5px 8px;text-align:left;">${childrenHtml}</td>`;
     case 'examHeader': {
       const school = escapeHtml(String(node.attrs?.schoolName ?? ''));
       const title = escapeHtml(String(node.attrs?.examTitle ?? ''));

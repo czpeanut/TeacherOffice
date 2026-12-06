@@ -73,6 +73,7 @@ export function WorkspaceView({
 
   // Curriculum concept selector state
   const [conceptStage, setConceptStage] = useState<'all' | SchoolStage>('all');
+  const [conceptSubject, setConceptSubject] = useState<string>('all');
   const [selectedConceptId, setSelectedConceptId] = useState('');
 
   // Question Bank store (for saving blocks from editor)
@@ -347,7 +348,7 @@ export function WorkspaceView({
     const html = renderProjectToPrintHtml(project, allChapters, {
       edition: ed,
       layout: project.layout,
-      theme: project.styleTheme ?? 'classic-bw',
+      theme: project.styleTheme ?? 'buxiban',
     });
     setPrintEdition(ed);
     setPrintHtml(html);
@@ -389,9 +390,10 @@ export function WorkspaceView({
   const filteredConcepts = useMemo(() => {
     return CURRICULUM_CONCEPTS.filter((c) => {
       if (conceptStage !== 'all' && c.stage !== conceptStage) return false;
+      if (conceptSubject !== 'all' && c.subject !== conceptSubject) return false;
       return true;
     });
-  }, [conceptStage]);
+  }, [conceptStage, conceptSubject]);
 
   const handleSelectConcept = async (
     conceptId: string,
@@ -528,6 +530,31 @@ export function WorkspaceView({
               </button>
             ))}
           </div>
+        </div>
+        <div className="mb-1.5 flex flex-wrap gap-1">
+          {(
+            [
+              { id: 'all', label: '全科' },
+              { id: 'chinese', label: '國文' },
+              { id: 'english', label: '英文' },
+              { id: 'math', label: '數學' },
+              { id: 'science', label: '自然' },
+              { id: 'social', label: '社會' },
+            ] as const
+          ).map((sub) => (
+            <button
+              key={sub.id}
+              type="button"
+              onClick={() => setConceptSubject(sub.id)}
+              className={`rounded px-1.5 py-0.5 text-[11px] font-medium cursor-pointer ${
+                conceptSubject === sub.id
+                  ? 'bg-indigo-600 text-white'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              {sub.label}
+            </button>
+          ))}
         </div>
         <select
           value={selectedConceptId}
@@ -705,7 +732,7 @@ export function WorkspaceView({
               edition={edition}
               onEditionChange={setEdition}
               choiceStyle={project.choiceStyle}
-              styleTheme={project.styleTheme ?? 'classic-bw'}
+              styleTheme={project.styleTheme ?? 'buxiban'}
               onStyleThemeChange={handleStyleThemeChange}
               onChange={handleChapterChange}
               onSplitChapter={handleSplitChapter}

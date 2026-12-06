@@ -16,7 +16,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useEditorContext } from '../EditorContext.js';
-import { DOCUMENT_STYLE_THEMES } from '../themePresets.js';
+import { resolveStyleTheme } from '../themePresets.js';
 
 function genId(prefix: string) {
   return `${prefix}-${Math.random().toString(36).slice(2, 8)}`;
@@ -144,54 +144,214 @@ export const ExamHeaderExtension = Node.create({
   },
 });
 
-// 1b. TitleBar (講義標題列 — 支援 5 種版型風格)
+// 1b. TitleBar (講義標題列 — 5 種美編結構風格)
 function TitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   const { styleTheme } = useEditorContext();
-  const theme = DOCUMENT_STYLE_THEMES[styleTheme] ?? DOCUMENT_STYLE_THEMES['classic-bw'];
+  const st = resolveStyleTheme(styleTheme);
   const unitLabel = (node.attrs.unitLabel as string) ?? '單元 1';
   const title = (node.attrs.title as string) ?? '';
   const subtitle = (node.attrs.subtitle as string) ?? '';
 
-  return (
-    <NodeViewWrapper
-      className={`my-3 px-3 py-2.5 transition-colors ${theme.titleBarClass}`}
-      contentEditable={false}
+  const deleteBtn = (
+    <button
+      type="button"
+      onClick={deleteNode}
+      className="rounded p-0.5 text-rose-500 hover:bg-rose-50 cursor-pointer print:hidden"
+      title="刪除標題列"
     >
-      <div className="mb-1 flex items-center justify-between text-[11px] opacity-60 print:hidden">
-        <span>標題列</span>
-        <button
-          type="button"
-          onClick={deleteNode}
-          className="rounded p-0.5 text-rose-500 hover:bg-rose-50 cursor-pointer"
-          title="刪除標題列"
-        >
-          <Trash2 className="h-3.5 w-3.5" />
-        </button>
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+      <Trash2 className="h-3.5 w-3.5" />
+    </button>
+  );
+
+  if (st === 'magazine') {
+    return (
+      <NodeViewWrapper className="my-4 py-3 text-stone-900" contentEditable={false}>
+        <div className="mb-1 flex justify-end print:hidden">{deleteBtn}</div>
+        <div className="flex items-center gap-5">
+          <input
+            type="text"
+            value={unitLabel}
+            onChange={(e) => updateAttributes({ unitLabel: e.target.value })}
+            placeholder="01"
+            className="w-24 shrink-0 bg-transparent text-center font-serif text-4xl font-bold tracking-tight text-stone-900 focus:outline-none"
+          />
+          <div className="h-14 w-px shrink-0 bg-stone-400" />
+          <div className="min-w-0 flex-1 space-y-1">
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => updateAttributes({ title: e.target.value })}
+              placeholder="輸入單元主標題"
+              className="w-full bg-transparent font-serif text-xl font-bold tracking-wide text-stone-950 focus:outline-none"
+            />
+            <input
+              type="text"
+              value={subtitle}
+              onChange={(e) => updateAttributes({ subtitle: e.target.value })}
+              placeholder="副標／年級與科目資訊"
+              className="w-full bg-transparent text-xs tracking-widest uppercase text-stone-500 focus:outline-none"
+            />
+          </div>
+        </div>
+      </NodeViewWrapper>
+    );
+  }
+
+  if (st === 'notebook') {
+    return (
+      <NodeViewWrapper
+        className="relative my-4 border-2 border-slate-800 bg-[#fef9e7] p-1.5 shadow-[4px_4px_0px_#1e293b]"
+        contentEditable={false}
+      >
+        <div className="pointer-events-none absolute -top-2 -left-3 h-4 w-10 -rotate-12 border border-amber-300/80 bg-amber-100/80" />
+        <div className="pointer-events-none absolute -top-2 -right-3 h-4 w-10 rotate-12 border border-amber-300/80 bg-amber-100/80" />
+        <div className="border-2 border-dashed border-slate-700 px-4 py-2.5">
+          <div className="mb-1 flex items-center justify-between text-[11px] text-slate-400 print:hidden">
+            <span>筆記卡標題列</span>
+            {deleteBtn}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5">
+              <input
+                type="text"
+                value={unitLabel}
+                onChange={(e) => updateAttributes({ unitLabel: e.target.value })}
+                placeholder="單元 1"
+                className="w-20 shrink-0 rounded-full border-2 border-slate-800 bg-amber-200 px-2 py-0.5 text-center text-xs font-bold text-slate-900 focus:outline-none"
+              />
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => updateAttributes({ title: e.target.value })}
+                placeholder="輸入單元主標題"
+                className="min-w-0 flex-1 bg-transparent text-lg font-extrabold tracking-wide text-slate-900 focus:outline-none"
+              />
+            </div>
+            <input
+              type="text"
+              value={subtitle}
+              onChange={(e) => updateAttributes({ subtitle: e.target.value })}
+              placeholder="日期／年級科目"
+              className="w-44 bg-transparent text-right text-xs font-semibold text-slate-600 focus:outline-none"
+            />
+          </div>
+        </div>
+      </NodeViewWrapper>
+    );
+  }
+
+  if (st === 'textbook') {
+    return (
+      <NodeViewWrapper
+        className="my-3 flex overflow-hidden rounded-md border border-cyan-900 bg-white"
+        contentEditable={false}
+      >
+        <div className="flex w-28 shrink-0 flex-col items-center justify-center bg-cyan-900 px-2 py-3 text-white">
+          <span className="text-[10px] tracking-widest opacity-75">UNIT</span>
+          <input
+            type="text"
+            value={unitLabel}
+            onChange={(e) => updateAttributes({ unitLabel: e.target.value })}
+            placeholder="01"
+            className="w-full bg-transparent text-center text-lg font-extrabold text-white focus:outline-none"
+          />
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="flex items-center justify-between border-b border-cyan-800/30 bg-cyan-50 px-3 py-1">
+            <input
+              type="text"
+              value={subtitle}
+              onChange={(e) => updateAttributes({ subtitle: e.target.value })}
+              placeholder="年級／科目／章節資訊"
+              className="min-w-0 flex-1 bg-transparent text-xs font-semibold text-cyan-950 focus:outline-none"
+            />
+            {deleteBtn}
+          </div>
+          <div className="flex flex-1 items-center bg-cyan-50/40 px-3 py-2.5">
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => updateAttributes({ title: e.target.value })}
+              placeholder="輸入單元主標題"
+              className="w-full bg-transparent text-lg font-bold text-slate-900 focus:outline-none"
+            />
+          </div>
+        </div>
+      </NodeViewWrapper>
+    );
+  }
+
+  if (st === 'academic') {
+    return (
+      <NodeViewWrapper className="my-4 pb-2 text-slate-950" contentEditable={false}>
+        <div className="flex justify-end print:hidden">{deleteBtn}</div>
+        <div className="flex items-baseline justify-center gap-2 border-b border-slate-800 pb-2 text-center">
           <input
             type="text"
             value={unitLabel}
             onChange={(e) => updateAttributes({ unitLabel: e.target.value })}
             placeholder="單元 1"
-            className={`w-20 shrink-0 px-2 py-0.5 text-center text-xs font-bold tracking-wide focus:outline-none ${theme.titleUnitClass}`}
+            className="w-20 bg-transparent text-right font-serif text-base font-bold text-slate-700 focus:outline-none"
           />
           <input
             type="text"
             value={title}
             onChange={(e) => updateAttributes({ title: e.target.value })}
-            placeholder="輸入單元／講義主標題（例：乘法公式與多項式）"
-            className="min-w-0 flex-1 bg-transparent text-lg font-bold text-inherit focus:outline-none"
+            placeholder="輸入正式講義／試題主標題"
+            className="min-w-0 flex-1 bg-transparent text-center font-serif text-xl font-bold text-slate-950 focus:outline-none"
           />
         </div>
-        <input
-          type="text"
-          value={subtitle}
-          onChange={(e) => updateAttributes({ subtitle: e.target.value })}
-          placeholder="年級／科目／教師（選填）"
-          className="w-48 bg-transparent text-right text-xs font-medium text-inherit opacity-85 focus:outline-none"
-        />
+        <div className="mt-1 flex justify-end">
+          <input
+            type="text"
+            value={subtitle}
+            onChange={(e) => updateAttributes({ subtitle: e.target.value })}
+            placeholder="課程／學期／編製資訊"
+            className="w-64 bg-transparent text-right font-serif text-xs text-slate-600 focus:outline-none"
+          />
+        </div>
+      </NodeViewWrapper>
+    );
+  }
+
+  // Default: 'buxiban' (台式補習班經典雙線方印框)
+  return (
+    <NodeViewWrapper
+      className="my-3 border-2 border-slate-900 bg-white p-1 text-slate-950"
+      contentEditable={false}
+    >
+      <div className="border border-slate-900 px-3 py-2">
+        <div className="mb-1 flex items-center justify-between text-[11px] text-slate-400 print:hidden">
+          <span>標題列（補習班經典）</span>
+          {deleteBtn}
+        </div>
+        <div className="flex items-center justify-between gap-3">
+          <div className="w-16 shrink-0 border-2 border-slate-900 p-0.5">
+            <input
+              type="text"
+              value={unitLabel}
+              onChange={(e) => updateAttributes({ unitLabel: e.target.value })}
+              placeholder="單元 1"
+              className="w-full border border-slate-900 bg-white py-1 text-center text-xs font-bold text-slate-950 focus:outline-none"
+            />
+          </div>
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => updateAttributes({ title: e.target.value })}
+            placeholder="輸入單元／講義主標題（例：乘法公式與多項式）"
+            className="min-w-0 flex-1 bg-transparent text-center text-lg font-extrabold text-slate-950 focus:outline-none"
+          />
+          <div className="w-40 shrink-0 border-l border-slate-900 pl-2.5">
+            <input
+              type="text"
+              value={subtitle}
+              onChange={(e) => updateAttributes({ subtitle: e.target.value })}
+              placeholder="年級｜科目｜教師"
+              className="w-full bg-transparent text-left text-xs font-medium text-slate-700 focus:outline-none"
+            />
+          </div>
+        </div>
       </div>
     </NodeViewWrapper>
   );
@@ -219,33 +379,182 @@ export const TitleBarExtension = Node.create({
   },
 });
 
-// 1c. SubtitleBar (講義副標列 — 支援 5 種版型風格)
+// 1c. SubtitleBar (講義副標列 — 5 種美編結構風格)
 function SubtitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   const { styleTheme } = useEditorContext();
-  const theme = DOCUMENT_STYLE_THEMES[styleTheme] ?? DOCUMENT_STYLE_THEMES['classic-bw'];
+  const st = resolveStyleTheme(styleTheme);
   const tag = (node.attrs.tag as string) ?? '壹';
   const title = (node.attrs.title as string) ?? '';
   const note = (node.attrs.note as string) ?? '';
 
+  const deleteBtn = (
+    <button
+      type="button"
+      onClick={deleteNode}
+      className="rounded p-0.5 text-rose-500 hover:bg-rose-50 cursor-pointer print:hidden"
+      title="刪除副標列"
+    >
+      <Trash2 className="h-3.5 w-3.5" />
+    </button>
+  );
+
+  if (st === 'magazine') {
+    return (
+      <NodeViewWrapper className="my-4 border-b border-stone-400 pb-1.5" contentEditable={false}>
+        <div className="flex items-center justify-between">
+          <input
+            type="text"
+            value={tag}
+            onChange={(e) => updateAttributes({ tag: e.target.value })}
+            placeholder="SECTION 01"
+            className="w-28 bg-transparent text-[11px] font-semibold tracking-widest uppercase text-stone-500 focus:outline-none"
+          />
+          {deleteBtn}
+        </div>
+        <div className="flex items-baseline justify-between gap-2">
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => updateAttributes({ title: e.target.value })}
+            placeholder="輸入雜誌風段落標題"
+            className="min-w-0 flex-1 bg-transparent font-serif text-lg font-bold text-stone-900 focus:outline-none"
+          />
+          <input
+            type="text"
+            value={note}
+            onChange={(e) => updateAttributes({ note: e.target.value })}
+            placeholder="備註"
+            className="w-28 bg-transparent text-right text-xs text-stone-500 focus:outline-none"
+          />
+        </div>
+      </NodeViewWrapper>
+    );
+  }
+
+  if (st === 'notebook') {
+    return (
+      <NodeViewWrapper className="my-3.5 flex items-center justify-between gap-2" contentEditable={false}>
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <input
+            type="text"
+            value={tag}
+            onChange={(e) => updateAttributes({ tag: e.target.value })}
+            placeholder="壹"
+            className="w-12 shrink-0 rounded-full border-2 border-slate-800 bg-amber-200 px-1.5 py-0.5 text-center text-xs font-bold text-slate-900 focus:outline-none"
+          />
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => updateAttributes({ title: e.target.value })}
+            placeholder="輸入重點標題"
+            className="min-w-0 flex-1 bg-gradient-to-b from-transparent via-transparent to-amber-200/80 px-1 text-base font-extrabold text-slate-900 focus:outline-none"
+          />
+        </div>
+        <div className="flex items-center gap-1.5">
+          <input
+            type="text"
+            value={note}
+            onChange={(e) => updateAttributes({ note: e.target.value })}
+            placeholder="備註"
+            className="w-24 bg-transparent text-right text-xs text-slate-600 focus:outline-none"
+          />
+          {deleteBtn}
+        </div>
+      </NodeViewWrapper>
+    );
+  }
+
+  if (st === 'textbook') {
+    return (
+      <NodeViewWrapper
+        className="my-3.5 flex items-center justify-between gap-3 border-b-2 border-cyan-800 pb-1.5"
+        contentEditable={false}
+      >
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+          <input
+            type="text"
+            value={tag}
+            onChange={(e) => updateAttributes({ tag: e.target.value })}
+            placeholder="1"
+            className="h-8 w-8 shrink-0 rounded-full bg-cyan-800 text-center text-xs font-bold text-white focus:outline-none"
+          />
+          <div className="min-w-0 flex-1">
+            <input
+              type="text"
+              value={note}
+              onChange={(e) => updateAttributes({ note: e.target.value })}
+              placeholder="STEP / 重點提示"
+              className="block w-full bg-transparent text-[10px] font-bold tracking-wider uppercase text-cyan-800 focus:outline-none"
+            />
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => updateAttributes({ title: e.target.value })}
+              placeholder="輸入模組化段落標題"
+              className="w-full bg-transparent text-base font-bold text-slate-900 focus:outline-none"
+            />
+          </div>
+        </div>
+        {deleteBtn}
+      </NodeViewWrapper>
+    );
+  }
+
+  if (st === 'academic') {
+    return (
+      <NodeViewWrapper className="my-3.5 flex items-baseline justify-between gap-2" contentEditable={false}>
+        <div className="flex min-w-0 flex-1 items-baseline gap-1.5 font-serif">
+          <span className="font-bold text-slate-900">[</span>
+          <input
+            type="text"
+            value={tag}
+            onChange={(e) => updateAttributes({ tag: e.target.value })}
+            placeholder="壹"
+            className="w-8 bg-transparent text-center font-bold text-slate-900 focus:outline-none"
+          />
+          <span className="font-bold text-slate-900">]</span>
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => updateAttributes({ title: e.target.value })}
+            placeholder="輸入學術章節標題"
+            className="min-w-0 flex-1 bg-transparent text-base font-bold text-slate-950 focus:outline-none"
+          />
+        </div>
+        <div className="flex items-center gap-1.5">
+          <input
+            type="text"
+            value={note}
+            onChange={(e) => updateAttributes({ note: e.target.value })}
+            placeholder="備註"
+            className="w-24 bg-transparent text-right font-serif text-xs text-slate-500 focus:outline-none"
+          />
+          {deleteBtn}
+        </div>
+      </NodeViewWrapper>
+    );
+  }
+
+  // Default: 'buxiban' (台式補習班梯形標籤＋雙底線)
   return (
     <NodeViewWrapper
-      className={`my-3 flex items-center justify-between gap-2 py-1.5 pl-3 pr-2 transition-colors ${theme.subtitleBarClass}`}
+      className="my-3.5 flex items-end justify-between gap-2 border-b-4 border-double border-slate-900 pb-1"
       contentEditable={false}
     >
-      <div className="flex min-w-0 flex-1 items-center gap-2">
+      <div className="flex min-w-0 flex-1 items-center gap-2.5">
         <input
           type="text"
           value={tag}
           onChange={(e) => updateAttributes({ tag: e.target.value })}
           placeholder="壹"
-          className={`w-12 shrink-0 px-1.5 py-0.5 text-center text-xs font-bold focus:outline-none ${theme.subtitleTagClass}`}
+          className="w-16 shrink-0 bg-slate-900 py-0.5 pl-2 pr-3 text-center text-xs font-bold text-white [clip-path:polygon(0_0,85%_0,100%_100%,0_100%)] focus:outline-none"
         />
         <input
           type="text"
           value={title}
           onChange={(e) => updateAttributes({ title: e.target.value })}
           placeholder="輸入副標題（例：核心觀念整理）"
-          className="min-w-0 flex-1 bg-transparent text-base font-bold text-inherit focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent text-base font-extrabold text-slate-950 focus:outline-none"
         />
       </div>
       <div className="flex items-center gap-1.5">
@@ -253,17 +562,10 @@ function SubtitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) 
           type="text"
           value={note}
           onChange={(e) => updateAttributes({ note: e.target.value })}
-          placeholder="備註／頁碼（選填）"
-          className="w-32 bg-transparent text-right text-xs text-inherit opacity-75 focus:outline-none"
+          placeholder="備註／頁碼"
+          className="w-28 bg-transparent text-right text-xs text-slate-600 focus:outline-none"
         />
-        <button
-          type="button"
-          onClick={deleteNode}
-          className="rounded p-0.5 text-rose-500 hover:bg-rose-50 cursor-pointer print:hidden"
-          title="刪除副標列"
-        >
-          <Trash2 className="h-3.5 w-3.5" />
-        </button>
+        {deleteBtn}
       </div>
     </NodeViewWrapper>
   );
@@ -669,7 +971,7 @@ export const ChoicesExtension = Node.create({
 // 6. Solution (教師詳解)
 function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   const { edition, styleTheme } = useEditorContext();
-  const theme = DOCUMENT_STYLE_THEMES[styleTheme] ?? DOCUMENT_STYLE_THEMES['classic-bw'];
+  const st = resolveStyleTheme(styleTheme);
   const shortAnswer = (node.attrs.shortAnswer as string) ?? '';
 
   if (edition === 'student') {
@@ -680,19 +982,41 @@ function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
     );
   }
 
+  const wrapperClass =
+    st === 'buxiban'
+      ? 'my-2.5 rounded-xl border-2 border-dotted border-slate-700 bg-white p-3'
+      : st === 'magazine'
+        ? 'my-2.5 border-l border-stone-400 pl-3.5 py-1 bg-transparent'
+        : st === 'notebook'
+          ? 'my-2.5 rounded-lg border-2 border-dashed border-sky-700 bg-sky-50/40 p-3'
+          : st === 'textbook'
+            ? 'my-2.5 rounded-r-md border-l-4 border-l-cyan-700 bg-cyan-50/50 p-3'
+            : 'my-2 border-l border-slate-500 pl-3 py-1 bg-transparent';
+
+  const badgeClass =
+    st === 'buxiban'
+      ? 'font-mono font-bold text-slate-900'
+      : st === 'magazine'
+        ? 'font-serif text-xs font-bold tracking-wider text-stone-700'
+        : st === 'notebook'
+          ? 'rounded-full border border-slate-800 bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-slate-900'
+          : st === 'textbook'
+            ? 'rounded bg-cyan-800 px-2 py-0.5 text-xs font-bold text-white'
+            : 'font-serif text-xs font-bold text-slate-900';
+
   return (
-    <NodeViewWrapper className={`my-2 p-3 transition-colors ${theme.solutionClass}`}>
+    <NodeViewWrapper className={wrapperClass}>
       <div className="mb-1.5 flex items-center justify-between gap-2 text-xs" contentEditable={false}>
         <div className="flex items-center gap-2">
-          <span className={`inline-flex items-center gap-1 px-2 py-0.5 font-bold ${theme.solutionBadgeClass}`}>
-            <Eye className="h-3 w-3" /> 詳解（僅教師版）
+          <span className={`inline-flex items-center gap-1 ${badgeClass}`}>
+            <Eye className="h-3 w-3 print:hidden" /> {st === 'buxiban' ? '[解]' : '詳解（僅教師版）'}
           </span>
           <input
             type="text"
             value={shortAnswer}
             onChange={(e) => updateAttributes({ shortAnswer: e.target.value })}
             placeholder="簡答（供獨立答案表彙整，如：(A)）"
-            className="w-52 rounded border border-slate-400 bg-white px-2 py-0.5 text-xs focus:outline-none print:hidden"
+            className="w-52 rounded border border-slate-300 bg-white px-2 py-0.5 text-xs focus:outline-none print:hidden"
           />
         </div>
         <button type="button" onClick={deleteNode} className="text-rose-500 cursor-pointer print:hidden">
@@ -734,7 +1058,7 @@ function QuestionBlockView({
   getPos,
 }: NodeViewProps) {
   const { edition, styleTheme, onSendToBoard, onSaveToBank } = useEditorContext();
-  const theme = DOCUMENT_STYLE_THEMES[styleTheme] ?? DOCUMENT_STYLE_THEMES['classic-bw'];
+  const st = resolveStyleTheme(styleTheme);
   const isExample = node.type.name === 'example';
   const isGroup = node.type.name === 'questionGroup';
   const points = node.attrs.points as number | undefined;
@@ -750,23 +1074,47 @@ function QuestionBlockView({
     editor.chain().focus().insertContentAt(pos + node.nodeSize, json).run();
   };
 
-  const containerClass = isExample
-    ? theme.exampleClass
-    : isGroup
-      ? theme.groupClass
-      : theme.exerciseClass;
-  const badgeClass = isExample
-    ? theme.exampleBadgeClass
-    : isGroup
-      ? theme.groupBadgeClass
-      : theme.exerciseBadgeClass;
+  const containerClass =
+    st === 'buxiban'
+      ? isExample
+        ? 'my-4 border-l-[6px] border-l-slate-300 pl-4 py-1 bg-white'
+        : 'my-3 border border-slate-400 p-3.5 bg-white'
+      : st === 'magazine'
+        ? 'my-4 border-b border-stone-300 pb-3 pt-1 bg-transparent'
+        : st === 'notebook'
+          ? isExample
+            ? 'my-4 rounded-2xl border-2 border-slate-800 bg-[#fffdf7] p-4 shadow-[3px_3px_0px_#1e293b]'
+            : 'my-3 rounded-xl border-2 border-slate-700 bg-white p-3.5'
+          : st === 'textbook'
+            ? isExample
+              ? 'my-4 overflow-hidden rounded-lg border border-cyan-800 bg-white'
+              : 'my-3 rounded-lg border border-slate-300 bg-white p-3.5'
+            : 'my-3 py-1.5 bg-transparent';
+
+  const badgeClass =
+    st === 'buxiban'
+      ? 'rounded border-2 border-slate-900 bg-slate-100 px-2.5 py-0.5 text-xs font-extrabold text-slate-900 shadow-[1px_1px_0px_#0f172a]'
+      : st === 'magazine'
+        ? 'inline-flex items-center justify-center rounded-full border border-stone-800 px-2.5 py-0.5 font-serif text-xs font-bold text-stone-900'
+        : st === 'notebook'
+          ? 'rounded-full border-2 border-slate-800 bg-sky-100 px-3 py-0.5 text-xs font-extrabold text-slate-900'
+          : st === 'textbook'
+            ? 'bg-cyan-900 px-3 py-1 text-xs font-bold text-white'
+            : 'font-serif text-sm font-bold text-slate-950';
+
+  const headerBarClass =
+    st === 'textbook' && isExample
+      ? 'mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-cyan-200 bg-cyan-50/80 pr-3'
+      : 'mb-2 flex flex-wrap items-center justify-between gap-2';
+
+  const bodyPaddingClass = st === 'textbook' && isExample ? 'px-4 pb-3.5' : '';
 
   return (
-    <NodeViewWrapper className={`my-3 p-4 transition-colors ${containerClass}`}>
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2" contentEditable={false}>
+    <NodeViewWrapper className={`transition-colors ${containerClass}`}>
+      <div className={headerBarClass} contentEditable={false}>
         <div className="flex items-center gap-2">
-          <span className={`px-2 py-0.5 text-xs font-bold ${badgeClass}`}>
-            {label}
+          <span className={badgeClass}>
+            {st === 'academic' ? `${label}.` : label}
           </span>
           {(isExample || isGroup) && (
             <input
@@ -841,7 +1189,7 @@ function QuestionBlockView({
         </div>
       </div>
 
-      <NodeViewContent className="space-y-1 text-slate-900" />
+      <NodeViewContent className={`space-y-1 text-slate-900 ${bodyPaddingClass}`} />
     </NodeViewWrapper>
   );
 }
@@ -923,7 +1271,7 @@ const CALLOUT_LABELS: Record<string, { label: string; style: string }> = {
 
 function CalloutView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   const { styleTheme } = useEditorContext();
-  const theme = DOCUMENT_STYLE_THEMES[styleTheme] ?? DOCUMENT_STYLE_THEMES['classic-bw'];
+  const st = resolveStyleTheme(styleTheme);
   const variant = (node.attrs.variant as string) ?? 'concept';
   const title = (node.attrs.title as string) ?? '';
   const meta = CALLOUT_LABELS[variant] ?? CALLOUT_LABELS.concept;
@@ -934,36 +1282,147 @@ function CalloutView({ node, updateAttributes, deleteNode }: NodeViewProps) {
         ? 'border-double'
         : '';
 
+  const controls = (
+    <div className="flex items-center gap-1.5 print:hidden">
+      <select
+        value={variant}
+        onChange={(e) => updateAttributes({ variant: e.target.value })}
+        className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-xs text-slate-700"
+        title="切換框線類型"
+      >
+        <option value="concept">觀念框</option>
+        <option value="keypoint">重點整理</option>
+        <option value="formula">核心公式</option>
+        <option value="warning">注意事項</option>
+        <option value="classical-note">古文對照框</option>
+      </select>
+      <button type="button" onClick={deleteNode} className="text-rose-500 cursor-pointer">
+        <Trash2 className="h-3.5 w-3.5" />
+      </button>
+    </div>
+  );
+
+  if (st === 'magazine') {
+    return (
+      <NodeViewWrapper className="my-5 border-y-4 border-double border-stone-700 py-4 px-2">
+        <div className="mb-2 flex items-center justify-between gap-2" contentEditable={false}>
+          <div className="flex items-center gap-2">
+            <span className="font-serif text-3xl leading-none text-stone-800 select-none">“</span>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => updateAttributes({ title: e.target.value })}
+              placeholder={`${meta.label}標題（選填）`}
+              className="bg-transparent font-serif text-sm font-bold tracking-wide text-stone-900 focus:outline-none"
+            />
+          </div>
+          {controls}
+        </div>
+        <NodeViewContent className="space-y-1 pl-6 font-serif text-sm text-stone-900" />
+      </NodeViewWrapper>
+    );
+  }
+
+  if (st === 'notebook') {
+    return (
+      <NodeViewWrapper
+        className="relative my-4 rounded-lg border-2 border-slate-800 bg-[#fffef5] p-4 shadow-[3px_3px_0px_#1e293b] [background-image:linear-gradient(transparent_27px,#e2e8f0_28px)] [background-size:100%_28px]"
+      >
+        <div className="mb-2 flex items-center justify-between gap-2" contentEditable={false}>
+          <div className="flex items-center gap-2">
+            <span className="rounded-r-full border-2 border-slate-800 bg-teal-500 px-3 py-0.5 text-xs font-extrabold text-white">
+              {meta.label}
+            </span>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => updateAttributes({ title: e.target.value })}
+              placeholder={`${meta.label}標題（選填）`}
+              className="bg-transparent text-sm font-extrabold text-slate-900 focus:outline-none"
+            />
+          </div>
+          {controls}
+        </div>
+        <NodeViewContent className="space-y-1 text-sm leading-7 text-slate-900" />
+      </NodeViewWrapper>
+    );
+  }
+
+  if (st === 'textbook') {
+    return (
+      <NodeViewWrapper className="my-4 overflow-hidden rounded-lg border border-cyan-800 bg-white">
+        <div
+          className="flex items-center justify-between gap-2 bg-cyan-800 px-3.5 py-1.5 text-white"
+          contentEditable={false}
+        >
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <span className="rounded bg-white/20 px-1.5 py-0.5 text-[11px] font-bold">
+              {meta.label}
+            </span>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => updateAttributes({ title: e.target.value })}
+              placeholder={`${meta.label}標題（選填）`}
+              className="min-w-0 flex-1 bg-transparent text-sm font-bold text-white placeholder:text-cyan-200 focus:outline-none"
+            />
+          </div>
+          {controls}
+        </div>
+        <div className="bg-cyan-50/30 p-3.5">
+          <NodeViewContent className="space-y-1 text-sm text-slate-900" />
+        </div>
+      </NodeViewWrapper>
+    );
+  }
+
+  if (st === 'academic') {
+    return (
+      <NodeViewWrapper className="my-4 border-l-2 border-slate-800 py-1 pl-4">
+        <div className="mb-1 flex items-center justify-between gap-2" contentEditable={false}>
+          <div className="flex items-center gap-1 font-serif">
+            <span className="text-sm font-bold text-slate-950">【{meta.label}】</span>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => updateAttributes({ title: e.target.value })}
+              placeholder={`${meta.label}標題（選填）`}
+              className="bg-transparent font-serif text-sm font-bold text-slate-950 focus:outline-none"
+            />
+          </div>
+          {controls}
+        </div>
+        <NodeViewContent className="space-y-1 font-serif text-sm text-slate-900" />
+      </NodeViewWrapper>
+    );
+  }
+
+  // Default: 'buxiban' (四角 L 型括號框＋浮動圓角標籤)
   return (
-    <NodeViewWrapper className={`my-3 p-3.5 transition-colors ${theme.calloutClass} ${extraBorder}`}>
-      <div className="mb-1.5 flex items-center justify-between gap-2" contentEditable={false}>
+    <NodeViewWrapper className={`relative my-5 border border-slate-300 bg-white p-4 pt-5 ${extraBorder}`}>
+      {/* 4 L-shaped corner brackets */}
+      <span className="pointer-events-none absolute -top-0.5 -left-0.5 h-3.5 w-3.5 border-t-[3px] border-l-[3px] border-slate-900" />
+      <span className="pointer-events-none absolute -top-0.5 -right-0.5 h-3.5 w-3.5 border-t-[3px] border-r-[3px] border-slate-900" />
+      <span className="pointer-events-none absolute -bottom-0.5 -left-0.5 h-3.5 w-3.5 border-b-[3px] border-l-[3px] border-slate-900" />
+      <span className="pointer-events-none absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 border-b-[3px] border-r-[3px] border-slate-900" />
+
+      <div
+        className="mb-2 flex items-center justify-between gap-2"
+        contentEditable={false}
+      >
         <div className="flex items-center gap-2">
-          <span className={`inline-block px-1.5 py-0.5 text-xs font-bold ${theme.calloutBadgeClass}`}>
+          <span className=" -mt-8 inline-block rounded border-2 border-slate-900 bg-white px-2.5 py-0.5 text-xs font-extrabold text-slate-950">
             {meta.label}
           </span>
-          <select
-            value={variant}
-            onChange={(e) => updateAttributes({ variant: e.target.value })}
-            className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-xs text-slate-700 print:hidden"
-            title="切換框線類型"
-          >
-            <option value="concept">觀念框</option>
-            <option value="keypoint">重點整理</option>
-            <option value="formula">核心公式</option>
-            <option value="warning">注意事項</option>
-            <option value="classical-note">古文對照框</option>
-          </select>
           <input
             type="text"
             value={title}
             onChange={(e) => updateAttributes({ title: e.target.value })}
             placeholder={`${meta.label}標題（選填）`}
-            className="bg-transparent text-sm font-bold text-slate-900 focus:bg-slate-50 focus:outline-none px-1 rounded"
+            className="bg-transparent text-sm font-bold text-slate-900 focus:outline-none"
           />
         </div>
-        <button type="button" onClick={deleteNode} className="text-rose-500 cursor-pointer print:hidden">
-          <Trash2 className="h-3.5 w-3.5" />
-        </button>
+        {controls}
       </div>
       <NodeViewContent className="space-y-1 text-sm text-slate-900" />
     </NodeViewWrapper>
@@ -1000,10 +1459,10 @@ function FigureView({ node, updateAttributes, deleteNode }: NodeViewProps) {
 
   return (
     <NodeViewWrapper
-      className="my-3 rounded-xl border border-slate-200 bg-white p-3 text-center"
+      className="my-3 rounded-lg border border-slate-300 bg-white p-3 text-center"
       contentEditable={false}
     >
-      <div className="mb-2 flex items-center justify-between text-xs text-slate-400">
+      <div className="mb-2 flex items-center justify-between text-xs text-slate-400 print:hidden">
         <span>圖表（{kind}）</span>
         <button type="button" onClick={deleteNode} className="text-rose-500 cursor-pointer">
           <Trash2 className="h-3.5 w-3.5" />

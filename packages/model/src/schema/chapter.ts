@@ -112,6 +112,8 @@ export const FigureNodeSchema = z.object({
   attrs: z.object({
     kind: z.enum(['image', 'svg', 'solidSnapshot', 'geo', 'labeledMap']),
     assetRef: z.string().optional(),
+    svgMarkup: z.string().optional(),
+    imageDataUrl: z.string().optional(),
     caption: z.string().optional(),
     widthPercent: z.number().min(10).max(100).default(60),
     labels: z
@@ -125,6 +127,11 @@ export const FigureNodeSchema = z.object({
       )
       .optional(),
   }),
+});
+
+export const TableNodeSchema = z.object({
+  type: z.literal('table'),
+  content: z.array(z.record(z.unknown())).default([]),
 });
 
 export const ChoicesNodeSchema = z.object({
@@ -225,6 +232,7 @@ export const TopLevelBlockSchema = z.union([
   QuestionGroupNodeSchema,
   CalloutNodeSchema,
   FigureNodeSchema,
+  TableNodeSchema,
   AnswerSpaceNodeSchema,
   PageBreakNodeSchema,
 ]);

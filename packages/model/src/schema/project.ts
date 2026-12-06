@@ -37,11 +37,11 @@ export const ChoiceStyleSchema = z.enum(['alpha', 'numeric']);
 export type ChoiceStyle = z.infer<typeof ChoiceStyleSchema>;
 
 export const DocumentStyleThemeSchema = z.enum([
-  'classic-bw',
-  'academic-blue',
-  'warm-editorial',
-  'coral-note',
-  'minimal-clean',
+  'buxiban',
+  'magazine',
+  'notebook',
+  'textbook',
+  'academic',
 ]);
 export type DocumentStyleTheme = z.infer<typeof DocumentStyleThemeSchema>;
 
@@ -64,7 +64,7 @@ export const ProjectMetaSchema = z.object({
   subject: SubjectSchema.default('general'),
   enabledPacks: z.array(SubjectPackSchema).default([]),
   layout: LayoutPresetSchema.default('handout'),
-  styleTheme: DocumentStyleThemeSchema.default('classic-bw'),
+  styleTheme: DocumentStyleThemeSchema.default('buxiban'),
   authorCredit: z.string().default(''),
   choiceStyle: ChoiceStyleSchema.default('alpha'),
   numbering: z

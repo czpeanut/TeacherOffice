@@ -14,7 +14,7 @@ export interface EditorContextValue {
 export const EditorContext = createContext<EditorContextValue>({
   edition: 'teacher',
   choiceStyle: 'alpha',
-  styleTheme: 'classic-bw',
+  styleTheme: 'buxiban',
 });
 
 export function useEditorContext() {

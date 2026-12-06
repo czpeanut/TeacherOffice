@@ -96,6 +96,48 @@ export const SUBJECT_PACK_SNIPPETS: PackSnippet[] = [
     },
   },
   {
+    id: 'common-table',
+    pack: 'common',
+    label: '比較整理表格（3×3）',
+    desc: '插入黑白印刷高對比之觀念比較整理表格',
+    node: {
+      type: 'table',
+      content: [
+        {
+          type: 'tableRow',
+          content: ['項目／概念', '核心特徵／公式', '注意事項'].map((h) => ({
+            type: 'tableHeader',
+            content: [{ type: 'paragraph', content: [{ type: 'text', text: h }] }],
+          })),
+        },
+        ...[
+          ['重點一', '填寫定義或公式', '填寫易錯提醒'],
+          ['重點二', '填寫定義或公式', '填寫比較差異'],
+        ].map((row) => ({
+          type: 'tableRow',
+          content: row.map((cell) => ({
+            type: 'tableCell',
+            content: [{ type: 'paragraph', content: [{ type: 'text', text: cell }] }],
+          })),
+        })),
+      ],
+    },
+  },
+  {
+    id: 'common-diagram',
+    pack: 'common',
+    label: '幾何／流程示意圖示',
+    desc: '插入直角坐標／幾何示意 SVG 圖表輔助講解',
+    node: {
+      type: 'figure',
+      attrs: {
+        kind: 'svg',
+        caption: '圖解示意圖（可修改圖說）',
+        svgMarkup: `<svg viewBox="0 0 260 150" width="240" height="138" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="125" x2="240" y2="125" stroke="#0f172a" stroke-width="1.5"/><line x1="50" y1="15" x2="50" y2="135" stroke="#0f172a" stroke-width="1.5"/><polygon points="50,125 190,125 50,40" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/><polyline points="50,112 63,112 63,125" fill="none" stroke="#0f172a" stroke-width="1.2"/><text x="35" y="85" font-size="12" font-weight="bold">a</text><text x="120" y="142" font-size="12" font-weight="bold">b</text><text x="130" y="75" font-size="12" font-weight="bold">c</text></svg>`,
+      },
+    },
+  },
+  {
     id: 'math-example',
     pack: 'math',
     label: '數學例題＋詳解',

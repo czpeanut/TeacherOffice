@@ -1,5 +1,27 @@
 import type { ChapterDoc, LayoutPreset, Subject, SubjectPack } from '@lectern/model';
 
+function makeTableNode(headers: string[], rows: string[][]) {
+  return {
+    type: 'table' as const,
+    content: [
+      {
+        type: 'tableRow',
+        content: headers.map((h) => ({
+          type: 'tableHeader',
+          content: [{ type: 'paragraph', content: [{ type: 'text', text: h }] }],
+        })),
+      },
+      ...rows.map((row) => ({
+        type: 'tableRow',
+        content: row.map((cell) => ({
+          type: 'tableCell',
+          content: [{ type: 'paragraph', content: [{ type: 'text', text: cell }] }],
+        })),
+      })),
+    ],
+  };
+}
+
 export interface ProjectTemplate {
   id: string;
   name: string;
@@ -180,6 +202,15 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
             ],
           },
           {
+            type: 'figure',
+            attrs: {
+              kind: 'svg',
+              widthPercent: 60,
+              caption: '花圃與外圍步道平面示意圖（單位：公尺）',
+              svgMarkup: `<svg viewBox="0 0 260 170" width="240" height="156" xmlns="http://www.w3.org/2000/svg"><rect x="45" y="15" width="140" height="140" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/><rect x="75" y="45" width="80" height="80" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4 3"/><text x="115" y="89" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">花圃 (x+5)</text><text x="115" y="34" text-anchor="middle" font-size="11" fill="#334155">步道寬 2</text><text x="115" y="143" text-anchor="middle" font-size="11" fill="#334155">步道寬 2</text><text x="60" y="89" text-anchor="middle" font-size="11" fill="#334155">2</text><text x="170" y="89" text-anchor="middle" font-size="11" fill="#334155">2</text></svg>`,
+            },
+          },
+          {
             type: 'exercise',
             attrs: { id: 'ex-tpl-4', points: 6 },
             content: [
@@ -206,7 +237,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
   {
     id: 'math-handout',
     name: '數學單元講義範本（含完整例題）',
-    desc: '含重點公式框、完整例題解析、隨堂練習與計算作答空間',
+    desc: '含重點公式框、幾何圖解、比較表、完整例題解析與作答空間',
     subject: 'math',
     layout: 'handout',
     enabledPacks: ['math'],
@@ -255,6 +286,23 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
           },
         ],
       },
+      {
+        type: 'figure',
+        attrs: {
+          kind: 'svg',
+              widthPercent: 60,
+          caption: '圖解：(a + b)² = a² + 2ab + b² 幾何面積分割示意圖',
+          svgMarkup: `<svg viewBox="0 0 260 175" width="240" height="160" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="20" width="140" height="140" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><line x1="130" y1="20" x2="130" y2="160" stroke="#0f172a" stroke-width="1.5"/><line x1="40" y1="110" x2="180" y2="110" stroke="#0f172a" stroke-width="1.5"/><rect x="130" y="20" width="50" height="90" fill="#f1f5f9" stroke="#0f172a" stroke-width="1"/><rect x="40" y="110" width="90" height="50" fill="#f1f5f9" stroke="#0f172a" stroke-width="1"/><text x="85" y="13" text-anchor="middle" font-size="12" font-weight="bold">a</text><text x="155" y="13" text-anchor="middle" font-size="12" font-weight="bold">b</text><text x="27" y="68" text-anchor="middle" font-size="12" font-weight="bold">a</text><text x="27" y="138" text-anchor="middle" font-size="12" font-weight="bold">b</text><text x="85" y="70" text-anchor="middle" font-size="15" font-weight="bold">a²</text><text x="155" y="70" text-anchor="middle" font-size="13">ab</text><text x="85" y="140" text-anchor="middle" font-size="13">ab</text><text x="155" y="140" text-anchor="middle" font-size="13" font-weight="bold">b²</text></svg>`,
+        },
+      },
+      makeTableNode(
+        ['公式名稱', '標準展開式', '常見易錯點提醒'],
+        [
+          ['和的平方', '(a + b)² = a² + 2ab + b²', '不可漏掉中間項 +2ab'],
+          ['差的平方', '(a - b)² = a² - 2ab + b²', '末項為 +b²，不是 -b²'],
+          ['平方差公式', '(a + b)(a - b) = a² - b²', '只有兩項，沒有中間項 2ab'],
+        ],
+      ),
       {
         type: 'subtitleBar',
         attrs: {
@@ -337,9 +385,12 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
     defaultScope: '第一課：論語選讀',
     buildChapterContent: (scope) => [
       {
-        type: 'heading',
-        attrs: { level: 1, numbered: true },
-        content: [{ type: 'text', text: scope || '第一課：論語選讀' }],
+        type: 'titleBar',
+        attrs: {
+          unitLabel: '第一課',
+          title: scope || '論語選讀',
+          subtitle: '國中國文｜教師講義',
+        },
       },
       {
         type: 'callout',
@@ -376,6 +427,14 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
           },
         ],
       },
+      makeTableNode(
+        ['核心德目', '論語原典金句', '核心精神說明'],
+        [
+          ['學習態度', '學而時習之，不亦說乎', '溫故知新，體會學習樂趣'],
+          ['恕道精神', '己所不欲，勿施於人', '推己及人，尊重他人感受'],
+          ['學思並重', '學而不思則罔，思而不學則殆', '學習與思考缺一不可'],
+        ],
+      ),
       {
         type: 'exercise',
         attrs: { id: 'q-chi-1', points: 10 },
@@ -389,26 +448,37 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
   {
     id: 'english-handout',
     name: '英文單元與克漏字範本',
-    desc: '含核心單字、連動克漏字題組、四選一選項與英文四線格',
+    desc: '含核心單字比較表、克漏字題組、四選一選項與英文四線格',
     subject: 'english',
     layout: 'handout',
     enabledPacks: ['english'],
     defaultScope: 'Unit 1: Reading & Cloze Practice',
     buildChapterContent: (scope) => [
       {
-        type: 'heading',
-        attrs: { level: 1, numbered: true },
-        content: [{ type: 'text', text: scope || 'Unit 1: Reading & Grammar' }],
+        type: 'titleBar',
+        attrs: {
+          unitLabel: 'Unit 1',
+          title: scope || 'Reading & Grammar',
+          subtitle: 'English｜Handout',
+        },
       },
       {
         type: 'callout',
-        attrs: { variant: 'keypoint', title: 'Part A. Key Vocabulary & Phrases' },
+        attrs: { variant: 'concept', title: 'Part A. Key Vocabulary & Phrases' },
         content: [
           { type: 'paragraph', content: [{ type: 'text', text: '1. essential (adj.) 必要的；不可或缺的' }] },
           { type: 'paragraph', content: [{ type: 'text', text: '2. consistent (adj.) 一致的；持續的' }] },
           { type: 'paragraph', content: [{ type: 'text', text: '3. take advantage of 善加利用' }] },
         ],
       },
+      makeTableNode(
+        ['單字 / 片語', '詞性', '中文釋義', '衍生詞 / 搭配詞'],
+        [
+          ['essential', 'adj.', '必要的、不可或缺的', 'be essential for / to...'],
+          ['consistent', 'adj.', '一致的、持續的', 'consistently (adv.)'],
+          ['take advantage of', 'phr.', '善加利用', 'make good use of'],
+        ],
+      ),
       {
         type: 'questionGroup',
         attrs: { id: 'qg-eng-1', title: 'Part B. Cloze Test 克漏字測驗', keepTogether: true },
@@ -460,25 +530,45 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
   {
     id: 'science-handout',
     name: '自然／理化複習講義範本',
-    desc: '含 mhchem 化學反應式、酸鹼中和實驗步驟與素養練習題',
+    desc: '含化學反應式、酸鹼滴定實驗裝置圖、指示劑變色表與素養練習題',
     subject: 'science',
     layout: 'handout',
     enabledPacks: ['science', 'math'],
     defaultScope: '單元三：酸鹼中和與反應熱',
     buildChapterContent: (scope) => [
       {
-        type: 'heading',
-        attrs: { level: 1, numbered: true },
-        content: [{ type: 'text', text: scope || '單元三：酸鹼中和反應' }],
+        type: 'titleBar',
+        attrs: {
+          unitLabel: '單元三',
+          title: scope || '酸鹼中和反應',
+          subtitle: '國中理化｜實驗講義',
+        },
       },
       {
         type: 'callout',
-        attrs: { variant: 'keypoint', title: '實驗目的與器材清單' },
+        attrs: { variant: 'concept', title: '實驗目的與器材清單' },
         content: [
           { type: 'paragraph', content: [{ type: 'text', text: '器材：錐形瓶、滴定管、酚酞指示劑、0.1M 稀鹽酸、0.1M 氫氧化鈉溶液。' }] },
           { type: 'paragraph', content: [{ type: 'text', text: '觀察重點：酚酞在酸性中呈無色，在鹼性中呈粉紅色。' }] },
         ],
       },
+      {
+        type: 'figure',
+        attrs: {
+          kind: 'svg',
+              widthPercent: 60,
+          caption: '酸鹼滴定實驗裝置示意圖（滴定管＋錐形瓶）',
+          svgMarkup: `<svg viewBox="0 0 280 180" width="260" height="168" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="165" x2="180" y2="165" stroke="#0f172a" stroke-width="2.5"/><line x1="65" y1="15" x2="65" y2="165" stroke="#0f172a" stroke-width="2.5"/><line x1="65" y1="55" x2="115" y2="55" stroke="#0f172a" stroke-width="2"/><rect x="115" y="18" width="10" height="82" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/><polygon points="118,100 122,100 120,110" fill="#0f172a"/><polygon points="105,120 135,120 148,162 92,162" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/><line x1="97" y1="145" x2="143" y2="145" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/><text x="142" y="38" font-size="11" fill="#0f172a">滴定管 (0.1M NaOH)</text><text x="155" y="146" font-size="11" fill="#0f172a">錐形瓶 (HCl + 酚酞)</text></svg>`,
+        },
+      },
+      makeTableNode(
+        ['酸鹼指示劑', '酸性 (pH < 7)', '中性 (pH = 7)', '鹼性 (pH > 7)'],
+        [
+          ['石蕊試紙', '紅色', '不變色', '藍色'],
+          ['酚酞指示劑', '無色', '無色', '粉紅色'],
+          ['廣用試紙', '紅／橙／黃', '綠色', '藍／靛／紫'],
+        ],
+      ),
       {
         type: 'mathBlock',
         attrs: { latex: 'HCl + NaOH -> NaCl + H2O', chemistry: true, numbered: false },
