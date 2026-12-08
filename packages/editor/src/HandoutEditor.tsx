@@ -82,6 +82,7 @@ import {
   TitleBarExtension,
   ZhuyinExtension,
 } from './extensions/TeacherNodes.js';
+import { BlockGapHelperExtension } from './extensions/BlockGapHelper.js';
 
 export interface HandoutEditorProps {
   chapterId: string;
@@ -374,6 +375,11 @@ export function HandoutEditor({
   const lastChapterIdRef = useRef(chapterId);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const deskRef = useRef<HTMLDivElement>(null);
+  const onOpenQuestionPickerRef = useRef(onOpenQuestionPicker);
+
+  useEffect(() => {
+    onOpenQuestionPickerRef.current = onOpenQuestionPicker;
+  }, [onOpenQuestionPicker]);
 
   useEffect(() => {
     const el = deskRef.current;
@@ -425,6 +431,9 @@ export function HandoutEditor({
       CalloutExtension,
       FigureExtension,
       PageBreakExtension,
+      BlockGapHelperExtension.configure({
+        getOnOpenQuestionPicker: () => onOpenQuestionPickerRef.current,
+      }),
     ],
     [],
   );
