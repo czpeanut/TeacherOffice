@@ -38,12 +38,14 @@ import {
   List,
   ListOrdered,
   Minus,
+  PanelLeft,
   Plus,
   Printer,
   Redo2,
   Ruler,
   Scissors,
   Sigma,
+  SlidersHorizontal,
   Sparkles,
   Strikethrough,
   Subscript as SubscriptIcon,
@@ -51,6 +53,7 @@ import {
   Table as TableIcon,
   Underline as UnderlineIcon,
   Undo2,
+  X,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
@@ -350,8 +353,12 @@ export function HandoutEditor({
   rightDrawer,
 }: HandoutEditorProps) {
   const [ribbonTab, setRibbonTab] = useState<RibbonTab>('home');
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [ribbonMobileOpen, setRibbonMobileOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true,
+  );
   const [zoom, setZoom] = useState(100);
+  const [deskWidth, setDeskWidth] = useState(0);
   const [marginPreset, setMarginPreset] = useState<MarginPreset>('normal');
   const [paperSize, setPaperSize] = useState<PaperSize>('A4');
   const [orientation, setOrientation] = useState<Orientation>('portrait');
@@ -366,6 +373,17 @@ export function HandoutEditor({
   const [wordCount, setWordCount] = useState(0);
   const lastChapterIdRef = useRef(chapterId);
   const imageInputRef = useRef<HTMLInputElement>(null);
+  const deskRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = deskRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const update = () => setDeskWidth(el.clientWidth);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const extensions = useMemo(
     () => [
@@ -518,6 +536,10 @@ export function HandoutEditor({
   const paperWidthPx = orientation === 'portrait' ? paperDims.w : paperDims.h;
   const paperMinHeightPx = orientation === 'portrait' ? paperDims.h : paperDims.w;
   const marginCfg = MARGIN_PRESETS[marginPreset];
+  const isCompactDesk = deskWidth > 0 && deskWidth < paperWidthPx + 24;
+  const effectiveScale = isCompactDesk
+    ? Math.max(0.36, (deskWidth - 20) / paperWidthPx)
+    : zoom / 100;
 
   const activeTheme = resolveStyleTheme(styleTheme);
   const activeThemePreset = DOCUMENT_STYLE_THEMES[activeTheme];
@@ -537,8 +559,22 @@ export function HandoutEditor({
         {/* Word-style Grouped Ribbon (Fixed, never scrolls away) */}
         <div className="shrink-0 z-20 border-b border-slate-300 bg-slate-100">
           {/* Top Tab Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 bg-white px-3 pt-2">
-            <div className="flex items-center gap-1">
+          <div className="flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-1.5 md:gap-2 border-b border-slate-300 bg-white px-2 sm:px-3 pt-1.5 sm:pt-2">
+            <div className="flex items-center gap-1 overflow-x-auto whitespace-nowrap">
+              {leftSidebar && (
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen((v) => !v)}
+                  className={`md:hidden inline-flex items-center gap-1 border px-2.5 py-1.5 text-xs font-semibold shrink-0 cursor-pointer ${
+                    sidebarOpen
+                      ? 'border-indigo-700 bg-indigo-50 text-indigo-800'
+                      : 'border-slate-300 bg-slate-50 text-slate-700'
+                  }`}
+                >
+                  <PanelLeft className="h-3.5 w-3.5" />
+                  目錄
+                </button>
+              )}
               {(
                 [
                   { id: 'home', label: '常用' },
@@ -550,8 +586,11 @@ export function HandoutEditor({
                 <button
                   key={t.id}
                   type="button"
-                  onClick={() => setRibbonTab(t.id)}
-                  className={`border-b-2 px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                  onClick={() => {
+                    setRibbonTab(t.id);
+                    setRibbonMobileOpen(true);
+                  }}
+                  className={`border-b-2 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold shrink-0 transition-colors cursor-pointer ${
                     ribbonTab === t.id
                       ? 'border-indigo-700 bg-slate-100 text-indigo-800'
                       : 'border-transparent text-slate-700 hover:bg-slate-50'
@@ -560,12 +599,20 @@ export function HandoutEditor({
                   {t.label}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => setRibbonMobileOpen((v) => !v)}
+                className="md:hidden ml-auto inline-flex items-center gap-1 border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 shrink-0 cursor-pointer"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                {ribbonMobileOpen ? '收合工具' : '展開工具'}
+              </button>
             </div>
 
-            <div className="mb-1.5 flex flex-wrap items-center gap-2">
+            <div className="mb-1.5 flex items-center gap-1.5 sm:gap-2 overflow-x-auto whitespace-nowrap">
               {onStyleThemeChange && (
                 <div
-                  className="flex items-center gap-1 border border-slate-300 bg-slate-50 px-1.5 py-0.5"
+                  className="flex items-center gap-1 border border-slate-300 bg-slate-50 px-1.5 py-0.5 shrink-0"
                   title="切換講義版型風格（5 種）"
                 >
                   <span className="px-1 text-[11px] font-semibold text-slate-500">版型：</span>
@@ -601,7 +648,7 @@ export function HandoutEditor({
                 <button
                   type="button"
                   onClick={() => onOpenQuestionPicker({ defaultAs: 'exercise' })}
-                  className={`inline-flex h-8 items-center gap-1.5 border px-3 text-xs font-bold transition-all cursor-pointer ${
+                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 border px-3 text-xs font-bold transition-all cursor-pointer ${
                     questionPickerOpen
                       ? 'border-indigo-900 bg-indigo-700 text-white'
                       : 'lectern-gradient-btn border-slate-900 text-white'
@@ -612,31 +659,35 @@ export function HandoutEditor({
                 </button>
               )}
 
-              <div className="flex items-center border border-slate-300 bg-slate-100 p-0.5">
+              <div className="flex items-center border border-slate-300 bg-slate-100 p-0.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => onEditionChange('student')}
-                  className={`inline-flex h-8 items-center gap-1.5 px-3 text-sm font-medium transition-colors cursor-pointer ${
+                  className={`inline-flex h-7 sm:h-8 items-center gap-1 px-2.5 sm:px-3 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                     edition === 'student' ? 'bg-slate-900 text-white' : 'text-slate-700'
                   }`}
                 >
-                  <EyeOff className="h-4 w-4" /> 學生版
+                  <EyeOff className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> 學生版
                 </button>
                 <button
                   type="button"
                   onClick={() => onEditionChange('teacher')}
-                  className={`inline-flex h-8 items-center gap-1.5 px-3 text-sm font-medium transition-colors cursor-pointer ${
-                    edition === 'teacher' ? 'bg-amber-600 text-white' : 'text-slate-700'
+                  className={`inline-flex h-7 sm:h-8 items-center gap-1 px-2.5 sm:px-3 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                    edition === 'teacher' ? 'bg-indigo-700 text-white' : 'text-slate-700'
                   }`}
                 >
-                  <Eye className="h-4 w-4" /> 教師版
+                  <Eye className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> 教師版
                 </button>
               </div>
             </div>
           </div>
 
           {/* Ribbon Grouped Body */}
-          <div className="flex flex-wrap items-stretch gap-2 px-3 py-2 text-sm">
+          <div
+            className={`${
+              ribbonMobileOpen ? 'flex' : 'hidden md:flex'
+            } flex-nowrap md:flex-wrap items-stretch gap-2 px-3 py-2 text-sm overflow-x-auto`}
+          >
             {ribbonTab === 'home' && (
               <>
                 <RibbonGroup label="復原">
@@ -1231,28 +1282,53 @@ export function HandoutEditor({
         )}
 
         {/* Main Workspace: Collapsible Left Sidebar + Centered Paper Desk */}
-        <div className="flex flex-1 min-h-0 overflow-hidden">
+        <div className="relative flex flex-1 min-h-0 overflow-hidden">
           {leftSidebar && sidebarOpen && (
-            <aside className="w-60 shrink-0 overflow-y-auto border-r border-slate-300 bg-white p-3 space-y-4">
-              {leftSidebar}
-            </aside>
+            <>
+              {/* Mobile Overlay Sidebar */}
+              <div className="fixed inset-0 z-40 flex md:hidden">
+                <div
+                  className="fixed inset-0 bg-slate-950/50"
+                  onClick={() => setSidebarOpen(false)}
+                  aria-hidden="true"
+                />
+                <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col overflow-y-auto border-r border-slate-300 bg-white p-3 space-y-4 shadow-xl">
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                    <span className="text-xs font-extrabold text-slate-900">章節與講義設定</span>
+                    <button
+                      type="button"
+                      onClick={() => setSidebarOpen(false)}
+                      className="border border-slate-300 p-1 text-slate-600 hover:border-slate-900 cursor-pointer"
+                      aria-label="關閉左側欄"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                  {leftSidebar}
+                </aside>
+              </div>
+              {/* Desktop Inline Sidebar */}
+              <aside className="hidden md:block w-60 shrink-0 overflow-y-auto border-r border-slate-300 bg-white p-3 space-y-4">
+                {leftSidebar}
+              </aside>
+            </>
           )}
 
           <div className="flex flex-1 flex-col min-w-0 overflow-hidden bg-slate-200">
             {/* Word-style Horizontal Ruler */}
             {showRuler && (
-              <div className="hidden sm:flex justify-center border-b border-slate-300 bg-slate-100 py-1 overflow-x-auto">
+              <div className="hidden md:flex justify-center border-b border-slate-300 bg-slate-100 py-1 overflow-x-auto">
                 <div
                   className="relative h-5 border border-slate-300 bg-white flex items-center text-[10px] text-slate-500 select-none"
-                  style={{ width: `${Math.round((paperWidthPx * zoom) / 100)}px` }}
+                  style={{ width: `${Math.round(paperWidthPx * effectiveScale)}px` }}
                 >
                   <div
                     className="absolute inset-y-0 left-0 bg-slate-200/80 border-r border-slate-400"
-                    style={{ width: `${Math.round((marginCfg.px * zoom) / 100)}px` }}
+                    style={{ width: `${Math.round(marginCfg.px * effectiveScale)}px` }}
                   />
                   <div
                     className="absolute inset-y-0 right-0 bg-slate-200/80 border-l border-slate-400"
-                    style={{ width: `${Math.round((marginCfg.px * zoom) / 100)}px` }}
+                    style={{ width: `${Math.round(marginCfg.px * effectiveScale)}px` }}
                   />
                   <div className="relative z-10 flex w-full justify-between px-2">
                     {Array.from({ length: Math.floor(paperDims.cmW) + 1 }).map((_, cm) => (
@@ -1265,17 +1341,27 @@ export function HandoutEditor({
               </div>
             )}
 
-            {/* Word-style Centered Paper Desk */}
-            <div className="flex-1 overflow-auto p-3 sm:p-5 flex justify-center items-start">
+            {/* Word-style Centered Paper Desk (auto-scales to fit mobile screens) */}
+            <div
+              ref={deskRef}
+              className="flex-1 overflow-auto p-2.5 sm:p-5 flex justify-center items-start"
+            >
               <div
-                className={`relative origin-top border border-slate-300 transition-all shrink-0 ${activeThemePreset.paperClass}`}
+                className="relative shrink-0"
                 style={{
-                  width: `${paperWidthPx}px`,
-                  minHeight: `${paperMinHeightPx}px`,
-                  padding: `${marginCfg.px}px`,
-                  transform: `scale(${zoom / 100})`,
+                  width: `${Math.round(paperWidthPx * effectiveScale)}px`,
+                  minHeight: `${Math.round(paperMinHeightPx * effectiveScale)}px`,
                 }}
               >
+                <div
+                  className={`relative origin-top-left border border-slate-300 transition-all ${activeThemePreset.paperClass}`}
+                  style={{
+                    width: `${paperWidthPx}px`,
+                    minHeight: `${paperMinHeightPx}px`,
+                    padding: `${marginCfg.px}px`,
+                    transform: `scale(${effectiveScale})`,
+                  }}
+                >
                 <div
                   className="pointer-events-none absolute border-b border-r border-slate-300"
                   style={{ top: marginCfg.px - 10, left: marginCfg.px - 10, width: 10, height: 10 }}
@@ -1387,50 +1473,63 @@ export function HandoutEditor({
                     </div>
                   </div>
                 </div>
+                </div>
               </div>
             </div>
           </div>
 
-          {rightDrawer}
+          {rightDrawer && (
+            <div className="fixed inset-0 z-40 flex justify-end bg-slate-950/50 md:static md:inset-auto md:z-auto md:bg-transparent">
+              {rightDrawer}
+            </div>
+          )}
         </div>
 
         {/* Word-style Bottom Status Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-300 bg-slate-100 px-4 py-1.5 text-xs text-slate-700">
-          <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-300 bg-slate-100 px-3 sm:px-4 py-1.5 text-xs text-slate-700">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
             {leftSidebar && (
               <button
                 type="button"
                 onClick={() => setSidebarOpen((v) => !v)}
-                className="rounded border border-slate-300 bg-white px-2 py-0.5 font-medium hover:bg-slate-50 cursor-pointer"
+                className="border border-slate-300 bg-white px-2 py-0.5 font-medium hover:bg-slate-50 cursor-pointer"
               >
-                {sidebarOpen ? '隱藏左側欄' : '顯示左側欄'}
+                {sidebarOpen ? '隱藏目錄' : '顯示目錄'}
               </button>
             )}
-            <span>字數：{wordCount} 字</span>
-            <span>
+            <span>字數：{wordCount}</span>
+            <span className="hidden sm:inline">
               紙張：{paperSize} {orientation === 'portrait' ? '直向' : '橫向'} · 邊界：
               {marginCfg.label} ({marginCfg.cm}cm)
             </span>
-            <span>目前檢視：{edition === 'teacher' ? '教師版' : '學生版'}</span>
+            <span>{edition === 'teacher' ? '教師版' : '學生版'}</span>
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setZoom((z) => Math.max(70, z - 10))}
-              className="rounded p-1 hover:bg-slate-200 cursor-pointer"
-              title="縮小"
-            >
-              <ZoomOut className="h-4 w-4" />
-            </button>
-            <span className="w-12 text-center font-semibold">{zoom}%</span>
-            <button
-              type="button"
-              onClick={() => setZoom((z) => Math.min(150, z + 10))}
-              className="rounded p-1 hover:bg-slate-200 cursor-pointer"
-              title="放大"
-            >
-              <ZoomIn className="h-4 w-4" />
-            </button>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {isCompactDesk ? (
+              <span className="font-semibold text-indigo-700">
+                自動縮放 {Math.round(effectiveScale * 100)}%
+              </span>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setZoom((z) => Math.max(70, z - 10))}
+                  className="p-1 hover:bg-slate-200 cursor-pointer"
+                  title="縮小"
+                >
+                  <ZoomOut className="h-4 w-4" />
+                </button>
+                <span className="w-10 text-center font-semibold">{zoom}%</span>
+                <button
+                  type="button"
+                  onClick={() => setZoom((z) => Math.min(150, z + 10))}
+                  className="p-1 hover:bg-slate-200 cursor-pointer"
+                  title="放大"
+                >
+                  <ZoomIn className="h-4 w-4" />
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>

@@ -96,9 +96,9 @@ export function RollingTriangleLoader({
       >
         <defs>
           <linearGradient id="lectern-tri-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#312e81" />
-            <stop offset="50%" stopColor="#4f46e5" />
-            <stop offset="100%" stopColor="#0891b2" />
+            <stop offset="0%" stopColor="#0a4742" />
+            <stop offset="50%" stopColor="#12766e" />
+            <stop offset="100%" stopColor="#1b9a8f" />
           </linearGradient>
         </defs>
         <line x1="16" y1="50" x2="164" y2="50" stroke="#cbd5e1" strokeWidth="2" />
@@ -107,7 +107,7 @@ export function RollingTriangleLoader({
           y1="50"
           x2="164"
           y2="50"
-          stroke="#4f46e5"
+          stroke="#12766e"
           strokeWidth="2"
           strokeDasharray="8 6"
           className="lectern-track-dash"

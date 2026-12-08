@@ -5,6 +5,17 @@
 @source "../../../packages/solid/src";
 
 @theme {
+  --color-indigo-50: #effaf9;
+  --color-indigo-100: #d5f2ef;
+  --color-indigo-200: #aee4df;
+  --color-indigo-300: #7cd0c8;
+  --color-indigo-400: #46b5ab;
+  --color-indigo-500: #20998f;
+  --color-indigo-600: #16847b;
+  --color-indigo-700: #12766e;
+  --color-indigo-800: #105e58;
+  --color-indigo-900: #0d4b46;
+  --color-indigo-950: #072e2b;
   --radius-xs: 0px;
   --radius-sm: 0px;
   --radius-md: 0px;
@@ -95,7 +106,7 @@
 }
 
 .lectern-gradient-btn {
-  background-image: linear-gradient(120deg, #1e1b4b 0%, #3730a3 35%, #0e7490 70%, #312e81 100%);
+  background-image: linear-gradient(120deg, #0b4641 0%, #12766e 38%, #1a948a 72%, #0e5e58 100%);
   background-size: 220% 220%;
   animation: lectern-gradient-shift 6s ease infinite;
   transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
@@ -107,7 +118,7 @@
 }
 
 .lectern-gradient-bar {
-  background-image: linear-gradient(90deg, #4f46e5, #0891b2, #0f172a, #4f46e5);
+  background-image: linear-gradient(90deg, #12766e, #1a948a, #0d4b46, #12766e);
   background-size: 240% 100%;
   animation: lectern-gradient-shift 4.5s linear infinite;
 }

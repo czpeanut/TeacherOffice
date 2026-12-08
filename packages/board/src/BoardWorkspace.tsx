@@ -3,6 +3,7 @@ import { getStroke } from 'perfect-freehand';
 import { renderMathToHtml } from '@lectern/math';
 import type { Board, BoardObject, BoardPage, InkPoint, SlideLayout } from '@lectern/model';
 import {
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -1037,9 +1038,17 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
             <button
               type="button"
               onClick={() => setShowNotes((v) => !v)}
-              className="text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
             >
-              {showNotes ? '▼ 講師備忘錄（上課僅教師端可見）' : '▶ 展開講師備忘錄'}
+              {showNotes ? (
+                <>
+                  <ChevronDown className="h-3.5 w-3.5" /> 講師備忘錄（上課僅教師端可見）
+                </>
+              ) : (
+                <>
+                  <ChevronRight className="h-3.5 w-3.5" /> 展開講師備忘錄
+                </>
+              )}
             </button>
           </div>
           {showNotes && (

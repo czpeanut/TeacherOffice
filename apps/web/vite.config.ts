@@ -10,12 +10,12 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg'],
+      includeAssets: ['icon.svg', 'logo.png'],
       manifest: {
-        name: '講台 Lectern — 教師教材與教學簡報',
-        short_name: '講台 Lectern',
-        description: '各科目教師專用的教材編輯器（講義／考卷）與教學白板簡報工具',
-        theme_color: '#4f46e5',
+        name: '課頁 PageOut — 教師講義與題庫排版系統',
+        short_name: '課頁 PageOut',
+        description: '各科目教師專用的講義排版編輯器與教學白板簡報工具',
+        theme_color: '#12766e',
         background_color: '#f8fafc',
         display: 'standalone',
         orientation: 'any',

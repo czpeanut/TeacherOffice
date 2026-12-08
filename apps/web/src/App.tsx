@@ -254,12 +254,12 @@ export function App() {
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="border-b border-slate-300 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <img src="./icon.svg" alt="Lectern" className="h-10 w-10 border border-slate-300" />
-            <div>
-              <h1 className="text-xl font-extrabold tracking-tight text-slate-950">講台 Lectern</h1>
-              <p className="text-xs text-slate-500">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-4">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <img src="./icon.svg" alt="課頁 PageOut" className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 border border-slate-300" />
+            <div className="min-w-0">
+              <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-950 truncate">課頁 PageOut</h1>
+              <p className="text-[11px] sm:text-xs text-slate-500 truncate">
                 各科目教師講義編製、模組化觀念排版與教學白板系統
               </p>
             </div>
@@ -267,12 +267,12 @@ export function App() {
 
           <Badge tone={online ? 'emerald' : 'amber'}>
             {online ? (
-              <span className="inline-flex items-center gap-1">
-                <Wifi className="h-3.5 w-3.5" /> 離線就緒（PWA）
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                <Wifi className="h-3.5 w-3.5" /> <span className="hidden sm:inline">離線就緒（PWA）</span><span className="sm:hidden">就緒</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1">
-                <WifiOff className="h-3.5 w-3.5" /> 離線模式
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                <WifiOff className="h-3.5 w-3.5" /> 離線
               </span>
             )}
           </Badge>
@@ -280,21 +280,21 @@ export function App() {
         <div className="h-1 w-full lectern-gradient-bar" />
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 lectern-enter">
+      <main className="mx-auto max-w-5xl space-y-5 sm:space-y-6 px-3 py-5 sm:px-6 sm:py-8 lectern-enter">
         {errorMsg && (
           <div className="border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-700">
             {errorMsg}
           </div>
         )}
 
-        <section className="flex flex-wrap items-center justify-between gap-3">
+        <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 className="text-lg font-extrabold text-slate-950">我的講義與試卷</h2>
-            <p className="text-sm text-slate-500">
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-950">我的講義與試卷</h2>
+            <p className="text-xs sm:text-sm text-slate-500">
               勾選課綱章節自動鋪排模組化觀念與例題，隨時抽題擴充、一鍵輸出學生版與教師版 PDF。
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             <input
               ref={fileInputRef}
               type="file"
@@ -312,25 +312,27 @@ export function App() {
             <Button
               variant="secondary"
               onClick={() => wordInputRef.current?.click()}
+              className="justify-center text-xs sm:text-sm"
             >
-              <FileArchive className="h-4 w-4 text-indigo-600" />
-              開啟 Word (.docx / .doc)
+              <FileArchive className="h-4 w-4 text-indigo-700 shrink-0" />
+              <span className="truncate">開啟 Word</span>
             </Button>
             <Button
               variant="secondary"
               onClick={() => fileInputRef.current?.click()}
+              className="justify-center text-xs sm:text-sm"
             >
-              <FileArchive className="h-4 w-4" />
-              匯入講義檔 (.lectern)
+              <FileArchive className="h-4 w-4 text-slate-600 shrink-0" />
+              <span className="truncate">匯入講義檔</span>
             </Button>
             {fsSupported && (
-              <Button variant="secondary" onClick={handleOpenLocalFolder}>
-                <FolderOpen className="h-4 w-4" />
+              <Button variant="secondary" onClick={handleOpenLocalFolder} className="col-span-2 sm:col-span-1 justify-center text-xs sm:text-sm">
+                <FolderOpen className="h-4 w-4 shrink-0" />
                 開啟本機資料夾
               </Button>
             )}
-            <Button onClick={() => setModalOpen(true)}>
-              <Plus className="h-4 w-4" />
+            <Button onClick={() => setModalOpen(true)} className="col-span-2 sm:col-span-1 justify-center">
+              <Plus className="h-4 w-4 shrink-0" />
               編製新講義／試卷
             </Button>
           </div>
