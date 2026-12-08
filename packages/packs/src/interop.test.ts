@@ -33,15 +33,16 @@ describe('@lectern/packs', () => {
     const titleOnlyBoard = generateSlidesFromChapter(sampleChapter);
     expect(titleOnlyBoard.pages).toHaveLength(3);
     expect(titleOnlyBoard.pages[0].layout).toBe('title');
-    expect(titleOnlyBoard.pages[1].objects).toHaveLength(1);
+    const titleOnlyTexts = titleOnlyBoard.pages[1].objects.filter((o) => o.kind === 'text');
+    expect(titleOnlyTexts.some((o) => (o.data as { text: string }).text.includes('描寫父愛'))).toBe(false);
     expect(titleOnlyBoard.pages[1].notes).toContain('描寫父愛');
 
     const withContentBoard = generateSlidesFromChapter(sampleChapter, {
       includeConceptContent: true,
     });
     expect(withContentBoard.pages).toHaveLength(3);
-    expect(withContentBoard.pages[1].objects).toHaveLength(2);
-    expect((withContentBoard.pages[1].objects[1].data as { text: string }).text).toContain('描寫父愛');
+    const withContentTexts = withContentBoard.pages[1].objects.filter((o) => o.kind === 'text');
+    expect(withContentTexts.some((o) => (o.data as { text: string }).text.includes('描寫父愛'))).toBe(true);
   });
 
   it('converts rich Word HTML into TipTap blocks preserving headings, formatting, and tables', () => {

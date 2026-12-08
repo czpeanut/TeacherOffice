@@ -61,6 +61,62 @@ function extractSolutionText(node: GenericNode): string {
     .trim();
 }
 
+function makeRect(
+  id: string,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  opts: { fill?: string; color?: string; strokeWidth?: number; dashed?: boolean } = {},
+): BoardObject {
+  return {
+    id,
+    kind: 'shape',
+    x,
+    y,
+    width,
+    rotation: 0,
+    data: {
+      kind: 'rect',
+      x,
+      y,
+      width,
+      height,
+      fill: opts.fill ?? 'none',
+      color: opts.color ?? '#cbd5e1',
+      strokeWidth: opts.strokeWidth ?? 0,
+      dashed: opts.dashed ?? false,
+    },
+  };
+}
+
+function makeText(
+  id: string,
+  text: string,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  opts: { fontSize?: number; bold?: boolean; color?: string; align?: 'left' | 'center' | 'right' } = {},
+): BoardObject {
+  return {
+    id,
+    kind: 'text',
+    x,
+    y,
+    width,
+    rotation: 0,
+    data: {
+      text,
+      height,
+      fontSize: opts.fontSize ?? 20,
+      bold: opts.bold ?? false,
+      color: opts.color ?? '#0f172a',
+      align: opts.align ?? 'left',
+    },
+  };
+}
+
 export function inspectChapterSlideStats(chapter: ChapterDoc): ChapterSlideStats {
   const nodes = (chapter.content ?? []) as GenericNode[];
   let conceptCount = 0;
@@ -112,24 +168,33 @@ export function generateSlidesFromChapter(
       infinite: false,
       background: { type: 'blank' },
       objects: [
-        {
-          id: 'cover-title',
-          kind: 'text',
-          x: 90,
-          y: 180,
-          width: 780,
-          rotation: 0,
-          data: { text: coverTitle, fontSize: 38, bold: true },
-        },
-        {
-          id: 'cover-sub',
-          kind: 'text',
-          x: 90,
-          y: 255,
-          width: 780,
-          rotation: 0,
-          data: { text: coverSubtitle, fontSize: 20 },
-        },
+        makeRect('cover-stripe', 0, 0, 22, 540, { fill: '#12766e' }),
+        makeRect('cover-topbar', 22, 0, 938, 6, { fill: '#0d4b46' }),
+        makeRect('cover-badge-box', 72, 128, 126, 30, {
+          fill: '#effaf9',
+          color: '#12766e',
+          strokeWidth: 1.5,
+        }),
+        makeText('cover-badge', '課堂教學簡報', 72, 132, 126, 26, {
+          fontSize: 14,
+          bold: true,
+          color: '#12766e',
+          align: 'center',
+        }),
+        makeText('cover-title', coverTitle, 72, 182, 816, 110, {
+          fontSize: 36,
+          bold: true,
+          color: '#0f172a',
+        }),
+        makeText('cover-sub', coverSubtitle, 72, 294, 816, 70, {
+          fontSize: 20,
+          color: '#475569',
+        }),
+        makeRect('cover-rule', 72, 464, 816, 2, { fill: '#cbd5e1' }),
+        makeText('cover-footer', '課頁 PageOut｜依講義元件自動轉換', 72, 478, 460, 28, {
+          fontSize: 13,
+          color: '#64748b',
+        }),
       ],
       steps: [],
     },
@@ -137,6 +202,146 @@ export function generateSlidesFromChapter(
 
   let exampleIdx = 0;
   let exerciseIdx = 0;
+
+  const buildConceptSlide = (
+    keyPrefix: string,
+    titleText: string,
+    subText: string,
+    bodyText: string,
+  ) => {
+    const showBody = includeConceptContent && Boolean(bodyText);
+    const objects: BoardObject[] = [
+      makeRect(`${keyPrefix}-topbar`, 0, 0, 960, 8, { fill: '#12766e' }),
+      makeRect(`${keyPrefix}-accent`, 44, 30, 7, showBody ? 56 : 74, { fill: '#12766e' }),
+      makeRect(`${keyPrefix}-tagbox`, 62, 30, 82, 24, {
+        fill: '#effaf9',
+        color: '#12766e',
+        strokeWidth: 1,
+      }),
+      makeText(`${keyPrefix}-tag`, '觀念焦點', 62, 33, 82, 22, {
+        fontSize: 12,
+        bold: true,
+        color: '#12766e',
+        align: 'center',
+      }),
+      makeText(`${keyPrefix}-title`, titleText, 154, 26, 762, 48, {
+        fontSize: 26,
+        bold: true,
+        color: '#0f172a',
+      }),
+    ];
+
+    if (subText) {
+      objects.push(
+        makeText(`${keyPrefix}-sub`, subText, 62, 68, 854, 32, {
+          fontSize: 16,
+          bold: true,
+          color: '#12766e',
+        }),
+      );
+    }
+
+    if (showBody) {
+      const cardY = subText ? 108 : 92;
+      const cardH = 512 - cardY;
+      objects.push(
+        makeRect(`${keyPrefix}-card`, 44, cardY, 872, cardH, {
+          fill: '#f8fafc',
+          color: '#94a3b8',
+          strokeWidth: 1.5,
+        }),
+        makeText(`${keyPrefix}-body`, bodyText.slice(0, 520), 64, cardY + 14, 832, cardH - 28, {
+          fontSize: 18,
+          color: '#1e293b',
+        }),
+      );
+    } else {
+      const boardY = subText ? 122 : 114;
+      const boardH = 512 - boardY;
+      objects.push(
+        makeRect(`${keyPrefix}-board`, 44, boardY, 872, boardH, {
+          fill: '#f8fafc',
+          color: '#cbd5e1',
+          strokeWidth: 1.5,
+          dashed: true,
+        }),
+        makeText(
+          `${keyPrefix}-hint`,
+          '板書講解區（可直接於白板書寫推導與重點）',
+          62,
+          boardY + 14,
+          440,
+          28,
+          { fontSize: 13, color: '#94a3b8' },
+        ),
+      );
+    }
+
+    pages.push({
+      id: `slide-${keyPrefix}-${pages.length}`,
+      layout: showBody ? 'summary' : 'title',
+      notes: bodyText || titleText,
+      infinite: false,
+      background: { type: 'blank' },
+      objects,
+      steps: [],
+    });
+  };
+
+  const buildProblemSlide = (
+    keyPrefix: string,
+    badgeLabel: string,
+    titleText: string,
+    stemText: string,
+    solText: string,
+    isExample: boolean,
+  ) => {
+    const badgeColor = isExample ? '#12766e' : '#334155';
+    const objects: BoardObject[] = [
+      makeRect(`${keyPrefix}-topbar`, 0, 0, 960, 8, { fill: '#0f172a' }),
+      makeRect(`${keyPrefix}-badgebox`, 44, 26, 94, 30, { fill: badgeColor }),
+      makeText(`${keyPrefix}-badge`, badgeLabel, 44, 30, 94, 26, {
+        fontSize: 15,
+        bold: true,
+        color: '#ffffff',
+        align: 'center',
+      }),
+      makeText(`${keyPrefix}-title`, titleText, 148, 24, 768, 42, {
+        fontSize: 22,
+        bold: true,
+        color: '#0f172a',
+      }),
+      makeRect(`${keyPrefix}-stemcard`, 44, 74, 872, 168, {
+        fill: '#ffffff',
+        color: '#cbd5e1',
+        strokeWidth: 1.5,
+      }),
+      makeText(`${keyPrefix}-stem`, stemText.slice(0, 420), 62, 86, 836, 148, {
+        fontSize: 18,
+        color: '#0f172a',
+      }),
+      makeRect(`${keyPrefix}-workarea`, 44, 254, 872, 256, {
+        fill: '#f8fafc',
+        color: '#cbd5e1',
+        strokeWidth: 1.5,
+        dashed: true,
+      }),
+      makeText(`${keyPrefix}-workhint`, '解題板書區', 62, 266, 200, 26, {
+        fontSize: 12,
+        color: '#94a3b8',
+      }),
+    ];
+
+    pages.push({
+      id: `slide-${keyPrefix}-${pages.length}`,
+      layout: 'summary',
+      notes: solText ? `【參考詳解】\n${solText}` : stemText,
+      infinite: false,
+      background: { type: 'blank' },
+      objects,
+      steps: [],
+    });
+  };
 
   for (let i = 0; i < nodes.length; i += 1) {
     const node = nodes[i];
@@ -158,51 +363,7 @@ export function generateSlidesFromChapter(
       }
 
       const conceptBody = pairedCallout ? extractPlainText(pairedCallout) : '';
-      const objects: BoardObject[] = [
-        {
-          id: `obj-${i}-concept-title`,
-          kind: 'text',
-          x: 60,
-          y: includeConceptContent && conceptBody ? 48 : 165,
-          width: 840,
-          rotation: 0,
-          data: { text: headingText, fontSize: includeConceptContent ? 28 : 34, bold: true },
-        },
-      ];
-
-      if (subText) {
-        objects.push({
-          id: `obj-${i}-concept-sub`,
-          kind: 'text',
-          x: 60,
-          y: includeConceptContent && conceptBody ? 96 : 225,
-          width: 840,
-          rotation: 0,
-          data: { text: subText, fontSize: 20 },
-        });
-      }
-
-      if (includeConceptContent && conceptBody) {
-        objects.push({
-          id: `obj-${i}-concept-body`,
-          kind: 'text',
-          x: 60,
-          y: subText ? 142 : 106,
-          width: 840,
-          rotation: 0,
-          data: { text: conceptBody.slice(0, 420), fontSize: 18 },
-        });
-      }
-
-      pages.push({
-        id: `slide-concept-${pages.length}`,
-        layout: includeConceptContent && conceptBody ? 'summary' : 'title',
-        notes: conceptBody || headingText,
-        infinite: false,
-        background: { type: 'blank' },
-        objects,
-        steps: [],
-      });
+      buildConceptSlide(`concept-${i}`, headingText, subText, conceptBody);
       continue;
     }
 
@@ -210,39 +371,7 @@ export function generateSlidesFromChapter(
     if (node.type === 'callout') {
       const titleText = String(node.attrs?.title || '重點觀念');
       const bodyText = extractPlainText(node);
-      const objects: BoardObject[] = [
-        {
-          id: `obj-${i}-callout-title`,
-          kind: 'text',
-          x: 60,
-          y: includeConceptContent && bodyText ? 50 : 185,
-          width: 840,
-          rotation: 0,
-          data: { text: titleText, fontSize: includeConceptContent ? 28 : 34, bold: true },
-        },
-      ];
-
-      if (includeConceptContent && bodyText) {
-        objects.push({
-          id: `obj-${i}-callout-body`,
-          kind: 'text',
-          x: 60,
-          y: 112,
-          width: 840,
-          rotation: 0,
-          data: { text: bodyText.slice(0, 420), fontSize: 19 },
-        });
-      }
-
-      pages.push({
-        id: `slide-callout-${pages.length}`,
-        layout: includeConceptContent && bodyText ? 'summary' : 'title',
-        notes: bodyText || titleText,
-        infinite: false,
-        background: { type: 'blank' },
-        objects,
-        steps: [],
-      });
+      buildConceptSlide(`callout-${i}`, titleText, '', bodyText);
       continue;
     }
 
@@ -250,40 +379,17 @@ export function generateSlidesFromChapter(
     if (node.type === 'example') {
       exampleIdx += 1;
       const customTitle = String(node.attrs?.title || '').trim();
-      const slideTitle = customTitle ? `例題 ${exampleIdx}｜${customTitle}` : `例題 ${exampleIdx}`;
+      const slideTitle = customTitle || '課堂例題演練';
       const stemText = extractStemExcludingSolution(node) || extractPlainText(node);
       const solText = extractSolutionText(node);
-
-      const objects: BoardObject[] = [
-        {
-          id: `obj-${i}-ex-title`,
-          kind: 'text',
-          x: 60,
-          y: 44,
-          width: 840,
-          rotation: 0,
-          data: { text: slideTitle, fontSize: 26, bold: true },
-        },
-        {
-          id: `obj-${i}-ex-stem`,
-          kind: 'text',
-          x: 60,
-          y: 102,
-          width: 840,
-          rotation: 0,
-          data: { text: stemText.slice(0, 360), fontSize: 20 },
-        },
-      ];
-
-      pages.push({
-        id: `slide-example-${pages.length}`,
-        layout: 'summary',
-        notes: solText ? `【參考詳解】\n${solText}` : stemText,
-        infinite: false,
-        background: { type: 'blank' },
-        objects,
-        steps: [],
-      });
+      buildProblemSlide(
+        `example-${i}`,
+        `例題 ${exampleIdx}`,
+        slideTitle,
+        stemText,
+        solText,
+        true,
+      );
       continue;
     }
 
@@ -292,35 +398,14 @@ export function generateSlidesFromChapter(
       exerciseIdx += 1;
       const stemText = extractStemExcludingSolution(node) || extractPlainText(node);
       const solText = extractSolutionText(node);
-
-      pages.push({
-        id: `slide-exercise-${pages.length}`,
-        layout: 'summary',
-        notes: solText ? `【參考詳解】\n${solText}` : stemText,
-        infinite: false,
-        background: { type: 'blank' },
-        objects: [
-          {
-            id: `obj-${i}-q-title`,
-            kind: 'text',
-            x: 60,
-            y: 44,
-            width: 840,
-            rotation: 0,
-            data: { text: `隨堂練習 ${exerciseIdx}`, fontSize: 26, bold: true },
-          },
-          {
-            id: `obj-${i}-q-stem`,
-            kind: 'text',
-            x: 60,
-            y: 102,
-            width: 840,
-            rotation: 0,
-            data: { text: stemText.slice(0, 360), fontSize: 20 },
-          },
-        ],
-        steps: [],
-      });
+      buildProblemSlide(
+        `exercise-${i}`,
+        `練習 ${exerciseIdx}`,
+        `隨堂練習 ${exerciseIdx}`,
+        stemText,
+        solText,
+        false,
+      );
     }
   }
 

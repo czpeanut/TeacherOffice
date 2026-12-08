@@ -56,6 +56,35 @@ function genId(prefix: string) {
   return `${prefix}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+function escapeHtmlText(text: string): string {
+  return text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function renderSlideTextHtml(raw: string): string {
+  const tokens: string[] = [];
+  const regex = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
+  let lastIdx = 0;
+  let match: RegExpExecArray | null;
+  while ((match = regex.exec(raw)) !== null) {
+    if (match.index > lastIdx) {
+      tokens.push(escapeHtmlText(raw.slice(lastIdx, match.index)).replaceAll('\n', '<br />'));
+    }
+    const displayMode = Boolean(match[1]);
+    const latex = (match[1] ?? match[2] ?? '').trim();
+    tokens.push(renderMathToHtml(latex, { displayMode }));
+    lastIdx = regex.lastIndex;
+  }
+  if (lastIdx < raw.length) {
+    tokens.push(escapeHtmlText(raw.slice(lastIdx)).replaceAll('\n', '<br />'));
+  }
+  return tokens.join('');
+}
+
 export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWorkspaceProps) {
   const [pageIdx, setPageIdx] = useState(0);
   const [tool, setTool] = useState<ToolMode>('pen');
@@ -772,6 +801,8 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
                     );
                   }
                   if (obj.data.kind === 'rect') {
+                    const rectStroke =
+                      typeof obj.data.strokeWidth === 'number' ? obj.data.strokeWidth : sWidth;
                     return (
                       <rect
                         key={obj.id}
@@ -779,9 +810,10 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
                         y={Number(obj.data.y)}
                         width={Number(obj.data.width)}
                         height={Number(obj.data.height)}
-                        fill="none"
-                        stroke={sColor}
-                        strokeWidth={sWidth}
+                        fill={String(obj.data.fill ?? 'none')}
+                        stroke={rectStroke > 0 ? sColor : 'none'}
+                        strokeWidth={rectStroke}
+                        strokeDasharray={obj.data.dashed ? '6 4' : undefined}
                         onClick={onErase}
                       />
                     );
@@ -789,6 +821,12 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
                 }
 
                 if (obj.kind === 'text') {
+                  const boxWidth = Number(obj.width ?? 820);
+                  const fontSize = Number(obj.data.fontSize ?? 22);
+                  const boxHeight = Number(obj.data.height ?? 380);
+                  const textColor = String(obj.data.color ?? '#0f172a');
+                  const textAlign = String(obj.data.align ?? 'left') as 'left' | 'center' | 'right';
+                  const html = renderSlideTextHtml(String(obj.data.text ?? ''));
                   return (
                     <g
                       key={obj.id}
@@ -821,23 +859,27 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
                       }}
                       className={tool === 'select' ? 'cursor-move' : ''}
                     >
-                      <text
-                        x={0}
-                        y={Number(obj.data.fontSize ?? 22)}
-                        fontSize={Number(obj.data.fontSize ?? 22)}
-                        fontWeight={obj.data.bold ? 'bold' : 'normal'}
-                        fill="#111827"
-                      >
-                        {String(obj.data.text ?? '')}
-                      </text>
+                      <foreignObject x={0} y={0} width={boxWidth} height={boxHeight}>
+                        <div
+                          className="select-none break-words"
+                          style={{
+                            fontSize: `${fontSize}px`,
+                            fontWeight: obj.data.bold ? 700 : 400,
+                            color: textColor,
+                            textAlign,
+                            lineHeight: 1.55,
+                          }}
+                          dangerouslySetInnerHTML={{ __html: html }}
+                        />
+                      </foreignObject>
                       {selectedId === obj.id && (
                         <rect
                           x={-4}
-                          y={0}
-                          width={obj.width ?? 220}
-                          height={Number(obj.data.fontSize ?? 22) + 10}
+                          y={-4}
+                          width={boxWidth + 8}
+                          height={Math.min(boxHeight, fontSize * 2.5)}
                           fill="none"
-                          stroke="#4f46e5"
+                          stroke="#12766e"
                           strokeDasharray="4 2"
                         />
                       )}
