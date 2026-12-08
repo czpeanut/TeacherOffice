@@ -1,0 +1,199 @@
+{
+  "id": "sh-10-math-03-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "3",
+    "unit_title": "第二冊 Ch1–3：數列級數、數據分析與排列組合機率",
+    "section_code": "1-1",
+    "section_title": "等差/等比數列與數學歸納法",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "等差數列",
+      "等比數列",
+      "級數求和",
+      "遞迴關係",
+      "數學歸納法",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：等差、等比數列級數、遞迴關係與級數求和",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **等差數列與級數**：一般項 $a_n = a_1 + (n - 1)d$；前 $n$ 項和 $S_n = \\frac{n(a_1 + a_n)}{2} = \\frac{n[2a_1 + (n - 1)d]}{2}$。\n2. **等比數列與級數**：一般項 $a_n = a_1 r^{n-1}$；前 $n$ 項和：\n   $$S_n = \\begin{cases} \\frac{a_1(1 - r^n)}{1 - r} = \\frac{a_1(r^n - 1)}{r - 1}, & r \\neq 1 \\\\ n a_1, & r = 1 \\end{cases}$$\n3. **前 $n$ 項和還原一般項**：$a_1 = S_1$；當 $n \\ge 2$ 時，$a_n = S_n - S_{n-1}$。\n4. **常見求和公式**：$\\sum_{k=1}^n k = \\frac{n(n+1)}{2}$，$\\sum_{k=1}^n k^2 = \\frac{n(n+1)(2n+1)}{6}$。"
+      },
+      "markdown_content": "高中數列與級數除了延續國中的等差、等比運算外，更強調從**前 $n$ 項和 $S_n$** 或**遞迴關係式**推回一般項 $a_n$ 的能力。\n\n### 1. 常見遞迴關係式拆解\n- **累加型**（$a_n - a_{n-1} = f(n)$）：寫出 $n=2$ 到 $n$ 共 $n-1$ 條式子全部相加，左側對消得 $a_n - a_1 = \\sum_{k=2}^n f(k)$。\n- **累乘型**（$\\frac{a_n}{a_{n-1}} = f(n)$）：寫出 $n=2$ 到 $n$ 共 $n-1$ 條式子全部相乘，分子分母對消求解。\n\n### 2. 分項對消法（裂項相消）\n遇到分母為乘積形式的級數（如 $\\frac{1}{k(k+1)}$ 或 $\\frac{1}{(2k-1)(2k+1)}$），先拆成兩分式相減：\n$$\\frac{1}{A \\cdot B} = \\frac{1}{B - A}\\left(\\frac{1}{A} - \\frac{1}{B}\\right)$$\n逐項展開後中間項全部正負抵消，僅留頭尾少數幾項即可算出總和。",
+      "tables": [
+        {
+          "caption": "等差數列與等比數列性質對照表",
+          "headers": [
+            "比較項目",
+            "等差數列（公差 $d$）",
+            "等比數列（公比 $r \\neq 0$）"
+          ],
+          "rows": [
+            [
+              "一般項 $a_n$",
+              "$a_1 + (n-1)d = a_m + (n-m)d$",
+              "$a_1 r^{n-1} = a_m r^{n-m}$"
+            ],
+            [
+              "三數成等差/等比之中項",
+              "等差中項 $b = \\frac{a+c}{2}$（唯一）",
+              "等比中項 $b = \\pm\\sqrt{ac}$（$ac>0$ 時有兩解）"
+            ],
+            [
+              "下標和性質（若 $m+n=p+q$）",
+              "$a_m + a_n = a_p + a_q$",
+              "$a_m \\cdot a_n = a_p \\cdot a_q$"
+            ],
+            [
+              "每 $k$ 項一組的和",
+              "$S_k,\\ S_{2k}-S_k,\\ S_{3k}-S_{2k}$ 仍成等差",
+              "$S_k,\\ S_{2k}-S_k,\\ S_{3k}-S_{2k}$ 仍成等比（非 $0$ 時）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-sn-and-telescoping",
+          "kind": "svg",
+          "caption": "圖 1-1-1：由前 n 項和還原一般項（aₙ = Sₙ - Sₙ₋₁）與裂項相消原理示意",
+          "alt_text": "上方長條顯示前 n 項和 Sn 減去前 n-1 項和 Sn-1 即得第 n 項 an；下方展示分項對消法中間項正負抵消僅留首尾",
+          "code": "<svg viewBox=\"0 0 420 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Top section: Sn - Sn-1 = an -->\n  <text x=\"20\" y=\"24\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0f172a\">1. 級數還原數列：aₙ = Sₙ - Sₙ₋₁ (n ≥ 2)</text>\n  <rect x=\"25\" y=\"36\" width=\"60\" height=\"32\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/>\n  <text x=\"55\" y=\"56\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0369a1\">a₁</text>\n  <rect x=\"85\" y=\"36\" width=\"60\" height=\"32\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/>\n  <text x=\"115\" y=\"56\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0369a1\">a₂</text>\n  <rect x=\"145\" y=\"36\" width=\"80\" height=\"32\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/>\n  <text x=\"185\" y=\"56\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0369a1\">… aₙ₋₁</text>\n  <rect x=\"225\" y=\"36\" width=\"75\" height=\"32\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <text x=\"262.5\" y=\"56\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#dc2626\">aₙ</text>\n  <!-- Braces -->\n  <path d=\"M 25,74 L 25,80 L 225,80 L 225,74\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.6\"/>\n  <text x=\"125\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">Sₙ₋₁</text>\n  <path d=\"M 25,102 L 25,108 L 300,108 L 300,102\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  <text x=\"162.5\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Sₙ</text>\n\n  <!-- Bottom section: Telescoping -->\n  <text x=\"20\" y=\"150\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0f172a\">2. 裂項相消：中間項正負抵消，僅留首尾</text>\n  <rect x=\"25\" y=\"160\" width=\"370\" height=\"30\" rx=\"5\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"1.4\"/>\n  <text x=\"210\" y=\"180\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#15803d\">(1 - 1/2) + (1/2 - 1/3) + … + (1/n - 1/(n+1)) = 1 - 1/(n+1)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「已知 $S_n = 2n^2 + 3n + 1$，直接用 $a_n = S_n - S_{n-1} = 4n + 1$ 當作所有 $n \\ge 1$ 的一般項。」",
+          "correction": "忘記檢查 $n = 1$！當 $S_n$ 含有非零常數項時，$a_1 = S_1 = 6$ 與通式代 $1$ 所得的 $5$ 不同。必須分段寫明：$a_1 = 6$，而 $a_n = 4n + 1$（$n \\ge 2$）。"
+        },
+        {
+          "myth": "「求等比數列 $1 + x + x^2 + \\dots + x^{n-1}$ 的和時，直接寫 $\\frac{1 - x^n}{1 - x}$。」",
+          "correction": "分母 $1 - x$ 不能為 $0$！當公比含有未知數時，務必討論 **$x = 1$** 的情況（此時每項皆為 $1$，總和為 $n$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：由前 n 項和求一般項與裂項相消",
+          "problem_md": "(1) 設數列 $\\langle a_n \\rangle$ 的前 $n$ 項和為 $S_n = 2n^2 + 3n + 1$，求一般項 $a_n$。\n(2) 計算級數 $\\frac{1}{1 \\times 3} + \\frac{1}{3 \\times 5} + \\frac{1}{5 \\times 7} + \\dots + \\frac{1}{19 \\times 21}$ 的值。",
+          "hint_md": "第 (1) 題先算 $a_1 = S_1$，再算 $n \\ge 2$ 時的 $S_n - S_{n-1}$ 並比對兩者是否吻合；第 (2) 題利用 $\\frac{1}{(2k-1)(2k+1)} = \\frac{1}{2}(\\frac{1}{2k-1} - \\frac{1}{2k+1})$。",
+          "solution_md": "1. **求一般項 $a_n$**：\n   - 當 $n = 1$ 時，$a_1 = S_1 = 2(1)^2 + 3(1) + 1 = 6$。\n   - 當 $n \\ge 2$ 時：\n     $$a_n = S_n - S_{n-1} = (2n^2 + 3n + 1) - [2(n-1)^2 + 3(n-1) + 1] = 4n + 1$$\n   - 檢驗 $n = 1$ 代入 $4n + 1$ 得 $5 \\neq 6$，故須分段表示：\n     $$a_n = \\begin{cases} 6, & n = 1 \\\\ 4n + 1, & n \\ge 2 \\end{cases}$$\n2. **裂項相消求級數和**：\n   $$\\begin{aligned}\n   \\text{原式} &= \\frac{1}{2}\\left(1 - \\frac{1}{3}\\right) + \\frac{1}{2}\\left(\\frac{1}{3} - \\frac{1}{5}\\right) + \\dots + \\frac{1}{2}\\left(\\frac{1}{19} - \\frac{1}{21}\\right) \\\\\n   &= \\frac{1}{2}\\left(1 - \\frac{1}{21}\\right) = \\frac{1}{2} \\times \\frac{20}{21} = \\frac{10}{21}\n   \\end{aligned}$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：數學歸納法（骨牌效應的嚴謹證明）",
+      "highlight_box": {
+        "label": "證明結構（兩大步驟缺一不可）",
+        "content_md": "欲證明「對於所有正整數 $n$（或 $n \\ge n_0$），命題 $P(n)$ 恆成立」：\n1. **步驟一（奠基步驟）**：驗證當 $n = 1$（或起始值 $n = n_0$）時，命題 $P(1)$ 成立。\n2. **步驟二（歸納步驟）**：**假設**當 $n = k$（$k \\ge 1$）時命題 $P(k)$ 成立（稱為**歸納假設**），由此推論並證明當 $n = k + 1$ 時，命題 $P(k + 1)$ 亦成立。\n由以上兩步驟，根據數學歸納法原理，命題對所有正整數 $n$ 恆成立。"
+      },
+      "markdown_content": "從少數幾項的計算結果去猜測規律稱為「不完全歸納」，並不能保證對無限多項都正確；**數學歸納法**則是利用有限的兩個步驟，嚴謹涵蓋所有無限多個正整數的演繹證明法。\n\n### 1. 骨牌效應直覺\n把每個正整數 $n$ 對應的命題 $P(n)$ 想成排成一列的骨牌：\n- **步驟一**確保「推倒第 $1$ 張骨牌」。\n- **步驟二**確保「只要第 $k$ 張倒下，就一定能撞倒第 $k + 1$ 張」。\n兩者同時滿足，就能保證整排無限多張骨牌全部倒下！\n\n### 2. 步驟二的關鍵操作\n證明 $P(k+1)$ 成立時，**必須真正用到 $P(k)$ 的歸納假設**！常見寫法是將 $P(k+1)$ 的左側拆寫成「$P(k)$ 的部分 + 新增項」，將歸納假設代入替換，再經因式分解或通分化簡成 $P(k+1)$ 的目標形式。",
+      "tables": [
+        {
+          "caption": "數學歸納法常見證明題型與步驟二關鍵技巧",
+          "headers": [
+            "題型類別",
+            "步驟二目標",
+            "標準代入技巧"
+          ],
+          "rows": [
+            [
+              "級數等式證明",
+              "證明左式加第 $(k+1)$ 項等於新右式",
+              "將前 $k$ 項代換為 $P(k)$ 的公式，提出公因式後化簡"
+            ],
+            [
+              "遞迴數列通式證明",
+              "由 $a_{k+1} = f(a_k)$ 推得 $a_{k+1}$ 公式",
+              "將遞迴式中的 $a_k$ 直接代入 $P(k)$ 的假設通式化簡"
+            ],
+            [
+              "整除或倍數證明",
+              "證明 $F(k+1)$ 為 $m$ 的倍數",
+              "將 $F(k+1)$ 改寫成「$F(k)$ 的倍數 + $m \\times (\\text{整數})$」"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-induction-dominoes",
+          "kind": "svg",
+          "caption": "圖 1-1-2：數學歸納法的骨牌效應示意（起始成立 + 連鎖推導）",
+          "alt_text": "一排骨牌 P(1), P(2), ..., P(k), P(k+1) 依序倒下，標示步驟一為推倒 P(1)，步驟二為 P(k) 推倒 P(k+1)",
+          "code": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <line x1=\"20\" y1=\"145\" x2=\"400\" y2=\"145\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <!-- Domino P(1) tilted -->\n  <g transform=\"translate(55,145) rotate(22)\">\n    <rect x=\"-9\" y=\"-65\" width=\"18\" height=\"65\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  </g>\n  <!-- Domino P(2) tilted -->\n  <g transform=\"translate(105,145) rotate(18)\">\n    <rect x=\"-9\" y=\"-65\" width=\"18\" height=\"65\" rx=\"3\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n  </g>\n  <text x=\"165\" y=\"118\" font-size=\"18\" font-weight=\"bold\" fill=\"#64748b\">…</text>\n  <!-- Domino P(k) tilted -->\n  <g transform=\"translate(225,145) rotate(20)\">\n    <rect x=\"-9\" y=\"-65\" width=\"18\" height=\"65\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2\"/>\n  </g>\n  <!-- Domino P(k+1) standing/tilting -->\n  <g transform=\"translate(278,145) rotate(10)\">\n    <rect x=\"-9\" y=\"-65\" width=\"18\" height=\"65\" rx=\"3\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"2\"/>\n  </g>\n  <!-- Push arrow on P(1) -->\n  <path d=\"M 22,82 Q 36,75 45,86\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <polygon points=\"42,89 49,90 48,82\" fill=\"#dc2626\"/>\n  <text x=\"22\" y=\"62\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#dc2626\">步驟一：P(1) 成立</text>\n  <!-- Arrow P(k) -> P(k+1) -->\n  <path d=\"M 235,66 Q 258,52 276,68\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2\"/>\n  <polygon points=\"272,71 280,72 278,64\" fill=\"#15803d\"/>\n  <text x=\"265\" y=\"42\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#15803d\">步驟二：若 P(k) 成立 ⟹ P(k+1) 成立</text>\n  <!-- Labels under dominoes -->\n  <text x=\"55\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">P(1)</text>\n  <text x=\"105\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0284c7\">P(2)</text>\n  <text x=\"225\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">P(k)</text>\n  <text x=\"278\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#a16207\">P(k+1)</text>\n  <text x=\"345\" y=\"118\" font-size=\"18\" font-weight=\"bold\" fill=\"#64748b\">…</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「在步驟二寫成『假設 $n=k+1$ 成立，左式等於右式』，然後兩邊同時化簡成相同式子來證明。」",
+          "correction": "這是嚴重的**循環論證**！證明 $P(k+1)$ 時只能從左式（或已知條件）出發，利用「$P(k)$ 的歸納假設」逐步推導出右式，絕不能先把待證的 $P(k+1)$ 等式拿來當已知條件。"
+        },
+        {
+          "myth": "「步驟一檢查 $n = 1$ 太簡單了，寫在計算紙就好，作答時只寫步驟二。」",
+          "correction": "沒有步驟一的奠基，整套骨牌根本不會啟動！段考與大考非選題中，遺漏步驟一驗算會被扣分；且許多不等式命題在 $n=1$ 根本不成立（起始值可能是 $n_0 = 4$ 或 $5$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：數學歸納法證明平方和公式",
+          "problem_md": "試用數學歸納法證明：對所有正整數 $n$，恆有\n$$1^2 + 2^2 + 3^2 + \\dots + n^2 = \\frac{n(n + 1)(2n + 1)}{6}$$",
+          "hint_md": "步驟二計算 $n = k + 1$ 的左式時，把前 $k$ 項換成 $\\frac{k(k+1)(2k+1)}{6}$，再提出公因式 $\\frac{k+1}{6}$ 即可輕鬆因式分解。",
+          "solution_md": "1. **步驟一（當 $n = 1$ 時）**：\n   左式 $= 1^2 = 1$，右式 $= \\frac{1 \\times (1+1) \\times (2+1)}{6} = 1$，左式 $=$ 右式，故 $n = 1$ 時原式成立。\n2. **步驟二（假設與推導）**：\n   假設當 $n = k$（$k \\ge 1$）時原式成立，即\n   $$1^2 + 2^2 + \\dots + k^2 = \\frac{k(k + 1)(2k + 1)}{6}$$\n   則當 $n = k + 1$ 時：\n   $$\\begin{aligned}\n   \\text{左式} &= (1^2 + 2^2 + \\dots + k^2) + (k + 1)^2 \\\\\n   &= \\frac{k(k + 1)(2k + 1)}{6} + (k + 1)^2 \\\\\n   &= \\frac{k + 1}{6}[k(2k + 1) + 6(k + 1)] \\\\\n   &= \\frac{k + 1}{6}(2k^2 + 7k + 6) \\\\\n   &= \\frac{(k + 1)(k + 2)(2k + 3)}{6} \\\\\n   &= \\frac{(k + 1)[(k + 1) + 1][2(k + 1) + 1]}{6} = \\text{右式}\n   \\end{aligned}$$\n   故當 $n = k + 1$ 時原式亦成立。\n3. 由數學歸納法原理，對所有正整數 $n$ 原式皆成立。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "已知一等比數列的第 $3$ 項為 $12$，第 $6$ 項為 $96$，則此數列前 $5$ 項的和 $S_5$ 為何？",
+      "options": [
+        "(A) $45$",
+        "(B) $96$",
+        "(C) $93$",
+        "(D) $189$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "設首項為 $a_1$、公比為 $r$，由 $\\frac{a_6}{a_3} = r^3 = \\frac{96}{12} = 8$ 得 $r = 2$。再由 $a_3 = a_1 r^2 = 4a_1 = 12$ 得 $a_1 = 3$。故 $S_5 = \\frac{3(2^5 - 1)}{2 - 1} = 3 \\times 31 = 93$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "已知數列 $\\langle a_n \\rangle$ 滿足 $a_1 = 2$，且對所有正整數 $n$ 均有 $a_{n+1} = a_n + 2n$，求 $a_{10}$ 的值。",
+      "answer": "92",
+      "explanation_md": "將遞迴式改寫為 $a_{n+1} - a_n = 2n$，依序寫出 $n = 1, 2, \\dots, 9$ 並全部相加：$(a_2 - a_1) + (a_3 - a_2) + \\dots + (a_{10} - a_9) = 2(1 + 2 + \\dots + 9)$。左側對消後得 $a_{10} - a_1 = 2 \\times \\frac{9 \\times 10}{2} = 90$，因此 $a_{10} = 2 + 90 = 92$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "已知數列 $\\langle a_n \\rangle$ 滿足 $a_1 = 1$，且遞迴關係式為 $a_{n+1} = \\frac{a_n}{2a_n + 1}$（$n \\ge 1$）。\n(1) 試求 $a_2, a_3, a_4$，並推測一般項 $a_n$ 的公式。\n(2) 利用數學歸納法證明你的推測對所有正整數 $n$ 皆成立。",
+      "answer": "a₂=1/3, a₃=1/5, a₄=1/7；推測 aₙ = 1/(2n-1)",
+      "explanation_md": "1. **計算前幾項與推測**：\n   $a_1 = 1$，$a_2 = \\frac{1}{2(1)+1} = \\frac{1}{3}$，$a_3 = \\frac{1/3}{2/3+1} = \\frac{1}{5}$，$a_4 = \\frac{1/5}{2/5+1} = \\frac{1}{7}$。\n   推測一般項為 $a_n = \\frac{1}{2n - 1}$。\n2. **數學歸納法證明**：\n   - **步驟一**：當 $n = 1$ 時，$a_1 = \\frac{1}{2(1) - 1} = 1$，與題設相符，成立。\n   - **步驟二**：假設當 $n = k$（$k \\ge 1$）時成立，即 $a_k = \\frac{1}{2k - 1}$。則當 $n = k + 1$ 時：\n     $$a_{k+1} = \\frac{a_k}{2a_k + 1} = \\frac{\\frac{1}{2k-1}}{\\frac{2}{2k-1} + 1} = \\frac{1}{2 + (2k - 1)} = \\frac{1}{2k + 1} = \\frac{1}{2(k + 1) - 1}$$\n     故 $n = k + 1$ 時亦成立。由數學歸納法原理，對所有正整數 $n$，$a_n = \\frac{1}{2n - 1}$ 恆成立。",
+      "answer_type": "calculation",
+      "answer_display": "$a_2 = \\dfrac{1}{3},\\ a_3 = \\dfrac{1}{5},\\ a_4 = \\dfrac{1}{7}$；推測 $a_n = \\dfrac{1}{2n-1}$"
+    }
+  ],
+  "extensions": []
+}

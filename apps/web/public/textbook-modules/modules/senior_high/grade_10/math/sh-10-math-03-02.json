@@ -1,0 +1,215 @@
+{
+  "id": "sh-10-math-03-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "3",
+    "unit_title": "第二冊 Ch1–3：數列級數、數據分析與排列組合機率",
+    "section_code": "2-1",
+    "section_title": "一維與二維數據分析（相關係數、迴歸直線）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "一維數據分析",
+      "標準差",
+      "線性變換",
+      "相關係數",
+      "迴歸直線",
+      "108課綱"
+    ],
+    "estimated_minutes": 55
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：一維數據分析（平均數、標準差與線性變換）",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "設一組數據 $x_1, x_2, \\dots, x_n$ 的算術平均數為 $\\mu_X = \\frac{1}{n}\\sum_{i=1}^n x_i$：\n1. **標準差 $\\sigma_X$**（108 課綱高中數學採全體資料分母 $n$）：\n   $$\\sigma_X = \\sqrt{\\frac{1}{n}\\sum_{i=1}^n (x_i - \\mu_X)^2} = \\sqrt{\\left(\\frac{1}{n}\\sum_{i=1}^n x_i^2\\right) - \\mu_X^2}$$\n2. **資料線性變換**：若 $y_i = a x_i + b$，則\n   $$\\mu_Y = a\\mu_X + b,\\qquad \\sigma_Y = |a|\\sigma_X$$\n3. **資料標準化（$z$ 分數）**：$z_i = \\frac{x_i - \\mu_X}{\\sigma_X}$，標準化後新資料平均數為 $0$、標準差為 $1$。"
+      },
+      "markdown_content": "描述一維數據須同時掌握**集中趨勢**（平均數、中位數、眾數）與**離散趨勢**（全距、四分位距、標準差）。標準差衡量資料相對於平均數的分散程度，標準差越小表示數據越集中。\n\n### 1. 標準差的兩套計算法\n- **定義式** $\\sqrt{\\frac{1}{n}\\sum (x_i - \\mu_X)^2}$：當平均數 $\\mu_X$ 為整數時，直接算離均差 $(x_i - \\mu_X)$ 平方最迅速。\n- **平方平均減平均平方** $\\sqrt{\\frac{1}{n}\\sum x_i^2 - \\mu_X^2}$：當 $\\mu_X$ 不是整數時，避免繁複分數減法。\n\n### 2. 線性變換的幾何直覺\n將每筆資料同時加上常數 $b$（平移），所有點一起左右移動，彼此之間的間隔距離毫無改變，因此**平移不影響標準差**；若將每筆資料同乘 $a$ 倍（伸縮），資料間隔等比例放大或縮小 $|a|$ 倍，因此新標準差變為 $|a|\\sigma_X$。",
+      "tables": [
+        {
+          "caption": "資料線性變換 yᵢ = axᵢ + b 對各統計量之影響整理表",
+          "headers": [
+            "統計量類型",
+            "代表指標",
+            "變換後的新值",
+            "性質說明"
+          ],
+          "rows": [
+            [
+              "集中趨勢指標",
+              "平均數 $\\mu$、中位數 $Me$、眾數 $Mo$",
+              "$a \\cdot (\\text{原值}) + b$",
+              "同時受到伸縮 $a$ 與平移 $b$ 影響"
+            ],
+            [
+              "離散趨勢指標",
+              "全距 $R$、四分位距 $IQR$、標準差 $\\sigma$",
+              "$|a| \\cdot (\\text{原值})$",
+              "不受平移 $b$ 影響，且伸縮須取絕對值 $|a|$"
+            ],
+            [
+              "平方量度指標",
+              "變異數 $\\sigma^2$",
+              "$a^2 \\cdot \\sigma_X^2$",
+              "為標準差的平方，故乘上 $a^2$"
+            ],
+            [
+              "標準化數據",
+              "$z_i = \\frac{x_i - \\mu_X}{\\sigma_X}$",
+              "無單位（平均 $0$、標準差 $1$）",
+              "用來比較不同群體或不同科目的相對位置"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-linear-transform-sd",
+          "kind": "svg",
+          "caption": "圖 2-1-1：平移（+b）不改變標準差 σ，伸縮（×a）會使標準差變為 |a|σ",
+          "alt_text": "比較原資料分布、右移 b 單位後分布寬度不變、以及乘以 1.5 倍後平均位置與分布寬度同時放大的示意圖",
+          "code": "<svg viewBox=\"0 0 420 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Top axis: Original X -->\n  <line x1=\"30\" y1=\"55\" x2=\"390\" y2=\"55\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <circle cx=\"100\" cy=\"55\" r=\"4\" fill=\"#0369a1\"/>\n  <circle cx=\"120\" cy=\"55\" r=\"4\" fill=\"#0369a1\"/>\n  <circle cx=\"140\" cy=\"55\" r=\"4\" fill=\"#0369a1\"/>\n  <line x1=\"120\" y1=\"36\" x2=\"120\" y2=\"68\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"3,2\"/>\n  <text x=\"120\" y=\"30\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">μ<tspan baseline-shift=\"sub\" font-size=\"70%\">X</tspan></text>\n  <text x=\"25\" y=\"42\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">原資料 X</text>\n  <path d=\"M 100,66 L 140,66\" stroke=\"#0369a1\" stroke-width=\"2\"/>\n  <text x=\"160\" y=\"72\" font-size=\"11.5\" fill=\"#0369a1\">寬度反映 σ<tspan baseline-shift=\"sub\" font-size=\"70%\">X</tspan></text>\n\n  <!-- Middle axis: Shift X + b -->\n  <line x1=\"30\" y1=\"118\" x2=\"390\" y2=\"118\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <circle cx=\"210\" cy=\"118\" r=\"4\" fill=\"#0f766e\"/>\n  <circle cx=\"230\" cy=\"118\" r=\"4\" fill=\"#0f766e\"/>\n  <circle cx=\"250\" cy=\"118\" r=\"4\" fill=\"#0f766e\"/>\n  <line x1=\"230\" y1=\"99\" x2=\"230\" y2=\"131\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"3,2\"/>\n  <text x=\"230\" y=\"93\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">μ<tspan baseline-shift=\"sub\" font-size=\"70%\">X</tspan> + b</text>\n  <text x=\"25\" y=\"105\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">平移 X + b</text>\n  <path d=\"M 210,129 L 250,129\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n  <text x=\"265\" y=\"134\" font-size=\"11.5\" fill=\"#0f766e\">寬度不變 → σ = σ<tspan baseline-shift=\"sub\" font-size=\"70%\">X</tspan></text>\n\n  <!-- Bottom axis: Scale aX (a=2) -->\n  <line x1=\"30\" y1=\"180\" x2=\"390\" y2=\"180\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <circle cx=\"200\" cy=\"180\" r=\"4\" fill=\"#9333ea\"/>\n  <circle cx=\"240\" cy=\"180\" r=\"4\" fill=\"#9333ea\"/>\n  <circle cx=\"280\" cy=\"180\" r=\"4\" fill=\"#9333ea\"/>\n  <line x1=\"240\" y1=\"161\" x2=\"240\" y2=\"193\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"3,2\"/>\n  <text x=\"240\" y=\"155\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">aμ<tspan baseline-shift=\"sub\" font-size=\"70%\">X</tspan></text>\n  <text x=\"25\" y=\"167\" font-size=\"12\" font-weight=\"bold\" fill=\"#9333ea\">伸縮 aX (a=2)</text>\n  <path d=\"M 200,191 L 280,191\" stroke=\"#9333ea\" stroke-width=\"2\"/>\n  <text x=\"292\" y=\"195\" font-size=\"11.5\" fill=\"#9333ea\">寬度變 |a| 倍 → σ = |a|σ<tspan baseline-shift=\"sub\" font-size=\"70%\">X</tspan></text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「將全班分數調整為 $y_i = 0.8x_i + 20$，所以新標準差等於 $0.8\\sigma_X + 20$。」",
+          "correction": "常數 $+20$ 只是全班同步加分平移，不會改變同學之間的分數差距！新標準差只受到係數 $0.8$ 影響，即 $\\sigma_Y = 0.8\\sigma_X$。"
+        },
+        {
+          "myth": "「資料進行 $y_i = -2x_i + 50$ 變換後，新標準差會變成 $-2\\sigma_X$。」",
+          "correction": "標準差衡量離散距離，**恆大於或等於 $0$**！負號會將分布左右鏡射翻轉，但寬度仍放大 $2$ 倍，所以務必加絕對值寫成 $|-2|\\sigma_X = 2\\sigma_X$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：標準差計算與線性調分",
+          "problem_md": "某次數學小考 5 位同學成績為 $40, 50, 60, 70, 80$。\n(1) 求這組資料的平均數 $\\mu_X$ 與標準差 $\\sigma_X$。\n(2) 老師將每人成績以線性方式調整為 $y_i = \\frac{1}{2}x_i + 40$，求調整後的平均數 $\\mu_Y$ 與標準差 $\\sigma_Y$。",
+          "hint_md": "先算平均數 $60$，因平均數為整數直接用離均差平方平均求標準差；第 (2) 題直接套用線性變換公式。",
+          "solution_md": "1. **計算原資料統計量**：\n   - 平均數 $\\mu_X = \\frac{40 + 50 + 60 + 70 + 80}{5} = 60$。\n   - 離均差依序為 $-20, -10, 0, 10, 20$，故標準差為：\n     $$\\sigma_X = \\sqrt{\\frac{(-20)^2 + (-10)^2 + 0^2 + 10^2 + 20^2}{5}} = \\sqrt{\\frac{1000}{5}} = \\sqrt{200} = 10\\sqrt{2}$$\n2. **套用線性變換公式**：\n   - 新平均數 $\\mu_Y = \\frac{1}{2}\\mu_X + 40 = \\frac{1}{2}(60) + 40 = 70$。\n   - 新標準差 $\\sigma_Y = \\left|\\frac{1}{2}\\right| \\sigma_X = \\frac{1}{2} \\times 10\\sqrt{2} = 5\\sqrt{2}$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：二維數據分析（相關係數與迴歸直線）",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "令 $S_{XX} = \\sum (x_i - \\mu_X)^2$、$S_{YY} = \\sum (y_i - \\mu_Y)^2$、$S_{XY} = \\sum (x_i - \\mu_X)(y_i - \\mu_Y)$：\n1. **相關係數 $r$**（$-1 \\le r \\le 1$）：\n   $$r = \\frac{S_{XY}}{\\sqrt{S_{XX} S_{YY}}} = \\frac{1}{n}\\sum_{i=1}^n \\left(\\frac{x_i - \\mu_X}{\\sigma_X}\\right)\\left(\\frac{y_i - \\mu_Y}{\\sigma_Y}\\right)$$\n2. **最小平方法迴歸直線（最適直線）**：必通過資料重心 $(\\mu_X, \\mu_Y)$，方程式為\n   $$y - \\mu_Y = m(x - \\mu_X),\\quad \\text{其中斜率 } m = r\\frac{\\sigma_Y}{\\sigma_X} = \\frac{S_{XY}}{S_{XX}}$$\n3. **線性變換對相關係數的影響**：若 $x'_i = ax_i + b$、$y'_i = cy_i + d$（$ac \\neq 0$），則 $ac > 0$ 時 $r(X', Y') = r(X, Y)$；$ac < 0$ 時 $r(X', Y') = -r(X, Y)$。"
+      },
+      "markdown_content": "研究兩個變數 $X$ 與 $Y$ 的關係時，先繪製**散布圖**觀察點群分布，再以**相關係數 $r$** 量化線性相關的方向與緊密程度。\n\n### 1. 從標準化理解相關係數與迴歸直線\n若先將兩變數標準化為 $z_{x_i} = \\frac{x_i - \\mu_X}{\\sigma_X}$ 與 $z_{y_i} = \\frac{y_i - \\mu_Y}{\\sigma_Y}$：\n- **相關係數 $r$** 即為標準化後兩組數據乘積的平均值 $\\frac{1}{n}\\sum z_{x_i} z_{y_i}$，因此它不受單位與線性伸縮大小影響。\n- 在標準化坐標系下，迴歸直線最為簡潔，即過原點 $(0, 0)$ 的直線 $z_y = r \\cdot z_x$（**斜率就是 $r$**）；還原回原坐標系即得斜率 $m = r \\frac{\\sigma_Y}{\\sigma_X}$！\n\n### 2. 最小平方法的幾何意義\n迴歸直線是所有直線中，能讓各資料點到直線的**鉛直殘差平方和** $\\sum_{i=1}^n (y_i - \\hat{y}_i)^2$ 達到最小的那條唯一最適直線。",
+      "tables": [
+        {
+          "caption": "相關係數 r 的數值範圍與意義總整理",
+          "headers": [
+            "相關係數 $r$ 範圍",
+            "線性相關強度與方向",
+            "散布圖幾何特徵"
+          ],
+          "rows": [
+            [
+              "$r = 1$",
+              "完全正相關",
+              "所有資料點嚴格落在一條斜率為正的直線上"
+            ],
+            [
+              "$0.7 \\le r < 1$",
+              "高度正相關",
+              "點群呈左下往右上的緊密帶狀分布"
+            ],
+            [
+              "$r = 0$",
+              "零相關（無線性相關）",
+              "點群無斜線趨勢（但可能存在如拋物線的非線性規律！）"
+            ],
+            [
+              "$-1 < r \\le -0.7$",
+              "高度負相關",
+              "點群呈左上往右下的緊密帶狀分布"
+            ],
+            [
+              "$r = -1$",
+              "完全負相關",
+              "所有資料點嚴格落在一條斜率為負的直線上"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-scatter-regression",
+          "kind": "svg",
+          "caption": "圖 2-1-2：散布圖類型比較（高度正相關、高度負相關與 r = 0 之非線性對稱分布）",
+          "alt_text": "三個散布圖並列：左為正相關帶狀分布與過重心的迴歸直線，中為負相關分布，右為左右對稱的 U 型曲線分布但 r=0",
+          "code": "<svg viewBox=\"0 0 420 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Panel 1: Positive r ~ 0.9 -->\n  <rect x=\"12\" y=\"14\" width=\"120\" height=\"120\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/>\n  <line x1=\"24\" y1=\"118\" x2=\"120\" y2=\"28\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <circle cx=\"34\" cy=\"108\" r=\"3\" fill=\"#0369a1\"/>\n  <circle cx=\"48\" cy=\"102\" r=\"3\" fill=\"#0369a1\"/>\n  <circle cx=\"58\" cy=\"84\" r=\"3\" fill=\"#0369a1\"/>\n  <circle cx=\"72\" cy=\"73\" r=\"3.5\" fill=\"#dc2626\"/>\n  <circle cx=\"84\" cy=\"68\" r=\"3\" fill=\"#0369a1\"/>\n  <circle cx=\"98\" cy=\"48\" r=\"3\" fill=\"#0369a1\"/>\n  <circle cx=\"112\" cy=\"38\" r=\"3\" fill=\"#0369a1\"/>\n  <text x=\"72\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">正相關 (r ≈ 0.9)</text>\n  <text x=\"72\" y=\"167\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">必過 (μ<tspan baseline-shift=\"sub\" font-size=\"70%\">X</tspan>, μ<tspan baseline-shift=\"sub\" font-size=\"70%\">Y</tspan>)</text>\n\n  <!-- Panel 2: Negative r ~ -0.9 -->\n  <rect x=\"150\" y=\"14\" width=\"120\" height=\"120\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/>\n  <line x1=\"162\" y1=\"30\" x2=\"258\" y2=\"118\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <circle cx=\"170\" cy=\"36\" r=\"3\" fill=\"#0f766e\"/>\n  <circle cx=\"185\" cy=\"54\" r=\"3\" fill=\"#0f766e\"/>\n  <circle cx=\"196\" cy=\"60\" r=\"3\" fill=\"#0f766e\"/>\n  <circle cx=\"210\" cy=\"74\" r=\"3.5\" fill=\"#dc2626\"/>\n  <circle cx=\"224\" cy=\"88\" r=\"3\" fill=\"#0f766e\"/>\n  <circle cx=\"238\" cy=\"96\" r=\"3\" fill=\"#0f766e\"/>\n  <circle cx=\"250\" cy=\"112\" r=\"3\" fill=\"#0f766e\"/>\n  <text x=\"210\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">負相關 (r ≈ -0.9)</text>\n  <text x=\"210\" y=\"167\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">斜率 m &lt; 0</text>\n\n  <!-- Panel 3: r = 0 nonlinear -->\n  <rect x=\"288\" y=\"14\" width=\"120\" height=\"120\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/>\n  <line x1=\"298\" y1=\"76\" x2=\"398\" y2=\"76\" stroke=\"#94a3b8\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"308\" cy=\"34\" r=\"3\" fill=\"#9333ea\"/>\n  <circle cx=\"322\" cy=\"68\" r=\"3\" fill=\"#9333ea\"/>\n  <circle cx=\"335\" cy=\"96\" r=\"3\" fill=\"#9333ea\"/>\n  <circle cx=\"348\" cy=\"108\" r=\"3\" fill=\"#9333ea\"/>\n  <circle cx=\"361\" cy=\"96\" r=\"3\" fill=\"#9333ea\"/>\n  <circle cx=\"374\" cy=\"68\" r=\"3\" fill=\"#9333ea\"/>\n  <circle cx=\"388\" cy=\"34\" r=\"3\" fill=\"#9333ea\"/>\n  <text x=\"348\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#9333ea\">r = 0（非線性）</text>\n  <text x=\"348\" y=\"167\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">有明顯曲線規律</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「相關係數 $r = 0$ 表示兩個變數完全沒有關係；而 $r = 0.95$ 表示甲一定是乙的原因。」",
+          "correction": "相關係數 $r$ 只衡量**直線（線性）相關**程度！左右對稱的拋物線分布（如 $y = x^2$）其 $r = 0$，但兩者仍有明確的函數關係。此外，高相關**不等於因果關係**，可能受到第三個潛在變項影響。"
+        },
+        {
+          "myth": "「迴歸直線的斜率就等於相關係數 $r$。」",
+          "correction": "只有在兩組數據**都先標準化**之後，迴歸直線的斜率才是 $r$；在原始數據坐標下，迴歸直線斜率是 $m = r \\frac{\\sigma_Y}{\\sigma_X}$！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：相關係數與迴歸直線方程式計算",
+          "problem_md": "已知 5 筆二維數據 $(x, y)$ 分別為 $(1, 3),\\ (2, 5),\\ (3, 4),\\ (4, 6),\\ (5, 7)$。\n(1) 求 $x$ 與 $y$ 的相關係數 $r$。\n(2) 求 $y$ 對 $x$ 的迴歸直線方程式。",
+          "hint_md": "先算平均數 $\\mu_X, \\mu_Y$，列出離均差 $(x_i - \\mu_X)$ 與 $(y_i - \\mu_Y)$，即可算得 $S_{XX}, S_{YY}, S_{XY}$。",
+          "solution_md": "1. **計算平均數**：\n   $$\\mu_X = \\frac{1+2+3+4+5}{5} = 3,\\qquad \\mu_Y = \\frac{3+5+4+6+7}{5} = 5$$\n2. **計算離均差平方和與乘積和**：\n   - $(x_i - 3)$ 依序為 $-2, -1, 0, 1, 2$，得 $S_{XX} = (-2)^2 + (-1)^2 + 0^2 + 1^2 + 2^2 = 10$。\n   - $(y_i - 5)$ 依序為 $-2, 0, -1, 1, 2$，得 $S_{YY} = (-2)^2 + 0^2 + (-1)^2 + 1^2 + 2^2 = 10$。\n   - $S_{XY} = (-2)(-2) + (-1)(0) + 0(-1) + 1(1) + 2(2) = 4 + 0 + 0 + 1 + 4 = 9$。\n3. **求相關係數 $r$**：\n   $$r = \\frac{S_{XY}}{\\sqrt{S_{XX} S_{YY}}} = \\frac{9}{\\sqrt{10 \\times 10}} = \\frac{9}{10} = 0.9$$\n4. **求迴歸直線**：\n   斜率 $m = \\frac{S_{XY}}{S_{XX}} = \\frac{9}{10} = 0.9$，且必通過 $(\\mu_X, \\mu_Y) = (3, 5)$：\n   $$y - 5 = 0.9(x - 3) \\implies y = 0.9x + 2.3$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "已知一組資料 $x_1, x_2, \\dots, x_{10}$ 的平均數為 $65$，標準差為 $8$。若將每筆資料進行線性變換 $y_i = -\\frac{3}{2}x_i + 120$，則新資料的平均數與標準差分別為何？",
+      "options": [
+        "(A) $22.5$、$-12$",
+        "(B) $217.5$、$12$",
+        "(C) $22.5$、$132$",
+        "(D) $22.5$、$12$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "由線性變換公式：新平均數 $\\mu_Y = -\\frac{3}{2}(65) + 120 = -97.5 + 120 = 22.5$；新標準差 $\\sigma_Y = \\left|-\\frac{3}{2}\\right| \\times 8 = 12$（標準差恆非負，且不受常數 $+120$ 平移影響）。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "已知某班數學成績 $y$ 對物理成績 $x$ 的迴歸直線為 $y = 0.8x + 15$。若物理成績標準差為 $10$ 分、數學成績標準差為 $12$ 分，求數學與物理兩科成績的相關係數 $r$。（以最簡分數作答）",
+      "answer": "2/3",
+      "explanation_md": "由迴歸直線斜率公式 $m = r \\frac{\\sigma_Y}{\\sigma_X}$，代入 $m = 0.8$、$\\sigma_X = 10$、$\\sigma_Y = 12$ 得：$0.8 = r \\times \\frac{12}{10} = 1.2 r$，故 $r = \\frac{0.8}{1.2} = \\frac{2}{3}$。",
+      "answer_type": "fill_in",
+      "answer_display": "$\\dfrac{2}{3}$"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "(1) 已知五筆資料 $(1, 2), (2, 4), (3, 6), (4, 8), (5, 10)$ 經線性變換為 $x'_i = 2x_i + 3$ 與 $y'_i = -3y_i + 5$，求變換後的相關係數 $r(X', Y')$。\n(2) 若另一組資料的 $\\mu_X = 10,\\ \\mu_Y = 20$，且 $S_{XX} = 16,\\ S_{YY} = 25,\\ S_{XY} = -12$，求 $y$ 對 $x$ 的迴歸直線方程式。",
+      "answer": "(1) -1；(2) y = -3/4 x + 55/2（或 3x + 4y - 110 = 0）",
+      "explanation_md": "1. **求變換後相關係數**：\n   原五點嚴格落在直線 $y = 2x$（斜率為正）上，故原相關係數 $r(X, Y) = 1$。變換係數 $a = 2 > 0$、$c = -3 < 0$，因 $ac < 0$ 異號，相關係數變號得 $r(X', Y') = -1$。\n2. **求迴歸直線**：\n   斜率 $m = \\frac{S_{XY}}{S_{XX}} = \\frac{-12}{16} = -\\frac{3}{4}$，且必通過 $(\\mu_X, \\mu_Y) = (10, 20)$：\n   $$y - 20 = -\\frac{3}{4}(x - 10) \\implies y = -\\frac{3}{4}x + \\frac{55}{2}\\text{（或 }3x + 4y - 110 = 0\\text{）}$$",
+      "answer_type": "calculation",
+      "answer_display": "$(1)\\ -1$；$(2)\\ y = -\\dfrac{3}{4}x + \\dfrac{55}{2}$（或 $3x + 4y - 110 = 0$）"
+    }
+  ],
+  "extensions": []
+}

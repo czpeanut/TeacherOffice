@@ -1,0 +1,223 @@
+{
+  "id": "jh-7-math-03-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "3",
+    "unit_title": "第一冊 Ch3：代數式與一元一次方程式",
+    "section_code": "3-3",
+    "section_title": "一元一次方程式應用問題",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "一元一次方程式應用",
+      "年齡問題",
+      "折扣利潤",
+      "盈不足",
+      "行程問題",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "jh-7-math-03-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：應用問題四步驟與和差倍、年齡、折扣問題",
+      "highlight_box": {
+        "label": "解題四部曲",
+        "content_md": "1. **審題**：找出題目中「相等的數量關係」。\n2. **設未知數**：設適當的量為 $x$（通常是題目所求，或較方便表達其他量的基準量），並寫清楚單位。\n3. **列式求解**：將等量關係寫成一元一次方程式並解出 $x$。\n4. **驗算與答題**：檢查 $x$ 是否符合生活常理（如人數必須為正整數），並確認題目最後問的是不是 $x$ 本身。"
+      },
+      "markdown_content": "解應用題的核心能力是把中文敘述翻譯成數學等式。以下整理兩大必考題型的關鍵不變量：\n- **年齡問題**：無論經過幾年，**兩人的年齡差永遠不變**；經過 $n$ 年，**每個人都要同時加 $n$ 歲**。\n- **購物折扣與盈虧問題**：\n  - **定價** $=$ 成本 $\\times (1 + \\text{加價率})$\n  - **售價** $=$ 定價 $\\times \\text{折扣數}$（如打八折即 $\\times 0.8$）\n  - **利潤（賺或賠）** $=$ 售價 $-$ 成本",
+      "tables": [
+        {
+          "caption": "七年級高頻應用問題「設未知數與列式模板」",
+          "headers": [
+            "題型分類",
+            "關鍵不變量 / 關係",
+            "常見設法與列式範例"
+          ],
+          "rows": [
+            [
+              "和差倍問題",
+              "甲 $+$ 乙 $=$ 總和",
+              "甲比乙的 $2$ 倍多 $3$：設乙 $= x$，則甲 $= 2x+3$"
+            ],
+            [
+              "年齡問題",
+              "經過 $n$ 年每人皆 $+n$ 歲；年齡差不變",
+              "父今年 $38$ 歲、子 $10$ 歲，$x$ 年後父為子 $3$ 倍：$38+x = 3(10+x)$"
+            ],
+            [
+              "折扣利潤問題",
+              "售價 $-$ 成本 $=$ 賺（或負值為賠）",
+              "成本 $x$ 元加三成作定價，打八折售出賺 $40$ 元：$1.3x \\times 0.8 - x = 40$"
+            ],
+            [
+              "分配盈不足",
+              "總人數（或物品總數）固定不變",
+              "設帳篷有 $x$ 頂：每頂住 $4$ 人多 $3$ 人，每頂住 $5$ 人少 $2$ 人 $\\implies 4x+3 = 5x-2$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-word-problem-flow",
+          "kind": "mermaid",
+          "caption": "圖 3-3-1：一元一次方程式應用題思考流程",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[\"1. 審題：<br/>找關鍵句與等量關係\"] --> B[\"2. 設 x：<br/>用 x 表示所有相關量\"]\n  B --> C[\"3. 列式與求解：<br/>解 ax = b\"]\n  C --> D[\"4. 驗算：<br/>確認合理性與所求目標\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「成本 $x$ 元加兩成作為定價，再打八折賣出，不賺不賠（$1.2 \\times 0.8 = 1$）。」",
+          "correction": "大錯！$1.2 \\times 0.8 = 0.96$！加兩成後再打八折，實際售價只有成本的 $96\\%$，反而**賠了 $4\\%$**！"
+        },
+        {
+          "myth": "解出 $x$ 就直接當答案，沒看清題目問的是誰（例如設今年年齡為 $x$，題目問的是三年後）。",
+          "correction": "務必回頭重讀最後一句問句，確認所求是否還需加減或乘除換算！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：折扣與利潤問題",
+          "problem_md": "某件外套依成本加四成作為定價，週年慶時依定價打七五折售出，結果仍賺了 $150$ 元。請問這件外套的成本是多少元？",
+          "hint_md": "設成本為 $x$ 元，先用 $x$ 表示定價與售價，再利用「售價 $-$ 成本 $=$ 賺 $150$」列式。",
+          "solution_md": "1. 設成本為 $x$ 元。\n   - 加四成作定價：定價 $= 1.4x$ 元。\n   - 依定價打七五折：售價 $= 1.4x \\times 0.75 = 1.05x$ 元。\n2. 依題意「售價 $-$ 成本 $= 150$」列式：\n$$1.05x - x = 150 \\implies 0.05x = 150 \\implies x = 3000$$\n答：成本為 **$3000$ 元**。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：年齡問題",
+          "problem_md": "今年媽媽 $42$ 歲，女兒 $12$ 歲。請問**幾年後**，媽媽的年齡恰好是女兒年齡的 $3$ 倍？",
+          "solution_md": "1. 設 $x$ 年後媽媽年齡是女兒的 $3$ 倍。\n2. $x$ 年後媽媽 $(42 + x)$ 歲，女兒 $(12 + x)$ 歲，列式：\n$$42 + x = 3(12 + x)$$\n3. 求解：$42 + x = 36 + 3x \\implies 6 = 2x \\implies x = 3$。\n答：**$3$ 年後**（屆時媽媽 $45$ 歲、女兒 $15$ 歲，恰好 $3$ 倍）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：分配盈不足與行程（速率）問題",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **分配盈不足**：通常設「容器／組數／房間數」為 $x$，以「總物品數或總人數相等」列式。\n2. **行程三大基本關係**：\n   $$\\text{距離} = \\text{速率} \\times \\text{時間},\\qquad \\text{時間} = \\frac{\\text{距離}}{\\text{速率}},\\qquad \\text{平均速率} = \\frac{\\text{總距離}}{\\text{總時間}}$$"
+      },
+      "markdown_content": "行程問題常搭配「相向相遇」、「同向追趕」與「往返山路」三種情境：\n- **相向而行（同時出發至相遇）**：兩人走的時間相同，**甲走的距離 $+$ 乙走的距離 $=$ 兩地總距離**。\n- **同向追趕（後者追上前者）**：當後者追上前者時，**後者走的距離 $-$ 前者走的距離 $=$ 原本落後距離**。\n- **往返相同路程**：去程與回程的**距離相等**（若設單趟距離為 $x$，則利用「去程時間 $+$ 回程時間 $=$ 總時間」列式最簡潔）。",
+      "tables": [
+        {
+          "caption": "行程問題三大情境列式對照表",
+          "headers": [
+            "行程情境",
+            "相等的量",
+            "核心方程式結構"
+          ],
+          "rows": [
+            [
+              "相向相遇",
+              "甲乙距離和 $=$ 總距",
+              "$v_{\\text{甲}} t + v_{\\text{乙}} t = D$"
+            ],
+            [
+              "同向追趕",
+              "快者距離 $-$ 慢者距離 $=$ 初始距",
+              "$v_{\\text{快}} t - v_{\\text{慢}} t = d_0$"
+            ],
+            [
+              "往返同一路線",
+              "去程距離 $=$ 回程距離 $= x$",
+              "$\\frac{x}{v_{\\text{去}}} + \\frac{x}{v_{\\text{回}}} = T_{\\text{總}}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-motion-diagram",
+          "kind": "svg",
+          "caption": "圖 3-3-2：甲乙相向而行相遇問題線段關係示意圖",
+          "alt_text": "線段 AB 上甲從 A 向右走、乙從 B 向左走並在 P 點相遇，總距離等於甲乙距離之和",
+          "code": "<svg viewBox=\"0 0 540 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr-m-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2563eb\"/>\n    </marker>\n    <marker id=\"arr-m-l\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <!-- Road line -->\n  <line x1=\"55\" y1=\"90\" x2=\"485\" y2=\"90\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <circle cx=\"55\" cy=\"90\" r=\"6\" fill=\"#2563eb\"/>\n  <text x=\"55\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">甲出發地 A</text>\n  <circle cx=\"485\" cy=\"90\" r=\"6\" fill=\"#dc2626\"/>\n  <text x=\"485\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">乙出發地 B</text>\n  <!-- Meeting point -->\n  <circle cx=\"305\" cy=\"90\" r=\"6\" fill=\"#059669\"/>\n  <text x=\"305\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#059669\">相遇點 P</text>\n  <!--甲 arrow -->\n  <line x1=\"65\" y1=\"68\" x2=\"295\" y2=\"68\" stroke=\"#2563eb\" stroke-width=\"2.2\" marker-end=\"url(#arr-m-r)\"/>\n  <text x=\"180\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">甲走的距離 = 甲速率 × t</text>\n  <!--乙 arrow -->\n  <line x1=\"475\" y1=\"68\" x2=\"315\" y2=\"68\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#arr-m-l)\"/>\n  <text x=\"395\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">乙走的距離 = 乙速率 × t</text>\n  <!-- Total bracket -->\n  <path d=\"M 55 126 L 55 138 L 485 138 L 485 126\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n  <text x=\"270\" y=\"155\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">相向相遇等量關係：甲走的距離 + 乙走的距離 = 兩地總距離 D</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "小傑上山時速 $3$ 公里、下山沿原路時速 $6$ 公里，誤以為整趟平均時速為 $\\frac{3+6}{2} = 4.5$ 公里。",
+          "correction": "錯！平均速率必須用「**總距離 $\\div$ 總時間**」，因為上山花的時間比下山久，不能直接平均！設單趟 $6$ 公里，總距離 $12$ 公里，總時間 $2 + 1 = 3$ 小時，故平均速率為 $12 \\div 3 = 4$ 公里/時。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：分配盈不足問題",
+          "problem_md": "童軍露營分配帳篷，若每頂帳篷住 $5$ 人，則有 $8$ 人沒有帳篷可住；若每頂帳篷住 $7$ 人，則最後一頂帳篷只住 $3$ 人（其餘皆住滿 $7$ 人）。請問共有幾頂帳篷、幾位童軍？",
+          "hint_md": "「最後一頂只住 $3$ 人」代表有 $(x - 1)$ 頂住滿 $7$ 人，再加上最後那 $3$ 人（或是比全部住滿少 $4$ 人）。",
+          "solution_md": "1. 設共有 $x$ 頂帳篷。\n2. 依童軍總人數相等列式：\n$$5x + 8 = 7(x - 1) + 3$$\n3. 解方程式：$5x + 8 = 7x - 7 + 3 = 7x - 4 \\implies 12 = 2x \\implies x = 6$。\n4. 童軍總人數：$5 \\times 6 + 8 = 38$（人）。\n答：**$6$ 頂帳篷，$38$ 位童軍**。"
+        },
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：往返山路行程問題",
+          "problem_md": "阿哲沿同一條步道登山，上山時速為 $2$ 公里，下山時速為 $4$ 公里，來回總共花了 $3$ 小時。請問這條步道單趟長幾公里？",
+          "solution_md": "1. 設步道單趟長 $x$ 公里。\n2. 上山時間為 $\\frac{x}{2}$ 小時，下山時間為 $\\frac{x}{4}$ 小時，依總時間列式：\n$$\\frac{x}{2} + \\frac{x}{4} = 3$$\n3. 兩邊同乘 $4$：$2x + x = 12 \\implies 3x = 12 \\implies x = 4$。\n答：步道單趟長 **$4$ 公里**。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "三個連續奇數的和是 $57$，則這三個奇數中**最大**的數為何？",
+      "options": [
+        "(A) $17$",
+        "(B) $21$",
+        "(C) $19$",
+        "(D) $23$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "設中間奇數為 $x$，則三數為 $x-2, x, x+2$。相加得 $3x = 57 \\implies x = 19$，故最大奇數為 $19 + 2 = 21$。選 (B)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "姊姊有 $500$ 元，妹妹有 $260$ 元。姊姊給妹妹多少元後，姊姊剩下的錢會恰好是妹妹的 $1.5$ 倍？",
+      "answer": "44",
+      "explanation_md": "設姊姊給妹妹 $x$ 元，列式 $500 - x = 1.5(260 + x) \\implies 500 - x = 390 + 1.5x \\implies 110 = 2.5x \\implies x = 44$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "一件商品按定價的八折出售可獲利 $200$ 元，若按定價的七折出售則會虧本 $100$ 元，請問這件商品的定價是多少元？",
+      "options": [
+        "(A) $2400$ 元",
+        "(B) $2800$ 元",
+        "(C) $3000$ 元",
+        "(D) $3200$ 元"
+      ],
+      "answer": "(C)",
+      "explanation_md": "設商品定價為 $x$ 元，利用「成本不變」列式：$0.8x - 200 = 0.7x + 100 \\implies 0.1x = 300 \\implies x = 3000$（元）。選 (C)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "甲、乙兩人從相距 $21$ 公里的 $A, B$ 兩地同時出發相向而行。已知甲的時速為 $4$ 公里，乙的時速為 $3$ 公里，請問幾小時後兩人會相遇？",
+      "answer": "3 小時",
+      "explanation_md": "設 $t$ 小時後相遇，依距離和等於總距離列式：$4t + 3t = 21 \\implies 7t = 21 \\implies t = 3$（小時）。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

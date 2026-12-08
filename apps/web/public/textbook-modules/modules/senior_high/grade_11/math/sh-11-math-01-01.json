@@ -1,0 +1,326 @@
+{
+  "id": "sh-11-math-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "1",
+    "unit_title": "第三冊（數A / 數B 共通主軸）",
+    "section_code": "1-1",
+    "section_title": "三角函數（弧度量、函數圖形、數A和差角與疊合）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "108課綱",
+      "高二數學",
+      "數A",
+      "數B",
+      "弧度量",
+      "三角函數圖形",
+      "和差角公式",
+      "正餘弦疊合"
+    ],
+    "estimated_minutes": 65
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：弧度量（弳）與扇形弧長、面積（數A / 數B 共通）",
+      "highlight_box": {
+        "label": "核心定義與公式",
+        "content_md": "1. **弧度（$\\text{rad}$）定義**：圓周上弧長等於半徑 $r$ 的圓心角為 $1$ 弧度。半圓弧長為 $\\pi r$，故：\n$$\\pi\\text{ 弧度} = 180^\\circ \\implies 1\\text{ 弧度} = \\left(\\frac{180}{\\pi}\\right)^\\circ \\approx 57.3^\\circ, \\quad 1^\\circ = \\frac{\\pi}{180}\\text{ 弧度}$$\n2. **扇形公式**（圓心角為 $\\theta$ 弧度，$0 < \\theta < 2\\pi$，半徑為 $r$）：\n   - **弧長**：$s = r\\theta$\n   - **扇形面積**：$A = \\frac{1}{2}r^2\\theta = \\frac{1}{2}rs$\n   - **弓形面積**：$A_{\\text{弓}} = \\frac{1}{2}r^2(\\theta - \\sin\\theta)$"
+      },
+      "markdown_content": "進入高二（第三冊）三角函數，第一個重大轉折是將角度單位從「六十進位的**度度量**（degree）」轉換為「實數化的**弧度量**（radian）」。\n\n### 為什麼要學弧度量？\n在建立三角函數 $y = \\sin x$ 時，自變數 $x$ 與應變數 $y$ 都必須是**純實數**，才能在直角坐標平面上描點作圖，並與多項式、指數對數函數並論。利用「弧長與半徑的比值」$\\theta = \\frac{s}{r}$ 定義角度，使角度本身成為無因次的實數。\n\n### 常見角度換算熟記\n- $30^\\circ = \\frac{\\pi}{6}$、$45^\\circ = \\frac{\\pi}{4}$、$60^\\circ = \\frac{\\pi}{3}$、$90^\\circ = \\frac{\\pi}{2}$\n- $120^\\circ = \\frac{2\\pi}{3}$、$135^\\circ = \\frac{3\\pi}{4}$、$150^\\circ = \\frac{5\\pi}{6}$、$180^\\circ = \\pi$\n- $270^\\circ = \\frac{3\\pi}{2}$、$360^\\circ = 2\\pi$\n\n### 估計比較技巧\n因為 $\\pi \\approx 3.1416$，所以 $1\\text{ rad} \\approx 57.3^\\circ$、$2\\text{ rad} \\approx 114.6^\\circ$（第二象限）、$3\\text{ rad} \\approx 171.9^\\circ$（第二象限）、$4\\text{ rad} \\approx 229.2^\\circ$（第三象限）。這在判斷 $\\sin 1, \\sin 2, \\sin 3$ 大小時非常關鍵！",
+      "tables": [
+        {
+          "caption": "度度量與弧度量對照及扇形公式彙整",
+          "headers": [
+            "項目",
+            "度度量（$\\alpha^\\circ$）",
+            "弧度量（$\\theta\\text{ rad}$）",
+            "備註與記憶重點"
+          ],
+          "rows": [
+            [
+              "周角",
+              "$360^\\circ$",
+              "$2\\pi$",
+              "$\\pi \\approx 3.1416$"
+            ],
+            [
+              "平角 / 直角",
+              "$180^\\circ / 90^\\circ$",
+              "$\\pi / \\frac{\\pi}{2}$",
+              "書寫時 $\\text{rad}$ 常省略"
+            ],
+            [
+              "單位換算",
+              "$1^\\circ = \\frac{\\pi}{180}\\text{ rad}$",
+              "$1\\text{ rad} \\approx 57.3^\\circ$",
+              "$\\text{度} \\times \\frac{\\pi}{180} = \\text{弧度}$"
+            ],
+            [
+              "扇形弧長 $s$",
+              "$2\\pi r \\cdot \\frac{\\alpha}{360}$",
+              "$r\\theta$",
+              "弧度量公式簡潔無分母"
+            ],
+            [
+              "扇形面積 $A$",
+              "$\\pi r^2 \\cdot \\frac{\\alpha}{360}$",
+              "$\\frac{1}{2}r^2\\theta = \\frac{1}{2}rs$",
+              "類比三角形面積 $\\frac{1}{2}\\times\\text{底}\\times\\text{高}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-radian-sector",
+          "kind": "svg",
+          "caption": "圖 1-1-1：1 弧度定義與扇形弧長、面積幾何示意圖",
+          "alt_text": "圓心角為 theta 的扇形，半徑為 r，弧長為 s = r theta，當 s = r 時圓心角為 1 弧度",
+          "code": "<svg viewBox=\"0 0 380 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"4\" y=\"4\" width=\"372\" height=\"202\" rx=\"8\" fill=\"#fafafa\" stroke=\"#e0e0e0\"/>\n  <!-- Sector fill -->\n  <path d=\"M 80 165 L 260 165 A 180 180 0 0 0 182.6 16.9 Z\" fill=\"#ebf5fb\" stroke=\"#2471a3\" stroke-width=\"2.2\"/>\n  <!-- Arc highlight for 1 rad -->\n  <path d=\"M 260 165 A 180 180 0 0 0 182.6 16.9\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"3.5\"/>\n  <!-- Angle arc -->\n  <path d=\"M 122 165 A 42 42 0 0 0 103.9 130.5\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"2\"/>\n  <!-- Center dot -->\n  <circle cx=\"80\" cy=\"165\" r=\"3.5\" fill=\"#2c3e50\"/>\n  <!-- Labels -->\n  <text x=\"65\" y=\"178\" font-size=\"13\" font-weight=\"bold\" fill=\"#2c3e50\">O</text>\n  <text x=\"165\" y=\"184\" font-size=\"13\" font-weight=\"bold\" fill=\"#2471a3\">半徑 r</text>\n  <text x=\"102\" y=\"96\" font-size=\"13\" font-weight=\"bold\" fill=\"#2471a3\" transform=\"rotate(-55 102 96)\">半徑 r</text>\n  <text x=\"130\" y=\"148\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">θ (弧度)</text>\n  <text x=\"236\" y=\"72\" font-size=\"14\" font-weight=\"bold\" fill=\"#c0392b\">弧長 s = rθ</text>\n  <text x=\"246\" y=\"108\" font-size=\"12\" fill=\"#555\">當 s = r 時，θ = 1 rad</text>\n  <text x=\"246\" y=\"128\" font-size=\"12\" fill=\"#555\">面積 A = ½ r²θ = ½ rs</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "題目寫 $\\sin 2$，學生誤以為是 $\\sin 2^\\circ$ 而認為極接近 $0$。",
+          "correction": "沒有寫出度數符號「$^\\circ$」時，預設就是**弧度**！$2\\text{ rad} \\approx 114.6^\\circ$，因此 $\\sin 2 = \\sin(114.6^\\circ) \\approx 0.909$，遠大於 $\\sin 2^\\circ \\approx 0.035$。"
+        },
+        {
+          "myth": "計算扇形面積 $A = \\frac{1}{2}r^2\\theta$ 時直接代入度數（例如 $\\theta = 60^\\circ$ 代入 $\\frac{1}{2}r^2 \\cdot 60$）。",
+          "correction": "公式 $s = r\\theta$ 與 $A = \\frac{1}{2}r^2\\theta$ 中的 $\\theta$ **必須先換算成弧度**（$60^\\circ = \\frac{\\pi}{3}$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：扇形周長定值求最大面積",
+          "problem_md": "已知一扇形的周長為 $20$ 公分，問當半徑 $r$ 與圓心角 $\\theta$ 分別為多少時，此扇形有最大面積？最大面積為何？",
+          "hint_md": "周長包含兩條半徑與一段弧長，可列出 $2r + s = 20$，再利用算幾不等式或二次函數配方。",
+          "solution_md": "設扇形半徑為 $r$、弧長為 $s$，則周長為：\n$$2r + s = 20 \\implies s = 20 - 2r \\quad (0 < r < 10)$$\n扇形面積：\n$$A = \\frac{1}{2}rs = \\frac{1}{2}r(20 - 2r) = r(10 - r) = -(r - 5)^2 + 25$$\n當 $r = 5$ 公分時，$A$ 有最大值 $25$ 平方公分。此時弧長 $s = 20 - 2(5) = 10$ 公分，故圓心角：\n$$\\theta = \\frac{s}{r} = \\frac{10}{5} = 2\\text{ (弧度)}$$\n**口訣記憶**：周長固定時，當圓心角為 $2$ 弧度（即弧長等於兩倍半徑）時面積最大。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：弧度量三角函數比大小",
+          "problem_md": "試比較 $\\sin 1$、$\\sin 2$、$\\sin 3$、$\\sin 4$ 的大小關係。",
+          "solution_md": "利用 $\\frac{\\pi}{2} \\approx 1.57$、$\\pi \\approx 3.14$、$\\frac{3\\pi}{2} \\approx 4.71$：\n1. $1$ 與 $2$ 的對稱軸為 $x = \\frac{\\pi}{2} \\approx 1.57$。\n   - $|2 - 1.57| = 0.43 < |1 - 1.57| = 0.57$，故 $2$ 比 $1$ 更靠近 $\\frac{\\pi}{2}$，得 $\\sin 2 > \\sin 1 > 0$。\n2. $3 \\approx \\pi - 0.14$，位於第二象限且接近 $\\pi$，故 $0 < \\sin 3 = \\sin(\\pi - 3) \\approx \\sin(0.14) < \\sin 1$。\n3. $4$ 位於第三象限（$\\pi < 4 < \\frac{3\\pi}{2}$），故 $\\sin 4 < 0$。\n\n綜上可得：$\\sin 2 > \\sin 1 > \\sin 3 > \\sin 4$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：三角函數圖形與週期伸縮平移（數A / 數B 共通）",
+      "highlight_box": {
+        "label": "標準波形參數公式",
+        "content_md": "對於正弦與餘弦型波函數 $y = a\\sin(bx + c) + d$（或 $a\\cos(bx + c) + d$，其中 $a \\neq 0, b > 0$）：\n- **振幅**：$|a|$（最大值 $d + |a|$，最小值 $d - |a|$）\n- **週期**：$T = \\frac{2\\pi}{|b|}$\n- **鉛直平移**：向上 $d$ 單位（平衡軸為 $y = d$）\n- **水平平移**：令 $bx + c = 0 \\implies x = -\\frac{c}{b}$，向右平移 $-\\frac{c}{b}$ 單位\n- 正切函數 $y = \\tan x$：**無最大最小值**、週期為 $\\pi$、漸近線為 $x = \\frac{\\pi}{2} + k\\pi\\ (k\\in\\mathbb{Z})$"
+      },
+      "markdown_content": "將單位圓上的點 $(\\cos\\theta, \\sin\\theta)$ 隨角度 $x = \\theta$ 展開於坐標平面，即得三大三角函數圖形：\n\n1. **$y = \\sin x$（奇函數）**：通過原點 $(0, 0)$，圖形對稱於原點，值域 $[-1, 1]$，週期 $2\\pi$。\n2. **$y = \\cos x$（偶函數）**：通過 $(0, 1)$，圖形對稱於 $y$ 軸，值域 $[-1, 1]$，週期 $2\\pi$。且 $\\cos x = \\sin(x + \\frac{\\pi}{2})$，表示將 $\\sin x$ 左移 $\\frac{\\pi}{2}$ 即可得 $\\cos x$。\n3. **$y = \\tan x$（奇函數）**：定義域為 $x \\neq \\frac{\\pi}{2} + k\\pi$，值域為全體實數 $\\mathbb{R}$，在每個週期區間內嚴格遞增，週期為 $\\pi$。\n\n### 實數交點數（根的個數）題型解法\n求方程式如 $\\sin x = \\frac{x}{10}$ 的實數解個數時，不可代數解，必須畫出 $y = \\sin x$ 與直線 $y = \\frac{x}{10}$ 的圖形，利用「最大振幅 $y = \\pm 1$」找出界線 $x = \\pm 10$，再分段數交點個數。",
+      "tables": [
+        {
+          "caption": "三大基本三角函數圖形性質比較表",
+          "headers": [
+            "函數",
+            "定義域",
+            "值域",
+            "基本週期",
+            "對稱性",
+            "遞增區間（基本週期內）"
+          ],
+          "rows": [
+            [
+              "$y = \\sin x$",
+              "$\\mathbb{R}$",
+              "$[-1, 1]$",
+              "$2\\pi$",
+              "奇函數（對稱原點）",
+              "$[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$"
+            ],
+            [
+              "$y = \\cos x$",
+              "$\\mathbb{R}$",
+              "$[-1, 1]$",
+              "$2\\pi$",
+              "偶函數（對稱 $y$ 軸）",
+              "$[\\pi, 2\\pi]$"
+            ],
+            [
+              "$y = \\tan x$",
+              "$x \\neq \\frac{\\pi}{2} + k\\pi$",
+              "$\\mathbb{R}$",
+              "$\\pi$",
+              "奇函數（對稱原點）",
+              "$(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-sin-cos-graph",
+          "kind": "svg",
+          "caption": "圖 1-1-2：y = sin(x) 與 y = cos(x) 在 [0, 2π] 區間圖形比較",
+          "alt_text": "正弦函數與餘弦函數在 0 到 2 pi 區間的波形圖，顯示振幅為 1，週期為 2 pi",
+          "code": "<svg viewBox=\"0 0 420 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"4\" y=\"4\" width=\"412\" height=\"192\" rx=\"8\" fill=\"#fafafa\" stroke=\"#e0e0e0\"/>\n  <!-- Grid lines y=1, y=-1 -->\n  <line x1=\"40\" y1=\"40\" x2=\"390\" y2=\"40\" stroke=\"#ddd\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"40\" y1=\"160\" x2=\"390\" y2=\"160\" stroke=\"#ddd\" stroke-dasharray=\"4,4\"/>\n  <!-- Axes: origin at (60, 100), scale: 2pi = 300px -> pi/2 = 75px, y=1 is 60px -->\n  <line x1=\"40\" y1=\"100\" x2=\"395\" y2=\"100\" stroke=\"#333\" stroke-width=\"1.8\"/>\n  <line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"180\" stroke=\"#333\" stroke-width=\"1.8\"/>\n  <!-- Ticks on x-axis -->\n  <line x1=\"135\" y1=\"96\" x2=\"135\" y2=\"104\" stroke=\"#333\" stroke-width=\"1.5\"/>\n  <line x1=\"210\" y1=\"96\" x2=\"210\" y2=\"104\" stroke=\"#333\" stroke-width=\"1.5\"/>\n  <line x1=\"285\" y1=\"96\" x2=\"285\" y2=\"104\" stroke=\"#333\" stroke-width=\"1.5\"/>\n  <line x1=\"360\" y1=\"96\" x2=\"360\" y2=\"104\" stroke=\"#333\" stroke-width=\"1.5\"/>\n  <text x=\"46\" y=\"116\" font-size=\"12\" fill=\"#333\">0</text>\n  <text x=\"126\" y=\"118\" font-size=\"12\" fill=\"#333\">π/2</text>\n  <text x=\"206\" y=\"118\" font-size=\"12\" fill=\"#333\">π</text>\n  <text x=\"273\" y=\"118\" font-size=\"12\" fill=\"#333\">3π/2</text>\n  <text x=\"353\" y=\"118\" font-size=\"12\" fill=\"#333\">2π</text>\n  <text x=\"42\" y=\"44\" font-size=\"12\" fill=\"#333\">1</text>\n  <text x=\"38\" y=\"164\" font-size=\"12\" fill=\"#333\">-1</text>\n  <!-- y = sin(x) smooth cubic approx: (60,100)->(135,40)->(210,100)->(285,160)->(360,100) -->\n  <path d=\"M 60 100 C 87 62, 108 40, 135 40 C 162 40, 183 62, 210 100 C 237 138, 258 160, 285 160 C 312 160, 333 138, 360 100\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.6\"/>\n  <!-- y = cos(x) smooth cubic approx: (60,40)->(135,100)->(210,160)->(285,100)->(360,40) -->\n  <path d=\"M 60 40 C 87 40, 108 62, 135 100 C 162 138, 183 160, 210 160 C 237 160, 258 138, 285 100 C 312 62, 333 40, 360 40\" fill=\"none\" stroke=\"#2471a3\" stroke-width=\"2.4\" stroke-dasharray=\"6,3\"/>\n  <!-- Legend -->\n  <line x1=\"240\" y1=\"22\" x2=\"265\" y2=\"22\" stroke=\"#c0392b\" stroke-width=\"2.6\"/>\n  <text x=\"270\" y=\"26\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">y = sin x</text>\n  <line x1=\"328\" y1=\"22\" x2=\"353\" y2=\"22\" stroke=\"#2471a3\" stroke-width=\"2.4\" stroke-dasharray=\"6,3\"/>\n  <text x=\"358\" y=\"26\" font-size=\"12\" font-weight=\"bold\" fill=\"#2471a3\">y = cos x</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到 $y = \\sin(2x - \\frac{\\pi}{3})$，誤認為是由 $y = \\sin 2x$ 向右平移 $\\frac{\\pi}{3}$ 單位。",
+          "correction": "水平平移量必須先將 $x$ 的係數提出：$y = \\sin\\left[2\\left(x - \\frac{\\pi}{6}\\right)\\right]$，因此是將 $y = \\sin 2x$ 向右平移 $\\frac{\\pi}{6}$ 單位，而非 $\\frac{\\pi}{3}$。"
+        },
+        {
+          "myth": "求 $y = |\\sin x|$ 的週期時，誤以為仍是 $2\\pi$。",
+          "correction": "加上絕對值後，原本在 $x$ 軸下方的波谷翻折至上方，每經過 $\\pi$ 圖形便完全重複，故週期縮半為 $\\pi$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：由波函數圖形反求參數",
+          "problem_md": "某正弦波函數 $f(x) = a\\sin(bx + c) + d$（$a>0, b>0, 0 \\le c < 2\\pi$）的最大值為 $5$、最小值為 $-1$，在區間 $[0, 2\\pi]$ 內恰有 $2$ 個完整週期，且過點 $(0, 2)$ 並於該點呈遞增趨勢，試求 $a, b, c, d$。",
+          "solution_md": "1. **求 $a$ 與 $d$**：\n   $$d = \\frac{5 + (-1)}{2} = 2, \\quad a = \\frac{5 - (-1)}{2} = 3$$\n2. **求 $b$**：\n   在 $[0, 2\\pi]$ 內有 $2$ 個週期，故週期 $T = \\frac{2\\pi}{2} = \\pi$。由 $\\frac{2\\pi}{b} = \\pi$ 得 $b = 2$。\n3. **求 $c$**：\n   代入 $(0, 2)$：$3\\sin(c) + 2 = 2 \\implies \\sin c = 0$，故 $c = 0$ 或 $\\pi$。\n   因在 $x=0$ 處函數呈遞增趨勢（斜率為正，同 $\\sin x$ 在 $x=0$ 的狀態），故 $c = 0$。\n\n   **結論**：$a = 3,\\ b = 2,\\ c = 0,\\ d = 2$，即 $f(x) = 3\\sin 2x + 2$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：和差角、倍角公式與正餘弦疊合（數A限定深度核心）",
+      "highlight_box": {
+        "label": "數A必背核心公式庫",
+        "content_md": "1. **和差角公式**：\n   - $\\sin(\\alpha \\pm \\beta) = \\sin\\alpha\\cos\\beta \\pm \\cos\\alpha\\sin\\beta$\n   - $\\cos(\\alpha \\pm \\beta) = \\cos\\alpha\\cos\\beta \\mp \\sin\\alpha\\sin\\beta$\n   - $\\tan(\\alpha \\pm \\beta) = \\frac{\\tan\\alpha \\pm \\tan\\beta}{1 \\mp \\tan\\alpha\\tan\\beta}$\n2. **二倍角與半角公式**：\n   - $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$\n   - $\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = 2\\cos^2\\theta - 1 = 1 - 2\\sin^2\\theta$\n   - 降次公式（半角）：$\\sin^2\\theta = \\frac{1 - \\cos 2\\theta}{2},\\quad \\cos^2\\theta = \\frac{1 + \\cos 2\\theta}{2}$\n3. **正餘弦函數疊合**（同角 $\\theta$ 之線性組合）：\n   $$a\\sin\\theta + b\\cos\\theta = \\sqrt{a^2 + b^2}\\sin(\\theta + \\phi)$$ \n   其中 $\\cos\\phi = \\frac{a}{\\sqrt{a^2+b^2}},\\ \\sin\\phi = \\frac{b}{\\sqrt{a^2+b^2}}$。當 $\\theta$ 無限制時，最大值為 $\\sqrt{a^2+b^2}$，最小值為 $-\\sqrt{a^2+b^2}$。"
+      },
+      "markdown_content": "在 108 課綱分流中，**數B主要停留在「弧度量與基本函數圖形（週期現象）」**，而**數A**則深入「和差角公式、倍半角公式與正餘弦疊合」，作為微積分與工程振動分析的基礎。\n\n### 疊合公式的幾何意義\n將 $a\\sin\\theta + b\\cos\\theta$ 視為兩向量 $\\vec{u} = (a, b)$ 與 $\\vec{v} = (\\sin\\theta, \\cos\\theta)$ 的內積。因為 $|\\vec{v}| = \\sqrt{\\sin^2\\theta + \\cos^2\\theta} = 1$，所以內積最大值出現在兩向量同向時，值為 $|\\vec{u}||\\vec{v}| = \\sqrt{a^2 + b^2}$。\n\n### 特殊角度限制下的最值\n若題目給定區間 $\\alpha \\le \\theta \\le \\beta$，不可直接套用 $\\pm\\sqrt{a^2+b^2}$！必須先疊合成 $\\sqrt{a^2+b^2}\\sin(\\theta + \\phi)$，再求 $\\theta + \\phi$ 所在的弧度區間，並繪製單位圓檢視 $\\sin$ 值的真正上下界。",
+      "tables": [
+        {
+          "caption": "高二三角函數 數A / 數B 課綱範圍對照表",
+          "headers": [
+            "主題單元",
+            "數A 課綱要求",
+            "數B 課綱要求",
+            "學測常見考向"
+          ],
+          "rows": [
+            [
+              "弧度量與扇形",
+              "必考（含反三角概念銜接）",
+              "必考（含幾何應用）",
+              "扇形面積最值、鐘面夾角"
+            ],
+            [
+              "三角函數圖形",
+              "必考（含一般式伸縮平移）",
+              "必考（偏重週期與生活模型）",
+              "潮汐/摩天輪模型、實根個數"
+            ],
+            [
+              "和差角與倍半角",
+              "必考核心",
+              "不納入課綱",
+              "角度拼湊、$\\tan$ 兩直線夾角"
+            ],
+            [
+              "正餘弦疊合",
+              "必考核心（含限角求極值）",
+              "不納入課綱",
+              "疊合求極值、幾何邊長極值"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-trig-mindmap",
+          "kind": "mermaid",
+          "caption": "圖 1-1-3：和差角公式推導脈絡圖（數A）",
+          "alt_text": "從餘弦差角公式推導出餘弦和角、正弦和差角、二倍角、降次與正餘弦疊合的邏輯關聯圖",
+          "code": "flowchart TD\n  A[\"餘弦差角 cos(α-β)\"] --> B[\"餘弦和角 cos(α+β)\"]\n  A --> C[\"正弦和差角 sin(α±β)\"]\n  B --> D[\"二倍角 cos2θ <br/>與降次公式\"]\n  C --> E[\"二倍角 sin2θ <br/>與疊合 asinθ+bcosθ\"]\n  C --> F[\"正切和差角 tan(α±β)\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "遇到 $\\sin\\theta + 2\\cos\\theta$（且 $0 \\le \\theta \\le \\frac{\\pi}{2}$），直接答最大值為 $\\sqrt{5}$、最小值為 $-\\sqrt{5}$。",
+          "correction": "區間受限於第一象限時，$\\sin\\theta \\ge 0$ 且 $\\cos\\theta \\ge 0$，不可能出現負值！最小值應檢視端點：$f(0)=2$、$f(\\frac{\\pi}{2})=1$，故最小值為 $1$，而非 $-\\sqrt{5}$。"
+        },
+        {
+          "myth": "以為 $\\sin 2\\theta + \\cos 3\\theta$ 也能直接用 $\\sqrt{1^2+1^2} = \\sqrt{2}$ 疊合。",
+          "correction": "正餘弦疊合的前提是**角度必須完全相同**（同為 $\\theta$ 或同為 $2\\theta$）。角度不同時無法直接疊合。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：限角疊合求極值（數A）",
+          "problem_md": "設 $0 \\le x \\le \\frac{\\pi}{2}$，試求函數 $f(x) = \\sin x + \\sqrt{3}\\cos x$ 的最大值與最小值。",
+          "solution_md": "1. **進行疊合**（提出 $\\sqrt{1^2 + (\\sqrt{3})^2} = 2$）：\n   $$f(x) = 2\\left(\\frac{1}{2}\\sin x + \\frac{\\sqrt{3}}{2}\\cos x\\right) = 2\\left(\\sin x\\cos\\frac{\\pi}{3} + \\cos x\\sin\\frac{\\pi}{3}\\right) = 2\\sin\\left(x + \\frac{\\pi}{3}\\right)$$\n2. **決定新角度範圍**：\n   由 $0 \\le x \\le \\frac{\\pi}{2}$，得：\n   $$\\frac{\\pi}{3} \\le x + \\frac{\\pi}{3} \\le \\frac{5\\pi}{6}$$\n3. **在單位圓上檢視 $\\sin$ 值範圍**：\n   - 區間 $[\\frac{\\pi}{3}, \\frac{5\\pi}{6}]$ 包含最高點 $\\frac{\\pi}{2}$，故 $\\sin(x+\\frac{\\pi}{3})$ 最大值為 $1$（發生在 $x = \\frac{\\pi}{6}$）。\n   - 端點值：$\\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}$，$\\sin\\frac{5\\pi}{6} = \\frac{1}{2}$，故最小值為 $\\frac{1}{2}$（發生在 $x = \\frac{\\pi}{2}$）。\n\n   **結論**：最大值為 $2 \\times 1 = 2$，最小值為 $2 \\times \\frac{1}{2} = 1$。"
+        },
+        {
+          "example_id": "ex-05",
+          "title": "範例 5：倍角與降次公式綜合（數A）",
+          "problem_md": "求函數 $g(x) = \\sin^2 x + \\sin x\\cos x$ 的最大最小值及週期。",
+          "solution_md": "利用降次公式與二倍角公式化為同角 $2x$：\n$$g(x) = \\frac{1 - \\cos 2x}{2} + \\frac{1}{2}\\sin 2x = \\frac{1}{2}(\\sin 2x - \\cos 2x) + \\frac{1}{2}$$\n再疊合 $\\sin 2x - \\cos 2x = \\sqrt{2}\\sin\\left(2x - \\frac{\\pi}{4}\\right)$：\n$$g(x) = \\frac{\\sqrt{2}}{2}\\sin\\left(2x - \\frac{\\pi}{4}\\right) + \\frac{1}{2}$$\n因此：\n- **最大值**：$\\frac{\\sqrt{2} + 1}{2}$，**最小值**：$\\frac{1 - \\sqrt{2}}{2}$\n- **週期**：$T = \\frac{2\\pi}{2} = \\pi$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "已知一扇形的半徑為 $6$，面積為 $12\\pi$，則此扇形的弧長為何？",
+      "options": [
+        "(A) $2\\pi$",
+        "(B) $3\\pi$",
+        "(C) $6\\pi$",
+        "(D) $4\\pi$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "由扇形面積公式 $A = \\frac{1}{2}rs$，代入 $r = 6, A = 12\\pi$，得 $12\\pi = \\frac{1}{2} \\times 6 \\times s \\implies s = 4\\pi$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "（數A/數B共通）關於函數 $f(x) = -3\\cos\\left(2x - \\frac{\\pi}{4}\\right) + 1$，下列敘述何者**正確**？",
+      "options": [
+        "(A) 圖形由 $y = -3\\cos 2x + 1$ 向右平移 $\\frac{\\pi}{8}$ 單位可得",
+        "(B) 最大值為 $3$",
+        "(C) 振幅為 $-3$",
+        "(D) 週期為 $2\\pi$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "週期 $T = \\frac{2\\pi}{2} = \\pi$，(D)錯；最大值為 $1 + |-3| = 4$，(B)錯；振幅恆正為 $|-3| = 3$，(C)錯；改寫為 $-3\\cos\\left[2(x - \\frac{\\pi}{8})\\right] + 1$，故向右平移 $\\frac{\\pi}{8}$ 單位，(A)正確。",
+      "answer_type": "single_choice",
+      "track": "共通"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "（數A/數B共通）方程式 $\\sin x = \\frac{x}{2\\pi}$ 在實數範圍內共有幾個實數解？",
+      "answer": "3",
+      "explanation_md": "令 $y = \\sin x$ 與 $y = \\frac{x}{2\\pi}$。因為 $|\\sin x| \\le 1$，故僅需考慮 $|\\frac{x}{2\\pi}| \\le 1 \\implies -2\\pi \\le x \\le 2\\pi$。在 $[0, 2\\pi]$ 內，直線過 $(0,0)$ 與 $(2\\pi, 1)$，於 $x=0$ 相交一次，在 $(0, \\pi)$ 之間正弦曲線高於直線且於 $x=\\pi$ 降至 $0$，故在 $(0, \\pi)$ 內必再交一次，於 $[\\pi, 2\\pi]$ 因 $\\sin x \\le 0 < \\frac{x}{2\\pi}$ 無交點；同理在 $[-2\\pi, 0)$ 對稱恰有 $1$ 個交點。合計 $1 + 1 + 1 = 3$ 個交點。",
+      "answer_type": "fill_in",
+      "track": "共通"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "（數A）若 $\\alpha, \\beta$ 皆為銳角，且 $\\sin\\alpha = \\frac{3}{5}$、$\\cos\\beta = \\frac{5}{13}$，試求 $\\cos(\\alpha + \\beta)$ 之值。",
+      "answer": "-16/65",
+      "explanation_md": "因 $\\alpha, \\beta$ 為銳角，故 $\\cos\\alpha = \\frac{4}{5}$，$\\sin\\beta = \\frac{12}{13}$。\n由餘弦和角公式：\n$$\\cos(\\alpha + \\beta) = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta = \\frac{4}{5} \\cdot \\frac{5}{13} - \\frac{3}{5} \\cdot \\frac{12}{13} = \\frac{20 - 36}{65} = -\\frac{16}{65}$$",
+      "answer_type": "calculation",
+      "track": "數A",
+      "answer_display": "$-\\dfrac{16}{65}$"
+    }
+  ],
+  "extensions": []
+}

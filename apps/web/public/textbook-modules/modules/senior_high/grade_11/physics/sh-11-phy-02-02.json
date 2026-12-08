@@ -1,0 +1,222 @@
+{
+  "id": "sh-11-phy-02-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "選修下",
+    "subject": "physics",
+    "subject_name": "物理",
+    "unit_code": "2",
+    "unit_title": "選修物理 II（力學二與熱學）",
+    "section_code": "2-2",
+    "section_title": "功與能、重力位能、熱學與理想氣體方程式",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "選修物理II",
+      "功與功率",
+      "功能定理",
+      "力學能守恆",
+      "一般重力位能",
+      "脫離速度",
+      "理想氣體方程式",
+      "氣體動力論"
+    ],
+    "estimated_minutes": 70
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：功與功能定理、力學能守恆與一般萬有引力位能",
+      "highlight_box": {
+        "label": "功、能量守恆與天體重力位能必背公式",
+        "content_md": "1. **功與功率**：定力作功 $W = \\vec{F} \\cdot \\Delta \\vec{r} = F\\Delta r\\cos\\theta$（變力作功為 $F$-$x$ 圖下有向面積）；瞬時功率 $P = \\vec{F}\\cdot\\vec{v}$。\n2. **功能定理與能量守恆**：\n   - **功能定理**：$W_{\\text{合力}} = \\Delta K = \\frac{1}{2}mv_2^2 - \\frac{1}{2}mv_1^2$（任何受力情況皆適用）。\n   - **含非保守力能量關係**：$W_{\\text{非保}} = \\Delta E = \\Delta K + \\Delta U$（當非保守力總功為 $0$ 時，力學能守恆 $K_1 + U_1 = K_2 + U_2$）。\n3. **一般萬有引力位能**（規定無窮遠處零位面 $U(\\infty) = 0$）：\n   $$U_g(r) = -\\frac{GMm}{r}$$\n   - **圓軌道衛星能量關係**：$K = \\frac{GMm}{2r}$，$U = -\\frac{GMm}{r}$，總力學能 $E = K + U = -\\frac{GMm}{2r} = -K = \\frac{U}{2} < 0$。\n   - **脫離速度**（使 $E = K + U \\ge 0$）：$v_e = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2}v_1$（地球表面約 $11.2\\text{ km/s}$）。"
+      },
+      "markdown_content": "能量觀點將物體的「位置」（位能）與「運動快慢」（動能）直接相連，無需追蹤過程中的加速度細節即可求解速率與高度問題。\n\n### 1. 保守力與位能的本質\n- **保守力（重力、彈力、庫侖靜電力）**：作功僅與起點、終點位置有關，與路徑無關；封閉路徑總功為零，且 $W_{\\text{保守}} = -\\Delta U$。\n- **非保守力（摩擦力、空氣阻力、人為推力）**：作功與路徑有關，會直接改變系統總力學能（$W_{\\text{非保}} = \\Delta E$）。\n- **鉛直面圓周運動臨界速度**：\n  - 若以**輕繩**繫小球（或軌道內側滑行），最高點繩張力 $T \\ge 0$，最小過頂速率為 $v_{\\text{頂}} = \\sqrt{gR}$；由力學能守恆反推最低點至少需 $v_{\\text{底}} = \\sqrt{5gR}$。\n  - 若以**輕桿**支撐小球，因桿可提供向上撐力，過最高點僅需 $v_{\\text{頂}} \\ge 0$，最低點至少需 $v_{\\text{底}} = \\sqrt{4gR}$。\n\n### 2. 天體力學中的能量分析\n由於萬有引力隨距離 $r$ 依 $\\frac{1}{r^2}$ 減弱，長距離太空任務不可再使用近地表公式 $mgh$，必須對 $-\\frac{GMm}{r^2}$ 積分得到一般重力位能 $U_g(r) = -\\frac{GMm}{r}$。當總力學能 $E < 0$ 時，天體受中心引力束縛（橢圓或圓軌道）；當 $E = 0$ 時為拋物線脫離軌道；當 $E > 0$ 時為雙曲線軌道。",
+      "tables": [
+        {
+          "caption": "近地表重力位能與一般萬有引力位能及衛星能量比較表",
+          "headers": [
+            "物理模型 / 量值",
+            "近地表均勻重力場近似",
+            "一般萬有引力場（$U(\\infty)=0$）"
+          ],
+          "rows": [
+            [
+              "重力位能公式",
+              "$U = mgh$（地面為零位面）",
+              "$U(r) = -\\frac{GMm}{r}$（無窮遠為零位面）"
+            ],
+            [
+              "適用條件",
+              "高度變化 $h \\ll R_E$（可視 $g$ 為定值）",
+              "所有距離 $r \\ge R_E$（包含人造衛星與行星）"
+            ],
+            [
+              "圓軌道動能 $K$",
+              "$\\frac{1}{2}mv^2$",
+              "$\\frac{GMm}{2r} = -E = -\\frac{U}{2}$"
+            ],
+            [
+              "總力學能 $E$",
+              "$K + U$",
+              "$E = -\\frac{GMm}{2r}$（$r$ 愈大，$E$ 愈接近 $0$ 反而愈大）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-gravity-energy",
+          "kind": "svg",
+          "caption": "圖 2-2-1：圓軌道衛星的動能 K(r)、重力位能 U(r) 與總力學能 E(r) 隨軌道半徑 r 之變化曲線",
+          "alt_text": "以無窮遠為零位能線，上方綠色曲線為動能 K = +GMm/(2r) 大於零；下方紅色曲線為位能 U = -GMm/r 恆為負；中間藍色曲線為總能 E = -GMm/(2r)，顯示半徑愈大總力學能愈大且趨近零",
+          "code": "<svg viewBox=\"0 0 480 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"6\" y=\"6\" width=\"468\" height=\"218\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <!-- Axes: E=0 horizontal line at y=110 -->\n  <line x1=\"62\" y1=\"110\" x2=\"448\" y2=\"110\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <line x1=\"62\" y1=\"208\" x2=\"62\" y2=\"24\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <polygon points=\"448,106 456,110 448,114\" fill=\"#1f2937\"/>\n  <polygon points=\"58,24 62,16 66,24\" fill=\"#1f2937\"/>\n  <text x=\"458\" y=\"114\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">r</text>\n  <text x=\"72\" y=\"28\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">能量</text>\n  <text x=\"54\" y=\"114\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1f2937\">0</text>\n  <!-- Planet surface R -->\n  <line x1=\"110\" y1=\"34\" x2=\"110\" y2=\"202\" stroke=\"#94a3b8\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <text x=\"110\" y=\"216\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">R (地表)</text>\n  <!-- K(r) = +4200/(x-62) approx: at x=110 (dx=48): y=110 - 3000/48 = 47.5; let's use c/(x-62) -->\n  <!-- K(r) = +2800/(x-62) -->\n  <polyline points=\"110,51.7 130,68.8 160,81.4 200,89.7 260,95.9 340,99.9 430,102.4\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2.5\"/>\n  <!-- E(r) = -2800/(x-62) -->\n  <polyline points=\"110,168.3 130,151.2 160,138.6 200,130.3 260,124.1 340,120.1 430,117.6\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <!-- U(r) = -4200/(x-62) -->\n  <polyline points=\"110,197.5 130,171.8 160,152.9 200,140.4 260,131.2 340,125.1 430,121.4\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <!-- Labels -->\n  <text x=\"245\" y=\"64\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">動能 K = +GMm / (2r)</text>\n  <text x=\"245\" y=\"150\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">總能 E = -GMm / (2r) &lt; 0</text>\n  <text x=\"245\" y=\"184\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">位能 U = -GMm / r</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「人造衛星軌道半徑 $r$ 愈大，速率變慢，所以總力學能也愈小。」",
+          "correction": "只對了一半！高軌道衛星的速率與動能 $K = \\frac{GMm}{2r}$ 確實較小，但因為負的重力位能 $U = -\\frac{GMm}{r}$ 上升幅度是動能減小量的兩倍，因此總力學能 $E = -\\frac{GMm}{2r}$ 反而**變大**（將衛星從低軌送到高軌必須消耗燃料對系統作正功！）。"
+        },
+        {
+          "myth": "「用細繩綁著小球在鉛直面內作圓周運動時，只要能讓小球到達最高點（速率接近零）就算完成圓周運動。」",
+          "correction": "錯！細繩只能提供拉力、不能支撐推力。若最高點速率小於臨界值 $\\sqrt{gR}$，重力將大於所需向心力，細繩會在到達最高點前就鬆弛脫離圓軌道，變成斜拋運動！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：鉛直面圓周運動與力學能守恆",
+          "problem_md": "將質量 $m = 1\\text{ kg}$ 的小球繫於長度 $R = 1\\text{ m}$ 的輕繩一端，使小球在鉛直面內作圓周運動（忽略空氣阻力，取 $g = 10\\text{ m/s}^2$）。試求：\n(1) 欲使小球恰好能安全通過圓軌道最高點，小球在最低點時的速率至少應為何？\n(2) 在上述臨界條件下，小球通過最低點瞬間所受的繩張力為其重力的幾倍？",
+          "hint_md": "恰能通過最高點時繩張力 $T_{\\text{頂}} = 0$，先求最高點最小速率，再利用力學能守恆推算最低點速率。",
+          "solution_md": "1. **(1) 求最低點最小速率**：\n   恰能通過最高點時，繩張力剛好降為零，由重力單獨提供向心力：\n   $$mg = \\frac{m v_{\\text{頂}}^2}{R} \\implies v_{\\text{頂}}^2 = gR = 10 \\times 1 = 10\\text{ (m/s)}^2$$\n   取最低點為重力位能零位面，最高點高度差為 $2R$，由力學能守恆：\n   $$\\frac{1}{2}m v_{\\text{底}}^2 + 0 = \\frac{1}{2}m v_{\\text{頂}}^2 + mg(2R) \\implies v_{\\text{底}}^2 = v_{\\text{頂}}^2 + 4gR = 5gR = 50$$\n   故最低點速率至少為 **$v_{\\text{底}} = 5\\sqrt{2}\\text{ m/s}$**。\n2. **(2) 求最低點繩張力與重力比值**：\n   在最低點時，繩張力向上、重力向下，合力提供向上之向心力：\n   $$T_{\\text{底}} - mg = \\frac{m v_{\\text{底}}^2}{R} = \\frac{m(5gR)}{R} = 5mg \\implies T_{\\text{底}} = 6mg$$\n   故最低點繩張力為球重力的 **$6$ 倍**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：熱學基礎、理想氣體方程式與氣體動力論",
+      "highlight_box": {
+        "label": "熱學與理想氣體動力論必背公式",
+        "content_md": "1. **熱量與比熱、潛熱**：$Q = mc\\Delta T = C\\Delta T$（升溫）；相變潛熱 $Q = mL$；絕對溫標 $T(\\text{K}) = t(^\\circ\\text{C}) + 273.15$（近似取 $+273$）。\n2. **理想氣體方程式**：$$PV = nRT = Nk_B T$$（$R = 8.31\\text{ J/(mol}\\cdot\\text{K)}$，$k_B = \\frac{R}{N_A} = 1.38 \\times 10^{-23}\\text{ J/K}$）。\n3. **氣體動力論（壓力與分子動能）**：\n   - 壓力公式：$P = \\frac{1}{3}\\frac{Nm}{V}v_{\\text{rms}}^2 = \\frac{1}{3}\\rho v_{\\text{rms}}^2$\n   - 單分子平均移動動能（僅與溫度 $T$ 有關）：$$\\bar{E}_k = \\frac{1}{2}m v_{\\text{rms}}^2 = \\frac{3}{2}k_B T$$\n   - 方均根速率：$v_{\\text{rms}} = \\sqrt{\\frac{3k_B T}{m}} = \\sqrt{\\frac{3RT}{M}}$（$M$ 為莫耳質量，單位 $\\text{kg/mol}$）。\n4. **單原子理想氣體內能**：$U = N\\bar{E}_k = \\frac{3}{2}nRT = \\frac{3}{2}PV$；熱力學第一定律 $\\Delta U = Q - W_{\\text{氣體對外}}$。"
+      },
+      "markdown_content": "選修物理 II 的熱學單元從巨觀的熱量傳遞與狀態方程式出發，進一步以微觀的**氣體分子動力論**揭示「溫度」與「壓力」的統計力學本質。\n\n### 1. 溫度與壓力的微觀意義\n- **壓力**：大量氣體分子不斷以彈性碰撞撞擊器壁，使器壁承受連續的單位時間動量變化（平均正向力）。\n- **溫度**：絕對溫度 $T$ 是氣體分子**平均移動動能的直接指標**（$\\bar{E}_k = \\frac{3}{2}k_B T$）。因此只要處於相同溫度，無論何種氣體分子，其平均移動動能皆完全相同；但分子量愈輕的氣體，方均根速率 $v_{\\text{rms}}$ 愈快（$v_{\\text{rms}} \\propto \\frac{1}{\\sqrt{M}}$）。\n\n### 2. 四大基本熱力學過程（單原子理想氣體）\n在 $P$-$V$ 狀態圖中，氣體體積膨脹對外作功量值為圖線下的面積 $W = \\int P\\,dV$，內能變化只取決於溫度變化 $\\Delta U = \\frac{3}{2}nR\\Delta T$：\n- **等容過程（$\\Delta V = 0$）**：不對外作功（$W = 0$），吸熱全數增加內能（$Q = \\Delta U$）。\n- **等壓過程（$P$ 定值）**：氣體作功 $W = P\\Delta V = nR\\Delta T$。\n- **等溫過程（$\\Delta T = 0$）**：內能不變（$\\Delta U = 0$），滿足波以耳定律 $PV = \\text{定值}$，吸熱全數對外作功（$Q = W$）。\n- **絕熱過程（$Q = 0$）**：與外界無熱交換，膨脹作功時消耗自身內能而降溫（$\\Delta U = -W$），且 $P$-$V$ 曲線斜率比等溫線更陡峭。",
+      "tables": [
+        {
+          "caption": "單原子理想氣體四大熱力過程物理量變化對照表（依 $\\Delta U = Q - W_{\\text{對外}}$）",
+          "headers": [
+            "過程類型",
+            "狀態不變量",
+            "對外作功 $W$",
+            "內能變化 $\\Delta U$",
+            "熱量 $Q$ 與溫度趨勢"
+          ],
+          "rows": [
+            [
+              "等容過程",
+              "$V = \\text{定值}$（$\\frac{P}{T} = \\text{定值}$）",
+              "$W = 0$",
+              "$\\Delta U = \\frac{3}{2}V\\Delta P$",
+              "$Q = \\Delta U$；吸熱升溫、放熱降溫"
+            ],
+            [
+              "等壓過程",
+              "$P = \\text{定值}$（$\\frac{V}{T} = \\text{定值}$）",
+              "$W = P\\Delta V = nR\\Delta T$",
+              "$\\Delta U = \\frac{3}{2}P\\Delta V$",
+              "$Q = \\frac{5}{2}P\\Delta V$；加熱膨脹"
+            ],
+            [
+              "等溫過程",
+              "$T = \\text{定值}$（$PV = \\text{定值}$）",
+              "$W > 0$（膨脹）",
+              "$\\Delta U = 0$",
+              "$Q = W$；等溫膨脹須吸熱"
+            ],
+            [
+              "絕熱過程",
+              "$Q = 0$（無熱交換）",
+              "$W = -\\Delta U$",
+              "$\\Delta U = -W$",
+              "絕熱膨脹降溫、絕熱壓縮升溫"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-pv-processes",
+          "kind": "svg",
+          "caption": "圖 2-2-2：理想氣體 P-V 圖——比較等壓膨脹（矩形面積作功）、等溫線與更陡峭的絕熱膨脹線",
+          "alt_text": "P-V 座標圖上繪出三條從同一初狀態出發向右膨脹的曲線：上方水平線為等壓過程、中間藍色雙曲線為等溫線、最下方急降紅色曲線為絕熱線，並標示圖下面積即氣體對外作功",
+          "code": "<svg viewBox=\"0 0 460 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"6\" y=\"6\" width=\"448\" height=\"213\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <!-- Axes -->\n  <line x1=\"62\" y1=\"185\" x2=\"420\" y2=\"185\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <line x1=\"62\" y1=\"185\" x2=\"62\" y2=\"28\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <polygon points=\"420,181 428,185 420,189\" fill=\"#1f2937\"/>\n  <polygon points=\"58,28 62,20 66,28\" fill=\"#1f2937\"/>\n  <text x=\"434\" y=\"189\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">V</text>\n  <text x=\"72\" y=\"32\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">P</text>\n  <!-- Shaded work area under isothermal/isobaric -->\n  <rect x=\"120\" y=\"62\" width=\"210\" height=\"123\" fill=\"#fef3c7\" fill-opacity=\"0.6\"/>\n  <!-- Isobaric (horizontal) from (120,62) to (330,62) -->\n  <line x1=\"120\" y1=\"62\" x2=\"322\" y2=\"62\" stroke=\"#d97706\" stroke-width=\"2.6\"/>\n  <polygon points=\"330,62 320,58 320,66\" fill=\"#d97706\"/>\n  <!-- Isothermal PV = const: y = 185 - 14760/x -->\n  <polyline points=\"120,62 150,86.6 190,107.3 240,123.5 300,135.8 345,142.2\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <!-- Adiabatic steeper: y = 185 - 123*(120/x)^1.67 -->\n  <polyline points=\"120,62 150,100.2 190,127.7 240,146.4 300,158.4 345,163.9\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.6\"/>\n  <!-- Dashed guides -->\n  <line x1=\"120\" y1=\"62\" x2=\"120\" y2=\"185\" stroke=\"#64748b\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"330\" y1=\"62\" x2=\"330\" y2=\"185\" stroke=\"#64748b\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"120\" cy=\"62\" r=\"4.5\" fill=\"#0f172a\"/>\n  <text x=\"108\" y=\"54\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f172a\">初狀態 (P₁,V₁)</text>\n  <text x=\"240\" y=\"52\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#b45309\">等壓膨脹（W = PΔV）</text>\n  <text x=\"352\" y=\"138\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1d4ed8\">等溫線（T定值）</text>\n  <text x=\"352\" y=\"166\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#dc2626\">絕熱線（Q=0，降溫）</text>\n  <text x=\"120\" y=\"201\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">V₁</text>\n  <text x=\"330\" y=\"201\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">V₂</text>\n  <text x=\"225\" y=\"174\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#78350f\">圖線下面積 = 對外作功 W</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「定容氣體從 $27^\\circ\\text{C}$ 加熱到 $54^\\circ\\text{C}$，攝氏溫度變成兩倍，所以氣體壓力也變成兩倍。」",
+          "correction": "絕不能直接用攝氏溫度比值！理想氣體方程式與查理定律中的 $T$ 必須使用**絕對溫度（凱氏溫標 $\\text{K}$）**：$T_1 = 27 + 273 = 300\\text{ K}$，$T_2 = 54 + 273 = 327\\text{ K}$，壓力僅變為原來的 $\\frac{327}{300} = 1.09$ 倍！"
+        },
+        {
+          "myth": "「在同溫同壓的混合氣體中，分子量較大的氧氣分子，其平均移動動能比氫氣分子大。」",
+          "correction": "錯！單分子平均移動動能 $\\bar{E}_k = \\frac{3}{2}k_B T$ **只跟絕對溫度 $T$ 有關，與分子質量無關**。同溫下兩者平均動能完全相等；質量較小的氫氣分子反而跑得更快（方均根速率為氧氣的 $\\sqrt{32/2} = 4$ 倍）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：定容氣體變溫之壓力、方均根速率與內能計算",
+          "problem_md": "一體積固定為 $V = 0.02\\text{ m}^3$ 的密閉剛性鋼瓶中，裝有溫度為 $27^\\circ\\text{C}$、壓力為 $P_1 = 1.5 \\times 10^5\\text{ Pa}$ 的單原子理想氣體（絕對溫標換算取 $T = t + 273$）。若將氣體加熱使溫度升高至 $327^\\circ\\text{C}$，求：\n(1) 加熱後鋼瓶內的最終壓力 $P_2$。\n(2) 氣體分子的方均根速率 $v_{\\text{rms}}$ 變為原來的幾倍？\n(3) 氣體總內能增加了多少焦耳（$\\text{J}$）？",
+          "hint_md": "先將攝氏溫度轉換為絕對溫度 $T_1, T_2$；定容下 $P \\propto T$，$v_{\\text{rms}} \\propto \\sqrt{T}$，單原子氣體內能 $U = \\frac{3}{2}PV$。",
+          "solution_md": "1. **(1) 換算絕對溫度與計算最終壓力**：\n   $T_1 = 27 + 273 = 300\\text{ K}$，$T_2 = 327 + 273 = 600\\text{ K}$。\n   因體積 $V$ 與莫耳數 $n$ 皆固定，由 $PV = nRT$ 知 $P \\propto T$：\n   $$P_2 = P_1 \\times \\frac{T_2}{T_1} = (1.5 \\times 10^5) \\times \\frac{600}{300} = 3.0 \\times 10^5\\text{ Pa}$$\n2. **(2) 方均根速率倍率**：\n   由 $v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}} \\propto \\sqrt{T}$ 得：\n   $$\\frac{v_{\\text{rms}, 2}}{v_{\\text{rms}, 1}} = \\sqrt{\\frac{T_2}{T_1}} = \\sqrt{\\frac{600}{300}} = \\sqrt{2}\\text{ 倍}$$\n3. **(3) 氣體內能增加量**：\n   單原子理想氣體總內能為 $U = \\frac{3}{2}nRT = \\frac{3}{2}PV$，故內能增加量：\n   $$\\Delta U = \\frac{3}{2}(P_2 - P_1)V = \\frac{3}{2}(3.0 \\times 10^5 - 1.5 \\times 10^5) \\times 0.02 = \\frac{3}{2} \\times 1.5 \\times 10^5 \\times 0.02 = 4500\\text{ J}$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "在相同溫度下，將氦氣（莫耳質量 $4\\text{ g/mol}$）與甲烷氣體（莫耳質量 $16\\text{ g/mol}$）混合置於密閉容器中，皆可視為理想氣體。則氦氣分子與甲烷分子的「平均移動動能比」及「方均根速率比」依序分別為何？",
+      "options": [
+        "(A) $1 : 4$；$2 : 1$",
+        "(B) $1 : 1$；$4 : 1$",
+        "(C) $1 : 1$；$2 : 1$",
+        "(D) $4 : 1$；$1 : 2$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "單分子平均移動動能 $\\bar{E}_k = \\frac{3}{2}k_B T$ 僅與絕對溫度有關，同溫下比為 $1 : 1$。方均根速率 $v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}} \\propto \\frac{1}{\\sqrt{M}}$，故 $v_{\\text{He}} : v_{\\text{CH}_4} = \\frac{1}{\\sqrt{4}} : \\frac{1}{\\sqrt{16}} = 2 : 1$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "已知從地球表面發射物體脫離地球重力束縛所需的脫離速度約為 $11.2\\text{ km/s}$。若天文學家發現某顆類地行星的質量為地球的 $2$ 倍、半徑為地球的 $8$ 倍，則從該行星表面出發的脫離速度約為多少 $\\text{km/s}$？",
+      "answer": "5.6",
+      "explanation_md": "由總能 $E = \\frac{1}{2}mv_e^2 - \\frac{GMm}{R} = 0$ 得脫離速度 $v_e = \\sqrt{\\frac{2GM}{R}} \\propto \\sqrt{\\frac{M}{R}}$。該行星與地球的脫離速度比值為 $\\sqrt{\\frac{2}{8}} = \\frac{1}{2}$，故為 $11.2 \\times \\frac{1}{2} = 5.6\\text{ km/s}$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "質量 $2\\text{ kg}$ 的木塊從靜止開始沿著高度為 $5\\text{ m}$ 的粗糙斜坡頂端滑下，到達斜坡底端時測得速率為 $8\\text{ m/s}$（取 $g = 10\\text{ m/s}^2$）。則下滑過程中，摩擦力對木塊作了多少焦耳（$\\text{J}$）的功？",
+      "options": [
+        "(A) $-64\\text{ J}$",
+        "(B) $-100\\text{ J}$",
+        "(C) $36\\text{ J}$",
+        "(D) $-36\\text{ J}$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "下滑過程木塊動能變化 $\\Delta K = \\frac{1}{2}(2)(8^2) - 0 = 64\\text{ J}$，重力位能變化 $\\Delta U = -mgh = -2(10)(5) = -100\\text{ J}$。由非保守力作功與力學能變化關係得 $W_{\\text{摩擦}} = \\Delta K + \\Delta U = 64 + (-100) = -36\\text{ J}$。",
+      "answer_type": "single_choice"
+    }
+  ],
+  "extensions": []
+}

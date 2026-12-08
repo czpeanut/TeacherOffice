@@ -1,0 +1,207 @@
+{
+  "id": "jh-7-math-02-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第一冊 Ch2：分數的運算與指數",
+    "section_code": "2-2",
+    "section_title": "分數的加減與乘除",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 2,
+    "tags": [
+      "負分數",
+      "最簡分數",
+      "分數加減",
+      "倒數",
+      "分數乘除",
+      "108課綱"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "jh-7-math-01-03",
+    "jh-7-math-02-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：正負分數、最簡分數與大小比較",
+      "highlight_box": {
+        "label": "核心觀念",
+        "content_md": "1. **負分數的等價寫法**：對正整數 $a, b$，$-\\frac{a}{b} = \\frac{-a}{b} = \\frac{a}{-b}$（習慣將負號寫在分數線前或分子上）。\n2. **最簡分數**：分子與分母互質（最大公因數為 $1$）的分數。\n3. **負帶分數拆解**：$-2\\frac{1}{3} = -\\left(2 + \\frac{1}{3}\\right) = -2 - \\frac{1}{3} = -\\frac{7}{3}$。"
+      },
+      "markdown_content": "當分數加入負號後，在數線上同樣遵循「越右越大、越左越小」的原則。\n\n### 負分數比大小的三大常用方法\n1. **通分比較法**：化為同分母或同分子後再比。\n2. **化小數比較法**：遇到分母為 $2, 4, 5, 8, 10, 20$ 等容易除盡的數，直接化為小數最快。\n3. **與基準數（如 $-1$）距離比較法**：若幾個真分數或假分數都接近 $-1$，先比它們與 $1$ 的差值，再取負號反轉大小！",
+      "tables": [
+        {
+          "caption": "負分數大小比較三大策略速查表",
+          "headers": [
+            "比較策略",
+            "適用題型",
+            "比較步驟範例"
+          ],
+          "rows": [
+            [
+              "通分同分母",
+              "分母較小且最小公倍數好找",
+              "比 $-\\frac{3}{4}$ 與 $-\\frac{5}{6}$：$-\\frac{9}{12} > -\\frac{10}{12}$"
+            ],
+            [
+              "化為同分子",
+              "分子相同或容易化成相同",
+              "比 $-\\frac{3}{7}$ 與 $-\\frac{3}{8}$：因 $\\frac{3}{7} > \\frac{3}{8}$，故 $-\\frac{3}{7} < -\\frac{3}{8}$"
+            ],
+            [
+              "基準距離法",
+              "分子分母都很大、皆接近 $1$",
+              "比 $-\\frac{97}{98}$ 與 $-\\frac{98}{99}$：因 $\\frac{97}{98}=1-\\frac{1}{98} < 1-\\frac{1}{99}=\\frac{98}{99}$，加負號後 $-\\frac{97}{98} > -\\frac{98}{99}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-fraction-numberline",
+          "kind": "svg",
+          "caption": "圖 2-2-1：負帶分數 -1又2/3 與負真分數 -3/4 在數線上的精確位置",
+          "alt_text": "數線上標示 -2 到 1，-1又2/3 在 -1 與 -2 之間，-3/4 在 -1 與 0 之間",
+          "code": "<svg viewBox=\"0 0 540 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr-frac\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1f2937\"/>\n    </marker>\n  </defs>\n  <line x1=\"40\" y1=\"95\" x2=\"510\" y2=\"95\" stroke=\"#1f2937\" stroke-width=\"2.2\" marker-end=\"url(#arr-frac)\"/>\n  <line x1=\"120\" y1=\"87\" x2=\"120\" y2=\"103\" stroke=\"#1f2937\" stroke-width=\"2.2\"/><text x=\"120\" y=\"121\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">-2</text><line x1=\"240\" y1=\"87\" x2=\"240\" y2=\"103\" stroke=\"#1f2937\" stroke-width=\"2.2\"/><text x=\"240\" y=\"121\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">-1</text><line x1=\"360\" y1=\"87\" x2=\"360\" y2=\"103\" stroke=\"#1f2937\" stroke-width=\"2.2\"/><text x=\"360\" y=\"121\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">0</text><line x1=\"480\" y1=\"87\" x2=\"480\" y2=\"103\" stroke=\"#1f2937\" stroke-width=\"2.2\"/><text x=\"480\" y=\"121\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">1</text><line x1=\"160.0\" y1=\"90\" x2=\"160.0\" y2=\"100\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><line x1=\"200.0\" y1=\"90\" x2=\"200.0\" y2=\"100\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><line x1=\"270.0\" y1=\"90\" x2=\"270.0\" y2=\"100\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><line x1=\"300.0\" y1=\"90\" x2=\"300.0\" y2=\"100\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><line x1=\"330.0\" y1=\"90\" x2=\"330.0\" y2=\"100\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <circle cx=\"160.0\" cy=\"95\" r=\"5.5\" fill=\"#dc2626\"/>\n  <text x=\"160.0\" y=\"77\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">A(-1又2/3)</text>\n  <text x=\"160.0\" y=\"60\" text-anchor=\"middle\" font-size=\"11\" fill=\"#991b1b\">在 -1 與 -2 之間三等分</text>\n  <circle cx=\"270.0\" cy=\"95\" r=\"5.5\" fill=\"#2563eb\"/>\n  <text x=\"270.0\" y=\"77\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">B(-3/4)</text>\n  <text x=\"270.0\" y=\"60\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e40af\">在 0 與 -1 之間四等分</text>\n  <text x=\"270\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4b5563\">負帶分數 -1又2/3 = -1 - 2/3，從 -1 再向左取 2/3 格，切勿標在 0 到 -1 之間</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "把負帶分數 $-3\\frac{2}{5}$ 算成 $-3 + \\frac{2}{5} = -\\frac{13}{5}$。",
+          "correction": "大錯！負號是整個帶分數的負號，所以 $-3\\frac{2}{5} = -\\left(3 + \\frac{2}{5}\\right) = -3 - \\frac{2}{5} = -\\frac{17}{5}$！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：負分數的大小排列",
+          "problem_md": "比較 $a = -\\frac{5}{6}$、$b = -\\frac{7}{8}$、$c = -\\frac{11}{12}$ 三數的大小關係。",
+          "hint_md": "三個分數都差一點點到 $-1$，試試「與 $1$ 的距離」或「通分成同分母 $24$」。",
+          "solution_md": "通分至分母 $24$：\n- $a = -\\frac{20}{24}$\n- $b = -\\frac{21}{24}$\n- $c = -\\frac{22}{24}$\n因為 $-22 < -21 < -20$，所以 **$c < b < a$**（即 $-\\frac{11}{12} < -\\frac{7}{8} < -\\frac{5}{6}$）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：分數的加減與乘除四則運算",
+      "highlight_box": {
+        "label": "核心法則",
+        "content_md": "1. **分數加減**：先通分（找分母的最小公倍數），再將分子做整數加減。遇到帶分數時，可先化為假分數，或將「整數與分數部分分別拆開計算」（**負帶分數兩部分皆須帶負號**）。\n2. **倒數**：若兩數乘積為 $1$，則互為倒數。$\\frac{b}{a}$ 的倒數是 $\\frac{a}{b}$（其中 $a, b \\neq 0$；**$0$ 沒有倒數**，負數的倒數仍為負數）。\n3. **分數除法**：除以一個非零分數，等於乘以它的倒數：$x \\div \\frac{c}{d} = x \\times \\frac{d}{c}$。"
+      },
+      "markdown_content": "在分數的乘除運算中，**帶分數必須先化成假分數**再做約分與乘法；而分數加減運算時，若數字較大，採用「去括號後將同分母先合併」或「整數部分與真分數部分分開算」往往比硬通分更不易算錯。\n\n### 計算結果的最終要求\n所有分數計算題的最後答案，除題目另有要求外，一律須化為**最簡分數**（假分數或帶分數皆可，惟不可留下未約分的分數）。",
+      "tables": [
+        {
+          "caption": "分數四則運算技巧與注意事項總覽",
+          "headers": [
+            "運算類型",
+            "核心處理步驟",
+            "常見加速技巧"
+          ],
+          "rows": [
+            [
+              "異分母加減",
+              "去括號 $\\to$ 找最小公倍數通分 $\\to$ 分子加減",
+              "先將同分母或分母有倍數關係的項合併"
+            ],
+            [
+              "分數乘法",
+              "帶分數化假分數 $\\to$ 判斷正負 $\\to$ 先約分再相乘",
+              "善用分配律提取公因數"
+            ],
+            [
+              "分數除法",
+              "帶分數化假分數 $\\to$ 除號改乘並將**除數取倒數**",
+              "連乘除由左而右統一改為連乘法再一次約分"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算 $(-2\\frac{1}{4}) + 5\\frac{3}{4}$ 時，將整數與分數分開寫成 $(-2 + 5) + (\\frac{1}{4} + \\frac{3}{4}) = 4$。",
+          "correction": "錯！$-2\\frac{1}{4} = -2 - \\frac{1}{4}$，所以分數部分也必須是負的！正確拆法為 $(-2 + 5) + (-\\frac{1}{4} + \\frac{3}{4}) = 3 + \\frac{2}{4} = 3\\frac{1}{2}$。"
+        },
+        {
+          "myth": "計算 $\\frac{3}{4} \\div (-\\frac{9}{8})$ 時，誤寫成 $\\frac{4}{3} \\times (-\\frac{9}{8})$。",
+          "correction": "錯！除法轉乘法時，**被除數不變，只將「除數」取倒數**：$\\frac{3}{4} \\times (-\\frac{8}{9}) = -\\frac{2}{3}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：去括號拆解同分母加減",
+          "problem_md": "計算 $\\left(-3\\frac{2}{5}\\right) - \\left(\\frac{4}{7} - 1\\frac{2}{5}\\right)$。",
+          "hint_md": "先去括號，把分母為 $5$ 的兩個帶分數合併計算！",
+          "solution_md": "1. 去括號（括號前是負號要變號）：\n$$\\text{原式} = -3\\frac{2}{5} - \\frac{4}{7} + 1\\frac{2}{5}$$\n2. 合併同分母項：\n$$\\left(-3\\frac{2}{5} + 1\\frac{2}{5}\\right) - \\frac{4}{7} = -2 - \\frac{4}{7} = -2\\frac{4}{7} \\text{（或 } -\\frac{18}{7}\\text{）}$$"
+        },
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：正負分數四則混合運算",
+          "problem_md": "計算 $\\left(-1\\frac{1}{2}\\right) \\div \\frac{3}{4} + \\left(-\\frac{2}{3}\\right) \\times \\left(-\\frac{9}{4}\\right)$。",
+          "solution_md": "1. 先乘除、帶分數化假分數、除法改乘倒數：\n   - $\\left(-1\\frac{1}{2}\\right) \\div \\frac{3}{4} = \\left(-\\frac{3}{2}\\right) \\times \\frac{4}{3} = -2$\n   - $\\left(-\\frac{2}{3}\\right) \\times \\left(-\\frac{9}{4}\\right) = +\\frac{3}{2}$\n2. 再相加：\n$$-2 + \\frac{3}{2} = -\\frac{4}{2} + \\frac{3}{2} = -\\frac{1}{2}$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "$-2\\frac{3}{5}$ 的倒數為何？",
+      "options": [
+        "(A) $2\\frac{5}{3}$",
+        "(B) $-\\frac{5}{13}$",
+        "(C) $-2\\frac{5}{3}$",
+        "(D) $\\frac{5}{13}$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "先將帶分數化為假分數：$-2\\frac{3}{5} = -\\frac{13}{5}$；倒數不改變正負號，分子分母互換得 $-\\frac{5}{13}$。選 (B)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "計算 $\\left(-\\frac{3}{4}\\right) + \\frac{5}{6} - \\frac{1}{2}$ 的值（以最簡分數作答）。",
+      "answer": "-5/12",
+      "explanation_md": "通分至分母 $12$：$-\\frac{9}{12} + \\frac{10}{12} - \\frac{6}{12} = \\frac{-9 + 10 - 6}{12} = -\\frac{5}{12}$。",
+      "answer_type": "fill_in",
+      "answer_display": "$-\\dfrac{5}{12}$"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "計算 $\\left(-\\frac{5}{7}\\right) \\times 19 + \\left(-\\frac{5}{7}\\right) \\times (-5)$ 的結果為何？",
+      "options": [
+        "(A) $-\\frac{120}{7}$",
+        "(B) $10$",
+        "(C) $-10$",
+        "(D) $\\frac{120}{7}$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "逆用分配律提出公因數 $\\left(-\\frac{5}{7}\\right)$：$\\left(-\\frac{5}{7}\\right) \\times [19 + (-5)] = \\left(-\\frac{5}{7}\\right) \\times 14 = -10$。選 (C)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "計算 $\\left(-\\frac{2}{3}\\right)^2 \\div \\left(-1\\frac{1}{3}\\right) - \\left(-\\frac{1}{6}\\right)$。",
+      "answer": "-1/6",
+      "explanation_md": "先算乘方 $\\left(-\\frac{2}{3}\\right)^2 = \\frac{4}{9}$；再將除法改乘倒數：$\\frac{4}{9} \\div \\left(-\\frac{4}{3}\\right) = \\frac{4}{9} \\times \\left(-\\frac{3}{4}\\right) = -\\frac{1}{3}$；最後加減：$-\\frac{1}{3} + \\frac{1}{6} = -\\frac{2}{6} + \\frac{1}{6} = -\\frac{1}{6}$。",
+      "answer_type": "calculation",
+      "answer_display": "$-\\dfrac{1}{6}$"
+    }
+  ],
+  "extensions": []
+}

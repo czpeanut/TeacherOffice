@@ -1,0 +1,262 @@
+{
+  "id": "jh-9-sci-02-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "下",
+    "subject": "science",
+    "subject_name": "自然（理化／地科）",
+    "unit_code": "2",
+    "unit_title": "第六冊（九下）：電與磁、大氣海洋、天文與全球變遷",
+    "section_code": "2-1",
+    "section_title": "電流熱效應、電功率、電流磁效應與電磁感應",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "電功率",
+      "電流熱效應",
+      "安培右手定則",
+      "右手開掌定則",
+      "直流馬達",
+      "電磁感應",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 55
+  },
+  "prerequisites": [
+    "jh-9-sci-01-04"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：電流熱效應、電功率與居家用電安全",
+      "highlight_box": {
+        "label": "電能與電功率核心公式",
+        "content_md": "1. **電能（$E$）**：$E = P \\cdot t = I V t = I^2 R t = \\frac{V^2}{R} t$（單位：焦耳 $\\text{J}$）。\n2. **電功率（$P$）**：$P = \\frac{E}{t} = I V = I^2 R = \\frac{V^2}{R}$（單位：瓦特 $\\text{W}$）。\n3. **一度電換算**：$1\\ \\text{度電} = 1\\ \\text{kWh} = 1000\\ \\text{W} \\times 3600\\ \\text{s} = 3.6 \\times 10^6\\ \\text{J}$。"
+      },
+      "markdown_content": "### 1. 電功率公式的選擇策略（會考高頻陷阱）\n判斷燈泡或電阻器的亮度（電功率大小）時，須先看連接方式：\n- **串聯時（電流 $I$ 相同）**：選用 **$P = I^2 R$** $\\implies$ **電阻 $R$ 愈大，電功率愈大（愈亮）**。\n- **並聯時（電壓 $V$ 相同）**：選用 **$P = \\frac{V^2}{R}$** $\\implies$ **電阻 $R$ 愈小，電功率愈大（愈亮）**。\n\n### 2. 居家用電安全與電器規格\n- 例如吹風機標示「$110\\ \\text{V},\\ 1100\\ \\text{W}$」，代表接在 $110\\ \\text{V}$ 電源上時，正常消耗功率為 $1100\\ \\text{W}$，工作電流 $I = \\frac{P}{V} = \\frac{1100}{110} = 10\\ \\text{A}$，內部電阻 $R = \\frac{V^2}{P} = \\frac{110^2}{1100} = 11\\ \\Omega$。\n- 臺灣家庭電路（$110\\ \\text{V}$ 與 $220\\ \\text{V}$ 交流電）所有電器皆採**並聯**連接。若同一延長線並聯過多高功率電器，總電流超過導線安全負荷會導致**過載**發熱；**保險絲**（低熔點合金）與**無熔絲開關**必須與電路**串聯**（接於火線），才能在電流過大時切斷電源。",
+      "tables": [
+        {
+          "caption": "電功率公式選用與串並聯燈泡亮度比較表（設甲電阻 R甲 > 乙電阻 R乙）",
+          "headers": [
+            "電路接法",
+            "共同物理量",
+            "建議選用公式",
+            "功率與電阻關係",
+            "燈泡亮度比較"
+          ],
+          "rows": [
+            [
+              "甲、乙**串聯**",
+              "電流 $I$ 相等",
+              "$P = I^2 R$",
+              "$P \\propto R$（正比）",
+              "**甲較亮**（$P_{\\text{甲}} > P_{\\text{乙}}$）"
+            ],
+            [
+              "甲、乙**並聯**",
+              "電壓 $V$ 相等",
+              "$P = \\frac{V^2}{R}$",
+              "$P \\propto \\frac{1}{R}$（反比）",
+              "**乙較亮**（$P_{\\text{乙}} > P_{\\text{甲}}$）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-em-overview",
+          "kind": "mermaid",
+          "caption": "圖 2-1-1：電流三大效應與能量轉換關係圖",
+          "code": "flowchart TD\n  E[\"電能與電流\"] --> H[\"熱效應：電能轉熱能<br/>（電鍋、保險絲）\"]\n  E --> M[\"磁效應：電流產生磁場<br/>（電磁鐵、馬達）\"]\n  E --> C[\"化學效應：<br/>電流引發氧化還原（電解、電鍍）\"]\n  M2[\"磁場變化\"] -->|\"電磁感應（發電機）\"| E"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「$110\\ \\text{V},\\ 60\\ \\text{W}$ 的燈泡一定比 $110\\ \\text{V},\\ 100\\ \\text{W}$ 的燈泡暗，無論怎麼接都一樣。」",
+          "correction": "錯！只有**並聯**在 $110\\ \\text{V}$ 上時，$100\\ \\text{W}$ 燈泡（電阻較小）才比 $60\\ \\text{W}$ 亮；若將兩者**串聯**在同一電源上，因為 $R_{60\\text{W}} > R_{100\\text{W}}$，由 $P = I^2 R$ 可知反而是 **$60\\ \\text{W}$ 的燈泡比較亮**！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：電器電費與度數計算",
+          "problem_md": "一台標示「$110\\ \\text{V},\\ 800\\ \\text{W}$」的電暖器，每天正常使用 $5$ 小時，連續使用 $30$ 天。若每度電費為 $3$ 元，請問一個月（$30$ 天）需花費多少電費？",
+          "hint_md": "先將瓦特（$\\text{W}$）換算為千瓦（$\\text{kW}$），再乘以總使用時數（$\\text{h}$）即為度數（$\\text{kWh}$）。",
+          "solution_md": "1. 電功率 $P = 800\\ \\text{W} = 0.8\\ \\text{kW}$。\n2. 總使用時間 $t = 5 \\times 30 = 150\\ \\text{h}$。\n3. 消耗電能（度數）$= P \\times t = 0.8 \\times 150 = 120\\ \\text{kWh} = 120$ 度。\n4. 總電費 $= 120 \\times 3 = 360$ 元。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：電流磁效應與載流導線在磁場中的受力",
+      "highlight_box": {
+        "label": "兩大右手定則（千萬別搞混）",
+        "content_md": "1. **安培右手定則（電生磁）**：\n   - **長直導線**：右手**大拇指**指「電流 $I$ 方向」，**四指環繞**指「磁力線方向」。\n   - **螺線管（電磁鐵）**：右手**四指環繞**指「電流 $I$ 方向」，**大拇指**指「$N$ 極方向（內部磁場方向）」。\n2. **右手開掌定則（磁場中受力 $\\to$ 馬達）**：\n   - 右手**大拇指**指「電流 $I$ 方向」、**四指**指「外加磁場 $B$ 方向（$N \\to S$）」、**掌心推出方向**即「導線所受磁力方向」。"
+      },
+      "markdown_content": "### 1. 電流磁效應（厄斯特發現）\n任何載有電流的導線周圍都會產生磁場。長直導線的磁場呈**同心圓**分布，距離導線愈近、電流愈大，磁場愈強。若將導線繞成螺旋狀線圈（**螺線管**）並放入**軟鐵棒**（易磁化也易消磁），即可製成磁力強大的**電磁鐵**。增加線圈**單位長度匝數**、增大**電流**或放入**軟鐵棒**，皆可增強電磁鐵磁力。\n\n### 2. 載流導線在磁場中受力與直流馬達\n當載流導線垂直於外加磁場放置時會受到磁力作用（若導線**平行**於磁場方向，則**不受力**）。**直流馬達（電動機）**利用線圈兩側電流方向相反、受力方向相反產生力矩而轉動，並透過**半圓形集電環（換向器）**與**電刷**每轉半圈改變線圈電流方向一次，使線圈得以朝同一方向持續轉動。",
+      "tables": [
+        {
+          "caption": "安培右手定則 vs. 右手開掌定則使用時機對照表",
+          "headers": [
+            "定則名稱",
+            "物理本質",
+            "大拇指指向",
+            "四指指向",
+            "掌心 / 應用實例"
+          ],
+          "rows": [
+            [
+              "安培右手定則（直導線）",
+              "電流產生磁場（電生磁）",
+              "電流 $I$ 方向",
+              "磁場 $B$ 環繞方向（磁針 $N$ 極偏轉）",
+              "判別導線周圍小磁針偏轉方向"
+            ],
+            [
+              "安培右手定則（螺線管）",
+              "線圈電流產生磁場",
+              "線圈 $N$ 極方向",
+              "線圈電流 $I$ 環繞方向",
+              "電磁鐵、電鈴、起重機電磁鐵"
+            ],
+            [
+              "右手開掌定則",
+              "載流導線在磁場中受力",
+              "電流 $I$ 方向",
+              "外加磁場 $B$（$N \\to S$）",
+              "**掌心**＝導線受力方向（直流馬達）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-right-hand-rules",
+          "kind": "svg",
+          "caption": "圖 2-1-2：長直導線磁場（安培右手定則）與載流導線在磁場中受力（右手開掌定則）",
+          "alt_text": "左側為垂直長直導線電流向上時周圍產生逆時針同心圓磁力線，右側為磁極N到S間的導線通入電流後受向上的磁力",
+          "code": "<svg viewBox=\"0 0 540 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Straight Wire Magnetic Field -->\n  <rect x=\"15\" y=\"12\" width=\"245\" height=\"165\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#bfdbfe\"/>\n  <text x=\"137\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">1. 安培右手定則（長直導線）</text>\n  <!-- Paper plane -->\n  <polygon points=\"55,115 110,85 220,85 165,115\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <!-- Magnetic circle (ellipse) -->\n  <ellipse cx=\"137\" cy=\"100\" rx=\"45\" ry=\"14\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <polygon points=\"182,100 176,94 187,94\" fill=\"#2563eb\"/>\n  <!-- Wire -->\n  <line x1=\"137\" y1=\"150\" x2=\"137\" y2=\"106\" stroke=\"#b45309\" stroke-width=\"4\"/>\n  <line x1=\"137\" y1=\"96\" x2=\"137\" y2=\"52\" stroke=\"#b45309\" stroke-width=\"4\"/>\n  <polygon points=\"137,46 131,56 143,56\" fill=\"#dc2626\"/>\n  <text x=\"152\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">電流 I (向上)</text>\n  <text x=\"137\" y=\"164\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e40af\">由上往下看為逆時針磁力線</text>\n  <!-- Right: Right-hand palm rule -->\n  <rect x=\"280\" y=\"12\" width=\"245\" height=\"165\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#bbf7d0\"/>\n  <text x=\"402\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#065f46\">2. 右手開掌定則（磁力方向）</text>\n  <!-- N and S poles -->\n  <rect x=\"300\" y=\"80\" width=\"36\" height=\"50\" rx=\"4\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"318\" y=\"110\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b91c1c\">N</text>\n  <rect x=\"468\" y=\"80\" width=\"36\" height=\"50\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <text x=\"486\" y=\"110\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">S</text>\n  <!-- B field lines -->\n  <line x1=\"342\" y1=\"105\" x2=\"460\" y2=\"105\" stroke=\"#059669\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <polygon points=\"464,105 455,100 455,110\" fill=\"#059669\"/>\n  <text x=\"435\" y=\"124\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">磁場 B</text>\n  <!-- Current wire going into page (circle with X) -->\n  <circle cx=\"402\" cy=\"105\" r=\"11\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <line x1=\"395\" y1=\"98\" x2=\"409\" y2=\"112\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <line x1=\"409\" y1=\"98\" x2=\"395\" y2=\"112\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <text x=\"402\" y=\"142\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">電流 I 射入紙面 (⊗)</text>\n  <!-- Force arrow downward -->\n  <line x1=\"402\" y1=\"92\" x2=\"402\" y2=\"54\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n  <polygon points=\"402,48 396,58 408,58\" fill=\"#dc2626\"/>\n  <text x=\"402\" y=\"164\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b91c1c\">(大拇指入紙、四指向右 ⇒ 掌心向下；若流出紙面則向上)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「磁場對任何擺在裡面的通電導線都會產生磁力。」",
+          "correction": "錯！只有當電流方向與磁場方向**不平行**（尤其垂直時磁力最大）才會受磁力；若通電導線**平行**於磁力線放置，所受磁力為 **$0$**！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：通電長直導線下方磁針偏轉判別",
+          "problem_md": "一條南北走向的水平長直導線，置於小磁針的正上方。當導線通以「由南向北」的電流時，請問正下方的小磁針 $N$ 極會向哪一個方向偏轉？",
+          "hint_md": "伸出右手，大拇指指向北方（電流方向），觀察四指在導線「下方」的指向。",
+          "solution_md": "1. 應用**安培右手定則**：右手大拇指指向**北方**（電流方向）。\n2. 四指環繞方向顯示：導線**上方**的磁場向東，導線**下方**的磁場向**西**。\n3. 由於小磁針位於導線正下方，故 $N$ 極受到向西的磁場作用，會向**西方**偏轉（與原本指北的地磁合成後指向西北方）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：電磁感應、冷次定律與發電機",
+      "highlight_box": {
+        "label": "電磁感應核心條件",
+        "content_md": "1. **法拉第電磁感應**：唯有當通過封閉線圈的**磁場發生變化**（磁力線數目改變）時，才會產生**感應電流**。磁鐵靜止在線圈內**不會**產生感應電流。\n2. **冷次定律口訣**：「**抵抗變化（來拒去留）**」——感應電流所產生的磁場，永遠反抗原本磁場的增減變化。"
+      },
+      "markdown_content": "### 1. 影響感應電流大小的因素\n- 磁鐵插入或拔出線圈的**速率愈快**（磁場變化率愈大），感應電流愈大。\n- 線圈**匝數愈多**、磁鐵**磁性愈強**，感應電流愈大。\n\n### 2. 冷次定律實戰判讀（來拒去留）\n- 當磁鐵 $N$ 極**靠近**線圈時：線圈要抵抗 $N$ 極靠近，靠近端會感應出 **$N$ 極**（排斥它）。\n- 當磁鐵 $N$ 極**遠離**線圈時：線圈要抵抗 $N$ 極遠離，靠近端會感應出 **$S$ 極**（吸住它）。\n- 接著用**安培右手定則（螺線管）**，由感應出的 $N$ 極方向即可直接反推出線圈上的**感應電流方向**。\n\n### 3. 發電機 vs. 馬達\n- **發電機**：利用**電磁感應**（力學能轉為電能），交流發電機使用兩個完整圓形**滑環**，產生週期性變換方向的交流電（臺灣市電頻率為 $60\\ \\text{Hz}$）。\n- **變壓器**：僅適用於**交流電**（直流電無法持續改變磁場），利用線圈匝數比改變電壓（$\\frac{V_1}{V_2} = \\frac{N_1}{N_2}$）。",
+      "tables": [
+        {
+          "caption": "直流馬達與發電機核心比較表",
+          "headers": [
+            "電機種類",
+            "核心物理原理",
+            "能量轉換",
+            "電流與集電環構造"
+          ],
+          "rows": [
+            [
+              "直流馬達（電動機）",
+              "**電流磁效應**（載流線圈在磁場受磁力矩）",
+              "電能 $\\to$ 動能（力學能）",
+              "半圓形換向器（每轉半圈改變線圈電流方向）"
+            ],
+            [
+              "交流發電機",
+              "**電磁感應**（線圈切割磁力線產生感應電流）",
+              "動能（力學能）$\\to$ 電能",
+              "兩個完整圓形滑環（輸出交流電）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-lenz-law",
+          "kind": "svg",
+          "caption": "圖 2-1-3：冷次定律「來拒去留」判斷線圈感應磁極與感應電流方向",
+          "alt_text": "左側當N極靠近線圈時線圈左端感應出N極抗拒靠近，右側當N極遠離線圈時線圈左端感應出S極阻止遠離",
+          "code": "<svg viewBox=\"0 0 540 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Magnet N approaching -->\n  <rect x=\"15\" y=\"12\" width=\"245\" height=\"150\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#fecaca\"/>\n  <text x=\"137\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">情況一：N 極靠近（來拒）</text>\n  <!-- Magnet -->\n  <rect x=\"30\" y=\"72\" width=\"35\" height=\"26\" fill=\"#93c5fd\" stroke=\"#2563eb\"/>\n  <text x=\"47\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">S</text>\n  <rect x=\"65\" y=\"72\" width=\"35\" height=\"26\" fill=\"#fca5a5\" stroke=\"#dc2626\"/>\n  <text x=\"82\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">N</text>\n  <!-- Motion arrow -->\n  <line x1=\"55\" y1=\"55\" x2=\"100\" y2=\"55\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <polygon points=\"104,55 95,50 95,60\" fill=\"#dc2626\"/>\n  <text x=\"78\" y=\"48\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">靠近</text>\n  <!-- Coil -->\n  <rect x=\"135\" y=\"62\" width=\"95\" height=\"46\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <text x=\"152\" y=\"90\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">N</text>\n  <text x=\"212\" y=\"90\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#2563eb\">S</text>\n  <text x=\"182\" y=\"128\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#991b1b\">左端感應 N 極（排斥）</text>\n  <text x=\"182\" y=\"146\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">大拇指向左 ⇒ 判出感應電流</text>\n  <!-- Right: Magnet N leaving -->\n  <rect x=\"280\" y=\"12\" width=\"245\" height=\"150\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#bfdbfe\"/>\n  <text x=\"402\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">情況二：N 極遠離（去留）</text>\n  <!-- Magnet -->\n  <rect x=\"295\" y=\"72\" width=\"35\" height=\"26\" fill=\"#93c5fd\" stroke=\"#2563eb\"/>\n  <text x=\"312\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">S</text>\n  <rect x=\"330\" y=\"72\" width=\"35\" height=\"26\" fill=\"#fca5a5\" stroke=\"#dc2626\"/>\n  <text x=\"347\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">N</text>\n  <!-- Motion arrow -->\n  <line x1=\"365\" y1=\"55\" x2=\"318\" y2=\"55\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <polygon points=\"314,55 323,50 323,60\" fill=\"#2563eb\"/>\n  <text x=\"342\" y=\"48\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">遠離</text>\n  <!-- Coil -->\n  <rect x=\"400\" y=\"62\" width=\"95\" height=\"46\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <text x=\"417\" y=\"90\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#2563eb\">S</text>\n  <text x=\"477\" y=\"90\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">N</text>\n  <text x=\"447\" y=\"128\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">左端感應 S 極（吸引）</text>\n  <text x=\"447\" y=\"146\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">大拇指向右 ⇒ 電流方向相反</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「把強力磁鐵放進線圈裡面靜止不動，因為磁場很強，檢流計指針會有很大偏轉。」",
+          "correction": "錯！電磁感應的必要條件是「磁場必須有**變化**」。磁鐵放進線圈內靜止不動時，通過線圈的磁力線數目不再改變，故**沒有感應電流**（檢流計指針指在 $0$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：右手開掌定則與電磁感應比較",
+          "problem_md": "一條垂直紙面的導線置於向右的均勻磁場中，當電流方向垂直「流出紙面」時，導線所受磁力方向為何？若改為切斷電源（無電流），改用外力將導線「向上」快速移動，是否會產生感應電流？",
+          "hint_md": "第一小題用右手開掌定則；第二小題檢查導線運動時是否「切割磁力線」。",
+          "solution_md": "1. **受力方向**：伸出右手，大拇指指向「流出紙面」（垂直紙面向讀者），四指指向「右方」（磁場方向），此時掌心朝**上方**，故導線受**向上**的磁力。\n2. **電磁感應**：無電流時將導線向上移動，導線與磁力線垂直且正在**切割磁力線**，若導線接成封閉迴路，則會產生**感應電流**。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "將電阻分別為 $3\\ \\Omega$ 與 $6\\ \\Omega$ 的甲、乙兩電熱線**串聯**後接上電池，通電相同時間內，甲、乙兩電熱線產生的熱能（或電功率）比 $P_{\\text{甲}} : P_{\\text{乙}}$ 為何？",
+      "options": [
+        "(A) $4 : 1$",
+        "(B) $2 : 1$",
+        "(C) $1 : 4$",
+        "(D) $1 : 2$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "串聯電路各處電流 $I$ 相等，利用公式 $P = I^2 R$ 可知電功率與電阻成正比，故 $P_{\\text{甲}} : P_{\\text{乙}} = R_{\\text{甲}} : R_{\\text{乙}} = 3 : 6 = 1 : 2$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列各動作中，何者**無法**使封閉線圈產生電磁感應電流？",
+      "options": [
+        "(A) 將棒形磁鐵快速插入靜止的線圈中",
+        "(B) 磁鐵靜止不動，將線圈快速遠離磁鐵",
+        "(C) 將棒形磁鐵置於線圈正中央並保持兩者皆靜止",
+        "(D) 在線圈旁將電磁鐵的電源開關重複接通與切斷"
+      ],
+      "answer": "(C)",
+      "explanation_md": "電磁感應必須有「磁場（磁通量）的變化」。(C) 兩者皆靜止時磁場不變，無感應電流；(D) 開關重複通斷會使電磁鐵磁場由無變有或由有變無，能產生感應電流。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "一個標示「$110\\ \\text{V},\\ 440\\ \\text{W}$」的電鍋，接於 $110\\ \\text{V}$ 的家用插座上煮飯 $30$ 分鐘，求：(1) 流過電鍋的電流為多少安培？(2) 這 $30$ 分鐘內電鍋共消耗多少焦耳的電能？",
+      "answer": "(1) 4 A；(2) 792000 J（或 0.22 度）",
+      "explanation_md": "(1) 由 $P = I V$ 得 $440 = I \\times 110 \\implies I = 4\\ \\text{A}$。\n(2) 時間 $t = 30 \\times 60 = 1800\\ \\text{s}$，消耗電能 $E = P \\times t = 440 \\times 1800 = 792000\\ \\text{J}$（換算為度數：$0.44\\ \\text{kW} \\times 0.5\\ \\text{h} = 0.22$ 度）。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

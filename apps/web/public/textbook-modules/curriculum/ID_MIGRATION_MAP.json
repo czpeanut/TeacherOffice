@@ -1,0 +1,90 @@
+{
+  "version": "2026.4",
+  "policy": "本庫尚未上線對外服務；以下為第三輪 108 課綱對位重編之 ID 對照存檔。上線後嚴禁重用已發布 ID。",
+  "mappings": [
+    {
+      "old_id": "jh-7-geo-02-01",
+      "old_title": "世界人口成長、聚落與都市化",
+      "new_id": "jh-7-geo-02-01",
+      "new_title": "臺灣的人口分布、結構與多元族群",
+      "action": "replaced_in_place"
+    },
+    {
+      "old_id": "jh-7-geo-02-02",
+      "old_title": "世界文化差異與三級產業分布",
+      "new_id": "jh-7-geo-02-02",
+      "new_title": "臺灣的聚落、交通與產業發展",
+      "action": "replaced_in_place"
+    },
+    {
+      "old_id": "jh-7-geo-02-03",
+      "old_title": "全球化與世界環境經貿議題",
+      "new_id": "jh-7-geo-02-03",
+      "new_title": "臺灣四大區域特色與環境永續保育",
+      "action": "replaced_in_place"
+    },
+    {
+      "old_id": "jh-7-civ-02-02",
+      "old_title": "法律意義與少年法律權益保障",
+      "new_id": "jh-8-civ-02-02",
+      "new_title": "法律意義與少年法律權益保障",
+      "action": "moved_and_id_reused_for_social_groups"
+    },
+    {
+      "old_id": "jh-8-math-03-01",
+      "old_title": "一元二次方程式",
+      "new_id": "jh-8-math-02-03",
+      "new_title": "一元二次方程式",
+      "action": "moved_to_8_up"
+    },
+    {
+      "old_id": "jh-8-math-03-02",
+      "old_title": "等差數列與等差級數",
+      "new_id": "jh-8-math-03-01",
+      "new_title": "等差數列與等差級數",
+      "action": "shifted_to_03_01"
+    },
+    {
+      "old_id": "jh-8-civ-02-01",
+      "old_title": "需求與供給、價格決定與機會成本",
+      "new_id": "jh-9-civ-01-01",
+      "new_title": "需求與供給、價格決定與機會成本",
+      "action": "moved_to_9_up"
+    },
+    {
+      "old_id": "jh-8-civ-02-02",
+      "old_title": "政府角色、市場失靈、稅收與國際貿易",
+      "new_id": "jh-9-civ-01-02",
+      "new_title": "政府角色、市場失靈、稅收與國際貿易",
+      "action": "moved_to_9_up"
+    },
+    {
+      "old_id": "jh-8-geo-02-03",
+      "old_title": "美洲、大洋洲與極地",
+      "new_id": "jh-9-geo-01-02",
+      "new_title": "美洲、大洋洲與極地",
+      "action": "moved_to_9_up"
+    },
+    {
+      "old_id": "jh-9-geo-01-01",
+      "old_title": "全球環境變遷、永續發展與地圖圖表綜合判讀",
+      "new_id": "jh-9-geo-02-01",
+      "new_title": "全球環境變遷、永續發展與地圖圖表綜合判讀",
+      "action": "moved_to_9_down"
+    },
+    {
+      "old_id": "jh-9-civ-01-01",
+      "old_title": "人權、法治、政治、經濟跨科議題綜合演練",
+      "new_id": "jh-9-civ-02-01",
+      "new_title": "人權、法治、政治、經濟跨科議題綜合演練",
+      "action": "moved_to_9_down"
+    },
+    {
+      "old_id": "sh-10-math-03-01",
+      "old_title": "銳角三角比（舊版空殼）",
+      "new_id": "sh-10-math-04-01",
+      "new_title": "銳角三角比（正式完整版）",
+      "action": "rewritten_and_renumbered"
+    }
+  ]
+}

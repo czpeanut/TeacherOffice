@@ -1,0 +1,210 @@
+{
+  "id": "sh-10-math-02-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第一冊 Ch2–3：直線與圓、多項式函數",
+    "section_code": "3-1",
+    "section_title": "多項式除法原理、餘式定理與三次函數圖形",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "多項式除法原理",
+      "綜合除法",
+      "餘式定理",
+      "因式定理",
+      "三次函數圖形",
+      "對稱中心",
+      "108課綱"
+    ],
+    "estimated_minutes": 55
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：多項式除法原理、綜合除法與餘式／因式定理",
+      "highlight_box": {
+        "label": "核心定理",
+        "content_md": "1. **多項式除法原理**：對被除式 $f(x)$ 與非零除式 $g(x)$，存在**唯一**商式 $q(x)$ 與餘式 $r(x)$，使得\n   $$f(x) = g(x)q(x) + r(x)$$\n   其中 $r(x) = 0$ 或 $\\deg r(x) < \\deg g(x)$。\n2. **餘式定理**：多項式 $f(x)$ 除以 $(x - a)$ 的餘式為 $f(a)$；除以 $(ax - b)$ 的餘式為 $f\\left(\\frac{b}{a}\\right)$。\n3. **因式定理**：$(x - a)$ 為 $f(x)$ 的因式 $\\iff f(a) = 0$。"
+      },
+      "markdown_content": "多項式除法與代數求值是整個函數章節的基礎。當除式為多次式時，直接寫出「除法原理」並善用**餘式次數必嚴格小於除式次數**的性質，是段考與學測最常考的解題思維。\n\n### 1. 假設餘式的關鍵技巧\n- **除以一次式**：餘式為常數 $r$。\n- **除以二次式**：餘式最多為一次式 $ax + b$。\n- **除以複合因式 $(x - 1)(x - 2)^2$**：與其設 $ax^2 + bx + c$ 解三元聯立，不如利用「階梯假設法」，先寫成 $a(x - 2)^2 + r_1(x)$（其中 $r_1(x)$ 為已知除以 $(x - 2)^2$ 的餘式），再代 $x = 1$ 一次解出 $a$！\n\n### 2. 連續綜合除法的雙重用途\n除了快速算出 $f(a)$ 之外，連續對 $(x - h)$ 做綜合除法，可將一般多項式改寫為以 $(x - h)$ 為基底的展開式：\n$$f(x) = a(x - h)^3 + b(x - h)^2 + c(x - h) + d$$\n這不僅能解決高次近似求值（如 $f(1.999)$），更是化簡三次函數找對稱中心的標準工具。",
+      "tables": [
+        {
+          "caption": "除式類型與餘式假設策略對照表",
+          "headers": [
+            "除式形式",
+            "餘式假設方式",
+            "關鍵解題技巧"
+          ],
+          "rows": [
+            [
+              "$(x - a)$ 或 $(px - q)$",
+              "常數 $r$",
+              "直接代值 $f(a)$ 或 $f(q/p)$；用綜合除法時商式須除以 $p$"
+            ],
+            [
+              "$(x - a)(x - b)$（相異根）",
+              "$px + q$",
+              "代入 $x = a$ 與 $x = b$，解二元一次聯立方程式"
+            ],
+            [
+              "$g(x) \\cdot (x - a)$（已知除以 $g(x)$ 餘 $r_1(x)$）",
+              "$k \\cdot g(x) + r_1(x)$",
+              "僅剩單一未知數 $k$，代入 $x = a$ 即可秒殺"
+            ],
+            [
+              "$(x - h)^n$ 展開改寫",
+              "多層係數",
+              "連續以 $h$ 做綜合除法，由下往上依序讀出各層餘數"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-synthetic-division-taylor",
+          "kind": "svg",
+          "caption": "圖 3-1-1：連續綜合除法將三次多項式 f(x) 改寫為 (x - h) 展開式之係數讀取順序",
+          "alt_text": "示意連續三次綜合除法除以 x-h，將三次式化為 a(x-h)^3 + b(x-h)^2 + c(x-h) + d，餘數由下往上依序對應係數",
+          "code": "<svg viewBox=\"0 0 420 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"15\" y=\"14\" width=\"390\" height=\"182\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"210\" y=\"38\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#0f172a\">f(x) = a(x - h)³ + b(x - h)² + c(x - h) + d</text>\n  <!-- Step boxes -->\n  <rect x=\"45\" y=\"56\" width=\"210\" height=\"26\" rx=\"4\" fill=\"#e0f2fe\" stroke=\"#0284c7\"/>\n  <text x=\"150\" y=\"73\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0369a1\">第 1 次綜合除法 (÷ h)</text>\n  <rect x=\"272\" y=\"56\" width=\"96\" height=\"26\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/>\n  <text x=\"320\" y=\"73\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#dc2626\">餘數 = d</text>\n\n  <rect x=\"45\" y=\"96\" width=\"170\" height=\"26\" rx=\"4\" fill=\"#e0f2fe\" stroke=\"#0284c7\"/>\n  <text x=\"130\" y=\"113\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0369a1\">第 2 次綜合除法 (÷ h)</text>\n  <rect x=\"232\" y=\"96\" width=\"96\" height=\"26\" rx=\"4\" fill=\"#ffedd5\" stroke=\"#ea580c\"/>\n  <text x=\"280\" y=\"113\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#ea580c\">餘數 = c</text>\n\n  <rect x=\"45\" y=\"136\" width=\"130\" height=\"26\" rx=\"4\" fill=\"#e0f2fe\" stroke=\"#0284c7\"/>\n  <text x=\"110\" y=\"153\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0369a1\">第 3 次綜合除法</text>\n  <rect x=\"192\" y=\"136\" width=\"96\" height=\"26\" rx=\"4\" fill=\"#fef9c3\" stroke=\"#ca8a04\"/>\n  <text x=\"240\" y=\"153\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#a16207\">餘數 = b</text>\n\n  <text x=\"110\" y=\"184\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#15803d\">最後商 = a</text>\n  <!-- Upward reading arrow -->\n  <line x1=\"382\" y1=\"164\" x2=\"382\" y2=\"62\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <polygon points=\"378,64 382,54 386,64\" fill=\"#475569\"/>\n  <text x=\"368\" y=\"182\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#475569\">由下往上讀出 a, b, c, d</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「用綜合除法計算 $f(x)$ 除以 $(2x - 1)$ 時，將除數寫成 $\\frac{1}{2}$，最後底排就是商式與餘式。」",
+          "correction": "用 $\\frac{1}{2}$ 做綜合除法得到的是除以 $\\left(x - \\frac{1}{2}\\right)$ 的商式 $q_1(x)$！因為 $f(x) = \\left(x - \\frac{1}{2}\\right)q_1(x) + r = (2x - 1)\\frac{q_1(x)}{2} + r$，所以**商式必須再除以 $2$**，而餘式 $r$ 維持不變。"
+        },
+        {
+          "myth": "「若 $f(x)$ 除以 $(x - 1)(x - 2)$，只需把餘式設成一個未知數 $r$ 再代入即可。」",
+          "correction": "除式 $(x - 1)(x - 2)$ 是**二次式**，因此餘式次數最多為一次，必須假設為 $ax + b$（兩個未知數），再分別代入 $x = 1$ 與 $x = 2$ 求解。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：階梯假設法求高次除式餘式",
+          "problem_md": "設多項式 $f(x)$ 除以 $x - 1$ 餘 $5$，除以 $(x - 2)^2$ 的餘式為 $2x + 1$，求 $f(x)$ 除以 $(x - 1)(x - 2)^2$ 的餘式。",
+          "hint_md": "將餘式設為 $a(x - 2)^2 + (2x + 1)$，即可自動滿足「除以 $(x - 2)^2$ 餘 $2x + 1$」的條件。",
+          "solution_md": "1. 由除法原理，因除式 $(x - 1)(x - 2)^2$ 為三次式，設商式為 $Q(x)$，並將二次以下餘式依 $(x - 2)^2$ 改寫為：\n   $$f(x) = (x - 1)(x - 2)^2 Q(x) + a(x - 2)^2 + (2x + 1)$$\n2. 檢查上式除以 $(x - 2)^2$ 時，前兩項皆可被整除，故餘式確實為 $2x + 1$。\n3. 由 $f(x)$ 除以 $x - 1$ 餘 $5$，由餘式定理得 $f(1) = 5$。將 $x = 1$ 代入上式：\n   $$f(1) = 0 + a(1 - 2)^2 + (2(1) + 1) = a + 3 = 5 \\implies a = 2$$\n4. 故所求餘式為：\n   $$2(x - 2)^2 + 2x + 1 = 2(x^2 - 4x + 4) + 2x + 1 = 2x^2 - 6x + 9$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：三次函數的標準式、對稱中心與局部近似",
+      "highlight_box": {
+        "label": "核心公式（108 課綱重點）",
+        "content_md": "任意三次函數 $f(x) = ax^3 + bx^2 + cx + d$（$a \\neq 0$）皆可化為**標準式**（消去二次項）：\n$$f(x) = a(x - h)^3 + p(x - h) + k$$\n- **對稱中心（反曲點）**：$(h, k)$，其中 **$h = -\\frac{b}{3a}$**，$k = f(h)$。\n- **圖形平移**：$y = f(x)$ 的圖形可由 $y = ax^3 + px$ 向右（若 $h>0$）平移 $h$ 單位、向上（若 $k>0$）平移 $k$ 單位得到。\n- **一次局部近似**：在 $x = h$ 附近，$f(x)$ 的圖形非常貼近直線 **$y = p(x - h) + k$**（即反曲點切線）。"
+      },
+      "markdown_content": "108 課綱把三次函數從繁瑣的因式分解移向**圖形特徵與幾何直覺**。任何三次函數都一定擁有唯一的**對稱中心**，代表整個圖形繞著點 $(h, k)$ 旋轉 $180^\\circ$ 後會與自身完全重合。\n\n### 1. 為何 $h = -\\frac{b}{3a}$？\n將 $x = (x - h) + h$ 或直接對 $y = a(x - h)^3 + p(x - h) + k$ 展開觀察二次項：\n$$a(x^3 - 3hx^2 + \\dots) = ax^3 - 3ah x^2 + \\dots$$\n對照原式 $ax^3 + bx^2 + \\dots$，令 $-3ah = b$ 即得 $h = -\\frac{b}{3a}$。\n\n### 2. 圖形走勢與極值判斷\n將對稱中心平移至原點來觀察 $g(t) = at^3 + pt$：\n- **當 $a$ 與 $p$ 同號（或 $p = 0$）**：兩項趨勢一致，圖形全程嚴格遞增（$a > 0$）或嚴格遞減（$a < 0$），沒有轉折極值。\n- **當 $a$ 與 $p$ 異號（$ap < 0$）**：在靠近對稱中心時由一次項 $pt$ 主導，遠離後由三次項 $at^3$ 主導，兩股力量拉扯使圖形呈現波浪狀，必產生**一極大與一極小兩個轉折點**。",
+      "tables": [
+        {
+          "caption": "三次函數標準式 y = a(x-h)³ + p(x-h) + k 圖形分類表",
+          "headers": [
+            "係數條件",
+            "端點趨勢（x → ±∞）",
+            "對稱中心附近切線斜率",
+            "轉折點（局部極值）"
+          ],
+          "rows": [
+            [
+              "$a > 0,\\ p \\ge 0$",
+              "左下進、右上出",
+              "$p \\ge 0$（遞增）",
+              "無轉折點（全程嚴格遞增）"
+            ],
+            [
+              "$a > 0,\\ p < 0$",
+              "左下進、右上出",
+              "$p < 0$（局部下降）",
+              "有 $2$ 個轉折點（一極大、一極小）"
+            ],
+            [
+              "$a < 0,\\ p \\le 0$",
+              "左上進、右下出",
+              "$p \\le 0$（遞減）",
+              "無轉折點（全程嚴格遞減）"
+            ],
+            [
+              "$a < 0,\\ p > 0$",
+              "左上進、右下出",
+              "$p > 0$（局部上升）",
+              "有 $2$ 個轉折點（一極小、一極大）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-cubic-symmetry-center",
+          "kind": "svg",
+          "caption": "圖 3-1-2：三次函數標準式圖形對比（藍：a 與 p 異號有轉折；綠：a 與 p 同號單調遞增）",
+          "alt_text": "比較兩條以對稱中心 (h,k) 旋轉對稱的三次函數曲線，藍色為 S 型波浪並附紅色虛線局部近似直線，綠色為單調遞增曲線",
+          "code": "<svg viewBox=\"0 0 420 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left panel: a>0, p<0 around center (115, 115) -->\n  <line x1=\"20\" y1=\"115\" x2=\"210\" y2=\"115\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <line x1=\"115\" y1=\"20\" x2=\"115\" y2=\"200\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <!-- Cubic y = x^3 - 3x scaled: x_px = 115 + 32*t, y_px = 115 - 22*(t^3-3t) -->\n  <!-- t=-2.1: (-67.2, 66); t=-1: (83, 71); t=0: (115,115); t=1: (147,159); t=2.1: (182, 164? wait: (2.1)^3-6.3=2.96 -> 115-65=50) -->\n  <path d=\"M 48,180 C 66,42 88,65 115,115 C 142,165 164,188 182,50\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2.5\"/>\n  <!-- Local linear approx line y = -3t through (115,115), slope in px: dy/dx = 22*3/32 = +2.06 (screen downward) -->\n  <line x1=\"78\" y1=\"40\" x2=\"152\" y2=\"190\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <circle cx=\"115\" cy=\"115\" r=\"4\" fill=\"#dc2626\"/>\n  <text x=\"122\" y=\"107\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">(h, k)</text>\n  <text x=\"115\" y=\"218\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">a &gt; 0, p &lt; 0（有轉折，對稱中心 (h,k)）</text>\n\n  <!-- Right panel: a>0, p>0 around center (315, 115) -->\n  <line x1=\"225\" y1=\"115\" x2=\"405\" y2=\"115\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <line x1=\"315\" y1=\"20\" x2=\"315\" y2=\"200\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <path d=\"M 250,185 C 280,145 298,128 315,115 C 332,102 350,85 380,45\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2.5\"/>\n  <line x1=\"272\" y1=\"150\" x2=\"358\" y2=\"80\" stroke=\"#ea580c\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <circle cx=\"315\" cy=\"115\" r=\"4\" fill=\"#ea580c\"/>\n  <text x=\"323\" y=\"128\" font-size=\"12\" font-weight=\"bold\" fill=\"#ea580c\">(h, k)</text>\n  <text x=\"315\" y=\"218\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">a &gt; 0, p &gt; 0（嚴格遞增無轉折）</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「比照二次函數頂點公式 $h = -\\frac{b}{2a}$，直接把三次函數 $ax^3 + bx^2 + cx + d$ 的對稱中心橫坐標算成 $-\\frac{b}{2a}$。」",
+          "correction": "三次展開項是 $a(x-h)^3 = ax^3 - 3ahx^2 + \\dots$，消去二次項的條件是 $-3ah = b$，故對稱中心橫坐標必須是 **$h = -\\frac{b}{3a}$**！"
+        },
+        {
+          "myth": "「所有三次函數圖形都長得像 S 型波浪，一定有波峰和波谷。」",
+          "correction": "錯！只有當 $a$ 與 $p$ **異號**（$ap < 0$）時才會有局部極大與極小值；若 $ap \\ge 0$，圖形將呈現單調遞增或單調遞減，沒有波峰與波谷。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：三次函數化標準式、對稱中心與局部近似",
+          "problem_md": "已知三次函數 $f(x) = x^3 - 6x^2 + 9x + 1$。\n(1) 將 $f(x)$ 化為 $(x - h)^3 + p(x - h) + k$ 的形式，並求其圖形對稱中心。\n(2) 求 $f(x)$ 在對稱中心附近的局部近似直線，並藉此估算 $f(2.001)$ 的近似值（準確至小數點後第三位）。",
+          "hint_md": "先用公式 $h = -\\frac{b}{3a}$ 算出 $h = 2$，再對 $2$ 做連續綜合除法即可一次求出 $p$ 與 $k$。",
+          "solution_md": "1. **計算對稱中心**：\n   由 $h = -\\frac{-6}{3 \\times 1} = 2$，利用綜合除法將 $f(x)$ 對 $(x - 2)$ 連續展開：\n   - 第 1 次除以 $(x - 2)$ 得商 $x^2 - 4x + 1$，餘數 $k = 3$（亦即 $f(2) = 8 - 24 + 18 + 1 = 3$）。\n   - 第 2 次除以 $(x - 2)$ 得商 $x - 2$，餘數 $p = -3$。\n   - 第 3 次除以 $(x - 2)$ 得商 $1$，餘數 $0$。\n   故標準式為 $f(x) = (x - 2)^3 - 3(x - 2) + 3$，**對稱中心為 $(2, 3)$**。\n2. **局部近似直線與估值**：\n   在 $x = 2$ 附近，$(x - 2)^3$ 極小可忽略，故局部近似直線為\n   $$y = -3(x - 2) + 3 = -3x + 9$$\n   代入 $x = 2.001$ 得 $f(2.001) \\approx -3(2.001 - 2) + 3 = 3 - 0.003 = 2.997$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "設多項式 $f(x) = 2x^3 - 5x^2 + ax + 6$ 能被 $x - 2$ 整除，則實數 $a$ 的值為何？",
+      "options": [
+        "(A) $-1$",
+        "(B) $-2$",
+        "(C) $1$",
+        "(D) $2$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "由因式定理，$f(x)$ 能被 $x - 2$ 整除表示 $f(2) = 0$。代入得 $2(2)^3 - 5(2)^2 + 2a + 6 = 16 - 20 + 2a + 6 = 2a + 2 = 0$，解得 $a = -1$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "設三次函數 $f(x) = 2x^3 + 12x^2 + 19x + 5$ 的圖形對稱中心為 $(h, k)$，求 $h + k$ 的值。",
+      "answer": "-3",
+      "explanation_md": "由三次函數對稱中心公式，$h = -\\frac{b}{3a} = -\\frac{12}{3 \\times 2} = -2$。再計算 $k = f(-2) = 2(-2)^3 + 12(-2)^2 + 19(-2) + 5 = -16 + 48 - 38 + 5 = -1$。因此 $h + k = -2 + (-1) = -3$。",
+      "answer_type": "fill_in",
+      "answer_display": "$-3$"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "已知多項式 $f(x)$ 除以 $x^2 - 3x + 2$ 的餘式為 $3x - 1$，除以 $x - 3$ 的餘式為 $10$，求 $f(x)$ 除以 $(x - 1)(x - 2)(x - 3)$ 的餘式。",
+      "answer": "x² + 1",
+      "explanation_md": "1. 注意 $x^2 - 3x + 2 = (x - 1)(x - 2)$，故由階梯假設法可設：\n   $$f(x) = (x - 1)(x - 2)(x - 3)Q(x) + a(x - 1)(x - 2) + (3x - 1)$$\n2. 因為 $f(x)$ 除以 $x - 3$ 餘 $10$，由餘式定理 $f(3) = 10$，代入 $x = 3$ 得：\n   $$f(3) = a(3 - 1)(3 - 2) + (3 \\times 3 - 1) = 2a + 8 = 10 \\implies a = 1$$\n3. 故所求餘式為 $(x - 1)(x - 2) + 3x - 1 = (x^2 - 3x + 2) + 3x - 1 = x^2 + 1$。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

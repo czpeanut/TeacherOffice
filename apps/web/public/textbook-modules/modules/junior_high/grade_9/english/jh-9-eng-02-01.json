@@ -1,0 +1,242 @@
+{
+  "id": "jh-9-eng-02-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "下",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "2",
+    "unit_title": "第六冊：進階時態與會考閱讀克漏字總整理",
+    "section_code": "2-1",
+    "section_title": "過去完成式與假設語氣入門",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "過去完成式",
+      "假設語氣",
+      "時態比較",
+      "克漏字",
+      "108課綱",
+      "會考進階"
+    ],
+    "estimated_minutes": 50
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：過去完成式 (had + p.p.) —— 過去的過去",
+      "highlight_box": {
+        "label": "核心公式與黃金準則",
+        "content_md": "**基本結構**：`S + had + p.p.`（否定：`hadn't + p.p.`；不分人稱單複數，一律用 `had`）\n- **使用鐵則**：比較過去發生的**兩個動作先後順序**時：\n  - **先發生（較早的過去）** $\\rightarrow$ **過去完成式 (`had + p.p.`)**\n  - **後發生（較晚的過去）** $\\rightarrow$ **過去簡單式 (`V-ed`)**"
+      },
+      "markdown_content": "如果說「現在完成式（`have/has + p.p.`）」是以**現在**為基準回看過去，那麼**過去完成式（Past Perfect: `had + p.p.`）** 就是以**過去某一個時間點**為基準，回頭看在它**之前**就已經發生或完成的事，俗稱「**過去的過去**」。\n\n### 一、過去完成式的三大常見使用情境\n1. **比較兩個過去動作的先後**：\n   - 例：*When I arrived at the station, the train **had already left**.*（我到達車站時，火車早就開走了。「開走」先發生、「到達」後發生。）\n2. **與 `by + 過去時間` 或 `by the time + 過去式子句` 連用**（「到……的時候為止，已經……」）：\n   - 例：*By the time Mom came home, I **had finished** all my homework.*（媽媽回家前，我已經寫完所有作業了。）\n   - 例：*By 2020, she **had learned** three foreign languages.*（到 2020 年為止，她已經學了三種外語。）\n3. **過去的持續狀態**：某狀態從更早以前開始，一直持續到過去某個時間點。\n   - 例：*They **had been** good friends for ten years before they moved to different cities.*\n\n> 💡 **補充提醒**：句中若已有明確表示先後的連接詞 **`before`** 或 **`after`** 時，有時兩個動作都用過去簡單式也不會造成誤會，但在文法填空與克漏字測驗中，**較早發生的動作仍以 `had + p.p.` 為最精準的標準答案**。",
+      "tables": [
+        {
+          "caption": "三大完成與過去相關時態總比較",
+          "headers": [
+            "時態名稱",
+            "動詞結構",
+            "時間基準點",
+            "典型時間關鍵字與例句"
+          ],
+          "rows": [
+            [
+              "過去簡單式",
+              "V-ed",
+              "單一過去時間點",
+              "yesterday, last week — *The train left at 8:00.*"
+            ],
+            [
+              "現在完成式",
+              "have / has + p.p.",
+              "**現在 (Now)**",
+              "since, for, already, yet — *The train has already left.*（對現在造成結果）"
+            ],
+            [
+              "過去完成式",
+              "had + p.p.",
+              "**過去某時間點 / 過去動作**",
+              "by the time + V-ed, when/before + V-ed — *The train had left before I arrived.*"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-past-perfect-timeline",
+          "kind": "svg",
+          "caption": "圖 2-1-1：過去完成式（先發生）與過去簡單式（後發生）時間軸對照",
+          "alt_text": "時間軸顯示較早的過去使用過去完成式 had + p.p.，較晚的過去參考點使用過去簡單式 V-ed，最右方為現在 Now",
+          "code": "<svg viewBox=\"0 0 640 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arrow-pastp\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#334155\"/>\n    </marker>\n    <marker id=\"arrow-seq\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L5,3 L0,6 Z\" fill=\"#6d28d9\"/>\n    </marker>\n  </defs>\n  <!-- Main Timeline -->\n  <line x1=\"35\" y1=\"130\" x2=\"605\" y2=\"130\" stroke=\"#334155\" stroke-width=\"2.5\" marker-end=\"url(#arrow-pastp)\"/>\n  <!-- Earlier Past (Past Perfect) -->\n  <text x=\"125\" y=\"26\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6d28d9\">① 先發生的動作</text>\n  <text x=\"125\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#5b21b6\">過去完成式 (had + p.p.)</text>\n  <line x1=\"125\" y1=\"53\" x2=\"125\" y2=\"120\" stroke=\"#7c3aed\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"125\" cy=\"130\" r=\"7\" fill=\"#7c3aed\"/>\n  <text x=\"125\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#5b21b6\">較早的過去</text>\n  <text x=\"125\" y=\"174\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">(The train had left.)</text>\n  <!-- Sequence Arrow -->\n  <line x1=\"140\" y1=\"95\" x2=\"314\" y2=\"95\" stroke=\"#6d28d9\" stroke-width=\"1.8\" marker-end=\"url(#arrow-seq)\"/>\n  <text x=\"227\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#6d28d9\">先發生 → 後發生</text>\n  <!-- Later Past (Past Simple) -->\n  <text x=\"330\" y=\"26\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#c2410c\">② 後發生的動作</text>\n  <text x=\"330\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#9a3412\">過去簡單式 (V-ed)</text>\n  <line x1=\"330\" y1=\"53\" x2=\"330\" y2=\"120\" stroke=\"#ea580c\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"330\" cy=\"130\" r=\"7\" fill=\"#ea580c\"/>\n  <text x=\"330\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#c2410c\">過去參考點</text>\n  <text x=\"330\" y=\"174\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">(I arrived at 8:10.)</text>\n  <!-- Now -->\n  <text x=\"515\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">說話的當下</text>\n  <line x1=\"515\" y1=\"53\" x2=\"515\" y2=\"120\" stroke=\"#1d4ed8\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"515\" cy=\"130\" r=\"7\" fill=\"#1d4ed8\"/>\n  <text x=\"515\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">現在 (Now)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要事情發生在很久以前（如十年前、古代），就可以直接單獨使用過去完成式 `had + p.p.`。",
+          "correction": "錯！即使發生在 100 年前，只要句中**沒有另一個較晚的過去時間作對照**，一律只能用**過去簡單式**（*World War II ended in 1945.*）。過去完成式必須有「過去的參考點」才能使用！"
+        },
+        {
+          "myth": "分不清 `before` 和 `after` 句型中哪邊要用 `had + p.p.`，死背「第一個子句用 `had + p.p.`」。",
+          "correction": "錯！不能背位置，要看**事件發生的時間先後**：\n- `After`（在……之後）：*After he **had eaten** dinner, he took a walk.*（先吃飯，後散步）\n- `Before`（在……之前）：*Before he took a walk, he **had eaten** dinner.*（吃飯依然先發生，故還是用 `had eaten`）"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：克漏字情境判斷過去動作先後",
+          "problem_md": "單選題：*When Emma got to the bakery, all the strawberry cakes ______, so she bought a chocolate one instead.*\n(A) have been sold out  (B) were selling out  (C) had been sold out  (D) would be sold out",
+          "hint_md": "先結合「過去完成式」與上一單元學過的「被動語態」：蛋糕在 Emma 到達 (`got`) **之前**就已經「被賣光」。",
+          "solution_md": "答案：**`(C)`**\n- 解析：Emma 到達麵包店（`got`）為過去時間參考點；蛋糕賣光是在她到達**之前**就已經發生的狀態，因此要用「過去完成式」；又蛋糕是被賣光，結合被動語態 `had been + p.p.`，故選 `(C) had been sold out`。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：until 與過去完成式的否定搭配",
+          "problem_md": "單選題：*Kevin told me that he ______ a real snowstorm before he visited Hokkaido last winter.*\n(A) has never seen  (B) had never seen  (C) never sees  (D) would never see",
+          "hint_md": "主要子句 `told` 與從屬子句 `visited` 皆為過去時態，表示在「去年冬天去北海道之前」的累積經驗。",
+          "solution_md": "答案：**`(B)`**\n- 解析：以去年冬天去北海道（`visited`，過去時間）為基準點，在此之前的經驗「從未見過暴風雪」屬於「過去的過去」，故選用過去完成式 `(B) had never seen`。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：假設語氣入門 —— 與現在事實相反的條件句與 wish 用法",
+      "highlight_box": {
+        "label": "核心公式（時態倒退一格）",
+        "content_md": "當我們假設「**與現在事實相反**」或「**目前不可能發生**」的情況時，英文會刻意把動詞時態**往後退一格**（用過去式型態表達非真實）：\n- **條件句公式**：`If + S + 過去式動詞 (be 動詞一律用 were), S + would / could / should / might + 原形動詞 (V)`\n- **願望句公式**：`S + wish + (that) + S + 過去式動詞 (were / V-ed)`（真希望……，但目前並非如此）"
+      },
+      "markdown_content": "在會考閱讀測驗與九年級進階文法中，區分「**真實條件句**」與「**非真實假設語氣**」是極為重要的閱讀素養能力，它能幫助讀者判斷說話者談的是「真的有可能發生的計畫」還是「純屬想像或遺憾」。\n\n### 一、真實條件句 vs. 與現在事實相反的假設語氣\n1. **真實條件句（有可能發生）**：\n   - 公式：`If + S + 現在簡單式, S + will / can / may + 原形 V`\n   - 例：*If it **is** sunny tomorrow, we **will go** on a picnic.*（明天是有可能放晴的。）\n2. **與現在事實相反的假設語氣（目前不可能）**：\n   - 公式：`If + S + 過去式 V (be 動詞用 were), S + would / could / might + 原形 V`\n   - 例：*If I **were** a bird, I **could fly** across the ocean.*（但我現在不是鳥，不可能飛過海洋。）\n   - 例：*If he **had** enough money now, he **would buy** that house.*（但他現在沒有足夠的錢。）\n   - 實用建議句型：*If I **were** you, I **would** apologize to her.*（如果我是你，我會向她道歉。）\n\n### 二、`wish` 表達「與現在事實相反的願望」\n`wish` 後方接名詞子句表示「但願／真希望（事實上做不到）」時，子句動詞一樣要**退一格使用過去式（`be` 動詞用 `were`）**或 `could + V`：\n- 例：*I wish I **were** taller.*（真希望我再高一點。— 事實上現在不夠高）\n- 例：*She wishes she **could speak** Japanese.*（她真希望自己會說日文。— 事實上目前不會）",
+      "tables": [
+        {
+          "caption": "真實條件句 vs. 與現在事實相反假設語氣對照表",
+          "headers": [
+            "比較項目",
+            "真實條件句（未來可能發生）",
+            "與現在事實相反（假設語氣）"
+          ],
+          "rows": [
+            [
+              "If 條件子句動詞",
+              "現在簡單式（V / V-s / am, is, are）",
+              "**過去式**（V-ed / **be 動詞一律用 were**）"
+            ],
+            [
+              "主要子句動詞",
+              "will / can / may + 原形 V",
+              "**would / could / should / might + 原形 V**"
+            ],
+            [
+              "語意內涵",
+              "條件成立就真的可能發生",
+              "與目前現實相反，純屬假想"
+            ],
+            [
+              "經典例句",
+              "If I **have** time tonight, I **will help** you.",
+              "If I **had** time now, I **would help** you."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-conditional-flow",
+          "kind": "mermaid",
+          "caption": "圖 2-1-2：If 條件句真實與假設語氣快速判別樹",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  IF[看到 If 條件句] --> REAL{情境是否為現在/未來可能發生?}\n  REAL -->|是 真實條件| R1[If 子句: 現在簡單式]\n  R1 --> R2[主句: will <br/>/ can + V 或祈使句]\n  REAL -->|否 與現在事實相反| U1[If 子句:<br/> 過去式 / be 動詞用 were]\n  U1 --> U2[主句: would <br/>/ could / might + V]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到句中有 `now` 或 `today`，就用現在式，例如 *If I **am** you, I would take the job.*",
+          "correction": "錯！「我是你」這件事在現實中**永遠不可能發生**（與現在事實相反），假設語氣的條件子句中 `be` 動詞在正式及會考標準文法中一律使用 **`were`**（`If I were you...`）。"
+        },
+        {
+          "myth": "把 `would` 或 `could` 放進 `If` 子句裡面，例如 *If I **would have** a car, I would drive to work.*",
+          "correction": "錯！`would / could` 等過去式情態助動詞只能放在**主要子句**，表達條件的 `If` 子句內只需用一般過去式即可：*If I **had** a car, I **would drive** to work.*"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：真實條件句與假設語氣對比判斷",
+          "problem_md": "單選題：*If I ______ a million dollars right now, I ______ a big animal shelter for stray dogs. Sadly, I only have five hundred dollars in my bank account.*\n(A) have; will build  (B) had; would build  (C) had; built  (D) would have; built",
+          "hint_md": "後句 `Sadly, I only have five hundred dollars...` 明確點出這與「現在事實相反」！",
+          "solution_md": "答案：**`(B)`**\n- 解析：由 `Sadly, I only have...` 可知說話者現在並沒有一百萬，屬於「與現在事實相反」的假設語氣。`If` 子句用過去式 `had`，主要子句用 `would + 原形動詞 build`，故選 `(B)`。"
+        },
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：`wish` 表達與現在事實相反的遺憾",
+          "problem_md": "單選題：*It's raining heavily outside, and we forgot our umbrellas. I really wish it ______ sunny right now.*\n(A) is  (B) was being  (C) were  (D) will be",
+          "hint_md": "外面正在下大雨，卻希望「現在是晴天」，明顯與現在事實相反。",
+          "solution_md": "答案：**`(C)`**\n- 解析：`wish` 後接與現在事實相反的願望時，子句動詞須往後退一格，且 `be` 動詞使用 `were`，故選 `(C)`。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "By the time the firefighters arrived at the building, the fire ______ out by the neighbors.",
+      "options": [
+        "(A) has been put",
+        "(B) was putting",
+        "(C) had been put",
+        "(D) would be put"
+      ],
+      "answer": "(C)",
+      "explanation_md": "`By the time + 過去式 (arrived)` 表示「在消防員到達時（過去時間點）之前」，火就已經先被鄰居撲滅了。先發生的過去動作須用過去完成式，加上被動語態 `had been + p.p.`，故選 `(C)`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "If I ______ taller, I could reach the top shelf without using a chair.",
+      "options": [
+        "(A) am",
+        "(B) will be",
+        "(C) would be",
+        "(D) were"
+      ],
+      "answer": "(D)",
+      "explanation_md": "由主要子句 `could reach` 可知這是與現在事實相反的假設語氣（事實上現在不夠高），`If` 子句中的 `be` 動詞在假設語氣中一律使用 `were`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "Jason looked very tired at the meeting because he ______ on the report for twelve hours before it started.",
+      "options": [
+        "(A) had worked",
+        "(B) has worked",
+        "(C) works",
+        "(D) is working"
+      ],
+      "answer": "(A)",
+      "explanation_md": "開會時看起來很累（`looked`）與會議開始（`started`）皆為過去時態；在會議開始**之前**已經持續做報告長達十二小時，屬於「持續到過去某時點的過去完成式」，故選 `(A) had worked`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "In the story, the prince says to the frog, \"I wish I ______ understand your language, but I don't.\"",
+      "options": [
+        "(A) can",
+        "(B) could",
+        "(C) will",
+        "(D) have"
+      ],
+      "answer": "(B)",
+      "explanation_md": "後方 `but I don't` 明確點出王子現在其實聽不懂青蛙的語言，屬於與現在事實相反的願望，故 `wish` 子句中的情態助動詞須往後退一格，由 `can` 改為 `could`。",
+      "answer_type": "single_choice"
+    }
+  ],
+  "extensions": []
+}

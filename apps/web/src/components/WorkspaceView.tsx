@@ -14,12 +14,16 @@ import {
   buildConceptHandoutContent,
   CURRICULUM_CONCEPTS,
   extractPlainText,
+  fetchTextbookIndex,
+  fetchTextbookModule,
   generateSlidesFromChapter,
   importWordFileToChapterDoc,
+  modularTextbookToChapterContent,
   PROJECT_TEMPLATES,
   QuestionBankStore,
   SUBJECT_PACK_SNIPPETS,
   type SchoolStage,
+  type TextbookIndex,
 } from '@lectern/packs';
 import { Badge, Button, Card } from '@lectern/ui';
 import {
@@ -75,6 +79,16 @@ export function WorkspaceView({
   const [conceptStage, setConceptStage] = useState<'all' | SchoolStage>('all');
   const [conceptSubject, setConceptSubject] = useState<string>('all');
   const [selectedConceptId, setSelectedConceptId] = useState('');
+  const [textbookIndex, setTextbookIndex] = useState<TextbookIndex | null>(null);
+  const [loadingModule, setLoadingModule] = useState(false);
+
+  useEffect(() => {
+    fetchTextbookIndex()
+      .then((idx) => setTextbookIndex(idx))
+      .catch(() => {
+        // Fallback to built-in CURRICULUM_CONCEPTS if offline/unavailable
+      });
+  }, []);
 
   // Question Bank store (for saving blocks from editor)
   const bankStore = useMemo(() => new QuestionBankStore(), []);
@@ -387,6 +401,77 @@ export function WorkspaceView({
     }
   };
 
+  const modularItems = useMemo(() => {
+    if (!textbookIndex) return [];
+    const mapSubjectGroup = (sub: string) => {
+      if (sub === 'chinese' || sub === 'english' || sub === 'math') return sub;
+      if (
+        sub === 'science' ||
+        sub === 'biology' ||
+        sub === 'physics' ||
+        sub === 'chemistry' ||
+        sub === 'earth_science'
+      ) {
+        return 'science';
+      }
+      return 'social';
+    };
+
+    const items: Array<{
+      id: string;
+      stage: SchoolStage;
+      gradeLabel: string;
+      subjectGroup: string;
+      subjectName: string;
+      label: string;
+      modulePath: string;
+    }> = [];
+
+    for (const g of textbookIndex.grades) {
+      const stage: SchoolStage = g.stage === 'junior_high' ? 'junior' : 'senior';
+      const gradeLabel = `國${g.grade === 7 ? '七' : g.grade === 8 ? '八' : g.grade === 9 ? '九' : g.grade === 10 ? '高一' : g.grade === 11 ? '高二' : '高三'}`.replace(
+        /^國高/,
+        '高',
+      );
+      for (const sub of g.subjects) {
+        const subjectGroup = mapSubjectGroup(sub.subject);
+        for (const u of sub.units) {
+          for (const sec of u.sections) {
+            items.push({
+              id: sec.id,
+              stage,
+              gradeLabel,
+              subjectGroup,
+              subjectName: sub.subject_name,
+              label: `【${gradeLabel}・${sub.subject_name}】${sec.section_code} ${sec.section_title}`,
+              modulePath: sec.module_path,
+            });
+          }
+        }
+      }
+    }
+    for (const ext of textbookIndex.extensions ?? []) {
+      items.push({
+        id: ext.id,
+        stage: 'senior',
+        gradeLabel: '課外補充',
+        subjectGroup: 'math',
+        subjectName: '補充教材',
+        label: `【課外補充】${ext.title || ext.id}`,
+        modulePath: ext.module_path,
+      });
+    }
+    return items;
+  }, [textbookIndex]);
+
+  const filteredModularItems = useMemo(() => {
+    return modularItems.filter((item) => {
+      if (conceptStage !== 'all' && item.stage !== conceptStage) return false;
+      if (conceptSubject !== 'all' && item.subjectGroup !== conceptSubject) return false;
+      return true;
+    });
+  }, [modularItems, conceptStage, conceptSubject]);
+
   const filteredConcepts = useMemo(() => {
     return CURRICULUM_CONCEPTS.filter((c) => {
       if (conceptStage !== 'all' && c.stage !== conceptStage) return false;
@@ -400,8 +485,36 @@ export function WorkspaceView({
     mode: 'replace' | 'insert' = 'replace',
   ) => {
     setSelectedConceptId(conceptId);
+    if (!chapter) return;
+
+    const modItem = modularItems.find((m) => m.id === conceptId);
+    if (modItem) {
+      setLoadingModule(true);
+      try {
+        const mod = await fetchTextbookModule(modItem.modulePath);
+        const nextContent = modularTextbookToChapterContent(mod);
+        if (mode === 'insert' && editorRef.current) {
+          editorRef.current.chain().focus().insertContent(nextContent).run();
+          return;
+        }
+        const nextChapter: ChapterDoc = {
+          ...chapter,
+          title: `${modItem.gradeLabel}｜${mod.meta.section_title}`,
+          content: nextContent,
+        };
+        await storage.saveChapter(project.id, nextChapter);
+        setChapter(nextChapter);
+        if (editorRef.current) {
+          editorRef.current.commands.setContent({ type: 'doc', content: nextContent }, false);
+        }
+        return;
+      } finally {
+        setLoadingModule(false);
+      }
+    }
+
     const concept = CURRICULUM_CONCEPTS.find((c) => c.id === conceptId);
-    if (!concept || !chapter) return;
+    if (!concept) return;
     const nextContent = buildConceptHandoutContent(concept);
     if (mode === 'insert' && editorRef.current) {
       editorRef.current.chain().focus().insertContent(nextContent).run();
@@ -558,21 +671,32 @@ export function WorkspaceView({
         </div>
         <select
           value={selectedConceptId}
+          disabled={loadingModule}
           onChange={(e) => {
             if (e.target.value) {
               handleSelectConcept(e.target.value, 'replace');
             }
           }}
-          className="h-9 w-full rounded-md border border-slate-300 bg-white px-2.5 text-sm text-slate-800"
+          className="h-9 w-full rounded-md border border-slate-300 bg-white px-2.5 text-sm text-slate-800 disabled:opacity-60"
         >
           <option value="" disabled>
-            選擇章節觀念（自動生成基礎講義）…
+            {loadingModule
+              ? '載入模組講義中…'
+              : modularItems.length > 0
+                ? `選擇單元模組（共 ${filteredModularItems.length} 單元）…`
+                : '選擇章節觀念（自動生成基礎講義）…'}
           </option>
-          {filteredConcepts.map((c) => (
-            <option key={c.id} value={c.id}>
-              【{c.gradeLabel}・{c.subjectLabel}】{c.chapter} — {c.conceptTitle}
-            </option>
-          ))}
+          {modularItems.length > 0
+            ? filteredModularItems.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.label}
+                </option>
+              ))
+            : filteredConcepts.map((c) => (
+                <option key={c.id} value={c.id}>
+                  【{c.gradeLabel}・{c.subjectLabel}】{c.chapter} — {c.conceptTitle}
+                </option>
+              ))}
         </select>
         {selectedConceptId && (
           <button

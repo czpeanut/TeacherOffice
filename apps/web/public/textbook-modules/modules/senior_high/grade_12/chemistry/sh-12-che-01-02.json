@@ -1,0 +1,397 @@
+{
+  "id": "sh-12-che-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "選修上",
+    "subject": "chemistry",
+    "subject_name": "化學",
+    "unit_code": "1",
+    "unit_title": "選修化學 III–V：電化學、有機與材料化學",
+    "section_code": "1-2",
+    "section_title": "有機化合物官能基、異構物與聚合物",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "官能基",
+      "有機化合物鑑別",
+      "異構物",
+      "立體異構",
+      "聚合物",
+      "生物分子",
+      "選修化學",
+      "108課綱"
+    ],
+    "estimated_minutes": 60
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：有機化合物官能基、物性比較與化學鑑別",
+      "highlight_box": {
+        "label": "核心口訣與沸點規律",
+        "content_md": "1. **同碳數（或相近分子量）化合物沸點排序**：\n$$\\text{羧酸} > \\text{醇} > \\text{醛 / 酮 / 酯} > \\text{醚} > \\text{烷}$$\n   （**羧酸**可形成雙聚體分子間氫鍵，沸點最高；**醇**有分子間氫鍵；**醛酮酯醚**無 $\\text{O}-\\text{H}$ 鍵，僅有偶極作用力）。\n2. **官能基四大鑑別金鑰**：\n   - **酚類（$\\text{Ar}-\\text{OH}$）**：遇 $\\text{FeCl}_3(aq)$ 呈**紫色**錯合物。\n   - **羧酸（$-\\text{COOH}$）**：遇 $\\text{NaHCO}_3(aq)$ 冒出 **$\\text{CO}_2$ 氣泡**（酚與醇酸性太弱不反應）。\n   - **醛類（$-\\text{CHO}$）**：與**多侖試劑**產生**銀鏡**，與**斐林試劑**共熱產生**磚紅色 $\\text{Cu}_2\\text{O}$ 沉澱**（酮類不反應）。\n   - **不飽和烴（$\\text{C}=\\text{C}$、$\\text{C}\\equiv\\text{C}$）**：使 $\\text{Br}_2/\\text{CCl}_4$ 紅棕色褪去，並使稀冷 $\\text{KMnO}_4(aq)$ 紫紅色褪去產生棕黑沉澱。"
+      },
+      "markdown_content": "**官能基（Functional group）**是決定有機化合物化學性質與反應類型的原子或原子團。依骨架與雜原子差異，高中核心有機化合物可分為烴類、鹵烷及含氧／含氮衍生物。\n\n### 1. IUPAC 系統命名法四大步驟\n1. **選主鏈**：找出含**最高優先權官能基**且最長（或含最多重鍵）的碳鏈作為母體。\n2. **編碳號**：使主官能基獲得**最小編號**（優先順序：$-\\text{COOH} > -\\text{CHO} > -\\text{C}=\\text{O} > -\\text{OH} > \\text{雙鍵/參鍵} > \\text{烷基/鹵素}$）。\n3. **標位置與字首**：依英文字母順序列出取代基，相同基團以「二（di-）、三（tri-）」合併。\n4. **注意酯與醯胺命名**：酯（$\\text{R}-\\text{COOR}'$）讀作「**某酸某酯**」（如 $\\text{CH}_3\\text{COOC}_2\\text{H}_5$ 為乙酸乙酯）；取代醯胺的氮上烷基標記為 **$N$-烷基**。\n\n### 2. 常見含氧、含氮官能基的重要反應\n- **醇的氧化**：一級醇（$\\text{RCH}_2\\text{OH}$）經溫和氧化（如 $\\text{PCC}$）得**醛**，強氧化（如 $\\text{KMnO}_4$ 或 $\\text{K}_2\\text{Cr}_2\\text{O}_7/\\text{H}^+$）得**羧酸**；二級醇（$\\text{R}_2\\text{CHOH}$）氧化得**酮**；三級醇（$\\text{R}_3\\text{COH}$）因 $\\alpha$-碳上無氫，**常溫不易被氧化**。\n- **酯化反應**：羧酸與醇在**濃硫酸催化加熱**下進行可逆縮合反應（$\\text{RCOOH} + \\text{R}'\\text{OH} \\rightleftharpoons \\text{RCOOR}' + \\text{H}_2\\text{O}$），斷鍵規律為**「酸脫羥基（$-\\text{OH}$）、醇脫氫（$-\\text{H}$）」**。\n- **酸鹼性比較**：羧酸（$pK_a \\approx 4\\text{–}5$）$>$ 碳酸（$pK_{a1} \\approx 6.4$）$>$ 酚（$pK_a \\approx 10$）$>$ 水 $>$ 醇（$pK_a \\approx 16$）；胺類因氮上有孤電子對而呈**弱鹼性**（可溶於稀鹽酸成鹽）。",
+      "tables": [
+        {
+          "caption": "高中核心有機官能基結構、通式與鑑別反應總整理表",
+          "headers": [
+            "類別",
+            "官能基結構",
+            "代表實例",
+            "特徵鑑別方法與現象"
+          ],
+          "rows": [
+            [
+              "烯類 / 炔類",
+              "$\\text{C}=\\text{C}$ / $\\text{C}\\equiv\\text{C}$",
+              "乙烯、乙炔",
+              "使 $\\text{Br}_2/\\text{CCl}_4$ 褪色；末端炔（$-\\text{C}\\equiv\\text{CH}$）與氨性 $\\text{Ag}^+$ 生成白色炔化銀沉澱"
+            ],
+            [
+              "醇類",
+              "$-\\text{OH}$（接飽和碳）",
+              "乙醇 $\\text{C}_2\\text{H}_5\\text{OH}$",
+              "與金屬 $\\text{Na}$ 產生 $\\text{H}_2$；$1^\\circ$、$2^\\circ$ 醇可使酸性橘紅 $\\text{Cr}_2\\text{O}_7^{2-}$ 變綠"
+            ],
+            [
+              "酚類",
+              "$\\text{Ar}-\\text{OH}$",
+              "苯酚（石炭酸）",
+              "可溶於 $\\text{NaOH}(aq)$ 但不溶於 $\\text{NaHCO}_3(aq)$；遇 $\\text{FeCl}_3(aq)$ 顯**紫色**"
+            ],
+            [
+              "醚類",
+              "$-\\text{O}-$",
+              "乙醚 $\\text{C}_2\\text{H}_5\\text{OC}_2\\text{H}_5$",
+              "化學性質安定，與金屬 $\\text{Na}$ **不反應**，無分子間氫鍵"
+            ],
+            [
+              "醛類",
+              "$-\\text{CHO}$",
+              "乙醛 $\\text{CH}_3\\text{CHO}$",
+              "具還原性：與**多侖試劑**產生銀鏡，與**斐林試劑**產生磚紅色沉澱"
+            ],
+            [
+              "酮類",
+              "$-\\text{CO}-$",
+              "丙酮 $\\text{CH}_3\\text{COCH}_3$",
+              "不具還原性，對多侖與斐林試劑皆**無反應**；甲基酮可發生**碘仿反應**（黃色 $\\text{CHI}_3\\downarrow$）"
+            ],
+            [
+              "羧酸",
+              "$-\\text{COOH}$",
+              "乙酸 $\\text{CH}_3\\text{COOH}$",
+              "使石蕊呈紅色；與 $\\text{NaHCO}_3(aq)$ 反應冒出 **$\\text{CO}_2$ 氣泡**"
+            ],
+            [
+              "酯類",
+              "$-\\text{COOR}$",
+              "乙酸乙酯",
+              "多具果香味、難溶於水；酸性水解為酸與醇，鹼性**皂化**為羧酸鹽與醇"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-functional-group-id-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-2-1：未知含氧有機化合物（醇、酚、醚、醛、酮、羧酸）系統鑑別流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 18, 'rankSpacing': 34, 'padding': 10}}}%%\nflowchart TD\n  S[待測液] --> T1[加入 NaHCO₃ 水溶液]\n  T1 -->|產生 CO₂ 氣泡| A[羧酸 -COOH]\n  T1 -->|無氣泡| T2[加入 FeCl₃ 水溶液]\n  T2 -->|呈紫色| B[酚類 Ar-OH]\n  T2 -->|無變色| T3[加入多侖或斐林試劑]\n  T3 -->|產生銀鏡或磚紅沉澱| C[醛類 -CHO]\n  T3 -->|無反應| T4[加入金屬鈉 Na]\n  T4 -->|冒出 H₂ 氣泡| D[醇類 R-OH]\n  T4 -->|無氣泡| E[醚類或酮類]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "苯酚（$\\text{C}_6\\text{H}_5\\text{OH}$）又稱為石炭酸，所以它能像乙酸一樣與小蘇打（$\\text{NaHCO}_3$）反應產生二氧化碳。",
+          "correction": "錯！苯酚的酸性雖比醇強，但仍**弱於碳酸**（$K_a \\approx 10^{-10} < K_{a1}(\\text{H}_2\\text{CO}_3)$），因此苯酚能溶於強鹼 $\\text{NaOH}(aq)$，卻**不能與 $\\text{NaHCO}_3(aq)$ 反應**。利用此性質可區分羧酸與酚類。"
+        },
+        {
+          "myth": "甲酸（$\\text{HCOOH}$）和果糖（酮糖）都不屬於醛類，所以都不能與多侖試劑發生銀鏡反應。",
+          "correction": "錯！甲酸分子左側結構含有醛基片段（$\\text{H}-\\text{C}(=\\text{O})-\\text{OH}$），因此**甲酸與甲酸酯**皆能使多侖試劑與斐林試劑呈正反應；而**果糖**雖為 $\\alpha$-羥基酮，但在多侖或斐林試劑的**鹼性**環境中可互變異構化轉為葡萄糖與甘露糖，故果糖亦為**還原糖**。"
+        },
+        {
+          "myth": "因為甲酸乙酯與乙酸都有 $-\\text{COO}-$ 相關結構，兩者都具有分子間氫鍵，因此沸點相近。",
+          "correction": "錯！乙酸含有 $-\\text{O}-\\text{H}$ 鍵，分子間可形成強氫鍵（沸點 $118{}^\\circ\\text{C}$）；但酯類（如甲酸乙酯）分子中**沒有接在 $\\text{O}$ 或 $\\text{N}$ 上的氫**，純酯分子間**無法形成氫鍵**，沸點遠低於同碳數羧酸（甲酸甲酯僅 $32{}^\\circ\\text{C}$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：四種同分子量附近含氧化合物的化學鑑別與沸點排序",
+          "problem_md": "現有甲、乙、丙、丁四瓶未標示的液態有機物，分別為：**正丁醇**、**丁醛**、**乙酸乙酯**、**丁酸**（其中前三者分子量相近）。\n(1) 請依序排出**正丁醇**、**丁醛**、**丁酸**、**正戊烷**（分子量約 $72$–$74$）四者常壓沸點由高到低的順序。\n(2) 若僅用 $\\text{NaHCO}_3(aq)$、多侖試劑與金屬鈉三種試劑，如何依序區分這四瓶樣品？",
+          "hint_md": "先比較分子間作用力（雙聚體氫鍵 $>$ 一般氫鍵 $>$ 偶極力 $>$ 凡得瓦力）；再依酸性與還原性逐一篩選。",
+          "solution_md": "1. **沸點由高到低排序**：\n   - 丁酸（含羧基形成穩定雙聚體氫鍵）$>$ 正丁醇（含羥基形成分子間氫鍵）$>$ 丁醛（具極性羰基偶極作用力）$>$ 正戊烷（非極性分子僅具微弱分散力）。\n   - 故順序為：**丁酸 $>$ 正丁醇 $>$ 丁醛 $>$ 正戊烷**。\n2. **化學鑑別步驟**：\n   - **步驟一**：各取少量加入 $\\text{NaHCO}_3(aq)$，有 $\\text{CO}_2$ 氣泡產生者為**丁酸**。\n   - **步驟二**：剩餘三者各取少量加入**多侖試劑**微熱，管壁出現光亮銀鏡者為**丁醛**。\n   - **步驟三**：剩餘二者的乾燥樣品加入一小塊**金屬鈉**，產生 $\\text{H}_2$ 氣泡者為**正丁醇**，完全無反應者為**乙酸乙酯**。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：柳酸（水楊酸）與阿斯匹靈的官能基反應分析",
+          "problem_md": "柳酸（$2$-羥基苯甲酸）分子同時具有苯環、$-\\text{COOH}$ 與酚基（$-\\text{OH}$）。將柳酸與乙酐反應可製得常見解熱鎮痛劑**阿斯匹靈（乙醯柳酸）**。\n(1) 請寫出柳酸與足量 $\\text{NaHCO}_3(aq)$ 及足量 $\\text{NaOH}(aq)$ 完全反應時，每莫耳柳酸分別消耗幾莫耳鹼？\n(2) 如何利用簡單的試管檢驗確認柳酸是否已完全反應生成阿斯匹靈？",
+          "solution_md": "1. **消耗鹼的莫耳數分析**：\n   - 與 $\\text{NaHCO}_3(aq)$ 反應時，僅**羧基（$-\\text{COOH}$）**能反應（酚基酸性弱於碳酸不反應），故每莫耳柳酸消耗 **$1\\ \\text{mol}\\ \\text{NaHCO}_3$**。\n   - 與 $\\text{NaOH}(aq)$ 反應時，**羧基（$-\\text{COOH}$）**與**酚基（$-\\text{OH}$）**皆可中和成鈉鹽，故每莫耳柳酸共消耗 **$2\\ \\text{mol}\\ \\text{NaOH}$**。\n2. **純度／反應完全度檢驗**：\n   - 柳酸轉變為阿斯匹靈時，原本的酚基（$-\\text{OH}$）已被乙醯化轉為酯基（$-\\text{OCOCH}_3$）。\n   - 取產物加入幾滴 **$\\text{FeCl}_3(aq)$**，若溶液**不呈現紫色**，表示已無未反應的柳酸殘留。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：不飽和度計算與有機化合物的異構物",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "1. **不飽和度（IHD / 氫不足指數）公式**（對於分子式 $\\text{C}_c\\text{H}_h\\text{O}_o\\text{N}_n\\text{X}_x$）：\n$$\\text{IHD} = c + 1 - \\frac{h + x - n}{2}$$\n   - 每個**雙鍵（含 $\\text{C}=\\text{O}$）**或**環**貢獻 $\\text{IHD} = 1$；每個**參鍵**貢獻 $\\text{IHD} = 2$；一個**苯環**貢獻 $\\text{IHD} = 4$。\n   - 氧（$\\text{O}$）與硫（$\\text{S}$）不影響計算；鹵素（$\\text{X}$）視同氫（$+1$ 價）。\n2. **立體異構兩大判準**：\n   - **順反異構（幾何異構）**：雙鍵（或環）的**兩個相異位置碳**上，各自連接的兩個基團必須互不相同（即 $a \\neq b$ 且 $c \\neq d$）。\n   - **鏡像異構（光學異構）**：分子需具**手性（對掌性）**，最常見條件為含有**連接四個不同原子或基團的 $sp^3$ 碳（手性碳 $C^*$）**且分子無對稱面。"
+      },
+      "markdown_content": "**異構物（Isomers）**是指具有**相同分子式**但原子排列方式或空間組態不同的化合物，主要分為**構造異構物**與**立體異構物**兩大類。\n\n### 1. 構造異構物（Constitutional / Structural Isomers）\n原子之間的**鍵結順序（連接方式）**不同，物理與化學性質皆可能差異極大：\n- **碳鏈異構**：碳骨架支鏈結構不同（例如 $\\text{C}_4\\text{H}_{10}$ 有正丁烷、異丁烷 2 種；$\\text{C}_5\\text{H}_{12}$ 有正戊烷、異戊烷、新戊烷 3 種）。\n- **位置異構**：相同官能基或取代基接在碳鏈上的位置不同（例如 $1$-丙醇與 $2$-丙醇；苯環上的鄰、間、對二甲苯）。\n- **官能基異構**：分子式相同但官能基類別完全不同（例如乙醇 $\\text{CH}_3\\text{CH}_2\\text{OH}$ 與甲醚 $\\text{CH}_3\\text{OCH}_3$；丙醛與丙酮；乙酸與甲酸甲酯）。\n\n### 2. 立體異構物（Stereoisomers）\n原子鍵結順序完全相同，但**空間三維排列方式不同**：\n- **順反（幾何）異構物**：\n  - 由於 $\\pi$ 鍵或環狀結構限制了 $\\text{C}-\\text{C}$ 單鍵自由旋轉所產生。相同或較大優先基團在雙鍵同側稱為**順式（*cis*-）**，在異側稱為**反式（*trans*-）**。\n  - 物性比較：順式結構常具較大分子偶極矩，分子間作用力較強而**沸點較高**；反式分子形狀較對稱且易緊密堆積於晶格中，通常**熔點較高**。\n- **鏡像（光學）異構物（Enantiomers）**：\n  - 若一對立體異構物互為**實物與鏡像且無法重疊**，則稱之為鏡像異構物（如同人的左手與右手）。\n  - 單一純鏡像異構物可使偏振光平面旋轉，具有**旋光性**（右旋 $+$ 與左旋 $-$ 旋光度大小相同、方向相反），等莫耳混合時稱為**外消旋混合物（無旋光性）**；在非手性環境下，兩者熔沸點、溶解度完全相同，但在生物體內（酵素受體具手性）常展現截然不同的藥理活性。",
+      "tables": [
+        {
+          "caption": "有機化合物異構物分類與典型分子式實例比較表",
+          "headers": [
+            "異構類型",
+            "核心差異",
+            "物理與化學性質差異",
+            "典型實例"
+          ],
+          "rows": [
+            [
+              "碳鏈異構",
+              "主鏈長短或支鏈數不同",
+              "直鏈接觸面積大、沸點較高；支鏈多則沸點低",
+              "正丁烷 vs. 異丁烷（$\\text{C}_4\\text{H}_{10}$）"
+            ],
+            [
+              "位置異構",
+              "官能基或雙鍵位置不同",
+              "物性微異，化學性質大致相似（醇級數不同除外）",
+              "$1$-丁烯 vs. $2$-丁烯；鄰/間/對二氯苯"
+            ],
+            [
+              "官能基異構",
+              "官能基種類不同",
+              "物理與化學性質**差異極大**",
+              "乙醇（沸點 $78{}^\\circ\\text{C}$）vs. 甲醚（沸點 $-24{}^\\circ\\text{C}$）"
+            ],
+            [
+              "順反異構",
+              "受限雙鍵或環的空間排列不同",
+              "順式沸點常較高；反式對稱性佳、熔點常較高",
+              "順-$2$-丁烯 vs. 反-$2$-丁烯"
+            ],
+            [
+              "鏡像異構",
+              "對掌中心立體組態互為鏡像",
+              "熔沸點、密度相同；**旋光方向相反**，生理活性不同",
+              "D-乳酸 vs. L-乳酸（含 1 個手性碳）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-stereoisomers",
+          "kind": "svg",
+          "caption": "圖 1-2-2：立體異構物比較示意圖（左：順/反-2-丁烯幾何異構；右：乳酸對掌中心之鏡像異構）",
+          "alt_text": "左側呈現順-2-丁烯與反-2-丁烯雙鍵兩側甲基位置差異；右側呈現乳酸中心碳連接四個不同基團且左右互為不可重疊鏡像",
+          "code": "<svg viewBox=\"0 0 580 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left Panel: Cis / Trans -->\n  <rect x=\"10\" y=\"10\" width=\"270\" height=\"215\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"46\" y=\"32\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">(一) 順反異構：雙鍵受限旋轉</text>\n  <!-- Cis-2-butene -->\n  <text x=\"18\" y=\"62\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">順-2-丁烯</text>\n  <line x1=\"125\" y1=\"86\" x2=\"175\" y2=\"86\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <line x1=\"125\" y1=\"92\" x2=\"175\" y2=\"92\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <text x=\"112\" y=\"93\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">C</text>\n  <text x=\"178\" y=\"93\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">C</text>\n  <line x1=\"112\" y1=\"80\" x2=\"92\" y2=\"62\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <line x1=\"190\" y1=\"80\" x2=\"210\" y2=\"62\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <text x=\"68\" y=\"58\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">CH₃</text>\n  <text x=\"212\" y=\"58\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">CH₃</text>\n  <line x1=\"112\" y1=\"98\" x2=\"92\" y2=\"116\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <line x1=\"190\" y1=\"98\" x2=\"210\" y2=\"116\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <text x=\"80\" y=\"126\" font-size=\"11\" fill=\"#334155\">H</text>\n  <text x=\"212\" y=\"126\" font-size=\"11\" fill=\"#334155\">H</text>\n  <!-- Trans-2-butene -->\n  <text x=\"18\" y=\"166\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">反-2-丁烯</text>\n  <line x1=\"125\" y1=\"174\" x2=\"175\" y2=\"174\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <line x1=\"125\" y1=\"180\" x2=\"175\" y2=\"180\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <text x=\"112\" y=\"181\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">C</text>\n  <text x=\"178\" y=\"181\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">C</text>\n  <line x1=\"112\" y1=\"168\" x2=\"92\" y2=\"150\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <line x1=\"190\" y1=\"168\" x2=\"210\" y2=\"150\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <text x=\"68\" y=\"146\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">CH₃</text>\n  <text x=\"212\" y=\"146\" font-size=\"11\" fill=\"#334155\">H</text>\n  <line x1=\"112\" y1=\"186\" x2=\"92\" y2=\"204\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <line x1=\"190\" y1=\"186\" x2=\"210\" y2=\"204\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <text x=\"80\" y=\"214\" font-size=\"11\" fill=\"#334155\">H</text>\n  <text x=\"212\" y=\"214\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">CH₃</text>\n\n  <!-- Right Panel: Enantiomers -->\n  <rect x=\"295\" y=\"10\" width=\"275\" height=\"215\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"336\" y=\"32\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">(二) 鏡像異構：4 個不同基團</text>\n  <!-- Mirror plane -->\n  <line x1=\"432\" y1=\"48\" x2=\"432\" y2=\"200\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <text x=\"418\" y=\"214\" font-size=\"11\" font-weight=\"bold\" fill=\"#0284c7\">鏡面</text>\n  <!-- Left Enantiomer -->\n  <text x=\"354\" y=\"132\" font-size=\"13\" font-weight=\"bold\" fill=\"#7e22ce\">C*</text>\n  <line x1=\"360\" y1=\"116\" x2=\"360\" y2=\"78\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <text x=\"342\" y=\"72\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">COOH</text>\n  <line x1=\"350\" y1=\"136\" x2=\"322\" y2=\"162\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <text x=\"304\" y=\"175\" font-size=\"11\" fill=\"#334155\">H</text>\n  <line x1=\"370\" y1=\"136\" x2=\"396\" y2=\"162\" stroke=\"#334155\" stroke-width=\"3.2\"/>\n  <text x=\"392\" y=\"176\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">OH</text>\n  <line x1=\"360\" y1=\"138\" x2=\"360\" y2=\"182\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-dasharray=\"3,2\"/>\n  <text x=\"348\" y=\"196\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">CH₃</text>\n  <!-- Right Enantiomer -->\n  <text x=\"498\" y=\"132\" font-size=\"13\" font-weight=\"bold\" fill=\"#7e22ce\">C*</text>\n  <line x1=\"504\" y1=\"116\" x2=\"504\" y2=\"78\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <text x=\"486\" y=\"72\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">COOH</text>\n  <line x1=\"514\" y1=\"136\" x2=\"542\" y2=\"162\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <text x=\"544\" y=\"175\" font-size=\"11\" fill=\"#334155\">H</text>\n  <line x1=\"494\" y1=\"136\" x2=\"468\" y2=\"162\" stroke=\"#334155\" stroke-width=\"3.2\"/>\n  <text x=\"452\" y=\"176\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">OH</text>\n  <line x1=\"504\" y1=\"138\" x2=\"504\" y2=\"182\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-dasharray=\"3,2\"/>\n  <text x=\"492\" y=\"196\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">CH₃</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要分子中含有碳碳雙鍵（$\\text{C}=\\text{C}$），就一定存在順反幾何異構物。",
+          "correction": "錯！像乙烯（$\\text{CH}_2=\\text{CH}_2$）、丙烯（$\\text{CH}_2=\\text{CHCH}_3$）或 $1$-丁烯（$\\text{CH}_2=\\text{CHCH}_2\\text{CH}_3$），因為雙鍵其中一端的碳連接了**兩個相同的氫原子**，互換兩者仍為同一分子，故**沒有順反異構物**。"
+        },
+        {
+          "myth": "只要看到四面體碳上連有四個方向不同的鍵，它就是手性碳；或者只有直鏈結構才有手性碳，環狀化合物不可能有。",
+          "correction": "錯！判斷手性碳必須沿著環的「順時針」與「逆時針」兩條路徑逐原子比對，若兩路徑不同（例如 $3$-甲基環己烯中的 $3$ 號碳，接 $-\\text{H}$、$-\\text{CH}_3$、雙鍵路徑與單鍵路徑），該環上碳原子同樣是**手性碳**！"
+        },
+        {
+          "myth": "計算丁烯（$\\text{C}_4\\text{H}_8$）的異構物總數時，容易漏掉環烷類或忘記計入順反異構。",
+          "correction": "錯！$\\text{C}_4\\text{H}_8$ 的 $\\text{IHD} = 1$，除了包含**烯類**（$1$-丁烯、順-$2$-丁烯、反-$2$-丁烯、$2$-甲基丙烯，共 $4$ 種）外，還包含**環烷類**（環丁烷、甲基環丙烷，共 $2$ 種），因此含立體異構共計 **$6$ 種**異構物。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：利用不飽和度枚舉 $\\text{C}_3\\text{H}_6\\text{O}_2$ 的所有穩定構造異構物",
+          "problem_md": "某化合物分子式為 $\\text{C}_3\\text{H}_6\\text{O}_2$，且題幹限定結構不含不穩定的過氧化物（$-\\text{O}-\\text{O}-$）及烯醇（$\\text{C}=\\text{C}-\\text{OH}$）。試計算其不飽和度，並列出所有可能屬於**羧酸**與**酯類**的構造異構物。",
+          "hint_md": "先算 $\\text{IHD} = 3 + 1 - \\frac{6}{2} = 1$，代表分子必有一個 $\\text{C}=\\text{O}$ 雙鍵或環。",
+          "solution_md": "1. **計算不飽和度**：\n$$\\text{IHD} = 3 + 1 - \\frac{6}{2} = 1$$\n2. **列舉羧酸類異構物（含 $-\\text{COOH}$）**：\n   - 主鏈為三碳，故僅有 **丙酸**：$\\text{CH}_3\\text{CH}_2\\text{COOH}$（$1$ 種）。\n3. **列舉酯類異構物（$\\text{R}-\\text{COOR}'$，其中 $\\text{R}' \\neq \\text{H}$）**：\n   - **甲酸酯類**（酸端 $1$ 碳、醇端 $2$ 碳）：**甲酸乙酯** $\\text{HCOOCH}_2\\text{CH}_3$。\n   - **乙酸酯類**（酸端 $2$ 碳、醇端 $1$ 碳）：**乙酸甲酯** $\\text{CH}_3\\text{COOCH}_3$。\n   - （註：若包含羥基醛/酮，還有 $2$-羥基丙醛、$3$-羥基丙醛與羥基丙酮等。）故羧酸與酯類合計共 **$3$ 種**。"
+        },
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：判斷分子中的手性碳數目與順反異構可能性",
+          "problem_md": "已知某有機分子的結構簡式為：$\\text{CH}_3-\\text{CH}=\\text{CH}-\\text{CH}(\\text{OH})-\\text{CH}_2\\text{CH}_3$（即 $4$-己烯-$3$-醇）。\n(1) 該分子含有幾個手性碳（對掌中心）？\n(2) 此分子同時考慮幾何異構與光學異構，理論上共有幾種立體異構物？",
+          "solution_md": "1. **逐一檢查各碳原子連接基團**：\n   - $\\text{C}1$（$-\\text{CH}_3$）、$\\text{C}2$ 與 $\\text{C}3$（$sp^2$ 雙鍵碳）、$\\text{C}5$（$-\\text{CH}_2-$）、$\\text{C}6$（$-\\text{CH}_3$）皆未連接四個相異基團。\n   - **$\\text{C}4$（$-\\text{CH}(\\text{OH})-$）**分別連接：$-\\text{H}$、$-\\text{OH}$、$-\\text{CH}_2\\text{CH}_3$ 與 $-\\text{CH}=\\text{CHCH}_3$ 四個完全不同的基團，故含有 **$1$ 個手性碳**。\n2. **計算立體異構物總數**：\n   - $\\text{C}2=\\text{C}3$ 雙鍵兩端各接不同基團（$-\\text{H}$ 與 $-\\text{CH}_3$；$-\\text{H}$ 與 $-\\text{CH}(\\text{OH})\\text{CH}_2\\text{CH}_3$），故可產生 **順式 / 反式** $2$ 種幾何組態。\n   - 每個幾何組態的 $\\text{C}4$ 手性碳各有 $R$ / $S$（或右旋 / 左旋）$2$ 種光學組態。\n   - 因此總立體異構物數為 $2 \\times 2 = 4$ 種。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：合成聚合物與重要生物分子",
+      "highlight_box": {
+        "label": "核心公式與分類口訣",
+        "content_md": "1. **聚合法兩大類型比較**：\n   - **加成聚合**：單體含不飽和雙鍵（如 $\\text{CH}_2=\\text{CHX}$），**無小分子副產物**，聚合物分子量 $\\approx n \\times M_{\\text{單體}}$。\n   - **縮合聚合**：單體含雙官能基（如二酸＋二醇/二胺），會**脫去小分子**（如 $\\text{H}_2\\text{O}$、$\\text{HCl}$），鏈節質量小於單體總和。\n2. **平均聚合度（$DP$）公式**：\n$$\\text{平均聚合度 } n = \\frac{\\text{聚合物平均分子量}}{\\text{重複單元（鏈節）分子量}}$$\n3. **熱性判別口訣**：「**線狀／支鏈熱塑性，加熱可重塑；網狀交聯熱固性，加熱焦化不熔化**」。"
+      },
+      "markdown_content": "**聚合物（Polymer）**是由成千上萬個小分子（**單體 Monomer**）透過共價鍵重複連接而成的巨分子。依來源可分為天然生物大分子與合成高分子材料。\n\n### 1. 常見合成聚合物（加成 vs. 縮合）\n- **加成聚合物**：\n  - **聚乙烯（PE）**：高壓自由基聚合得支鏈多的低密度聚乙烯（LDPE，質軟透明，製塑膠袋）；戚格勒-納塔催化劑得高密度聚乙烯（HDPE，線狀緊密堆積、結晶度高、耐衝擊，製牛奶瓶與水管）。\n  - **聚氯乙烯（PVC）**：單體氯乙烯 $\\text{CH}_2=\\text{CHCl}$，常添增塑劑（鄰苯二甲酸酯）調整軟硬度。\n  - **聚四氟乙烯（PTFE，鐵氟龍）**：單體 $\\text{CF}_2=\\text{CF}_2$，因 $\\text{C}-\\text{F}$ 鍵極強，耐高溫抗酸鹼且具不沾黏性。\n- **縮合聚合物**：\n  - **耐綸-6,6（Nylon-6,6，聚醯胺）**：由 $6$ 碳的**己二酸**與 $6$ 碳的**己二胺**縮合脫水而成，鏈間透過 $-\\text{CONH}-$ 醯胺鍵形成**分子間氫鍵**，抗張強度極佳。\n  - **達克龍／保特瓶（PET，聚對苯二甲酸乙二酯）**：由**對苯二甲酸**與**乙二醇**酯化縮合脫水而成（回收標誌為 **1 號**）。\n  - **酚醛樹脂（電木）**：苯酚與甲醛縮合形成三度空間網狀交聯結構，屬於耐熱絕緣的**熱固性塑膠**。\n\n### 2. 生物大分子核心特性\n- **醣類（碳水化合物）**：單醣如葡萄糖（醛糖）與果糖（酮糖）皆具多個 $-\\text{OH}$ 易溶於水；雙醣中**蔗糖**無半縮醛羥基而為**非還原糖**，**麥芽糖與乳糖**為還原糖；多醣中**澱粉（$\\alpha$-葡萄糖鍵結）**可供人類消化，**纖維素（$\\beta$-葡萄糖鍵結）**具平直分子鏈與緊密氫鍵，人類缺乏對應酵素而無法消化。\n- **胺基酸與蛋白質**：天然蛋白質由 $\\alpha$-胺基酸經脫水縮合形成**胜肽鍵（$-\\text{CONH}-$）**串接而成。胺基酸在水溶液中因同時具酸性的 $-\\text{COOH}$ 與鹼性的 $-\\text{NH}_2$ 而形成**兩性離子（Zwitterion）**；當蛋白質遇高溫、強酸鹼、有機溶劑或重金屬離子時，非共價作用力（氫鍵、疏水力）與雙硫鍵被破壞，失去三維立體結構與生物活性，稱為**變性（Denaturation）**。",
+      "tables": [
+        {
+          "caption": "常見合成聚合物之單體、聚合方式與應用比較表",
+          "headers": [
+            "聚合物名稱",
+            "單體化學式／名稱",
+            "聚合類型與副產物",
+            "熱性質與代表用途"
+          ],
+          "rows": [
+            [
+              "聚乙烯（PE）",
+              "乙烯 $\\text{CH}_2=\\text{CH}_2$",
+              "加成聚合（無副產物）",
+              "熱塑性；LDPE 作保鮮膜，HDPE 作容器水管"
+            ],
+            [
+              "聚丙烯（PP）",
+              "丙烯 $\\text{CH}_2=\\text{CHCH}_3$",
+              "加成聚合（無副產物）",
+              "熱塑性；耐高溫可微波餐盒（回收 5 號）"
+            ],
+            [
+              "聚苯乙烯（PS）",
+              "苯乙烯 $\\text{C}_6\\text{H}_5\\text{CH}=\\text{CH}_2$",
+              "加成聚合（無副產物）",
+              "熱塑性；發泡後成保麗龍隔熱防震材"
+            ],
+            [
+              "耐綸-6,6（聚醯胺）",
+              "己二酸 $+$ 己二胺",
+              "縮合聚合（脫 $\\text{H}_2\\text{O}$）",
+              "熱塑性（具分子間氫鍵）；人造纖維、降落傘繩"
+            ],
+            [
+              "PET（聚酯）",
+              "對苯二甲酸 $+$ 乙二醇",
+              "縮合聚合（脫 $\\text{H}_2\\text{O}$）",
+              "熱塑性；寶特瓶、衣料纖維（達克龍）"
+            ],
+            [
+              "酚醛樹脂（電木）",
+              "苯酚 $+$ 甲醛",
+              "縮合聚合（脫 $\\text{H}_2\\text{O}$）",
+              "**熱固性**（立體網狀）；電源插座、鍋具把手"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-polymer-structure",
+          "kind": "svg",
+          "caption": "圖 1-2-3：熱塑性聚合物（線狀／支鏈）與熱固性聚合物（網狀交聯）之微觀結構與性質比較",
+          "alt_text": "左側為線狀及支鏈狀聚合物分子鏈相互平行堆疊但無共價交聯，加熱可軟化重塑；右側為網狀聚合物各鏈間以共價鍵交聯成三維結構，加熱不會熔化",
+          "code": "<svg viewBox=\"0 0 580 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Thermoplastic -->\n  <rect x=\"10\" y=\"10\" width=\"270\" height=\"205\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/>\n  <text x=\"46\" y=\"34\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\">熱塑性塑膠（線狀／支鏈狀）</text>\n  <!-- Linear chains -->\n  <path d=\"M 35,72 Q 80,55 125,72 T 215,72 T 255,72\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n  <path d=\"M 35,108 Q 80,91 125,108 T 215,108 T 255,108\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n  <path d=\"M 35,144 Q 80,127 125,144 T 215,144 T 255,144\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n  <!-- Small branch on middle chain -->\n  <line x1=\"110\" y1=\"104\" x2=\"128\" y2=\"86\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <line x1=\"185\" y1=\"112\" x2=\"202\" y2=\"128\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <text x=\"32\" y=\"176\" font-size=\"11\" fill=\"#1e3a8a\">• 鏈間僅靠凡得瓦力或氫鍵結合</text>\n  <text x=\"32\" y=\"196\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">• 加熱可軟化熔融、回收再製（PE, PET）</text>\n\n  <!-- Right: Thermosetting -->\n  <rect x=\"300\" y=\"10\" width=\"270\" height=\"205\" rx=\"8\" fill=\"#fff7ed\" stroke=\"#fdba74\" stroke-width=\"1.5\"/>\n  <text x=\"340\" y=\"34\" font-size=\"13\" font-weight=\"bold\" fill=\"#9a3412\">熱固性塑膠（立體網狀交聯）</text>\n  <!-- Crosslinked chains -->\n  <path d=\"M 325,72 Q 370,58 415,72 T 505,72 T 545,72\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"3\"/>\n  <path d=\"M 325,108 Q 370,94 415,108 T 505,108 T 545,108\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"3\"/>\n  <path d=\"M 325,144 Q 370,130 415,144 T 505,144 T 545,144\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"3\"/>\n  <!-- Covalent crosslinks -->\n  <line x1=\"365\" y1=\"66\" x2=\"365\" y2=\"102\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <circle cx=\"365\" cy=\"84\" r=\"3.5\" fill=\"#dc2626\"/>\n  <line x1=\"465\" y1=\"72\" x2=\"465\" y2=\"108\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <circle cx=\"465\" cy=\"90\" r=\"3.5\" fill=\"#dc2626\"/>\n  <line x1=\"415\" y1=\"108\" x2=\"415\" y2=\"144\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <circle cx=\"415\" cy=\"126\" r=\"3.5\" fill=\"#dc2626\"/>\n  <line x1=\"515\" y1=\"106\" x2=\"515\" y2=\"142\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <circle cx=\"515\" cy=\"124\" r=\"3.5\" fill=\"#dc2626\"/>\n  <text x=\"322\" y=\"176\" font-size=\"11\" fill=\"#7c2d12\">• 鏈間以強共價鍵交聯固定（紅點處）</text>\n  <text x=\"322\" y=\"196\" font-size=\"11\" font-weight=\"bold\" fill=\"#c2410c\">• 耐高溫、加熱不熔化難回收（電木）</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "耐綸-6,6 與聚丙烯（PP）分子鏈中都是長碳鏈與官能基重複連接，兩者聚合反應的原子經濟率都是 $100\\%$，分子量都等於單體分子量乘以聚合度。",
+          "correction": "錯！**聚丙烯（PP）**屬於加成聚合，原子經濟率為 $100\\%$；但**耐綸-6,6** 屬於縮合聚合，每形成一個醯胺鍵就會**脫去一分子 $\\text{H}_2\\text{O}$**，因此重複單元的式量**小於**兩單體式量之和。"
+        },
+        {
+          "myth": "聚乙烯分為高密度聚乙烯（HDPE）和低密度聚乙烯（LDPE），兩者是因為使用不同單體所製成的共聚物。",
+          "correction": "錯！HDPE 與 LDPE 的單體**完全相同（皆為乙烯 $\\text{CH}_2=\\text{CH}_2$）**！差別在於聚合條件與催化劑不同，導致 **HDPE 為無支鏈的直鏈結構**（堆疊緊密、密度高、硬度高），而 **LDPE 含許多長短支鏈**（堆疊鬆散、密度低、質軟）。"
+        },
+        {
+          "myth": "纖維素與澱粉都是由葡萄糖聚合而成的聚合物，所以兩者屬於同一種聚合物的順反異構物，都能被人類小腸消化。",
+          "correction": "錯！澱粉是由 **$\\alpha$-葡萄糖** 鍵結而成（具螺旋結構），人類唾液與胰液酵素可水解之；纖維素則是由 **$\\beta$-葡萄糖** 鍵結而成（呈平直鏈狀且具大量鏈間氫鍵），人類體內缺乏分解 $\\beta$-醣苷鍵的纖維素酶，故無法消化。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-05",
+          "title": "範例 5：由聚合物重複單元反推單體與計算縮合聚合分子量",
+          "problem_md": "保特瓶材質 **PET（聚對苯二甲酸乙二酯）**的重複結構單元為：\n$$-[\\text{O}-\\text{CH}_2-\\text{CH}_2-\\text{O}-\\text{CO}-\\text{C}_6\\text{H}_4-\\text{CO}]-$$\n(1) 請寫出合成 PET 的兩種單體名稱與化學式，並指出此反應屬於加成聚合或縮合聚合。\n(2) 若某批 PET 的平均分子量約為 $2.88 \\times 10^4\\ \\text{g/mol}$，則其平均聚合度 $n$ 約為多少？（原子量：$\\text{C}=12$、$\\text{H}=1$、$\\text{O}=16$）",
+          "hint_md": "從重複單元中的酯基 $-\\text{CO}-\\text{O}-$ 切斷，酸端補回 $-\\text{OH}$，醇端補回 $-\\text{H}$。",
+          "solution_md": "1. **反推單體與聚合類型**：\n   - 於酯鍵處切開：左端含氧補 $-\\text{H}$ 得 **乙二醇**（$\\text{HO}-\\text{CH}_2\\text{CH}_2-\\text{OH}$）；右端羰基補 $-\\text{OH}$ 得 **對苯二甲酸**（$\\text{HOOC}-\\text{C}_6\\text{H}_4-\\text{COOH}$）。\n   - 聚合過程中每形成一個重複單元會脫去 $2$ 分子 $\\text{H}_2\\text{O}$，故為**縮合聚合**。\n2. **計算平均聚合度 $n$**：\n   - 重複單元分子式為 $\\text{C}_{10}\\text{H}_8\\text{O}_4$，其式量為：\n$$M_{\\text{鏈節}} = 10 \\times 12 + 8 \\times 1 + 4 \\times 16 = 120 + 8 + 64 = 192\\ \\text{g/mol}$$\n   - 平均聚合度為：\n$$n = \\frac{2.88 \\times 10^4}{192} = 150$$"
+        },
+        {
+          "example_id": "ex-06",
+          "title": "範例 6：三肽縮合脫水與胺基酸酸鹼兩性離子分析",
+          "problem_md": "甘胺酸（$\\text{H}_2\\text{N}-\\text{CH}_2-\\text{COOH}$，分子量 $75$）與丙胺酸（$\\text{H}_2\\text{N}-\\text{CH}(\\text{CH}_3)-\\text{COOH}$，分子量 $89$）為兩種常見 $\\alpha$-胺基酸。\n(1) 若將 $2$ 分子甘胺酸與 $1$ 分子丙胺酸縮合形成一條直線型「三肽」，此過程共脫去幾分子水？所得三肽的分子量為何？\n(2) 兩者分子在中性純水中主要以何種結構存在？",
+          "solution_md": "1. **三肽形成與分子量計算**：\n   - $3$ 個胺基酸以直線連結會形成 $3 - 1 = 2$ 個胜肽鍵（$-\\text{CONH}-$），因此共脫去 **$2$ 分子 $\\text{H}_2\\text{O}$**（$2 \\times 18 = 36$）。\n   - 三肽分子量為單體總和扣除脫去水分子重：\n$$M_{\\text{三肽}} = (2 \\times 75 + 89) - 36 = 239 - 36 = 203$$\n2. **水溶液存在型態**：\n   - 在中性水溶液中，羧基質子轉移至胺基上，主要以同時帶正負電荷的**兩性離子**（如 $^+\\text{H}_3\\text{N}-\\text{CH}_2-\\text{COO}^-$）形式存在，因此熔點較高且易溶於水。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一組試劑可以用來明確區分「乙酸（$\\text{CH}_3\\text{COOH}$）」與「苯酚（$\\text{C}_6\\text{H}_5\\text{OH}$）」兩種水溶液？",
+      "options": [
+        "(A) 加入金屬鈉（$\\text{Na}$）觀察是否冒氣泡",
+        "(B) 加入碳酸氫鈉（$\\text{NaHCO}_3$）水溶液觀察是否產生 $\\text{CO}_2$ 氣體",
+        "(C) 加入氫氧化鈉（$\\text{NaOH}$）水溶液觀察是否中和溶解",
+        "(D) 加入乙醇與濃硫酸加熱觀察是否產氣"
+      ],
+      "answer": "(B)",
+      "explanation_md": "乙酸與苯酚皆能與金屬鈉冒 $\\text{H}_2$，也都能溶於強鹼 $\\text{NaOH}(aq)$；但只有酸性強於碳酸的**乙酸**能與 $\\text{NaHCO}_3(aq)$ 反應冒出 $\\text{CO}_2$ 氣泡，苯酚酸性弱於碳酸而不反應（或也可用 $\\text{FeCl}_3$ 檢驗苯酚呈紫色）。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列有機化合物中，何者具有**順反（幾何）異構物**？",
+      "options": [
+        "(A) $1$-丁烯（$\\text{CH}_2=\\text{CHCH}_2\\text{CH}_3$）",
+        "(B) $2$-甲基丙烯（$\\text{CH}_2=\\text{C}(\\text{CH}_3)_2$）",
+        "(C) $1,2$-二氯乙烯（$\\text{CHCl}=\\text{CHCl}$）",
+        "(D) $1,1$-二氯乙烯（$\\text{CCl}_2=\\text{CH}_2$）"
+      ],
+      "answer": "(C)",
+      "explanation_md": "雙鍵兩端碳原子各自須連接兩個**相異**基團才會有順反異構。選項 (A)、(B)、(D) 至少有一端雙鍵碳接了兩個相同基團（如兩個 $-\\text{H}$ 或兩個 $-\\text{CH}_3$），僅 (C) $1,2$-二氯乙烯雙鍵兩側均各接 $-\\text{H}$ 與 $-\\text{Cl}$，存在順式與反式。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於合成聚合物性質與反應的敘述，下列哪些**正確**？（應選兩項）",
+      "options": [
+        "(A) 高密度聚乙烯（HDPE）因具有大量支鏈，結晶度與軟化溫度低於低密度聚乙烯（LDPE）",
+        "(B) 耐綸-6,6（Nylon-6,6）是由己二酸與己二胺經縮合聚合脫水製得",
+        "(C) 聚氯乙烯（PVC）是由氯乙烯經縮合聚合反應生成，屬於熱固性塑膠",
+        "(D) 酚醛樹脂（電木）具有三度空間網狀共價交聯結構，加熱後不會熔化軟化",
+        "(E) 聚酯纖維 PET 單體分子中含碳碳雙鍵，透過自由基加成聚合反應製備"
+      ],
+      "answer": "(B)(D)",
+      "explanation_md": "(A) HDPE 幾乎無支鏈、排列緊密，結晶度與密度皆高於 LDPE；(B) 正確；(C) PVC 是氯乙烯 $\\text{CH}_2=\\text{CHCl}$ 的**加成**聚合物，且屬於熱塑性塑膠；(D) 正確，電木為熱固性塑膠；(E) PET 是對苯二甲酸與乙二醇經**縮合聚合**製得。",
+      "answer_type": "multi_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "下列有機分子中，何者分子結構內含有**手性碳（對掌中心）**，因此具有鏡像（光學）異構物？",
+      "options": [
+        "(A) $2$-丙醇（$\\text{CH}_3\\text{CH}(\\text{OH})\\text{CH}_3$）",
+        "(B) 丙酸（$\\text{CH}_3\\text{CH}_2\\text{COOH}$）",
+        "(C) $2$-甲基-$2$-丙醇（$(\\text{CH}_3)_3\\text{COH}$）",
+        "(D) $2$-丁醇（$\\text{CH}_3\\text{CH}(\\text{OH})\\text{CH}_2\\text{CH}_3$）"
+      ],
+      "answer": "(D)",
+      "explanation_md": "$2$-丁醇的 $2$ 號碳原子分別連接了 $-\\text{H}$、$-\\text{OH}$、$-\\text{CH}_3$ 與 $-\\text{CH}_2\\text{CH}_3$ 四個完全不同的基團，為手性碳；其餘選項任一碳上皆至少有兩個相同基團或為非 $sp^3$ 碳。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-05",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "已知某線狀聚氯乙烯（PVC，單體為 $\\text{CH}_2=\\text{CHCl}$，原子量：$\\text{C}=12$、$\\text{H}=1$、$\\text{Cl}=35.5$）樣品的平均分子量測得為 $5.00 \\times 10^4\\ \\text{g/mol}$，試求此聚氯乙烯的平均聚合度（四捨五入取整數）。",
+      "answer": "800",
+      "explanation_md": "PVC 屬於加成聚合物，鏈節（重複單元 $-[\\text{CH}_2-\\text{CHCl}]-$）之式量等於單體 $\\text{C}_2\\text{H}_3\\text{Cl}$ 的分子量：$12 \\times 2 + 1 \\times 3 + 35.5 = 62.5\\ \\text{g/mol}$。\n平均聚合度 $n = \\frac{5.00 \\times 10^4}{62.5} = 800$。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

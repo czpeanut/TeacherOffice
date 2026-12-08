@@ -1,0 +1,313 @@
+{
+  "id": "sh-11-bio-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "選修上",
+    "subject": "biology",
+    "subject_name": "生物",
+    "unit_code": "1",
+    "unit_title": "選修生物 I（細胞與能量代謝）",
+    "section_code": "1-1",
+    "section_title": "光合作用光反應與卡爾文循環、有氧呼吸",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "光合作用",
+      "光反應",
+      "卡爾文循環",
+      "有氧呼吸",
+      "電子傳遞鏈",
+      "化學滲透",
+      "108課綱",
+      "分科測驗"
+    ],
+    "estimated_minutes": 65
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：光合作用的光反應（類囊體膜與化學滲透）",
+      "highlight_box": {
+        "label": "核心反應與場所",
+        "content_md": "- **場所**：葉綠體的**類囊體膜**（thylakoid membrane）。\n- **水光解反應**：$2\\text{H}_2\\text{O} \\xrightarrow{\\text{光能}} 4\\text{H}^+ + 4e^- + \\text{O}_2$（釋出的 $\\text{O}_2$ 全部來自水分子）。\n- **非循環電子傳遞總產物**：消耗 $\\text{H}_2\\text{O}$、$\\text{NADP}^+$、$\\text{ADP} + \\text{P}_i$，產生 **$\\text{ATP}$**、**$\\text{NADPH}$** 與 **$\\text{O}_2$**。\n- **循環電子傳遞**：僅經光系統 I（PS I），只產生 **$\\text{ATP}$**，不產生 $\\text{NADPH}$ 亦不釋放 $\\text{O}_2$。"
+      },
+      "markdown_content": "光合作用總反應式可寫為 $6\\text{CO}_2 + 12\\text{H}_2\\text{O} \\xrightarrow{\\text{光能、葉綠素}} \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 + 6\\text{H}_2\\text{O}$，主要分為**光反應**與**固碳反應（卡爾文循環）**兩階段。\n\n### 1. 光合色素與光系統（Photosystem）\n類囊體膜上的光合色素包含主要色素**葉綠素 a**（吸收藍紫光與紅光，反射綠光）及輔助色素（葉綠素 b、類胡蘿蔔素），共同組成捕光天線複合體與反應中心：\n- **光系統 II（PS II）**：反應中心葉綠素 a 的最大吸收波長為 $680\\text{ nm}$（稱為 $\\text{P}_{680}$）。\n- **光系統 I（PS I）**：反應中心葉綠素 a 的最大吸收波長為 $700\\text{ nm}$（稱為 $\\text{P}_{700}$）。\n\n### 2. 非循環電子傳遞與化學滲透磷酸化\n1. **光激發與水光解（PS II）**：PS II 吸收光能後將高能電子傳給初級電子接受者；失去電子的 $\\text{P}_{680}^+$ 具極強氧化力，促使類囊體腔側進行**水光解**，補回電子並於類囊體腔累積 $\\text{H}^+$、釋出 $\\text{O}_2$。\n2. **電子傳遞與質子幫浦**：高能電子沿電子傳遞鏈（質體醌 PQ $\\rightarrow$ 細胞色素複合體 $\\rightarrow$ 質體藍素 PC）移向 PS I；細胞色素複合體利用電子釋放的能量，將**葉綠體基質**中的 $\\text{H}^+$ 主動運輸泵入**類囊體腔**。\n3. **生成 $\\text{NADPH}$（PS I）**：電子到達 $\\text{P}_{700}$ 後再度吸收光能激發，經鐵氧還蛋白（Fd）與 $\\text{NADP}^+$ 還原酶催化，在基質側將 $\\text{NADP}^+$ 還原為 **$\\text{NADPH}$**。\n4. **化學滲透合成 $\\text{ATP}$**：類囊體腔形成高 $\\text{H}^+$ 濃度（低 $\\text{pH}$），基質則較低（高 $\\text{pH}$）。$\\text{H}^+$ 順電化學梯度通過鑲嵌於類囊體膜的 **$\\text{ATP}$ 合成酶**流回基質，驅動 $\\text{ADP} + \\text{P}_i \\rightarrow \\text{ATP}$（稱為**光磷酸化**）。",
+      "tables": [
+        {
+          "caption": "光反應「非循環電子傳遞」與「循環電子傳遞」比較表",
+          "headers": [
+            "比較項目",
+            "非循環電子傳遞（Z 形路徑）",
+            "循環電子傳遞"
+          ],
+          "rows": [
+            [
+              "參與光系統",
+              "**PS II（$\\text{P}_{680}$）** 與 **PS I（$\\text{P}_{700}$）**",
+              "僅 **PS I（$\\text{P}_{700}$）**"
+            ],
+            [
+              "電子來源與最終去向",
+              "來源：**$\\text{H}_2\\text{O}$**；最終去向：**$\\text{NADP}^+$**",
+              "PS I 激發後經 Fd 與細胞色素複合體**回到 PS I**"
+            ],
+            [
+              "水光解與釋放 $\\text{O}_2$",
+              "**有**（類囊體腔內進行水光解）",
+              "**無**"
+            ],
+            [
+              "能量與還原力產物",
+              "**$\\text{ATP}$** 與 **$\\text{NADPH}$**",
+              "僅產生 **$\\text{ATP}$**（補充固碳反應額外 $\\text{ATP}$ 需求）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-chloroplast-coupling",
+          "kind": "svg",
+          "caption": "圖 1-1-1：葉綠體內光反應（類囊體膜）與卡爾文循環（基質）之物質與能量偶聯示意圖",
+          "alt_text": "左側為類囊體膜光反應消耗水與光能產生氧氣、ATP與NADPH，右側為基質卡爾文循環消耗二氧化碳、ATP與NADPH產生G3P並送回ADP、Pi與NADP+",
+          "code": "<svg viewBox=\"0 0 640 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"620\" height=\"230\" rx=\"14\" fill=\"#f4fbf7\" stroke=\"#1e8449\" stroke-width=\"2.5\"/>\n  <text x=\"320\" y=\"30\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#145a32\">葉綠體（Chloroplast）能量偶聯機制</text>\n\n  <rect x=\"28\" y=\"48\" width=\"215\" height=\"168\" rx=\"10\" fill=\"#d4efdf\" stroke=\"#27ae60\" stroke-width=\"2\"/>\n  <text x=\"135\" y=\"72\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#145a32\">光反應（類囊體膜）</text>\n  <text x=\"135\" y=\"92\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1e8449\">PS II (P680) → ETC → PS I (P700)</text>\n  <rect x=\"48\" y=\"106\" width=\"174\" height=\"42\" rx=\"6\" fill=\"#ffffff\" stroke=\"#27ae60\" stroke-width=\"1.2\"/>\n  <text x=\"135\" y=\"124\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b7950b\">吸收光能 + 水光解</text>\n  <text x=\"135\" y=\"140\" font-size=\"11\" text-anchor=\"middle\" fill=\"#2c3e50\">2H₂O → 4H⁺ + 4e⁻ + O₂↑</text>\n  <text x=\"135\" y=\"174\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1b4f72\">輸入：H₂O、光能</text>\n  <text x=\"135\" y=\"194\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">釋出：O₂（經氣孔散失）</text>\n\n  <rect x=\"397\" y=\"48\" width=\"215\" height=\"168\" rx=\"10\" fill=\"#fef9e7\" stroke=\"#d68910\" stroke-width=\"2\"/>\n  <text x=\"504\" y=\"72\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7e5109\">卡爾文循環（基質）</text>\n  <text x=\"504\" y=\"92\" font-size=\"11\" text-anchor=\"middle\" fill=\"#9a7d0a\">固碳 → 還原 → RuBP 再生</text>\n  <rect x=\"417\" y=\"106\" width=\"174\" height=\"42\" rx=\"6\" fill=\"#ffffff\" stroke=\"#d68910\" stroke-width=\"1.2\"/>\n  <text x=\"504\" y=\"124\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7e5109\">RuBisCO 固定 CO₂</text>\n  <text x=\"504\" y=\"140\" font-size=\"11\" text-anchor=\"middle\" fill=\"#2c3e50\">3CO₂ + 3RuBP → 6PGA → G3P</text>\n  <text x=\"504\" y=\"174\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1b4f72\">輸入：CO₂</text>\n  <text x=\"504\" y=\"194\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e8449\">輸出：G3P（合成葡萄糖/蔗糖）</text>\n\n  <line x1=\"248\" y1=\"92\" x2=\"384\" y2=\"92\" stroke=\"#c0392b\" stroke-width=\"2.4\"/>\n  <polygon points=\"393,92 382,87 382,97\" fill=\"#c0392b\"/>\n  <text x=\"320\" y=\"84\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">ATP</text>\n\n  <line x1=\"248\" y1=\"132\" x2=\"384\" y2=\"132\" stroke=\"#8e44ad\" stroke-width=\"2.4\"/>\n  <polygon points=\"393,132 382,127 382,137\" fill=\"#8e44ad\"/>\n  <text x=\"320\" y=\"124\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#8e44ad\">NADPH</text>\n\n  <line x1=\"392\" y1=\"180\" x2=\"256\" y2=\"180\" stroke=\"#2980b9\" stroke-width=\"2.2\" stroke-dasharray=\"5,3\"/>\n  <polygon points=\"247,180 258,175 258,185\" fill=\"#2980b9\"/>\n  <text x=\"320\" y=\"172\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2471a3\">ADP + Pᵢ</text>\n  <text x=\"320\" y=\"196\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2471a3\">NADP⁺</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "葉片照光時，葉綠體內類囊體腔的 pH 值會上升（變鹼性）。",
+          "correction": "錯！照光時，水光解在類囊體腔釋出 $\\text{H}^+$，同時電子傳遞鏈將基質的 $\\text{H}^+$ 泵入類囊體腔，導致類囊體腔 $\\text{H}^+$ 濃度劇增，**$\\text{pH}$ 值下降（變酸）**，基質則 $\\text{pH}$ 上升。"
+        },
+        {
+          "myth": "植物光合作用釋放出的氧氣，其氧原子主要來自 $\\text{CO}_2$。",
+          "correction": "錯！科學家利用 $^{18}\\text{O}$ 同位素標定實驗已證實，光合作用產生的 $\\text{O}_2$ **全部來自水光解（$\\text{H}_2\\text{O}$）**，而 $\\text{CO}_2$ 中的氧則進入糖類與生成的水中。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：離體類囊體照射實驗與 ATP 合成條件分析",
+          "problem_md": "賈根道夫（Jagendorf）曾進行經典的離體類囊體實驗：在**完全黑暗**的環境中，先將離體葉綠體的類囊體置於 $\\text{pH} = 4$ 的酸性緩衝液中浸泡一段時間，使其腔內外皆達到 $\\text{pH} = 4$；接著迅速將類囊體移入含有 $\\text{ADP}$、$\\text{P}_i$ 且 $\\text{pH} = 8$ 的鹼性溶液中，結果偵測到大量 $\\text{ATP}$ 產生。\n請回答：\n(1) 為何在「沒有照光」的條件下，仍可合成 $\\text{ATP}$？\n(2) 若將此類囊體先置於 $\\text{pH} = 8$ 再移入 $\\text{pH} = 4$ 的緩衝液中，能否合成 $\\text{ATP}$？為什麼？",
+          "hint_md": "思考 $\\text{ATP}$ 合成酶對 $\\text{H}^+$ 流動方向的要求（類囊體腔 $\\rightarrow$ 類囊體外／基質側）。",
+          "solution_md": "(1) **因為人工建立了跨膜的 $\\text{H}^+$ 濃度梯度（化學滲透勢）**。類囊體腔內為 $\\text{pH} = 4$（高 $\\text{H}^+$ 濃度），外部為 $\\text{pH} = 8$（低 $\\text{H}^+$ 濃度），$\\text{H}^+$ 順濃度梯度經由膜上的 $\\text{ATP}$ 合成酶流出，驅動 $\\text{ADP}$ 與 $\\text{P}_i$ 結合生成 $\\text{ATP}$，無需直接照光。\n(2) **不能**。若內部為 $\\text{pH} = 8$、外部為 $\\text{pH} = 4$，$\\text{H}^+$ 梯度方向相反，且 $\\text{ATP}$ 合成酶的催化頭端朝向類囊體外側（相當於基質），無法由反向質子流驅動 $\\text{ATP}$ 合成。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：卡爾文循環（固碳作用）與 C3、C4、CAM 植物比較",
+      "highlight_box": {
+        "label": "卡爾文循環計量核心",
+        "content_md": "- **場所**：葉綠體**基質**（stroma）。\n- **關鍵酵素**：**$\\text{RuBisCO}$**（核酮糖-1,5-雙磷酸羧化酶／加氧酶）。\n- **每淨輸出 $1$ 分子 $\\text{G3P}$（$3\\text{C}$）**：固定 $3\\text{CO}_2$，消耗 **$9\\text{ATP}$** 與 **$6\\text{NADPH}$**。\n- **每淨合成 $1$ 分子葡萄糖（$\\text{C}_6\\text{H}_{12}\\text{O}_6$）**：需 $2$ 分子 $\\text{G3P}$，固定 $6\\text{CO}_2$，消耗 **$18\\text{ATP}$** 與 **$12\\text{NADPH}$**。"
+      },
+      "markdown_content": "### 1. 卡爾文循環（Calvin Cycle）三階段\n1. **固碳作用（Carbon Fixation）**：$3$ 分子的五碳糖受質 **$\\text{RuBP}$**（核酮糖-1,5-雙磷酸）在 **$\\text{RuBisCO}$** 催化下與 $3$ 分子 $\\text{CO}_2$ 結合，形成不穩定的六碳中間物並立刻分解成 $6$ 分子的三碳化合物 **$\\text{PGA}$**（3-磷酸甘油酸）。\n2. **還原作用（Reduction）**：$6$ 分子 $\\text{PGA}$ 先由 $6\\text{ATP}$ 磷酸化，再由 $6\\text{NADPH}$ 還原，生成 $6$ 分子**甘油醛-3-磷酸（$\\text{G3P}$）**。其中 **$1$ 分子 $\\text{G3P}$ 淨輸出**至細胞質或基質，作為合成葡萄糖、蔗糖或澱粉的原料。\n3. **$\\text{RuBP}$ 再生（Regeneration）**：留下的 $5$ 分子 $\\text{G3P}$（共含 $15$ 個碳）經過重組並消耗 **$3\\text{ATP}$**，再生為 $3$ 分子 $\\text{RuBP}$（共含 $15$ 個碳），使循環得以持續。\n\n### 2. 光呼吸與 $\\text{C}_3$、$\\text{C}_4$、$\\text{CAM}$ 植物的適應策略\n高溫乾旱時植物關閉氣孔以保水，葉片內 $\\text{CO}_2$ 濃度下降而 $\\text{O}_2$ 上升。此時 $\\text{RuBisCO}$ 會改與 $\\text{O}_2$ 結合進行**光呼吸（photorespiration）**，不僅不產生糖與 $\\text{ATP}$，反而消耗能量並釋出 $\\text{CO}_2$。為抑制光呼吸，熱帶與乾旱植物演化出不同的固碳機制：\n- **$\\text{C}_4$ 植物（空間區隔）**：如玉米、甘蔗。葉肉細胞以對 $\\text{CO}_2$ 親和力極高、且不與 $\\text{O}_2$ 結合的 **$\\text{PEP}$ 羧化酶**將 $\\text{CO}_2$ 固定成四碳化合物（草醯乙酸 $\\rightarrow$ 蘋果酸），再運至具**花環狀構造**的**維管束鞘細胞**內釋放高濃度 $\\text{CO}_2$ 進行卡爾文循環。\n- **$\\text{CAM}$ 植物（時間區隔）**：如仙人掌、鳳梨、落地生根。**夜晚**開啟氣孔吸收 $\\text{CO}_2$，經 $\\text{PEP}$ 羧化酶固定為蘋果酸儲存於**液胞**；**白天**關閉氣孔防止水分散失，由液胞釋出蘋果酸脫羧供給 $\\text{CO}_2$，並利用光反應產生的 $\\text{ATP}$ 與 $\\text{NADPH}$ 進行卡爾文循環。",
+      "tables": [
+        {
+          "caption": "C3、C4 與 CAM 植物固碳策略比較表",
+          "headers": [
+            "比較項目",
+            "$\\text{C}_3$ 植物（如水稻、小麥）",
+            "$\\text{C}_4$ 植物（如玉米、甘蔗）",
+            "$\\text{CAM}$ 植物（如仙人掌、鳳梨）"
+          ],
+          "rows": [
+            [
+              "初級固碳酵素與產物",
+              "$\\text{RuBisCO}$ $\\rightarrow$ $\\text{PGA}$（3C）",
+              "$\\text{PEP}$ 羧化酶 $\\rightarrow$ 草醯乙酸（4C）",
+              "$\\text{PEP}$ 羧化酶 $\\rightarrow$ 草醯乙酸／蘋果酸（4C）"
+            ],
+            [
+              "抑制光呼吸策略",
+              "無特殊集中 $\\text{CO}_2$ 機制",
+              "**空間區隔**（葉肉細胞 vs. 維管束鞘細胞）",
+              "**時間區隔**（夜晚固碳儲存 vs. 白天行卡爾文循環）"
+            ],
+            [
+              "維管束鞘細胞特徵",
+              "通常不含葉綠體",
+              "**含葉綠體**（形成花環狀構造）",
+              "不含花環狀構造"
+            ],
+            [
+              "白天氣孔狀態",
+              "通常開啟",
+              "常半開（耐高溫強光）",
+              "**關閉**（夜晚才開啟）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-calvin-cycle-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-1-2：卡爾文循環（固碳反應）三階段物質轉換與能量消耗流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 18, 'rankSpacing': 30}}}%%\nflowchart TD\n  A[3 RuBP <br/>5C + 3 CO2] -->|RuBisCO 固碳| B[6 PGA 3C]\n  B -->|消耗 6 ATP + 6 NADPH 還原| C[6 G3P 3C]\n  C -->|淨輸出 1 分子| D[1 G3P 合成葡萄糖與蔗糖]\n  C -->|留存 5 分子消耗 3 ATP| E[3 RuBP 5C 再生]\n  E --> A"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "卡爾文循環被稱為「暗反應」，因此只在夜晚進行，白天不進行。",
+          "correction": "錯！卡爾文循環雖不直接吸收光能，但需要光反應持續供應 $\\text{ATP}$ 與 $\\text{NADPH}$，且部分相關酵素需照光活化，因此**多數植物（$\\text{C}_3$、$\\text{C}_4$）的卡爾文循環主要在白天進行**。"
+        },
+        {
+          "myth": "若突然中斷 $\\text{CO}_2$ 供應，葉綠體內的 $\\text{PGA}$ 濃度會上升、$\\text{RuBP}$ 濃度會下降。",
+          "correction": "剛好相反！中斷 $\\text{CO}_2$ 時，固碳作用受阻使 $\\text{RuBP}$ 不再被消耗且持續再生，故 **$\\text{RuBP}$ 累積上升**；而原有的 $\\text{PGA}$ 繼續被還原消耗，故 **$\\text{PGA}$ 濃度下降**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：卡爾文循環碳數與高能分子計量分析",
+          "problem_md": "某植物在光照充足下進行光合作用，若某段時間內卡爾文循環共產生了 $4$ 分子可輸出用以合成碳水化合物的 $\\text{G3P}$（3C），請問此過程中：\n(1) 共固定了多少分子的 $\\text{CO}_2$？\n(2) 還原階段與 $\\text{RuBP}$ 再生階段分別消耗了多少分子的 $\\text{ATP}$？共消耗多少分子的 $\\text{NADPH}$？",
+          "hint_md": "每輸出 $1$ 分子 $\\text{G3P}$（含 3 個碳）等價於固定 $3$ 分子 $\\text{CO}_2$；注意還原與再生階段分別消耗的 $\\text{ATP}$ 比例。",
+          "solution_md": "1. 每淨輸出 $1$ 分子 $\\text{G3P}$ 需固定 $3$ 分子 $\\text{CO}_2$。因此淨輸出 $4$ 分子 $\\text{G3P}$ 時，共固定 $4 \\times 3 = 12$ 分子 $\\text{CO}_2$。\n2. 固定 $3\\text{CO}_2$（輸出 $1\\text{G3P}$）時，還原階段消耗 $6\\text{ATP}$ 與 $6\\text{NADPH}$，再生階段消耗 $3\\text{ATP}$。放大 $4$ 倍：\n   - 還原階段消耗 $\\text{ATP}$：$4 \\times 6 = 24$ 分子。\n   - 再生階段消耗 $\\text{ATP}$：$4 \\times 3 = 12$ 分子（總計消耗 $36$ 分子 $\\text{ATP}$）。\n   - 總共消耗 $\\text{NADPH}$：$4 \\times 6 = 24$ 分子。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：細胞呼吸（有氧呼吸三階段與發酵作用）",
+      "highlight_box": {
+        "label": "能量轉換總結",
+        "content_md": "- **總反應式**：$\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\rightarrow 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{能量}$（每莫耳葡萄糖約產生 $30 \\sim 32$ 莫耳 $\\text{ATP}$）。\n- **有氧呼吸關鍵口訣**：**質糖解、基檸檬、內傳遞**（細胞質進行糖解、粒線體基質進行丙酮酸氧化與檸檬酸循環、粒線體內膜進行電子傳遞鏈）。\n- **氧氣唯一角色**：粒線體電子傳遞鏈的**最終電子接受者**。"
+      },
+      "markdown_content": "細胞呼吸是將有機養分氧化分解，釋放化學能以合成 $\\text{ATP}$ 的異化代謝過程。\n\n### 1. 有氧呼吸三大階段（以 $1$ 分子葡萄糖為基準）\n1. **糖解作用（Glycolysis）**：於**細胞質液**進行，**不需 $\\text{O}_2$**。$1$ 分子葡萄糖（6C）先消耗 $2\\text{ATP}$ 活化，再裂解氧化生成 $2$ 分子丙酮酸（3C），並產生 $4\\text{ATP}$（淨得 **$2\\text{ATP}$**，屬**受質階層磷酸化**）與 **$2\\text{NADH}$**。\n2. **丙酮酸氧化與檸檬酸循環（克氏循環）**：於**粒線體基質**進行。\n   - **丙酮酸氧化**：$2$ 分子丙酮酸進入粒線體，脫羧並氧化為 $2$ 分子**乙醯輔酶 A**（2C），釋出 $2\\text{CO}_2$ 與 $2\\text{NADH}$。\n   - **檸檬酸循環**：$2$ 分子乙醯輔酶 A 各自與草醯乙酸（4C）結合為檸檬酸（6C），經循環氧化釋出 $4\\text{CO}_2$，並產生 **$6\\text{NADH}$**、**$2\\text{FADH}_2$** 與 **$2\\text{ATP}$**（受質階層磷酸化）。\n3. **電子傳遞鏈與氧化磷酸化**：於**粒線體內膜（摺皺成嵴）**進行。$10\\text{NADH}$ 與 $2\\text{FADH}_2$ 將高能電子傳入電子傳遞鏈複合體，釋出能量將基質中的 $\\text{H}^+$ 泵至**膜間隙**，最終由 **$\\text{O}_2$** 接收電子並結合 $\\text{H}^+$ 生成 $\\text{H}_2\\text{O}$。膜間隙高濃度 $\\text{H}^+$ 經 **$\\text{ATP}$ 合成酶**流回基質，進行化學滲透磷酸化（**氧化磷酸化**），約產生 $26 \\sim 28\\text{ATP}$。\n\n### 2. 發酵作用（無氧條件）\n當缺氧或細胞不具粒線體（如哺乳類成熟紅血球）時，電子傳遞鏈停擺導致 $\\text{NADH}$ 無法再生為 $\\text{NAD}^+$，此時細胞透過**發酵作用**將 $\\text{NADH}$ 的電子交還給丙酮酸或其衍生物，使 $\\text{NAD}^+$ 得以循環並維持**糖解作用**繼續產生少量 $\\text{ATP}$（每分子葡萄糖僅淨得 **$2\\text{ATP}$**）：\n- **酒精發酵**（酵母菌、淹水植物根部）：丙酮酸 $\\rightarrow$ 乙醛 $+ \\text{CO}_2 \\xrightarrow{\\text{NADH}\\rightarrow\\text{NAD}^+}$ 乙醇（酒精）。\n- **乳酸發酵**（動物劇烈運動骨骼肌、乳酸菌）：丙酮酸 $\\xrightarrow{\\text{NADH}\\rightarrow\\text{NAD}^+}$ 乳酸（**無 $\\text{CO}_2$ 釋出**）。",
+      "tables": [
+        {
+          "caption": "有氧呼吸三大階段場所、反應物與產物總整理（每分子葡萄糖）",
+          "headers": [
+            "反應階段",
+            "進行場所（真核細胞）",
+            "碳骨架變化",
+            "$\\text{CO}_2$ 釋出",
+            "電子載體產量",
+            "$\\text{ATP}$ 生成方式與淨產量"
+          ],
+          "rows": [
+            [
+              "1. 糖解作用",
+              "細胞質液",
+              "葡萄糖(6C) $\\rightarrow$ 2 丙酮酸(3C)",
+              "$0$",
+              "$2\\text{NADH}$",
+              "受質階層磷酸化：淨得 **$2\\text{ATP}$**"
+            ],
+            [
+              "2a. 丙酮酸氧化",
+              "粒線體基質",
+              "2 丙酮酸(3C) $\\rightarrow$ 2 乙醯輔酶 A(2C)",
+              "$2\\text{CO}_2$",
+              "$2\\text{NADH}$",
+              "$0$"
+            ],
+            [
+              "2b. 檸檬酸循環",
+              "粒線體基質",
+              "2 乙醯輔酶 A(2C) 進入循環完全氧化",
+              "$4\\text{CO}_2$",
+              "$6\\text{NADH}$、$2\\text{FADH}_2$",
+              "受質階層磷酸化：淨得 **$2\\text{ATP}$**"
+            ],
+            [
+              "3. 電子傳遞與氧化磷酸化",
+              "粒線體內膜",
+              "無直接碳骨架反應（$\\text{O}_2 \\rightarrow \\text{H}_2\\text{O}$）",
+              "$0$",
+              "消耗 $10\\text{NADH}$、$2\\text{FADH}_2$",
+              "氧化磷酸化：約 **$26 \\sim 28\\text{ATP}$**"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-respiration-pathways",
+          "kind": "mermaid",
+          "caption": "圖 1-1-3：細胞呼吸（糖解後有氧呼吸 vs. 酒精／乳酸發酵）代謝分流圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28}}}%%\nflowchart TD\n  A[葡萄糖 6C] -->|細胞質液 糖解作用 淨產2ATP 2NADH| B[2 丙酮酸 3C]\n  B -->|有氧: 入粒線體基質| C[丙酮酸氧化 <br/>+ 檸檬酸循環 產6CO2 2ATP]\n  C -->|NADH FADH2入內膜| D[電子傳遞鏈 <br/>O2為最終電子接受者 約26-28ATP]\n  B -->|無氧: 酵母菌 產CO2| E[酒精發酵 再生NAD+]\n  B -->|無氧: 肌肉/乳酸菌 無CO2| F[乳酸發酵 再生NAD+]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "有氧呼吸中，二氧化碳（$\\text{CO}_2$）是在消耗氧氣的「電子傳遞鏈」階段產生的。",
+          "correction": "錯！$\\text{CO}_2$ 全部是在粒線體基質的**丙酮酸氧化（$2$ 分子）與檸檬酸循環（$4$ 分子）**脫羧產生；電子傳遞鏈並不產生 $\\text{CO}_2$，而是消耗 $\\text{O}_2$ 生成 $\\text{H}_2\\text{O}$。"
+        },
+        {
+          "myth": "酵母菌進行酒精發酵或人體肌肉進行乳酸發酵時，發酵還原反應本身會額外製造 $\\text{ATP}$。",
+          "correction": "錯！發酵作用的後段（丙酮酸轉為乙醇或乳酸）**完全不產生 $\\text{ATP}$**，反而是消耗糖解產生的 $\\text{NADH}$ 來再生 $\\text{NAD}^+$，好讓**糖解作用**能繼續進行並維持每分子葡萄糖淨得 $2\\text{ATP}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：粒線體電子傳遞鏈抑制劑與 pH 變化判斷",
+          "problem_md": "研究人員將正常運作的離體粒線體置於富含丙酮酸、$\\text{O}_2$、$\\text{ADP}$ 與 $\\text{P}_i$ 的培養液中，隨後加入一種能使粒線體內膜對 $\\text{H}^+$ 產生通透孔道的「解偶聯劑（如 DNP）」。請問加入解偶聯劑後，下列生理指標會如何變化？\n(1) $\\text{O}_2$ 消耗速率與電子傳遞速率。\n(2) $\\text{ATP}$ 合成速率與熱能釋放量。",
+          "hint_md": "解偶聯劑會破壞跨膜質子梯度，使 $\\text{H}^+$ 不經 $\\text{ATP}$ 合成酶直接漏回基質。",
+          "solution_md": "(1) **$\\text{O}_2$ 消耗速率與電子傳遞速率皆上升**。因為膜間隙的 $\\text{H}^+$ 阻力消失，電子傳遞鏈少了質子梯度的反向抑制，反而加速將電子傳給 $\\text{O}_2$。\n(2) **$\\text{ATP}$ 合成速率大幅下降，熱能釋放量大幅上升**。由於質子梯度瓦解，無法驅動 $\\text{ATP}$ 合成酶進行氧化磷酸化，原本儲存於質子梯度的能量全數以**熱能**形式散失。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "關於植物葉綠體進行光合作用光反應的敘述，下列何者**正確**？",
+      "options": [
+        "(A) 水光解與氧氣的釋放主要發生在葉綠體基質",
+        "(B) 光系統 I 只能參與循環電子傳遞，無法還原 NADP+",
+        "(C) ATP 合成酶利用類囊體腔高濃度的 H+ 流向基質以合成 ATP",
+        "(D) 非循環電子傳遞的最終電子接受者為水分子"
+      ],
+      "answer": "(C)",
+      "explanation_md": "(A) 水光解發生在類囊體膜內側（類囊體腔側）；(C) 正確，類囊體腔高濃度 $\\text{H}^+$ 順濃度梯度經 ATP 合成酶流向基質，透過化學滲透合成 ATP；(B) 光系統 I 參與非循環電子傳遞並將電子傳給 $\\text{NADP}^+$ 產生 NADPH；(D) 水是電子「提供者」，最終電子接受者為 $\\text{NADP}^+$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "有關人類細胞進行有氧呼吸與乳酸發酵的比較，下列敘述何者**正確**？",
+      "options": [
+        "(A) 兩者在糖解作用階段皆會釋放出二氧化碳",
+        "(B) 有氧呼吸的葡萄糖氧化產物中，氧氣是作為受質階層磷酸化的受質",
+        "(C) 每莫耳葡萄糖經乳酸發酵與有氧呼吸產生的 ATP 比例約為 1 : 2",
+        "(D) 乳酸發酵可使 NADH 再氧化為 NAD+，使糖解作用得以持續進行"
+      ],
+      "answer": "(D)",
+      "explanation_md": "(A) 糖解作用及乳酸發酵均不產生 $\\text{CO}_2$；(B) 氧氣是電子傳遞鏈（氧化磷酸化）的最終電子接受者；(D) 正確；(C) 乳酸發酵淨得 $2\\text{ATP}$，有氧呼吸約得 $30 \\sim 32\\text{ATP}$，比例約為 $1 : 15$ 至 $1 : 16$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "某研究者分別於高溫強光與乾燥環境下測量甲（水稻，C3）、乙（玉米，C4）、丙（仙人掌，CAM）三種植物的葉片生理反應。下列推論何者最合理？",
+      "options": [
+        "(A) 甲植物因缺少維管束鞘葉綠體且無法濃縮 CO2，高溫閉氣孔時最容易發生光呼吸",
+        "(B) 乙植物的 PEP 羧化酶於夜晚固定 CO2 並儲存於液胞中",
+        "(C) 丙植物白天氣孔大開，使 RuBisCO 可直接吸收大氣中的 CO2",
+        "(D) 乙與丙植物均完全不需利用 RuBisCO 與卡爾文循環即可合成蔗糖"
+      ],
+      "answer": "(A)",
+      "explanation_md": "(A) 正確，$\\text{C}_3$ 植物無濃縮 $\\text{CO}_2$ 機制，氣孔關閉後 $\\text{O}_2/\\text{CO}_2$ 比值上升最易引發光呼吸；(B) 夜晚固定儲存於液胞為 $\\text{CAM}$ 植物特徵，$\\text{C}_4$ 植物是白天的空間區隔；(C) $\\text{CAM}$ 植物白天關閉氣孔；(D) $\\text{C}_4$ 與 $\\text{CAM}$ 植物最終仍須透過 $\\text{RuBisCO}$ 與卡爾文循環將 $\\text{CO}_2$ 合成糖類。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "若要經由卡爾文循環淨合成 $1$ 分子葡萄糖（$\\text{C}_6\\text{H}_{12}\\text{O}_6$），葉綠體基質需固定 $6$ 分子 $\\text{CO}_2$，並至少消耗________分子 $\\text{ATP}$ 與________分子 $\\text{NADPH}$。（兩數字請以頓號「、」分隔）",
+      "answer": "18、12",
+      "explanation_md": "每固定 $3$ 分子 $\\text{CO}_2$（淨輸出 $1$ 分子 $\\text{G3P}$）需消耗 $9\\text{ATP}$ 與 $6\\text{NADPH}$；合成 $1$ 分子葡萄糖需要 $2$ 分子 $\\text{G3P}$，故需消耗 $18\\text{ATP}$ 與 $12\\text{NADPH}$。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

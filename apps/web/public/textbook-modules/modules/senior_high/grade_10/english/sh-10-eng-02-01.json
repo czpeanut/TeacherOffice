@@ -1,0 +1,310 @@
+{
+  "id": "sh-10-eng-02-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "下",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "2",
+    "unit_title": "第二冊：假設語氣與關係子句進階",
+    "section_code": "2-1",
+    "section_title": "與現在/過去事實相反的假設語氣",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "假設語氣",
+      "與現在事實相反",
+      "與過去事實相反",
+      "混合假設",
+      "省略If倒裝",
+      "108課綱",
+      "學測核心"
+    ],
+    "estimated_minutes": 55
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：與「現在」及「過去」事實相反的假設語氣核心公式",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "**假設語氣黃金鐵則：「假設事實相反，時態往過去退一格！」**\n1. **與現在事實相反**：\n   `If + S + V-ed / were ..., S + would / could / might / should + V原形`\n2. **與過去事實相反**：\n   `If + S + had + p.p. ..., S + would / could / might / should + have + p.p.`\n- **口訣**：`If` 子句「退一格」（現在用過去式、`be` 動詞一律用 **`were`**；過去用 `had + p.p.`），主要子句「助動詞退一格（`would / could / might`）+ 原形或 `have + p.p.`」。"
+      },
+      "markdown_content": "**假設語氣（Subjunctive Mood）** 用來表達「與事實相反的假想、遺憾或不可能達成的願望」。為了與「真實可能發生的條件句」區隔，英文採用「**時態倒退一格**」來製造心理與現實之間的距離感。\n\n### 一、與「現在事實」相反的假設語氣\n表示**目前或現在**並非如此，如果情況不同將會怎樣：\n- **句型公式**：`If + S + V-ed（be 動詞一律用 were）..., S + would / could / might / should + V原形`\n- **核心規則**：\n  1. 無論主詞是 `I / he / she / it` 還是單數名詞，在正式假設語氣中，`If` 子句的 `be` 動詞**一律使用 `were`**。\n  2. `If` 子句的普通動詞退一格改為**過去式**（如 `know` → `knew`、`have` → `had`）。\n  3. 主要子句的助動詞須用過去形式 `would`（將會）、`could`（就能夠）、`might`（也許會）、`should`（應該會），後方接**原形動詞**。\n- **例句**：*If I **were** a bird, I **could fly** across the ocean.*（事實上我現在不是鳥，所以不能飛過海洋。）\n- **例句**：*If Kevin **had** more free time now, he **would join** the basketball club.*（事實上他現在沒有空。）\n\n### 二、與「過去事實」相反的假設語氣\n表示**過去已經發生且無法挽回**的事，回頭假想「如果當初……就會……」：\n- **句型公式**：`If + S + had + p.p. ..., S + would / could / might / should + have + p.p.`\n- **核心規則**：\n  1. 真實事件為過去式，再往過去退一格即為**過去完成式 `had + p.p.`**（否定為 `had not + p.p.`）。\n  2. 主要子句的助動詞後面不可只接原形動詞，必須接 **`have + p.p.`**，才能把結果鎖定在過去時間！\n- **例句**：*If Amy **had woken** up earlier this morning, she **would not have missed** the school bus.*（事實上她今早沒早起，結果錯過了校車。）\n\n### 三、真實條件句 vs. 非真實假設語氣的關鍵區別\n看到 `If` 子句時，不要反射性地全部用假設語氣！先判斷「這件事有沒有可能發生」：\n- **真實條件句**（有可能實現）：*If it **rains** tomorrow, the outdoor concert **will be** canceled.*（副詞子句用現在式，主句用未來式）\n- **與現在事實相反**（明知現在沒發生）：*If it **were** sunny right now, we **would go** hiking.*（現在正陰雨綿綿）",
+      "tables": [
+        {
+          "caption": "真實條件句與現在／過去假設語氣三軌比較表",
+          "headers": [
+            "句型類型",
+            "語意前提",
+            "If 從屬子句動詞",
+            "主要子句動詞",
+            "經典例句"
+          ],
+          "rows": [
+            [
+              "真實條件句",
+              "現在或未來有可能發生",
+              "現在簡單式 (V / V-s)",
+              "will / can / may + V原形",
+              "If he comes tomorrow, I will tell him."
+            ],
+            [
+              "與現在事實相反",
+              "與目前事實完全相反",
+              "過去簡單式 (V-ed / were)",
+              "would / could / might + V原形",
+              "If he were here now, he would help us."
+            ],
+            [
+              "與過去事實相反",
+              "對過去已發生事實的懊悔",
+              "過去完成式 (had + p.p.)",
+              "would / could / might + have + p.p.",
+              "If he had been there yesterday, he would have helped us."
+            ]
+          ]
+        },
+        {
+          "caption": "假設語氣主要子句四大情態助動詞語意微調",
+          "headers": [
+            "情態助動詞",
+            "表達語氣差異",
+            "中譯重點",
+            "例句對照"
+          ],
+          "rows": [
+            [
+              "would",
+              "必然結果／意願",
+              "將會……",
+              "If I had the money, I would buy it."
+            ],
+            [
+              "could",
+              "能力／可能性",
+              "就能夠……",
+              "If she practiced more, she could win the prize."
+            ],
+            [
+              "might",
+              "不確定推測",
+              "或許會……",
+              "If we had taken a taxi, we might have arrived on time."
+            ],
+            [
+              "should",
+              "義務／預期（較少見）",
+              "應該會……",
+              "If he knew the rule, he should follow it."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-subjunctive-timeshift",
+          "kind": "svg",
+          "caption": "圖 2-1-1：假設語氣「時態往過去倒退一格」視覺化原理圖",
+          "alt_text": "圖示顯示現在事實往左退一格成為過去簡單式與were，過去事實往左退一格成為過去完成式had加過去分詞",
+          "code": "<svg viewBox=\"0 0 660 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arrow-s\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#334155\"/>\n    </marker>\n    <marker id=\"arrow-back-blue\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#2563eb\"/>\n    </marker>\n    <marker id=\"arrow-back-red\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <!-- Timeline Axis -->\n  <line x1=\"40\" y1=\"130\" x2=\"620\" y2=\"130\" stroke=\"#334155\" stroke-width=\"2.5\" marker-end=\"url(#arrow-s)\"/>\n  <!-- Three Time Nodes -->\n  <circle cx=\"140\" cy=\"130\" r=\"7\" fill=\"#dc2626\"/>\n  <circle cx=\"330\" cy=\"130\" r=\"7\" fill=\"#2563eb\"/>\n  <circle cx=\"520\" cy=\"130\" r=\"7\" fill=\"#15803d\"/>\n  <!-- Labels below axis -->\n  <text x=\"140\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">過去的過去</text>\n  <text x=\"140\" y=\"176\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7f1d1d\">had + p.p.</text>\n  <text x=\"140\" y=\"193\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">(與過去相反)</text>\n  <text x=\"330\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">過去時間 (Past)</text>\n  <text x=\"330\" y=\"176\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e40af\">V-ed / were</text>\n  <text x=\"330\" y=\"193\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">(與現在相反)</text>\n  <text x=\"520\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">現在事實 (Now)</text>\n  <text x=\"520\" y=\"176\" text-anchor=\"middle\" font-size=\"11\" fill=\"#166534\">am / is / are / V</text>\n  <text x=\"520\" y=\"193\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">(真實狀況)</text>\n  <!-- Curved Time-Shift Arrows Above -->\n  <path d=\"M 516 116 Q 425 58 338 116\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" marker-end=\"url(#arrow-back-blue)\"/>\n  <text x=\"428\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">現在相反：退一格</text>\n  <text x=\"428\" y=\"79\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e40af\">If S + V-ed/were, S + would + V</text>\n  <path d=\"M 324 116 Q 235 58 148 116\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#arrow-back-red)\"/>\n  <text x=\"235\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">過去相反：再退一格</text>\n  <text x=\"235\" y=\"79\" text-anchor=\"middle\" font-size=\"11\" fill=\"#991b1b\">If S + had+p.p., S + would+have+p.p.</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "在 `If` 子句中也放進 `would`，寫出 *If I would have time, I would visit you.* 或 *If he would have studied harder...*。",
+          "correction": "錯！`would / could / might` 只能出現在**主要子句**；`If` 條件子句內部只能用過去式（`had`）或過去完成式（`had studied`）。"
+        },
+        {
+          "myth": "「與過去事實相反」時，前面寫了 `had + p.p.`，後面主要子句卻忘記加上 `have`，寫成 *If she had caught the train, she would arrive on time.*。",
+          "correction": "錯！若事件完全發生在過去，主要子句必須使用 **`would / could / might + have + p.p.`**（*... she would **have arrived** on time.*）。只有「混合假設（過去影響現在）」後面才會接 `would + V + now`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：現在相反 vs. 過去相反時間線索判別",
+          "problem_md": "填入適當的動詞形式：\n1. If I ______ (be) rich enough today, I ______ (donate) half of my money to animal shelters.\n2. If we ______ (book) the tickets last week, we ______ (get) front-row seats for the concert yesterday.",
+          "hint_md": "第 1 題有 `today`（與現在相反）；第 2 題有 `last week` 與 `yesterday`（全發生於過去）。",
+          "solution_md": "1. **were; would donate**：與現在（`today`）事實相反，`If` 子句的 `be` 動詞一律用 `were`，主要子句用 `would + V原形`。\n2. **had booked; would have gotten**（或 `could have gotten`）：從 `last week` 與 `yesterday` 可知皆為過去已成定局的事，屬與過去事實相反，因此 `If` 子句用過去完成式 `had booked`，主要子句用 `would have gotten`。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：將直述句（真實事實）改寫為假設語氣",
+          "problem_md": "將下列真實情況改寫為假設語氣：\n*Because David forgot to set his alarm clock, he didn't catch the early flight.*\n→ If David ______ ______ to set his alarm clock, he ______ ______ ______ the early flight.",
+          "hint_md": "原句為過去式（`forgot`, `didn't catch`），因此改寫成「與過去事實相反」，且注意**正負相反原則**（原句肯定 → 假設變否定；原句否定 → 假設變肯定）。",
+          "solution_md": "答案：**hadn't forgotten / had not forgotten**；**would have caught**（或 `could have caught`）\n- 解析：原句兩邊皆為過去式，改寫為與過去事實相反。因原本「忘記設鬧鐘（肯定）」，假設改為「如果沒忘記（否定）」→ `had not forgotten`；原本「沒趕上飛機（否定）」，假設改為「就會趕上（肯定）」→ `would have caught`。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：假設語氣三大進階變化（混合假設、省略 If 倒裝、含蓄假設與 wish）",
+      "highlight_box": {
+        "label": "高階考點公式總匯",
+        "content_md": "1. **混合假設（過去因 → 現在果）**：`If + S + had + p.p. (過去), S + would/could/might + V原形 + (now/today)`\n2. **省略 `If` 倒裝句**（將 **`Were / Had / Should`** 移到句首，**`not` 留在主詞後**）：\n   - `If S were...` → **`Were S ...`**\n   - `If S had (not) + p.p.` → **`Had S (not) + p.p.`**\n3. **含蓄假設（「要不是／沒有……」）**：\n   - `Without / But for + N` = `If it were not for + N`（現在） / `If it had not been for + N`（過去）\n4. **願望句型**：`S + wish + (that) + S + V-ed / were`（對現在遺憾）或 `had + p.p.`（對過去懊悔）"
+      },
+      "markdown_content": "掌握基礎的「與現在相反」與「與過去相反」後，高中段考與學測最喜歡將假設語氣與**跨時態（混合假設）**、**倒裝句構**及**介系詞改寫**結合出題。\n\n### 一、混合假設語氣（Mixed Conditionals）\n當一個假設句同時跨越兩個時間點——通常是「**過去沒做某件事，導致現在的後果**」——就不能死背單一公式，必須**前後子句各自依自己的時間退一格**：\n- **結構**：`If + S + had + p.p. (過去時間標記), S + would / could / might + V原形 (now / today)`\n- **例句**：*If he **had listened** to the doctor's advice last month, he **would be** healthy **now**.*\n  - 前半「上個月聽醫生的話」與**過去**相反 → `had listened`\n  - 後半「現在很健康」與**現在**相反 → `would be ... now`\n\n### 二、省略 `If` 的倒裝句（學測極高頻文法）\n在正式書面語或學測克漏字中，當 `If` 子句裡出現 **`were`**、完成式助動詞 **`had`**（即 `had + p.p.` 中的 `had`）或表示萬一的 **`should`** 時，可**刪除 `If`，並將 `Were / Had / Should` 直接搬到主詞前面形成倒裝**：\n- **現在相反倒裝**：*If I **were** in your shoes, I wouldn't quit.* → ***Were I** in your shoes, I wouldn't quit.*\n- **過去相反倒裝**：*If they **had** invited me, I would have gone.* → ***Had they** invited me, I would have gone.*\n- **否定倒裝黃金禁忌**：**`not` 絕不可跟著搬到句首，必須留在主詞後方！**\n  - 例：*If it **had not** been for your timely help...* → ***Had it not been** for your timely help...* ✅（❌ *Hadn't it been...*）\n\n### 三、含蓄假設（`Without` / `But for`）與 `wish` / `as if`\n1. **「要不是／若沒有……」五種等價寫法**：\n   - **與現在事實相反**（配主要子句 `would + V`）：\n     `Without + N` = `But for + N` = `If it were not for + N` = `Were it not for + N`\n     - 例：***Without** water, no living things **could survive** on Earth.*\n   - **與過去事實相反**（配主要子句 `would have + p.p.`）：\n     `Without + N` = `But for + N` = `If it had not been for + N` = `Had it not been for + N`\n     - 例：***But for** your support yesterday, we **would have failed**.*\n   - （補充：表達「要不是」另有一高頻字 `otherwise`，置於後句開頭表「否則」，例：*He studied hard; **otherwise**, he **would have failed**.*）\n2. **`wish` 與 `as if / as though`（彷彿）後的假設語氣**：\n   - 接在 `wish` 或 `as if` 後方的子句，若與事實相反，一樣遵守「**退一格原則**」：\n     - 與當下事實相反 → 用過去式 / `were`（例：*I wish I **could** speak French.* / *She talks as if she **knew** everything.*）\n     - 與更早過去事實相反 → 用 `had + p.p.`（例：*I wish I **had bought** that house ten years ago.*）",
+      "tables": [
+        {
+          "caption": "混合假設、省略 If 倒裝與含蓄假設結構轉換總表",
+          "headers": [
+            "進階類型",
+            "標準完整句型",
+            "進階簡化／倒裝寫法",
+            "主要子句搭配"
+          ],
+          "rows": [
+            [
+              "混合假設",
+              "If + S + had + p.p. (過去), ...",
+              "Had + S + p.p. (過去), ...",
+              "S + would + V原形 (now/today)"
+            ],
+            [
+              "倒裝（肯定）",
+              "If + S + were / had p.p. ...",
+              "Were S ... / Had S p.p. ...",
+              "依各類假設對應"
+            ],
+            [
+              "倒裝（否定）",
+              "If + S + were not / had not p.p. ...",
+              "Were S not ... / Had S not p.p. ...",
+              "⚠️ 絕對不可縮寫成 Weren't / Hadn't"
+            ],
+            [
+              "含蓄假設（現在）",
+              "If it were not for + N, ...",
+              "Without / But for + N / Were it not for + N",
+              "S + would / could + V原形"
+            ],
+            [
+              "含蓄假設（過去）",
+              "If it had not been for + N, ...",
+              "Without / But for + N / Had it not been for + N",
+              "S + would / could + have + p.p."
+            ]
+          ]
+        },
+        {
+          "caption": "wish 與 as if / as though 假設語氣時態對照表",
+          "headers": [
+            "句型開頭",
+            "與主要子句「同時」或「現在相反」",
+            "「先於」主要子句或「與過去相反」",
+            "經典例句"
+          ],
+          "rows": [
+            [
+              "S + wish + (that) ...",
+              "S + V-ed / were / could + V",
+              "S + had + p.p. / could have + p.p.",
+              "I wish I had not spent so much money last night."
+            ],
+            [
+              "... as if / as though ...",
+              "S + V-ed / were",
+              "S + had + p.p.",
+              "He treats me as if I were a child."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-advanced-subjunctive-flow",
+          "kind": "mermaid",
+          "caption": "圖 2-1-2：進階假設語氣解題判斷流程圖（混合假設／倒裝／含蓄假設）",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  Q[遇到非標準 If 假設考題] --> C1{句首出現 Were / Had / Should + S?}\n  C1 -->|是: 省略 If 倒裝| D1[確認否定詞 <br/>not 在 S 後方，依時態配主句]\n  C1 -->|否| C2{出現 Without / But for / otherwise?}\n  C2 -->|是: 含蓄假設| D2[看主要子句為現在 or 過去，<br/>推回對應時態]\n  C2 -->|否| C3{前後子句各有不同時間副詞?}\n  C3 -->|是: 過去因 + now/today| D3[混合假設:<br/> If had+p.p., S + would + V]\n  C3 -->|否: 屬 wish / as if 子句| D4[依與事實同時或更早，<br/>退一格用 V-ed 或 had+p.p.]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "將 `If it had not been for your advice` 倒裝時，寫成縮寫否定 *Hadn't it been for your advice, ...*。",
+          "correction": "大錯特錯！省略 `If` 的倒裝句**絕不可將 `not` 縮寫並移到主詞前**。`not` 必須留在主詞 `it` 之後：**`Had it not been for your advice, ...`**。"
+        },
+        {
+          "myth": "看到開頭是 `Without + N`（沒有明確時間詞），就一律在後面搭配 `would + V原形`。",
+          "correction": "錯！`Without / But for + N` 本身沒有時態，**到底屬於與現在相反還是與過去相反，必須看整句的時間脈絡與上下文**！例如 *Without your help **yesterday**, I **would have been** in big trouble.*（昨天發生的事，必須配 `would have been`）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：混合假設與省略 If 倒裝綜合判別",
+          "problem_md": "單選題：______ the doctor's warning years ago, Mr. Chen ______ still in good health now.\n(A) If he followed; would be  (B) Had he followed; would be  (C) Had he followed; would have been  (D) Were he to follow; will be",
+          "hint_md": "注意前半句有 `years ago`（過去時間）、後半句有 `now`（現在時間），且選項 (B)(C) 使用了省略 `If` 的倒裝結構。",
+          "solution_md": "答案：**`(B)`**\n- 解析：\n  1. 後半句時間線索為 `now`（現在還保持健康），屬「與現在事實相反」→ 主要子句必須用 `would be`（排除 C、D）。\n  2. 前半句時間線索為 `years ago`（數年前聽從醫生警告），屬「與過去事實相反」→ 原句應為 `If he had followed`，省略 `If` 倒裝後為 `Had he followed`（排除 A）。\n  - 兩者結合即為經典「過去因 → 現在果」的**混合假設**！"
+        },
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：含蓄假設（But for / Without）與倒裝改寫",
+          "problem_md": "改寫句子：*If it had not been for the firefighter's courage, the trapped family wouldn't have survived.*\n1. 用 `But for` 改寫：______ the firefighter's courage, the trapped family wouldn't have survived.\n2. 省略 `If` 並倒裝改寫：______ ______ ______ ______ for the firefighter's courage, the trapped family wouldn't have survived.",
+          "hint_md": "注意倒裝時 `not` 必須留在主詞 `it` 之後。",
+          "solution_md": "1. **But for**：`But for + 名詞片語` 可直接替換 `If it had not been for + 名詞片語`（意為「要不是……的話」）。\n2. **Had it not been**：將 `If` 刪除，助動詞 `had` 移至句首，否定詞 `not` 留在主詞 `it` 之後，後接 `been`。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "If I ______ the answer to that difficult math question right now, I ______ happily explain it to you.",
+      "options": [
+        "(A) know; will",
+        "(B) had known; would",
+        "(C) knew; would",
+        "(D) knew; would have"
+      ],
+      "answer": "(C)",
+      "explanation_md": "從 `right now` 與語意「但我現在不知道」可知為**與現在事實相反**的假設語氣。`If` 子句用過去式 `knew`，主要子句用 `would + V原形`（`would happily explain`），故選 `(C)`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "If Sarah ______ more carefully when driving in the heavy rain last night, the accident ______.",
+      "options": [
+        "(A) drove; wouldn't happen",
+        "(B) had driven; wouldn't happen",
+        "(C) would drive; hadn't happened",
+        "(D) had driven; wouldn't have happened"
+      ],
+      "answer": "(D)",
+      "explanation_md": "時間點明確為 `last night`（昨晚發生的意外），兩邊皆與**過去事實相反**。`If` 子句用過去完成式 `had driven`，主要子句用 `wouldn't have happened`（`would + not + have + p.p.`），故選 `(D)`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "______ the map before entering the forest, the hikers wouldn't be lost in the mountains right now.",
+      "options": [
+        "(A) Had they checked",
+        "(B) If they checked",
+        "(C) Did they check",
+        "(D) Were they checked"
+      ],
+      "answer": "(A)",
+      "explanation_md": "本題同時測驗**混合假設**與**省略 `If` 倒裝**：登山客「入林前（過去）」沒檢查地圖，導致「現在（right now）」迷路。前半與過去相反，完整寫法為 `If they had checked`，省略 `If` 將 `Had` 移至句首倒裝，即得 `(A) Had they checked`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "fill_in",
+      "level": "advanced",
+      "question_md": "將下列句子改寫為「省略 If 的倒裝假設語氣」（每格限填一字）：\n*If it had not been for the scholarship, Kevin could not have studied abroad.*\n→ ______ ______ ______ ______ for the scholarship, Kevin could not have studied abroad.",
+      "answer": "Had it not been",
+      "explanation_md": "與過去事實相反的慣用句 `If it had not been for ...` 省略 `If` 倒裝時，只需將助動詞 `Had` 移至主詞 `it` 前，**不可將 `not` 一起前移或縮寫**，故正確順序為 `Had it not been`。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

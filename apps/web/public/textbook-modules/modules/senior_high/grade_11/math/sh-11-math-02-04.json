@@ -1,0 +1,206 @@
+{
+  "id": "sh-11-math-02-04",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第四冊（數A 理工 / 數B 商管分流）",
+    "section_code": "2-4",
+    "section_title": "條件機率、貝氏定理與獨立性",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "108課綱",
+      "高二下數學",
+      "數A",
+      "數B",
+      "條件機率",
+      "乘法公式",
+      "獨立事件",
+      "全機率定理",
+      "貝氏定理"
+    ],
+    "estimated_minutes": 60
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：條件機率、乘法公式與獨立事件判別",
+      "highlight_box": {
+        "label": "條件機率與獨立性核心公式",
+        "content_md": "1. **條件機率定義**：在事件 $B$ 已經發生的前提下（$P(B) > 0$），事件 $A$ 發生的機率為：$$P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$$\n   - 等機率古典模型中，亦即「縮小樣本空間為 $B$」：$P(A \\mid B) = \\frac{n(A \\cap B)}{n(B)}$。\n2. **機率乘法公式**：$$P(A \\cap B) = P(B)P(A \\mid B) = P(A)P(B \\mid A)$$\n3. **獨立事件定義**：若兩事件 $A, B$ 滿足 $$P(A \\cap B) = P(A)P(B)$$ 則稱 $A$ 與 $B$ **獨立**（當 $P(A)>0, P(B)>0$ 時，等價於 $P(A \\mid B) = P(A)$ 且 $P(B \\mid A) = P(B)$）。"
+      },
+      "markdown_content": "在機率論中，新資訊的揭露會改變我們對事件發生可能性的評估，這正是**條件機率**的核心精神，而**獨立性**則是檢驗兩事件之間是否互不影響的精確數學準則。\n\n### 1. 條件機率與樣本空間縮小\n當得知「事件 $B$ 已發生」時，原本的樣本空間 $S$ 立刻限縮為 $B$，只剩下同時屬於 $A$ 與 $B$ 的交集部分 $A \\cap B$ 算成功。因此條件機率滿足一般機率的各種性質：\n- **互補性質**：$P(A' \\mid B) = 1 - P(A \\mid B)$（注意：不可對條件後方的 $B$ 取補集，即 $P(A \\mid B') \\neq 1 - P(A \\mid B)$！）。\n- **排容原理**：$P(A \\cup C \\mid B) = P(A \\mid B) + P(C \\mid B) - P(A \\cap C \\mid B)$。\n\n### 2. 獨立事件的延伸性質\n若事件 $A$ 與 $B$ 互相獨立，表示 $B$ 發生與否完全不影響 $A$ 的機率，由此可進一步推得：$(A, B')$、$(A', B)$ 以及 $(A', B')$ 這三對事件也**全部互相獨立**！常用於求「至少發生一次」之反面機率：$P(A \\cup B) = 1 - P(A' \\cap B') = 1 - P(A')P(B')$。\n\n### 3. 三事件獨立的嚴謹判別\n三個事件 $A, B, C$ 獨立，必須**同時**滿足「兩兩獨立」（$P(A\\cap B)=P(A)P(B)$ 等三式）且「三者交集乘積成立」（$P(A\\cap B\\cap C)=P(A)P(B)P(C)$），缺一不可。",
+      "tables": [
+        {
+          "caption": "「獨立事件」與「互斥事件」核心概念對照表",
+          "headers": [
+            "比較項目",
+            "獨立事件（Independent）",
+            "互斥事件（Mutually Exclusive）"
+          ],
+          "rows": [
+            [
+              "定義式",
+              "$P(A \\cap B) = P(A)P(B)$",
+              "$A \\cap B = \\emptyset$（故 $P(A \\cap B) = 0$）"
+            ],
+            [
+              "能否同時發生",
+              "可以（只要 $P(A), P(B) > 0$，必有交集）",
+              "絕對不能同時發生"
+            ],
+            [
+              "聯集機率算法",
+              "$P(A\\cup B) = P(A) + P(B) - P(A)P(B)$",
+              "$P(A\\cup B) = P(A) + P(B)$"
+            ],
+            [
+              "條件機率意義",
+              "$P(A \\mid B) = P(A)$（$B$ 不影響 $A$）",
+              "$P(A \\mid B) = 0$（發生 $B$ 就絕不發生 $A$）"
+            ],
+            [
+              "兩者關係",
+              "若 $P(A)>0$ 且 $P(B)>0$，**互斥必不獨立**（強烈排斥）",
+              "唯有其中一事件機率為 $0$ 時，才可能既互斥又獨立"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-conditional-venn",
+          "kind": "svg",
+          "caption": "圖 2-4-1：條件機率 P(A|B) 的樣本空間縮小示意——分母限縮為事件 B，分子為交集 A∩B",
+          "alt_text": "矩形樣本空間 S 內有圓形事件 A 與事件 B 交集，事件 B 塗淺藍色作為新分母，交集 A∩B 塗紅色斜線強調作為分子",
+          "code": "<svg viewBox=\"0 0 440 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"12\" y=\"12\" width=\"416\" height=\"191\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <text x=\"26\" y=\"34\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">原樣本空間 S</text>\n  <!-- Event B (new denominator) -->\n  <circle cx=\"268\" cy=\"108\" r=\"68\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <!-- Event A -->\n  <circle cx=\"172\" cy=\"108\" r=\"68\" fill=\"#fee2e2\" fill-opacity=\"0.35\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <!-- Intersection A∩B -->\n  <clipPath id=\"clipA\"><circle cx=\"172\" cy=\"108\" r=\"68\"/></clipPath>\n  <circle cx=\"268\" cy=\"108\" r=\"68\" fill=\"#ef4444\" fill-opacity=\"0.55\" clip-path=\"url(#clipA)\"/>\n  <!-- Re-stroke circles clearly -->\n  <circle cx=\"172\" cy=\"108\" r=\"68\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <circle cx=\"268\" cy=\"108\" r=\"68\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <text x=\"134\" y=\"112\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#b91c1c\">A</text>\n  <text x=\"306\" y=\"112\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">B（新樣本空間）</text>\n  <text x=\"220\" y=\"112\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#7f1d1d\">A ∩ B</text>\n  <text x=\"220\" y=\"194\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0f172a\">P(A | B) = P(A ∩ B) / P(B)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "兩事件「互斥」代表互不干擾，所以互斥事件就是獨立事件。",
+          "correction": "完全相反！當兩事件機率皆大於 $0$ 時，若彼此「互斥」（$P(A \\cap B) = 0$），代表一旦 $B$ 發生，$A$ 的機率立刻降為 $0$（$P(A \\mid B) = 0 \\neq P(A)$），兩者其實是**高度相依**的！"
+        },
+        {
+          "myth": "計算「已知快篩呈陽性，實際患病的機率」$P(\\text{患病} \\mid \\text{陽性})$，可以直接用「患者篩出陽性的準確率」$P(\\text{陽性} \\mid \\text{患病})$ 代替。",
+          "correction": "絕不可對調條件順序！一般而言 $P(A \\mid B) \\neq P(B \\mid A)$（統計學稱之為檢察官謬誤），必須透過下一個觀念的**貝氏定理**由反方向機率進行修正計算。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：條件機率計算與事件獨立性檢驗",
+          "problem_md": "同時投擲兩粒公正骰子，觀察其點數。設事件 $A$ 為「兩粒骰子點數和為 $7$」，事件 $B$ 為「第一粒骰子點數為奇數」。試求：\n(1) $P(A)$ 與 $P(B)$。\n(2) 條件機率 $P(A \\mid B)$，並判斷事件 $A$ 與 $B$ 是否獨立？",
+          "hint_md": "列出樣本空間 $36$ 種組合中屬於 $B$ 的 $18$ 種結果，數出其中點數和為 $7$ 的個數。",
+          "solution_md": "1. **(1) 計算個別機率**：\n   樣本空間總數 $n(S) = 6 \\times 6 = 36$。\n   - 點數和為 $7$ 的組合：$(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$ 共 $6$ 種，故 $P(A) = \\frac{6}{36} = \\frac{1}{6}$。\n   - 第一粒點數為奇數（$1, 3, 5$）共 $3 \\times 6 = 18$ 種，故 $P(B) = \\frac{18}{36} = \\frac{1}{2}$。\n2. **(2) 計算 $P(A \\mid B)$ 與檢驗獨立性**：\n   同時滿足 $A$ 與 $B$（第一粒奇數且和為 $7$）的組合為 $(1,6),(3,4),(5,2)$ 共 $3$ 種。\n   故 $P(A \\cap B) = \\frac{3}{36} = \\frac{1}{12}$。\n   $$P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{1/12}{1/2} = \\frac{1}{6}$$\n   由於 $P(A \\mid B) = \\frac{1}{6} = P(A)$（亦即 $P(A \\cap B) = \\frac{1}{12} = \\frac{1}{6} \\times \\frac{1}{2} = P(A)P(B)$），因此事件 $A$ 與事件 $B$ **互相獨立**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：全機率定理與貝氏定理（樹狀圖與因果反推）",
+      "highlight_box": {
+        "label": "全機率定理與貝氏定理公式",
+        "content_md": "設事件 $B_1, B_2, \\dots, B_n$ 構成樣本空間 $S$ 的一組**分割**（兩兩互斥、機率皆大於 $0$，且聯集為 $S$），對於任意事件 $A$（$P(A) > 0$）：\n1. **全機率定理**（正向依各分支加權加總）：$$P(A) = \\sum_{i=1}^n P(B_i)P(A \\mid B_i)$$\n2. **貝氏定理**（已知結果 $A$ 發生，反推屬於某個原因 $B_k$ 的事後機率）：$$P(B_k \\mid A) = \\frac{P(B_k \\cap A)}{P(A)} = \\frac{P(B_k)P(A \\mid B_k)}{\\sum_{i=1}^n P(B_i)P(A \\mid B_i)}$$"
+      },
+      "markdown_content": "**貝氏定理（Bayes' Theorem）**是從「結果」反推「原因」的數學工具：我們先有各原因的**事前機率（先驗機率）** $P(B_i)$，在取得新證據（觀察到結果 $A$）後，計算出更新後的**事後機率（後驗機率）** $P(B_k \\mid A)$。\n\n### 兩大實戰解題法（推薦！）\n1. **機率樹狀圖法（最通用）**：\n   - 第一層分支寫出各個前提／原因（分割 $B_1, B_2, \\dots$）的事前機率（總和為 $1$）。\n   - 第二層分支寫出條件機率 $P(A \\mid B_i)$。\n   - 把所有通往結果 $A$ 的路徑乘積加起來即為分母 $P(A)$；目標原因的那條路徑乘積就是分子。\n2. **假設總人數法 / $2\\times 2$ 列聯表法（防粗心首選）**：\n   - 遇到百分比題型（如疾病盛行率 $1\\%$、產品佔比與不良率）時，直接假設總樣本數為 **$10000$**，將所有小數轉成整數個數填入表格，即可瞬間看出交集與總數比例！",
+      "tables": [
+        {
+          "caption": "貝氏定理兩種核心解題策略比較表",
+          "headers": [
+            "解題策略",
+            "操作步驟",
+            "最適用題型"
+          ],
+          "rows": [
+            [
+              "機率樹狀圖法",
+              "第一層列 $P(B_i)$，第二層列 $P(A\\mid B_i)$，分子取目標路徑、分母取所有命中 $A$ 路徑之和",
+              "多階段抽球、賽局晉級、多條產線品質追蹤"
+            ],
+            [
+              "假設總數列聯表法",
+              "設總數為 $1000$ 或 $10000$，依比例算出各細格整數個數後直接作除法",
+              "醫療快篩真假陽性、垃圾郵件過濾、盛行率估算"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-bayes-tree",
+          "kind": "svg",
+          "caption": "圖 2-4-2：貝氏定理機率樹狀圖——以工廠甲、乙產線抽檢不良品為例（分母為兩條不良分支之和）",
+          "alt_text": "樹狀圖從總產量分出甲 0.6 與乙 0.4，甲分支再分不良 0.02 與良品 0.98；乙分支再分不良 0.05 與良品 0.95，標示目標分子與總不良率分母",
+          "code": "<svg viewBox=\"0 0 540 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"6\" y=\"6\" width=\"528\" height=\"213\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <!-- Root node -->\n  <circle cx=\"42\" cy=\"112\" r=\"6\" fill=\"#0f172a\"/>\n  <text x=\"42\" y=\"96\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f172a\">抽檢</text>\n  <!-- Branch 1: A and B -->\n  <line x1=\"48\" y1=\"110\" x2=\"165\" y2=\"65\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <line x1=\"48\" y1=\"114\" x2=\"165\" y2=\"159\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <text x=\"102\" y=\"76\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">0.6</text>\n  <text x=\"102\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#475569\">0.4</text>\n  <rect x=\"165\" y=\"48\" width=\"72\" height=\"34\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <text x=\"201\" y=\"69\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#1e3a8a\">甲機器</text>\n  <rect x=\"165\" y=\"142\" width=\"72\" height=\"34\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.8\"/>\n  <text x=\"201\" y=\"163\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#334155\">乙機器</text>\n  <!-- Branch 2 from A -->\n  <line x1=\"237\" y1=\"60\" x2=\"345\" y2=\"38\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <line x1=\"237\" y1=\"70\" x2=\"345\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <text x=\"292\" y=\"42\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#dc2626\">0.02</text>\n  <text x=\"292\" y=\"91\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">0.98</text>\n  <rect x=\"345\" y=\"22\" width=\"174\" height=\"32\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"432\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">不良：0.6×0.02 = 0.012</text>\n  <text x=\"398\" y=\"96\" font-size=\"11.5\" fill=\"#64748b\">良品（不列入分母）</text>\n  <!-- Branch 2 from B -->\n  <line x1=\"237\" y1=\"154\" x2=\"345\" y2=\"132\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <line x1=\"237\" y1=\"164\" x2=\"345\" y2=\"186\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <text x=\"292\" y=\"136\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#dc2626\">0.05</text>\n  <text x=\"292\" y=\"185\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">0.95</text>\n  <rect x=\"345\" y=\"116\" width=\"174\" height=\"32\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"432\" y=\"136\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">不良：0.4×0.05 = 0.020</text>\n  <text x=\"398\" y=\"190\" font-size=\"11.5\" fill=\"#64748b\">良品（不列入分母）</text>\n  <!-- Summary -->\n  <text x=\"270\" y=\"210\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f172a\">P(甲 | 不良) = 0.012 / (0.012 + 0.020) = 3/8</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「某快篩試劑的準確率高達 $95\\%$，所以一旦測出陽性，這個人就有 $95\\%$ 的機率真的生病了。」",
+          "correction": "這是常見的「基礎比率謬誤（Base Rate Neglect）」！當疾病的盛行率極低（例如僅 $1\\%$）時，數量龐大的健康人群所產生的「偽陽性人數」往往多於真正的患者，因此陽性者實際確診機率可能遠低於 $50\\%$！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：工業品管中的貝氏定理計算",
+          "problem_md": "某工廠由甲、乙兩部機器生產同一規格的電子零件，甲機器佔總產量的 $60\\%$、不良率為 $2\\%$；乙機器佔總產量的 $40\\%$、不良率為 $5\\%$。今從全廠總產品中隨機抽檢一個零件，發現是不良品，試求：\n(1) 抽檢到不良品的總機率。\n(2) 此不良品是由甲機器所生產的機率。",
+          "hint_md": "以甲、乙機器作為樣本空間分割，依全機率定理算出總不良率作為分母。",
+          "solution_md": "1. **(1) 求抽到不良品的機率（全機率定理）**：\n   設事件 $A$ 為「抽到不良品」，$B_1, B_2$ 分別表示產品來自甲、乙機器。\n   $$P(A) = P(B_1)P(A \\mid B_1) + P(B_2)P(A \\mid B_2) = 0.6 \\times 0.02 + 0.4 \\times 0.05 = 0.012 + 0.020 = 0.032$$\n   故抽檢到不良品的總機率為 **$3.2\\%$**（或 $\\frac{4}{125}$）。\n2. **(2) 反推為甲機器生產的機率（貝氏定理）**：\n   $$P(B_1 \\mid A) = \\frac{P(B_1)P(A \\mid B_1)}{P(A)} = \\frac{0.012}{0.032} = \\frac{12}{32} = \\frac{3}{8}$$\n   此不良品由甲機器生產的機率為 **$\\frac{3}{8}$**。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "設事件 $A$ 與事件 $B$ 為互相獨立的事件，已知 $P(A) = 0.4$ 且 $P(B) = 0.5$，則 $P(A \\cup B)$ 之值為何？",
+      "options": [
+        "(A) $0.2$",
+        "(B) $0.9$",
+        "(C) $0.8$",
+        "(D) $0.7$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "因 $A, B$ 獨立，故 $P(A \\cap B) = P(A)P(B) = 0.4 \\times 0.5 = 0.2$。由排容原理得 $P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = 0.4 + 0.5 - 0.2 = 0.7$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "一袋中有 $3$ 顆紅球與 $2$ 顆白球，甲、乙兩人依序從袋中各取一球（取後不放回）。若已知乙取出的是紅球，則甲也是取出紅球的條件機率為何？（請以最簡分數作答）",
+      "answer": "1/2",
+      "explanation_md": "計算交集機率 $P(\\text{甲紅} \\cap \\text{乙紅}) = \\frac{3}{5} \\times \\frac{2}{4} = \\frac{3}{10}$；抽籤對稱性知乙取到紅球的總機率為 $P(\\text{乙紅}) = \\frac{3}{5}$（亦可算 $\\frac{3}{5}\\cdot\\frac{2}{4} + \\frac{2}{5}\\cdot\\frac{3}{4} = \\frac{3}{5}$）。故 $P(\\text{甲紅} \\mid \\text{乙紅}) = \\frac{3/10}{3/5} = \\frac{1}{2}$。",
+      "answer_type": "fill_in",
+      "answer_display": "$\\dfrac{1}{2}$"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "advanced",
+      "question_md": "某罕見疾病的盛行率為 $1\\%$。現有一種快篩試劑，對於真正罹患該疾病者有 $90\\%$ 的機率驗出陽性；對於健康者亦有 $5\\%$ 的機率誤判為陽性（偽陽性）。若小安使用此快篩驗出陽性，請問他確實罹患該疾病的機率為何？",
+      "options": [
+        "(A) $\\frac{2}{13}$",
+        "(B) $\\frac{9}{10}$",
+        "(C) $\\frac{9}{14}$",
+        "(D) $\\frac{1}{11}$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "假設總人數為 $10000$ 人：患病者有 $10000 \\times 1\\% = 100$ 人（其中驗出陽性者 $100 \\times 90\\% = 90$ 人）；健康者有 $9900$ 人（其中誤判陽性者 $9900 \\times 5\\% = 495$ 人）。因此全部陽性人數為 $90 + 495 = 585$ 人，確實患病的條件機率為 $\\frac{90}{585} = \\frac{2}{13}$。",
+      "answer_type": "single_choice"
+    }
+  ],
+  "extensions": [
+    "ext-math-menelaus"
+  ]
+}

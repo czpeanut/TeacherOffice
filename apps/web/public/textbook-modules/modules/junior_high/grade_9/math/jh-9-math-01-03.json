@@ -1,0 +1,204 @@
+{
+  "id": "jh-9-math-01-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "1",
+    "unit_title": "第五冊 Ch1：相似形",
+    "section_code": "1-3",
+    "section_title": "相似三角形的應用與影子問題",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "影子問題",
+      "鏡面反射",
+      "過河測距",
+      "相似三角形應用",
+      "108課綱",
+      "生活素養"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "jh-9-math-01-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：日影與路燈影子測量模型",
+      "highlight_box": {
+        "label": "核心模型",
+        "content_md": "1. **太陽光影子模型（平行光線）**：同一時間與地點，太陽光視為**平行光**，形成兩個分離的直角相似三角形（AA 相似）：\n   $$\\frac{\\text{物體高度}}{\\text{物體影長}} = \\frac{\\text{標竿高度}}{\\text{標竿影長}}$$\n2. **路燈／點光源影子模型（發散光線）**：光線從燈泡頂端發出，形成「**A 字型**」重疊直角相似三角形：\n   $$\\frac{\\text{人高}}{\\text{燈高}} = \\frac{\\text{人影長}}{\\text{人影長} + \\text{人到燈柱的距離}}$$"
+      },
+      "markdown_content": "現實生活中許多無法直接用尺量測的距離（如樹高、旗桿高度、樓高），都可以利用「**相似三角形的對應邊成比例**」來間接測得。\n\n### 解題關鍵第一步：區分光線來源\n- **太陽光（遠距平行光）**：所有物體與其影子端點連線皆互相平行，因此「高度比 $=$ 影長比」，列式時直接將兩組獨立的「高：影長」相等即可。\n- **路燈（近距點光源）**：光線由同一點（燈頂）發散，人的影子與人到燈柱的水平距離會組合成大三角形的底邊，切記使用「**上比全**」或「**小直角三角形底：大直角三角形底**」！\n\n> 💡 **單位提醒**：題目常把身高寫成「公分（cm）」、影長或樹高寫成「公尺（m）」，列比例式前務必先統一單位！",
+      "tables": [
+        {
+          "caption": "太陽光影子 vs 路燈影子比較表",
+          "headers": [
+            "比較項目",
+            "太陽光影子",
+            "路燈點光源影子"
+          ],
+          "rows": [
+            [
+              "光線性質",
+              "視為平行線",
+              "由路燈頂端發散出的射線"
+            ],
+            [
+              "三角形結構",
+              "兩個獨立的直角三角形（AA 相似）",
+              "巢狀 A 字型直角三角形（AA 相似）"
+            ],
+            [
+              "比例列式",
+              "$\\frac{\\text{物高}}{\\text{物影}} = \\frac{\\text{人高}}{\\text{人影}}$",
+              "$\\frac{\\text{人高}}{\\text{燈高}} = \\frac{\\text{人影}}{\\text{人影} + \\text{人離燈柱距離}}$"
+            ],
+            [
+              "常見變形",
+              "部分影子落在斜坡或牆面上（須分段拆解）",
+              "人遠離或靠近路燈時，影長隨之變長或變短"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-shadow-measurement",
+          "kind": "svg",
+          "caption": "圖 1-3-1：太陽光（平行光）與路燈（點光源）影子相似三角形比較",
+          "alt_text": "左圖為太陽光平行光線照射旗桿與人形成兩個相似直角三角形；右圖為路燈光源形成巢狀 A 字型相似直角三角形",
+          "code": "<svg viewBox=\"0 0 560 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Sun parallel rays -->\n  <line x1=\"20\" y1=\"175\" x2=\"260\" y2=\"175\" stroke=\"#4b5563\" stroke-width=\"2\"/>\n  <!-- Pole -->\n  <line x1=\"65\" y1=\"50\" x2=\"65\" y2=\"175\" stroke=\"#1d6fa5\" stroke-width=\"3\"/>\n  <line x1=\"65\" y1=\"50\" x2=\"155\" y2=\"175\" stroke=\"#e67e22\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"65\" y1=\"175\" x2=\"155\" y2=\"175\" stroke=\"#1f2937\" stroke-width=\"3\"/>\n  <rect x=\"65\" y=\"165\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#1d6fa5\" stroke-width=\"1.5\"/>\n  <text x=\"50\" y=\"115\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d6fa5\">旗桿 H</text>\n  <text x=\"110\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f2937\">影長 L₁</text>\n  <!-- Person -->\n  <line x1=\"190\" y1=\"125\" x2=\"190\" y2=\"175\" stroke=\"#1e8449\" stroke-width=\"3\"/>\n  <line x1=\"190\" y1=\"125\" x2=\"226\" y2=\"175\" stroke=\"#e67e22\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"190\" y1=\"175\" x2=\"226\" y2=\"175\" stroke=\"#1f2937\" stroke-width=\"3\"/>\n  <rect x=\"190\" y=\"167\" width=\"8\" height=\"8\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"1.5\"/>\n  <text x=\"184\" y=\"150\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">人 h</text>\n  <text x=\"212\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f2937\">L₂</text>\n  <text x=\"110\" y=\"35\" text-anchor=\"middle\" font-size=\"12\" fill=\"#d35400\">平行太陽光</text>\n  <text x=\"140\" y=\"214\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">太陽光：H : L₁ = h : L₂</text>\n  <!-- Divider -->\n  <line x1=\"280\" y1=\"20\" x2=\"280\" y2=\"215\" stroke=\"#d1d5db\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <!-- Right: Streetlamp -->\n  <line x1=\"300\" y1=\"175\" x2=\"540\" y2=\"175\" stroke=\"#4b5563\" stroke-width=\"2\"/>\n  <!-- Lamp -->\n  <line x1=\"335\" y1=\"42\" x2=\"335\" y2=\"175\" stroke=\"#1d6fa5\" stroke-width=\"3\"/>\n  <circle cx=\"335\" cy=\"38\" r=\"6\" fill=\"#f59e0b\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <rect x=\"335\" y=\"165\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#1d6fa5\" stroke-width=\"1.5\"/>\n  <!-- Ray to ground -->\n  <line x1=\"335\" y1=\"42\" x2=\"515\" y2=\"175\" stroke=\"#e67e22\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <!-- Person inside -->\n  <line x1=\"455\" y1=\"131\" x2=\"455\" y2=\"175\" stroke=\"#1e8449\" stroke-width=\"3\"/>\n  <rect x=\"455\" y=\"167\" width=\"8\" height=\"8\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"1.5\"/>\n  <line x1=\"455\" y1=\"175\" x2=\"515\" y2=\"175\" stroke=\"#1f2937\" stroke-width=\"3\"/>\n  <text x=\"326\" y=\"110\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d6fa5\">燈 H</text>\n  <text x=\"448\" y=\"155\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">人 h</text>\n  <text x=\"395\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4b5563\">距離 d</text>\n  <text x=\"485\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">影長 x</text>\n  <text x=\"420\" y=\"214\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">路燈：h : H = x : (d + x)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "在路燈影子問題中，直接寫成「人高 : 燈高 $=$ 人影長 : 人與燈柱的距離」。",
+          "correction": "錯！人與燈柱的距離 $d$ **不是**大直角三角形的底邊！大三角形的底邊必須從燈柱底部一直算到影子的尖端，長度為 $d + x$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：太陽光測旗桿高度（注意單位換算）",
+          "problem_md": "身高 $160$ 公分的小明站在陽光下，測得他的影子長 $1.2$ 公尺；同一時間測得旁邊旗桿的影長為 $6$ 公尺，求旗桿的高度是多少公尺？",
+          "hint_md": "先將身高 $160$ 公分換算為 $1.6$ 公尺，再利用日影比例式。",
+          "solution_md": "1. 單位統一：$160$ 公分 $= 1.6$ 公尺。\n2. 設旗桿高度為 $H$ 公尺，因同一時間太陽光平行，對應直角三角形相似：\n   $$\\frac{H}{6} = \\frac{1.6}{1.2}$$\n3. 化簡右式 $\\frac{1.6}{1.2} = \\frac{4}{3}$，得 $\\frac{H}{6} = \\frac{4}{3} \\implies H = 8$ 公尺。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：路燈下的影長問題",
+          "problem_md": "路燈高度為 $4.5$ 公尺，身高 $1.5$ 公尺的小華站在距離燈柱底部 $4$ 公尺的水平地面上，求小華的影長為多少公尺？",
+          "hint_md": "設影長為 $x$ 公尺，畫出 A 字型直角三角形，底邊分別為 $x$ 與 $x+4$。",
+          "solution_md": "1. 設小華的影長為 $x$ 公尺。\n2. 因為人與燈柱皆垂直地面，故形成 A 字型直角相似三角形：\n   $$\\frac{\\text{人高}}{\\text{燈高}} = \\frac{x}{x + 4} \\implies \\frac{1.5}{4.5} = \\frac{x}{x + 4}$$\n3. 化簡得 $\\frac{1}{3} = \\frac{x}{x + 4} \\implies 3x = x + 4 \\implies 2x = 4 \\implies x = 2$ 公尺。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：鏡面反射與過河測距（X 字型）應用",
+      "highlight_box": {
+        "label": "實測關鍵",
+        "content_md": "1. **鏡面反射法**：光線經平面鏡反射時，「**入射角 $=$ 反射角**」，因此地面夾角相等，配合鉛直方向皆為 $90^\\circ$，構成 **AA 相似**：\n   $$\\frac{\\text{眼睛離地高}}{\\text{人到鏡子距離}} = \\frac{\\text{目標物高度}}{\\text{目標物到鏡子距離}}$$\n2. **過河測距（X 字型）**：在岸邊構造平行線或直角，利用**對頂角相等**與**平行線內錯角（或同位角）相等**形成 AA 相似，求出無法跨過的河寬。"
+      },
+      "markdown_content": "當現場沒有太陽（陰天）或不方便量影子時，測量人員常利用「**平面鏡反射**」或「**岸邊構造 X 字型相似三角形**」來求得高度與寬度。\n\n### 1. 平面鏡反射測高\n將小平面鏡平放於地面 $M$ 點，觀測者調整站立位置，直到剛好從鏡中看到大樓（或樹梢）頂端 $T$：\n- 設人眼在 $E$ 點、腳在 $A$ 點，大樓頂端為 $T$、底部為 $B$。\n- 由於 $\\angle EAM = \\angle TBM = 90^\\circ$，且由物理反射定律（入射角 $=$ 反射角）與餘角關係得 $\\angle EMA = \\angle TMB$，故 $\\triangle EAM \\sim \\triangle TBM$（AA 相似）。\n\n### 2. 過河測距（或障礙物測距）\n想測量河對岸 $A$ 點到本岸 $B$ 點的距離 $\\overline{AB}$，可在岸邊選取 $C, D, E$ 三點，使 $A, C, E$ 共線、$B, C, D$ 共線，並讓 $\\overline{DE} // \\overline{AB}$（或使 $\\angle B = \\angle D = 90^\\circ$），由對頂角相等即得 $\\triangle ABC \\sim \\triangle EDC$。",
+      "tables": [
+        {
+          "caption": "其他常見相似三角形應用題型整理",
+          "headers": [
+            "應用情境",
+            "幾何構造",
+            "相似判別",
+            "注意事項"
+          ],
+          "rows": [
+            [
+              "平面鏡測高",
+              "人眼與目標物分居鏡面兩側",
+              "AA 相似（$90^\\circ$ 與反射角）",
+              "人高要以「**眼睛離地高度**」計算，而非頭頂身高"
+            ],
+            [
+              "過河測寬",
+              "岸邊拉出 X 字型輔助三角形",
+              "AA 相似（對頂角與直角/內錯角）",
+              "務必確認頂點對應順序（如 $\\triangle ABC \\sim \\triangle EDC$）"
+            ],
+            [
+              "伸縮臂／縮放圖",
+              "頂點共線或坐標乘以倍率 $k$",
+              "AA 或 SAS 相似",
+              "面積會放大為原來的 $k^2$ 倍"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-mirror-river",
+          "kind": "svg",
+          "caption": "圖 1-3-2：鏡面反射測高（左）與 X 字型過河測寬（右）",
+          "alt_text": "左圖呈現眼睛經地面平面鏡反射看見大樓頂端形成兩個直角相似三角形；右圖呈現 X 字型過河測量河寬 AB",
+          "code": "<svg viewBox=\"0 0 560 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Mirror reflection -->\n  <line x1=\"20\" y1=\"175\" x2=\"265\" y2=\"175\" stroke=\"#4b5563\" stroke-width=\"2\"/>\n  <!-- Person -->\n  <line x1=\"55\" y1=\"115\" x2=\"55\" y2=\"175\" stroke=\"#1e8449\" stroke-width=\"3\"/>\n  <rect x=\"55\" y=\"167\" width=\"8\" height=\"8\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"1.5\"/>\n  <!-- Mirror -->\n  <rect x=\"95\" y=\"172\" width=\"24\" height=\"6\" rx=\"2\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"1.5\"/>\n  <!-- Building -->\n  <rect x=\"215\" y=\"35\" width=\"28\" height=\"140\" fill=\"#e8f4fd\" stroke=\"#1d6fa5\" stroke-width=\"2\"/>\n  <rect x=\"207\" y=\"165\" width=\"8\" height=\"10\" fill=\"none\" stroke=\"#1d6fa5\" stroke-width=\"1.5\"/>\n  <!-- Light rays -->\n  <line x1=\"55\" y1=\"115\" x2=\"107\" y2=\"172\" stroke=\"#d35400\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <line x1=\"107\" y1=\"172\" x2=\"215\" y2=\"35\" stroke=\"#d35400\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <text x=\"48\" y=\"110\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">眼 E</text>\n  <text x=\"55\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e8449\">A</text>\n  <text x=\"107\" y=\"193\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0284c7\">鏡 M</text>\n  <text x=\"212\" y=\"30\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d6fa5\">T</text>\n  <text x=\"215\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1d6fa5\">B</text>\n  <text x=\"140\" y=\"212\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#1f2937\">鏡面反射：∠EMA = ∠TMB</text>\n  <!-- Divider -->\n  <line x1=\"285\" y1=\"15\" x2=\"285\" y2=\"212\" stroke=\"#d1d5db\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <!-- Right: River X-shape -->\n  <rect x=\"300\" y=\"45\" width=\"245\" height=\"60\" fill=\"#dbeafe\" opacity=\"0.75\"/>\n  <text x=\"515\" y=\"78\" text-anchor=\"end\" font-size=\"12\" fill=\"#2563eb\">河面</text>\n  <!-- Triangle ABC & EDC -->\n  <line x1=\"345\" y1=\"38\" x2=\"345\" y2=\"125\" stroke=\"#1d6fa5\" stroke-width=\"2.5\"/>\n  <line x1=\"345\" y1=\"125\" x2=\"505\" y2=\"125\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"505\" y1=\"125\" x2=\"505\" y2=\"175\" stroke=\"#1e8449\" stroke-width=\"2.5\"/>\n  <line x1=\"345\" y1=\"38\" x2=\"505\" y2=\"175\" stroke=\"#d35400\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <rect x=\"345\" y=\"115\" width=\"9\" height=\"10\" fill=\"none\" stroke=\"#1d6fa5\" stroke-width=\"1.5\"/>\n  <rect x=\"496\" y=\"125\" width=\"9\" height=\"10\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"1.5\"/>\n  <circle cx=\"446\" cy=\"125\" r=\"3.5\" fill=\"#d35400\"/>\n  <text x=\"345\" y=\"30\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d6fa5\">A</text>\n  <text x=\"333\" y=\"130\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d6fa5\">B</text>\n  <text x=\"446\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">C</text>\n  <text x=\"514\" y=\"130\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">D</text>\n  <text x=\"514\" y=\"182\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">E</text>\n  <text x=\"425\" y=\"212\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#1f2937\">過河測寬：△ABC ~ △EDC (AA)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "在 X 字型測距圖中，看到 $\\overline{AB} // \\overline{DE}$ 就隨意寫成 $\\overline{AB} : \\overline{DE} = \\overline{BC} : \\overline{CE}$。",
+          "correction": "寫錯對應邊了！對頂角 $\\angle ACB = \\angle ECD$、直角 $\\angle B = \\angle D$，因此 $\\triangle ABC \\sim \\triangle EDC$。$\\overline{BC}$ 的對應邊是 $\\overline{DC}$（同一條直線上），而不是 $\\overline{CE}$！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：利用平面鏡反射測量大樓高度",
+          "problem_md": "小安眼睛離地面的高度為 $1.5$ 公尺，他將一面小平面鏡平放在地面上，並站在距離鏡子 $2$ 公尺的位置，剛好從鏡中看到距離鏡子 $12$ 公尺處一棟大樓的頂端。請問這棟大樓的高度是多少公尺？",
+          "hint_md": "眼睛高度、人到鏡距離與大樓高度、大樓到鏡距離成正比。",
+          "solution_md": "1. 由光線反射性質（入射角 $=$ 反射角）與人、樓皆垂直地面，得觀測三角形與大樓三角形 **AA 相似**。\n2. 設大樓高度為 $H$ 公尺，列比例式：\n   $$\\frac{1.5}{2} = \\frac{H}{12}$$\n3. 解得 $2H = 1.5 \\times 12 = 18 \\implies H = 9$ 公尺。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "在同一時間與地點，垂直立於水平地面上長 $2$ 公尺的竹竿影長為 $1.5$ 公尺，若測得旁邊一棵大樹的影長為 $9$ 公尺，則大樹的高度是多少公尺？",
+      "options": [
+        "(A) $12$ 公尺",
+        "(B) $10$ 公尺",
+        "(C) $6.75$ 公尺",
+        "(D) $13.5$ 公尺"
+      ],
+      "answer": "(A)",
+      "explanation_md": "同一時間太陽光平行，故物高與影長成正比。設大樹高 $H$ 公尺，則 $\\frac{H}{9} = \\frac{2}{1.5} = \\frac{4}{3} \\implies H = 12$ 公尺。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "一支高度為 $6$ 公尺的路燈垂直立於水平地面上，身高 $1.8$ 公尺的小偉站在距離燈柱底部 $7$ 公尺處，則小偉在地面上的影長為多少公尺？",
+      "answer": "3",
+      "explanation_md": "設小偉的影長為 $x$ 公尺。由路燈發散光線形成 A 字型相似直角三角形，得 $\\frac{1.8}{6} = \\frac{x}{x + 7}$。化簡左式得 $\\frac{3}{10} = \\frac{x}{x + 7} \\implies 10x = 3x + 21 \\implies 7x = 21 \\implies x = 3$ 公尺。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "測量員欲測量河寬 $\\overline{AB}$，在河岸設計如 X 字型的相似測量路線：$B$、$C$、$D$ 共線，$A$、$C$、$E$ 共線，且 $\\angle B = \\angle D = 90^\\circ$。已知測得 $\\overline{BC} = 24$ 公尺、$\\overline{CD} = 6$ 公尺、$\\overline{DE} = 8$ 公尺，求河寬 $\\overline{AB}$ 為多少公尺？",
+      "answer": "32 公尺",
+      "explanation_md": "1. 在 $\\triangle ABC$ 與 $\\triangle EDC$ 中，因為 $\\angle B = \\angle D = 90^\\circ$，且 $\\angle ACB = \\angle ECD$（對頂角相等），故 $\\triangle ABC \\sim \\triangle EDC$（AA 相似）。\n2. 對應邊成比例：\n$$\\frac{\\overline{AB}}{\\overline{ED}} = \\frac{\\overline{BC}}{\\overline{DC}} \\implies \\frac{\\overline{AB}}{8} = \\frac{24}{6} = 4$$\n3. 解得 $\\overline{AB} = 8 \\times 4 = 32$ 公尺。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

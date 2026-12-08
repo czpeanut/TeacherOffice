@@ -1,0 +1,179 @@
+{
+  "id": "jh-9-math-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "1",
+    "unit_title": "第五冊 Ch1：相似形",
+    "section_code": "1-2",
+    "section_title": "相似多邊形與三角形相似性質",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "相似三角形",
+      "AA相似",
+      "SAS相似",
+      "SSS相似",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "jh-8-math-03-01",
+    "jh-9-math-01-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：相似多邊形的定義",
+      "highlight_box": {
+        "label": "核心定義",
+        "content_md": "兩個邊數相同的多邊形，若滿足下列**兩個條件**，則稱為相似多邊形（記為 $\\sim$）：\n1. **對應角相等**\n2. **對應邊長成比例**（比值稱為縮放倍率 $k$）"
+      },
+      "markdown_content": "在幾何中，「全等」是形狀與大小完全相同；「相似」則是**形狀相同，但大小可以依比例縮放**。\n\n> ⚠️ **注意**：對於四邊形以上的多邊形，**只有對應角相等**或**只有對應邊成比例**，皆**不足以**保證相似！\n- 反例 1：正方形與長方形（對應角皆為 $90^\\circ$，但對應邊不成比例 $\\rightarrow$ 不相似）。\n- 反例 2：正方形與菱形（對應邊皆成比例，但對應角不一定相等 $\\rightarrow$ 不相似）。",
+      "tables": [
+        {
+          "caption": "常見多邊形相似性快速判別表",
+          "headers": [
+            "圖形組合",
+            "是否一定相似",
+            "關鍵原因"
+          ],
+          "rows": [
+            [
+              "任意兩個正 $n$ 邊形（如正三角形、正方形）",
+              "是",
+              "內角固定且各邊等長，對應邊必成比例"
+            ],
+            [
+              "任意兩個圓形",
+              "是",
+              "形狀完全由半徑決定，縮放比即半徑比"
+            ],
+            [
+              "任意兩個等腰直角三角形",
+              "是",
+              "內角固定為 $45^\\circ, 45^\\circ, 90^\\circ$"
+            ],
+            [
+              "任意兩個長方形",
+              "否",
+              "角雖相等，但長寬比不一定相同"
+            ],
+            [
+              "任意兩個菱形",
+              "否",
+              "邊雖成比例，但內角度數不一定相同"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要兩個四邊形的四個角分別相等，它們就相似。",
+          "correction": "錯！三角形只要對應角相等就必相似（AA），但四邊形以上（如正方形與長方形）還必須檢查對應邊是否成比例。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：三角形的相似判別性質（AA、SAS、SSS）",
+      "highlight_box": {
+        "label": "三大判別性質",
+        "content_md": "若 $\\triangle ABC$ 與 $\\triangle DEF$ 滿足以下任一條件，則 $\\triangle ABC \\sim \\triangle DEF$：\n- **AA 相似**：兩組對應角相等（$\\angle A=\\angle D,\\ \\angle B=\\angle E$）\n- **SAS 相似**：兩組對應邊成比例，且其**夾角**相等（$\\frac{\\overline{AB}}{\\overline{DE}}=\\frac{\\overline{AC}}{\\overline{DF}}$ 且 $\\angle A=\\angle D$）\n- **SSS 相似**：三組對應邊成比例（$\\frac{\\overline{AB}}{\\overline{DE}}=\\frac{\\overline{BC}}{\\overline{EF}}=\\frac{\\overline{CA}}{\\overline{FD}}$）"
+      },
+      "markdown_content": "在會考與段考題型中，**AA 相似**是最常使用的判別工具，常見的圖形結構包括「A 字型（平行截線）」、「X 字型（蝴蝶結對頂角）」與「子母相似型（直角三角形斜邊上的高）」。\n\n當 $\\triangle ABC \\sim \\triangle DEF$ 且對應邊長比為 $a : b$ 時：\n- **對應高比、對應中線比、對應角平分線比、周長比** $= a : b$\n- **面積比** $= a^2 : b^2$",
+      "visuals": [
+        {
+          "visual_id": "vis-similar-triangles",
+          "kind": "svg",
+          "caption": "圖 1-2-1：AA 相似三角形與常見對應高比例關係",
+          "alt_text": "兩個相似三角形 ABC 與 DEF，標示對應角相等與對應邊比例",
+          "code": "<svg viewBox=\"0 0 520 222\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Triangle ABC -->\n  <polygon points=\"40,165 180,165 130,35\" fill=\"#e8f4fd\" stroke=\"#1d6fa5\" stroke-width=\"2.5\"/>\n  <line x1=\"130\" y1=\"35\" x2=\"130\" y2=\"165\" stroke=\"#e67e22\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <rect x=\"130\" y=\"155\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#e67e22\" stroke-width=\"1.5\"/>\n  <text x=\"24\" y=\"178\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d6fa5\">B</text>\n  <text x=\"184\" y=\"178\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d6fa5\">C</text>\n  <text x=\"125\" y=\"25\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d6fa5\">A</text>\n  <text x=\"135\" y=\"110\" font-size=\"12\" fill=\"#d35400\">h₁</text>\n  <!-- Similarity symbol -->\n  <text x=\"232\" y=\"110\" font-size=\"26\" font-weight=\"bold\" fill=\"#333\">~</text>\n  <!-- Triangle DEF (scaled 1.25x) -->\n  <polygon points=\"285,175 460,175 398,15\" fill=\"#eafaf1\" stroke=\"#1e8449\" stroke-width=\"2.5\"/>\n  <line x1=\"398\" y1=\"15\" x2=\"398\" y2=\"175\" stroke=\"#e67e22\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <rect x=\"398\" y=\"165\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#e67e22\" stroke-width=\"1.5\"/>\n  <text x=\"268\" y=\"186\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e8449\">E</text>\n  <text x=\"465\" y=\"186\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e8449\">F</text>\n  <text x=\"393\" y=\"12\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e8449\">D</text>\n  <text x=\"403\" y=\"105\" font-size=\"12\" fill=\"#d35400\">h₂</text>\n  <text x=\"260\" y=\"212\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1f2937\">邊長比 = h₁ : h₂ = k，面積比 = k²</text>\n</svg>"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：A 字型相似求線段長",
+          "problem_md": "在 $\\triangle ABC$ 中，$D$、$E$ 分別在 $\\overline{AB}$、$\\overline{AC}$ 上，且 $\\overline{DE} // \\overline{BC}$。若 $\\overline{AD} = 6$，$\\overline{DB} = 4$，$\\overline{DE} = 9$，求 $\\overline{BC}$ 的長度。",
+          "hint_md": "利用平行線同位角相等，先證明 $\\triangle ADE \\sim \\triangle ABC$（AA 相似）。",
+          "solution_md": "1. 因為 $\\overline{DE} // \\overline{BC}$，所以 $\\angle ADE = \\angle B$、$\\angle AED = \\angle C$（同位角相等）。\n2. 故 $\\triangle ADE \\sim \\triangle ABC$（**AA 相似**）。\n3. 對應邊成比例：\n$$\\frac{\\overline{AD}}{\\overline{AB}} = \\frac{\\overline{DE}}{\\overline{BC}} \\implies \\frac{6}{6+4} = \\frac{9}{\\overline{BC}}$$\n4. 解得 $\\frac{6}{10} = \\frac{9}{\\overline{BC}} \\implies \\overline{BC} = \\frac{90}{6} = 15$。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：直角三角形子母相似",
+          "problem_md": "在直角 $\\triangle ABC$ 中，$\\angle BAC = 90^\\circ$，$\\overline{AD} \\perp \\overline{BC}$ 於 $D$。若 $\\overline{BD} = 4$，$\\overline{DC} = 9$，求 $\\overline{AD}$ 與 $\\overline{AB}$。",
+          "hint_md": "證明 $\\triangle ABD \\sim \\triangle CAD$ 與 $\\triangle ABD \\sim \\triangle CBA$。",
+          "solution_md": "1. 由互餘關係得 $\\angle BAD = \\angle C$，又 $\\angle ADB = \\angle CDA = 90^\\circ$，故 $\\triangle ABD \\sim \\triangle CAD$（AA 相似）。\n2. 由母子相似性質（比例中項）：\n   - $\\overline{AD}^2 = \\overline{BD} \\times \\overline{DC} = 4 \\times 9 = 36 \\implies \\overline{AD} = 6$\n   - $\\overline{AB}^2 = \\overline{BD} \\times \\overline{BC} = 4 \\times (4+9) = 52 \\implies \\overline{AB} = 2\\sqrt{13}$"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要兩組對應邊成比例，且有一組對應角相等，兩三角形就必相似（SSA）。",
+          "correction": "錯！必須是該對應角為兩成比例邊的**夾角**（SAS）才保證相似；SSA 不一定相似。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一組圖形**不一定**相似？",
+      "options": [
+        "(A) 兩個半徑不同的圓",
+        "(B) 兩個邊長不同的正六邊形",
+        "(C) 兩個等腰直角三角形",
+        "(D) 兩個長寬不同的長方形"
+      ],
+      "answer": "(D)",
+      "explanation_md": "長方形的四個角雖皆為 $90^\\circ$，但若長寬比不同，對應邊不成比例，故不一定相似。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "已知 $\\triangle ABC \\sim \\triangle DEF$，若 $\\overline{AB} : \\overline{DE} = 2 : 5$，且 $\\triangle ABC$ 的面積為 $12$，則 $\\triangle DEF$ 的面積為多少？",
+      "answer": "75",
+      "explanation_md": "相似三角形的面積比等於對應邊長的平方比，即 $2^2 : 5^2 = 4 : 25$。設 $\\triangle DEF$ 面積為 $x$，則 $4 : 25 = 12 : x \\implies x = 75$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "在 $\\triangle ABC$ 中，$D$ 在 $\\overline{AB}$ 上，$E$ 在 $\\overline{AC}$ 上，已知 $\\overline{AD}=3, \\overline{DB}=5, \\overline{AE}=4, \\overline{EC}=2$。請問 $\\triangle ADE$ 與 $\\triangle ACB$ 是否相似？若相似，請寫出相似性質；若 $\\overline{DE}=5$，求 $\\overline{BC}$。",
+      "answer": "相似（SAS 相似）；BC = 10",
+      "explanation_md": "檢查夾角 $\\angle A$ 的兩鄰邊比：$\\frac{\\overline{AD}}{\\overline{AC}} = \\frac{3}{4+2} = \\frac{1}{2}$，且 $\\frac{\\overline{AE}}{\\overline{AB}} = \\frac{4}{3+5} = \\frac{1}{2}$。因為夾角 $\\angle A$ 共用且兩邊成比例，故 $\\triangle ADE \\sim \\triangle ACB$（**SAS 相似**，注意頂點對應順序！）。因此 $\\overline{BC} = 2 \\times \\overline{DE} = 10$。",
+      "answer_type": "calculation"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "answer_type": "single_choice",
+      "level": "intermediate",
+      "question_md": "在 $\\triangle ABC$ 中，$D, E$ 分別在 $\\overline{AB}, \\overline{AC}$ 上且 $\\overline{DE} // \\overline{BC}$。若 $\\overline{AD} : \\overline{DB} = 2 : 3$，則 $\\triangle ADE$ 面積與四邊形 $DBCE$ 面積之比為何？",
+      "options": [
+        "(A) $4 : 9$",
+        "(B) $4 : 21$",
+        "(C) $2 : 5$",
+        "(D) $4 : 25$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "因 $\\overline{AD}:\\overline{AB} = 2:5$，故 $\\triangle ADE$ 面積與 $\\triangle ABC$ 面積比為 $2^2 : 5^2 = 4 : 25$，因此 $\\triangle ADE$ 與梯形 $DBCE$ 面積比為 $4 : (25 - 4) = 4 : 21$。"
+    }
+  ],
+  "extensions": [
+    "ext-math-menelaus",
+    "ext-math-ceva"
+  ]
+}

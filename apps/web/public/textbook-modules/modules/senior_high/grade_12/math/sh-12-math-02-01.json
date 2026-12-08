@@ -1,0 +1,212 @@
+{
+  "id": "sh-12-math-02-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "選修下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "選修數甲/數乙：複數平面、二次曲線與機率統計二",
+    "section_code": "2-1",
+    "section_title": "複數極式與隸美弗定理（數甲）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "複數平面",
+      "複數極式",
+      "輻角",
+      "隸美弗定理",
+      "n次方根",
+      "選修數學甲",
+      "108課綱"
+    ],
+    "estimated_minutes": 55
+  },
+  "concepts": [
+    {
+      "concept_id": "sh-12-math-02-01-c-01",
+      "title": "觀念一：複數平面、複數極式與乘除的幾何意義",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "- **複數極式**：設非零複數 $z = a + bi$（$a, b \\in \\mathbb{R}$），其**向徑（絕對值）** $r = |z| = \\sqrt{a^2 + b^2} > 0$，**輻角** $\\theta$ 滿足 $\\cos\\theta = \\frac{a}{r}$、$\\sin\\theta = \\frac{b}{r}$，則極式為：\n  $$z = r(\\cos\\theta + i\\sin\\theta)$$\n  其中滿足 $0 \\le \\theta < 2\\pi$（部分教材採 $(-\\pi, \\pi]$）的輻角稱為**主輻角**，記作 $\\operatorname{Arg}(z)$。\n- **極式乘除法**（設 $z_1 = r_1(\\cos\\theta_1 + i\\sin\\theta_1)$，$z_2 = r_2(\\cos\\theta_2 + i\\sin\\theta_2)$）：\n  $$z_1 z_2 = r_1 r_2\\big[\\cos(\\theta_1 + \\theta_2) + i\\sin(\\theta_1 + \\theta_2)\\big]$$\n  $$\\frac{z_1}{z_2} = \\frac{r_1}{r_2}\\big[\\cos(\\theta_1 - \\theta_2) + i\\sin(\\theta_1 - \\theta_2)\\big]\\quad (z_2 \\ne 0)$$\n- **幾何意義**：複數乘以 $z_2$ 相當於將原複數在複數平面上對原點**伸縮 $r_2$ 倍，並逆時針旋轉 $\\theta_2$ 弧度**。"
+      },
+      "markdown_content": "將複數 $z = a + bi$ 對應到平面坐標點 $(a, b)$，橫軸為**實軸**、縱軸為**虛軸**，此平面稱為**複數平面（高斯平面）**。利用極坐標 $(r, \\theta)$ 描述複數，可以將繁瑣的複數乘除與旋轉幾何緊密結合。\n\n### 1. 標準極式的三大檢核條件\n一個複數表達成極式 $r(\\cos\\theta + i\\sin\\theta)$ 時，必須嚴格滿足三項條件：\n1. 前方的伸縮倍率 $r$ 必須為**正實數**（$r > 0$）。\n2. 括號內實部為 $+\\cos\\theta$、虛部為 $+i\\sin\\theta$（中間必須是**加號**，且兩者角度 $\\theta$ **必須完全相同**）。\n3. 遇到非標準形式（如 $\\sin\\alpha + i\\cos\\alpha$ 或 $\\cos\\alpha - i\\sin\\alpha$）時，須先利用三角恆等式（餘角關係 $\\cos(\\frac{\\pi}{2}-\\alpha)$ 或負角關係 $\\cos(-\\alpha) + i\\sin(-\\alpha)$）化為標準極式，才能讀取正確輻角。\n\n### 2. 共軛複數與距離公式\n- 共軛複數 $\\bar{z} = a - bi$ 在複數平面上與 $z$ **對稱於實軸**，因此 $|\\bar{z}| = |z| = r$，且若 $z$ 的輻角為 $\\theta$，則 $\\bar{z}$ 的輻角為 $-\\theta$，滿足 $z\\bar{z} = |z|^2 = r^2$。\n- 複數平面上兩點 $z_1, z_2$ 的距離即為 $|z_1 - z_2|$；若將向量 $\\overrightarrow{OZ_1}$ 以原點為中心逆時針旋轉 $\\alpha$ 並伸縮 $k$ 倍得到 $\\overrightarrow{OZ_2}$，則複數關係為 $z_2 = k(\\cos\\alpha + i\\sin\\alpha)z_1$。",
+      "tables": [
+        {
+          "caption": "常見非標準複數型態化為標準極式對照表",
+          "headers": [
+            "常見形式",
+            "化簡關鍵（三角恆等式）",
+            "標準極式",
+            "輻角（若 $\\alpha$ 為銳角）"
+          ],
+          "rows": [
+            [
+              "$\\cos\\alpha - i\\sin\\alpha$",
+              "$\\cos(-\\alpha) = \\cos\\alpha,\\ \\sin(-\\alpha) = -\\sin\\alpha$",
+              "$\\cos(-\\alpha) + i\\sin(-\\alpha)$",
+              "$-\\alpha$（主輻角 $2\\pi - \\alpha$）"
+            ],
+            [
+              "$-\\cos\\alpha - i\\sin\\alpha$",
+              "差角 $\\pi$（對原點對稱）",
+              "$\\cos(\\pi + \\alpha) + i\\sin(\\pi + \\alpha)$",
+              "$\\pi + \\alpha$"
+            ],
+            [
+              "$\\sin\\alpha + i\\cos\\alpha$",
+              "餘角互換 $\\frac{\\pi}{2} - \\alpha$",
+              "$\\cos\\left(\\frac{\\pi}{2} - \\alpha\\right) + i\\sin\\left(\\frac{\\pi}{2} - \\alpha\\right)$",
+              "$\\frac{\\pi}{2} - \\alpha$"
+            ],
+            [
+              "$-1 + \\sqrt{3}i$",
+              "提出 $r = \\sqrt{(-1)^2 + (\\sqrt{3})^2} = 2$",
+              "$2\\left(\\cos\\frac{2\\pi}{3} + i\\sin\\frac{2\\pi}{3}\\right)$",
+              "$\\frac{2\\pi}{3}$（$120^\\circ$）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-math-2-1-complex-rotation",
+          "kind": "svg",
+          "caption": "圖 2-1-1：複數乘法的幾何意義——z₁·z₂ 的長度為 r₁r₂，輻角為 θ₁ + θ₂（對原點伸縮並逆時針旋轉）",
+          "alt_text": "高斯平面上畫出複數 z₁ 與 z₁z₂ 的位置向量，顯示長度由 r₁ 變為 r₁r₂，輻角由 θ₁ 增加 θ₂ 成為 θ₁+θ₂",
+          "code": "<svg viewBox=\"0 0 460 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Axes -->\n  <line x1=\"45\" y1=\"200\" x2=\"420\" y2=\"200\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"110\" y1=\"230\" x2=\"110\" y2=\"22\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"420,196 429,200 420,204\" fill=\"#1f2937\"/>\n  <polygon points=\"106,22 110,13 114,22\" fill=\"#1f2937\"/>\n  <text x=\"435\" y=\"204\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">實軸 (Re)</text>\n  <text x=\"118\" y=\"22\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">虛軸 (Im)</text>\n  <text x=\"96\" y=\"216\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">O</text>\n\n  <!-- Vector z1: length 130, angle 25 deg -> (110+117.8, 200-54.9) = (227.8, 145.1) -->\n  <line x1=\"110\" y1=\"200\" x2=\"227.8\" y2=\"145.1\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <circle cx=\"227.8\" cy=\"145.1\" r=\"4.5\" fill=\"#2563eb\"/>\n  <text x=\"236\" y=\"145\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">z₁ (r₁, θ₁)</text>\n  <text x=\"175\" y=\"184\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">r₁</text>\n\n  <!-- Vector z1*z2: length 175, angle 65 deg -> (110+74.0, 200-158.6) = (184.0, 41.4) -->\n  <line x1=\"110\" y1=\"200\" x2=\"184.0\" y2=\"41.4\" stroke=\"#dc2626\" stroke-width=\"2.6\"/>\n  <circle cx=\"184.0\" cy=\"41.4\" r=\"4.5\" fill=\"#dc2626\"/>\n  <text x=\"193\" y=\"44\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">z₁z₂ (r₁r₂, θ₁+θ₂)</text>\n  <text x=\"134\" y=\"110\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">r₁r₂</text>\n\n  <!-- Angle theta1 arc (r=55) -->\n  <path d=\"M 165 200 A 55 55 0 0 0 159.8 176.8\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <text x=\"170\" y=\"193\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">θ₁</text>\n\n  <!-- Rotation arc theta2 (r=85) from 25 deg to 65 deg -->\n  <path d=\"M 187.0 164.1 A 85 85 0 0 0 145.9 123.0\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n  <polygon points=\"143,128 145.9,123 151,126\" fill=\"#059669\"/>\n  <text x=\"180\" y=\"128\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">旋轉 θ₂</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「複數 $z = -2(\\cos 30^\\circ + i\\sin 30^\\circ)$ 的主輻角是 $30^\\circ$，向徑是 $-2$。」",
+          "correction": "錯！向徑（絕對值）$r$ 必須**恆為正數**，不可為負！必須將負號納入角度中：$-1 = \\cos 180^\\circ + i\\sin 180^\\circ$，故 $z = 2\\big[\\cos(180^\\circ + 30^\\circ) + i\\sin(180^\\circ + 30^\\circ)\\big] = 2(\\cos 210^\\circ + i\\sin 210^\\circ)$，因此向徑為 $2$、主輻角為 $210^\\circ$。"
+        },
+        {
+          "myth": "「若 $z = \\sin 20^\\circ + i\\cos 20^\\circ$，則其輻角就是 $20^\\circ$。」",
+          "correction": "錯！極式標準型規定**實部必須是 $\\cos\\theta$、虛部必須是 $\\sin\\theta$**。利用餘角轉換得 $\\sin 20^\\circ + i\\cos 20^\\circ = \\cos 70^\\circ + i\\sin 70^\\circ$，因此主輻角應為 $70^\\circ$（而非 $20^\\circ$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "sh-12-math-02-01-ex-01",
+          "title": "範例 1：複數平面上的旋轉與正方形頂點坐標",
+          "problem_md": "在複數平面上，點 $A$ 代表複數 $z_1 = 3 + i$，以原點 $O$ 為中心，將線段 $OA$ 逆時針旋轉 $90^\\circ$ 後得點 $B(z_2)$，再將 $OB$ 的長度伸長為原來的 $2$ 倍並順時針旋轉 $30^\\circ$ 後得點 $C(z_3)$。試求：\n(1) 複數 $z_2$ 的直角坐標表示；\n(2) 若以 $OA, OB$ 為鄰邊作正方形 $OADB$，求頂點 $D$ 所代表的複數。",
+          "hint_md": "(1) 逆時針旋轉 $90^\\circ$ 等價於乘以 $\\cos 90^\\circ + i\\sin 90^\\circ = i$；(2) 正方形對角線向量滿足 $\\overrightarrow{OD} = \\overrightarrow{OA} + \\overrightarrow{OB}$。",
+          "solution_md": "1. **求 $z_2$**：\n   將 $OA$ 逆時針旋轉 $90^\\circ$ 且長度不變（$r = 1$），即乘以 $i$：\n   $$z_2 = (3 + i)\\cdot i = 3i + i^2 = -1 + 3i$$\n   （驗證：$z_3$ 為 $z_2 \\cdot 2(\\cos(-30^\\circ) + i\\sin(-30^\\circ)) = (-1+3i)(\\sqrt{3}-i)$，本題先求得 $z_2 = -1 + 3i$。）\n2. **求正方形第四頂點 $D$**：\n   因 $\\overrightarrow{OD} = \\overrightarrow{OA} + \\overrightarrow{OB}$（平行四邊形法則），故 $D$ 點對應的複數為：\n   $$z_D = z_1 + z_2 = (3 + i) + (-1 + 3i) = 2 + 4i$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "sh-12-math-02-01-c-02",
+      "title": "觀念二：隸美弗定理與複數的 n 次方根",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **隸美弗定理（De Moivre's Theorem）**：對任意實數 $\\theta$ 與任意整數 $n \\in \\mathbb{Z}$，\n   $$\\big[r(\\cos\\theta + i\\sin\\theta)\\big]^n = r^n(\\cos n\\theta + i\\sin n\\theta)$$\n2. **複數的 $n$ 次方根**：設非零複數 $z_0 = r(\\cos\\theta + i\\sin\\theta)$，$n$ 為正整數，則方程式 $z^n = z_0$ 在複數系中有恰好 $n$ 個相異根：\n   $$z_k = \\sqrt[n]{r}\\left[\\cos\\left(\\frac{\\theta + 2k\\pi}{n}\\right) + i\\sin\\left(\\frac{\\theta + 2k\\pi}{n}\\right)\\right],\\quad k = 0, 1, 2, \\dots, n-1$$\n3. **$1$ 的 $n$ 次方根（單位根）**：令 $\\omega = \\cos\\frac{2\\pi}{n} + i\\sin\\frac{2\\pi}{n}$，則 $1$ 的 $n$ 個 $n$ 次方根為 $1, \\omega, \\omega^2, \\dots, \\omega^{n-1}$，且：\n   - $1 + \\omega + \\omega^2 + \\cdots + \\omega^{n-1} = 0$\n   - $z^n - 1 = (z - 1)(z - \\omega)(z - \\omega^2)\\cdots(z - \\omega^{n-1})$"
+      },
+      "markdown_content": "**隸美弗定理**將複數的高次方運算化為極其簡單的「長度取 $n$ 次方、輻角乘 $n$ 倍」。這不僅能大幅簡化複數高次方計算，更是代數基本定理中「求任意複數之 $n$ 次方根」的核心工具。\n\n### 1. $n$ 次方根的幾何結構\n由公式 $z_k = \\sqrt[n]{r}\\big[\\cos\\frac{\\theta+2k\\pi}{n} + i\\sin\\frac{\\theta+2k\\pi}{n}\\big]$ 可知：\n- 所有 $n$ 個方根的絕對值皆相等（$|z_k| = \\sqrt[n]{r}$），因此它們全部分布在**以原點為圓心、半徑為 $\\sqrt[n]{r}$ 的圓周上**。\n- 相鄰兩個方根的輻角固定相差 $\\frac{2\\pi}{n}$，因此這 $n$ 個點恰好在圓周上**均勻等分**，構成一個**正 $n$ 邊形**（當 $n \\ge 3$ 時）！\n- 若已知 $z^n = z_0$ 的其中一個根 $w_1$，則將 $w_1$ 依序乘以 $1$ 的 $n$ 次單位根 $1, \\omega, \\omega^2, \\dots, \\omega^{n-1}$，即可得到全部 $n$ 個根，且這 $n$ 個根的和恆為 $0$（$n \\ge 2$）。\n\n### 2. 常見特例：$1$ 的三次方根（$\\omega$ 性質）\n當 $n = 3$ 時，$z^3 = 1 \\implies (z - 1)(z^2 + z + 1) = 0$。令非實根 $\\omega = \\cos\\frac{2\\pi}{3} + i\\sin\\frac{2\\pi}{3} = \\frac{-1 + \\sqrt{3}i}{2}$，則：\n1. $\\omega^3 = 1$\n2. $1 + \\omega + \\omega^2 = 0$\n3. $\\bar{\\omega} = \\omega^2 = \\frac{1}{\\omega}$",
+      "tables": [
+        {
+          "caption": "1 的 n 次方根幾何意義與重要代數性質表（n ≥ 2）",
+          "headers": [
+            "方根種類",
+            "主單位根 $\\omega$",
+            "所有方根之和",
+            "所有方根之積",
+            "複數平面幾何圖形"
+          ],
+          "rows": [
+            [
+              "$z^3 = 1$（三次單位根）",
+              "$\\frac{-1 + \\sqrt{3}i}{2}$",
+              "$1 + \\omega + \\omega^2 = 0$",
+              "$1 \\cdot \\omega \\cdot \\omega^2 = \\omega^3 = 1$",
+              "單位圓內接正三角形（頂點含 $1$）"
+            ],
+            [
+              "$z^4 = 1$（四次單位根）",
+              "$i$",
+              "$1 + i + (-1) + (-i) = 0$",
+              "$1 \\cdot i \\cdot (-1) \\cdot (-i) = -1$",
+              "單位圓內接正方形（$1, i, -1, -i$）"
+            ],
+            [
+              "$z^n = 1$（一般 $n$ 次單位根）",
+              "$\\cos\\frac{2\\pi}{n} + i\\sin\\frac{2\\pi}{n}$",
+              "$0$（重心在原點）",
+              "$(-1)^{n-1}$",
+              "單位圓內接正 $n$ 邊形"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-math-2-1-roots-unity",
+          "kind": "svg",
+          "caption": "圖 2-1-2：方程式 z⁶ = 1 的六個根在單位圓上構成正六邊形，相鄰兩根輻角相距 60° (π/3)",
+          "alt_text": "以原點為圓心的單位圓上有六個均勻分布的頂點，連接成正六邊形，標示 1, ω, ω², -1, ω⁴, ω⁵",
+          "code": "<svg viewBox=\"0 0 360 260\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Axes centered at (180, 130), radius = 90 -->\n  <line x1=\"45\" y1=\"130\" x2=\"315\" y2=\"130\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <line x1=\"180\" y1=\"242\" x2=\"180\" y2=\"18\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <polygon points=\"315,126 323,130 315,134\" fill=\"#64748b\"/>\n  <polygon points=\"176,18 180,10 184,18\" fill=\"#64748b\"/>\n  <text x=\"328\" y=\"134\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Re</text>\n  <text x=\"188\" y=\"20\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Im</text>\n\n  <!-- Unit Circle -->\n  <circle cx=\"180\" cy=\"130\" r=\"90\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n\n  <!-- Regular Hexagon vertices: 0, 60, 120, 180, 240, 300 deg -->\n  <!-- (270,130), (225,52.06), (135,52.06), (90,130), (135,207.94), (225,207.94) -->\n  <polygon points=\"270,130 225,52.1 135,52.1 90,130 135,207.9 225,207.9\" fill=\"#dbeafe\" fill-opacity=\"0.35\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <line x1=\"180\" y1=\"130\" x2=\"225\" y2=\"52.1\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n\n  <!-- Angle 60 deg arc -->\n  <path d=\"M 212 130 A 32 32 0 0 0 196 102.3\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"214\" y=\"114\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">60°</text>\n\n  <!-- Vertices -->\n  <circle cx=\"270\" cy=\"130\" r=\"4.5\" fill=\"#1d4ed8\"/>\n  <circle cx=\"225\" cy=\"52.1\" r=\"4.5\" fill=\"#dc2626\"/>\n  <circle cx=\"135\" cy=\"52.1\" r=\"4.5\" fill=\"#1d4ed8\"/>\n  <circle cx=\"90\" cy=\"130\" r=\"4.5\" fill=\"#1d4ed8\"/>\n  <circle cx=\"135\" cy=\"207.9\" r=\"4.5\" fill=\"#1d4ed8\"/>\n  <circle cx=\"225\" cy=\"207.9\" r=\"4.5\" fill=\"#1d4ed8\"/>\n\n  <!-- Labels -->\n  <text x=\"278\" y=\"122\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">1</text>\n  <text x=\"232\" y=\"44\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">ω</text>\n  <text x=\"122\" y=\"44\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">ω²</text>\n  <text x=\"75\" y=\"122\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">ω³ = -1</text>\n  <text x=\"122\" y=\"222\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">ω⁴</text>\n  <text x=\"232\" y=\"222\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">ω⁵</text>\n  <text x=\"166\" y=\"145\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">O</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「若複數 $z$ 滿足 $z^4 = 16$，則只須兩邊開四次方根得到實數解 $z = \\pm 2$ 即可。」",
+          "correction": "錯！在實數系中 $x^4 = 16$ 只有兩實根 $\\pm 2$；但在複數平面中，任意非零複數的 $n$ 次方根**必定恰好有 $n$ 個**！$z^4 = 16$ 的四個複數根為 $2, 2i, -2, -2i$（構成半徑為 $2$ 的內接正方形）。"
+        },
+        {
+          "myth": "「只要題目寫 $(r\\cos\\theta + i r\\sin\\theta)^n$ 或 $(\\cos\\theta - i\\sin\\theta)^n$，就能直接把 $n$ 乘進去變成 $\\cos n\\theta - i\\sin n\\theta$。」",
+          "correction": "雖然 $(\\cos\\theta - i\\sin\\theta)^n = (\\cos(-\\theta) + i\\sin(-\\theta))^n = \\cos(-n\\theta) + i\\sin(-n\\theta) = \\cos n\\theta - i\\sin n\\theta$ 恰好成立，但若遇到 $(\\sin\\theta + i\\cos\\theta)^n$ 就**絕對不能直接把 $n$ 乘進去**！務必先統一轉成標準極式 $r(\\cos\\alpha + i\\sin\\alpha)$ 再套用隸美弗定理。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "sh-12-math-02-01-ex-02",
+          "title": "範例 2：隸美弗定理高次方化簡與複數 n 次方根",
+          "problem_md": "(1) 化簡 $\\left(\\frac{1 + \\sqrt{3}i}{1 - i}\\right)^{12}$ 的值。\n(2) 求複數方程式 $z^3 = -8i$ 的所有複數根，並計算這三個根在複數平面上所圍成三角形的面積。",
+          "hint_md": "(1) 分別將分子與分母化為極式，先相除再套用隸美弗定理；(2) 將 $-8i$ 寫成極式 $8(\\cos\\frac{3\\pi}{2} + i\\sin\\frac{3\\pi}{2})$，求主根後逐次加 $\\frac{2\\pi}{3}$，再以正三角形面積公式計算。",
+          "solution_md": "1. **計算高次方**：\n   - 分子 $1 + \\sqrt{3}i = 2\\left(\\cos\\frac{\\pi}{3} + i\\sin\\frac{\\pi}{3}\\right)$\n   - 分母 $1 - i = \\sqrt{2}\\left(\\cos\\left(-\\frac{\\pi}{4}\\right) + i\\sin\\left(-\\frac{\\pi}{4}\\right)\\right)$\n   - 先相除：$\\frac{1 + \\sqrt{3}i}{1 - i} = \\frac{2}{\\sqrt{2}}\\left[\\cos\\left(\\frac{\\pi}{3} + \\frac{\\pi}{4}\\right) + i\\sin\\left(\\frac{\\pi}{3} + \\frac{\\pi}{4}\\right)\\right] = \\sqrt{2}\\left(\\cos\\frac{7\\pi}{12} + i\\sin\\frac{7\\pi}{12}\\right)$\n   - 取 $12$ 次方（隸美弗定理）：\n     $$\\left(\\sqrt{2}\\right)^{12}\\left(\\cos 7\\pi + i\\sin 7\\pi\\right) = 2^6(-1 + 0i) = -64$$\n2. **求 $z^3 = -8i$ 的三根與三角形面積**：\n   - 寫為極式：$-8i = 8\\left(\\cos\\frac{3\\pi}{2} + i\\sin\\frac{3\\pi}{2}\\right)$。\n   - 套用 $n$ 次方根公式（$n=3$）：\n     $$z_k = \\sqrt[3]{8}\\left[\\cos\\left(\\frac{\\frac{3\\pi}{2} + 2k\\pi}{3}\\right) + i\\sin\\left(\\frac{\\frac{3\\pi}{2} + 2k\\pi}{3}\\right)\\right] = 2\\left[\\cos\\left(\\frac{\\pi}{2} + \\frac{2k\\pi}{3}\\right) + i\\sin\\left(\\frac{\\pi}{2} + \\frac{2k\\pi}{3}\\right)\\right]$$\n   - 代入 $k = 0, 1, 2$：\n     - $z_0 = 2(\\cos\\frac{\\pi}{2} + i\\sin\\frac{\\pi}{2}) = 2i$\n     - $z_1 = 2(\\cos\\frac{7\\pi}{6} + i\\sin\\frac{7\\pi}{6}) = -\\sqrt{3} - i$\n     - $z_2 = 2(\\cos\\frac{11\\pi}{6} + i\\sin\\frac{11\\pi}{6}) = \\sqrt{3} - i$\n   - 三根為半徑 $R = 2$ 之圓內接正三角形的頂點，可拆成三個頂角 $120^\\circ$、腰長為 $2$ 的等腰三角形，總面積為：\n     $$\\text{面積} = 3 \\times \\frac{1}{2} \\cdot 2 \\cdot 2 \\cdot \\sin 120^\\circ = 6 \\times \\frac{\\sqrt{3}}{2} = 3\\sqrt{3}$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "sh-12-math-02-01-q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "設複數 $z = -\\sqrt{3} + i$，則 $z$ 的極式表示為何？（主輻角取 $[0, 2\\pi)$）",
+      "options": [
+        "(A) $2\\left(\\cos\\frac{\\pi}{6} + i\\sin\\frac{\\pi}{6}\\right)$",
+        "(B) $2\\left(\\cos\\frac{7\\pi}{6} + i\\sin\\frac{7\\pi}{6}\\right)$",
+        "(C) $2\\left(\\cos\\frac{2\\pi}{3} + i\\sin\\frac{2\\pi}{3}\\right)$",
+        "(D) $2\\left(\\cos\\frac{5\\pi}{6} + i\\sin\\frac{5\\pi}{6}\\right)$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "向徑 $r = \\sqrt{(-\\sqrt{3})^2 + 1^2} = 2$。故 $z = 2\\left(-\\frac{\\sqrt{3}}{2} + \\frac{1}{2}i\\right)$，點 $(-\\sqrt{3}, 1)$ 位於第二象限，滿足 $\\cos\\theta = -\\frac{\\sqrt{3}}{2}$ 且 $\\sin\\theta = \\frac{1}{2}$ 的主輻角為 $\\theta = \\frac{5\\pi}{6}$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "sh-12-math-02-01-q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "已知 $\\omega = \\cos\\frac{2\\pi}{5} + i\\sin\\frac{2\\pi}{5}$，求 $(1 - \\omega)(1 - \\omega^2)(1 - \\omega^3)(1 - \\omega^4)$ 的值。",
+      "answer": "5",
+      "explanation_md": "因為 $1, \\omega, \\omega^2, \\omega^3, \\omega^4$ 為 $z^5 - 1 = 0$ 的五個根，故有因式分解 $z^5 - 1 = (z - 1)(z - \\omega)(z - \\omega^2)(z - \\omega^3)(z - \\omega^4)$。兩邊同除 $(z - 1)$ 得 $z^4 + z^3 + z^2 + z + 1 = (z - \\omega)(z - \\omega^2)(z - \\omega^3)(z - \\omega^4)$。令 $z = 1$ 代入即得所求 $= 1 + 1 + 1 + 1 + 1 = 5$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "sh-12-math-02-01-q-03",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "設複數 $z = \\cos 20^\\circ + i\\sin 20^\\circ$，求滿足 $z^n$ 為**負實數**的最小正整數 $n$。",
+      "answer": "9",
+      "explanation_md": "由隸美弗定理，$z^n = \\cos(20^\\circ n) + i\\sin(20^\\circ n)$。若 $z^n$ 為負實數，則其輻角必為 $180^\\circ$ 的奇數倍，即 $20^\\circ n = 180^\\circ + 360^\\circ k$（$k \\in \\mathbb{Z}$），化簡得 $n = 9 + 18k$。當 $k = 0$ 時得最小正整數 $n = 9$（此時 $z^9 = \\cos 180^\\circ + i\\sin 180^\\circ = -1$）。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

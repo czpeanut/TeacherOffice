@@ -1,0 +1,345 @@
+{
+  "id": "sh-11-eng-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "上",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第三冊：倒裝句型與強調句",
+    "section_code": "1-1",
+    "section_title": "倒裝句型與強調句 (It is... that...)",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "倒裝句",
+      "否定副詞倒裝",
+      "地方副詞倒裝",
+      "強調句",
+      "分裂句",
+      "Not until",
+      "108課綱"
+    ],
+    "estimated_minutes": 55
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：否定副詞與 Only 片語置於句首的「部分倒裝」",
+      "highlight_box": {
+        "label": "核心公式與主從倒裝鐵則",
+        "content_md": "**部分倒裝公式**：`否定副詞 / Only + 副詞(片語/子句) + 助動詞 (do/does/did/have/has/had/can/will...) 或 Be動詞 + 主詞 (S) + 動詞 (V)...`\n\n- **黃金口訣**：「**否定放句首，助動拉前頭；原句無助動，do / does / did 來補救；遇到 Be 動詞，直接往前移。**」\n- **主從倒裝鐵則**：`Not until` 與 `Only when / Only if / Only after` 引導副詞子句置於句首時，**「從屬子句不倒裝，主要子句才倒裝」**（簡記：**前不倒、後才倒**）。"
+      },
+      "markdown_content": "英文正常語序為「主詞 (S) + 動詞 (V)」。當說話者想強調句中的**否定語氣**或**唯一條件 (`only`)** 時，會將該副詞（或片語）移至句首，並觸發**部分倒裝（Partial Inversion）**——也就是將「助動詞」或「Be 動詞」移到主詞之前，形同疑問句的語序，但句尾仍為句點。\n\n### 一、常見觸發部分倒裝的否定字詞\n1. **單字否定／半否定副詞**：`never`（從不）、`seldom`（很少）、`rarely`（罕見地）、`hardly` / `scarcely`（幾乎不）、`little`（幾乎不知道／沒料到）、`nowhere`（無處）。\n   - 例：*Seldom **have I seen** such a breathtaking sunset.*（我很少見過如此令人屏息的日落。）\n   - 例：*Little **did she know** that her life was about to change.*（她絲毫不知道她的人生即將改變。）\n2. **否定介系詞片語**：`by no means`、`in no way`、`under no circumstances`、`on no account`（絕不）、`at no time`（在任何時候都不）。\n   - 例：*Under no circumstances **should you give up** your dream.*（無論在任何情況下，你都不該放棄夢想。）\n3. **對等／相關連接詞組**：「一……就……」與「不僅……而且……」\n   - **`Hardly / Scarcely + had + S + p.p. + when + S + V-ed`**（一……就……）\n   - **`No sooner + had + S + p.p. + than + S + V-ed`**（一……就……；注意 `no sooner` 搭配 **`than`**）\n   - **`Not only + 助動詞/Be + S + V..., but (also) + S + V...`**（**前倒後不倒**！注意：`Not only A but also B` 若僅連接兩個主詞或受詞，則**不倒裝**，例如 *Not only Tom but also Amy likes music.*）\n\n### 二、最易考的「主從子句倒裝」兩大魔王\n當 **`Not until`** 或 **`Only + 副詞子句`** 放在句首時，整句包含兩個子句，務必區分哪一個子句要倒裝：\n1. **`Not until + 時間名詞 / 副詞子句 + 助動詞/Be + S + V`**（直到……才……）\n   - 正常語序：*He did not realize the importance of health until he fell ill.*\n   - 倒裝句：*Not until he fell ill **did he realize** the importance of health.*（`he fell ill` 為從屬子句不倒裝；`did he realize` 為主要子句才倒裝！）\n2. **`Only + 副詞 / 介系詞片語 / 副詞子句 + 助動詞/Be + S + V`**（只有……才……）\n   - 例（接介系詞片語）：*Only **by practicing every day can you** master English.*（唯有每天練習，你才能精通英文。）\n   - 例（接副詞子句）：*Only **when you lose something do you** appreciate its value.*（只有當你失去某物時，你才會懂得它的價值。）",
+      "tables": [
+        {
+          "caption": "高中必考部分倒裝句型結構與例句總覽",
+          "headers": [
+            "觸發類別",
+            "關鍵字詞",
+            "倒裝結構位置",
+            "標準例句"
+          ],
+          "rows": [
+            [
+              "否定副詞",
+              "Never / Seldom / Rarely / Little",
+              "該句主詞前拉出助動詞或 Be",
+              "Never **will I forget** your kindness."
+            ],
+            [
+              "否定介系詞片語",
+              "By no means / Under no circumstances / In no way",
+              "該句主詞前拉出助動詞或 Be",
+              "In no way **is he** responsible for the accident."
+            ],
+            [
+              "一……就……",
+              "No sooner... than... / Hardly... when...",
+              "前半句用 had + S + p.p.，後半句正常過去式",
+              "No sooner **had I arrived** than it started to rain."
+            ],
+            [
+              "不僅……而且……",
+              "Not only... but also...",
+              "**前倒後不倒**（僅連接兩個完整子句時）",
+              "Not only **did he win** the race, but he also broke the record."
+            ],
+            [
+              "直到……才……",
+              "Not until + 名詞/子句",
+              "**前不倒，主要子句才倒裝**（移除原句 not）",
+              "Not until midnight **did the noise stop**."
+            ],
+            [
+              "唯有……才……",
+              "Only + 副詞/介系詞片語/子句",
+              "**Only 所修飾的語意後，主要子句才倒裝**",
+              "Only after the exam **could we** relax."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-partial-inversion-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-1-1：句首出現否定詞或 Only 時的部分倒裝判斷流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[\"句首出現否定詞或 Only\"] --> B{\"後方直接接名詞當主詞嗎？\"}\n  B -->|\"是（如 Only Tom / No student）\"| C[\"不倒裝：直接接動詞\"]\n  B -->|\"否（副詞、片語或子句）\"| D{\"是否為 Not until 或 Only+子句？\"}\n  D -->|\"是\"| E[\"從屬子句不倒，主要子句倒裝\"]\n  D -->|\"否\"| F[\"立刻檢查助動詞/Be並移至主<br/>詞前\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要看到 `Only` 放句首，後面就一律要倒裝，例如寫出 `Only did Tom know the truth.`。",
+          "correction": "錯！當 `Only` 修飾的是**主詞名詞**（如 `Only Tom`、`Only a few people`）時，**絕對不能倒裝**！必須是 `Only + 副詞 / 介系詞片語 / 副詞子句` 放在句首才倒裝。正確寫法為：`Only Tom knew the truth.`。"
+        },
+        {
+          "myth": "把 `Not until` 放句首時，忘記刪掉原句中的 `not`，寫成 `Not until 10 p.m. didn't he come home.`。",
+          "correction": "錯！`Not` 已經跟著 `until` 搬到句首了，主要子句不能重複否定，否則會變成「雙重否定」，應去掉 `not` 改為：`Not until 10 p.m. **did he come** home.`。"
+        },
+        {
+          "myth": "`Hardly` 與 `than` 混用，或 `No sooner` 與 `when` 混用。",
+          "correction": "錯！`No sooner` 本身有比較級 `-er`，所以固定搭配 **`than`**；而 `Hardly` / `Scarcely` 沒有比較級，固定搭配 **`when`**（或 `before`）。口訣：**「No sooner 配 than（有 er 配 than），Hardly 配 when」**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：Not only... but also... 與時態助動詞判斷",
+          "problem_md": "單選題：*Not only ______ the deadline, but she also submitted a report full of creative ideas.*\n(A) did Mia meet  (B) Mia met  (C) met Mia  (D) had Mia meet",
+          "hint_md": "1. 句首出現 `Not only` 連接兩個獨立子句，須採用「前倒後不倒」的部分倒裝。\n2. 觀察後方子句 `submitted` 為過去簡單式，且 `meet` 為一般動詞，須借用過去式助動詞。",
+          "solution_md": "答案：**`(A)`**\n- 解析：`Not only` 置於句首修飾整個句子，前方子句須進行「部分倒裝」（助動詞 + 主詞 + 原形動詞）。後方動詞 `submitted` 顯示時態為過去簡單式，故借用助動詞 `did`，後面動詞還原為原形 `meet`，選 `(A) did Mia meet`。(C) 直接將一般動詞 `met` 移至主詞前是「全部倒裝」的錯誤用法；(D) `had + S + 原形動詞` 文法錯誤。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：Not until 的主從倒裝改寫",
+          "problem_md": "句型改寫：請將下列句子改以 `Not until` 開頭，維持原意。\n*The rescue team did not find the missing hiker until the storm died down.*",
+          "hint_md": "將 `not until the storm died down` 移至句首，注意從屬子句 `the storm died down` 維持正常語序，僅主要子句倒裝並移除 `not`。",
+          "solution_md": "答案：**`Not until the storm died down did the rescue team find the missing hiker.`**\n- 解析：\n  1. 將 `Not until + 從屬子句 (the storm died down)` 置於句首（**不倒裝**）。\n  2. 主要子句原為 `the rescue team did not find...`，移除 `not` 後將助動詞 `did` 移至主詞 `the rescue team` 之前，變成 `did the rescue team find...`。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：地方副詞「全部倒裝」與 So / Such / 讓步倒裝",
+      "highlight_box": {
+        "label": "全部倒裝黃金判斷：主詞是名詞還是代名詞？",
+        "content_md": "**全部倒裝公式**：`地方副詞 / 介系詞片語 + 不及物動詞 / Be動詞 + 名詞主詞 (S)`\n\n- **鐵則**：當主詞為**名詞**時，動詞整個搬到主詞前面（**全部倒裝**）；當主詞為**代名詞 (`he, she, it, they, we, you`)** 時，**主詞與動詞絕對不倒裝**！\n  - ✅ *Here **comes the bus**.*（名詞主詞 `the bus` → 倒裝）\n  - ✅ *Here **it comes**.*（代名詞主詞 `it` → 不倒裝）"
+      },
+      "markdown_content": "相較於否定副詞只搬動助動詞的「部分倒裝」，**地方副詞（或片語）**置於句首時，是為了營造「畫面由遠而近、聚焦登場主角」的戲劇效果，此時會將**整個動詞**移至主詞前方，稱為**全部倒裝（Full Inversion）**。\n\n### 一、地方副詞／介系詞片語的全部倒裝\n1. **構成條件**：\n   - 句首為表地點的副詞（`here`, `there`, `up`, `down`, `away`, `out`, `in`）或地點介系詞片語（`On the hill`, `In the corner`, `Under the tree`）。\n   - 動詞多為**不及物動詞**（如 `be`, `stand`, `lie`, `sit`, `live`, `come`, `go`, `rush`）。\n   - **動詞單複數取決於後方的真正主詞**（不可被句首的地點名詞誤導！）。\n   - 例：*In the middle of the square **stands** a tall statue.*（真正主詞是單數 `a tall statue`，故動詞用 `stands`。）\n   - 例：*Among the trees **were** several hidden cabins.*（真正主詞是複數 `several hidden cabins`，故動詞用 `were`。）\n\n### 二、`So / Neither / Nor` 的倒裝與意義辨析\n1. **表示「……也是如此／也不如此」（附和他人）→ 須部分倒裝**：\n   - 肯定附和：`So + 助動詞 / Be動詞 + 主詞`（例：*I love jazz, and **so does my sister**.*）\n   - 否定附和：`Neither / Nor + 助動詞 / Be動詞 + 主詞`（例：*Tom hasn't finished yet, and **neither have I**.*）\n2. **表示「確實如此」（加強語氣同意對方）→ 絕對不倒裝**：\n   - `So + 主詞 + 助動詞 / Be動詞`（例：A: *It's freezing today.* B: *Yes, **so it is**.*「的確很冷。」）\n\n### 三、高二進階必考：`So... that...` 與 `Such... that...` 的倒裝\n當 `so + 形容詞 / 副詞` 或 `such + Be動詞` 置於句首強調程度時，主要子句採**部分倒裝**（`such` 則為全部倒裝）：\n- **`So + adj. / adv. + 助動詞/Be + S + ... + that + S + V`**\n  - 原句：*The wind was so strong that many trees were blown down.*\n  - 倒裝：*So strong **was the wind** that many trees were blown down.*\n- **`So + adv. + 助動詞 + S + V + that + S + V`**\n  - 原句：*She spoke so fast that nobody could follow her.*\n  - 倒裝：*So fast **did she speak** that nobody could follow her.*",
+      "tables": [
+        {
+          "caption": "部分倒裝 vs. 全部倒裝 核心差異比較表",
+          "headers": [
+            "比較項目",
+            "部分倒裝 (Partial Inversion)",
+            "全部倒裝 (Full Inversion)"
+          ],
+          "rows": [
+            [
+              "核心語序",
+              "觸發詞 + **助動詞/Be** + 主詞 + 原形/分詞",
+              "地方副詞(片語) + **完整動詞** + 名詞主詞"
+            ],
+            [
+              "一般動詞處理",
+              "需借用 `do / does / did` 放在主詞前",
+              "不借用 `do/does/did`，直接將**不及物動詞**整組提前"
+            ],
+            [
+              "常見觸發詞",
+              "`Never`, `Seldom`, `Not only`, `Not until`, `Only + 副詞/片語`, `So + adj./adv.`",
+              "`Here`, `There`, `Away`, `On the desk`, `In front of the school`"
+            ],
+            [
+              "代名詞主詞限制",
+              "主詞為代名詞時**仍須倒裝**（如 *Never have I...*）",
+              "主詞為代名詞時**不可倒裝**（如 *Here he comes.*）"
+            ],
+            [
+              "主詞與動詞一致",
+              "助動詞配合主詞人稱與數變化",
+              "提前的動詞須配合**後方真正主詞**的單複數變化"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "地方副詞放句首時，看到前面的地點名詞是單數或複數，就直接決定動詞單複數，例如：`Behind the mountains lie a quiet village.`。",
+          "correction": "錯！`Behind the mountains` 只是地點介系詞片語（副詞功能），**不能當主詞**！這句的真正主詞是後方的單數名詞 `a quiet village`，因此動詞必須用單數 **`lies`**。"
+        },
+        {
+          "myth": "混淆 `So + 助動詞 + S` 與 `So + S + 助動詞`，把「我也是」寫成 `So I do.`。",
+          "correction": "錯！`So I do.` 的意思是「我的確是」（附和同意前面講同一件事的主詞），而且兩句主詞通常相同（*You look tired. — So I am.*）。若要表達「另一個人也一樣」，**必須倒裝**：`So do I.`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：地方副詞倒裝的主詞單複數與代名詞陷阱",
+          "problem_md": "單選題：*Out of the dark cave ______, which startled the explorers.*\n(A) rushed a dozen bats  (B) a dozen bats rushed  (C) did a dozen bats rush  (D) rushed they",
+          "hint_md": "1. 句首 `Out of the dark cave` 為地方副詞片語，觸發「全部倒裝」。\n2. 全部倒裝不可借用 `did`，且若主詞為代名詞 `they` 則不可倒裝。",
+          "solution_md": "答案：**`(A)`**\n- 解析：地方副詞片語置於句首且主詞為名詞 `a dozen bats` 時，須使用「全部倒裝」：`地方副詞片語 + 不及物動詞 + 名詞主詞`，即 `(A) rushed a dozen bats`。(B) 未倒裝；(C) 誤用部分倒裝的助動詞 `did`；(D) 主詞為代名詞 `they` 時不可倒裝，若用代名詞應為 `they rushed`。"
+        },
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：So... that... 強調倒裝句改寫",
+          "problem_md": "句型改寫：*The lecture was so boring that half of the audience fell asleep.*\n請以 `So boring...` 開頭改寫此句。",
+          "hint_md": "將 `So boring` 移至句首，後方接 `Be 動詞 + 主詞`。",
+          "solution_md": "答案：**`So boring was the lecture that half of the audience fell asleep.`**\n- 解析：`So + adj.` 移至句首時，後接 `was + the lecture` 形成倒裝，`that` 引導的結果子句維持正常語序不變。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：強調句型 (It is / was... that / who...) 與辨析檢驗法",
+      "highlight_box": {
+        "label": "強調句（分裂句）公式與黃金檢驗法",
+        "content_md": "**基本公式**：`It is / was + [被強調部分] + that / who + [句子其餘部分]`\n\n- **可強調對象**：主詞（人/物）、受詞（人/物）、時間/地點/原因副詞（片語或子句）。\n- **不可強調對象**：**動詞、形容詞**（強調動詞須用助動詞 `do / does / did + 原形動詞`）。\n- **黃金檢驗法（「去頭去尾還原法」）**：將句中的 `It is / was` 與 `that / who` **同時刪去**，若剩下的所有字詞不需增減就能拼回一句文法完全正確的原句，就是**強調句**；若不能還原，則是虛主詞 `It` 句型！"
+      },
+      "markdown_content": "英文的強調句型又稱為**分裂句（Cleft Sentence）**，藉由把一個簡單句「切開」，將想特別凸顯的焦點放進 `It is/was ... that ...` 的框框中，達到「正是……；就是……」的語氣效果。\n\n### 一、強調句四大重點規則\n1. **時態一致**：句首的 `It is` 或 `It was` 必須與原句動詞的時態保持一致（原句為現在／未來式用 `It is`，原句為過去式用 `It was`）。\n2. **連接詞選擇**：\n   - 一般萬用連接詞：**`that`**（無論強調人、物、時間或地點皆可用 `that`）。\n   - 當被強調部分為**「人」**時，也可用 **`who`**（當主詞）或 **`whom`**（當受詞，較正式）。\n   - ⚠️ **關鍵限制**：強調時間（如 `yesterday`）或地點（如 `in Taipei`）時，連接詞**一律用 `that`，不可用 `when` 或 `where`**！\n3. **主詞動詞一致**：當強調**主詞**時，`that / who` 後面的動詞單複數必須與**被強調的主詞**一致。\n   - 例：*It is **I** who **am** responsible for this project.*（不是 `is`！）\n   - 例：*It was **Tom and Jerry** that **were** late this morning.*\n4. **`It is/was not until ... that ...`（直到……才……）**：\n   - 這是「`not until` 倒裝句」最常考的替換句型！注意：**放在強調句框框裡時，後面 `that` 子句絕對不倒裝**！\n   - 比較：\n     - 倒裝句：*Not until yesterday **did I hear** the news.*\n     - 強調句：*It was not until yesterday **that I heard** the news.*（恢復正常語序！）\n\n### 二、神級必考辨析：強調句 vs. 虛主詞 `It is + adj. + that...`\n這兩種句型長得極為相似，考試時請直接套用**「去頭去尾還原法」**：\n- **句 A**：*It is **in the library** that I met Sarah.* → 拿掉 `It is` 與 `that` 後，得 `In the library I met Sarah.`（文法完整 → **強調句**）。\n- **句 B**：*It is **obvious** that she told a lie.* → 拿掉 `It is` 與 `that` 後，得 `Obvious she told a lie.`（文法不通順 → **虛主詞 `It` 句型**，真正主詞是 `that she told a lie`）。",
+      "tables": [
+        {
+          "caption": "以原句 \"Jason bought a vintage camera in Kyoto last summer.\" 為例的強調句變化",
+          "headers": [
+            "強調對象",
+            "強調句型寫法",
+            "使用限制與說明"
+          ],
+          "rows": [
+            [
+              "強調主詞（人）",
+              "It was **Jason** **who / that** bought a vintage camera in Kyoto last summer.",
+              "強調人可用 `who` 或 `that`；動詞 `bought` 維持過去式"
+            ],
+            [
+              "強調受詞（物）",
+              "It was **a vintage camera** **that** Jason bought in Kyoto last summer.",
+              "受詞為物，只能用 `that`（不可用 `which`）"
+            ],
+            [
+              "強調地點副詞",
+              "It was **in Kyoto** **that** Jason bought a vintage camera last summer.",
+              "介系詞 `in` 必須一起帶入；連接詞**不可用 `where`**"
+            ],
+            [
+              "強調時間副詞",
+              "It was **last summer** **that** Jason bought a vintage camera in Kyoto.",
+              "連接詞**不可用 `when`**，必須用 `that`"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-cleft-vs-dummy-it",
+          "kind": "mermaid",
+          "caption": "圖 1-1-2：It is/was... that... 句型辨識「去頭去尾還原法」流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[\"遇到 It <br/>is/was + X + that + Y\"] --> T[\"暫時刪去 <br/>It is/was 與 that\"]\n  T --> C{\"X + Y 能否直接拼回完整句？\"}\n  C -->|\"可以（且語意完整）\"| R1[\"是強調句：X 為名詞或副詞\"]\n  C -->|\"不可以（缺少動詞或結構殘缺）\"| R2[\"是虛主詞句型：<br/>X 多為形容詞，that Y 為真主詞\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "強調地點或時間時，習慣寫成 `It was in 2020 when the pandemic broke out.` 或 `It is at the park where we met.`。",
+          "correction": "錯！英文強調句型中，無論強調時間或地點，連接詞**一律只能用 `that`**，絕對不能用 `when` 或 `where`！正確為：*It was in 2020 **that** the pandemic broke out.* / *It is at the park **that** we met.*（若真的出現 `where`，那 `It` 是代名詞「它」，後面是關係副詞引導形容詞子句，意義完全不同。）"
+        },
+        {
+          "myth": "看到 `It was not until...` 就下意識把後面的子句一起倒裝，寫出 `It was not until midnight that did he return.`。",
+          "correction": "錯！**「倒裝」與「強調句」二者只能擇一使用**！在 `It is/was not until... that...` 強調句中，語氣已經靠 `It was... that...` 強調過了，所以 `that` 後方的子句必須維持**正常直述語序**（`that he returned`）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-05",
+          "title": "範例 5：強調句連接詞與主詞動詞一致",
+          "problem_md": "單選題：*It is you, rather than your younger brother, who ______ responsible for locking the laboratory door every evening.*\n(A) is  (B) are  (C) was  (D) were",
+          "hint_md": "1. 這是一個強調句，`rather than your younger brother` 是插入的補充片語，真正被強調的主詞是 `you`。\n2. 注意後方時間副詞 `every evening` 顯示時態為現在簡單式。",
+          "solution_md": "答案：**`(B)`**\n- 解析：本句為強調主詞 `you` 的分裂句（`rather than...` 只是對比插入語，不影響主詞單複數）。`who` 後方的動詞須與被強調的主詞 `you` 一致，且句尾 `every evening` 表習慣性的現在事實，故選 `(B) are`。"
+        },
+        {
+          "example_id": "ex-06",
+          "title": "範例 6：去頭去尾還原法辨識強調句",
+          "problem_md": "請判斷下列兩句何者為「強調句」，何者為「虛主詞 `It` 句型」？\n1. *It is clear that everyone needs enough sleep to stay focused.*\n2. *It is only through constant communication that a team can build trust.*",
+          "hint_md": "試著將兩句中的 `It is` 和 `that` 遮住，檢查剩下的詞組是否能成為一個獨立完整的英文句子。",
+          "solution_md": "答案：**第 1 句為虛主詞 `It` 句型；第 2 句為強調句**。\n- 解析：\n  1. 刪去 `It is` 與 `that` 後剩下 `clear everyone needs enough sleep...`，文法不完整（`clear` 無法單獨修飾整個句子），因此第 1 句是**虛主詞句型**。\n  2. 刪去 `It is` 與 `that` 後可還原為 `Only through constant communication can a team build trust.`（或原句 `A team can build trust only through constant communication.`），語意與文法皆完整，故第 2 句為**強調句**。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "Rarely ______ such dedication from a young athlete, so the coach decided to invite her to the national training camp.",
+      "options": [
+        "(A) the coach has witnessed",
+        "(B) witnessed the coach",
+        "(C) has the coach witnessed",
+        "(D) did the coach witnessed"
+      ],
+      "answer": "(C)",
+      "explanation_md": "否定副詞 `Rarely` 置於句首，須採用「部分倒裝」（助動詞 + 主詞 + 動詞）。(A) 未倒裝；(B) 誤用全部倒裝；(D) `did` 後方動詞應為原形 `witness`，不可加 `-ed`；故僅 `(C) has the coach witnessed` 文法正確。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "Look! On the top of the ancient tower ______ a golden bell that has been there for over three centuries.",
+      "options": [
+        "(A) hang",
+        "(B) does hang",
+        "(C) is hanging",
+        "(D) hangs"
+      ],
+      "answer": "(D)",
+      "explanation_md": "地方介系詞片語 `On the top of the ancient tower` 置於句首，觸發「全部倒裝」（不及物動詞 + 名詞主詞）。真正主詞為單數名詞片語 `a golden bell`，且描述長久存在的事實或狀態應搭配現在簡單式單數動詞 `hangs`（注：`hang` 作「懸掛」解時為不及物動詞；亦不可用 `(C)` 因前後語意為靜態存在且通常用 `hangs` / `stands`，而 `(B)` 誤用部分倒裝助動詞）。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "It was not until the electricity went out during the typhoon ______ how much modern life relies on digital devices.",
+      "options": [
+        "(A) that the villagers realized",
+        "(B) when the villagers realized",
+        "(C) that did the villagers realize",
+        "(D) did the villagers realize"
+      ],
+      "answer": "(A)",
+      "explanation_md": "本句開頭為 `It was not until...`，屬於**強調句型** `It was not until + 時間子句 + that + S + V`。強調句中的 `that` 不可換成 `when`，且後方子句**不可倒裝**，須維持正常語序，故選 `(A) that the villagers realized`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "No sooner ______ the concert hall than the lights dimmed and the symphony began.",
+      "options": [
+        "(A) the audience had entered",
+        "(B) had the audience entered",
+        "(C) did the audience enter",
+        "(D) have the audience entered"
+      ],
+      "answer": "(B)",
+      "explanation_md": "`No sooner... than...` 表示「一……就……」，習慣搭配**過去完成式**（先發生）與後方 `than + 過去簡單式`（後發生，如 `dimmed`、`began`）。`No sooner` 置於句首時須部分倒裝，將 `had` 移至主詞 `the audience` 之前，故選 `(B)`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-05",
+      "type": "short_answer",
+      "level": "intermediate",
+      "question_md": "句型轉換：請將以下句子改寫為以 `Only when...` 開頭的倒裝句。\n原句：*People truly value their freedom only when they are deprived of it.*",
+      "answer": "Only when people are deprived of their freedom do they truly value it.",
+      "explanation_md": "將 `Only when` 引導的時間副詞子句移至句首時，遵循「**前不倒、後才倒**」原則：從屬子句（注意將代名詞與先行詞位置調整清楚：`Only when people are deprived of their freedom`）維持正常語序；主要子句 `they truly value it` 原為現在簡單式一般動詞，須借用助動詞 `do` 移至主詞 `they` 之前形成倒裝：`do they truly value it.`。",
+      "answer_type": "short_answer"
+    }
+  ],
+  "extensions": []
+}

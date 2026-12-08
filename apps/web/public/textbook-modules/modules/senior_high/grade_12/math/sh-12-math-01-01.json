@@ -1,0 +1,261 @@
+{
+  "id": "sh-12-math-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "選修上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "1",
+    "unit_title": "選修數甲/數乙：極限與微積分",
+    "section_code": "1-1",
+    "section_title": "數列極限、無窮等比級數與函數連續性",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "數列極限",
+      "夾擠定理",
+      "無窮等比級數",
+      "函數極限",
+      "連續性",
+      "勘根定理",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "數列與級數（等比數列與求和）",
+    "多項式函數圖形與實根概念"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：數列極限、極限運算性質與無窮等比級數",
+      "highlight_box": {
+        "label": "核心公式與收斂判定",
+        "content_md": "- **數列極限**：當 $n$ 趨近於無窮大時，若數列 $\\langle a_n \\rangle$ 無限逼近某一定數 $L$，則稱 $\\langle a_n \\rangle$ **收斂**於 $L$，記作 $\\lim_{n\\to\\infty} a_n = L$；否則稱**發散**。\n- **極限四則運算**（前提：$\\lim_{n\\to\\infty} a_n = A$ 與 $\\lim_{n\\to\\infty} b_n = B$ **皆收斂**）：\n  $$\\lim_{n\\to\\infty}(a_n \\pm b_n) = A \\pm B,\\quad \\lim_{n\\to\\infty}(a_n b_n) = AB,\\quad \\lim_{n\\to\\infty}\\frac{a_n}{b_n} = \\frac{A}{B}\\ (B \\ne 0)$$\n- **夾擠定理（三明治定理）**：若 $n$ 足夠大時恆有 $a_n \\le c_n \\le b_n$，且 $\\lim_{n\\to\\infty} a_n = \\lim_{n\\to\\infty} b_n = L$，則 $\\lim_{n\\to\\infty} c_n = L$。\n- **無窮等比級數** $\\sum_{k=1}^{\\infty} a_1 r^{k-1}$：當 $a_1 = 0$ 或 $|r| < 1$ 時收斂，其和為：\n  $$S = \\frac{a_1}{1 - r}\\quad (|r| < 1)$$"
+      },
+      "markdown_content": "在微積分的起點，我們透過「**極限**」來精準描述無窮多項的趨勢。針對分式型數列 $\\lim_{n\\to\\infty}\\frac{P(n)}{Q(n)}$，標準解法是**分子分母同除以分母最高次項**，再利用 $\\lim_{n\\to\\infty}\\frac{1}{n^k} = 0\\ (k > 0)$ 求出極限值：\n1. 若 $\\deg P < \\deg Q$，極限值為 $0$。\n2. 若 $\\deg P = \\deg Q$，極限值為**最高次項係數比**。\n3. 若 $\\deg P > \\deg Q$，數列發散（趨近 $\\pm\\infty$）。\n\n### 無窮等比「數列」與「級數」的關鍵差異\n- **無窮等比數列** $\\langle a_1 r^{n-1} \\rangle$：只要項本身趨近於定數即可，因此公比 $r = 1$ 時為常數數列 $\\langle a_1, a_1, \\dots \\rangle$，極限為 $a_1$，**收斂條件為 $-1 < r \\le 1$**（或 $a_1 = 0$）。\n- **無窮等比級數** $\\sum_{n=1}^{\\infty} a_1 r^{n-1}$：代表前 $n$ 項部分和 $S_n$ 的極限。當 $r = 1$ 且 $a_1 \\ne 0$ 時，$S_n = n a_1 \\to \\pm\\infty$ 發散，因此**收斂條件嚴格要求 $|r| < 1$**（或 $a_1 = 0$）。",
+      "tables": [
+        {
+          "caption": "無窮等比數列與無窮等比級數收斂性完全對照表（設首項 a₁ ≠ 0）",
+          "headers": [
+            "公比 r 的範圍",
+            "無窮等比數列 aₙ = a₁rⁿ⁻¹",
+            "無窮等比級數 Σ a₁rⁿ⁻¹",
+            "實例說明"
+          ],
+          "rows": [
+            [
+              "$|r| < 1$（即 $-1 < r < 1$）",
+              "收斂，極限為 $0$",
+              "收斂，和為 $\\frac{a_1}{1-r}$",
+              "$1 + \\frac{1}{2} + \\frac{1}{4} + \\cdots = 2$"
+            ],
+            [
+              "$r = 1$",
+              "收斂，極限為 $a_1$",
+              "發散（$S_n = na_1$）",
+              "數列 $3,3,3,\\dots$ 收斂；級數 $3+3+3+\\dots$ 發散"
+            ],
+            [
+              "$r = -1$",
+              "發散（正負交替震盪）",
+              "發散（$S_n$ 在 $a_1$ 與 $0$ 間震盪）",
+              "$1 - 1 + 1 - 1 + \\cdots$ 發散"
+            ],
+            [
+              "$|r| > 1$（$r > 1$ 或 $r < -1$）",
+              "發散（$|a_n| \\to \\infty$）",
+              "發散",
+              "$1 + 2 + 4 + 8 + \\cdots$ 發散"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-seq-limit-epsilon",
+          "kind": "svg",
+          "caption": "圖 1-1-1：數列收斂於極限 L 的幾何意義——存在正整數 N，使所有 n ≥ N 的點皆落入 (L-ε, L+ε) 帶狀區域內",
+          "alt_text": "坐標圖中展示震盪逼近水平線 L 的離散數列點，從第 4 項起全部落入 L-ε 到 L+ε 的淡藍色帶狀區間",
+          "code": "<svg viewBox=\"0 0 470 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Epsilon band -->\n  <rect x=\"50\" y=\"83\" width=\"355\" height=\"44\" fill=\"#dbeafe\" opacity=\"0.7\"/>\n  <line x1=\"50\" y1=\"83\" x2=\"405\" y2=\"83\" stroke=\"#60a5fa\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"50\" y1=\"127\" x2=\"405\" y2=\"127\" stroke=\"#60a5fa\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"50\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-dasharray=\"6,4\"/>\n  <!-- Axes -->\n  <line x1=\"50\" y1=\"190\" x2=\"425\" y2=\"190\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"50\" y1=\"190\" x2=\"50\" y2=\"22\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"425,186 434,190 425,194\" fill=\"#1f2937\"/>\n  <polygon points=\"46,22 50,13 54,22\" fill=\"#1f2937\"/>\n  <!-- Threshold N -->\n  <line x1=\"162\" y1=\"127\" x2=\"162\" y2=\"190\" stroke=\"#dc2626\" stroke-width=\"1.4\" stroke-dasharray=\"3,3\"/>\n  <!-- Sequence points a_n -->\n  <circle cx=\"78\" cy=\"30\" r=\"4\" fill=\"#6b7280\"/>\n  <circle cx=\"106\" cy=\"142.5\" r=\"4\" fill=\"#6b7280\"/>\n  <circle cx=\"134\" cy=\"76\" r=\"4\" fill=\"#6b7280\"/>\n  <circle cx=\"162\" cy=\"122\" r=\"4.2\" fill=\"#dc2626\"/>\n  <circle cx=\"190\" cy=\"90\" r=\"4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"218\" cy=\"117.5\" r=\"4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"246\" cy=\"94.3\" r=\"4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"274\" cy=\"114.4\" r=\"4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"302\" cy=\"96.7\" r=\"4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"330\" cy=\"112.5\" r=\"4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"358\" cy=\"98.2\" r=\"4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"386\" cy=\"111.3\" r=\"4\" fill=\"#1d4ed8\"/>\n  <!-- Labels -->\n  <text x=\"440\" y=\"194\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">n</text>\n  <text x=\"58\" y=\"20\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">aₙ</text>\n  <text x=\"36\" y=\"109\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">L</text>\n  <text x=\"412\" y=\"87\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">L + ε</text>\n  <text x=\"412\" y=\"131\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">L - ε</text>\n  <text x=\"162\" y=\"207\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">N</text>\n  <text x=\"285\" y=\"65\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">當 n ≥ N，所有點皆落入 (L-ε, L+ε) 內</text>\n</svg>"
+        },
+        {
+          "visual_id": "vis-limit-decision-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-1-2：數列極限求值策略判斷流程圖",
+          "alt_text": "依數列型態選擇多項式分式同除最高次項、有理化、等比收斂或夾擠定理之流程圖",
+          "code": "flowchart TD\n  A[\"欲求 lim <br/>aₙ (n→∞)\"] --> B{\"型態判斷\"}\n  B -->|\"分式型 P(n)/Q(n)\"| C[\"分子分母同除分母最高次項\"]\n  B -->|\"根式相減 ∞ - ∞ 型\"| D[\"分子有理化再除最高次項\"]\n  B -->|\"指數型 rⁿ / 無窮等比\"| E[\"檢查 |r|<1 <br/>或同除底數最大項\"]\n  B -->|\"含震盪三角函數或高斯符號\"| F[\"構造不等式套用夾擠定理\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「直接把極限拆開計算：$\\lim_{n\\to\\infty}(a_n - b_n) = \\lim_{n\\to\\infty} a_n - \\lim_{n\\to\\infty} b_n$，所以 $\\lim_{n\\to\\infty}(\\sqrt{n^2+n}-n) = \\infty - \\infty = 0$。」",
+          "correction": "大錯特錯！極限的四則運算必須建立在「**個別極限皆存在（為有限定數）**」的前提下。遇到 $\\infty - \\infty$ 型（或 $\\frac{\\infty}{\\infty}$ 型）屬於不定型，必須先**分子有理化**化簡為 $\\frac{n}{\\sqrt{n^2+n}+n}$，再同除 $n$ 得到正確極限 $\\frac{1}{2}$！"
+        },
+        {
+          "myth": "「無窮等比級數 $\\sum_{n=1}^{\\infty} a_1 r^{n-1}$ 收斂的充要條件是 $-1 < r \\le 1$。」",
+          "correction": "那是無窮等比**數列**的條件！無窮等比**級數**若 $r = 1$ 且 $a_1 \\ne 0$，部分和 $S_n = n a_1$ 會發散至無窮大，因此公比必須滿足 $|r| < 1$（或首項 $a_1 = 0$）才會收斂。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-11-01",
+          "title": "範例 1：有理化不定型極限與無窮等比級數參數",
+          "problem_md": "(1) 求極限 $\\lim_{n\\to\\infty}\\left(\\sqrt{4n^2 + 3n} - 2n\\right)$。\n(2) 若無窮等比級數 $\\sum_{n=1}^{\\infty} (x - 1)(2x - 3)^{n-1}$ 收斂且其和為 $\\frac{1}{2}$，求實數 $x$ 的值。",
+          "hint_md": "(1) 先乘以共軛根式有理化；(2) 先由級數和公式列出方程式並解出 $x$，最後務必檢驗公比是否滿足 $|r| < 1$（或首項為 $0$）。",
+          "solution_md": "1. **分子有理化求極限**：\n   $$\\lim_{n\\to\\infty}\\left(\\sqrt{4n^2 + 3n} - 2n\\right) = \\lim_{n\\to\\infty}\\frac{(4n^2 + 3n) - 4n^2}{\\sqrt{4n^2 + 3n} + 2n} = \\lim_{n\\to\\infty}\\frac{3n}{\\sqrt{4n^2 + 3n} + 2n}$$\n   分子分母同除以 $n$（$n > 0$）：\n   $$= \\lim_{n\\to\\infty}\\frac{3}{\\sqrt{4 + \\frac{3}{n}} + 2} = \\frac{3}{\\sqrt{4 + 0} + 2} = \\frac{3}{4}$$\n2. **求解收斂級數參數 $x$**：\n   首項 $a_1 = x - 1$，公比 $r = 2x - 3$。若 $a_1 = 0$（即 $x = 1$），級數和為 $0 \\ne \\frac{1}{2}$ 不合。\n   故需 $|2x - 3| < 1 \\implies 1 < x < 2$，且級數和滿足：\n   $$\\frac{x - 1}{1 - (2x - 3)} = \\frac{1}{2} \\implies \\frac{x - 1}{4 - 2x} = \\frac{1}{2}$$\n   交叉相乘得 $2x - 2 = 4 - 2x \\implies 4x = 6 \\implies x = \\frac{3}{2}$。\n   檢驗：當 $x = \\frac{3}{2}$ 時，公比 $r = 2\\left(\\frac{3}{2}\\right) - 3 = 0$，滿足 $|r| < 1$，故 $x = \\frac{3}{2}$。"
+        },
+        {
+          "example_id": "ex-11-02",
+          "title": "範例 2：夾擠定理求含高斯符號的數列極限",
+          "problem_md": "設 $[x]$ 表示不大於實數 $x$ 的最大整數（高斯符號），求極限 $\\lim_{n\\to\\infty}\\frac{[\\sqrt{3}n] + [2\\sqrt{3}n]}{n}$。",
+          "hint_md": "利用高斯符號的基本不等式 $x - 1 < [x] \\le x$ 夾出上下界。",
+          "solution_md": "1. 對任意實數 $x$ 皆有 $x - 1 < [x] \\le x$，因此：\n   $$\\sqrt{3}n - 1 < [\\sqrt{3}n] \\le \\sqrt{3}n$$\n   $$2\\sqrt{3}n - 1 < [2\\sqrt{3}n] \\le 2\\sqrt{3}n$$\n2. 兩式相加並同除以正整數 $n$：\n   $$\\frac{3\\sqrt{3}n - 2}{n} < \\frac{[\\sqrt{3}n] + [2\\sqrt{3}n]}{n} \\le \\frac{3\\sqrt{3}n}{n}$$\n   即：\n   $$3\\sqrt{3} - \\frac{2}{n} < \\frac{[\\sqrt{3}n] + [2\\sqrt{3}n]}{n} \\le 3\\sqrt{3}$$\n3. 因為 $\\lim_{n\\to\\infty}\\left(3\\sqrt{3} - \\frac{2}{n}\\right) = 3\\sqrt{3}$ 且 $\\lim_{n\\to\\infty} 3\\sqrt{3} = 3\\sqrt{3}$，由**夾擠定理**得：\n   $$\\lim_{n\\to\\infty}\\frac{[\\sqrt{3}n] + [2\\sqrt{3}n]}{n} = 3\\sqrt{3}$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：函數的極限、連續性與勘根定理（中間值定理）",
+      "highlight_box": {
+        "label": "連續三條件與勘根定理",
+        "content_md": "1. **函數極限存在**：$\\lim_{x\\to a} f(x) = L \\iff \\lim_{x\\to a^-} f(x) = \\lim_{x\\to a^+} f(x) = L$（左極限 $=$ 右極限，與 $f(a)$ 本身是否有定義無關）。\n2. **函數在 $x = a$ 處連續的三條件**：\n   (1) $f(a)$ 存在（有定義）；(2) $\\lim_{x\\to a} f(x)$ 存在；(3) $\\lim_{x\\to a} f(x) = f(a)$。\n3. **中間值定理（介值定理）**：若 $f(x)$ 在閉區間 $[a, b]$ 上連續，則對介於 $f(a)$ 與 $f(b)$ 之間的任意實數 $k$，至少存在一點 $c \\in (a, b)$ 使得 $f(c) = k$。\n4. **勘根定理**（$k=0$ 之特例）：若 $f(x)$ 在 $[a, b]$ 連續且 $f(a)f(b) < 0$，則在 $(a, b)$ 內**至少存在一實根** $c$ 使得 $f(c) = 0$。"
+      },
+      "markdown_content": "函數極限 $\\lim_{x\\to a} f(x)$ 關心的是「當 $x$ 從左右兩側**趨近**於 $a$（但 $x \\ne a$）時」的函數值趨勢。多項式函數在實數域處處連續；而有理分式函數、含絕對值或分段定義的函數，則經常在「分母為 $0$ 處」或「分段交界點」發生極限或連續性的考驗。\n\n### 常見的 $\\frac{0}{0}$ 不定型求極限手法\n當 $\\lim_{x\\to a}\\frac{f(x)}{g(x)}$ 代入 $x=a$ 呈 $\\frac{0}{0}$ 型時，因 $x \\ne a$，可將使分子分母同時為 $0$ 的公因式 $(x-a)$ 約去：\n- **多項式分式**：先因式分解再約分。\n- **含根式分式**：先有理化消除公因式 $(x-a)$ 再代入 $x=a$。",
+      "tables": [
+        {
+          "caption": "函數極限存在與連續性四種典型狀況比較表",
+          "headers": [
+            "圖形特徵",
+            "左極限 = 右極限？",
+            "f(a) 是否有定義？",
+            "lim f(x) = f(a)？",
+            "結論"
+          ],
+          "rows": [
+            [
+              "平滑不斷裂（如多項式）",
+              "是",
+              "是",
+              "是",
+              "極限存在，且在 $x=a$ 連續"
+            ],
+            [
+              "可去間斷點（空心圓點）",
+              "是",
+              "否（或函數值在別處）",
+              "否",
+              "極限存在，但在 $x=a$ 不連續"
+            ],
+            [
+              "跳躍間斷點（分段階梯）",
+              "否（左 $\\ne$ 右）",
+              "可能有或無",
+              "否",
+              "極限不存在，不連續"
+            ],
+            [
+              "垂直漸近線（$\\frac{1}{x-a}$）",
+              "否（趨近 $\\pm\\infty$）",
+              "否",
+              "否",
+              "極限不存在，不連續"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-ivt-root",
+          "kind": "svg",
+          "caption": "圖 1-1-3：勘根定理幾何直覺——連續函數在 [a, b] 兩端點異號（f(a)f(b) < 0），圖形必穿過 x 軸至少一次",
+          "alt_text": "連續曲線從第三象限點 (a, f(a)) 上升穿過 x 軸上的點 c 到第一象限點 (b, f(b))",
+          "code": "<svg viewBox=\"0 0 420 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Axes -->\n  <line x1=\"35\" y1=\"120\" x2=\"385\" y2=\"120\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"65\" y1=\"205\" x2=\"65\" y2=\"22\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"385,116 394,120 385,124\" fill=\"#1f2937\"/>\n  <polygon points=\"61,22 65,13 69,22\" fill=\"#1f2937\"/>\n  <!-- Dashed guidelines -->\n  <line x1=\"115\" y1=\"120\" x2=\"115\" y2=\"175\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"315\" y1=\"65\" x2=\"315\" y2=\"120\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <!-- Continuous curve y = 120 - (40t + 15t^3), t=(x-215)/100 -->\n  <polyline points=\"95.0,193.9 105.0,183.9 115.0,175.0 125.0,166.9 135.0,159.7 145.0,153.1 155.0,147.2 165.0,141.9 175.0,136.9 185.0,132.4 195.0,128.1 205.0,124.0 215.0,120.0 225.0,116.0 235.0,111.9 245.0,107.6 255.0,103.1 265.0,98.1 275.0,92.8 285.0,86.9 295.0,80.3 305.0,73.1 315.0,65.0 325.0,56.1 335.0,46.1\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.6\"/>\n  <!-- Key points -->\n  <circle cx=\"115\" cy=\"175\" r=\"4.2\" fill=\"#2563eb\"/>\n  <circle cx=\"215\" cy=\"120\" r=\"4.5\" fill=\"#dc2626\"/>\n  <circle cx=\"315\" cy=\"65\" r=\"4.2\" fill=\"#2563eb\"/>\n  <!-- Labels -->\n  <text x=\"398\" y=\"124\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">x</text>\n  <text x=\"72\" y=\"20\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">y</text>\n  <text x=\"115\" y=\"111\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">a</text>\n  <text x=\"315\" y=\"137\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">b</text>\n  <text x=\"218\" y=\"138\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">c (實根)</text>\n  <text x=\"125\" y=\"186\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">(a, f(a)) &lt; 0</text>\n  <text x=\"315\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">(b, f(b)) &gt; 0</text>\n  <text x=\"260\" y=\"34\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">y = f(x) 連續</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「若函數 $f(x)$ 在閉區間 $[a, b]$ 上連續且 $f(a)f(b) > 0$，則 $(a, b)$ 內一定沒有實根。」",
+          "correction": "錯！勘根定理只是**充分條件**而非必要條件。當 $f(a)f(b) > 0$ 時，函數圖形仍可能向下穿過 $x$ 軸再彈回來，因此在 $(a, b)$ 內可能**沒有實根**，也可能有**偶數個實根**（或切於 $x$ 軸的重根）！"
+        },
+        {
+          "myth": "「求 $\\lim_{x\\to 1}\\frac{|x-1|}{x-1}$ 時，直接把 $x-1$ 約掉等於 $1$。」",
+          "correction": "錯！含有絕對值 $|x-1|$ 必須分左右極限討論：當 $x \\to 1^+$ 時 $|x-1| = x-1$，右極限為 $1$；當 $x \\to 1^-$ 時 $|x-1| = -(x-1)$，左極限為 $-1$。因左極限 $\\ne$ 右極限，故此極限**不存在**！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-11-03",
+          "title": "範例 3：由函數連續性與不定型極限反求係數",
+          "problem_md": "設函數 $f(x) = \\begin{cases} \\dfrac{x^2 + ax + b}{x - 2}, & x \\ne 2 \\\\ 5, & x = 2 \\end{cases}$ 在 $x = 2$ 處連續，求實數 $a, b$ 的值。",
+          "hint_md": "由連續條件 $\\lim_{x\\to 2} f(x) = f(2) = 5$，分母趨近於 $0$ 而極限存在，分子在 $x=2$ 必為 $0$。",
+          "solution_md": "1. 因 $f(x)$ 在 $x = 2$ 連續，必須滿足：\n   $$\\lim_{x\\to 2}\\frac{x^2 + ax + b}{x - 2} = f(2) = 5$$\n2. 當 $x \\to 2$ 時，分母 $x - 2 \\to 0$，但極限值為有限數 $5$，故分子在 $x = 2$ 亦須為 $0$：\n   $$2^2 + 2a + b = 0 \\implies b = -2a - 4$$\n3. 將 $b = -2a - 4$ 代回分子並因式分解：\n   $$x^2 + ax - 2a - 4 = (x^2 - 4) + a(x - 2) = (x - 2)(x + 2 + a)$$\n4. 約去公因式 $(x - 2)$ 後取極限：\n   $$\\lim_{x\\to 2}\\frac{(x - 2)(x + 2 + a)}{x - 2} = \\lim_{x\\to 2}(x + 2 + a) = 4 + a = 5$$\n   解得 $a = 1$，進而得 $b = -2(1) - 4 = -6$。"
+        },
+        {
+          "example_id": "ex-11-04",
+          "title": "範例 4：勘根定理判定方程式實根所在區間",
+          "problem_md": "試證方程式 $x^3 - 3x - 1 = 0$ 在區間 $(-1, 0)$ 與 $(1, 2)$ 內各至少有一個實根。",
+          "hint_md": "令 $f(x) = x^3 - 3x - 1$，檢查各端點函數值的正負號。",
+          "solution_md": "1. 令 $f(x) = x^3 - 3x - 1$，因為 $f(x)$ 為多項式函數，在實數 $\\mathbb{R}$ 上處處連續。\n2. 計算端點函數值：\n   - $f(-1) = (-1)^3 - 3(-1) - 1 = -1 + 3 - 1 = 1 > 0$\n   - $f(0) = 0 - 0 - 1 = -1 < 0$\n   - $f(1) = 1 - 3 - 1 = -3 < 0$\n   - $f(2) = 8 - 6 - 1 = 1 > 0$\n3. 由勘根定理：\n   - 因 $f(-1)f(0) = 1 \\times (-1) < 0$，故在 $(-1, 0)$ 內至少有一實根。\n   - 因 $f(1)f(2) = (-3) \\times 1 < 0$，故在 $(1, 2)$ 內至少有一實根。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-11-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "已知無窮等比級數 $\\frac{3}{4} - \\frac{9}{16} + \\frac{27}{64} - \\cdots$ 收斂，則其和為何？",
+      "options": [
+        "(A) $\\frac{4}{7}$",
+        "(B) $\\frac{3}{7}$",
+        "(C) $3$",
+        "(D) $\\frac{12}{7}$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "首項 $a_1 = \\frac{3}{4}$，公比 $r = -\\frac{3}{4}$。因 $|r| = \\frac{3}{4} < 1$，級數和 $S = \\frac{a_1}{1-r} = \\frac{3/4}{1 - (-3/4)} = \\frac{3/4}{7/4} = \\frac{3}{7}$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-11-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "求函數極限 $\\lim_{x\\to 3}\\frac{\\sqrt{x + 1} - 2}{x - 3}$ 的值。",
+      "answer": "1/4",
+      "explanation_md": "代入 $x=3$ 為 $\\frac{0}{0}$ 型，分子有理化：$\\lim_{x\\to 3}\\frac{(x+1)-4}{(x-3)(\\sqrt{x+1}+2)} = \\lim_{x\\to 3}\\frac{x-3}{(x-3)(\\sqrt{x+1}+2)} = \\lim_{x\\to 3}\\frac{1}{\\sqrt{x+1}+2} = \\frac{1}{2+2} = \\frac{1}{4}$。",
+      "answer_type": "fill_in",
+      "answer_display": "$\\dfrac{1}{4}$"
+    },
+    {
+      "exercise_id": "q-11-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "設函數 $f(x) = \\begin{cases} 2x + k, & x < 1 \\\\ x^2 + 3, & x \\ge 1 \\end{cases}$ 在 $x = 1$ 處連續，則實數 $k$ 的值為何？",
+      "options": [
+        "(A) $1$",
+        "(B) $3$",
+        "(C) $2$",
+        "(D) $4$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "連續須滿足左極限 $=$ 右極限 $= f(1)$。左極限 $\\lim_{x\\to 1^-} f(x) = 2(1) + k = 2 + k$；右極限與函數值 $\\lim_{x\\to 1^+} f(x) = f(1) = 1^2 + 3 = 4$。令 $2 + k = 4$，得 $k = 2$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-11-04",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "已知數列 $\\langle a_n \\rangle$ 滿足 $\\lim_{n\\to\\infty}\\frac{2n^2 + a_n}{n^2 + 3n} = 5$，求 $\\lim_{n\\to\\infty}\\frac{a_n - 4n^2}{n^2 + 1}$ 的值。",
+      "answer": "-1",
+      "explanation_md": "令 $b_n = \\frac{2n^2 + a_n}{n^2 + 3n}$，則 $\\lim_{n\\to\\infty} b_n = 5$。改寫可得 $\\frac{a_n}{n^2} = b_n\\left(1 + \\frac{3}{n}\\right) - 2$，兩邊取極限得 $\\lim_{n\\to\\infty}\\frac{a_n}{n^2} = 5(1 + 0) - 2 = 3$。因此所求極限分子分母同除以 $n^2$：$\\lim_{n\\to\\infty}\\frac{\\frac{a_n}{n^2} - 4}{1 + \\frac{1}{n^2}} = \\frac{3 - 4}{1 + 0} = -1$。",
+      "answer_type": "calculation",
+      "answer_display": "$-1$"
+    }
+  ],
+  "extensions": []
+}

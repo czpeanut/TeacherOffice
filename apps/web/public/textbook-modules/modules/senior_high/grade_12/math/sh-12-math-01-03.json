@@ -1,0 +1,252 @@
+{
+  "id": "sh-12-math-01-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "選修上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "1",
+    "unit_title": "選修數甲/數乙：極限與微積分",
+    "section_code": "1-3",
+    "section_title": "黎曼和、定積分與曲線下面積",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "黎曼和",
+      "上和與下和",
+      "定積分",
+      "微積分基本定理",
+      "曲線下面積",
+      "旋轉體體積",
+      "108課綱"
+    ],
+    "estimated_minutes": 55
+  },
+  "prerequisites": [
+    "sh-12-math-01-01",
+    "sh-12-math-01-02",
+    "Σ 求和公式（一次方、平方、立方和）"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：黎曼和、定積分的定義與微積分基本定理",
+      "highlight_box": {
+        "label": "定積分定義與微積分基本定理",
+        "content_md": "- **黎曼和與定積分**：將閉區間 $[a, b]$ 等分為 $n$ 段，每段寬 $\\Delta x = \\frac{b - a}{n}$，分點 $x_k = a + k\\Delta x$，取樣點 $x_k^* \\in [x_{k-1}, x_k]$。若極限存在，定義定積分為：\n  $$\\int_a^b f(x)\\,dx = \\lim_{n\\to\\infty}\\sum_{k=1}^{n} f(x_k^*)\\Delta x$$\n  特別地，最常考的**右端點黎曼和**：$\\int_a^b f(x)\\,dx = \\lim_{n\\to\\infty}\\frac{b-a}{n}\\sum_{k=1}^{n} f\\left(a + \\frac{b-a}{n}k\\right)$。\n- **微積分基本定理（Fundamental Theorem of Calculus）**：\n  1. **第一定理（積分函數的微分）**：若 $f(x)$ 在 $[a, b]$ 連續，則 $\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)$。\n  2. **第二定理（牛頓－萊布尼茲公式）**：若 $F'(x) = f(x)$（$F$ 為 $f$ 的一個反導函數），則：\n     $$\\int_a^b f(x)\\,dx = \\Big[F(x)\\Big]_a^b = F(b) - F(a)$$"
+      },
+      "markdown_content": "古希臘阿基米德以「窮舉法」將曲面切成無數矩形逼近面積；現代微積分則透過**上和 $U_n$**（每小段取最大值）與**下和 $L_n$**（每小段取最小值）夾擠出精確值。當 $f(x)$ 在 $[a, b]$ 連續時，$\\lim_{n\\to\\infty} L_n = \\lim_{n\\to\\infty} U_n = \\int_a^b f(x)\\,dx$。\n\n### 1. 黎曼和極限改寫為定積分的三步驟\n遇到 $\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{k=1}^{n} g\\left(\\frac{k}{n}\\right)$ 型極限時，無須硬算級數和，可直接轉成定積分：\n1. 辨識微元寬度 $\\Delta x = \\frac{1}{n}$（對應 $[0, 1]$ 區間）。\n2. 將 $\\frac{k}{n}$ 視為變數 $x$。\n3. 原極限即等於定積分 $\\int_0^1 g(x)\\,dx$！\n\n### 2. 多項式反導函數與定積分運算性質\n多項式積分基本規則：$\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C$（$n \\ne -1$）。此外，定積分具有線性性、區間可加性 $\\int_a^c + \\int_c^b = \\int_a^b$，以及**對稱區間 $[-a, a]$ 的奇偶性簡化**：\n- 若 $f(-x) = -f(x)$（奇函數，如 $x, x^3$），則 $\\int_{-a}^a f(x)\\,dx = 0$。\n- 若 $f(-x) = f(x)$（偶函數，如常數、$x^2, x^4$），則 $\\int_{-a}^a f(x)\\,dx = 2\\int_0^a f(x)\\,dx$。",
+      "tables": [
+        {
+          "caption": "定積分重要性質與不定積分對照表",
+          "headers": [
+            "性質 / 項目",
+            "數學式",
+            "核心意義與使用時機"
+          ],
+          "rows": [
+            [
+              "上下限對調與零寬度",
+              "$\\int_a^a f(x)\\,dx = 0$；$\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx$",
+              "反方向積分會變號"
+            ],
+            [
+              "線性性質",
+              "$\\int_a^b [\\alpha f(x) + \\beta g(x)]\\,dx = \\alpha\\int_a^b f(x)\\,dx + \\beta\\int_a^b g(x)\\,dx$",
+              "常數可提出，加減可拆項"
+            ],
+            [
+              "區間可加性",
+              "$\\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx = \\int_a^b f(x)\\,dx$",
+              "處理分段函數或含絕對值 $|f(x)|$ 積分必備"
+            ],
+            [
+              "變上限微分連鎖律",
+              "$\\frac{d}{dx}\\int_a^{u(x)} f(t)\\,dt = f(u(x))\\cdot u'(x)$",
+              "上限為函數 $u(x)$ 時需乘以 $u'(x)$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-riemann-sum",
+          "kind": "svg",
+          "caption": "圖 1-3-1：遞增函數在 [a, b] 上的下和 Lₙ（藍色實心矩形）與上和 Uₙ（含橘色虛線框）隨 n → ∞ 夾擠出定積分",
+          "alt_text": "遞增曲線下方繪製 6 個藍色左端點矩形表示下和，上方多出的橘色虛線矩形表示上和與下和的差值",
+          "code": "<svg viewBox=\"0 0 430 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Lower sum rectangles (left endpoints) -->\n  <rect x=\"90\" y=\"163.8\" width=\"45\" height=\"31.2\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/>\n  <rect x=\"135\" y=\"157.7\" width=\"45\" height=\"37.3\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/>\n  <rect x=\"180\" y=\"146.3\" width=\"45\" height=\"48.7\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/>\n  <rect x=\"225\" y=\"129.6\" width=\"45\" height=\"65.4\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/>\n  <rect x=\"270\" y=\"107.7\" width=\"45\" height=\"87.3\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/>\n  <rect x=\"315\" y=\"80.5\" width=\"45\" height=\"114.5\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/>\n  <!-- Upper sum excess caps (right endpoints) -->\n  <rect x=\"90\" y=\"157.7\" width=\"45\" height=\"6.1\" fill=\"#fef3c7\" fill-opacity=\"0.7\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"135\" y=\"146.3\" width=\"45\" height=\"11.4\" fill=\"#fef3c7\" fill-opacity=\"0.7\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"180\" y=\"129.6\" width=\"45\" height=\"16.7\" fill=\"#fef3c7\" fill-opacity=\"0.7\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"225\" y=\"107.7\" width=\"45\" height=\"21.9\" fill=\"#fef3c7\" fill-opacity=\"0.7\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"270\" y=\"80.5\" width=\"45\" height=\"27.2\" fill=\"#fef3c7\" fill-opacity=\"0.7\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"315\" y=\"48.0\" width=\"45\" height=\"32.5\" fill=\"#fef3c7\" fill-opacity=\"0.7\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <!-- Axes -->\n  <line x1=\"45\" y1=\"195\" x2=\"395\" y2=\"195\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"45\" y1=\"195\" x2=\"45\" y2=\"22\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"395,191 404,195 395,199\" fill=\"#1f2937\"/>\n  <polygon points=\"41,22 45,13 49,22\" fill=\"#1f2937\"/>\n  <!-- Curve y = 165 - 0.0013*(x-60)^2 -->\n  <polyline points=\"60.0,165.0 90.0,163.8 112.5,161.4 135.0,157.7 157.5,152.6 180.0,146.3 202.5,138.6 225.0,129.6 247.5,119.3 270.0,107.7 292.5,94.8 315.0,80.5 337.5,64.9 360.0,48.0 375.0,36.0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.6\"/>\n  <!-- Labels -->\n  <text x=\"408\" y=\"199\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">x</text>\n  <text x=\"53\" y=\"20\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">y</text>\n  <text x=\"90\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">a</text>\n  <text x=\"360\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">b</text>\n  <text x=\"247.5\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">Δx = (b-a)/n</text>\n  <text x=\"65\" y=\"42\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">藍色實心：下和 Lₙ</text>\n  <text x=\"65\" y=\"62\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">橘色虛線框：上和 Uₙ 誤差 (f(b)-f(a))Δx</text>\n  <text x=\"365\" y=\"30\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">y = f(x)</text>\n</svg>"
+        },
+        {
+          "visual_id": "vis-ftc-bridge",
+          "kind": "mermaid",
+          "caption": "圖 1-3-2：微積分基本定理將「切線斜率（微分）」與「曲線下面積（積分）」建立互逆關係",
+          "alt_text": "黎曼和極限定義定積分，透過反導函數建立微積分基本定理連結導數與積分的流程圖",
+          "code": "flowchart TD\n  A[\"黎曼和極限 <br/>lim Σ f(xₖ*)Δx\"] -->|\"定義\"| B[\"定積分 ∫ₐᵇ f(x)dx\"]\n  C[\"反導函數 <br/>F'(x) = f(x)\"] -->|\"微積分基本定理\"| B\n  B -->|\"計算公式\"| D[\"F(b) - F(a)\"]\n  B -->|\"變上限函數 g(x) = ∫ₐˣ f(t)dt\"| E[\"兩邊微分：<br/>g'(x) = f(x)\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「看到 $\\frac{d}{dx}\\int_1^{x^2} (3t + 1)\\,dt$，直接把上限 $x^2$ 代入 $t$ 得到答案 $3x^2 + 1$。」",
+          "correction": "少乘了內層導數！當積分上限是 $x$ 的函數 $u(x)$ 時，必須套用**連鎖律**乘上 $u'(x)$。正確答案應為 $(3x^2 + 1)\\cdot (x^2)' = 2x(3x^2 + 1) = 6x^3 + 2x$！"
+        },
+        {
+          "myth": "「因為 $\\int_{-2}^{2} x^3\\,dx = 0$，所以 $y = x^3$ 在 $[-2, 2]$ 與 $x$ 軸圍成的總面積是 $0$。」",
+          "correction": "定積分算的是**有向面積**（$x$ 軸上方為正、下方為負），所以 $[-2, 0]$ 的負面積與 $[0, 2]$ 的正面積恰好抵銷為 $0$；但若問「**幾何面積**」，必須取絕對值分兩段計算：$2\\int_0^2 x^3\\,dx = 8$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-13-01",
+          "title": "範例 1：利用定積分求黎曼和型無窮級數極限",
+          "problem_md": "求極限 $\\lim_{n\\to\\infty}\\frac{1}{n}\\left[\\left(1 + \\frac{1}{n}\\right)^2 + \\left(1 + \\frac{2}{n}\\right)^2 + \\cdots + \\left(1 + \\frac{n}{n}\\right)^2\\right]$。",
+          "hint_md": "先寫成 $\\Sigma$ 求和形式，將 $\\frac{k}{n}$ 對應為 $x$，或將 $1 + \\frac{k}{n}$ 對應為 $[1, 2]$ 區間的 $x$。",
+          "solution_md": "1. **改寫為黎曼和形式**：\n   $$\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{k=1}^{n}\\left(1 + \\frac{k}{n}\\right)^2$$\n2. **對應為定積分**：\n   把區間 $[0, 1]$ 等分 $n$ 份，$\\Delta x = \\frac{1}{n}$，取 $x_k = \\frac{k}{n}$，被積函數為 $f(x) = (1 + x)^2$，得：\n   $$\\text{原式} = \\int_0^1 (1 + x)^2\\,dx$$\n   （註：亦可視為 $[1, 2]$ 區間上 $\\int_1^2 x^2\\,dx$，結果完全相同！）\n3. **由微積分基本定理計算**：\n   $$\\int_0^1 (1 + 2x + x^2)\\,dx = \\left[x + x^2 + \\frac{1}{3}x^3\\right]_0^1 = \\left(1 + 1 + \\frac{1}{3}\\right) - 0 = \\frac{7}{3}$$"
+        },
+        {
+          "example_id": "ex-13-02",
+          "title": "範例 2：變上限積分方程式與對稱區間奇偶函數",
+          "problem_md": "(1) 計算定積分 $\\int_{-2}^{2} (5x^3 - 3x^2 + 4x + 6)\\,dx$。\n(2) 已知連續函數 $f(x)$ 滿足 $\\int_1^x f(t)\\,dt = x^3 - 2x^2 + ax$，求實數 $a$ 與函數 $f(x)$。",
+          "hint_md": "(1) 先利用奇偶函數對稱性質消去奇次項；(2) 先代 $x=1$ 使左式為 $0$ 求 $a$，再兩邊對 $x$ 微分求 $f(x)$。",
+          "solution_md": "1. **利用奇偶性質化簡**：\n   在對稱區間 $[-2, 2]$ 上，$5x^3$ 與 $4x$ 為奇函數，積分為 $0$；$-3x^2$ 與 $6$ 為偶函數，積分可改寫為 $2\\int_0^2$：\n   $$\\int_{-2}^{2}(-3x^2 + 6)\\,dx = 2\\int_0^2 (-3x^2 + 6)\\,dx = 2\\Big[-x^3 + 6x\\Big]_0^2 = 2(-8 + 12) = 8$$\n2. **求解變上限積分方程式**：\n   - 令 $x = 1$ 代入等式，左邊 $\\int_1^1 f(t)\\,dt = 0$，故：\n     $$1^3 - 2(1)^2 + a(1) = 0 \\implies -1 + a = 0 \\implies a = 1$$\n   - 等式兩邊對 $x$ 微分，由微積分基本定理第一定理得：\n     $$f(x) = \\frac{d}{dx}(x^3 - 2x^2 + x) = 3x^2 - 4x + 1$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：曲線下面積、兩曲線所圍面積與旋轉體體積（數甲）",
+      "highlight_box": {
+        "label": "面積與旋轉體體積公式",
+        "content_md": "- **單一曲線與 $x$ 軸在 $[a, b]$ 所圍幾何面積**：\n  $$A = \\int_a^b |f(x)|\\,dx$$\n  （必先解 $f(x) = 0$ 找出跨軸交點，將 $f(x) < 0$ 區段加負號！）\n- **兩曲線 $y = f(x)$ 與 $y = g(x)$ 在 $[a, b]$ 所圍面積**：\n  $$A = \\int_a^b |f(x) - g(x)|\\,dx = \\int_a^b (\\text{上函數} - \\text{下函數})\\,dx$$\n- **拋物線與直線所圍面積速算公式**（僅限拋物線 $y = ax^2 + bx + c$ 與直線兩交點 $\\alpha < \\beta$）：\n  $$A = \\frac{|a|}{6}(\\beta - \\alpha)^3$$\n- **繞 $x$ 軸旋轉體體積（數甲圓盤法）**：圖形 $y = f(x)$ 在 $[a, b]$ 繞 $x$ 軸旋轉一圈所得立體體積為：\n  $$V = \\pi\\int_a^b [f(x)]^2\\,dx$$"
+      },
+      "markdown_content": "計算兩曲線所圍成封閉區域的面積時，最關鍵的步驟是「**先聯立解交點，確定上下關係與積分區間**」。\n\n### 計算曲線間面積的標準四步驟\n1. **求交點**：聯立 $f(x) = g(x)$ 解出所有交點的 $x$ 坐標（設由小到大為 $x_1 < x_2 < \\dots$）。\n2. **判上下**：在各子區間內測試任一點，確認哪一條曲線在上方（函數值較大）。\n3. **列積分**：每一段皆以「上函數 $-$ 下函數」列式相加。\n4. **求定值**：算出反導函數並代入上下限，面積必為正數！",
+      "tables": [
+        {
+          "caption": "定積分幾何應用公式總比較表",
+          "headers": [
+            "幾何量",
+            "積分式",
+            "微元幾何意義",
+            "常見考點提醒"
+          ],
+          "rows": [
+            [
+              "曲線下有向面積",
+              "$\\int_a^b f(x)\\,dx$",
+              "有正負號之長方形 $f(x)dx$",
+              "運動學中 $v$-$t$ 圖積分為「位移」"
+            ],
+            [
+              "曲線與 $x$ 軸圍成面積",
+              "$\\int_a^b |f(x)|\\,dx$",
+              "高度為 $|f(x)|$ 之長條面積",
+              "需找出 $f(x)=0$ 之分段點"
+            ],
+            [
+              "兩曲線所圍封閉面積",
+              "$\\int_\\alpha^\\beta [f(x)-g(x)]\\,dx$",
+              "高度為 $f(x)-g(x)$ 之直條（假設 $f \\ge g$）",
+              "三次函數與直線交於三點時需分兩段變號"
+            ],
+            [
+              "繞 $x$ 軸旋轉體體積（數甲）",
+              "$\\pi\\int_a^b [f(x)]^2\\,dx$",
+              "半徑為 $|f(x)|$、厚度 $dx$ 之圓盤體積",
+              "別漏掉外面的圓周率 $\\pi$ 與平方！"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-area-between-curves",
+          "kind": "svg",
+          "caption": "圖 1-3-3：拋物線 y = 4 - x² 與直線 y = x + 2 所圍封閉面積，以寬度 dx、高度 f(x) - g(x) 的鉛直微元累加而成",
+          "alt_text": "開口向下的拋物線與斜直線交於 x=-2 與 x=1 兩點，中間淡青色陰影區域並標示一鉛直微元矩形",
+          "code": "<svg viewBox=\"0 0 430 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Shaded area between y=4-x^2 and y=x+2 for x in [-2, 1] -->\n  <polygon points=\"130.0,165.0 157.5,121.25 185.0,90.0 212.5,71.25 240.0,65.0 267.5,71.25 295.0,90.0 130.0,165.0\" fill=\"#ccfbf1\" stroke=\"none\"/>\n  <!-- Representative strip at u = -0.4 (x=218, w=10) -->\n  <rect x=\"218\" y=\"69\" width=\"10\" height=\"56\" fill=\"#5eead4\" stroke=\"#0f766e\" stroke-width=\"1.5\"/>\n  <!-- Axes -->\n  <line x1=\"60\" y1=\"165\" x2=\"390\" y2=\"165\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <line x1=\"240\" y1=\"200\" x2=\"240\" y2=\"22\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <polygon points=\"390,161 399,165 390,169\" fill=\"#1f2937\"/>\n  <polygon points=\"236,22 240,13 244,22\" fill=\"#1f2937\"/>\n  <!-- Parabola y = 4 - x^2 -->\n  <polyline points=\"119.0,186.0 130.0,165.0 157.5,121.25 185.0,90.0 212.5,71.25 240.0,65.0 267.5,71.25 295.0,90.0 322.5,121.25 350.0,165.0 361.0,186.0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\"/>\n  <!-- Line y = x + 2 -->\n  <line x1=\"108\" y1=\"175\" x2=\"361\" y2=\"60\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <!-- Vertical guide at x=1 -->\n  <line x1=\"295\" y1=\"90\" x2=\"295\" y2=\"165\" stroke=\"#6b7280\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <!-- Intersections -->\n  <circle cx=\"130\" cy=\"165\" r=\"4.2\" fill=\"#1f2937\"/>\n  <circle cx=\"295\" cy=\"90\" r=\"4.2\" fill=\"#1f2937\"/>\n  <!-- Pointer to strip -->\n  <line x1=\"150\" y1=\"72\" x2=\"216\" y2=\"95\" stroke=\"#0f766e\" stroke-width=\"1.3\"/>\n  <!-- Labels -->\n  <text x=\"403\" y=\"169\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">x</text>\n  <text x=\"247\" y=\"20\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">y</text>\n  <text x=\"130\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">-2</text>\n  <text x=\"295\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">1</text>\n  <text x=\"255\" y=\"48\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">f(x) = 4 - x²</text>\n  <text x=\"342\" y=\"52\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">g(x) = x + 2</text>\n  <text x=\"108\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">微元高 = f(x)-g(x)</text>\n  <text x=\"223\" y=\"142\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">dx</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「求兩條曲線 $y=x^3$ 與 $y=x$ 在 $[-1, 1]$ 所圍面積，直接算 $\\int_{-1}^{1}(x^3 - x)\\,dx = 0$。」",
+          "correction": "兩曲線在 $x = 0$ 處會交叉互換上下位置！在 $[-1, 0]$ 是 $x^3 \\ge x$，但在 $[0, 1]$ 變成 $x \\ge x^3$。直接相減積分會正負抵銷成 $0$，正確做法是分段計算：$\\int_{-1}^0 (x^3 - x)\\,dx + \\int_0^1 (x - x^3)\\,dx = \\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}$！"
+        },
+        {
+          "myth": "「計算兩曲線 $y=f(x)$ 與 $y=g(x)$ 之間區域繞 $x$ 軸旋轉體體積時，寫成 $\\pi\\int_a^b [f(x) - g(x)]^2\\,dx$。」",
+          "correction": "這是常見致命錯誤！圓環（Washer）截面面積是「**外圓面積減去內圓面積**」，即 $\\pi([f(x)]^2 - [g(x)]^2)$，絕對不是先相減再平方 $[f(x)-g(x)]^2$！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-13-03",
+          "title": "範例 3：拋物線與直線所圍封閉區域面積",
+          "problem_md": "求拋物線 $y = 4 - x^2$ 與直線 $y = x + 2$ 所圍成封閉區域的面積。",
+          "hint_md": "先聯立求兩交點之 $x$ 坐標，確認在區間內拋物線在直線上上方，再計算定積分（亦可用 $\\frac{|a|}{6}(\\beta - \\alpha)^3$ 驗算）。",
+          "solution_md": "1. **聯立求交點**：\n   $$4 - x^2 = x + 2 \\implies x^2 + x - 2 = 0 \\implies (x + 2)(x - 1) = 0$$\n   交點的 $x$ 坐標為 $x = -2$ 與 $x = 1$。\n2. **判斷上下關係**：在 $(-2, 1)$ 內取測試點 $x = 0$，拋物線 $y = 4 >$ 直線 $y = 2$，故在 $[-2, 1]$ 上恆有 $(4 - x^2) \\ge (x + 2)$。\n3. **計算定積分求面積**：\n   $$A = \\int_{-2}^{1} [(4 - x^2) - (x + 2)]\\,dx = \\int_{-2}^{1} (-x^2 - x + 2)\\,dx$$\n   $$= \\left[-\\frac{1}{3}x^3 - \\frac{1}{2}x^2 + 2x\\right]_{-2}^{1} = \\left(-\\frac{1}{3} - \\frac{1}{2} + 2\\right) - \\left(\\frac{8}{3} - 2 - 4\\right)$$\n   $$= \\frac{7}{6} - \\left(-\\frac{10}{3}\\right) = \\frac{7}{6} + \\frac{20}{6} = \\frac{27}{6} = \\frac{9}{2}$$\n4. **速算驗算**：$\\frac{|-1|}{6}[1 - (-2)]^3 = \\frac{1}{6}\\cdot 27 = \\frac{9}{2}$，結果完全一致！"
+        },
+        {
+          "example_id": "ex-13-04",
+          "title": "範例 4：圓錐旋轉體體積（數甲圓盤法推導圓錐體積公式）",
+          "problem_md": "試將連接原點 $(0, 0)$ 與點 $(h, r)$（$h > 0, r > 0$）的線段繞 $x$ 軸旋轉一圈，利用定積分求所得直圓錐的體積。",
+          "hint_md": "先寫出直線方程式 $y = \\frac{r}{h}x$，再套用繞 $x$ 軸旋轉體體積公式 $V = \\pi\\int_0^h [f(x)]^2\\,dx$。",
+          "solution_md": "1. 通過 $(0, 0)$ 與 $(h, r)$ 的直線函數為 $f(x) = \\frac{r}{h}x$（$0 \\le x \\le h$）。\n2. 由繞 $x$ 軸旋轉體圓盤法體積公式：\n   $$V = \\pi\\int_0^h \\left(\\frac{r}{h}x\\right)^2\\,dx = \\frac{\\pi r^2}{h^2}\\int_0^h x^2\\,dx$$\n3. 計算定積分：\n   $$V = \\frac{\\pi r^2}{h^2}\\left[\\frac{1}{3}x^3\\right]_0^h = \\frac{\\pi r^2}{h^2}\\cdot\\frac{h^3}{3} = \\frac{1}{3}\\pi r^2 h$$\n   成功以微積分嚴格推導出國中所學的直圓錐體積公式！"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-13-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "求定積分 $\\int_1^3 (3x^2 - 4x + 2)\\,dx$ 的值為何？",
+      "options": [
+        "(A) $12$",
+        "(B) $14$",
+        "(C) $16$",
+        "(D) $18$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "反導函數為 $F(x) = x^3 - 2x^2 + 2x$，故定積分為 $F(3) - F(1) = (27 - 18 + 6) - (1 - 2 + 2) = 15 - 1 = 14$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-13-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "利用定積分求極限 $\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{k=1}^{n}\\left(\\frac{k}{n}\\right)^3$ 的值。",
+      "answer": "1/4",
+      "explanation_md": "將黎曼和化為定積分 $\\int_0^1 x^3\\,dx = \\left[\\frac{1}{4}x^4\\right]_0^1 = \\frac{1}{4}$。",
+      "answer_type": "fill_in",
+      "answer_display": "$\\dfrac{1}{4}$"
+    },
+    {
+      "exercise_id": "q-13-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "曲線 $y = x^2 - 4$ 與 $x$ 軸及直線 $x = 0, x = 3$ 所圍成區域的總面積為何？",
+      "options": [
+        "(A) $-3$",
+        "(B) $3$",
+        "(C) $\\frac{23}{3}$",
+        "(D) $\\frac{19}{3}$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "在 $[0, 2]$ 區間 $x^2 - 4 \\le 0$（位於 $x$ 軸下方），在 $[2, 3]$ 區間 $x^2 - 4 \\ge 0$。故總面積為 $\\int_0^2 (4 - x^2)\\,dx + \\int_2^3 (x^2 - 4)\\,dx = \\left[4x - \\frac{x^3}{3}\\right]_0^2 + \\left[\\frac{x^3}{3} - 4x\\right]_2^3 = \\frac{16}{3} + \\left(-3 - (-\\frac{16}{3})\\right) = \\frac{16}{3} + \\frac{7}{3} = \\frac{23}{3}$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-13-04",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "（數甲）求由拋物線 $y = x^2$ 與水平線 $y = 4$ 所圍成的平面區域，繞 $x$ 軸旋轉一圈所得旋轉體的體積。",
+      "answer": "256π/5",
+      "explanation_md": "先求交點：$x^2 = 4 \\implies x = \\pm 2$。區域在 $[-2, 2]$ 內由外半徑 $R = 4$ 與內半徑 $r = x^2$ 所圍成，由對稱性與圓環法得：\n$$V = \\pi\\int_{-2}^{2} \\left[4^2 - (x^2)^2\\right]\\,dx = 2\\pi\\int_0^2 (16 - x^4)\\,dx = 2\\pi\\left[16x - \\frac{1}{5}x^5\\right]_0^2 = 2\\pi\\left(32 - \\frac{32}{5}\\right) = \\frac{256\\pi}{5}$$",
+      "answer_type": "calculation",
+      "answer_display": "$\\dfrac{256\\pi}{5}$"
+    }
+  ],
+  "extensions": []
+}

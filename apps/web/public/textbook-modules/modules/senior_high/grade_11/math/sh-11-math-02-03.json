@@ -1,0 +1,231 @@
+{
+  "id": "sh-11-math-02-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第四冊（數A 理工 / 數B 商管分流）",
+    "section_code": "2-3",
+    "section_title": "矩陣（線性變換與反方陣）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "高二下數學",
+      "數A",
+      "數B",
+      "矩陣乘法",
+      "反方陣",
+      "轉移矩陣",
+      "馬可夫鏈",
+      "線性變換"
+    ],
+    "estimated_minutes": 70
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：矩陣運算、二階反方陣與馬可夫轉移矩陣（數A / 數B 共通核心）",
+      "highlight_box": {
+        "label": "矩陣乘法、反方陣與轉移矩陣必背公式",
+        "content_md": "1. **矩陣乘法規則**：若 $A_{m \\times n} = [a_{ij}]$ 與 $B_{n \\times p} = [b_{jk}]$ 相乘，乘積 $C = AB$ 為 $m \\times p$ 階矩陣，其第 $(i, k)$ 元為 $A$ 的第 $i$ 列與 $B$ 的第 $k$ 行內積：$$c_{ik} = \\sum_{j=1}^n a_{ij}b_{jk}$$\n2. **二階方陣的行列式與反方陣**：設 $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$，行列式 $\\det(A) = ad - bc$。\n   - 若 $\\det(A) \\neq 0$，則 $A$ 可逆且唯一反方陣為：$$A^{-1} = \\frac{1}{ad - bc} \\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$$（主對角線互換、副對角線變號，再除以行列式）。\n   - 若 $\\det(A) = 0$，則 $A$ 無反方陣（稱為奇異方陣）。\n3. **轉移矩陣（馬可夫鏈）**：若方陣 $M$ 滿足「所有元素皆 $\\ge 0$」且「**每一行元素總和皆為 $1$**」，則稱為轉移矩陣。狀態演化為 $X_{n+1} = M X_n$；穩定狀態 $X$ 滿足 $MX = X$ 且各狀態比例總和為 $1$。"
+      },
+      "markdown_content": "在 108 課綱高二下**數A**與**數B**中，矩陣皆為核心單元（數A進階探討平面線性變換，數B偏重數據表徵、反方陣與轉移矩陣應用）。\n\n### 1. 矩陣乘法的重要代數性質\n- **不具交換律**：一般而言 $AB \\neq BA$（甚至 $AB$ 有意義而 $BA$ 無意義）。因此展開乘積時不可隨意合併交叉項：$(A + B)^2 = A^2 + AB + BA + B^2$。\n- **不具消去律與無零因子律**：$AB = O$ 不代表 $A = O$ 或 $B = O$；$AB = AC$ 且 $A \\neq O$ 亦無法推得 $B = C$（僅當 $A$ 存在反方陣 $A^{-1}$ 時，可左右同乘 $A^{-1}$ 得 $B = C$）。\n- **滿足結合律與反方陣穿脫律**：$(AB)C = A(BC)$；若 $A, B$ 皆可逆，則 $(AB)^{-1} = B^{-1}A^{-1}$。\n\n### 2. 利用反方陣求解二元一次聯立方程組\n方程組 $\\begin{cases} ax + by = e \\\\ cx + dy = f \\end{cases}$ 可改寫為矩陣形式 $AX = B$，即 $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} e \\\\ f \\end{bmatrix}$。當 $\\det(A) \\neq 0$ 時，左乘 $A^{-1}$ 立即得唯一解：$X = A^{-1}B$。\n\n### 3. 馬可夫轉移矩陣與長期穩定趨勢\n若系統每次以固定機率在不同狀態間轉移（例如市占率消長、顧客流向），可將「從第 $j$ 狀態轉往第 $i$ 狀態的機率」置於矩陣的第 $i$ 列、第 $j$ 行（記作 $m_{ij}$）。長期趨於平衡時（無週期震盪下），各狀態比例會收斂到唯一穩定向量 $X$，解聯立方程組 $(M - I)X = O$ 搭配總和為 $1$ 即可求出。",
+      "tables": [
+        {
+          "caption": "矩陣運算、反方陣與實數代數性質比較表",
+          "headers": [
+            "運算性質 / 條件",
+            "實數 $a, b, c$",
+            "二階方陣 $A, B, C$"
+          ],
+          "rows": [
+            [
+              "乘法交換律",
+              "恆成立（$ab = ba$）",
+              "一般不成立（$AB \\neq BA$），展開 $(A+B)^2$ 需保留 $AB+BA$"
+            ],
+            [
+              "零因子判別",
+              "$ab = 0 \\iff a=0$ 或 $b=0$",
+              "$AB = O$ 可能發生於 $A \\neq O$ 且 $B \\neq O$"
+            ],
+            [
+              "消去律",
+              "$a \\neq 0$ 且 $ab = ac \\implies b = c$",
+              "僅當 $A$ 可逆（$\\det(A) \\neq 0$）時，才可左消去 $A$"
+            ],
+            [
+              "反元素存在條件",
+              "$a \\neq 0$ 時，$a^{-1} = \\frac{1}{a}$",
+              "$\\det(A) = ad - bc \\neq 0$ 時，$A^{-1} = \\frac{1}{ad-bc}\\begin{bmatrix}d & -b \\\\ -c & a\\end{bmatrix}$"
+            ],
+            [
+              "乘積的反元素",
+              "$(ab)^{-1} = a^{-1}b^{-1}$",
+              "$(AB)^{-1} = B^{-1}A^{-1}$（順序對調）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-markov-transition",
+          "kind": "svg",
+          "caption": "圖 2-3-1：兩品牌（甲、乙）月度市占率轉移圖與對應轉移矩陣 M 結構示意",
+          "alt_text": "狀態轉移圖顯示甲有 0.7 留存、0.3 轉向乙；乙有 0.6 留存、0.4 轉向甲，右側對照行和為 1 的二階轉移矩陣 M",
+          "code": "<svg viewBox=\"0 0 540 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"6\" y=\"6\" width=\"528\" height=\"203\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"155\" y=\"28\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">狀態轉移機率示意圖</text>\n  <!-- Self loops -->\n  <path d=\"M 70 92 C 30 55, 30 155, 70 118\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <polygon points=\"66,114 75,116 70,124\" fill=\"#2563eb\"/>\n  <text x=\"26\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">0.7</text>\n  <path d=\"M 240 92 C 280 55, 280 155, 240 118\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2\"/>\n  <polygon points=\"244,114 235,116 240,124\" fill=\"#ea580c\"/>\n  <text x=\"284\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#c2410c\">0.6</text>\n  <!-- Cross arrows -->\n  <path d=\"M 118 86 Q 155 62 192 86\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <polygon points=\"188,80 197,89 185,89\" fill=\"#2563eb\"/>\n  <text x=\"155\" y=\"66\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">0.3（甲→乙）</text>\n  <path d=\"M 192 124 Q 155 148 118 124\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.2\"/>\n  <polygon points=\"122,130 113,121 125,121\" fill=\"#ea580c\"/>\n  <text x=\"155\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#c2410c\">0.4（乙→甲）</text>\n  <!-- State circles -->\n  <circle cx=\"95\" cy=\"105\" r=\"26\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <text x=\"95\" y=\"110\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">甲</text>\n  <circle cx=\"215\" cy=\"105\" r=\"26\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.2\"/>\n  <text x=\"215\" y=\"110\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#9a3412\">乙</text>\n  <!-- Right side: Matrix M -->\n  <line x1=\"315\" y1=\"22\" x2=\"315\" y2=\"192\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <text x=\"424\" y=\"28\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">轉移矩陣 M（每行和 = 1）</text>\n  <text x=\"406\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">原甲</text>\n  <text x=\"460\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#c2410c\">原乙</text>\n  <text x=\"346\" y=\"88\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">新甲</text>\n  <text x=\"346\" y=\"128\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">新乙</text>\n  <path d=\"M 382 68 L 374 68 L 374 142 L 382 142\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <path d=\"M 484 68 L 492 68 L 492 142 L 484 142\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"406\" y=\"90\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">0.7</text>\n  <text x=\"460\" y=\"90\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#c2410c\">0.4</text>\n  <text x=\"406\" y=\"130\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">0.3</text>\n  <text x=\"460\" y=\"130\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#c2410c\">0.6</text>\n  <text x=\"432\" y=\"174\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#475569\">Xₙ₊₁ = M Xₙ，穩定態 MX = X</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "解矩陣方程式 $AX = B$ 時，只要看到兩邊都可以乘上反方陣，寫成 $X = B A^{-1}$ 或 $A^{-1} B$ 都一樣。",
+          "correction": "大錯特錯！矩陣乘法**沒有交換律**！若 $A$ 位於 $X$ 的左側（$AX = B$），必須從**左側**同乘 $A^{-1}$，得 $A^{-1}AX = A^{-1}B \\implies X = A^{-1}B$；反之若 $XA = B$，則須從**右側**同乘 $A^{-1}$，得 $X = B A^{-1}$。"
+        },
+        {
+          "myth": "列轉移矩陣時，認為「每一橫列」的數字加起來應該等於 $1$。",
+          "correction": "小心方向定義！在 108 課綱標準格式 $X_{n+1} = M X_n$（右乘直行向量）中，第 $j$ 行代表「原本在第 $j$ 狀態者，下期分配到各狀態的機率」，因此必須是**每一行（column）元素總和為 $1$**！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：二階反方陣與聯立方程組求解",
+          "problem_md": "設矩陣 $A = \\begin{bmatrix} 3 & 5 \\\\ 1 & 2 \\end{bmatrix}$，試求：\n(1) 反方陣 $A^{-1}$。\n(2) 利用反方陣求解二元一次聯立方程組 $\\begin{cases} 3x + 5y = 4 \\\\ x + 2y = 1 \\end{cases}$。",
+          "hint_md": "先算行列式 $ad - bc$ 確認非零，再套用二階反方陣公式並從左側乘上向量 $\\begin{bmatrix} 4 \\\\ 1 \\end{bmatrix}$。",
+          "solution_md": "1. **(1) 求反方陣 $A^{-1}$**：\n   計算行列式 $\\det(A) = 3 \\times 2 - 5 \\times 1 = 6 - 5 = 1 \\neq 0$，故 $A$ 可逆。\n   套用公式（主對角線互換、副對角線變號）：\n   $$A^{-1} = \\frac{1}{1}\\begin{bmatrix} 2 & -5 \\\\ -1 & 3 \\end{bmatrix} = \\begin{bmatrix} 2 & -5 \\\\ -1 & 3 \\end{bmatrix}$$\n2. **(2) 解聯立方程組**：\n   原方程組可寫為 $A\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 4 \\\\ 1 \\end{bmatrix}$，兩側左乘 $A^{-1}$ 得：\n   $$\\begin{bmatrix} x \\\\ y \\end{bmatrix} = A^{-1}\\begin{bmatrix} 4 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 2 & -5 \\\\ -1 & 3 \\end{bmatrix}\\begin{bmatrix} 4 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 2(4) + (-5)(1) \\\\ (-1)(4) + 3(1) \\end{bmatrix} = \\begin{bmatrix} 3 \\\\ -1 \\end{bmatrix}$$\n   故聯立方程組的解為 **$x = 3,\\ y = -1$**。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：馬可夫鏈與穩定狀態計算（數A / 數B 必考）",
+          "problem_md": "某城市兩大外送平台甲與乙競爭激烈。統計顯示每月顧客動向如下：原本使用甲的顧客中，下個月有 $70\\%$ 繼續使用甲、$30\\%$ 改用乙；原本使用乙的顧客中，下個月有 $60\\%$ 繼續使用乙、$40\\%$ 改用甲。若長期下來兩平台的市占率趨於穩定，試求穩定狀態時甲與乙的市占率各為何？",
+          "hint_md": "先寫出每行和為 $1$ 的轉移矩陣 $M$，再列出穩定狀態條件 $MX = X$ 與 $x + y = 1$。",
+          "solution_md": "1. **建立轉移矩陣 $M$**：\n   依題意列出轉移矩陣（第一行對應原甲，第二行對應原乙）：\n   $$M = \\begin{bmatrix} 0.7 & 0.4 \\\\ 0.3 & 0.6 \\end{bmatrix}$$\n2. **解穩定狀態 $MX = X$**：\n   設穩定狀態時甲、乙市占率分別為 $x, y$（滿足 $x + y = 1$），則：\n   $$\\begin{bmatrix} 0.7 & 0.4 \\\\ 0.3 & 0.6 \\end{bmatrix}\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} x \\\\ y \\end{bmatrix} \\implies 0.7x + 0.4y = x \\implies 0.3x = 0.4y \\implies 3x = 4y$$\n   將 $y = \\frac{3}{4}x$ 代入 $x + y = 1$ 得 $\\frac{7}{4}x = 1$，解得 $x = \\frac{4}{7},\\ y = \\frac{3}{7}$。\n   故長期穩定後，甲平台市占率為 **$\\frac{4}{7}$**，乙平台市占率為 **$\\frac{3}{7}$**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：平面上的線性變換矩陣與面積伸縮律（數A專屬核心）",
+      "highlight_box": {
+        "label": "四大平面線性變換矩陣與面積公式（數A必背）",
+        "content_md": "若平面線性變換 $T$ 將點 $P(x, y)$ 映至 $P'(x', y')$，滿足 $\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = A\\begin{bmatrix} x \\\\ y \\end{bmatrix}$，且將單位向量 $(1, 0)$ 與 $(0, 1)$ 分別映至矩陣 $A$ 的**第一行**與**第二行**。\n1. **伸縮矩陣**（水平 $h$ 倍、鉛直 $k$ 倍）：$\\begin{bmatrix} h & 0 \\\\ 0 & k \\end{bmatrix}$\n2. **旋轉矩陣**（以原點為中心逆時針旋轉 $\\theta$）：$R(\\theta) = \\begin{bmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix}$\n3. **鏡射矩陣**（對過原點直線 $L: y = (\\tan\\theta)x$ 鏡射）：$M(\\theta) = \\begin{bmatrix} \\cos 2\\theta & \\sin 2\\theta \\\\ \\sin 2\\theta & -\\cos 2\\theta \\end{bmatrix}$\n4. **推移矩陣**：沿 $x$ 軸推移 $k$ 倍為 $\\begin{bmatrix} 1 & k \\\\ 0 & 1 \\end{bmatrix}$；沿 $y$ 軸推移 $k$ 倍為 $\\begin{bmatrix} 1 & 0 \\\\ k & 1 \\end{bmatrix}$\n5. **面積變化律**：平面圖形經矩陣 $A$ 變換後，新圖形面積 $=$ 原面積 $\\times |\\det(A)|$。"
+      },
+      "markdown_content": "在**數A**中，二階方陣不僅用來解聯立方程，更是描述平面幾何變換的統一語言。\n\n### 1. 用基底向量的像快速反推變換矩陣\n設變換矩陣 $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$，由於 $A\\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} a \\\\ c \\end{bmatrix}$ 且 $A\\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} b \\\\ d \\end{bmatrix}$，因此只要知道標準單位向量 $\\vec{e}_1=(1,0)$ 與 $\\vec{e}_2=(0,1)$ 變換後的坐標，將其**直立並排**就是變換矩陣 $A$！\n\n### 2. 旋轉與鏡射矩陣的合成性質\n- **旋轉合成**：$R(\\alpha)R(\\beta) = R(\\alpha + \\beta)$，連續旋轉可交換且角度直接相加；反變換 $R(\\theta)^{-1} = R(-\\theta)$。\n- **鏡射本質**：$\\det(M(\\theta)) = -\\cos^2 2\\theta - \\sin^2 2\\theta = -1$（不改變面積但使定向反轉），且連作兩次同一鏡射回原位：$M(\\theta)^2 = I$。\n- **兩鏡射合成為旋轉**：先對夾角 $\\theta_1$ 的直線鏡射、再對夾角 $\\theta_2$ 的直線鏡射，其乘積 $M(\\theta_2)M(\\theta_1) = R(2(\\theta_2 - \\theta_1))$，等效於逆時針旋轉兩直線夾角的 $2$ 倍！\n- **推移矩陣**：行列式恆為 $1$，僅沿單一坐標軸按另一軸坐標成比例平移，圖形斜傾但**面積維持不變**。",
+      "tables": [
+        {
+          "caption": "平面四大基本線性變換矩陣與行列式（面積倍率）對照表（數A）",
+          "headers": [
+            "線性變換類型",
+            "標準二階矩陣 $A$",
+            "行列式 $\\det(A)$",
+            "幾何與面積效應"
+          ],
+          "rows": [
+            [
+              "伸縮變換（$x$ 倍 $h$、$y$ 倍 $k$）",
+              "$\\begin{bmatrix} h & 0 \\\\ 0 & k \\end{bmatrix}$",
+              "$hk$",
+              "面積變為 $|hk|$ 倍；若 $h=k$ 為相似縮放"
+            ],
+            [
+              "逆時針旋轉 $\\theta$ 角",
+              "$\\begin{bmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix}$",
+              "$1$",
+              "保持長度、角度、定向與面積不變"
+            ],
+            [
+              "對過原點直線（傾角 $\\theta$）鏡射",
+              "$\\begin{bmatrix} \\cos 2\\theta & \\sin 2\\theta \\\\ \\sin 2\\theta & -\\cos 2\\theta \\end{bmatrix}$",
+              "$-1$",
+              "保持長度與面積不變，但圖形定向反轉"
+            ],
+            [
+              "沿 $x$ 軸推移 $k$ 倍",
+              "$\\begin{bmatrix} 1 & k \\\\ 0 & 1 \\end{bmatrix}$",
+              "$1$",
+              "$y$ 坐標不變、$x' = x + ky$，面積維持不變"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-linear-transform-area",
+          "kind": "svg",
+          "caption": "圖 2-3-2：單位正方形的基底向量 e₁, e₂ 經二階方陣 A 變換為平行四邊形，面積倍率為 |det(A)|",
+          "alt_text": "左側為單位向量 e1=(1,0) 與 e2=(0,1) 圍成的單位正方形面積為 1；右側經矩陣 A 變換為向量 (a,c) 與 (b,d) 圍成的平行四邊形，面積為 |ad-bc|",
+          "code": "<svg viewBox=\"0 0 540 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left panel: Unit Square -->\n  <rect x=\"8\" y=\"8\" width=\"232\" height=\"199\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"124\" y=\"28\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0f172a\">變換前：單位正方形（面積 = 1）</text>\n  <line x1=\"40\" y1=\"165\" x2=\"210\" y2=\"165\" stroke=\"#64748b\" stroke-width=\"1.4\"/>\n  <line x1=\"60\" y1=\"185\" x2=\"60\" y2=\"45\" stroke=\"#64748b\" stroke-width=\"1.4\"/>\n  <rect x=\"60\" y=\"85\" width=\"80\" height=\"80\" fill=\"#dbeafe\" fill-opacity=\"0.6\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/>\n  <!-- e1 and e2 -->\n  <line x1=\"60\" y1=\"165\" x2=\"134\" y2=\"165\" stroke=\"#dc2626\" stroke-width=\"2.6\"/>\n  <polygon points=\"140,165 131,161 131,169\" fill=\"#dc2626\"/>\n  <line x1=\"60\" y1=\"165\" x2=\"60\" y2=\"91\" stroke=\"#16a34a\" stroke-width=\"2.6\"/>\n  <polygon points=\"60,85 56,94 64,94\" fill=\"#16a34a\"/>\n  <text x=\"102\" y=\"182\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#dc2626\">e₁=(1,0)</text>\n  <text x=\"36\" y=\"128\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#16a34a\">e₂</text>\n  <text x=\"36\" y=\"142\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#16a34a\">(0,1)</text>\n  <text x=\"100\" y=\"130\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">面積 1</text>\n\n  <!-- Center Arrow A -->\n  <line x1=\"248\" y1=\"108\" x2=\"286\" y2=\"108\" stroke=\"#0f172a\" stroke-width=\"2.4\"/>\n  <polygon points=\"294,108 284,103 284,113\" fill=\"#0f172a\"/>\n  <text x=\"271\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">矩陣 A</text>\n\n  <!-- Right panel: Transformed Parallelogram -->\n  <rect x=\"300\" y=\"8\" width=\"232\" height=\"199\" rx=\"8\" fill=\"#fefce8\" stroke=\"#fde047\"/>\n  <text x=\"416\" y=\"28\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#854d0e\">變換後：平行四邊形（|det A|）</text>\n  <line x1=\"320\" y1=\"165\" x2=\"515\" y2=\"165\" stroke=\"#64748b\" stroke-width=\"1.4\"/>\n  <line x1=\"340\" y1=\"185\" x2=\"340\" y2=\"45\" stroke=\"#64748b\" stroke-width=\"1.4\"/>\n  <!-- Ae1 = (110, -25) -> (450, 140), Ae2 = (45, -80) -> (385, 85), sum -> (495, 60) -->\n  <polygon points=\"340,165 450,140 495,60 385,85\" fill=\"#fef08a\" fill-opacity=\"0.75\" stroke=\"#ca8a04\" stroke-width=\"1.6\"/>\n  <line x1=\"340\" y1=\"165\" x2=\"444\" y2=\"141.5\" stroke=\"#dc2626\" stroke-width=\"2.6\"/>\n  <polygon points=\"450,140 440,138 442,146\" fill=\"#dc2626\"/>\n  <line x1=\"340\" y1=\"165\" x2=\"382\" y2=\"91\" stroke=\"#16a34a\" stroke-width=\"2.6\"/>\n  <polygon points=\"385,85 377,92 384,96\" fill=\"#16a34a\"/>\n  <text x=\"420\" y=\"158\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Ae₁=(a,c)</text>\n  <text x=\"368\" y=\"76\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">Ae₂=(b,d)</text>\n  <text x=\"422\" y=\"114\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#854d0e\">面積 = |ad-bc|</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「先經過矩陣 $A$ 變換，再經過矩陣 $B$ 變換」，複合變換矩陣應該寫成 $AB$。",
+          "correction": "正好寫反！因為向量 $X$ 是放在矩陣的右側進行乘法：$B(AX) = (BA)X$，**先執行的變換放在右邊、後執行的變換放在左邊**，因此複合變換矩陣應為 **$BA$**！"
+        },
+        {
+          "myth": "「對直線 $y = mx$ 作鏡射時，在鏡射矩陣公式裡代入的 $\\theta$ 是直線傾角，直接寫 $\\cos\\theta$ 和 $\\sin\\theta$ 即可。」",
+          "correction": "錯！鏡射矩陣裡的三角函數角度是直線傾角 $\\theta$ 的**兩倍（$2\\theta$）**！若已知斜率 $m = \\tan\\theta$，可利用萬能公式 $\\cos 2\\theta = \\frac{1 - m^2}{1 + m^2}$ 與 $\\sin 2\\theta = \\frac{2m}{1 + m^2}$ 直接寫出鏡射矩陣。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：複合線性變換（旋轉與鏡射合成）",
+          "problem_md": "在坐標平面上，將點 $P(1, \\sqrt{3})$ 先以原點為中心逆時針旋轉 $30^\\circ$，再對直線 $L: y = x$ 作鏡射，得新點 $P'$。試求：\n(1) 此複合變換的二階變換矩陣 $A$。\n(2) 新點 $P'$ 的坐標。",
+          "hint_md": "先寫出旋轉矩陣 $R(30^\\circ)$ 與對 $y = x$（傾角 $45^\\circ$）的鏡射矩陣 $M(45^\\circ)$，依「先右後左」順序相乘 $A = M(45^\\circ)R(30^\\circ)$。",
+          "solution_md": "1. **(1) 求複合變換矩陣 $A$**：\n   - 逆時針旋轉 $30^\\circ$ 的矩陣：$R(30^\\circ) = \\begin{bmatrix} \\cos 30^\\circ & -\\sin 30^\\circ \\\\ \\sin 30^\\circ & \\cos 30^\\circ \\end{bmatrix} = \\begin{bmatrix} \\frac{\\sqrt{3}}{2} & -\\frac{1}{2} \\\\ \\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\end{bmatrix}$。\n   - 直線 $y = x$ 的傾角為 $\\theta = 45^\\circ$（故 $2\\theta = 90^\\circ$），鏡射矩陣為：\n     $$M(45^\\circ) = \\begin{bmatrix} \\cos 90^\\circ & \\sin 90^\\circ \\\\ \\sin 90^\\circ & -\\cos 90^\\circ \\end{bmatrix} = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$$\n   - 先旋轉再鏡射，複合矩陣為：\n     $$A = M(45^\\circ)R(30^\\circ) = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}\\begin{bmatrix} \\frac{\\sqrt{3}}{2} & -\\frac{1}{2} \\\\ \\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\end{bmatrix} = \\begin{bmatrix} \\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\\\ \\frac{\\sqrt{3}}{2} & -\\frac{1}{2} \\end{bmatrix}$$\n2. **(2) 求點 $P'$ 坐標**：\n   $$\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = \\begin{bmatrix} \\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\\\ \\frac{\\sqrt{3}}{2} & -\\frac{1}{2} \\end{bmatrix}\\begin{bmatrix} 1 \\\\ \\sqrt{3} \\end{bmatrix} = \\begin{bmatrix} \\frac{1}{2} + \\frac{3}{2} \\\\ \\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{3}}{2} \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 0 \\end{bmatrix}$$\n   故新點坐標為 **$P'(2, 0)$**。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "設二階方陣 $A = \\begin{bmatrix} 4 & 7 \\\\ 1 & 2 \\end{bmatrix}$，則其反方陣 $A^{-1}$ 為下列何者？",
+      "options": [
+        "(A) $\\begin{bmatrix} -2 & 7 \\\\ 1 & -4 \\end{bmatrix}$",
+        "(B) $\\begin{bmatrix} 2 & -7 \\\\ -1 & 4 \\end{bmatrix}$",
+        "(C) $\\begin{bmatrix} 4 & -7 \\\\ -1 & 2 \\end{bmatrix}$",
+        "(D) $\\begin{bmatrix} 2 & 7 \\\\ 1 & 4 \\end{bmatrix}$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "先計算行列式 $\\det(A) = 4(2) - 7(1) = 1$，套用二階反方陣公式得 $A^{-1} = \\frac{1}{1}\\begin{bmatrix} 2 & -7 \\\\ -1 & 4 \\end{bmatrix} = \\begin{bmatrix} 2 & -7 \\\\ -1 & 4 \\end{bmatrix}$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "（數A）坐標平面上 $\\triangle ABC$ 的面積為 $12$，經二階方陣 $A = \\begin{bmatrix} 3 & -1 \\\\ 2 & 2 \\end{bmatrix}$ 線性變換後得到 $\\triangle A'B'C'$，則 $\\triangle A'B'C'$ 的面積為何？",
+      "answer": "96",
+      "explanation_md": "面積變換倍率為 $|\\det(A)| = |3 \\times 2 - (-1) \\times 2| = |6 + 2| = 8$，故變換後的三角形面積為 $12 \\times 8 = 96$。",
+      "answer_type": "fill_in",
+      "track": "數A"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "（數A）在坐標平面上，將點 $Q(1, 0)$ 先以原點為中心逆時針旋轉 $45^\\circ$，再沿 $x$ 軸方向推移 $2$ 倍（即變換矩陣為 $\\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix}$），則最後得到的點坐標為何？",
+      "options": [
+        "(A) $\\left(\\frac{\\sqrt{2}}{2},\\ \\frac{3\\sqrt{2}}{2}\\right)$",
+        "(B) $\\left(\\sqrt{2},\\ \\frac{\\sqrt{2}}{2}\\right)$",
+        "(C) $\\left(\\frac{3\\sqrt{2}}{2},\\ \\frac{\\sqrt{2}}{2}\\right)$",
+        "(D) $\\left(1,\\ 2\\right)$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "點 $(1, 0)$ 逆時針旋轉 $45^\\circ$ 後變為 $\\left(\\frac{\\sqrt{2}}{2},\\ \\frac{\\sqrt{2}}{2}\\right)$；再左乘推移矩陣 $\\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix}\\begin{bmatrix} \\frac{\\sqrt{2}}{2} \\\\ \\frac{\\sqrt{2}}{2} \\end{bmatrix} = \\begin{bmatrix} \\frac{\\sqrt{2}}{2} + \\sqrt{2} \\\\ \\frac{\\sqrt{2}}{2} \\end{bmatrix} = \\begin{bmatrix} \\frac{3\\sqrt{2}}{2} \\\\ \\frac{\\sqrt{2}}{2} \\end{bmatrix}$。",
+      "answer_type": "single_choice",
+      "track": "數A"
+    }
+  ],
+  "extensions": []
+}

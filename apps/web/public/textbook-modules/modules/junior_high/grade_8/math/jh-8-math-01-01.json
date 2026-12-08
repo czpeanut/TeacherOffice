@@ -1,0 +1,202 @@
+{
+  "id": "jh-8-math-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "1",
+    "unit_title": "第三冊 Ch1–2：乘法公式、多項式、平方根與畢氏定理",
+    "section_code": "1-1",
+    "section_title": "乘法公式（和平方、差平方、平方差）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 2,
+    "tags": [
+      "乘法公式",
+      "分配律",
+      "和平方",
+      "差平方",
+      "平方差",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 45
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：分配律與和平方、差平方公式",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "1. **乘法分配律**：$(a+b)(c+d) = ac + ad + bc + bd$\n2. **和的平方公式**：$(a+b)^2 = a^2 + 2ab + b^2$\n   > 口訣：「前平方 + 2 × 前 × 後 + 後平方」\n3. **差的平方公式**：$(a-b)^2 = a^2 - 2ab + b^2$\n   > 口訣：「前平方 - 2 × 前 × 後 + 後平方」（注意：尾項 $+b^2$ 永遠為正！）"
+      },
+      "markdown_content": "在多項式乘法中，我們可由長方形面積模型出發，推導出一般二項式相乘的**分配律**：將邊長為 $(a+b)$ 與 $(c+d)$ 的大長方形切割成四塊小長方形，總面積即為 $ac + ad + bc + bd$。\n\n當兩邊長相等時，就得到正方形面積公式：\n- **和的平方**：將邊長 $a+b$ 的正方形拆成邊長 $a$、$b$ 的兩個正方形，以及兩塊面積皆為 $ab$ 的長方形，因此 $(a+b)^2 = a^2 + 2ab + b^2$。\n- **差的平方**：從邊長 $a$ 的大正方形扣掉兩條寬為 $b$、長為 $a$ 的長條，由於角落邊長為 $b$ 的小正方形被多扣了一次，必須加回來，因此 $(a-b)^2 = a^2 - 2ab + b^2$。\n\n**重要變形（知二求一）**：\n- $a^2 + b^2 = (a+b)^2 - 2ab = (a-b)^2 + 2ab$\n- $(a+b)^2 - (a-b)^2 = 4ab$",
+      "tables": [
+        {
+          "caption": "和平方與差平方公式對照與數值速算表",
+          "headers": [
+            "公式名稱",
+            "標準展開式",
+            "幾何意義",
+            "數值速算示範"
+          ],
+          "rows": [
+            [
+              "和的平方",
+              "$(a+b)^2 = a^2 + 2ab + b^2$",
+              "邊長 $(a+b)$ 的正方形面積",
+              "$103^2 = (100+3)^2 = 10000 + 600 + 9 = 10609$"
+            ],
+            [
+              "差的平方",
+              "$(a-b)^2 = a^2 - 2ab + b^2$",
+              "邊長 $(a-b)$ 的正方形面積",
+              "$98^2 = (100-2)^2 = 10000 - 400 + 4 = 9604$"
+            ],
+            [
+              "對偶互換",
+              "$(a+b)^2 - (a-b)^2 = 4ab$",
+              "大正方形減內接小正方形面積",
+              "$(102)^2 - (98)^2$ 亦可搭配 $4ab$ 驗證"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-square-of-sum",
+          "kind": "svg",
+          "caption": "圖 1-1-1：和的平方 $(a+b)^2 = a^2 + 2ab + b^2$ 面積幾何證明圖",
+          "alt_text": "邊長為 a+b 的正方形分割為 a^2、b^2 兩個正方形與兩個 ab 長方形",
+          "code": "<svg viewBox=\"0 0 420 260\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Top & Left dimension labels -->\n  <text x=\"125\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d6fa5\">a</text>\n  <text x=\"225\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#d35400\">b</text>\n  <text x=\"42\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d6fa5\">a</text>\n  <text x=\"42\" y=\"200\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#d35400\">b</text>\n  <!-- Four regions: a=130, b=70 starting at (60, 35) -->\n  <rect x=\"60\" y=\"35\" width=\"130\" height=\"130\" fill=\"#e8f4fd\" stroke=\"#1d6fa5\" stroke-width=\"2\"/>\n  <rect x=\"190\" y=\"35\" width=\"70\" height=\"130\" fill=\"#fef5e7\" stroke=\"#d35400\" stroke-width=\"2\"/>\n  <rect x=\"60\" y=\"165\" width=\"130\" height=\"70\" fill=\"#fef5e7\" stroke=\"#d35400\" stroke-width=\"2\"/>\n  <rect x=\"190\" y=\"165\" width=\"70\" height=\"70\" fill=\"#eafaf1\" stroke=\"#1e8449\" stroke-width=\"2\"/>\n  <!-- Area labels inside boxes -->\n  <text x=\"125\" y=\"105\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#1d6fa5\">a²</text>\n  <text x=\"225\" y=\"105\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#d35400\">ab</text>\n  <text x=\"125\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#d35400\">ab</text>\n  <text x=\"225\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1e8449\">b²</text>\n  <!-- Right side equation summary -->\n  <text x=\"285\" y=\"115\" font-size=\"15\" font-weight=\"bold\" fill=\"#1f2937\">總面積 =</text>\n  <text x=\"285\" y=\"142\" font-size=\"15\" font-weight=\"bold\" fill=\"#1f2937\">(a + b)²</text>\n  <text x=\"285\" y=\"169\" font-size=\"14\" fill=\"#374151\">= a² + 2ab + b²</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "以為 $(a+b)^2 = a^2 + b^2$，或 $(a-b)^2 = a^2 - b^2$。",
+          "correction": "錯！漏掉了中間項 $\\pm 2ab$。例如 $(3+2)^2 = 25$，但 $3^2 + 2^2 = 13$，兩者相差 $2 \\times 3 \\times 2 = 12$。"
+        },
+        {
+          "myth": "展開 $(x-5)^2$ 時，尾項誤寫成 $-25$，變成 $x^2 - 10x - 25$。",
+          "correction": "錯！$(-5)^2 = +25$，所以 $(x-5)^2 = x^2 - 10x + 25$，常數項永遠是正的 $+b^2$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：利用和平方與差平方速算",
+          "problem_md": "利用乘法公式計算下列各式的值：\n1. $203^2$\n2. $(99.5)^2$",
+          "hint_md": "將底數拆成最接近的整百數與小數的加減。",
+          "solution_md": "1. $203^2 = (200 + 3)^2 = 200^2 + 2 \\times 200 \\times 3 + 3^2 = 40000 + 1200 + 9 = 41209$\n2. $(99.5)^2 = (100 - 0.5)^2 = 100^2 - 2 \\times 100 \\times 0.5 + (0.5)^2 = 10000 - 100 + 0.25 = 9900.25$"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：知二求一變形題",
+          "problem_md": "已知 $a + b = 8$ 且 $ab = 12$，求：\n1. $a^2 + b^2$\n2. $(a - b)^2$",
+          "hint_md": "善用 $a^2 + b^2 = (a+b)^2 - 2ab$ 與 $(a-b)^2 = (a+b)^2 - 4ab$。",
+          "solution_md": "1. $a^2 + b^2 = (a+b)^2 - 2ab = 8^2 - 2 \\times 12 = 64 - 24 = 40$\n2. $(a-b)^2 = (a+b)^2 - 4ab = 8^2 - 4 \\times 12 = 64 - 48 = 16$（或由 $a^2 + b^2 - 2ab = 40 - 24 = 16$）"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：平方差公式與乘法公式綜合應用",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "**平方差公式**：$$(a+b)(a-b) = a^2 - b^2$$\n> 關鍵特徵：兩括號內「**一正一負、前項相同、後項相同（僅差負號）**」，結果為「**同號項的平方 － 異號項的平方**」。"
+      },
+      "markdown_content": "平方差公式 $(a+b)(a-b) = a^2 - b^2$ 是國中代數最常考的公式之一，因為 $a\\cdot(-b)$ 與 $b\\cdot a$ 互相抵消，只留下首項平方減尾項平方。\n\n### 常見題型識別\n1. **兩數積化為平方差**：例如 $104 \\times 96 = (100+4)(100-4) = 100^2 - 4^2 = 9984$。\n2. **反向拆解兩平方之差**：例如 $398^2 - 102^2 = (398+102)(398-102) = 500 \\times 296 = 148000$。\n3. **負號調整技巧**：遇到 $(-3x + 5)(-3x - 5)$ 時，同號項是 $(-3x)$，異號項是 $5$，因此等於 $(-3x)^2 - 5^2 = 9x^2 - 25$。",
+      "tables": [
+        {
+          "caption": "國中三大乘法公式結構與選用決策表",
+          "headers": [
+            "題目特徵",
+            "優先選用公式",
+            "注意事項"
+          ],
+          "rows": [
+            [
+              "$(A+B)^2$ 或 $(99.8)^2$ 接近整百偏大",
+              "和的平方 $(a+b)^2 = a^2+2ab+b^2$",
+              "別忘記 $+2ab$"
+            ],
+            [
+              "$(A-B)^2$ 或 $(99.8)^2$ 接近整百偏小",
+              "差的平方 $(a-b)^2 = a^2-2ab+b^2$",
+              "常數項 $+b^2$ 仍為正"
+            ],
+            [
+              "一對稱加、一對稱減相乘，或 $A^2 - B^2$",
+              "平方差 $(a+b)(a-b) = a^2-b^2$",
+              "看清楚誰同號、誰異號"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-diff-of-squares",
+          "kind": "mermaid",
+          "caption": "圖 1-1-2：數值計算題乘法公式選用流程圖",
+          "alt_text": "判斷題目形式為單數平方或兩數相乘或兩平方相減的決策流程圖",
+          "code": "flowchart TD\n    Q[\"觀察算式形式\"] --> A[\"單一數平方 A²\"]\n    Q --> B[\"兩數相乘 A × B\"]\n    Q --> C[\"兩平方相減 A² - B²\"]\n    A -->|\"拆成整數 + 尾數\"| A1[\"和平方公式\"]\n    A -->|\"拆成整數 - 尾數\"| A2[\"差平方公式\"]\n    B -->|\"找兩數平均數 m\"| B1[\"化為 (m+d)(m-d) <br/>= m²-d²\"]\n    C -->|\"直接套用\"| C1[\"化為 (A+B)(A-B)\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到 $(-a+b)(a-b)$ 直接套用平方差寫成 $a^2 - b^2$。",
+          "correction": "錯！$(-a+b) = -(a-b)$，兩括號其實只差一個負號，因此 $(-a+b)(a-b) = -(a-b)^2 = -(a^2-2ab+b^2)$，不是平方差！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：利用平方差計算分數與大數乘積",
+          "problem_md": "計算下列各式的值：\n1. $2005 \\times 1995 - 1999^2$\n2. $\\frac{397^2 - 203^2}{397 - 203}$",
+          "hint_md": "先觀察兩數的平均數，或直接對分子使用 $a^2 - b^2 = (a+b)(a-b)$ 約分。",
+          "solution_md": "1. 原式 $= (2000+5)(2000-5) - (2000-1)^2$\n$= (2000^2 - 25) - (2000^2 - 4000 + 1)$\n$= 2000^2 - 25 - 2000^2 + 4000 - 1 = 3974$\n2. 分子套用平方差公式：\n$\\frac{(397+203)(397-203)}{397-203} = 397 + 203 = 600$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一個等式是**正確**的？",
+      "options": [
+        "(A) $(a+b)^2 = a^2 + b^2$",
+        "(B) $(a+b)(b-a) = b^2 - a^2$",
+        "(C) $(a-b)^2 = a^2 - 2ab - b^2$",
+        "(D) $(-a-b)^2 = a^2 - 2ab + b^2$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "$(a+b)(b-a) = (b+a)(b-a) = b^2 - a^2$ 正確。(A) 漏了 $+2ab$；(C) 尾項應為 $+b^2$；(D) $(-a-b)^2 = (a+b)^2 = a^2 + 2ab + b^2$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "利用乘法公式計算 $204^2 - 196^2 =$ ？",
+      "answer": "3200",
+      "explanation_md": "套用平方差公式：$204^2 - 196^2 = (204+196)(204-196) = 400 \\times 8 = 3200$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "已知 $x - y = 5$ 且 $xy = 6$，請求出 $(1)\\ x^2 + y^2$ 與 $(2)\\ (x+y)^2$ 的值。",
+      "answer": "(1) 37；(2) 49",
+      "explanation_md": "$(1)\\ x^2 + y^2 = (x-y)^2 + 2xy = 5^2 + 2 \\times 6 = 25 + 12 = 37$。\n$(2)\\ (x+y)^2 = x^2 + y^2 + 2xy = 37 + 12 = 49$（或直接算 $(x-y)^2 + 4xy = 25 + 24 = 49$）。",
+      "answer_type": "calculation",
+      "answer_display": "$(1)\\ 37$；$(2)\\ 49$"
+    }
+  ],
+  "extensions": []
+}

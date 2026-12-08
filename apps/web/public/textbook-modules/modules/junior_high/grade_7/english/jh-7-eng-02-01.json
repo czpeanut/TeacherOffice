@@ -1,0 +1,289 @@
+{
+  "id": "jh-7-eng-02-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "下",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "2",
+    "unit_title": "第二冊：現在進行式與過去簡單式",
+    "section_code": "2-1",
+    "section_title": "現在進行式與祈使句",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 2,
+    "tags": [
+      "現在進行式",
+      "現在分詞V-ing",
+      "祈使句",
+      "Let's句型",
+      "108課綱"
+    ],
+    "estimated_minutes": 40
+  },
+  "prerequisites": [
+    "jh-7-eng-01-01",
+    "jh-7-eng-01-03"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：現在進行式的結構與現在分詞 (V-ing) 變化",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "**現在進行式**用來表示「**此時此刻正在進行的動作**」。\n- **肯定句**：`主詞 + am / is / are + V-ing`\n- **否定句**：`主詞 + am / is / are + not + V-ing`\n- **疑問句**：`Am / Is / Are + 主詞 + V-ing ... ?`\n- **關鍵時刻字**：`now`（現在）、`right now`（立刻／現在）、`at the moment`（此刻）、`Look!`（看！）、`Listen!`（聽！）"
+      },
+      "markdown_content": "現在進行式一定要同時具備「**Be 動詞（am / is / are）**」與「**現在分詞（V-ing）**」，兩者缺一不可！\n\n### 現在分詞 (V-ing) 拼字五大規則\n1. **一般動詞**：直接 `+ ing`（`reading`, `playing`, `studying` — 注意 **y 結尾直接加 ing，絕對不可去 y！**）。\n2. **字尾為不發音的 e**：去 e `+ ing`（`write → writing`, `make → making`, `dance → dancing`；例外：`see → seeing`）。\n3. **字尾為 ie**：去 ie 改 `y + ing`（`lie → lying`, `die → dying`, `tie → tying`）。\n4. **單音節（或重音節）且為「短母音 + 單子音」結尾**：重複字尾 `+ ing`（`run → running`, `swim → swimming`, `sit → sitting`, `shop → shopping`）。\n   - **注意**：`w, x, y` 結尾**不可重複字尾**（`draw → drawing`, `fix → fixing`, `play → playing`）；重音不在字尾時亦不重複（`listen → listening`, `open → opening`）。",
+      "tables": [
+        {
+          "caption": "現在分詞 (V-ing) 拼字變化規則總整理",
+          "headers": [
+            "變化規則",
+            "適用字尾條件",
+            "原形動詞 → V-ing 範例",
+            "易錯提醒"
+          ],
+          "rows": [
+            [
+              "直接 + ing",
+              "大多數動詞（含 y 結尾）",
+              "read → reading, study → studying, play → playing",
+              "y 結尾直接 +ing，絕不去 y"
+            ],
+            [
+              "去 e + ing",
+              "不發音的 e 結尾",
+              "come → coming, write → writing, take → taking",
+              "see 為發音之 ee，直接 +ing → seeing"
+            ],
+            [
+              "去 ie 改 y + ing",
+              "ie 結尾",
+              "lie → lying, die → dying, tie → tying",
+              "口訣：死(die)躺(lie)綁(tie)去 ie 變 y"
+            ],
+            [
+              "重複字尾 + ing",
+              "重音節為「短母音 + 單子音」",
+              "run → running, swim → swimming, sit → sitting, put → putting",
+              "雙母音或非重音不重複：eat → eating, listen → listening"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "翻譯「他正在睡覺」寫成 `He sleeping now.` 或 `He is sleep now.`。",
+          "correction": "錯！現在進行式必須是「**Be動詞 + V-ing**」的完整組合，少掉 Be 動詞或少掉 `ing` 都是錯句！正確為 `He is sleeping now.`。"
+        },
+        {
+          "myth": "`open → openning`、`study → studing`。",
+          "correction": "錯！`open` 的重音在第一音節 /ˈoʊ/，字尾不重複，應為 **opening**；`study` 以 `y` 結尾，直接加 `ing` 即可，應為 **studying**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：現在進行式拼字與句型填空",
+          "problem_md": "請依提示填入正確的動詞形式：\n1. Listen! The girl ____ (sing) an English song in the room.\n2. Look! Two boys ____ (swim) and ____ (run) by the pool now.",
+          "hint_md": "句首出現 `Listen!`、`Look!` 與 `now`，代表動作正在發生，需用「Be 動詞 + V-ing」。注意 `swim` 與 `run` 的字尾重複規則。",
+          "solution_md": "1. 主詞 `The girl` 為單數，填入 **is singing**。\n2. 主詞 `Two boys` 為複數，由 `and` 連接兩個動作共享一個 Be 動詞 `are`，填入 **are swimming** 和 **running**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：現在進行式 vs. 現在簡單式（含不可用進行式的動詞）",
+      "highlight_box": {
+        "label": "時態區分與禁忌動詞",
+        "content_md": "- **現在簡單式**：表示「習慣、天天做、事實」（常配 `every day / usually / always`）。\n- **現在進行式**：表示「此時此刻正在做」（常配 `now / Look! / Listen!`）。\n- **狀態／感官／擁有動詞禁忌**：`like`（喜歡）、`love`（愛）、`know`（知道）、`want`（想要）、`need`（需要）、`have`（表「擁有」時），**通常不可用進行式**！"
+      },
+      "markdown_content": "考試最喜歡將「現在簡單式」與「現在進行式」放在同一道題目中比較。判斷時請先尋找**時間線索**：\n- 例句 1：`Judy usually **rides** a bike to school, but she **is walking** to school now.`（平常騎車 $\\rightarrow$ 現在簡單式；此刻走路 $\\rightarrow$ 現在進行式）。\n- 例句 2：`What **are** you **doing**?` $\\rightarrow$ `I **am doing** my homework.`（問此刻在做什麼）。\n\n### 特別注意：`have` 何時可用進行式？\n- 當 `have` 表示「**擁有**」某物時，屬於靜態狀態，**不可用進行式**：`I have two sisters.`（不能說 `I am having two sisters.`）。\n- 當 `have` 表示「**吃、喝、進行（派對／課程）**」等動作時，**可以用進行式**：`They are having dinner now.`（他們正在吃晚餐）。",
+      "tables": [
+        {
+          "caption": "現在簡單式與現在進行式核心比較表",
+          "headers": [
+            "比較項目",
+            "現在簡單式",
+            "現在進行式"
+          ],
+          "rows": [
+            [
+              "使用意義",
+              "習慣性動作、事實、不變真理",
+              "說話當下「正在」進行的動作"
+            ],
+            [
+              "動詞結構",
+              "V（原形）或 V-s / V-es（三單）",
+              "am / is / are + V-ing"
+            ],
+            [
+              "疑問／否定幫手",
+              "助動詞 do / does / don't / doesn't",
+              "Be 動詞直接移到句首或加 not"
+            ],
+            [
+              "常見提示字",
+              "every day, on Sundays, always, often",
+              "now, right now, Look!, Listen!, at the moment"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-tense-compare-1",
+          "kind": "mermaid",
+          "caption": "圖 2-1-1：現在簡單式與現在進行式快速判斷流程",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[看時間副詞或語境] --> Q1{是 Look/Listen/now 嗎?}\n  Q1 -->|是| Q2{動詞是 like/know/want/have擁有 嗎?}\n  Q2 -->|否| A1[用現在進行式:<br/> Be + V-ing]\n  Q2 -->|是| A2[改用現在簡單式:<br/> V / V-s]\n  Q1 -->|否: 表習慣 every day/always| A2"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「我現在很喜歡這隻貓」寫成 `I am liking this cat now.`。",
+          "correction": "錯！雖然句中有 `now`，但 `like`（喜歡）屬於心理情感狀態動詞，**不可用進行式**，必須寫成現在簡單式 `I like this cat now.`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：時態混搭辨析",
+          "problem_md": "填入適當的動詞形式：\n1. Eric ____ (have) a new watch, and he ____ (have) lunch with his friend right now.\n2. My mom ____ (cook) dinner every evening, so she ____ (cook) in the kitchen now.",
+          "hint_md": "注意 `have` 的兩種意思（擁有 vs. 吃），以及 `every evening` 與 `now` 的差別。",
+          "solution_md": "1. 第一個 `have` 表「擁有」，不可用進行式，填 **has**；第二個 `have lunch` 表「吃午餐」，搭配 `right now`，填 **is having**。\n2. `every evening` 表習慣，填 **cooks**；`now` 表此刻正在發生，填 **is cooking**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：祈使句的句型、please 位置與 Let's 句型",
+      "highlight_box": {
+        "label": "祈使句黃金規則",
+        "content_md": "- **省略主詞（you）**，直接以**「原形動詞」**開頭（即使沒有一般動詞，也要用 Be 動詞原形 **Be**，如：`Be quiet!`）。\n- **否定祈使句**：一律在句首加 **Don't + 原形動詞**（或 `Never + 原形動詞`）。\n- **邀請句型**：`Let's + 原形動詞`（咱們……吧），否定為 `Let's not + 原形動詞`。"
+      },
+      "markdown_content": "祈使句用來對聽話者（即被省略的 `you`）發出「命令、請求、建議或禁止」。\n\n### 四大必考重點\n1. **必須使用原形動詞**：\n   - 一般動詞：`Open the door.` / `Stand up.`\n   - 形容詞前要補 `Be`：`Be a good student.` / `Be careful!`\n2. **否定祈使句**：在原形動詞前加 `Don't`。\n   - `Don't talk in the library.` / `Don't be late for school.`（不可寫 `Don't late`！）。\n3. **呼格（人名）與 please 的逗號規則**：\n   - **呼喚人名**：人名放句首後面加逗號（`Amy, close the window.`）；人名放句尾前面加逗號（`Close the window, Amy.`）。注意：**人名絕不是主詞，動詞仍要維持原形**！\n   - **禮貌用語 `please`**：放句首直接接原形動詞，**不加逗號**（`Please sit down.`）；放句尾時前面**必須加逗號**（`Sit down, please.`）；否定句時放 `Don't` 前或句尾皆可（`Please don't run.` / `Don't run, please.`）。\n4. **`Let's` 邀請句**：`Let's = Let us`，後接原形動詞。如：`Let's go home.`，否定句直接在 `Let's` 後加 `not`：`Let's not stay here.`（不可寫 `Don't let's` 或 `Let's don't`）。",
+      "tables": [
+        {
+          "caption": "祈使句肯定、否定與禮貌標點總表",
+          "headers": [
+            "句型種類",
+            "結構公式",
+            "正確例句",
+            "常見錯誤寫法（✕）"
+          ],
+          "rows": [
+            [
+              "肯定祈使句（一般動詞）",
+              "(Please) V + ...",
+              "Open your books, please.",
+              "Opens your books. / You open..."
+            ],
+            [
+              "肯定祈使句（形容詞）",
+              "Be + 形容詞",
+              "Be quiet in the museum.",
+              "Quiet! / Are quiet!"
+            ],
+            [
+              "否定祈使句",
+              "Don't + V / Be ...",
+              "Don't be late again, Tom.",
+              "Not be late. / Don't late."
+            ],
+            [
+              "呼格搭配祈使句",
+              "人名, V ... / V ..., 人名.",
+              "Kevin, don't eat in class.",
+              "Kevin doesn't eat in class. (這變成敘述句)"
+            ],
+            [
+              "Let's 建議句",
+              "Let's (not) + V ...",
+              "Let's not watch TV now.",
+              "Let's don't watch TV."
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到人名在句首，寫成 `Tom, isn't late for class.` 或 `Amy, closes the door.`。",
+          "correction": "錯！人名後面有逗號時，表示「叫某人做某事」（呼格），句子依然是祈使句，必須用原形動詞或 `Don't` 開頭：**Tom, don't be late for class.** / **Amy, close the door.**。"
+        },
+        {
+          "myth": "`Please, sit down.` 或 `Sit down please.`。",
+          "correction": "錯！`Please` 放句首時後面**不加逗號**（`Please sit down.`）；放句尾時前面**一定要加逗號**（`Sit down, please.`）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：祈使句標點與句型改寫",
+          "problem_md": "依提示改寫句子：\n1. `You can't feed the animals at the zoo.`（改為否定祈使句，並加入 `please` 於句尾）\n2. `Let's go to the park.`（改為否定句，表示「咱們別去公園吧」）",
+          "hint_md": "第 1 題省略主詞與助動詞，用 `Don't` 開頭，句尾 `please` 前加逗號；第 2 題直接在 `Let's` 後加 `not`。",
+          "solution_md": "1. **Don't feed the animals at the zoo, please.**\n2. **Let's not go to the park.**"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "Look! The dogs ____ after the ball in the park.",
+      "options": [
+        "(A) are running",
+        "(B) is running",
+        "(C) are runing",
+        "(D) run"
+      ],
+      "answer": "(A)",
+      "explanation_md": "句首 `Look!` 提示動作正在進行，需用現在進行式 `Be + V-ing`。主詞 `The dogs` 為複數用 `are`，而 `run` 為短母音加單子音結尾，須重複 `n` 再加 `ing`（`running`）。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "____ nice to your little sister, Ben. Don't make her cry.",
+      "options": [
+        "(A) Is",
+        "(B) Be",
+        "(C) Do",
+        "(D) Are"
+      ],
+      "answer": "(B)",
+      "explanation_md": "此句為對 `Ben` 發出的祈使句，`nice` 為形容詞，祈使句開頭必須使用 Be 動詞的原形 `Be`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "下列哪一個句子在文法與標點符號上「完全正確」？",
+      "options": [
+        "(A) Please, don't use your cellphone here.",
+        "(B) Let's don't talk loudly in the library.",
+        "(C) Cindy usually drinks milk, but she is drinking tea now.",
+        "(D) My brother is knowing the answer to this question."
+      ],
+      "answer": "(C)",
+      "explanation_md": "(A) `Please` 放句首不加逗號；(B) `Let's` 否定應為 `Let's not talk...`；(D) `know` 為狀態動詞，不可用進行式，應為 `knows`；(C) 前半句習慣用現在簡單式，後半句 `now` 用現在進行式，完全正確。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "short_answer",
+      "level": "intermediate",
+      "question_md": "依提示改寫句子：`Jack is writing a letter to his friend now.`（請針對 `writing a letter` 造原問句）",
+      "answer": "What is Jack doing now?",
+      "explanation_md": "詢問某人此刻「正在做什麼」，疑問詞用 `What`，並保留現在進行式結構 `is + 主詞 + doing`：`What is Jack doing now?`。",
+      "answer_type": "short_answer"
+    }
+  ],
+  "extensions": []
+}

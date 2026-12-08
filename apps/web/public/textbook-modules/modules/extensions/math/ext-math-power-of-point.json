@@ -1,0 +1,174 @@
+{
+  "id": "ext-math-power-of-point",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "EXT-G",
+    "unit_title": "幾何進階補充",
+    "section_code": "EXT-M4",
+    "section_title": "圓冪性質（切割線與相交弦定理）",
+    "module_type": "extension",
+    "parent_section_id": "jh-9-math-02-02",
+    "difficulty": 4,
+    "tags": [
+      "圓冪性質",
+      "相交弦定理",
+      "切割線定理",
+      "割線定理",
+      "相似三角形",
+      "資優數學",
+      "會考進階"
+    ],
+    "estimated_minutes": 40
+  },
+  "prerequisites": [
+    "jh-9-math-01-02",
+    "jh-9-math-02-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "ext-pop-c-01",
+      "title": "觀念一：圓內相交弦定理與圓外割線／切割線定理",
+      "highlight_box": {
+        "label": "三大核心公式",
+        "content_md": "1. **相交弦定理（點 $P$ 在圓內）**：兩弦 $\\overline{AB}$ 與 $\\overline{CD}$ 交於圓內一點 $P$，則\n   $$\\overline{PA} \\cdot \\overline{PB} = \\overline{PC} \\cdot \\overline{PD}$$\n2. **割線定理（點 $P$ 在圓外）**：過 $P$ 作兩條割線分別交圓於 $A, B$ 與 $C, D$，則\n   $$\\overline{PA} \\cdot \\overline{PB} = \\overline{PC} \\cdot \\overline{PD}$$\n3. **切割線定理（點 $P$ 在圓外）**：過 $P$ 作切線切圓於 $T$、割線交圓於 $A, B$，則\n   $$\\overline{PT}^2 = \\overline{PA} \\cdot \\overline{PB}$$"
+      },
+      "markdown_content": "這三個定理在九年級上學期「相似形」與「圓性質」學完後即可無縫銜接，它們的共同證明核心只有一招：**同弧（或弦切角）圓周角相等 $\\implies$ AA 相似**！\n\n### 1. 相交弦定理證明\n連接 $\\overline{AC}$ 與 $\\overline{BD}$：\n- 對頂角 $\\angle APC = \\angle BPD$\n- 同弧 $\\widehat{AD}$ 所對圓周角 $\\angle C = \\angle B$\n- 故 $\\triangle PAC \\sim \\triangle PDB$（**AA 相似**）$\\implies \\frac{\\overline{PA}}{\\overline{PD}} = \\frac{\\overline{PC}}{\\overline{PB}} \\implies \\overline{PA}\\cdot\\overline{PB} = \\overline{PC}\\cdot\\overline{PD}$。\n\n### 2. 割線定理與切割線定理證明\n- **兩割線**：連接 $\\overline{AD}$ 與 $\\overline{BC}$，因共用 $\\angle P$ 且同弧 $\\widehat{AC}$ 所對圓周角 $\\angle B = \\angle D$（或利用圓內接四邊形外角等於內對角），得 $\\triangle PAD \\sim \\triangle PCB$（AA 相似）$\\implies \\overline{PA}\\cdot\\overline{PB} = \\overline{PC}\\cdot\\overline{PD}$。\n- **一切一割**：當割線 $P-C-D$ 旋轉至 $C, D$ 重合於切點 $T$ 時，即成**切割線定理**：連接 $\\overline{TA}$ 與 $\\overline{TB}$，由**弦切角** $\\angle PTA = \\angle B$ 及共用 $\\angle P$，得 $\\triangle PTA \\sim \\triangle PBT$（AA 相似）$\\implies \\overline{PT}^2 = \\overline{PA}\\cdot\\overline{PB}$。",
+      "tables": [
+        {
+          "caption": "圓冪三大定理圖形特徵與相似三角形對照表",
+          "headers": [
+            "定理名稱",
+            "點 $P$ 位置",
+            "線段乘積公式",
+            "輔助線與相似三角形"
+          ],
+          "rows": [
+            [
+              "相交弦定理",
+              "圓內",
+              "$\\overline{PA}\\cdot\\overline{PB} = \\overline{PC}\\cdot\\overline{PD}$",
+              "連 $\\overline{AC}, \\overline{BD}$，證 $\\triangle PAC \\sim \\triangle PDB$"
+            ],
+            [
+              "割線定理",
+              "圓外",
+              "$\\overline{PA}\\cdot\\overline{PB} = \\overline{PC}\\cdot\\overline{PD}$",
+              "連 $\\overline{AD}, \\overline{BC}$，證 $\\triangle PAD \\sim \\triangle PCB$"
+            ],
+            [
+              "切割線定理",
+              "圓外",
+              "$\\overline{PT}^2 = \\overline{PA}\\cdot\\overline{PB}$",
+              "連 $\\overline{TA}, \\overline{TB}$，由弦切角證 $\\triangle PTA \\sim \\triangle PBT$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-pop-all",
+          "kind": "svg",
+          "caption": "圖 EXT-M4-1：相交弦定理（左）與切割線／割線定理（右）精確幾何圖解",
+          "alt_text": "左圖顯示圓內兩弦 AB 與 CD 相交於 P；右圖顯示圓外點 P 引切線 PT 與兩條割線 PAB、PCD",
+          "code": "<svg viewBox=\"0 0 500 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Intersecting chords, circle (115,108, R=74), P(100,116) -> shift (-5,-2) from computed -->\n  <circle cx=\"120\" cy=\"110\" r=\"74\" fill=\"#eef6fc\" stroke=\"#1f4e78\" stroke-width=\"2.2\"/>\n  <!-- Chords: P(105,118), A(53.32,142.1), B(187.45,79.55), C(59.47,67.43), D(156.01,174.65) -->\n  <line x1=\"53.32\" y1=\"142.1\" x2=\"187.45\" y2=\"79.55\" stroke=\"#c0392b\" stroke-width=\"2.2\"/>\n  <line x1=\"59.47\" y1=\"67.43\" x2=\"156.01\" y2=\"174.65\" stroke=\"#1e8449\" stroke-width=\"2.2\"/>\n  <line x1=\"53.32\" y1=\"142.1\" x2=\"59.47\" y2=\"67.43\" stroke=\"#7f8c8d\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"187.45\" y1=\"79.55\" x2=\"156.01\" y2=\"174.65\" stroke=\"#7f8c8d\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"105\" cy=\"118\" r=\"4\" fill=\"#111827\"/>\n  <circle cx=\"53.32\" cy=\"142.1\" r=\"3.5\" fill=\"#c0392b\"/>\n  <circle cx=\"187.45\" cy=\"79.55\" r=\"3.5\" fill=\"#c0392b\"/>\n  <circle cx=\"59.47\" cy=\"67.43\" r=\"3.5\" fill=\"#1e8449\"/>\n  <circle cx=\"156.01\" cy=\"174.65\" r=\"3.5\" fill=\"#1e8449\"/>\n  <text x=\"37\" y=\"150\" font-size=\"13\" font-weight=\"bold\" fill=\"#c0392b\">A</text>\n  <text x=\"194\" y=\"78\" font-size=\"13\" font-weight=\"bold\" fill=\"#c0392b\">B</text>\n  <text x=\"46\" y=\"62\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">C</text>\n  <text x=\"162\" y=\"188\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">D</text>\n  <text x=\"108\" y=\"135\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">P</text>\n  <text x=\"120\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">PA·PB = PC·PD</text>\n  <!-- Divider -->\n  <line x1=\"218\" y1=\"16\" x2=\"218\" y2=\"212\" stroke=\"#d1d5db\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <!-- Right: Secant-Tangent, circle (365,112, R=66) shifted +10 in x -> P(235,128), T(325.03,59.48), A(299.81,122.33), B(430.99,110.85), C(308.65,146.36), D(398.62,168.8) -->\n  <circle cx=\"365\" cy=\"112\" r=\"66\" fill=\"#fef5e7\" stroke=\"#d97706\" stroke-width=\"2.2\"/>\n  <!-- Tangent PT and radius OT -->\n  <line x1=\"235\" y1=\"128\" x2=\"325.03\" y2=\"59.48\" stroke=\"#c0392b\" stroke-width=\"2.3\"/>\n  <line x1=\"365\" y1=\"112\" x2=\"325.03\" y2=\"59.48\" stroke=\"#7f8c8d\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <polyline points=\"318.66,64.33 323.51,70.69 329.87,65.85\" fill=\"none\" stroke=\"#7f8c8d\" stroke-width=\"1.4\"/>\n  <!-- Secants PAB and PCD -->\n  <line x1=\"235\" y1=\"128\" x2=\"430.99\" y2=\"110.85\" stroke=\"#1f4e78\" stroke-width=\"2.2\"/>\n  <line x1=\"235\" y1=\"128\" x2=\"398.62\" y2=\"168.8\" stroke=\"#1e8449\" stroke-width=\"2.2\"/>\n  <!-- Points -->\n  <circle cx=\"235\" cy=\"128\" r=\"4\" fill=\"#111827\"/>\n  <circle cx=\"365\" cy=\"112\" r=\"3\" fill=\"#7f8c8d\"/>\n  <circle cx=\"325.03\" cy=\"59.48\" r=\"3.8\" fill=\"#c0392b\"/>\n  <circle cx=\"299.81\" cy=\"122.33\" r=\"3.5\" fill=\"#1f4e78\"/>\n  <circle cx=\"430.99\" cy=\"110.85\" r=\"3.5\" fill=\"#1f4e78\"/>\n  <circle cx=\"308.65\" cy=\"146.36\" r=\"3.5\" fill=\"#1e8449\"/>\n  <circle cx=\"398.62\" cy=\"168.8\" r=\"3.5\" fill=\"#1e8449\"/>\n  <!-- Labels -->\n  <text x=\"222\" y=\"133\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">P</text>\n  <text x=\"370\" y=\"107\" font-size=\"12\" font-weight=\"bold\" fill=\"#7f8c8d\">O</text>\n  <text x=\"321\" y=\"47\" font-size=\"13\" font-weight=\"bold\" fill=\"#c0392b\">T</text>\n  <text x=\"288\" y=\"114\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f4e78\">A</text>\n  <text x=\"438\" y=\"114\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f4e78\">B</text>\n  <text x=\"294\" y=\"161\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">C</text>\n  <text x=\"403\" y=\"181\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">D</text>\n  <text x=\"355\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">PT² = PA·PB = PC·PD</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「切割線定理就是 $\\overline{PT}^2 = \\overline{PA}\\cdot\\overline{AB}$。」",
+          "correction": "大錯特錯！這是段考與會考最常出現的陷阱！必須是「**從外點 $P$ 出發的兩段**」相乘：$\\overline{PA} \\times \\overline{PB} = \\overline{PA}(\\overline{PA} + \\overline{AB})$，絕對不是 $\\overline{PA} \\times \\overline{AB}$！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ext-pop-ex-01",
+          "title": "範例 1：相交弦定理求弦長與點到圓心距離",
+          "problem_md": "圓 $O$ 的半徑為 $7$，兩弦 $\\overline{AB}$ 與 $\\overline{CD}$ 相交於圓內一點 $P$。已知 $\\overline{AP} = 4, \\overline{PB} = 9, \\overline{CP} = 3$，求：\n(1) $\\overline{PD}$ 的長度\n(2) 線段 $\\overline{OP}$ 的長度",
+          "hint_md": "第 (1) 題直接套用相交弦定理；第 (2) 題可過 $P$ 作直徑 $\\overline{EF}$，再對弦 $\\overline{AB}$ 與直徑 $\\overline{EF}$ 套用相交弦定理！",
+          "solution_md": "1. **求 $\\overline{PD}$**：\n   由相交弦定理：$\\overline{PA}\\cdot\\overline{PB} = \\overline{PC}\\cdot\\overline{PD} \\implies 4 \\times 9 = 3 \\times \\overline{PD} \\implies \\overline{PD} = 12$。\n2. **求 $\\overline{OP}$**：\n   過 $O$ 與 $P$ 作直徑 $\\overline{EF}$，設 $\\overline{OP} = d$，則 $\\overline{PE} = R - d = 7 - d$，且 $\\overline{PF} = R + d = 7 + d$。\n   對相交弦 $\\overline{AB}$ 與直徑 $\\overline{EF}$ 再用一次相交弦定理：\n   $$(7 - d)(7 + d) = \\overline{PA}\\cdot\\overline{PB} = 4 \\times 9 = 36$$\n   $$49 - d^2 = 36 \\implies d^2 = 13 \\implies \\overline{OP} = \\sqrt{13}$$"
+        },
+        {
+          "example_id": "ext-pop-ex-02",
+          "title": "範例 2：切割線定理求弦長與圓半徑",
+          "problem_md": "從圓 $O$ 外一點 $P$ 作圓的切線切圓於 $T$ 點，另作一割線交圓於 $A, B$ 兩點（$A$ 在 $P, B$ 之間）。已知 $\\overline{PT} = 6$，$\\overline{PA} = 4$：\n(1) 求弦 $\\overline{AB}$ 的長度。\n(2) 若割線 $PAB$ 恰好通過圓心 $O$，求圓 $O$ 的半徑 $R$。",
+          "hint_md": "注意切割線定理是 $\\overline{PT}^2 = \\overline{PA}\\cdot\\overline{PB}$，其中 $\\overline{PB} = \\overline{PA} + \\overline{AB}$。",
+          "solution_md": "1. **求 $\\overline{AB}$**：\n   由切割線定理：$\\overline{PT}^2 = \\overline{PA}\\cdot\\overline{PB} \\implies 6^2 = 4 \\cdot (4 + \\overline{AB})$。\n   解得 $36 = 16 + 4\\overline{AB} \\implies 4\\overline{AB} = 20 \\implies \\overline{AB} = 5$。\n2. **求半徑 $R$**：\n   若割線 $PAB$ 通過圓心 $O$，則弦 $\\overline{AB}$ 即為直徑，故半徑 $R = \\frac{\\overline{AB}}{2} = 2.5$（亦可用直角 $\\triangle PTO$ 驗證：$6^2 + 2.5^2 = 36 + 6.25 = 42.25 = (4 + 2.5)^2 = \\overline{PO}^2$）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "ext-pop-c-02",
+      "title": "觀念二：圓冪（Power of a Point）的統一公式與逆定理判別四點共圓",
+      "highlight_box": {
+        "label": "圓冪統一定理",
+        "content_md": "設圓 $O$ 半徑為 $R$，平面上任一點 $P$ 到圓心 $O$ 的距離為 $d = \\overline{OP}$，定義點 $P$ 對圓 $O$ 的**圓冪**為 $d^2 - R^2$。\n過 $P$ 任作一直線交圓於 $A, B$ 兩點，則恆有：\n$$\\overline{PA}\\cdot\\overline{PB} = |d^2 - R^2|$$\n- $P$ 在圓外（$d > R$）：$\\overline{PA}\\cdot\\overline{PB} = d^2 - R^2 = \\overline{PT}^2$\n- $P$ 在圓上（$d = R$）：$\\overline{PA}\\cdot\\overline{PB} = 0$\n- $P$ 在圓內（$d < R$）：$\\overline{PA}\\cdot\\overline{PB} = R^2 - d^2$"
+      },
+      "markdown_content": "上述「相交弦」、「割線」、「切割線」三個看似不同的公式，其實全都是同一個代數不變量 $|d^2 - R^2|$ 的不同幾何表現！\n\n### 圓冪逆定理（四點共圓的重要判別法）\n除了「對角互補」與「同側張角相等」之外，圓冪逆定理提供了直接利用**線段長度**判斷四點共圓的利器：\n- 若兩線段 $\\overline{AB}$ 與 $\\overline{CD}$ 相交於 $P$，且 $\\overline{PA}\\cdot\\overline{PB} = \\overline{PC}\\cdot\\overline{PD}$，則 **$A, B, C, D$ 四點共圓**。\n- 若射線 $PA$ 與射線 $PC$ 分別有 $B, D$ 兩點（$A$ 在 $P, B$ 間；$C$ 在 $P, D$ 間），且 $\\overline{PA}\\cdot\\overline{PB} = \\overline{PC}\\cdot\\overline{PD}$，則 **$A, B, C, D$ 四點共圓**。",
+      "visuals": [
+        {
+          "visual_id": "vis-pop-decision-flow",
+          "kind": "mermaid",
+          "caption": "圖 EXT-M4-2：圓冪性質解題與四點共圓判別流程圖",
+          "alt_text": "依點 P 在圓內或圓外選擇相交弦、割線或切割線公式，或依乘積相等反推四點共圓",
+          "code": "flowchart TD\n  A[圓與交線長度問題] --> B{點 P 的位置？}\n  B -->|點 P 在圓內| C[相交弦定理：<br/>PA·PB = PC·PD = R² - d²]\n  B -->|點 P 在圓外| D{線條類型？}\n  D -->|兩條割線| E[割線定理：<br/>PA·PB = PC·PD = d² - R²]\n  D -->|切線與割線| F[切割線定理：<br/>PT² = PA·PB = d² - R²]\n  A -->|未畫出圓、欲證共圓| G[檢驗 PA·PB <br/>= PC·PD 是否成立]\n  G -->|成立| H[四點共圓！]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「兩線段長度滿足 $\\overline{PA}\\cdot\\overline{PB} = \\overline{PC}\\cdot\\overline{PD}$ 時，不論點的位置順序為何，$A, B, C, D$ 都一定共圓。」",
+          "correction": "注意點序位置！若 $P$ 在兩線段「之間」（兩線段相交於 $P$），或 $P$ 同時在兩線段的「同一側延長線上」，才構成四點共圓；若一邊 $P$ 在線段內、另一邊 $P$ 在延長線上，則不能共圓！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ext-pop-ex-03",
+          "title": "範例 3：利用圓冪逆定理判別四點共圓並求切線長",
+          "problem_md": "在 $\\triangle ABC$ 中，$D$ 在 $\\overline{AB}$ 上，$E$ 在 $\\overline{AC}$ 上。已知 $\\overline{AD} = 4, \\overline{DB} = 5, \\overline{AE} = 3, \\overline{EC} = 9$：\n(1) 試說明 $B, C, E, D$ 四點共圓。\n(2) 若延長 $\\overline{BC}$ 與過 $A$ 點的某切線交於同一圓外（或過 $A$ 作四點所在圓的切線 $\\overline{AT}$），求切線段 $\\overline{AT}$ 的長度。",
+          "hint_md": "計算 $\\overline{AD}\\cdot\\overline{AB}$ 與 $\\overline{AE}\\cdot\\overline{AC}$ 是否相等；若四點共圓，再從圓外點 $A$ 套用切割線定理。",
+          "solution_md": "1. **驗證四點共圓**：\n   - $\\overline{AB} = \\overline{AD} + \\overline{DB} = 4 + 5 = 9$，故 $\\overline{AD}\\cdot\\overline{AB} = 4 \\times 9 = 36$。\n   - $\\overline{AC} = \\overline{AE} + \\overline{EC} = 3 + 9 = 12$，故 $\\overline{AE}\\cdot\\overline{AC} = 3 \\times 12 = 36$。\n   因為 $\\overline{AD}\\cdot\\overline{AB} = \\overline{AE}\\cdot\\overline{AC}$ 且共用 $\\angle A$，得 $\\triangle ADE \\sim \\triangle ACB$（SAS 相似），故 $\\angle ADE = \\angle C$，外角等於內對角，因此 **$B, C, E, D$ 四點共圓**。\n2. **求切線段 $\\overline{AT}$**：\n   點 $A$ 在此圓的外部，由切割線定理：\n   $$\\overline{AT}^2 = \\overline{AD}\\cdot\\overline{AB} = 36 \\implies \\overline{AT} = 6$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ext-pop-q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "圓內兩弦 $\\overline{AB}$ 與 $\\overline{CD}$ 相交於 $P$ 點。若 $\\overline{PA} = 6, \\overline{PB} = 8, \\overline{PC} = 4$，則弦 $\\overline{CD}$ 的長度為何？",
+      "options": [
+        "(A) $12$",
+        "(B) $16$",
+        "(C) $14$",
+        "(D) $20$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "由相交弦定理：$\\overline{PA}\\cdot\\overline{PB} = \\overline{PC}\\cdot\\overline{PD} \\implies 6 \\times 8 = 4 \\times \\overline{PD} \\implies \\overline{PD} = 12$。注意題目問的是整條弦 $\\overline{CD}$ 的長度：$\\overline{CD} = \\overline{PC} + \\overline{PD} = 4 + 12 = 16$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "ext-pop-q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "從圓外一點 $P$ 作圓的切線切圓於 $T$ 點，另作一割線交圓於 $A, B$ 兩點（$A$ 在 $P, B$ 之間）。若 $\\overline{PT} = 12$ 且弦長 $\\overline{AB} = 7$，求 $\\overline{PA}$ 的長度。",
+      "answer": "9",
+      "explanation_md": "設 $\\overline{PA} = x$，則 $\\overline{PB} = x + 7$。由切割線定理：$\\overline{PT}^2 = \\overline{PA}\\cdot\\overline{PB} \\implies 12^2 = x(x + 7) \\implies x^2 + 7x - 144 = 0 \\implies (x + 16)(x - 9) = 0$。因長度為正，故 $\\overline{PA} = 9$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "ext-pop-q-03",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "已知圓 $O$ 半徑為 $13$，圓內一點 $P$ 與圓心距離 $\\overline{OP} = 5$。若過 $P$ 點作一弦 $\\overline{AB}$ 使 $\\overline{AP} : \\overline{PB} = 9 : 16$，求弦 $\\overline{AB}$ 的長度。",
+      "answer": "25",
+      "explanation_md": "由圓冪統一定理，過 $P$ 的任一弦皆滿足 $\\overline{PA}\\cdot\\overline{PB} = R^2 - \\overline{OP}^2 = 13^2 - 5^2 = 169 - 25 = 144$。設 $\\overline{AP} = 9k, \\overline{PB} = 16k$（$k > 0$），則 $9k \\cdot 16k = 144 \\implies 144k^2 = 144 \\implies k = 1$。故 $\\overline{AB} = 9k + 16k = 25$（檢查：$25 \\le 2R = 26$，合理）。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

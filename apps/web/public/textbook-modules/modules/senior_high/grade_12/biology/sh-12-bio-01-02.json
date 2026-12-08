@@ -1,0 +1,419 @@
+{
+  "id": "sh-12-bio-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "選修上",
+    "subject": "biology",
+    "subject_name": "生物",
+    "unit_code": "1",
+    "unit_title": "選修生物 III–IV：分子生物與演化生態",
+    "section_code": "1-2",
+    "section_title": "演化歷程、系統分類與族群群聚生態",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "演化論",
+      "哈溫定律",
+      "生殖隔離",
+      "三域系統",
+      "支序分類",
+      "邏輯斯成長",
+      "群聚消長",
+      "108課綱"
+    ],
+    "estimated_minutes": 60
+  },
+  "prerequisites": [
+    "sh-10-bio-01-03"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：演化理論演進、哈溫定律與物種形成",
+      "highlight_box": {
+        "label": "哈溫平衡核心公式與條件",
+        "content_md": "設某二倍體族群單基因座僅有兩個等位基因 $A$（頻率 $p$）與 $a$（頻率 $q$），在**哈溫平衡（Hardy-Weinberg equilibrium）**下：\n$$p + q = 1, \\qquad p^2 + 2pq + q^2 = 1$$\n- $p^2$：同型合子 $AA$ 基因型頻率；$2pq$：異型合子 $Aa$ 頻率；$q^2$：隱性同型合子 $aa$ 頻率。\n- **維持平衡五大條件**：無突變、無基因流動（遷入／遷出）、族群極大（無遺傳漂變）、隨機交配、無天擇。"
+      },
+      "markdown_content": "生命歷經數十億年的演化，造就當今豐富的生物多樣性。\n\n1. **演化思想的演進與證據**：\n   - **拉馬克（用進廢退說）**：主張生物器官愈用愈發達，且後天獲得性狀可遺傳（現代遺傳學已否決）。\n   - **達爾文（天擇說）**：核心四步驟為**過度繁殖 $\\rightarrow$ 個體差異 $\\rightarrow$ 生存競爭 $\\rightarrow$ 適者生存**。自然界篩選有利變異，累積形成新物種。\n   - **現代綜合演化論**：將達爾文天擇說與孟德爾遺傳學、族群遺傳學結合，指出**族群**才是演化的最小單位（個體不會演化），當族群的**等位基因頻率**隨世代改變時，即發生微演化。\n   - **演化證據**：包含**化石記錄**（直接證據，如始祖鳥）、**比較解剖學**（**同源器官**源自共同祖先、經趨異演化而功能不同，如人手與鯨鰭；**同功器官**無共同祖先、因適應相似環境經趨同演化而功能相同，如鳥翼與蝶翼；**痕跡器官**如人類盲腸與尾骨）、胚胎發育及**分子生物學**（比對 DNA、rRNA 或細胞色素 c 胺基酸序列，建立分子鐘估算分歧年代）。\n2. **破壞哈溫平衡的微演化因子**：\n   - **遺傳漂變（Genetic drift）**：小族群因隨機機遇造成基因頻率大幅波動，常降低遺傳多樣性，包含**瓶頸效應**（天災或獵殺使族群驟減）與**創始者效應**（少數個體遷移至孤島建立新族群）。\n   - **天擇的三種模式**：**方向性天擇**（偏向極端表型，如抗藥性細菌）、**穩定性天擇**（淘汰兩端極端表型、保留中間型，如人類新生兒體重）、**分歧性天擇**（淘汰中間型、保留兩端極端型，可能促進種化）。\n3. **物種形成與生殖隔離**：\n   - 依生物學物種定義，同一物種在自然狀態下能交配並產生**具生殖能力的後代**。\n   - **異域種化（Allopatric speciation）**：因**地理隔離**阻斷基因交流，兩族群各自累積突變並受不同天擇與漂變影響，最終形成**生殖隔離**；**同域種化（Sympatric speciation）**則無地理隔離（如植物多倍體化）。\n   - **生殖隔離機制**：分為**交配前隔離**（棲地、時間、行為、機械、配子隔離）與**交配後隔離**（雜種不活、雜種不孕［如馬與驢生騾］、雜種衰敗）。",
+      "tables": [
+        {
+          "caption": "改變族群等位基因頻率之五大微演化因子比較表",
+          "headers": [
+            "演化因子",
+            "作用機制",
+            "對族群遺傳多樣性之影響",
+            "是否具適應性（有利生存）"
+          ],
+          "rows": [
+            [
+              "突變（Mutation）",
+              "DNA 序列隨機改變產生新等位基因",
+              "增加新變異（唯一來源），但單代改變極微",
+              "無方向性（多為中性或有害，偶爾有利）"
+            ],
+            [
+              "基因流動（Gene flow）",
+              "個體遷入或遷出造成等位基因轉移",
+              "增加單一族群多樣性，但縮小族群間差異",
+              "無特定方向（視遷入者基因庫而定）"
+            ],
+            [
+              "遺傳漂變（Genetic drift）",
+              "小族群因隨機抽樣誤差改變基因頻率",
+              "**降低**族群多樣性（易導致等位基因固定或遺失）",
+              "非適應性（純屬機遇，含瓶頸與創始者效應）"
+            ],
+            [
+              "非隨機交配",
+              "近親交配或性擇挑選特定表型交配",
+              "改變**基因型頻率**（近親交配使同型合子增加）",
+              "單純近親交配不直接改變等位基因頻率；性擇具繁殖優勢"
+            ],
+            [
+              "天擇（Natural selection）",
+              "特定性狀個體具較高存活率與繁殖成功率",
+              "方向／穩定性天擇常降低；平衡天擇（如異型合子優勢）可維持",
+              "**唯一能持續產生適應性演化**的因子"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-evolution-timeline",
+          "kind": "timeline",
+          "caption": "圖 1-2-1：演化理論與現代系統分類學重要發展時間軸",
+          "events": [
+            {
+              "date": "1809 年",
+              "title": "拉馬克提出「用進廢退說」",
+              "description": "於《動物哲學》提出生物會因環境需求而改變器官並將後天性狀遺傳給子代，為早期系統性演化假說之一。"
+            },
+            {
+              "date": "1859 年",
+              "title": "達爾文發表《物種起源》",
+              "description": "系統論證「共同祖先」與「天擇（Natural Selection）」機制，奠定現代演化生物學基石。"
+            },
+            {
+              "date": "1908 年",
+              "title": "哈溫定律建立族群遺傳數學模型",
+              "description": "數學家哈迪（G. H. Hardy）與醫師溫伯格（W. Weinberg）獨立推導出族群基因頻率平衡方程式。"
+            },
+            {
+              "date": "1930–1940 年代",
+              "title": "現代綜合演化論（Modern Synthesis）",
+              "description": "結合天擇說、孟德爾遺傳學與族群遺傳學，確立「族群」為演化單位且微演化可累積為巨演化。"
+            },
+            {
+              "date": "1977 / 1990 年",
+              "title": "Woese 提出「三域系統」",
+              "description": "比對核糖體小次單元 rRNA（16S / 18S rRNA）序列，將生命樹劃分為細菌域、古菌域與真核生物域。"
+            }
+          ]
+        },
+        {
+          "visual_id": "vis-speciation-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-2-2：異域種化（地理隔離到生殖隔離）形成流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 26, 'padding': 8}}}%%\nflowchart TD\n  A[原始單一族群] -->|山脈隆起或海平面上升| B[地理隔離：阻斷基因流動]\n  B -->|各自面對不同環境與隨機變異| C[天擇＋遺傳漂變＋突變]\n  C -->|基因庫分化累積| D[產生交配前或交配後生殖隔離]\n  D -->|即使地理障礙消失亦無法產生可育後代| E[形成新物種：異域種化完成]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "細菌為了抵抗抗生素，所以才主動誘導出抗藥性突變。",
+          "correction": "嚴重迷思（屬拉馬克式錯誤觀點）！突變是**隨機發生且不具方向性**的；抗藥性基因突變在接觸抗生素「之前」便已存在於少數細菌中，抗生素只是扮演**環境天擇壓力**，淘汰無抗藥性個體並留下抗藥性菌株。"
+        },
+        {
+          "myth": "因為顯性等位基因（$A$）會掩蓋隱性基因（$a$），所以在族群中顯性基因頻率 $p$ 一定大於隱性基因頻率 $q$。",
+          "correction": "錯！基因的顯隱性只決定異型合子的表現型，並不決定該等位基因在族群中的頻率多寡。例如人類的多指症為顯性遺傳，但其在族群中的等位基因頻率極低（$p \\ll q$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：哈溫平衡基因頻率與攜帶者比例計算",
+          "problem_md": "已知某人類常染色體隱性遺傳疾病（以 $aa$ 表示患者）在一個符合哈溫平衡的大族群中，發病率為 $\\frac{1}{10000}$。試求：\n(1) 該族群中隱性等位基因 $a$ 與顯性等位基因 $A$ 的頻率各為何？\n(2) 外表健康但攜帶致病基因的異型合子（$Aa$）佔全部族群的比例約為多少？",
+          "hint_md": "不能直接從顯性表現型算出 $p$，務必先從隱性同型合子頻率 $q^2$ 著手開根號求 $q$。",
+          "solution_md": "1. 由題意知隱性患者基因型為 $aa$，其頻率為：\n   $$q^2 = \\frac{1}{10000} = 10^{-4} \\implies q = \\sqrt{10^{-4}} = 0.01$$\n2. 因 $p + q = 1$，故顯性等位基因 $A$ 的頻率為：\n   $$p = 1 - 0.01 = 0.99$$\n3. 異型合子攜帶者（$Aa$）的基因型頻率為：\n   $$2pq = 2 \\times 0.99 \\times 0.01 = 0.0198\\ \\text{（約 } 1.98\\%\\text{，接近 } \\frac{1}{50}\\text{）}$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：三域系統分類與親緣關係樹（支序分類學）",
+      "highlight_box": {
+        "label": "系統分類三大重點",
+        "content_md": "1. **三域親緣關係**：**細菌域**最早分支，**古菌域與真核生物域**擁有較近的共同祖先（互為姊妹群）。\n2. **分類群判別標準**：\n   - **單系群（Monophyletic）**：包含某共同祖先及其**所有**後代（唯一受支序分類學承認的自然分類群）。\n   - **並系群（Paraphyletic）**：包含共同祖先，但**遺漏部分**後代（如傳統「爬蟲類」未包含鳥類）。\n   - **複系群（Polyphyletic）**：將來自不同祖先的物種集合，**不包含**它們的最近共同祖先（如依「恆溫」將鳥類與哺乳類歸為一類）。"
+      },
+      "markdown_content": "現代生物分類旨在反映物種間的**演化親緣關係（Phylogeny）**，而不僅止於外觀相似性：\n\n1. **三域系統（Three-domain system）**：\n   - 1990 年代由 Carl Woese 透過比較 **16S / 18S rRNA 序列**確立。雖然細菌與古菌皆無核膜（同屬原核生物形態），但分子證據顯示古菌在 DNA 複製、轉錄酵素及核糖體結構上更接近真核生物。\n   - **古菌域（Archaea）**細胞壁不含肽聚醣、細胞膜磷脂質含**醚鍵與分支碳鏈**，能在極端高溫（嗜熱菌）、高鹽（嗜鹽菌）或厭氧產甲烷環境生存，且近年發現亦廣泛分布於一般海洋與土壤中。\n2. **支序分類學（Cladistics）與親緣關係樹判讀**：\n   - 建構支序圖（Cladogram）須區分**共有祖徵**（Ancestral character，早在共同祖先以前就出現的特徵，無法用來區分較近分支）與**共有衍生特徵 / 共衍徵（Synapomorphy）**（在某一分支的最近共同祖先才新演化出的特徵，例如羊膜是羊膜動物的共衍徵、乳腺是哺乳動物的共衍徵）。\n   - 在親緣關係樹上，**節點（Node）**代表共同祖先的分歧事件，兩分支從同一節點分出即互為**姊妹群（Sister taxa）**；沿節點旋轉兩條分支的上下或左右位置，並不會改變其親緣關係遠近（重要的是分支拓樸連接順序，而非圖面左右排列）。",
+      "tables": [
+        {
+          "caption": "三域系統（細菌域、古菌域、真核生物域）細胞與分子特徵比較表",
+          "headers": [
+            "比較特徵",
+            "細菌域（Bacteria）",
+            "古菌域（Archaea）",
+            "真核生物域（Eukarya）"
+          ],
+          "rows": [
+            [
+              "核膜與膜狀胞器",
+              "無",
+              "無",
+              "**有**（核膜、粒線體、內質網等）"
+            ],
+            [
+              "細胞壁成分",
+              "含**肽聚醣（Peptidoglycan）**",
+              "**無**肽聚醣（含假肽聚醣或蛋白質）",
+              "部分物種有（植物纖維素、真菌幾丁質）"
+            ],
+            [
+              "細胞膜脂質結構",
+              "酯鍵連接未分支脂肪酸",
+              "**醚鍵**連接分支異戊二烯鏈",
+              "酯鍵連接未分支脂肪酸"
+            ],
+            [
+              "DNA 結合組蛋白（Histones）",
+              "無",
+              "**部分種類有**",
+              "**有**"
+            ],
+            [
+              "基因含內含子（Introns）",
+              "極罕見",
+              "部分基因有（如 tRNA 基因）",
+              "**常見**"
+            ],
+            [
+              "轉譯起始胺基酸",
+              "甲醯甲硫胺酸（fMet）",
+              "**甲硫胺酸（Met）**",
+              "**甲硫胺酸（Met）**"
+            ],
+            [
+              "對鏈黴素／氯黴素敏感性",
+              "生長受抑制",
+              "不受抑制",
+              "不受抑制（細胞質核糖體 $80\\text{S}$）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-cladogram-groups",
+          "kind": "svg",
+          "caption": "圖 1-2-3：支序分類學中單系群、並系群與複系群之親緣關係樹判讀示意圖",
+          "alt_text": "並列三個包含物種 A、B、C、D 的親緣關係樹，分別框示單系群包含共祖與全部後代、並系群包含共祖但遺漏 D、複系群僅框選 B 與 C 而未包含其最近共祖",
+          "code": "<svg viewBox=\"0 0 640 270\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"4\" y=\"4\" width=\"632\" height=\"262\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n\n  <!-- Panel 1: Monophyletic -->\n  <rect x=\"14\" y=\"14\" width=\"194\" height=\"242\" rx=\"6\" fill=\"#ffffff\" stroke=\"#86efac\" stroke-width=\"1.5\"/>\n  <text x=\"111\" y=\"34\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#166534\">單系群（Monophyletic）</text>\n  <rect x=\"75\" y=\"52\" width=\"122\" height=\"114\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-dasharray=\"5,3\"/>\n  <text x=\"49\" y=\"68\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">A</text>\n  <text x=\"92\" y=\"68\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">B</text>\n  <text x=\"135\" y=\"68\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">C</text>\n  <text x=\"178\" y=\"68\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">D</text>\n  <line x1=\"49\" y1=\"76\" x2=\"49\" y2=\"190\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"92\" y1=\"76\" x2=\"92\" y2=\"155\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"135\" y1=\"76\" x2=\"135\" y2=\"120\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"178\" y1=\"76\" x2=\"178\" y2=\"120\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"135\" y1=\"120\" x2=\"178\" y2=\"120\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"156.5\" y1=\"120\" x2=\"156.5\" y2=\"155\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"92\" y1=\"155\" x2=\"156.5\" y2=\"155\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"124\" y1=\"155\" x2=\"124\" y2=\"190\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"49\" y1=\"190\" x2=\"124\" y2=\"190\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"86\" y1=\"190\" x2=\"86\" y2=\"212\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <circle cx=\"124\" cy=\"155\" r=\"4\" fill=\"#15803d\"/>\n  <text x=\"111\" y=\"232\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#166534\">含共祖及「全部」後代</text>\n  <text x=\"111\" y=\"247\" font-size=\"12\" text-anchor=\"middle\" fill=\"#475569\">（合法自然分類群）</text>\n\n  <!-- Panel 2: Paraphyletic -->\n  <rect x=\"223\" y=\"14\" width=\"194\" height=\"242\" rx=\"6\" fill=\"#ffffff\" stroke=\"#fcd34d\" stroke-width=\"1.5\"/>\n  <text x=\"320\" y=\"34\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b45309\">並系群（Paraphyletic）</text>\n  <polygon points=\"242,52 356,52 356,110 374,110 374,198 242,198\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.8\" stroke-dasharray=\"5,3\"/>\n  <text x=\"258\" y=\"68\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">A</text>\n  <text x=\"301\" y=\"68\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">B</text>\n  <text x=\"344\" y=\"68\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">C</text>\n  <text x=\"387\" y=\"68\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">D</text>\n  <line x1=\"258\" y1=\"76\" x2=\"258\" y2=\"190\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"301\" y1=\"76\" x2=\"301\" y2=\"155\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"344\" y1=\"76\" x2=\"344\" y2=\"120\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"387\" y1=\"76\" x2=\"387\" y2=\"120\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"344\" y1=\"120\" x2=\"387\" y2=\"120\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"365.5\" y1=\"120\" x2=\"365.5\" y2=\"155\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"301\" y1=\"155\" x2=\"365.5\" y2=\"155\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"333\" y1=\"155\" x2=\"333\" y2=\"190\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"258\" y1=\"190\" x2=\"333\" y2=\"190\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"295\" y1=\"190\" x2=\"295\" y2=\"212\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <circle cx=\"295\" cy=\"190\" r=\"4\" fill=\"#b45309\"/>\n  <text x=\"320\" y=\"232\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b45309\">含共祖但「遺漏部分」後代</text>\n  <text x=\"320\" y=\"247\" font-size=\"12\" text-anchor=\"middle\" fill=\"#475569\">（例如傳統爬蟲類遺漏鳥類 D）</text>\n\n  <!-- Panel 3: Polyphyletic -->\n  <rect x=\"432\" y=\"14\" width=\"194\" height=\"242\" rx=\"6\" fill=\"#ffffff\" stroke=\"#fca5a5\" stroke-width=\"1.5\"/>\n  <text x=\"529\" y=\"34\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b91c1c\">複系群（Polyphyletic）</text>\n  <rect x=\"494\" y=\"52\" width=\"72\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"5,3\"/>\n  <text x=\"467\" y=\"68\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">A</text>\n  <text x=\"510\" y=\"68\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">B</text>\n  <text x=\"553\" y=\"68\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">C</text>\n  <text x=\"596\" y=\"68\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">D</text>\n  <line x1=\"467\" y1=\"76\" x2=\"467\" y2=\"190\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"510\" y1=\"76\" x2=\"510\" y2=\"155\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"553\" y1=\"76\" x2=\"553\" y2=\"120\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"596\" y1=\"76\" x2=\"596\" y2=\"120\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"553\" y1=\"120\" x2=\"596\" y2=\"120\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"574.5\" y1=\"120\" x2=\"574.5\" y2=\"155\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"510\" y1=\"155\" x2=\"574.5\" y2=\"155\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"542\" y1=\"155\" x2=\"542\" y2=\"190\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"467\" y1=\"190\" x2=\"542\" y2=\"190\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <line x1=\"504\" y1=\"190\" x2=\"504\" y2=\"212\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <circle cx=\"542\" cy=\"155\" r=\"4\" fill=\"#dc2626\"/>\n  <text x=\"529\" y=\"232\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b91c1c\">「不含」成員之最近共同祖先</text>\n  <text x=\"529\" y=\"247\" font-size=\"12\" text-anchor=\"middle\" fill=\"#475569\">（多因趨同演化特徵誤併）</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「原核生物界」在親緣演化樹上是一個單系群，因為細菌和古菌都是原核細胞。",
+          "correction": "錯！**細菌域最早分出，古菌域與真核生物域才共享較近的共同祖先**。若只將細菌與古菌合併為「原核生物」，卻排除其共同祖先的真核生物後代，這會構成一個**並系群**而非單系群。"
+        },
+        {
+          "myth": "在親緣關係樹頂端排列相鄰的兩個物種，親緣關係一定比隔開的物種更近。",
+          "correction": "判讀錯誤！親緣關係遠近取決於**共同祖先節點的位置**（越晚分歧／共祖節點越靠近樹梢代表關係越近），而**非**樹梢文字的左右排列順序，因為任一節點都可以自由旋轉。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：依據性狀矩陣建構並判讀支序圖",
+          "problem_md": "下表紀錄四種脊椎動物（鯊魚、青蛙、蜥蜴、麻雀）相對於外群文昌魚的 4 項衍生性狀（`+` 表示具備，`-` 表示缺乏）：\n\n| 物種 | 脊椎 | 四肢 | 羊膜卵 | 羽毛 |\n| :--- | :---: | :---: | :---: | :---: |\n| 文昌魚（外群） | - | - | - | - |\n| 鯊魚 | + | - | - | - |\n| 青蛙 | + | + | - | - |\n| 蜥蜴 | + | + | + | - |\n| 麻雀 | + | + | + | + |\n\n試判斷：(1) 何者為「青蛙＋蜥蜴＋麻雀」的**共衍徵**？(2) 若僅將「鯊魚、青蛙、蜥蜴」歸為同一群（稱為冷血變溫脊椎動物），屬於何種分類群？",
+          "hint_md": "檢查哪一項特徵「剛好出現在目標群的最近共同祖先，且外群（含鯊魚）都沒有」，即可找出共衍徵。",
+          "solution_md": "1. 由性狀數目可排出演化分支順序：`文昌魚 -> 鯊魚 (脊椎) -> 青蛙 (四肢) -> 蜥蜴 (羊膜卵) -> 麻雀 (羽毛)`。\n   - 「脊椎」在鯊魚即已出現，對「青蛙＋蜥蜴＋麻雀」而言屬於共有祖徵；**「四肢」**恰好於「青蛙＋蜥蜴＋麻雀」的最近共同祖先出現，故**四肢**為該群的共衍徵。\n2. 「鯊魚、青蛙、蜥蜴」的最近共同祖先亦為**麻雀**的祖先，該集合包含共同祖先卻排除了麻雀（且羽毛演化自蜥蜴與麻雀的共祖後），因此屬於**並系群（Paraphyletic group）**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：族群成長模型、存活曲線與群聚生態交互作用",
+      "highlight_box": {
+        "label": "族群成長核心方程式",
+        "content_md": "1. **J 型指數成長**（資源無限）：$\\frac{dN}{dt} = rN$（$r$ 為內在自然增殖率）。\n2. **S 型邏輯斯成長**（受環境負荷量 $K$ 限制）：\n$$\\frac{dN}{dt} = rN\\left(\\frac{K - N}{K}\\right)$$\n   - 當 $N \\ll K$ 時，接近指數成長；當 $N = K$ 時，$\\frac{dN}{dt} = 0$（達動態平衡）；當 **$N = \\frac{K}{2}$** 時，族群成長速率 $\\frac{dN}{dt}$ 達**最大值**。\n3. **捉放法估計族群個體數**：$N = \\frac{M \\times n}{m}$（$M$ 首次標記數，$n$ 二次捕捉數，$m$ 再捕標記數）。"
+      },
+      "markdown_content": "生態學探討生物與環境、種內與種間的動態平衡：\n\n1. **族群特徵與生活史策略**：\n   - **族群分布型態**：**叢聚分布**（最常見，因資源不均或社群防禦）、**均勻分布**（個體間強烈領域競爭或植物釋放毒物如相剋作用）、**隨機分布**（環境均一且無明顯吸引／排斥）。\n   - **調控因子**：**密度相依因子**（如疾病傳播、食物競爭、捕食壓力，隨族群密度增加而影響加劇，為 S 型成長受限主因）與**密度非相依因子**（如颱風、地震、寒害）。\n   - **存活曲線（Survivorship curves）**與 **$r / K$-選擇策略**反映生物在「繁殖子代數量」與「親代撫育投資」之間的演化權衡。\n2. **群聚中的種間交互作用**：\n   - **競爭（$- / -$）**：依 **Gause 競爭排除原則**，生態棲位完全重疊的兩物種無法長期共存。原本可占據的最大範圍為**基礎生態棲位（Fundamental niche）**，受競爭排除後實際占據的範圍為**實現生態棲位（Realized niche）**。\n   - **捕食（$+ / -$）**：促成防禦演化，如植物次生代謝物、動物保護色、警戒色，以及**貝氏擬態**（無毒者模擬有毒者）與**穆氏擬態**（多種有毒者彼此模擬，共同教育捕食者）。\n   - **關鍵種（Keystone species）**：生物量未必最大，但透過捕食強勢競爭者（如海星捕食貽貝、海獺捕食海膽）維持極高物種多樣性，一旦移除將造成群聚崩潰。\n3. **群聚消長（演替，Succession）**：\n   - **初級消長（Primary succession）**：始於完全無土壤與生物遺留的環境（如新火山島、冰河退縮裸岩），由**地衣與蘚苔**等先驅物種分解岩石累積有機質，歷經數百年逐步發展成穩定的**顛峰群聚（Climax community）**。\n   - **次級消長（Secondary succession）**：發生於原有群聚受干擾但**仍保留土壤與種子庫**的環境（如森林火災後、棄耕農田），演替速度顯著較初級消長快速。",
+      "tables": [
+        {
+          "caption": "三大存活曲線類型與 r-選擇 / K-選擇生活史策略對照表",
+          "headers": [
+            "存活曲線類型",
+            "死亡率與年齡特徵",
+            "代表生物",
+            "常見生活史策略"
+          ],
+          "rows": [
+            [
+              "**I 型（凸型）**",
+              "幼年期死亡率極低，多數個體存活至高齡後急劇死亡",
+              "人類、大象、大型哺乳類",
+              "**$K$-選擇**：壽命長、性成熟晚、胎數少、親代撫育極高"
+            ],
+            [
+              "**II 型（直線型）**",
+              "各年齡層的死亡率大致維持恆定",
+              "多數鳥類、松鼠、部分蜥蜴",
+              "介於 $r$-選擇與 $K$-選擇之間"
+            ],
+            [
+              "**III 型（凹型）**",
+              "幼年期死亡率極高，少數度過幼期者可長期存活",
+              "牡蠣、海龜、多數昆蟲與一年生草本",
+              "**$r$-選擇**：壽命短、早熟、產卵極多、幾乎無親代撫育"
+            ]
+          ]
+        },
+        {
+          "caption": "群聚內主要種間交互作用類型與雙方適應度影響表",
+          "headers": [
+            "交互作用類型",
+            "物種甲影響",
+            "物種乙影響",
+            "生態實例與備註"
+          ],
+          "rows": [
+            [
+              "互利共生（Mutualism）",
+              "$+$",
+              "$+$",
+              "豆科植物與根瘤菌、珊瑚蟲與蟲黃藻、地衣（真菌＋藻類）"
+            ],
+            [
+              "片利共生（Commensalism）",
+              "$+$",
+              "$0$",
+              "附生蘭花著生於喬木枝幹、印魚吸附於鯊魚體表"
+            ],
+            [
+              "競爭（Competition）",
+              "$-$",
+              "$-$",
+              "草履蟲培養競爭（競爭排除原則）、藤壺間潮間帶棲位競爭"
+            ],
+            [
+              "捕食 / 草食（Predation / Herbivory）",
+              "$+$",
+              "$-$",
+              "山貓與雪兔族群週期消長、蚜蟲吸食植物韌皮部汁液"
+            ],
+            [
+              "寄生（Parasitism）",
+              "$+$",
+              "$-$",
+              "菟絲子寄生於蔓澤蘭、瘧原蟲寄生於人體紅血球（通常不立即殺死宿主）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-population-curves",
+          "kind": "svg",
+          "caption": "圖 1-2-4：族群成長曲線（J 型指數 vs. S 型邏輯斯）與三種存活曲線比較圖",
+          "alt_text": "左側坐標圖顯示 J 型指數成長曲線持續陡升，S 型邏輯斯成長曲線趨近環境負荷量 K 且在 K/2 處斜率最大；右側對數坐標圖比較 I 型、II 型、III 型存活曲線",
+          "code": "<svg viewBox=\"0 0 640 270\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"4\" y=\"4\" width=\"632\" height=\"262\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n\n  <!-- Left Graph: J vs S curve -->\n  <text x=\"172\" y=\"26\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0f172a\">族群成長模式（J 型 vs. S 型）</text>\n  <line x1=\"55\" y1=\"45\" x2=\"55\" y2=\"225\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"55\" y1=\"225\" x2=\"300\" y2=\"225\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"24\" y=\"135\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">個體數</text>\n  <text x=\"24\" y=\"150\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">(N)</text>\n  <text x=\"178\" y=\"248\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">時間 (t)</text>\n\n  <!-- Carrying capacity K & K/2 -->\n  <line x1=\"55\" y1=\"85\" x2=\"295\" y2=\"85\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <text x=\"42\" y=\"89\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#dc2626\">K</text>\n  <line x1=\"55\" y1=\"155\" x2=\"165\" y2=\"155\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <text x=\"40\" y=\"159\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#475569\">K/2</text>\n\n  <!-- J-curve -->\n  <path d=\"M 60 218 Q 140 210 185 48\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.6\"/>\n  <text x=\"205\" y=\"62\" font-size=\"12\" font-weight=\"bold\" fill=\"#ea580c\">J 型（指數成長）</text>\n\n  <!-- S-curve -->\n  <path d=\"M 60 218 C 120 218, 142 188, 165 155 C 188 122, 215 90, 292 88\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.8\"/>\n  <circle cx=\"165\" cy=\"155\" r=\"4.5\" fill=\"#1d4ed8\"/>\n  <text x=\"174\" y=\"170\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">斜率最大 (N=K/2)</text>\n  <text x=\"235\" y=\"112\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">S 型（邏輯斯）</text>\n\n  <!-- Divider -->\n  <line x1=\"320\" y1=\"20\" x2=\"320\" y2=\"252\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/>\n\n  <!-- Right Graph: Survivorship curves -->\n  <text x=\"482\" y=\"26\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0f172a\">三大存活曲線（Y 軸為對數刻度）</text>\n  <line x1=\"375\" y1=\"45\" x2=\"375\" y2=\"225\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"375\" y1=\"225\" x2=\"610\" y2=\"225\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"352\" y=\"59\" font-size=\"12\" text-anchor=\"end\" fill=\"#475569\">1000</text>\n  <text x=\"352\" y=\"114\" font-size=\"12\" text-anchor=\"end\" fill=\"#475569\">100</text>\n  <text x=\"352\" y=\"169\" font-size=\"12\" text-anchor=\"end\" fill=\"#475569\">10</text>\n  <text x=\"352\" y=\"221\" font-size=\"12\" text-anchor=\"end\" fill=\"#475569\">1</text>\n  <text x=\"492\" y=\"248\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">相對壽命百分比 (0% → 100%)</text>\n\n  <!-- Type I -->\n  <path d=\"M 375 55 Q 545 58 595 218\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2.6\"/>\n  <text x=\"528\" y=\"78\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">I 型（人類）</text>\n\n  <!-- Type II -->\n  <line x1=\"375\" y1=\"55\" x2=\"595\" y2=\"218\" stroke=\"#d97706\" stroke-width=\"2.4\"/>\n  <text x=\"460\" y=\"110\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">II 型（鳥類）</text>\n\n  <!-- Type III -->\n  <path d=\"M 375 55 Q 398 198 595 218\" fill=\"none\" stroke=\"#9333ea\" stroke-width=\"2.6\"/>\n  <text x=\"460\" y=\"186\" font-size=\"12\" font-weight=\"bold\" fill=\"#7e22ce\">III 型（牡蠣）</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "在邏輯斯成長模型（S 型曲線）中，族群個體數達環境負荷量 $K$ 時，族群成長速率 $\\frac{dN}{dt}$ 最大。",
+          "correction": "常考陷阱！當 $N = K$ 時，成長速率 $\\frac{dN}{dt} = 0$（已停止淨成長）。族群成長速率在拋物線頂點 **$N = \\frac{K}{2}$** 時達到最大值（漁業永續最大捕獲量 MSY 即依據此原理管理）。"
+        },
+        {
+          "myth": "只要發生森林大火把樹木都燒光了，重新長出森林的過程就叫做「初級消長」。",
+          "correction": "錯！火災雖然燒毀地上植被，但原本的**土壤、腐植質、微生物與地下種子庫仍存在**，因此森林火災後的恢復屬於**次級消長**；唯有完全從裸岩、無任何土壤的火山岩開始才稱為初級消長。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：邏輯斯成長速率計算與捉放法應用",
+          "problem_md": "某湖泊魚類族群符合邏輯斯成長模型，其環境負荷量 $K = 2000$ 尾，內在自然增殖率 $r = 0.4\\ \\text{年}^{-1}$。\n(1) 當此族群個體數分別為 $N = 1000$ 尾與 $N = 1500$ 尾時，其瞬間族群成長速率 $\\frac{dN}{dt}$ 各為多少尾／年？\n(2) 若以捉放法進行族群量調查，首次捕獲 $120$ 尾魚做記號後放回；一週後再捕獲 $100$ 尾魚，其中有記號者佔 $8$ 尾，試估計湖中該魚類族群總數。",
+          "hint_md": "直接代入邏輯斯公式 $\\frac{dN}{dt} = rN\\left(\\frac{K-N}{K}\\right)$ 與捉放法比例式 $\\frac{M}{N} = \\frac{m}{n}$。",
+          "solution_md": "1. 代入邏輯斯成長方程式：\n   - 當 $N = 1000$（恰為 $\\frac{K}{2}$）時：\n     $$\\frac{dN}{dt} = 0.4 \\times 1000 \\times \\left(\\frac{2000 - 1000}{2000}\\right) = 400 \\times 0.5 = 200\\ \\text{（尾/年）}$$\n   - 當 $N = 1500$ 時：\n     $$\\frac{dN}{dt} = 0.4 \\times 1500 \\times \\left(\\frac{2000 - 1500}{2000}\\right) = 600 \\times 0.25 = 150\\ \\text{（尾/年）}$$\n   （可見 $N$ 超過 $K/2$ 後，雖然個體數較多，但因環境阻力增強，淨成長速率反而下降。）\n2. 由捉放法公式估計總數：\n   $$N = \\frac{M \\times n}{m} = \\frac{120 \\times 100}{8} = 1500\\ \\text{（尾）}$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "某符合哈溫平衡的昆蟲族群中，體色灰白（隱性性狀 $aa$）的個體佔全族群的 $9\\%$。若此族群維持平衡，則體色正常的個體中，基因型為異型合子（$Aa$）的數量佔**全族群**的百分比為何？",
+      "options": [
+        "(A) $21\\%$",
+        "(B) $91\\%$",
+        "(C) $49\\%$",
+        "(D) $42\\%$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "由隱性表現型比例 $q^2 = 0.09$ 可推得 $q = 0.3$，因此 $p = 1 - 0.3 = 0.7$。異型合子（$Aa$）佔全族群的頻率為 $2pq = 2 \\times 0.7 \\times 0.3 = 0.42 = 42\\%$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "依據 Woese 提出的三域分類系統，下列關於「古菌域（Archaea）」特徵的敘述，何者**正確**？",
+      "options": [
+        "(A) 細胞膜脂質由醚鍵連接分支碳鏈，且轉譯起始胺基酸為甲硫胺酸",
+        "(B) 細胞具有完整的雙層核膜與粒線體等膜狀胞器",
+        "(C) 細胞壁主要由厚層肽聚醣構成，對盤尼西林極為敏感",
+        "(D) 在親緣關係樹上，古菌域與細菌域的親緣關係比與真核生物域更接近"
+      ],
+      "answer": "(A)",
+      "explanation_md": "(C) 古菌細胞壁不含肽聚醣（細菌才含肽聚醣）；(B) 古菌屬於原核生物，無核膜與膜狀胞器；(D) 依據 rRNA 與基因表現分子證據，古菌域與真核生物域擁有較近的共同祖先。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於生態學中「消長（演替）」與「存活曲線」的敘述，下列哪些**正確**？（應選兩項）",
+      "options": [
+        "(A) 火山噴發冷卻後的裸岩表面，由地衣與蘚苔開始進駐的過程屬於初級消長",
+        "(B) 森林火災燒毀林木後，因地表已無植物故重新發展為次生林屬於初級消長",
+        "(C) 採用 $r$-選擇策略的生物（如牡蠣）通常具有 I 型存活曲線與高度親代撫育",
+        "(D) 具有 III 型存活曲線的生物幼年期死亡率極高，往往一次產生大量卵或孢子",
+        "(E) 環境負荷量 $K$ 是一個固定不變的常數，不受氣候或人為開發影響"
+      ],
+      "answer": "(A)、(D)",
+      "explanation_md": "(B) 火災後土壤與地下種子庫仍在，屬於**次級消長**；(C) 牡蠣為 $r$-選擇策略，幼年期死亡率極高，屬於 **III 型存活曲線**；(E) 環境負荷量 $K$ 會隨環境資源與氣候變動而改變。",
+      "answer_type": "multi_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "傳統生物分類常將「鱷魚、蜥蜴、烏龜」歸為爬蟲類，而將親緣上與鱷魚共祖更近的「鳥類」獨立列為鳥綱。以支序分類學（Cladistics）的觀點來看，傳統定義下的「爬蟲類」屬於何種分類群？",
+      "options": [
+        "(A) 單系群（Monophyletic）",
+        "(B) 並系群（Paraphyletic）",
+        "(C) 複系群（Polyphyletic）",
+        "(D) 姊妹群（Sister group）"
+      ],
+      "answer": "(B)",
+      "explanation_md": "傳統爬蟲類包含鱷魚、蜥蜴、烏龜及其共同祖先，但刻意排除了同源自該共同祖先的後代「鳥類」，符合「包含共同祖先但遺漏部分後代」的定義，故屬於**並系群**。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-05",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "某棲地的野兔族群呈現邏輯斯成長，環境負荷量 $K = 800$ 隻，內在增殖率 $r = 0.5\\ \\text{月}^{-1}$。當該族群個體數達到最大成長速率時，當時的族群個體數 $N$ 與最大瞬間成長速率 $\\frac{dN}{dt}$ 分別為何？（請以「$N$ 數值、成長速率數值」格式作答，例如：`100、20`）",
+      "answer": "400、100",
+      "explanation_md": "邏輯斯成長模型 $\\frac{dN}{dt} = rN\\left(\\frac{K - N}{K}\\right)$ 在 $N = \\frac{K}{2}$ 時達最大成長速率。故 $N = \\frac{800}{2} = 400$（隻），代入得最大成長速率為 $\\frac{dN}{dt} = 0.5 \\times 400 \\times \\left(\\frac{800 - 400}{800}\\right) = 200 \\times 0.5 = 100$（隻／月）。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

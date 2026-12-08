@@ -1,0 +1,330 @@
+{
+  "id": "sh-12-phy-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "選修上",
+    "subject": "physics",
+    "subject_name": "物理",
+    "unit_code": "1",
+    "unit_title": "選修物理 III：波動、光及聲音",
+    "section_code": "1-1",
+    "section_title": "波動、都普勒效應、雙狹縫干涉與單狹縫繞射",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "選修物理III",
+      "駐波",
+      "都普勒效應",
+      "雙狹縫干涉",
+      "單狹縫繞射",
+      "108課綱",
+      "分科測驗"
+    ],
+    "estimated_minutes": 60
+  },
+  "concepts": [
+    {
+      "concept_id": "sh-12-phy-01-01-c01",
+      "title": "觀念一：機械波、駐波與聲音的都普勒效應",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "1. **波速基本式**：$v = f\\lambda$；緊繃細繩上的橫波波速 $v = \\sqrt{\\frac{T}{\\mu}}$（$T$ 為張力、$\\mu$ 為線密度）。\n2. **駐波條件**（相鄰兩節點或兩腹點距為 $\\frac{\\lambda}{2}$）：\n   - **兩端固定（弦）／兩端開口（開管）**：$L = n\\frac{\\lambda_n}{2} \\implies f_n = n\\frac{v}{2L}$（$n = 1, 2, 3, \\dots$）。\n   - **一端固定一端自由／一端閉口一端開口（閉管）**：$L = (2m-1)\\frac{\\lambda_m}{4} \\implies f_m = (2m-1)\\frac{v}{4L}$（$m = 1, 2, 3, \\dots$，僅有**奇數倍**泛音）。\n3. **聲音的都普勒效應**：設介質中聲速為 $v$（若有風速 $v_w$ 需先對介質修正），觀察者速率 $v_o$、波源速率 $v_s$：\n   $$f' = \\frac{v \\pm v_o}{v \\mp v_s} f_0$$\n   - **口訣**：**「接近變高、遠離變低；觀（察者）在分子、源（波源）在分母」**。"
+      },
+      "markdown_content": "波動傳遞的是**能量與動量**，而非介質本身。依據振動方向與波前進方向的關係，可分為**橫波**（如繩波、電磁波）與**縱波**（如聲波）；行進波的波速 $v$ 僅由**介質性質**決定，頻率 $f$ 僅由**波源**決定，波長 $\\lambda = \\frac{v}{f}$ 則隨前兩者改變。\n\n### 1. 駐波的形成與空氣柱共鳴\n當兩列振幅、頻率、波速相同但**行進方向相反**的波重疊干涉時，便形成**駐波（Standing Wave）**。駐波沒有能量淨傳遞，介質上存在永遠不動的**節點（Node）**與振幅最大的**腹點（Antinode）**，且相鄰節點與腹點的距離恆為 $\\frac{\\lambda}{4}$。\n- 在管樂器空氣柱共鳴中，**閉口端**空氣分子無法自由縱向振動，必為**位移節點（同時為壓力腹點）**；**開口端**與外界大氣連通，近似為**位移腹點（同時為壓力節點）**。\n- 因此，相同長度 $L$ 的開管與閉管相比，閉管的基音波長為 $4L$，開管為 $2L$，故閉管基音頻率只有開管的一半，且閉管缺少偶數倍頻率（$2f_1, 4f_1, \\dots$）的泛音。\n\n### 2. 都普勒效應（Doppler Effect）的物理機制\n當波源與觀察者之間有**沿著兩者連線方向**的相對運動時，觀察者測得的視頻率 $f'$ 會與波源發出的原頻率 $f_0$ 不同：\n1. **波源移動（速率 $v_s$）**：波源發出波前後仍繼續移動，使前方的波前被擠壓、波長縮短為 $\\lambda_{\\text{前}} = \\frac{v - v_s}{f_0}$；後方波長拉長為 $\\lambda_{\\text{後}} = \\frac{v + v_s}{f_0}$。由於聲速 $v$ 相對介質不變，頻率 $f' = \\frac{v}{\\lambda}$ 因而改變。\n2. **觀察者移動（速率 $v_o$）**：空間中的聲波波長 $\\lambda_0 = \\frac{v}{f_0}$ **維持不變**，但觀察者迎向或遠離波前運動，改變了相對於觀察者的波速（$v' = v \\pm v_o$），故測得頻率 $f' = \\frac{v \\pm v_o}{\\lambda_0} = \\frac{v \\pm v_o}{v} f_0$。\n3. **超越聲速與音爆**：當 $v_s > v$ 時，各時刻發出的球面波前會包絡成一個圓錐面（**馬赫錐**），錐面上的波前建設性疊加形成**衝擊波（Shock Wave）**，聽起來即為「音爆」，馬赫錐半角 $\\theta$ 滿足 $\\sin\\theta = \\frac{v}{v_s}$。",
+      "tables": [
+        {
+          "caption": "弦與空氣柱駐波之基音、泛音與共振頻率比較表",
+          "headers": [
+            "共振系統",
+            "邊界條件",
+            "共鳴波長 $\\lambda_n$",
+            "容許共振頻率 $f_n$",
+            "相鄰共振頻率差 $\\Delta f$"
+          ],
+          "rows": [
+            [
+              "兩端固定弦 / 兩端開管",
+              "兩端皆同（節–節 或 腹–腹）",
+              "$\\lambda_n = \\frac{2L}{n}\\ (n=1,2,3,\\dots)$",
+              "$f_n = n\\frac{v}{2L} = n f_1$（所有正整數倍）",
+              "$\\frac{v}{2L} = f_1$"
+            ],
+            [
+              "一端固定弦 / 一端閉管",
+              "一端節點、一端腹點",
+              "$\\lambda_m = \\frac{4L}{2m-1}\\ (m=1,2,3,\\dots)$",
+              "$f_m = (2m-1)\\frac{v}{4L} = (2m-1)f_1$（僅奇數倍）",
+              "$\\frac{v}{2L} = 2f_1$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-doppler-wavefront",
+          "kind": "svg",
+          "caption": "圖 1-1-1：波源向右移動時的都普勒效應波前圖——前方波前密集（波長變短、頻率變高），後方波前稀疏（波長變長、頻率變低）",
+          "alt_text": "三個不同時刻發出的偏心圓形波前示意圖，波源 S 向右移動，右側觀察者 B 接收較密波前，左側觀察者 A 接收較疏波前",
+          "code": "<svg viewBox=\"0 0 460 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Wavefronts emitted from past positions moving right -->\n  <circle cx=\"200\" cy=\"118\" r=\"90\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"2\"/>\n  <circle cx=\"220\" cy=\"118\" r=\"60\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <circle cx=\"240\" cy=\"118\" r=\"30\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n  <!-- Source S and velocity arrow -->\n  <circle cx=\"260\" cy=\"118\" r=\"5\" fill=\"#dc2626\"/>\n  <text x=\"258\" y=\"107\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">S</text>\n  <line x1=\"190\" y1=\"18\" x2=\"270\" y2=\"18\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <polygon points=\"270,14 280,18 270,22\" fill=\"#dc2626\"/>\n  <text x=\"230\" y=\"13\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">波源移動方向 v<tspan baseline-shift=\"sub\" font-size=\"70%\">s</tspan></text>\n  <!-- Observer A (behind) -->\n  <circle cx=\"55\" cy=\"118\" r=\"6\" fill=\"#15803d\"/>\n  <text x=\"55\" y=\"142\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">觀察者 A</text>\n  <text x=\"55\" y=\"159\" text-anchor=\"middle\" font-size=\"11\" fill=\"#166534\">測得頻率 f' &lt; f₀</text>\n  <!-- Observer B (ahead) -->\n  <circle cx=\"385\" cy=\"118\" r=\"6\" fill=\"#b45309\"/>\n  <text x=\"385\" y=\"142\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">觀察者 B</text>\n  <text x=\"385\" y=\"159\" text-anchor=\"middle\" font-size=\"11\" fill=\"#92400e\">測得頻率 f' &gt; f₀</text>\n  <!-- Wavelength comparison annotations at bottom -->\n  <line x1=\"110\" y1=\"216\" x2=\"160\" y2=\"216\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n  <line x1=\"110\" y1=\"211\" x2=\"110\" y2=\"221\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n  <line x1=\"160\" y1=\"211\" x2=\"160\" y2=\"221\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n  <text x=\"135\" y=\"236\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e40af\">後方波長 λ<tspan baseline-shift=\"sub\" font-size=\"70%\">後</tspan> 拉長</text>\n  <line x1=\"270\" y1=\"216\" x2=\"280\" y2=\"216\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <line x1=\"270\" y1=\"211\" x2=\"270\" y2=\"221\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <line x1=\"280\" y1=\"211\" x2=\"280\" y2=\"221\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"325\" y=\"236\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">前方波長 λ<tspan baseline-shift=\"sub\" font-size=\"70%\">前</tspan> 縮短</text>\n</svg>"
+        },
+        {
+          "visual_id": "vis-wave-concept-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-1-2：波動核心性質與共振、都普勒效應觀念架構",
+          "alt_text": "波動分為行進波與兩列反向波疊加的駐波，當波源或觀察者相對移動時產生都普勒效應",
+          "code": "flowchart TD\n  W[波動 v = fλ] --> T[行進波：傳遞能量]\n  W --> S[駐波：反向波干涉]\n  S --> S1[開管/雙固定弦：全整數倍泛音]\n  S --> S2[閉管/單固定弦：僅奇數倍泛音]\n  T --> D[都普勒效應：相對運動]\n  D --> D1[波源移動：改變波長 λ]\n  D --> D2[觀察者移動：改變相對波速]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「觀察者朝靜止的波源靠近時，聽到的聲波波長會變短。」",
+          "correction": "錯！只有**波源移動**才會擠壓介質中的波前而改變實際波長 $\\lambda$；若波源靜止、只有觀察者移動，空間中的波長 $\\lambda_0 = v/f_0$ **完全不變**，頻率變高是因為觀察者單位時間內「迎面切過」更多波前（相對波速變大）。"
+        },
+        {
+          "myth": "「管中空氣駐波的『位移節點』也是氣壓變化最小的『壓力節點』。」",
+          "correction": "剛好相反！當空氣分子向位移節點兩側擠壓或拉開時，節點處的氣壓變化劇烈，因此**位移節點即為壓力腹點**，而**位移腹點即為壓力節點**（氣壓恆等於外界大氣壓）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "sh-12-phy-01-01-ex01",
+          "title": "範例 1：閉管共鳴與相鄰共鳴頻率差",
+          "problem_md": "某生進行共鳴管實驗，已知當時室溫下聲速為 $340\\text{ m/s}$。他測得一根一端閉口、一端開口的細長圓管，連續兩個共鳴頻率分別為 $425\\text{ Hz}$ 與 $595\\text{ Hz}$（兩頻率之間沒有其他共鳴）。求：\n(1) 此閉管的基音頻率 $f_1$。\n(2) 此閉管的有效長度 $L$（不計管口修正）。",
+          "hint_md": "閉管的共振頻率僅為基音的奇數倍，故任意兩個相鄰共鳴頻率的差值恆等於 $2f_1$。",
+          "solution_md": "1. **求基音頻率 $f_1$**：\n   閉管共振頻率為 $f_m = (2m-1)f_1$，相鄰兩共鳴頻率差為：\n   $$\\Delta f = 595 - 425 = 170\\text{ Hz}$$\n   因閉管相鄰頻率差 $\\Delta f = 2f_1$，故：\n   $$2f_1 = 170 \\implies f_1 = 85\\text{ Hz}$$\n   （驗算：$425 = 5 \\times 85$ 為第 2 泛音，$595 = 7 \\times 85$ 為第 3 泛音，完全符合！）\n2. **求閉管長度 $L$**：\n   閉管基音滿足 $L = \\frac{\\lambda_1}{4} = \\frac{v}{4f_1}$：\n   $$L = \\frac{340}{4 \\times 85} = \\frac{340}{340} = 1.0\\text{ m}$$"
+        },
+        {
+          "example_id": "sh-12-phy-01-01-ex02",
+          "title": "範例 2：警車鳴笛與順風情況的都普勒效應",
+          "problem_md": "無風時空氣中聲速為 $v = 340\\text{ m/s}$。一輛警車以 $20\\text{ m/s}$ 的速率向東行駛，鳴響頻率為 $f_0 = 640\\text{ Hz}$ 的警笛；前方有一名騎士以 $10\\text{ m/s}$ 的速率同向向東騎車。若此時吹起向東的順風，風速為 $10\\text{ m/s}$，求：\n(1) 在無風與順風時，地面靜止空氣作為參考系之等效聲速分別為何？\n(2) 順風時騎士聽到的警笛頻率 $f'$ 為何？",
+          "hint_md": "有風時，聲波相對於風（移動的空氣）以 $340\\text{ m/s}$ 傳播；對地面而言，順風傳播的聲速為 $v + v_w$，再將警車與騎士的對地速度代入公式（注意對空氣而言兩者速度都減去 $v_w$，數學上等價於 $v_{\\text{順}} = v + v_w$ 並維持對地速度差）。",
+          "solution_md": "1. **修正介質速度（風速影響）**：\n   在空氣靜止坐標系（隨風移動）中：\n   - 聲波向東（順風）相對於地面的速率為 $v + v_w = 340 + 10 = 350\\text{ m/s}$。\n   - 若直接切換至空氣參考系：警車速率 $v_s' = 20 - 10 = 10\\text{ m/s}$（向右追趕聲波）；騎士速率 $v_o' = 10 - 10 = 0\\text{ m/s}$（相對空氣靜止），聲速為 $340\\text{ m/s}$。\n   - 等價地，在地面參考系中，將分母與分子的聲速換成順風聲速 $350\\text{ m/s}$，亦即：\n     $$f' = \\frac{(v+v_w) - v_o}{(v+v_w) - v_s} f_0 = \\frac{v - (v_o - v_w)}{v - (v_s - v_w)} f_0$$\n2. **代入數值計算**：\n   警車追趕騎士（波源接近觀察者，分母減），騎士遠離警車（觀察者遠離波源，分子減）：\n   $$f' = \\frac{350 - 10}{350 - 20} \\times 640 = \\frac{340}{330} \\times 640 \\approx 659.4\\text{ Hz}$$\n   （若用空氣參考系計算：$\\frac{340 - 0}{340 - 10}\\times 640 = \\frac{340}{330}\\times 640$，結果完全一致！）"
+        }
+      ]
+    },
+    {
+      "concept_id": "sh-12-phy-01-01-c02",
+      "title": "觀念二：光的干涉（楊氏雙狹縫干涉）",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **雙狹縫光程差**（兩狹縫間距為 $d$，狹縫至屏幕距離為 $L \\gg d$，屏幕上點 $P$ 距中央線 $y$）：\n   $$\\Delta L = |\\overline{S_2 P} - \\overline{S_1 P}| = d\\sin\\theta \\approx d\\tan\\theta = \\frac{dy}{L}$$\n2. **亮紋（建設性干涉）條件**：\n   $$\\Delta L = m\\lambda \\implies y_m = m\\frac{L\\lambda}{d}\\quad (m = 0, 1, 2, \\dots,\\ \\text{其中 } m=0 \\text{ 為中央亮紋})$$\n3. **暗紋（破壞性干涉）條件**：\n   $$\\Delta L = \\left(m - \\frac{1}{2}\\right)\\lambda \\implies y_m' = \\left(m - \\frac{1}{2}\\right)\\frac{L\\lambda}{d}\\quad (m = 1, 2, 3, \\dots,\\ \\text{代表第 } m \\text{ 暗紋})$$\n4. **相鄰亮紋（或相鄰暗紋）間距**：\n   $$\\Delta y = \\frac{L\\lambda}{d}$$"
+      },
+      "markdown_content": "1801 年湯瑪士・楊氏（Thomas Young）透過單色光通過單狹縫形成**同調光源**（頻率相同、相位差固定），再照射兩條極近的平行狹縫 $S_1, S_2$，在遠處屏幕上觀察到明暗相間、等寬等距的干涉條紋，一舉證實了光的波動說。\n\n### 1. 小角度近似與條紋位置\n由於狹縫間距 $d$（約數 tenths of mm）遠小於屏幕距離 $L$（約數 m），來自 $S_1$ 與 $S_2$ 的兩條光線可視為**平行（$S_1 P // S_2 P$）**，作垂直線後可得幾何光程差 $\\Delta L = d\\sin\\theta$。當傾角 $\\theta$ 很小時，$\\sin\\theta \\approx \\tan\\theta = \\frac{y}{L}$，便得出各級亮暗紋坐標 $y$。\n\n### 2. 干涉條紋的四大特性與變因分析\n- **中央必為亮紋**：在中央軸線上，$\\overline{S_1 O} = \\overline{S_2 O}$，光程差為 $0$，所有波長的光皆在此發生建設性干涉。\n- **等距且等亮（理想細縫）**：任兩相鄰亮紋或暗紋間距均為 $\\Delta y = \\frac{L\\lambda}{d}$，與級數 $m$ 無關。\n- **浸入透明介質中**：若整個雙狹縫裝置浸入折射率為 $n$ 的液體（如水 $n=\\frac{4}{3}$），光頻率 $f$ 不變，光速變為 $v = \\frac{c}{n}$，波長縮短為 $\\lambda_n = \\frac{\\lambda_0}{n}$，因此條紋間距縮小為 $\\Delta y' = \\frac{\\Delta y}{n}$。\n- **白光干涉現象**：白光由紅到紫各種色光組成。中央 $m=0$ 處各色光皆為亮紋，疊加成**白色中央亮紋**；往兩側看，因為 $\\lambda_{\\text{紅}} > \\lambda_{\\text{紫}}$，紫光條紋間距較窄、紅光較寬，第一亮紋呈**「內紫（靠近中央）外紅（遠離中央）」**的彩色光帶，更外側則因重疊混雜而逐漸呈白色。",
+      "tables": [
+        {
+          "caption": "楊氏雙狹縫實驗條件改變對干涉條紋間距 Δy 的影響",
+          "headers": [
+            "實驗變因調整",
+            "物理公式依據",
+            "條紋間距 Δy 變化",
+            "條紋位置移動或現象"
+          ],
+          "rows": [
+            [
+              "換成波長較長的光（如藍光改紅光）",
+              "$\\Delta y = \\frac{L\\lambda}{d}$",
+              "變寬",
+              "條紋向外擴散"
+            ],
+            [
+              "縮小雙狹縫間距 $d$",
+              "$\\Delta y \\propto \\frac{1}{d}$",
+              "變寬",
+              "條紋更疏鬆"
+            ],
+            [
+              "裝置整體浸入折射率 $n$ 的水中",
+              "$\\lambda_n = \\frac{\\lambda}{n}$",
+              "變窄為 $\\frac{1}{n}$ 倍",
+              "條紋向中央靠攏"
+            ],
+            [
+              "其中一狹縫前放置薄玻璃片（厚度 $t$、折射率 $n$）",
+              "增加光程差 $(n-1)t$",
+              "間距 $\\Delta y$ 不變",
+              "整個干涉圖樣向放置玻璃片的那一側平移"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-double-slit",
+          "kind": "svg",
+          "caption": "圖 1-1-3：楊氏雙狹縫干涉幾何光程差圖（當 L >> d 時，ΔL ≈ d sinθ ≈ dy/L）",
+          "alt_text": "左側有間隔 d 的雙狹縫 S₁ 與 S₂，光線射向距離 L 的右側屏幕交於 P 點，以垂線標出光程差 ΔL = d sinθ",
+          "code": "<svg viewBox=\"0 0 480 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Slit barrier at x=90 -->\n  <rect x=\"86\" y=\"25\" width=\"8\" height=\"47\" fill=\"#334155\"/>\n  <rect x=\"86\" y=\"88\" width=\"8\" height=\"64\" fill=\"#334155\"/>\n  <rect x=\"86\" y=\"168\" width=\"8\" height=\"47\" fill=\"#334155\"/>\n  <!-- Screen at x=380 -->\n  <line x1=\"380\" y1=\"20\" x2=\"380\" y2=\"218\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n  <!-- Central axis -->\n  <line x1=\"90\" y1=\"120\" x2=\"380\" y2=\"120\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <!-- Rays from S1(90,80) and S2(90,160) to P(380,50) -->\n  <line x1=\"90\" y1=\"80\" x2=\"380\" y2=\"50\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <line x1=\"90\" y1=\"160\" x2=\"380\" y2=\"50\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <!-- Center line M to P for angle theta -->\n  <line x1=\"90\" y1=\"120\" x2=\"380\" y2=\"50\" stroke=\"#64748b\" stroke-width=\"1.3\" stroke-dasharray=\"3,3\"/>\n  <!-- Perpendicular from S1(90,80) to ray S2P at Q(116.5, 149.9) -->\n  <line x1=\"90\" y1=\"80\" x2=\"116.5\" y2=\"149.9\" stroke=\"#0284c7\" stroke-width=\"1.6\" stroke-dasharray=\"4,2\"/>\n  <!-- Highlighted path difference S2 to Q -->\n  <line x1=\"90\" y1=\"160\" x2=\"116.5\" y2=\"149.9\" stroke=\"#dc2626\" stroke-width=\"3.5\"/>\n  <circle cx=\"380\" cy=\"50\" r=\"4\" fill=\"#dc2626\"/>\n  <circle cx=\"380\" cy=\"120\" r=\"3.5\" fill=\"#1e293b\"/>\n  <!-- Slit labels and d bracket -->\n  <text x=\"74\" y=\"84\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">S₁</text>\n  <text x=\"74\" y=\"164\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">S₂</text>\n  <line x1=\"48\" y1=\"80\" x2=\"48\" y2=\"160\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <line x1=\"43\" y1=\"80\" x2=\"53\" y2=\"80\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <line x1=\"43\" y1=\"160\" x2=\"53\" y2=\"160\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <text x=\"36\" y=\"124\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#475569\">d</text>\n  <!-- Angle theta arc at M(90,120) -->\n  <path d=\"M 155 120 A 65 65 0 0 0 153 105\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <text x=\"166\" y=\"114\" font-size=\"12\" font-weight=\"bold\" fill=\"#475569\">θ</text>\n  <!-- Path difference label -->\n  <text x=\"122\" y=\"180\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">ΔL = d sinθ</text>\n  <!-- Screen labels -->\n  <text x=\"392\" y=\"54\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">P (第 m 亮/暗紋)</text>\n  <text x=\"392\" y=\"124\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">O (中央亮紋)</text>\n  <line x1=\"395\" y1=\"58\" x2=\"395\" y2=\"114\" stroke=\"#0f766e\" stroke-width=\"1.5\"/>\n  <text x=\"406\" y=\"90\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f766e\">y</text>\n  <!-- L dimension at bottom -->\n  <line x1=\"90\" y1=\"224\" x2=\"380\" y2=\"224\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"90\" y1=\"219\" x2=\"90\" y2=\"229\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"380\" y1=\"219\" x2=\"380\" y2=\"229\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <text x=\"235\" y=\"240\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">L（狹縫至屏幕距離，L ≫ d）</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「第 1 暗紋的光程差是 $\\frac{3}{2}\\lambda$，或誤記第 $m$ 暗紋是 $(m + \\frac{1}{2})\\lambda$。」",
+          "correction": "錯！若由中央亮紋往外數：第 1 暗紋光程差為 $\\frac{1}{2}\\lambda$、第 2 暗紋為 $\\frac{3}{2}\\lambda$、第 $m$ 暗紋為 $(m - \\frac{1}{2})\\lambda$（$m = 1, 2, \\dots$）。寫作 $(n + \\frac{1}{2})\\lambda$ 時必須特別注意此時 $n$ 是從 $0$ 開始起算！"
+        },
+        {
+          "myth": "「擋住雙狹縫中的其中一條狹縫後，屏幕上干涉條紋只會變暗一半，條紋間距不變。」",
+          "correction": "大錯特錯！擋住一條狹縫後就只剩下**單狹縫繞射**，雙狹縫干涉條紋會**完全消失**，屏幕上只會看見中央最寬、最亮的單狹縫繞射條紋（若原本狹縫寬度極小，中央亮帶甚至會非常寬闊）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "sh-12-phy-01-01-ex03",
+          "title": "範例 3：雙狹縫波長測量與混合色光重合位置",
+          "problem_md": "在楊氏雙狹縫實驗中，兩狹縫間距 $d = 0.25\\text{ mm}$，屏幕距狹縫 $L = 2.0\\text{ m}$。若同時以波長 $\\lambda_1 = 600\\text{ nm}$ 的紅光與 $\\lambda_2 = 450\\text{ nm}$ 的藍光垂直照射雙狹縫，求：\n(1) 紅光的相鄰兩亮紋間距 $\\Delta y_1$。\n(2) 屏幕上除中央亮紋外，紅光與藍光**亮紋首次重合**的位置距離中央亮紋多遠？",
+          "hint_md": "先算各自的相鄰亮紋間距，亮紋重合條件為 $m_1 \\lambda_1 = m_2 \\lambda_2$（即兩者的亮紋級數與波長乘積相等）。",
+          "solution_md": "1. **求紅光條紋間距 $\\Delta y_1$**：\n   注意單位換算：$d = 0.25\\text{ mm} = 2.5 \\times 10^{-4}\\text{ m}$，$\\lambda_1 = 600\\text{ nm} = 6.0 \\times 10^{-7}\\text{ m}$：\n   $$\\Delta y_1 = \\frac{L\\lambda_1}{d} = \\frac{2.0 \\times 6.0 \\times 10^{-7}}{2.5 \\times 10^{-4}} = 4.8 \\times 10^{-3}\\text{ m} = 4.8\\text{ mm}$$\n2. **求兩色光亮紋首次重合處**：\n   設紅光第 $m_1$ 亮紋與藍光第 $m_2$ 亮紋重合（$m_1, m_2$ 為正整數）：\n   $$y = m_1 \\frac{L\\lambda_1}{d} = m_2 \\frac{L\\lambda_2}{d} \\implies m_1 \\lambda_1 = m_2 \\lambda_2$$\n   $$600 m_1 = 450 m_2 \\implies \\frac{m_1}{m_2} = \\frac{450}{600} = \\frac{3}{4}$$\n   取最小正整數解 $m_1 = 3$、$m_2 = 4$（紅光第 3 亮紋與藍光第 4 亮紋重合）。\n   該處距中央亮紋距離為：\n   $$y = 3 \\Delta y_1 = 3 \\times 4.8\\text{ mm} = 14.4\\text{ mm}$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "sh-12-phy-01-01-c03",
+      "title": "觀念三：光的繞射（單狹縫繞射）與雙狹縫對照",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "設單狹縫寬度為 $a$，狹縫至屏幕距離為 $L \\gg a$：\n1. **單狹縫繞射暗紋條件**（注意！與雙狹縫**亮紋**公式形式相同，切勿背反）：\n   $$a\\sin\\theta = n\\lambda \\implies y_n = n\\frac{L\\lambda}{a}\\quad (n = 1, 2, 3, \\dots)$$\n2. **中央亮帶寬度**（兩側第 1 暗紋之間的距離）：\n   $$W_{\\text{中央}} = 2 y_1 = \\frac{2L\\lambda}{a}$$\n3. **兩側次級亮紋寬度**（除中央亮帶外，其餘相鄰暗紋間距）：\n   $$\\Delta y = \\frac{L\\lambda}{a} = \\frac{1}{2} W_{\\text{中央}}$$"
+      },
+      "markdown_content": "當光通過寬度 $a$ 與波長 $\\lambda$ 相比不會大太多的單一狹縫時，會偏離直線傳播而向幾何陰影區擴散，並在屏幕上形成明暗相間的條紋，此現象稱為**單狹縫繞射（Single-Slit Diffraction）**。\n\n### 1. 半波帶法推導暗紋位置\n根據海更士原理，單狹縫內部無數個點可視為一連串相鄰的次波源：\n- **第 1 暗紋（$a\\sin\\theta = \\lambda$）**：想像把寬度 $a$ 的狹縫平分為上下兩個寬度 $\\frac{a}{2}$ 的區域。上下兩區域對應位置的點，其光程差剛好是 $\\frac{a}{2}\\sin\\theta = \\frac{\\lambda}{2}$，一對對兩兩相消，總合為零而形成完全暗紋！\n- **第 $n$ 暗紋（$a\\sin\\theta = n\\lambda$）**：將狹縫分成 $2n$ 等分，每相鄰兩等分兩兩完全抵銷，形成第 $n$ 暗紋。\n- **次級亮紋（約 $a\\sin\\theta \\approx (n+\\frac{1}{2})\\lambda$）**：當狹縫分成 $3$ 等分時，其中兩等分相消，僅剩 $\\frac{1}{3}$ 的波幅貢獻亮度，因此第 1 亮紋的強度遠低於中央亮帶（僅約中央亮度的 $4.5\\%$！）。\n\n### 2. 現實中有限寬度的雙狹縫圖樣\n在真實實驗室中，雙狹縫的每一個狹縫都有有限寬度 $a$（且 $d > a$），因此屏幕上會同時出現「雙狹縫等距干涉亮紋」受到「單狹縫繞射包絡線」的調變（強度包絡）。當雙狹縫第 $m$ 亮紋恰好落在單狹縫第 $n$ 暗紋位置（即 $\\frac{m}{n} = \\frac{d}{a}$）時，該級干涉亮紋就會**缺級（消失不見）**！",
+      "tables": [
+        {
+          "caption": "楊氏雙狹縫干涉 vs. 單狹縫繞射完整比較表",
+          "headers": [
+            "比較項目",
+            "楊氏雙狹縫干涉（縫距 $d$）",
+            "單狹縫繞射（縫寬 $a$）"
+          ],
+          "rows": [
+            [
+              "物理機制",
+              "兩束同調光波互相疊加",
+              "單一狹縫內無數次波源互相疊加"
+            ],
+            [
+              "亮紋條件",
+              "$d\\sin\\theta = m\\lambda\\ (m=0,1,2,\\dots)$",
+              "中央：$m=0$；次級亮紋約 $(n+\\frac{1}{2})\\lambda$（$n=1,2,\\dots$）"
+            ],
+            [
+              "暗紋條件",
+              "$d\\sin\\theta = (m-\\frac{1}{2})\\lambda\\ (m=1,2,\\dots)$",
+              "$a\\sin\\theta = n\\lambda\\ (n=1,2,3,\\dots)$"
+            ],
+            [
+              "中央亮紋寬度",
+              "$\\Delta y = \\frac{L\\lambda}{d}$（與其他亮紋**等寬**）",
+              "$W = \\frac{2L\\lambda}{a}$（為其他亮紋寬度的 **2 倍**）"
+            ],
+            [
+              "亮度分布",
+              "理想細縫下各級亮紋幾乎**等亮**",
+              "中央亮帶極亮，兩側次級亮紋強度急遽衰減"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-single-vs-double-intensity",
+          "kind": "svg",
+          "caption": "圖 1-1-4：雙狹縫干涉強度分布（上：等寬等亮）與單狹縫繞射強度分布（下：中央亮帶寬度為兩倍且亮度集中）",
+          "alt_text": "上方為週期性等高的雙狹縫 cos² 強度曲線；下方為中央高聳兩側迅速衰減的單狹縫 sinc² 強度曲線",
+          "code": "<svg viewBox=\"0 0 480 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Top panel: Double-slit -->\n  <text x=\"25\" y=\"22\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\">雙狹縫干涉強度 I(y)：各亮紋等寬等亮（Δy = Lλ/d）</text>\n  <line x1=\"50\" y1=\"105\" x2=\"430\" y2=\"105\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  <line x1=\"240\" y1=\"42\" x2=\"240\" y2=\"110\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <polyline points=\"60,57.0 63,59.1 66,64.9 69,73.6 72,83.5 75,93.0 78,100.4 81,104.5 84,104.5 87,100.4 90,93.0 93,83.5 96,73.6 99,64.9 102,59.1 105,57.0 108,59.1 111,64.9 114,73.6 117,83.5 120,93.0 123,100.4 126,104.5 129,104.5 132,100.4 135,93.0 138,83.5 141,73.6 144,64.9 147,59.1 150,57.0 153,59.1 156,64.9 159,73.6 162,83.5 165,93.0 168,100.4 171,104.5 174,104.5 177,100.4 180,93.0 183,83.5 186,73.6 189,64.9 192,59.1 195,57.0 198,59.1 201,64.9 204,73.6 207,83.5 210,93.0 213,100.4 216,104.5 219,104.5 222,100.4 225,93.0 228,83.5 231,73.6 234,64.9 237,59.1 240,57.0 243,59.1 246,64.9 249,73.6 252,83.5 255,93.0 258,100.4 261,104.5 264,104.5 267,100.4 270,93.0 273,83.5 276,73.6 279,64.9 282,59.1 285,57.0 288,59.1 291,64.9 294,73.6 297,83.5 300,93.0 303,100.4 306,104.5 309,104.5 312,100.4 315,93.0 318,83.5 321,73.6 324,64.9 327,59.1 330,57.0 333,59.1 336,64.9 339,73.6 342,83.5 345,93.0 348,100.4 351,104.5 354,104.5 357,100.4 360,93.0 363,83.5 366,73.6 369,64.9 372,59.1 375,57.0 378,59.1 381,64.9 384,73.6 387,83.5 390,93.0 393,100.4 396,104.5 399,104.5 402,100.4 405,93.0 408,83.5 411,73.6 414,64.9 417,59.1 420,57.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <line x1=\"240\" y1=\"46\" x2=\"285\" y2=\"46\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n  <line x1=\"240\" y1=\"42\" x2=\"240\" y2=\"50\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <line x1=\"285\" y1=\"42\" x2=\"285\" y2=\"50\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"262\" y=\"39\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Δy</text>\n  <!-- Bottom panel: Single-slit -->\n  <text x=\"25\" y=\"142\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f766e\">單狹縫繞射強度 I(y)：中央亮帶寬 2Lλ/a，兩側強度迅速下降</text>\n  <line x1=\"50\" y1=\"212\" x2=\"430\" y2=\"212\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  <line x1=\"240\" y1=\"150\" x2=\"240\" y2=\"216\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <polyline points=\"60,212.0 63,212.0 66,211.9 69,211.9 72,211.8 75,211.7 78,211.6 81,211.6 84,211.5 87,211.6 90,211.6 93,211.7 96,211.8 99,211.9 102,212.0 105,212.0 108,212.0 111,211.9 114,211.8 117,211.6 120,211.4 123,211.3 126,211.2 129,211.1 132,211.1 135,211.2 138,211.4 141,211.6 144,211.8 147,211.9 150,212.0 153,211.9 156,211.7 159,211.4 162,211.0 165,210.5 168,210.1 171,209.7 174,209.5 177,209.5 180,209.7 183,210.1 186,210.7 189,211.3 192,211.8 195,212.0 198,211.7 201,210.8 204,209.0 207,206.4 210,202.8 213,198.3 216,193.0 219,187.2 222,181.1 225,175.1 228,169.5 231,164.7 234,161.1 237,158.8 240,158.0 243,158.8 246,161.1 249,164.7 252,169.5 255,175.1 258,181.1 261,187.2 264,193.0 267,198.3 270,202.8 273,206.4 276,209.0 279,210.8 282,211.7 285,212.0 288,211.8 291,211.3 294,210.7 297,210.1 300,209.7 303,209.5 306,209.5 309,209.7 312,210.1 315,210.5 318,211.0 321,211.4 324,211.7 327,211.9 330,212.0 333,211.9 336,211.8 339,211.6 342,211.4 345,211.2 348,211.1 351,211.1 354,211.2 357,211.3 360,211.4 363,211.6 366,211.8 369,211.9 372,212.0 375,212.0 378,212.0 381,211.9 384,211.8 387,211.7 390,211.6 393,211.6 396,211.5 399,211.6 402,211.6 405,211.7 408,211.8 411,211.9 414,211.9 417,212.0 420,212.0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.4\"/>\n  <line x1=\"195\" y1=\"224\" x2=\"285\" y2=\"224\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n  <line x1=\"195\" y1=\"219\" x2=\"195\" y2=\"229\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <line x1=\"285\" y1=\"219\" x2=\"285\" y2=\"229\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"240\" y=\"240\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">中央亮帶寬度 = 2Lλ/a</text>\n</svg>"
+        },
+        {
+          "visual_id": "vis-light-wave-history",
+          "kind": "timeline",
+          "caption": "光的波動本質探索歷程：從微粒說之爭到繞射與干涉的確立",
+          "events": [
+            {
+              "date": "1678 年",
+              "title": "海更士提出波前原理",
+              "description": "《光論》提出波前上每一點皆可視為新的次波源（海更士原理），成功解釋折射定律，但當時仍不敵牛頓微粒說的權威。"
+            },
+            {
+              "date": "1801 年",
+              "title": "湯瑪士・楊氏雙狹縫干涉實驗",
+              "description": "利用太陽光通過針孔與雙狹縫觀察到等距明暗條紋，並首次測得可見光波長約為數百奈米。"
+            },
+            {
+              "date": "1818 年",
+              "title": "菲涅耳繞射理論與泊松亮斑",
+              "description": "菲涅耳以數學定量解釋繞射現象，亞拉戈實驗更證實圓盤陰影正中央存在亮點（泊松亮斑），正式確立光的波動說。"
+            }
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「單狹縫愈窄，中央亮帶就會愈窄，光點愈集中。」",
+          "correction": "剛好相反！由公式 $W = \\frac{2L\\lambda}{a}$ 可知，**狹縫寬度 $a$ 愈窄，繞射現象愈顯著，中央亮帶反而愈寬**！只有當 $a \\gg \\lambda$ 時，繞射才可忽略而呈現幾何光學的直進陰影。"
+        },
+        {
+          "myth": "「看到 $d\\sin\\theta = m\\lambda$ 就反射性認為 $a\\sin\\theta = n\\lambda$ 也是亮紋條件。」",
+          "correction": "千萬小心！在雙狹縫中，$d\\sin\\theta = m\\lambda$（$m=0,1,2,\\dots$）是**亮紋**；在單狹縫中，$a\\sin\\theta = n\\lambda$（$n=1,2,3,\\dots$）是**暗紋**（$n=0$ 才是中央亮紋中心）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "sh-12-phy-01-01-ex04",
+          "title": "範例 4：單狹縫中央亮帶寬度與光波長估算",
+          "problem_md": "某生以波長 $\\lambda = 630\\text{ nm}$ 的氦氖雷射垂直照射寬度 $a = 0.15\\text{ mm}$ 的單狹縫，並將屏幕置於狹縫後方 $L = 2.5\\text{ m}$ 處。求：\n(1) 屏幕上中央亮帶的寬度 $W$。\n(2) 中央亮紋中心至第 3 暗紋的距離 $y_3$。",
+          "hint_md": "單狹縫暗紋位置為 $y_n = n\\frac{L\\lambda}{a}$，中央亮帶寬度為兩側第 1 暗紋之距離 $2y_1$。",
+          "solution_md": "1. **計算 $\\frac{L\\lambda}{a}$ 與中央亮帶寬度 $W$**：\n   單位換算：$a = 0.15\\text{ mm} = 1.5 \\times 10^{-4}\\text{ m}$，$\\lambda = 6.3 \\times 10^{-7}\\text{ m}$。\n   $$y_1 = \\frac{L\\lambda}{a} = \\frac{2.5 \\times 6.3 \\times 10^{-7}}{1.5 \\times 10^{-4}} = 1.05 \\times 10^{-2}\\text{ m} = 1.05\\text{ cm}$$\n   中央亮帶寬度為：\n   $$W = 2y_1 = 2 \\times 1.05\\text{ cm} = 2.10\\text{ cm}$$\n2. **求第 3 暗紋位置 $y_3$**：\n   $$y_3 = 3 y_1 = 3 \\times 1.05\\text{ cm} = 3.15\\text{ cm}$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "sh-12-phy-01-01-q01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "一救護車靜止時警笛頻率為 $680\\text{ Hz}$，當時空氣中聲速為 $340\\text{ m/s}$。若救護車以 $34\\text{ m/s}$ 的等速度駛向一位靜止站在路邊的行人，則行人聽到的警笛頻率為何？",
+      "options": [
+        "(A) $612\\text{ Hz}$",
+        "(B) $618\\text{ Hz}$",
+        "(C) $756\\text{ Hz}$",
+        "(D) $748\\text{ Hz}$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "波源接近靜止觀察者（$v_o = 0$，分母取減號）：\n$$f' = \\frac{v}{v - v_s} f_0 = \\frac{340}{340 - 34} \\times 680 = \\frac{340}{306} \\times 680 = \\frac{10}{9} \\times 680 \\approx 755.6\\text{ Hz} \\approx 756\\text{ Hz}$$",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "sh-12-phy-01-01-q02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "在楊氏雙狹縫干涉實驗中，若單色光在空氣中的波長為 $600\\text{ nm}$，測得屏幕上相鄰兩亮紋的間距為 $3.6\\text{ mm}$。今將整套實驗裝置完全浸入折射率 $n = 1.5$ 的透明液體中，其餘條件均不變，則液體中相鄰兩亮紋的間距變為多少 $\\text{mm}$？",
+      "answer": "2.4 mm",
+      "explanation_md": "在折射率 $n = 1.5$ 的介質中，光的波長縮短為 $\\lambda' = \\frac{\\lambda}{n}$，由 $\\Delta y = \\frac{L\\lambda}{d}$ 可知條紋間距亦縮小為 $\\Delta y' = \\frac{\\Delta y}{n} = \\frac{3.6}{1.5} = 2.4\\text{ mm}$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "sh-12-phy-01-01-q03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "以波長為 $\\lambda$ 的單色光進行單狹縫繞射實驗（縫寬為 $a$），測得中央亮帶的總寬度為 $W$。若改用相同的單色光照射縫距為 $d = 2a$ 的雙狹縫（假設屏幕距離 $L$ 不變），則雙狹縫干涉中相鄰兩亮紋的間距為何？",
+      "options": [
+        "(A) $2W$",
+        "(B) $\\frac{W}{2}$",
+        "(C) $W$",
+        "(D) $\\frac{W}{4}$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "單狹縫中央亮帶寬度為 $W = \\frac{2L\\lambda}{a}$，故 $\\frac{L\\lambda}{a} = \\frac{W}{2}$。雙狹縫相鄰亮紋間距為 $\\Delta y = \\frac{L\\lambda}{d} = \\frac{L\\lambda}{2a} = \\frac{1}{2}\\left(\\frac{W}{2}\\right) = \\frac{W}{4}$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "sh-12-phy-01-01-q04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "在標準雙狹縫干涉實驗中，兩狹縫間距 $d = 0.40\\text{ mm}$，每一狹縫本身的寬度 $a = 0.08\\text{ mm}$，屏幕距狹縫 $L = 2.0\\text{ m}$，入射光波長 $\\lambda = 500\\text{ nm}$。考慮單狹縫繞射包絡線對雙狹縫干涉的影響，請問：\n(1) 雙狹縫第 1 亮紋距中央多遠？\n(2) 在中央繞射亮帶內（即兩側單狹縫第 1 暗紋之間，不含第 1 暗紋位置），總共可以看見幾條清晰的雙狹縫干涉亮紋？",
+      "answer": "(1) 2.5 mm；(2) 9 條",
+      "explanation_md": "1. **雙狹縫第 1 亮紋位置**：\n   $$\\Delta y = \\frac{L\\lambda}{d} = \\frac{2.0 \\times 5.0 \\times 10^{-7}}{4.0 \\times 10^{-4}} = 2.5 \\times 10^{-3}\\text{ m} = 2.5\\text{ mm}$$\n2. **單狹縫第 1 暗紋位置**：\n   $$y_{\\text{單},1} = \\frac{L\\lambda}{a} = \\frac{2.0 \\times 5.0 \\times 10^{-7}}{8.0 \\times 10^{-5}} = 1.25 \\times 10^{-2}\\text{ m} = 12.5\\text{ mm}$$\n   由於 $\\frac{y_{\\text{單},1}}{\\Delta y} = \\frac{d}{a} = \\frac{0.40}{0.08} = 5$，表示雙狹縫第 $5$ 亮紋剛好落在單狹縫第 $1$ 暗紋處而缺級消失！\n   因此在中央亮帶內（$-5 < m < 5$），可見的干涉亮紋級數為 $m = 0, \\pm 1, \\pm 2, \\pm 3, \\pm 4$，共 $1 + 2 \\times 4 = 9$ 條亮紋。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

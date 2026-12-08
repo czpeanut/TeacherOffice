@@ -1,0 +1,327 @@
+{
+  "id": "sh-10-eng-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "上",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第一冊：五大基本句型、時態與分詞構句",
+    "section_code": "1-2",
+    "section_title": "分詞構句的簡化與還原規則",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "分詞構句",
+      "完成式分詞構句",
+      "獨立分詞構句",
+      "懸垂分詞",
+      "with附帶狀況",
+      "108課綱",
+      "學測核心"
+    ],
+    "estimated_minutes": 50
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：分詞構句的簡化三步驟與主動／被動／完成式判斷",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "**簡化黃金口訣：「去連、刪同主、改分詞」**（前提：**前後子句主詞必須一致**）\n1. **主動、同時發生** → **`V-ing`**\n2. **被動、同時發生** → `(being) + p.p.` → 直接留 **`p.p.`**\n3. **否定形式** → 在分詞**正前方**加 **`not`** 或 **`never`**（`Not V-ing` / `Not p.p.`）\n4. **動作先於主句發生（強調先後）** → 主動 **`Having + p.p.`** ／ 被動 **`(Having been) + p.p.`**"
+      },
+      "markdown_content": "**分詞構句（Participle Clause / Participle Construction）** 是將原本完整的「副詞子句」（表時間、原因、條件、讓步）或「對等子句」精簡為分詞片語的高級句型，在高中英文閱讀測驗與學測翻譯作文中出現頻率極高。\n\n### 一、標準簡化三步驟（前後主詞相同時）\n以例句 *Because **she** felt tired, **she** went to bed early.* 為例：\n1. **Step 1【去連】**：刪除從屬連接詞 `Because`（若想保留明確語意，如 `when`、`while`、`if`、`although`、`once`，也可選擇保留連接詞）。\n2. **Step 2【刪同主】**：刪除副詞子句的主詞 `she`。（注意：若副詞子句主詞是**名詞**如 `Amy`，而主要子句主詞是代名詞 `she`，必須把 `Amy` 搬到主要子句，避免語意指代不清！）\n3. **Step 3【改分詞】**：判斷「保留下來的主要子句主詞」與「原動詞」的關係：\n   - **主動關係**：動詞改為現在分詞 `V-ing` → ***Feeling** tired, she went to bed early.*\n   - **被動關係**：原為 `be + p.p.`，變成 `being + p.p.` 後，`being` 通常省略，直接保留 **`p.p.`**。\n     - 例：*When the house is seen from the hill, it looks like a castle.* → ***Seen** from the hill, the house looks like a castle.*\n\n### 二、進階型態：否定式與完成式分詞構句\n1. **否定分詞構句**：直接把副詞子句的 `don't / didn't / doesn't / not` 統一換成 **`not`**（或 `never`），並置於分詞**最前面**。\n   - 例：*Since he **didn't know** the answer, he kept silent.* → ***Not knowing** the answer, he kept silent.*\n2. **完成式分詞構句（強調動作「先發生」）**：當副詞子句的動作明顯發生在主要子句動作**之前**（例如有 `after` 或完成式），必須使用完成式分詞來標示時間差：\n   - **主動先發生**：**`Having + p.p.`**\n     - 例：*After she **had finished** her homework, she watched TV.* → ***Having finished** her homework, she watched TV.*\n   - **被動先發生**：**`Having been + p.p.`**（實務上也常進一步省略 `Having been`，僅留 `p.p.`，但若考題強調時間先後且選項同時出現時，須留意時序語意）。\n     - 例：***Having been warned** several times, the boy still made the same mistake.*\n\n### 三、表「連續動作或附帶結果」的句尾分詞構句\n由 `and` 連接的對等子句，若前後主詞相同，常簡化為放在句尾的 `, V-ing`：\n- 例：*The speaker smiled **and** waved to the audience.* → *The speaker smiled, **waving** to the audience.*（伴隨動作）\n- 例：*A typhoon hit the island, **causing** severe floods.*（= *..., and it caused severe floods.* 表自然產生的結果）",
+      "tables": [
+        {
+          "caption": "分詞構句「語態 × 時序 × 否定」四大類型公式總整理",
+          "headers": [
+            "時序關係",
+            "語態",
+            "肯定分詞構句",
+            "否定分詞構句",
+            "例句"
+          ],
+          "rows": [
+            [
+              "與主句同時（或緊接）",
+              "主動",
+              "V-ing",
+              "Not + V-ing",
+              "Hearing the good news, they cheered loudly."
+            ],
+            [
+              "與主句同時（或狀態）",
+              "被動",
+              "(Being) + p.p.",
+              "Not + (being) + p.p.",
+              "Written in a hurry, the essay had many typos."
+            ],
+            [
+              "先於主句發生",
+              "主動",
+              "Having + p.p.",
+              "Not having + p.p.",
+              "Not having slept well, Leo felt dizzy in class."
+            ],
+            [
+              "先於主句發生",
+              "被動",
+              "Having been + p.p. / p.p.",
+              "Not having been + p.p.",
+              "Having been told the truth, she forgave him."
+            ]
+          ]
+        },
+        {
+          "caption": "五大語意連接詞與分詞構句功能對照表",
+          "headers": [
+            "邏輯關係",
+            "原連接詞",
+            "完整副詞子句",
+            "簡化後分詞構句"
+          ],
+          "rows": [
+            [
+              "時間 (Time)",
+              "when, while, after",
+              "While I was walking in the park, I saw a stray dog.",
+              "(While) Walking in the park, I saw a stray dog."
+            ],
+            [
+              "原因 (Reason)",
+              "because, since, as",
+              "Because he was exhausted, he fell asleep at once.",
+              "Exhausted, he fell asleep at once."
+            ],
+            [
+              "條件 (Condition)",
+              "if, unless",
+              "If it is watered daily, the plant will grow fast.",
+              "(If) Watered daily, the plant will grow fast."
+            ],
+            [
+              "讓步 (Concession)",
+              "although, though",
+              "Although he admitted his fault, he refused to apologize.",
+              "Admitting his fault, he still refused to apologize."
+            ],
+            [
+              "附帶／結果",
+              "and / which...",
+              "He sat by the window and read a novel.",
+              "He sat by the window, reading a novel."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-participle-choice-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-2-1：分詞構句解題與簡化四步驟決策樹",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  S[找逗號後的主要子句主詞 S] --> Q1{確認 S 與分詞動詞的關係?}\n  Q1 -->|主動: S 做這個動作| A1{動作是否明顯早於主句?}\n  Q1 -->|被動: S 被做這個動作| P1{強調先發生嗎?}\n  A1 -->|否: 同時或緊接| R1[V-ing <br/>/ Not V-ing]\n  A1 -->|是: 先完成再做主句| R2[Having <br/>+ p.p. / Not having + p.p.]\n  P1 -->|否: 一般狀態| R3[p.p. <br/>/ 省略 being]\n  P1 -->|是: 強調先被完成| R4[Having <br/>been + p.p.]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要把開頭副詞子句縮短就好，不需檢查主詞是否一致，寫出 *Walking into the classroom, the bell rang.*。",
+          "correction": "嚴重錯誤（稱為**懸垂分詞 Dangling Participle**）！`Walking into the classroom` 省略的主詞必須等於逗號後的主詞 `the bell`，句意會變成「鐘走進教室」！正確改法須統一主詞：*Walking into the classroom, **I heard the bell ring**.* 或還原為完整子句：*When **I walked** into the classroom, the bell rang.*"
+        },
+        {
+          "myth": "否定分詞構句寫成 *Didn't knowing the way, he used GPS.* 或 *Knowing not the way...*。",
+          "correction": "錯！分詞構句中不可保留助動詞 `didn't / don't`，且否定詞 `not` 必須放在分詞**前面**：*Not knowing the way, he used GPS.*"
+        },
+        {
+          "myth": "看到分詞構句開頭為「感覺／情緒動詞」，誤以為人是主動感到生氣而用 `V-ing`，例如 *Confusing by the question, Tom kept silent.*。",
+          "correction": "錯！情緒動詞（`confuse, surprise, excite, disappoint, exhaust`）的本質是「使某人感到……」，人是被這件事弄糊塗／使驚訝，對人而言永遠是**被動關係**，因此要用過去分詞：**`Confused by the question, Tom kept silent.`**"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：基礎分詞構句主動／被動與否定判斷",
+          "problem_md": "單選題：______ by the heavy workload, Emily decided to take a short break before continuing her report.\n(A) Exhausting  (B) Exhausted  (C) Being exhausting  (D) Having exhausting",
+          "hint_md": "主句主詞為 `Emily`，判斷 Emily 是「使別人精疲力竭」還是「被繁重工作弄得精疲力竭」。",
+          "solution_md": "答案：**`(B)`**\n- 解析：`exhaust` 意為「使……筋疲力盡」。Emily 是「被工作累壞（be exhausted by...）」，兩者為**被動關係**，省略 `Because she was` 後留下過去分詞 `Exhausted`（原為 `Being exhausted`，通常省略 `Being`）。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：完成式分詞構句與懸垂分詞陷阱",
+          "problem_md": "選出文法正確且語意邏輯合理的句子：\n(A) Not finishing his lunch, the teacher told Kevin to stay in the classroom.\n(B) Having lived in Kyoto for five years, Mia knows many hidden alleys there.\n(C) Driven carefully, the icy road caused no accidents last night.\n(D) Knowing not what to bring, Jason called his teammate.",
+          "hint_md": "逐一檢查：(1) 前後主詞是否一致；(2) `not` 的位置；(3) 主被動與完成式時序。",
+          "solution_md": "答案：**`(B)`**\n- 解析：\n  - (A) 錯：懸垂分詞，變成「老師沒吃完午餐」；應改為主詞一致或還原為 *Because Kevin hadn't finished...*。\n  - **(B) 正確**：主詞 `Mia` 主動「在京都住過五年」（先發生的經驗導致現在很熟），故用完成式分詞 `Having lived`。\n  - (C) 錯：`the icy road` 不會「被謹慎駕駛」（是車子被駕駛）。\n  - (D) 錯：`not` 必須放在分詞前，應為 `Not knowing`。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：分詞構句的還原規則、獨立分詞構句與 with 附帶狀況",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "**1. 還原三部曲**：`補上邏輯連接詞` → `複製主句主詞` → `依時間差還原動詞`\n- 分詞為 `V-ing / p.p.`：還原成與主句**相同時態**\n- 分詞為 `Having + p.p.` / `Having been + p.p.`：時態比主句**退一格**（主句現在式 → 過去/現在完成式；主句過去式 → 過去完成式 `had + p.p.`）\n\n**2. 前後主詞不同（獨立分詞構句）**：**保留原主詞**，形成 `S1 + V-ing / p.p., S2 + V2`\n\n**3. 伴隨狀態句型**：`with + 受詞(O) + V-ing（主動）/ p.p.（被動）/ Adj. / 介片`"
+      },
+      "markdown_content": "在英文翻譯與非選擇題中，常考「把分詞構句還原為完整子句」以及「前後主詞不同時如何處理」。掌握以下三大規則即可穩拿分數。\n\n### 一、分詞構句的還原規則（逆向工程）\n將 `Feeling unwell, Ben stayed at home.` 還原時：\n1. **判斷語意，補上適當連接詞**：前後呈「因果」關係，補 `Because` / `Since` / `As`（若是條件句則補 `If`，時間先後補 `When / After`，轉折對比補 `Although`）。\n2. **複製主要子句主詞**：填入 `Ben`（或 `he`）。\n3. **依分詞型態還原動詞時態與語態**：\n   - 主句 `stayed` 是過去簡單式，分詞 `Feeling` 為一般主動 → 還原為同為過去式的 `felt`。\n   - 完整還原句：**`Because Ben felt unwell, he stayed at home.`**\n- **完成式分詞的還原示範**：\n  - 原句：***Having lost** her key, Lisa couldn't enter her apartment.*\n  - 解析：主句 `couldn't enter` 是過去式，`Having lost` 比主句更早發生 → 退一格還原為過去完成式 `had lost`。\n  - 還原句：**`Because Lisa had lost her key, she couldn't enter her apartment.`**\n\n### 二、前後主詞不同：獨立分詞構句（Absolute Construction）\n當副詞子句與主要子句**主詞不同**時，絕對不能刪除副詞子句的主詞，而是**將連接詞刪除、保留原主詞、將動詞改為分詞**：\n- 例 1（條件）：*If **weather permits**, we will hold the picnic.* → ***Weather permitting**, we will hold the picnic.*\n- 例 2（時間／原因）：*After **the work was done**, everyone went home.* → ***The work done**, everyone went home.*（`being` 省略）\n- 例 3（`There be` 句型）：*Because **there was** no taxi in sight, we walked.* → ***There being** no taxi in sight, we walked.*\n\n### 必背「無人稱獨立分詞片語」（固定慣用語，不需對應主句主詞）：\n- `generally speaking`（一般來說）、`frankly / strictly speaking`（坦白說／嚴格來說）\n- `judging from / by ...`（從……來判斷，**必用主動 `Judging`**）\n- `talking / speaking of ...`（說到……）\n- `considering ...`（考慮到……）、`compared with / to ...`（與……相比，**常用被動 `Compared`**）\n\n### 三、高頻伴隨結構：`with + O + OC`\n用來描述主句動作發生時「同時伴隨的身體姿勢、衣著或周遭狀況」：\n- **主動／進行**：`with + O + V-ing` → *She listened to the lecture **with tears filling her eyes**.*（淚水盈滿眼眶，主動充滿）\n- **被動／完成狀態**：`with + O + p.p.` → *Mr. Wang likes to think **with his eyes closed** and **his arms crossed**.*（眼睛「被閉上」、雙臂「被交叉」）\n- **形容詞／副詞／介系詞片語**：`with + O + Adj. / Adv. / Prep. Phrase`\n  - 例：*Don't speak **with your mouth full**.*（滿嘴食物說話）\n  - 例：*He walked into the room **with a book in his hand**.*（手裡拿著一本書）",
+      "tables": [
+        {
+          "caption": "分詞構句還原時態與語態對照表",
+          "headers": [
+            "分詞構句型態",
+            "主要子句時態",
+            "還原後從屬子句動詞",
+            "完整還原示範"
+          ],
+          "rows": [
+            [
+              "V-ing（主動）",
+              "現在簡單式",
+              "V / V-s（現在簡單式）",
+              "Living nearby, he walks to school. → Because he lives nearby, ..."
+            ],
+            [
+              "p.p.（被動）",
+              "過去簡單式",
+              "was/were + p.p.（過去被動）",
+              "Built in 1920, the bridge is historic. → (視語意) Because it was built in 1920, ..."
+            ],
+            [
+              "Having + p.p.（先發生主動）",
+              "現在簡單式",
+              "過去簡單式 / 現在完成式",
+              "Having read the novel, I know the ending. → Since I have read / read the novel, ..."
+            ],
+            [
+              "Having + p.p.（先發生主動）",
+              "過去簡單式",
+              "had + p.p.（過去完成式）",
+              "Having finished his work, he left. → After he had finished his work, ..."
+            ]
+          ]
+        },
+        {
+          "caption": "無人稱獨立分詞片語與 with + O + OC 經典對照表",
+          "headers": [
+            "句型分類",
+            "固定／常見結構",
+            "語法重點與例句"
+          ],
+          "rows": [
+            [
+              "無人稱慣用語（主動）",
+              "Judging from / Speaking of / Considering",
+              "Judging from his accent, he is from Kaohsiung.（不可用 Judged）"
+            ],
+            [
+              "無人稱慣用語（被動）",
+              "Compared with / Given (+ N)",
+              "Compared with last year, sales increased by 20%."
+            ],
+            [
+              "with + O + V-ing",
+              "O 主動執行該動作",
+              "We slept peacefully with the fan running all night."
+            ],
+            [
+              "with + O + p.p.",
+              "O 承受該動作（身體部位多用此式）",
+              "She sat quietly with her legs crossed.（雙腿交疊）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-participle-restore-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-2-2：分詞構句還原與主詞異同判斷流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[看到句首或句尾分詞結構] --> B{分詞前是否有獨立名詞主詞?}\n  B -->|無: 與主句同主詞| C[複製主句主詞當子句主詞]\n  B -->|有: 獨立分詞構句| D[保留該名詞當子句主詞]\n  C --> E{分詞是否為 Having + p.p.?}\n  D --> E\n  E -->|否: V-ing 或 p.p.| F[補邏輯連詞 <br/>+ 與主句同時態動詞]\n  E -->|是: 強調先發生| G[補連詞 + <br/>較主句退一格時態 / had + p.p.]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到身體部位（眼睛、雙手、雙腳）在 `with` 結構中，誤寫為 *He stood there with his arms folding.* 或 *with his eyes closing*。",
+          "correction": "錯！身體部位不能「自己做動作」，而是由人「把雙臂抱胸、把眼睛閉上」，對身體部位而言是**被動關係**，必用過去分詞：**`with his arms folded`**、**`with his eyes closed`**。（例外：`tears rolling down` 眼淚自己滑落、`heart beating fast` 心臟跳動，屬於生理自主動作，用 `V-ing`）。"
+        },
+        {
+          "myth": "在 `Judging from his look` 中，以為「被外表判斷」而誤選 `Judged from his look`。",
+          "correction": "錯！`Judging from ...`（從……判斷）是說話者主觀「去判斷」，屬於固定無人稱獨立分詞片語，永遠用現在分詞 **`Judging from`**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：分詞構句還原為完整副詞子句",
+          "problem_md": "將下列分詞構句還原為以 `Because` 或 `After` 引導的完整副詞子句：\n1. *Not having received any reply, Mark sent the email again.*\n2. *Guided by a local expert, the tourists explored the ancient temple safely.*",
+          "hint_md": "注意主句時態皆為過去式，第 1 題有 `Not having + p.p.` 表示「先於主句發生」。",
+          "solution_md": "1. **Because Mark had not received any reply, he sent the email again.**\n   - 解析：主句 `sent` 為過去簡單式，`Not having received` 表更早之前「還沒收到回覆」，退一格還原為過去完成式否定 `had not received`。\n2. **Because the tourists were guided by a local expert, they explored the ancient temple safely.**\n   - 解析：分詞 `Guided` 表被動，主句 `explored` 為過去式，故補主詞 `the tourists` 與過去被動式 `were guided`。"
+        },
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：獨立分詞構句與 with 附帶狀況綜合題",
+          "problem_md": "單選題：1. ______ from the dark clouds gathering in the sky, a heavy storm is on the way.\n2. The little girl fell asleep on the couch with the TV ______ and her hands ______ a teddy bear.\n(A) Judged; turning on; held  (B) Judging; turned on; holding  (C) Judging; turning on; held  (D) Judged; turned on; holding",
+          "hint_md": "判斷固定片語 `Judging from`，以及 `TV` 與「打開」、`hands` 與「抱著熊」的主被動關係。",
+          "solution_md": "答案：**`(B)`**\n- 解析：\n  1. 第一格為無人稱慣用片語「從烏雲判斷」，固定用 `Judging from`。\n  2. 第二格 `the TV` 是「被打開」的（被動狀態），故用過去分詞 `turned on`。\n  3. 第三格 `her hands` 主動「抓著／抱著」泰迪熊（主動動作），故用現在分詞 `holding`。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "______ in a small coastal town, the writer often draws inspiration from the sea in his novels.",
+      "options": [
+        "(A) Having grown",
+        "(B) Grown up",
+        "(C) To grow up",
+        "(D) Growing up"
+      ],
+      "answer": "(D)",
+      "explanation_md": "主句主詞為 `the writer`，「在海邊小鎮長大」為 `grow up`（不及物動詞片語，沒有被動），由 `the writer` 主動成長，故選 `(D) Growing up`。若選 `(A)` 少了介系詞 `up`，意思會變成「種植」。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "______ how to solve the math problem, Jenny turned to her classmate for help.",
+      "options": [
+        "(A) Not knowing",
+        "(B) Didn't know",
+        "(C) Knowing not",
+        "(D) Not known"
+      ],
+      "answer": "(A)",
+      "explanation_md": "原句為 *Because Jenny didn't know how to solve...*。簡化為否定分詞構句時，否定詞 `not` 必須放在分詞最前面，且主詞 `Jenny` 主動「不知道」，故用現在分詞 `(A) Not knowing`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "______ all the assignments before Friday, Daniel was able to enjoy a relaxing weekend with his friends.",
+      "options": [
+        "(A) Finishing",
+        "(B) Having finished",
+        "(C) Finished",
+        "(D) Having been finished"
+      ],
+      "answer": "(B)",
+      "explanation_md": "主句主詞為 `Daniel`，`finish` 與 `Daniel` 為主動關係（排除被動選項 B、D）；又題意明確指出「在週五前就先完成所有作業，之後才能享受週末」，強調動作明顯**先於主句發生**，因此選完成式分詞構句 `(B) Having finished`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "利用獨立分詞構句改寫下列句子（保留兩個不同主詞，不可用連接詞）：\n*Because there was no Wi-Fi in the mountain cabin, we played board games instead.*\n→ ______ ______ no Wi-Fi in the mountain cabin, we played board games instead.",
+      "answer": "There being",
+      "explanation_md": "`There + be` 句型與主句主詞 `we` 不同，改寫為獨立分詞構句時須刪除連接詞 `Because`，保留虛主詞 `There`，再將過去式 `was` 改為分詞 `being`，故填入 `There being`。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

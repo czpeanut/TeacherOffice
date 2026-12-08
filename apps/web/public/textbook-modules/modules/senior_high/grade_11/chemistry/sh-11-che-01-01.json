@@ -1,0 +1,350 @@
+{
+  "id": "sh-11-che-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "選修上",
+    "subject": "chemistry",
+    "subject_name": "化學",
+    "unit_code": "1",
+    "unit_title": "選修化學 I（物質與反應）",
+    "section_code": "1-1",
+    "section_title": "理想氣體方程式、道爾頓分壓定律與溶液依數性質",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "理想氣體方程式",
+      "氣體密度與莫耳質量",
+      "真實氣體偏差",
+      "道爾頓分壓定律",
+      "排水集氣法",
+      "拉午耳定律",
+      "依數性質",
+      "凡特荷夫因子",
+      "108課綱",
+      "分科測驗核心"
+    ],
+    "estimated_minutes": 60
+  },
+  "concepts": [
+    {
+      "concept_id": "sh-11-che-01-01-c-01",
+      "title": "觀念一：理想氣體方程式、三大氣體定律與莫耳質量推導",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "- **理想氣體方程式**：$$PV = nRT$$\n  其中常用理想氣體常數 $R = 0.082\\ \\text{atm}\\cdot\\text{L}/(\\text{mol}\\cdot\\text{K}) = 8.314\\ \\text{J}/(\\text{mol}\\cdot\\text{K})$，絕對溫度 $T(\\text{K}) = t(^\\circ\\text{C}) + 273$（精密計算取 $273.15$）。\n- **氣體密度與莫耳質量（口訣：PM 等於 dRT）**：\n  $$PM = dRT \\implies d = \\frac{PM}{RT},\\quad M = \\frac{dRT}{P} = \\frac{mRT}{PV}$$\n- **兩狀態比較（同一莫耳數或變動容器）**：$$\\frac{P_1 V_1}{n_1 T_1} = \\frac{P_2 V_2}{n_2 T_2}$$\n- **STP 與 NTP 莫耳體積**：\n  - **STP**（$0^\\circ\\text{C}, 1\\text{ atm}$）：$1\\text{ mol}$ 理想氣體佔 $22.4\\text{ L}$\n  - **NTP**（$25^\\circ\\text{C}, 1\\text{ atm}$）：$1\\text{ mol}$ 理想氣體佔 $24.5\\text{ L}$"
+      },
+      "markdown_content": "在選修化學 I 中，氣體性質是定量化學計算的基石。科學家透過實驗歸納出三個經驗定律，最終整合成**理想氣體方程式（Ideal Gas Law）**。\n\n### 1. 三大氣體定律與理想氣體整合\n- **波以耳定律（Boyle's Law）**：定量氣體（$n$ 固定）在定溫（$T$ 固定）下，壓力 $P$ 與體積 $V$ 成反比：$P_1 V_1 = P_2 V_2$（$P$-$V$ 圖為雙曲線；$P$ 對 $\\frac{1}{V}$ 圖為通過原點之斜直線，溫度愈高斜率愈大）。\n- **查理定律（Charles's Law）**：定量氣體在定壓下，體積 $V$ 與絕對溫度 $T(\\text{K})$ 成正比：$\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$。若以攝氏溫度 $t(^\\circ\\text{C})$ 作圖，直線外插至 $V = 0$ 時交於 $t = -273.15^\\circ\\text{C}$（絕對零度）。\n- **亞佛加厥定律（Avogadro's Law）**：在同溫、同壓下，氣體的體積 $V$ 與莫耳數 $n$ 成正比：$V \\propto n$（同溫同壓下，氣體體積比＝莫耳數比＝分子數比）。\n\n### 2. 氣體密度與莫耳質量計算\n將 $n = \\frac{m}{M}$（$m$ 為氣體質量 $\\text{g}$，$M$ 為莫耳質量 $\\text{g/mol}$）代入 $PV = nRT$：\n$$PV = \\frac{m}{M}RT \\implies PM = \\left(\\frac{m}{V}\\right)RT = dRT$$\n由此可知：\n1. **同溫同壓下**，氣體密度比等於莫耳質量比（$d \\propto M$）。空氣的平均莫耳質量約為 $28.8\\ \\text{g/mol}$（約 $29$），因此莫耳質量小於 $28.8$ 的氣體（如 $\\text{H}_2, \\text{He}, \\text{NH}_3, \\text{CH}_4$）密度比空氣小。\n2. 利用「**杜馬法（Dumas method）**」測定易揮發液體之分子量時，可在已知體積 $V$、溫度 $T$ 與大氣壓力 $P$ 下，測量充滿蒸氣後的淨重 $m$，直接以 $M = \\frac{mRT}{PV}$ 求得莫耳質量。\n\n### 3. 理想氣體假設與真實氣體偏差\n**理想氣體**假設：(1) 氣體分子本身不具占有體積（質點假設）；(2) 分子間無任何靜電引力或斥力；(3) 分子碰撞為完全彈性碰撞，平均動能僅與絕對溫度 $T$ 成正比。\n然而**真實氣體**的分子具有體積，且分子間存在凡得瓦吸引力：\n- 定義壓縮因子 $Z = \\frac{PV}{nRT}$（理想氣體恆有 $Z = 1$）。\n- **高溫、低壓**時，分子間距離遠、動能大，體積與分子間作用力皆可忽略，真實氣體最接近理想氣體行為。\n- **低壓（中低壓）下**：分子間「吸引力」使氣體撞擊器壁的壓力變小，造成 $PV < nRT$（$Z < 1$），分子間引力愈大（如 $\\text{CO}_2, \\text{NH}_3$），向下凹陷愈明顯。\n- **極高壓下**：分子本身占有體積使自由空間減小，排斥效應主導，造成 $PV > nRT$（$Z > 1$）；分子量小且分子間引力極弱的 $\\text{H}_2$、$\\text{He}$ 在室溫下幾乎一路呈現 $Z > 1$。",
+      "tables": [
+        {
+          "caption": "氣體三大經驗定律與理想氣體常數 R 單位換算表",
+          "headers": [
+            "定律 / 項目",
+            "固定變因",
+            "數學關係式",
+            "圖形特徵與重點"
+          ],
+          "rows": [
+            [
+              "波以耳定律",
+              "$n, T$ 固定",
+              "$P_1 V_1 = P_2 V_2$",
+              "$P$-$V$ 為雙曲線；$PV$-$P$ 為水平線（溫度越高線越上移）"
+            ],
+            [
+              "查理定律",
+              "$n, P$ 固定",
+              "$\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$",
+              "$V$-$T(\\text{K})$ 過原點斜直線；壓力越大斜率越小"
+            ],
+            [
+              "亞佛加厥定律",
+              "$T, P$ 固定",
+              "$\\frac{V_1}{n_1} = \\frac{V_2}{n_2}$",
+              "同溫同壓下，莫耳體積 $V_m$ 均相等（STP 下 $22.4\\text{ L/mol}$）"
+            ],
+            [
+              "常用 $R$ 值（atm·L）",
+              "通用氣體常數",
+              "$R = 0.082\\ \\text{atm}\\cdot\\text{L}/(\\text{mol}\\cdot\\text{K})$",
+              "壓力用 $\\text{atm}$、體積用 $\\text{L}$ 時選用（$760\\text{ mmHg} = 1\\text{ atm}$）"
+            ],
+            [
+              "常用 $R$ 值（SI 制）",
+              "通用氣體常數",
+              "$R = 8.314\\ \\text{J}/(\\text{mol}\\cdot\\text{K})$",
+              "壓力用 $\\text{Pa}$、體積用 $\\text{m}^3$ 或計算能量（焦耳）時選用"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-che-1-1-gas-curves",
+          "kind": "svg",
+          "caption": "圖 1-1-1：(a) 波以耳定律等溫線（T₂ > T₁）；(b) 真實氣體壓縮因子 Z = PV/nRT 隨壓力變化之偏差曲線",
+          "alt_text": "左圖為兩條雙曲線代表不同溫度的波以耳等溫線；右圖為壓縮因子 Z 對壓力 P 作圖，比較理想氣體、氫氣與二氧化碳的偏差",
+          "code": "<svg viewBox=\"0 0 540 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left Panel: Boyle's Law -->\n  <line x1=\"45\" y1=\"195\" x2=\"235\" y2=\"195\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"45\" y1=\"195\" x2=\"45\" y2=\"30\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"235,191 244,195 235,199\" fill=\"#1f2937\"/>\n  <polygon points=\"41,30 45,21 49,30\" fill=\"#1f2937\"/>\n  <text x=\"248\" y=\"199\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">V</text>\n  <text x=\"52\" y=\"27\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">P</text>\n  <!-- Curve T1: y = 195 - 3600/(x-45) -->\n  <polyline points=\"70.0,51.0 80.0,92.1 90.0,115.0 105.0,135.0 125.0,150.0 145.0,159.0 165.0,165.0 190.0,170.2 220.0,174.4\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <!-- Curve T2: y = 195 - 5850/(x-45) -->\n  <polyline points=\"84.0,45.0 95.0,78.0 105.0,97.5 120.0,117.0 135.0,130.0 155.0,141.8 180.0,151.7 220.0,161.6\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n  <text x=\"152\" y=\"114\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">T₂ (高溫)</text>\n  <text x=\"115\" y=\"181\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">T₁ (低溫)</text>\n  <text x=\"140\" y=\"218\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">(a) 波以耳定律等溫線 (T₂ &gt; T₁)</text>\n\n  <!-- Divider -->\n  <line x1=\"268\" y1=\"15\" x2=\"268\" y2=\"218\" stroke=\"#d1d5db\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n\n  <!-- Right Panel: Real Gas Z vs P -->\n  <line x1=\"305\" y1=\"195\" x2=\"485\" y2=\"195\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"305\" y1=\"195\" x2=\"305\" y2=\"30\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"485,191 494,195 485,199\" fill=\"#1f2937\"/>\n  <polygon points=\"301,30 305,21 309,30\" fill=\"#1f2937\"/>\n  <text x=\"498\" y=\"199\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">P</text>\n  <text x=\"312\" y=\"26\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">Z = PV/nRT</text>\n  <!-- Z = 1 dashed ideal gas line -->\n  <line x1=\"305\" y1=\"135\" x2=\"480\" y2=\"135\" stroke=\"#4b5563\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <text x=\"298\" y=\"139\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#4b5563\">1</text>\n  <text x=\"484\" y=\"139\" font-size=\"11\" font-weight=\"bold\" fill=\"#4b5563\">理想氣體</text>\n  <!-- H2 curve -->\n  <polyline points=\"305,135 345,120 390,102 435,84 480,66\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.3\"/>\n  <text x=\"484\" y=\"70\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">H₂</text>\n  <!-- CO2 curve -->\n  <polyline points=\"305,135 335,155 365,168 395,158 425,135 455,112 480,94\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.3\"/>\n  <text x=\"484\" y=\"98\" font-size=\"12\" font-weight=\"bold\" fill=\"#d97706\">CO₂</text>\n  <text x=\"368\" y=\"185\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#b45309\">引力主導 (Z &lt; 1)</text>\n  <text x=\"398\" y=\"218\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">(b) 真實氣體與理想氣體偏差</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「套用查理定律 $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$ 或 $PV = nRT$ 時，溫度可以直接代入攝氏溫度 $t(^\\circ\\text{C})$。」",
+          "correction": "絕對錯誤！所有氣體定律與 $PV = nRT$ 裡的 $T$ 必須為**絕對溫度（克耳文 $\\text{K}$）**，即 $T = t(^\\circ\\text{C}) + 273$。例如溫度從 $27^\\circ\\text{C}$ 升至 $327^\\circ\\text{C}$，是從 $300\\text{ K}$ 升至 $600\\text{ K}$（增為 $2$ 倍），而非 $\\frac{327}{27}$ 倍！"
+        },
+        {
+          "myth": "「壓力愈低、溫度愈高時，因為 $PV = nRT$ 算出來數值不同，代表氣體表現越不理想。」",
+          "correction": "剛好相反！「理想」指的是分子間引力與分子本身體積可被忽略的程度。**高溫、低壓**下分子平均距離極大且動能高，最能忽略體積與引力，因此真實氣體在「**高溫、低壓**」最接近理想氣體；反之在「低溫、高壓」下偏差最大（甚至液化）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "sh-11-che-01-01-ex-01",
+          "title": "範例 1：杜馬法測定未知揮發性液體的莫耳質量",
+          "problem_md": "某生利用杜馬法測定一未知易揮發有機液體之莫耳質量。先將過量液體注入容積為 $246\\text{ mL}$ 的乾燥錐形瓶（蓋上刺有針孔的鋁箔），置於 $100^\\circ\\text{C}$ 沸水浴中加熱至液體完全汽化且不再冒出蒸氣，當時大氣壓力為 $760\\text{ mmHg}$。冷卻秤重後測得瓶內凝結液體淨重為 $0.768\\text{ g}$。試求此未知液體的莫耳質量（$\\text{g/mol}$）。（$R = 0.082\\ \\text{atm}\\cdot\\text{L}/(\\text{mol}\\cdot\\text{K})$）",
+          "hint_md": "先將壓力換算為 $\\text{atm}$、體積換算為 $\\text{L}$、溫度換算為 $\\text{K}$，再代入 $M = \\frac{mRT}{PV}$。",
+          "solution_md": "1. **統一單位**：\n   - 壓力 $P = \\frac{760}{760} = 1.00\\text{ atm}$\n   - 體積 $V = 246\\text{ mL} = 0.246\\text{ L}$\n   - 溫度 $T = 100 + 273 = 373\\text{ K}$\n   - 質量 $m = 0.768\\text{ g}$\n2. **代入理想氣體莫耳質量公式**：\n   $$M = \\frac{mRT}{PV} = \\frac{0.768 \\times 0.082 \\times 373}{1.00 \\times 0.246}$$\n   注意到 $\\frac{0.082}{0.246} = \\frac{1}{3}$，且 $\\frac{0.768}{3} = 0.256$：\n   $$M = 0.256 \\times 373 = 95.488 \\approx 95.5\\text{ g/mol}$$"
+        },
+        {
+          "example_id": "sh-11-che-01-01-ex-02",
+          "title": "範例 2：定壓與定容下氣體密度對溫度、壓力的變化",
+          "problem_md": "某密閉鋼瓶（體積固定）內裝有氮氣（$\\text{N}_2$），在 $27^\\circ\\text{C}$、$2.0\\text{ atm}$ 時測得密度為 $d_1$。若將鋼瓶加熱至 $127^\\circ\\text{C}$，則此時瓶內氮氣的壓力變為多少 $\\text{atm}$？密度變為 $d_1$ 的幾倍？",
+          "hint_md": "鋼瓶體積 $V$ 與氣體質量 $m$ 均不變，分別檢視 $P$ 與 $T$ 的比例關係以及密度定義 $d = m/V$。",
+          "solution_md": "1. **求新壓力 $P_2$**：\n   因鋼瓶容積 $V$ 與瓶內 $\\text{N}_2$ 莫耳數 $n$ 皆固定，由 $\\frac{P_1}{T_1} = \\frac{P_2}{T_2}$：\n   $$\\frac{2.0\\text{ atm}}{27 + 273} = \\frac{P_2}{127 + 273} \\implies \\frac{2.0}{300} = \\frac{P_2}{400} \\implies P_2 = \\frac{8}{3} \\approx 2.67\\text{ atm}$$\n2. **求密度變化**：\n   密度定義為 $d = \\frac{m}{V}$。由於鋼瓶為剛性密閉容器（無氣體漏出且體積不變），$m$ 與 $V$ 皆不變，故密度維持不變（為 $1$ 倍），不可誤代定壓公式 $d \\propto \\frac{1}{T}$！"
+        }
+      ]
+    },
+    {
+      "concept_id": "sh-11-che-01-01-c-02",
+      "title": "觀念二：道爾頓分壓定律、連通容器與排水集氣法",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "在定溫定容下，互不發生化學反應的混合氣體：\n1. **分壓與總壓**：$$P_{\\text{總}} = P_1 + P_2 + \\cdots + P_k = \\left(\\sum n_i\\right)\\frac{RT}{V}$$\n2. **莫耳分率關係**：$$P_i = X_i P_{\\text{總}},\\quad \\text{其中莫耳分率}\\ X_i = \\frac{n_i}{n_{\\text{總}}} = \\frac{P_i}{P_{\\text{總}}} = \\frac{V_i}{V_{\\text{總}}}$$（注意：體積分率 $V_i/V_{\\text{總}}$ 限於同溫同壓比較）\n3. **連通容器開閥門混合（定溫）**：\n   $$P_{\\text{總}}(V_1 + V_2) = P_1 V_1 + P_2 V_2$$"
+      },
+      "markdown_content": "**道爾頓分壓定律（Dalton's Law of Partial Pressures）**指出：在定溫下，混合氣體的總壓力等於各成分氣體單獨占有相同容器體積時所產生的壓力（稱為**分壓**）之總和。這項定律成立的前提是**各氣體分子間互不反應，且可視為理想氣體**。\n\n### 1. 連通管與反應後混合氣體題型\n- **不反應氣體混合**：由於溫度不變時 $PV = nRT \\propto n$，各氣體混合前後莫耳數守恆（$n_{\\text{總}} = n_1 + n_2$），因此先用各別 $P_i V_i$ 代表莫耳數（即「$PV$ 當量」），除以總體積 $V_{\\text{總}} = V_1 + V_2$ 即得混合後總壓；個別分壓則為 $P_i' = P_i \\cdot \\frac{V_i}{V_{\\text{總}}}$。\n- **會發生反應的混合氣體**：先將各氣體以 $P_i V_i$（或直接換成莫耳數 $n_i$）列「**初、變、末**」反應計量表找出限量試劑與殘餘各氣體之 $PV$ 值（若有產物氣體生成亦計入），最後再除以總體積 $V_{\\text{總}}$ 即得反應後各成分分壓與總壓！\n\n### 2. 排水集氣法的壓力校正\n實驗室常以**排水集氣法**收集難溶於水的氣體（如 $\\text{H}_2, \\text{O}_2, \\text{N}_2$），此時集氣瓶內除了待測氣體外，必然混有**飽和的水蒸氣**（飽和蒸氣壓 $P_{\\text{H}_2\\text{O}}^\\circ$ 僅與溫度有關，與體積大小無關）。\n測量時須同時考量**內外液面高度差 $h$**（注意水銀與水的密度比為 $13.6 : 1$，故 $h\\text{ mm}$ 水柱相當於 $\\frac{h}{13.6}\\text{ mmHg}$）：\n- 若**內外水面等高**：$P_{\\text{氣}} + P_{\\text{H}_2\\text{O}}^\\circ = P_{\\text{大氣}}$\n- 若**管內水面高於水槽 $h$**：$P_{\\text{氣}} + P_{\\text{H}_2\\text{O}}^\\circ + P_{\\text{水柱}} = P_{\\text{大氣}}$\n- 若**管內水面低於水槽 $h$**：$P_{\\text{氣}} + P_{\\text{H}_2\\text{O}}^\\circ = P_{\\text{大氣}} + P_{\\text{水柱}}$",
+      "tables": [
+        {
+          "caption": "氣體混合與排水集氣法常見計算情境對照表",
+          "headers": [
+            "實驗情境",
+            "核心守恆量",
+            "關鍵算式",
+            "常見陷阱提醒"
+          ],
+          "rows": [
+            [
+              "定溫連通兩容器（不反應）",
+              "總莫耳數 $n_{\\text{總}}$",
+              "$P_{\\text{總}} = \\frac{P_1 V_1 + P_2 V_2}{V_1 + V_2}$",
+              "若兩容器溫度不同，必須用 $\\frac{P_1 V_1}{T_1} + \\frac{P_2 V_2}{T_2} = \\frac{P_{\\text{總}} V_1}{T_1} + \\frac{P_{\\text{總}} V_2}{T_2}$ 求解"
+            ],
+            [
+              "混合氣體發生化學反應",
+              "原子與計量關係",
+              "以 $n_i$ 或 $P_i V_i$ 列初變末表",
+              "若產物為液體或固體（如 $\\text{H}_2\\text{O}(l)$、$\\text{NH}_4\\text{Cl}(s)$），體積可忽略且不計入氣體總壓"
+            ],
+            [
+              "排水集氣法（同溫濕氣體）",
+              "總壓力平衡",
+              "$P_{\\text{乾氣}} = P_{\\text{總}} - P_{\\text{H}_2\\text{O}}^\\circ$",
+              "壓縮濕氣體積時，只要仍有液態水存在，水蒸氣分壓永遠等於該溫度飽和蒸氣壓（不加倍！）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-che-1-1-water-collection",
+          "kind": "svg",
+          "caption": "圖 1-1-2：排水集氣法壓力平衡示意圖與三種液面高度差計算公式",
+          "alt_text": "左圖繪製水槽與倒立集氣管內氣體、水蒸氣及水柱高度差 h；右圖列出內外等高、內高外低與內低外高的壓力平衡公式",
+          "code": "<svg viewBox=\"0 0 490 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Water trough -->\n  <rect x=\"37\" y=\"135\" width=\"186\" height=\"60\" fill=\"#dbeafe\" stroke=\"none\"/>\n  <polyline points=\"35,112 35,196 225,196 225,112\" fill=\"none\" stroke=\"#374151\" stroke-width=\"2.2\"/>\n  <!-- Inverted cylinder -->\n  <rect x=\"95\" y=\"30\" width=\"70\" height=\"75\" fill=\"#fef3c7\" stroke=\"none\"/>\n  <rect x=\"95\" y=\"105\" width=\"70\" height=\"75\" fill=\"#bfdbfe\" stroke=\"none\"/>\n  <polyline points=\"95,180 95,30 165,30 165,180\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"2.2\"/>\n  <line x1=\"95\" y1=\"105\" x2=\"165\" y2=\"105\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <line x1=\"35\" y1=\"135\" x2=\"95\" y2=\"135\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <line x1=\"165\" y1=\"135\" x2=\"225\" y2=\"135\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <!-- Height h indicator -->\n  <line x1=\"165\" y1=\"105\" x2=\"188\" y2=\"105\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <line x1=\"165\" y1=\"135\" x2=\"188\" y2=\"135\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <line x1=\"182\" y1=\"105\" x2=\"182\" y2=\"135\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"205\" y=\"124\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">水柱 h</text>\n  <!-- Atmospheric pressure arrow -->\n  <line x1=\"62\" y1=\"108\" x2=\"62\" y2=\"129\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <polygon points=\"58,125 62,134 66,125\" fill=\"#1f2937\"/>\n  <text x=\"62\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">P大氣</text>\n  <!-- Gas text inside tube -->\n  <text x=\"130\" y=\"62\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">收集氣體</text>\n  <text x=\"130\" y=\"80\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">+ H₂O(g)</text>\n  <text x=\"130\" y=\"214\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#374151\">例：管內水面高於管外 h</text>\n\n  <!-- Right Panel: Three Cases -->\n  <text x=\"362\" y=\"30\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">液面高度差與分壓公式</text>\n  <rect x=\"250\" y=\"44\" width=\"224\" height=\"44\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <text x=\"362\" y=\"61\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#166534\">1. 內外液面等高 (h = 0)</text>\n  <text x=\"362\" y=\"79\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#14532d\">P氣 + P水蒸氣 = P大氣</text>\n\n  <rect x=\"250\" y=\"98\" width=\"224\" height=\"44\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <text x=\"362\" y=\"115\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e40af\">2. 管內水面高於管外 h</text>\n  <text x=\"362\" y=\"133\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">P氣 + P水蒸氣 + Ph = P大氣</text>\n\n  <rect x=\"250\" y=\"152\" width=\"224\" height=\"44\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"362\" y=\"169\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#991b1b\">3. 管內水面低於管外 h</text>\n  <text x=\"362\" y=\"187\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#7f1d1d\">P氣 + P水蒸氣 = P大氣 + Ph</text>\n  <text x=\"362\" y=\"214\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#4b5563\">註：Ph (mmHg) = h (mm 水柱) / 13.6</text>\n</svg>"
+        },
+        {
+          "visual_id": "vis-che-1-1-dalton-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-1-3：混合氣體與排水集氣法解題決策流程圖",
+          "alt_text": "依序判斷是否含水蒸氣、是否化學反應，決定先列反應表或直接計算莫耳分率與分壓",
+          "code": "flowchart TD\n  A[\"讀取氣體混合題目\"] --> B{\"是否含液態水或排水集氣?\"}\n  B -->|\"是\"| C[\"先減去該溫度飽和蒸氣壓 <br/>P°_H2O\"]\n  B -->|\"否\"| D{\"氣體之間是否發生反應?\"}\n  C --> D\n  D -->|\"是\"| E[\"換成莫耳數 <br/>n 或 PV 值列初變末表\"]\n  D -->|\"否\"| F[\"直接以 P總 <br/>= Σ(PiVi)/V總 求解\"]\n  E --> G[\"算出殘餘與生成氣體的總莫耳數<br/>再求分壓\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「定溫下將一個同時含有氮氣與飽和液態水（及飽和水蒸氣）的活塞壓縮成體積一半，則總壓會變成原來的 $2$ 倍。」",
+          "correction": "錯！只有「不凝結的乾氣體（$\\text{N}_2$）」遵守波以耳定律使分壓變為 $2$ 倍；而「飽和水蒸氣壓 $P_{\\text{H}_2\\text{O}}^\\circ$」在定溫下只與溫度有關，體積減半時部分水蒸氣會凝結成液態水，因此水蒸氣分壓**維持不變**！正確算法為 $P_{\\text{新總壓}} = 2 P_{\\text{N}_2} + P_{\\text{H}_2\\text{O}}^\\circ$。"
+        },
+        {
+          "myth": "「看到水柱高度差 $h = 13.6\\text{ cm}$，就直接把 $13.6\\text{ mmHg}$ 拿來加減。」",
+          "correction": "要注意單位！$13.6\\text{ cm}$ 水柱等於 $136\\text{ mm}$ 水柱，換算成水銀柱為 $\\frac{136}{13.6} = 10\\text{ mmHg}$！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "sh-11-che-01-01-ex-03",
+          "title": "範例 3：連通球泡氣體反應與分壓計算",
+          "problem_md": "如圖所示，兩個以細管（體積忽略不計）及活栓相連的剛性球形容器 $A$（$2.0\\text{ L}$）與 $B$（$3.0\\text{ L}$），在定溫 $27^\\circ\\text{C}$ 下，容器 $A$ 裝有 $3.0\\text{ atm}$ 的 $\\text{NH}_3(g)$，容器 $B$ 裝有 $1.0\\text{ atm}$ 的 $\\text{HCl}(g)$。今打開活栓使兩氣體充分反應生成白色固體 $\\text{NH}_4\\text{Cl}(s)$（固體體積可忽略）。求反應完全後，定溫下系統內的總壓力為多少 $\\text{atm}$？",
+          "hint_md": "利用 $PV$ 值正比於莫耳數，列出反應式 $\\text{NH}_3(g) + \\text{HCl}(g) \\to \\text{NH}_4\\text{Cl}(s)$ 的初、變、末表，注意固體不產生氣體壓力。",
+          "solution_md": "1. **計算反應前各氣體的 $PV$ 當量（正比於 $n$）**：\n   - $\\text{NH}_3$：$P_A V_A = 3.0 \\times 2.0 = 6.0\\ (\\text{atm}\\cdot\\text{L})$\n   - $\\text{HCl}$：$P_B V_B = 1.0 \\times 3.0 = 3.0\\ (\\text{atm}\\cdot\\text{L})$\n2. **列出反應計量表**：\n   $$\\text{NH}_3(g) + \\text{HCl}(g) \\longrightarrow \\text{NH}_4\\text{Cl}(s)$$\n   - 初：$6.0\\ (\\text{NH}_3)$，$3.0\\ (\\text{HCl})$，$0$\n   - 變：$-3.0$，$-3.0$，$+3.0$（固體）\n   - 末：$3.0\\ (\\text{NH}_3)$ 剩餘，$0\\ (\\text{HCl})$ 耗盡\n3. **計算反應後系統總壓**：\n   總氣體體積 $V_{\\text{總}} = 2.0 + 3.0 = 5.0\\text{ L}$，故系統內僅餘 $\\text{NH}_3(g)$：\n   $$P_{\\text{總}} = \\frac{(PV)_{\\text{剩餘}}}{V_{\\text{總}}} = \\frac{3.0\\ \\text{atm}\\cdot\\text{L}}{5.0\\text{ L}} = 0.60\\text{ atm}$$"
+        },
+        {
+          "example_id": "sh-11-che-01-01-ex-04",
+          "title": "範例 4：排水集氣法求乾燥氧氣質量",
+          "problem_md": "在 $27^\\circ\\text{C}$、大氣壓力 $765\\text{ mmHg}$ 下，以排水集氣法收集氧氣 $410\\text{ mL}$。收集完畢後發現集氣瓶內水面比水槽外水面**高出 $27.2\\text{ cm}$**。已知 $27^\\circ\\text{C}$ 時水的飽和蒸氣壓為 $25\\text{ mmHg}$，試求所收集的氧氣莫耳數與質量（$\\text{O} = 16$）。",
+          "hint_md": "先將 $27.2\\text{ cm}$ 水柱換算成 $\\text{mmHg}$，再利用管內外壓力平衡求出乾燥氧氣的分壓。",
+          "solution_md": "1. **換算水柱壓力**：\n   $27.2\\text{ cm}$ 水柱 $= 272\\text{ mm}$ 水柱，相當於水銀柱高：\n   $$P_{\\text{水柱}} = \\frac{272}{13.6} = 20\\text{ mmHg}$$\n2. **求乾燥氧氣分壓 $P_{\\text{O}_2}$**：\n   因管內水面較高，故：\n   $$P_{\\text{O}_2} + P_{\\text{H}_2\\text{O}}^\\circ + P_{\\text{水柱}} = P_{\\text{大氣}}$$\n   $$P_{\\text{O}_2} = 765 - 25 - 20 = 720\\text{ mmHg} = \\frac{720}{760}\\text{ atm}$$\n   （或簡算為 $\\frac{18}{19}\\text{ atm}$；若寫為 $760\\text{ mmHg}$ 系統則先留分數形式代入）\n3. **計算氧氣莫耳數與質量**：\n   $V = 0.410\\text{ L}$，$T = 27 + 273 = 300\\text{ K}$：\n   $$n_{\\text{O}_2} = \\frac{P V}{R T} = \\frac{(720/760) \\times 0.410}{0.082 \\times 300} = \\frac{720}{760} \\times \\frac{5}{300} = \\frac{12}{760} \\approx 0.0158\\text{ mol}$$\n   質量 $m = 0.0158 \\times 32 \\approx 0.505\\text{ g}$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "sh-11-che-01-01-c-03",
+      "title": "觀念三：溶液的依數性質（蒸氣壓下降、沸點上升、凝固點下降與滲透壓）",
+      "highlight_box": {
+        "label": "核心公式（非揮發性溶質稀薄溶液）",
+        "content_md": "依數性質僅取決於**溶質的總粒子數（莫耳數）**，與溶質本性無關；電解質須乘上**凡特荷夫因子 $i$**：\n1. **拉午耳定律（蒸氣壓下降）**：\n   $$P_{\\text{溶液}} = X_{\\text{溶劑}} P_{\\text{溶劑}}^\\circ,\\qquad \\Delta P = P_{\\text{溶劑}}^\\circ - P_{\\text{溶液}} = X_{\\text{溶質}}' P_{\\text{溶劑}}^\\circ$$\n   （其中計入解離後總粒子莫耳分率 $X_{\\text{溶質}}' = \\frac{i\\cdot n_{\\text{溶質}}}{n_{\\text{溶劑}} + i\\cdot n_{\\text{溶質}}}$）\n2. **沸點上升**：$$\\Delta T_b = T_b' - T_b = i K_b C_m$$\n3. **凝固點下降**：$$\\Delta T_f = T_f - T_f' = i K_f C_m$$\n4. **滲透壓**：$$\\pi = i C_M R T$$"
+      },
+      "markdown_content": "當純溶劑（如水）中加入**非揮發性溶質**形成稀薄溶液後，溶液的液面有一部分被溶質粒子佔據（且溶質與溶劑分子間有吸引力），導致溶劑分子較難逸散成氣體，進而改變了溶液的相平衡。這類只取決於**溶液中溶質粒子數目多寡**，而與溶質種類無關的性質，稱為**依數性質（Colligative Properties）**。\n\n### 1. 四大依數性質與相圖幾何意義\n觀察純溶劑與非揮發性溶液的 $P$-$T$ 相圖變化：\n- 因為蒸氣壓下降（$\\Delta P > 0$），溶液的液－氣共存曲線（飽和蒸氣壓曲線）會向**下方**移動。\n- 在 $1\\text{ atm}$ 下，溶液必須加熱到更高溫度才能使蒸氣壓達到 $1\\text{ atm}$，因此**沸點上升**（$\\Delta T_b = i K_b C_m$）。\n- 由於溶劑化學位能降低，固－液共存曲線向**左方**移動，使得溶液必須降到更低溫度才會結冰（注意：結出的固體為**純溶劑晶體**），因此**凝固點下降**（$\\Delta T_f = i K_f C_m$）。\n- **滲透壓 $\\pi$**：將溶液與純溶劑以半透膜隔開時，溶劑會自發由**低濃度（純溶劑）**淨流向**高濃度（溶液）**；阻止此淨滲透所需施加於溶液側的額外壓力即為滲透壓 $\\pi = i C_M RT$。因 $\\pi$ 數值靈敏（極稀溶液即可測得顯著水柱高度），最適合用來測定蛋白質或高分子聚合物的**莫耳質量**。\n\n### 2. 電解質的凡特荷夫因子（van't Hoff factor, $i$）\n設溶質的解離度為 $\\alpha$（$0 \\le \\alpha \\le 1$），$1$ 莫耳溶質完全解離時可產生 $\\nu$ 莫耳離子（例如 $\\text{NaCl}$ 的 $\\nu = 2$，$\\text{CaCl}_2$ 的 $\\nu = 3$），則：\n$$i = 1 + (\\nu - 1)\\alpha$$\n- **理想稀薄溶液**：強電解質視為完全解離（$\\alpha = 1$），故 $i = \\nu$；非電解質（如蔗糖、尿素、葡萄糖）不解離，故 $i = 1$。\n- **真實較濃溶液**：因正負離子間形成「離子對（Ion pair）」互相牽制，實測的 $i$ 值會**略小於**理論值 $\\nu$（溶液愈濃，偏離愈大）。",
+      "tables": [
+        {
+          "caption": "四大依數性質公式、濃度單位與適用性質比較表",
+          "headers": [
+            "依數性質",
+            "計算公式（含 $i$）",
+            "使用濃度單位",
+            "常數性質與實務應用"
+          ],
+          "rows": [
+            [
+              "蒸氣壓下降",
+              "$\\Delta P = X_{\\text{粒子}} P^\\circ$",
+              "修正莫耳分率 $X$",
+              "兩揮發性液體理想溶液：$P_{\\text{總}} = X_A P_A^\\circ + X_B P_B^\\circ$"
+            ],
+            [
+              "沸點上升",
+              "$\\Delta T_b = i K_b C_m$",
+              "重量莫耳濃度 $C_m$（$\\text{mol/kg}$ 溶劑）",
+              "水之 $K_b = 0.512\\ ^\\circ\\text{C}/m$；不隨溫度變形"
+            ],
+            [
+              "凝固點下降",
+              "$\\Delta T_f = i K_f C_m$",
+              "重量莫耳濃度 $C_m$（$\\text{mol/kg}$ 溶劑）",
+              "水之 $K_f = 1.86\\ ^\\circ\\text{C}/m$；雪地灑鹽 $\\text{CaCl}_2$ 融冰、防凍劑"
+            ],
+            [
+              "滲透壓",
+              "$\\pi = i C_M R T$",
+              "體積莫耳濃度 $C_M$（$\\text{mol/L}$ 溶液）",
+              "最適合測高分子分子量；生理食鹽水（等張溶液）與逆滲透（RO）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-che-1-1-phase-diagram",
+          "kind": "svg",
+          "caption": "圖 1-1-4：純溶劑（藍實線）與非揮發性溶質稀薄溶液（紅虛線）之 P-T 相圖比較，呈現 ΔP、ΔTf 與 ΔTb",
+          "alt_text": "壓力對溫度相圖顯示加入非揮發性溶質後三相點左下移，導致凝固點下降與沸點上升",
+          "code": "<svg viewBox=\"0 0 460 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Axes -->\n  <line x1=\"55\" y1=\"200\" x2=\"425\" y2=\"200\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"55\" y1=\"200\" x2=\"55\" y2=\"25\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"425,196 434,200 425,204\" fill=\"#1f2937\"/>\n  <polygon points=\"51,25 55,16 59,25\" fill=\"#1f2937\"/>\n  <text x=\"438\" y=\"204\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">T</text>\n  <text x=\"62\" y=\"22\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">P</text>\n\n  <!-- 1 atm reference line -->\n  <line x1=\"55\" y1=\"85\" x2=\"415\" y2=\"85\" stroke=\"#6b7280\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/>\n  <text x=\"48\" y=\"89\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#4b5563\">1 atm</text>\n\n  <!-- Pure Solvent (Blue Solid) -->\n  <polyline points=\"90,192 140,174 180,155\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.3\"/>\n  <line x1=\"180\" y1=\"155\" x2=\"192\" y2=\"35\" stroke=\"#1d4ed8\" stroke-width=\"2.3\"/>\n  <polyline points=\"180,155 245,134 295,112 340,85 375,55\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.3\"/>\n  <circle cx=\"180\" cy=\"155\" r=\"3.5\" fill=\"#1d4ed8\"/>\n\n  <!-- Solution (Red Dashed) -->\n  <line x1=\"145\" y1=\"168\" x2=\"156\" y2=\"35\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-dasharray=\"5,4\"/>\n  <polyline points=\"145,168 235,148 295,129 372,85 405,58\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-dasharray=\"5,4\"/>\n  <circle cx=\"145\" cy=\"168\" r=\"3.5\" fill=\"#dc2626\"/>\n\n  <!-- Drop lines from 1 atm to T axis -->\n  <line x1=\"152\" y1=\"85\" x2=\"152\" y2=\"200\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"187\" y1=\"85\" x2=\"187\" y2=\"200\" stroke=\"#1d4ed8\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"340\" y1=\"85\" x2=\"340\" y2=\"200\" stroke=\"#1d4ed8\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"372\" y1=\"85\" x2=\"372\" y2=\"200\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n\n  <!-- T axis labels -->\n  <text x=\"148\" y=\"216\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Tf'</text>\n  <text x=\"190\" y=\"216\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">Tf</text>\n  <text x=\"336\" y=\"216\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">Tb</text>\n  <text x=\"375\" y=\"216\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Tb'</text>\n\n  <!-- Delta annotations -->\n  <line x1=\"154\" y1=\"76\" x2=\"185\" y2=\"76\" stroke=\"#b91c1c\" stroke-width=\"1.8\"/>\n  <text x=\"169\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">ΔTf</text>\n  <line x1=\"342\" y1=\"76\" x2=\"370\" y2=\"76\" stroke=\"#b91c1c\" stroke-width=\"1.8\"/>\n  <text x=\"356\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">ΔTb</text>\n  <line x1=\"295\" y1=\"112\" x2=\"295\" y2=\"129\" stroke=\"#b91c1c\" stroke-width=\"1.8\"/>\n  <text x=\"308\" y=\"124\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">ΔP</text>\n\n  <!-- Phase Regions -->\n  <text x=\"100\" y=\"62\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">固相 (S)</text>\n  <text x=\"255\" y=\"62\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">液相 (L)</text>\n  <text x=\"285\" y=\"178\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">氣相 (G)</text>\n\n  <!-- Legend -->\n  <line x1=\"320\" y1=\"24\" x2=\"348\" y2=\"24\" stroke=\"#1d4ed8\" stroke-width=\"2.3\"/>\n  <text x=\"354\" y=\"28\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">純溶劑</text>\n  <line x1=\"320\" y1=\"42\" x2=\"348\" y2=\"42\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-dasharray=\"5,4\"/>\n  <text x=\"354\" y=\"46\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">稀薄溶液</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「計算沸點上升 $\\Delta T_b$ 與滲透壓 $\\pi$ 都使用同一種濃度，而且兩者比較大小只需要看體積莫耳濃度 $C_M$。」",
+          "correction": "千萬小心！$\\Delta T_b$ 與 $\\Delta T_f$ 用的是**重量莫耳濃度 $C_m$**（溶質莫耳數 / **溶劑**公斤數）；而滲透壓 $\\pi$ 用的是**體積莫耳濃度 $C_M$**（溶質莫耳數 / **溶液**公升數）。只有在極稀水溶液且密度趨近 $1.0\\text{ g/mL}$ 時兩者才近似相等。"
+        },
+        {
+          "myth": "「依數性質只和粒子數有關，所以等莫耳濃度的醋酸（$\\text{CH}_3\\text{COOH}$）和蔗糖溶液，凝固點一樣低。」",
+          "correction": "錯！醋酸為**弱電解質**，在水中會部分解離（$1 < i < 2$），實際總粒子數多於完全不解離的蔗糖（$i = 1$）；而強酸如 $\\text{HCl}$ 的 $i \\approx 2$，因此在相同莫耳濃度下，凝固點下降幅度 $\\Delta T_f$：$\\text{HCl} > \\text{CH}_3\\text{COOH} > \\text{蔗糖}$，亦即凝固點高低為：蔗糖 $>$ 醋酸 $>$ $\\text{HCl}$！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "sh-11-che-01-01-ex-05",
+          "title": "範例 5：含電解質溶液之凝固點與沸點比較（凡特荷夫因子應用）",
+          "problem_md": "在 $1\\text{ atm}$ 下，將下列四種稀薄水溶液依其「**沸點由高到低**」及「**凝固點由高到低**」分別排序：\n(甲) $0.10\\ m$ 葡萄糖溶液\n(乙) $0.08\\ m$ $\\text{NaCl}$ 水溶液\n(丙) $0.06\\ m$ $\\text{CaCl}_2$ 水溶液\n(丁) $0.10\\ m$ $\\text{CH}_3\\text{COOH}$ 水溶液（$K_a$ 極小，解離度約 $1.3\\%$）\n（假設強電解質視為完全解離）",
+          "hint_md": "計算各溶液的有效粒子重量莫耳濃度 $i \\cdot C_m$，數值愈大者，沸點愈高、凝固點愈低。",
+          "solution_md": "1. **計算有效粒子濃度 $i \\cdot C_m$**：\n   - (甲) 葡萄糖（非電解質，$i = 1$）：$1 \\times 0.10 = 0.10\\ m$\n   - (乙) $\\text{NaCl}$（完全解離，$i = 2$）：$2 \\times 0.08 = 0.16\\ m$\n   - (丙) $\\text{CaCl}_2$（完全解離，$i = 3$）：$3 \\times 0.06 = 0.18\\ m$\n   - (丁) $\\text{CH}_3\\text{COOH}$（弱酸，部分解離，$i = 1 + 0.013 = 1.013$）：$1.013 \\times 0.10 = 0.1013\\ m$\n2. **比較依數性質大小**：\n   有效粒子濃度順序：(丙) $>$ (乙) $>$ (丁) $>$ (甲)\n   - **沸點由高到低**（$T_b' = 100 + \\Delta T_b$）：**(丙) $>$ (乙) $>$ (丁) $>$ (甲)**\n   - **凝固點由高到低**（$T_f' = 0 - \\Delta T_f$，下降愈多反而愈低）：**(甲) $>$ (丁) $>$ (乙) $>$ (丙)**"
+        },
+        {
+          "example_id": "sh-11-che-01-01-ex-06",
+          "title": "範例 6：利用滲透壓測定高分子聚合物之莫耳質量",
+          "problem_md": "將 $1.50\\text{ g}$ 的某非電解質高分子聚合物溶於水並定容成 $250\\text{ mL}$ 溶液，在 $27^\\circ\\text{C}$ 下測得此溶液的滲透壓為 $15.2\\text{ mmHg}$。試求此高分子聚合物的莫耳質量（$\\text{g/mol}$）。（$R = 0.082\\ \\text{atm}\\cdot\\text{L}/(\\text{mol}\\cdot\\text{K})$）",
+          "hint_md": "由 $\\pi = C_M RT = \\frac{m}{M V} RT$，將壓力換算為 $\\text{atm}$、體積換算為 $\\text{L}$ 後求解 $M$。",
+          "solution_md": "1. **換算單位**：\n   - $\\pi = \\frac{15.2}{760} = 0.020\\text{ atm}$\n   - $V = 250\\text{ mL} = 0.250\\text{ L}$\n   - $T = 27 + 273 = 300\\text{ K}$\n   - 非電解質 $i = 1$\n2. **代入滲透壓公式求 $M$**：\n   $$\\pi = \\frac{m}{M V} RT \\implies M = \\frac{mRT}{\\pi V}$$\n   $$M = \\frac{1.50 \\times 0.082 \\times 300}{0.020 \\times 0.250} = \\frac{1.50 \\times 24.6}{0.0050} = 300 \\times 24.6 = 7380\\text{ g/mol}$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "sh-11-che-01-01-q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "在定溫 $27^\\circ\\text{C}$ 下，測得某未知氣體在 $1.2\\text{ atm}$ 時的密度為 $1.5\\text{ g/L}$。此氣體最有可能是下列何者？（原子量：$\\text{C}=12, \\text{N}=14, \\text{O}=16, \\text{H}=1$，$R = 0.082\\ \\text{atm}\\cdot\\text{L}/(\\text{mol}\\cdot\\text{K})$）",
+      "options": [
+        "(A) $\\text{CH}_4$",
+        "(B) $\\text{NO}$",
+        "(C) $\\text{N}_2$",
+        "(D) $\\text{CO}_2$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "利用 $PM = dRT$ 求莫耳質量：$M = \\frac{dRT}{P} = \\frac{1.5 \\times 0.082 \\times 300}{1.2} = \\frac{1.5 \\times 24.6}{1.2} = 30.75 \\approx 30\\text{ g/mol}$。各選項莫耳質量：$\\text{CH}_4=16$、$\\text{N}_2=28$、$\\text{NO}=30$、$\\text{CO}_2=44$，故選 (B)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "sh-11-che-01-01-q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "在 $27^\\circ\\text{C}$ 的密閉鋼瓶中裝有 $\\text{He}$ $8.0\\text{ g}$ 與 $\\text{CH}_4$ $16.0\\text{ g}$ 的混合氣體，測得瓶內總壓力為 $6.0\\text{ atm}$。請問瓶中 $\\text{CH}_4$ 的分壓為多少 $\\text{atm}$？（原子量：$\\text{He}=4, \\text{C}=12, \\text{H}=1$）",
+      "options": [
+        "(A) $1.5\\text{ atm}$",
+        "(B) $3.0\\text{ atm}$",
+        "(C) $2.0\\text{ atm}$",
+        "(D) $4.0\\text{ atm}$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "先求各氣體莫耳數：$n_{\\text{He}} = \\frac{8.0}{4} = 2.0\\text{ mol}$，$n_{\\text{CH}_4} = \\frac{16.0}{16} = 1.0\\text{ mol}$。總莫耳數 $n_{\\text{總}} = 3.0\\text{ mol}$，故 $P_{\\text{CH}_4} = X_{\\text{CH}_4} P_{\\text{總}} = \\frac{1.0}{3.0} \\times 6.0 = 2.0\\text{ atm}$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "sh-11-che-01-01-q-03",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於「真實氣體與理想氣體」以及「溶液依數性質」的敘述，下列哪些**正確**？（多選）",
+      "options": [
+        "(A) 同溫同壓下，分子間引力較弱的 $\\text{He}$ 比 $\\text{NH}_3$ 更接近理想氣體",
+        "(B) 提高溫度並增大壓力，可使真實氣體最接近理想氣體行為",
+        "(C) 在定溫下，將 $0.1\\text{ M}$ 葡萄糖水溶液與純水以半透膜隔開，純水分子會淨流向葡萄糖水溶液",
+        "(D) 含非揮發性溶質的水溶液在冷卻結冰時，首先析出的固體結晶為溶質與水的均勻固溶體",
+        "(E) 假設強電解質完全解離，同為 $0.1\\ m$ 的 $\\text{K}_2\\text{SO}_4$ 水溶液沸點高於 $\\text{MgSO}_4$ 水溶液"
+      ],
+      "answer": "(A)(C)(E)",
+      "explanation_md": "(A) 正確，$\\text{He}$ 為非極性單原子氣體且無氫鍵，引力遠小於具強氫鍵的 $\\text{NH}_3$。(B) 錯誤，應為「高溫、**低壓**」。(C) 正確，溶劑會由純溶劑（低滲透壓）流向溶液（高滲透壓）。(D) 錯誤，稀薄水溶液結冰時先析出的是**純冰**（純溶劑）。(E) 正確，$\\text{K}_2\\text{SO}_4$ 之 $i=3$，大於 $\\text{MgSO}_4$ 之 $i=2$，沸點上升幅度較大。",
+      "answer_type": "multi_choice"
+    },
+    {
+      "exercise_id": "sh-11-che-01-01-q-04",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "在 $25^\\circ\\text{C}$ 時，純水的飽和蒸氣壓為 $23.8\\text{ mmHg}$。若將 $18.0\\text{ g}$ 葡萄糖（$\\text{C}_6\\text{H}_{12}\\text{O}_6$，莫耳質量 $180\\text{ g/mol}$）完全溶於 $178.2\\text{ g}$ 純水中（水的莫耳質量 $18\\text{ g/mol}$），則此葡萄糖水溶液在 $25^\\circ\\text{C}$ 時的蒸氣壓下降量 $\\Delta P$ 為多少 $\\text{mmHg}$？（四捨五入至小數點後兩位）",
+      "answer": "0.24 mmHg",
+      "explanation_md": "葡萄糖莫耳數 $n_{\\text{溶質}} = \\frac{18.0}{180} = 0.10\\text{ mol}$；水莫耳數 $n_{\\text{水}} = \\frac{178.2}{18} = 9.90\\text{ mol}$。溶質莫耳分率 $X_{\\text{溶質}} = \\frac{0.10}{9.90 + 0.10} = 0.010$。由拉午耳定律 $\\Delta P = X_{\\text{溶質}} P_{\\text{水}}^\\circ = 0.010 \\times 23.8 = 0.238 \\approx 0.24\\text{ mmHg}$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "sh-11-che-01-01-q-05",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "將 $0.10\\text{ mol}$ 的弱酸 $\\text{HA}$ 溶於 $500\\text{ g}$ 純水中，測得此水溶液在 $1\\text{ atm}$ 下的凝固點為 $-0.4092^\\circ\\text{C}$。已知純水的莫耳凝固點下降常數 $K_f = 1.86\\ ^\\circ\\text{C}/m$。試求：\n(1) 該弱酸 $\\text{HA}$ 在此濃度下的凡特荷夫因子 $i$。\n(2) 此弱酸 $\\text{HA}$ 在水溶液中的解離百分率（\\%）。",
+      "answer": "(1) i = 1.10；(2) 10%",
+      "explanation_md": "1. 先求重量莫耳濃度 $C_m = \\frac{0.10\\text{ mol}}{0.500\\text{ kg}} = 0.20\\ m$。\n   由 $\\Delta T_f = i K_f C_m$ 得：\n   $$0.4092 = i \\times 1.86 \\times 0.20 = 0.372\\,i \\implies i = \\frac{0.4092}{0.372} = 1.10$$\n2. 弱酸解離為 $\\text{HA} \\rightleftharpoons \\text{H}^+ + \\text{A}^-$，每莫耳完全解離可得 $\\nu = 2$ 莫耳離子。\n   代入 $i = 1 + (\\nu - 1)\\alpha$：\n   $$1.10 = 1 + (2 - 1)\\alpha \\implies \\alpha = 0.10 = 10\\%$$",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

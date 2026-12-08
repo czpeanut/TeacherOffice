@@ -1,0 +1,315 @@
+{
+  "id": "jh-7-eng-01-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "上",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第一冊：基礎句型與現在簡單式",
+    "section_code": "1-3",
+    "section_title": "現在簡單式與頻率副詞",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 2,
+    "tags": [
+      "現在簡單式",
+      "第三人稱單數",
+      "助動詞do/does",
+      "頻率副詞",
+      "108課綱"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "jh-7-eng-01-01",
+    "jh-7-eng-01-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：現在簡單式的使用時機與第三人稱單數變化",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "**現在簡單式**用來表達「**現在的事實或狀態**」、「**習慣性／重複發生的動作**」以及「**不變的真理**」。\n- **鐵律**：在現在簡單式肯定句中，當主詞是**第三人稱單數**（`he / she / it` 或單數名詞），一般動詞字尾必須做**單數變化（+s / +es / 去y+ies）**！"
+      },
+      "markdown_content": "英文的一個簡單句只能有一個主要動詞（Be 動詞與一般動詞不可同時當作主要動詞）。當我們要表達「看書、打籃球、喜歡、有……」等具體動作時，就要使用**一般動詞**。\n\n### 第三人稱單數動詞變化規則（與名詞複數規則幾乎相同！）\n1. **一般動詞**：直接 `+ s`（`plays`, `likes`, `reads`）。\n2. **字尾為 o, s, x, ch, sh**：`+ es`（`goes`, `does`, `washes`, `watches`, `fixes`）。\n3. **子音 + y 結尾**：去 y `+ ies`（`studies`, `flies`, `cries`）；若是「母音 + y」則直接 `+ s`（`plays`, `buys`）。\n4. **特殊不規則**：`have` $\\rightarrow$ `has`（有、吃、喝）。\n\n### 常見現在簡單式時間副詞\n`every day / week / morning`（每天／週／早上）、`on Mondays`（每逢週一）、`on weekends`（在週末）。",
+      "tables": [
+        {
+          "caption": "現在簡單式一般動詞與第三人稱單數變化對照表",
+          "headers": [
+            "動詞類型",
+            "原形動詞（I/You/We/They 用）",
+            "三單動詞（He/She/It/單數名詞 用）",
+            "變化規則說明"
+          ],
+          "rows": [
+            [
+              "一般動詞",
+              "like, run, walk, eat",
+              "likes, runs, walks, eats",
+              "直接 + s"
+            ],
+            [
+              "o, s, x, ch, sh 結尾",
+              "go, do, wash, watch, fix",
+              "goes, does, washes, watches, fixes",
+              "字尾 + es"
+            ],
+            [
+              "子音 + y 結尾",
+              "study, fly, carry, try",
+              "studies, flies, carries, tries",
+              "去 y + ies"
+            ],
+            [
+              "母音 + y 結尾",
+              "play, buy, stay, enjoy",
+              "plays, buys, stays, enjoys",
+              "直接 + s（不可去 y）"
+            ],
+            [
+              "完全不規則",
+              "have",
+              "has",
+              "必須背誦：have → has"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到「我喜歡音樂」，寫成 `I am like music.`。",
+          "correction": "錯！`am` 是 Be 動詞，`like` 是「喜歡」（一般動詞），一個句子**不能同時出現兩個主要動詞**！正確寫法是 `I like music.`。"
+        },
+        {
+          "myth": "`Amy play basketball every day.` 或 `Tom studys English.`。",
+          "correction": "錯！`Amy` 是第三人稱單數，`play` 要加 s（`Amy plays...`）；`study` 是「子音 d + y」，必須去 y 加 ies（`Tom studies...`）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：現在簡單式動詞變化應用",
+          "problem_md": "請填入括號內動詞的正確形式：\n1. My brother ____ (have) breakfast at 7:00 every morning, and then he ____ (go) to school.\n2. Kevin and his sister ____ (watch) TV on weekends.",
+          "hint_md": "先圈出主詞，判斷是否為「第三人稱單數」；第 2 題 `Kevin and his sister` 是兩個人（複數）。",
+          "solution_md": "1. `My brother` 與 `he` 皆為第三人稱單數，故 `have` 變 **has**，`go` 加 `es` 變 **goes**。\n2. `Kevin and his sister` 為複數主詞（等於 `they`），動詞保持原形 **watch**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：助動詞 do / does 的否定句與疑問句",
+      "highlight_box": {
+        "label": "助動詞現身鐵則",
+        "content_md": "一般動詞**不能自己加 not**，也**不能自己移到句首**！必須請出助動詞 **do / does** 幫忙：\n- **否定句**：`主詞 + don't / doesn't + 原形動詞`\n- **Yes/No 疑問句**：`Do / Does + 主詞 + 原形動詞 + ... ?`\n- **超級鐵則**：**助動詞一出現，後面的動詞就變回原形（現形記）！**"
+      },
+      "markdown_content": "在現在簡單式中，一般動詞的否定與疑問句皆需使用助動詞：\n- 主詞為 `I / you / we / they` 或複數名詞：用 **do**（否定縮寫 `don't`）。\n- 主詞為 `he / she / it` 或單數名詞：用 **does**（否定縮寫 `doesn't`）。\n\n### 句型變換口訣：「照妖鏡法則」\n助動詞 `do / does / don't / doesn't` 就像一面照妖鏡，只要它們出現在句子裡，原本動詞身上的 `-s / -es / -ies` 或 `has` 都要立刻卸妝，**還原成原形動詞（V）**！\n- 例如：`She has a bike.` $\\rightarrow$ 否定：`She doesn't have a bike.`（不可寫 `doesn't has`）。\n- 疑問：`Does she have a bike?` $\\rightarrow$ 簡答：`Yes, she does.` / `No, she doesn't.`（用什麼問，就用什麼簡答！）。\n\n### Wh- 疑問句（搭配助動詞）\n`What / Where / When / How + do/does + 主詞 + 原形動詞...?`\n- `What does your sister do after school?`（你妹妹放學後做什麼？）$\\rightarrow$ `She practices the piano.`（注意回答不用 `does` 時，三單動詞要恢復加 `s`！）。",
+      "tables": [
+        {
+          "caption": "Be 動詞 vs. 一般動詞（do/does）句型大對決",
+          "headers": [
+            "句型項目",
+            "Be 動詞句型",
+            "一般動詞句型（非三單）",
+            "一般動詞句型（三單）"
+          ],
+          "rows": [
+            [
+              "肯定句",
+              "He is busy.",
+              "They play tennis.",
+              "She plays tennis."
+            ],
+            [
+              "否定句",
+              "He isn't busy.",
+              "They don't play tennis.",
+              "She doesn't play tennis."
+            ],
+            [
+              "Yes/No 疑問句",
+              "Is he busy?",
+              "Do they play tennis?",
+              "Does she play tennis?"
+            ],
+            [
+              "簡答",
+              "Yes, he is. / No, he isn't.",
+              "Yes, they do. / No, they don't.",
+              "Yes, she does. / No, she doesn't."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-do-does-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-3-1：一般動詞否定句與疑問句轉換流程",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[一般動詞肯定句] --> B{主詞是三單嗎?}\n  B -->|是: he/she/it/單數| C[請出 does <br/>/ doesn't]\n  B -->|否: I/you/we/they/複數| D[請出 do / don't]\n  C --> E[後面動詞還原成原形 V]\n  D --> E\n  E --> F[簡答用原助動詞 <br/>does/do 回答]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "寫出 `Does he likes dogs?` 或 `She doesn't has a cat.`。",
+          "correction": "錯！`does / doesn't` 已經替動詞扛起第三人稱單數的任務了，後方的動詞必須**變回原形**：`Does he like dogs?` 與 `She doesn't have a cat.`。"
+        },
+        {
+          "myth": "問句是 `Do you have a pen?`，簡答寫 `Yes, I have.`。",
+          "correction": "錯！英文簡答原則是「**用什麼問，就用什麼答**」。用 `Do` 問，簡答必須用 `do`：`Yes, I do.` / `No, I don't.`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：肯定句與疑問句改寫",
+          "problem_md": "依提示改寫句子：\n1. `Eric studies math every night.`（改為否定句）\n2. `Does Mia like apples?`（請先否定簡答，再補充她喜歡香蕉）",
+          "hint_md": "第 1 題 `studies` 在 `doesn't` 之後要還原為 `study`；第 2 題詳答時沒有助動詞，`like` 記得加 `s`。",
+          "solution_md": "1. **Eric doesn't study math every night.**\n2. **No, she doesn't. She likes bananas.**"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：頻率副詞（always ~ never）與句中位置",
+      "highlight_box": {
+        "label": "位置黃金口訣",
+        "content_md": "- **口訣**：「**Be 助之後，一般動詞之前；簡答時放 Be／助動詞之前！**」\n- 常見頻率由高到低：`always (100%) > usually (80%) > often (60%) > sometimes (40%) > seldom (15%) > never (0%)`。\n- 詢問頻率的疑問詞為 **How often**（多久一次）。"
+      },
+      "markdown_content": "頻率副詞用來修飾動作發生的頻率高低，常搭配現在簡單式使用。\n\n### 1. 頻率副詞的位置規則\n1. **放在 Be 動詞之後**：`Amy is always happy.`（Amy 總是很快樂。）\n2. **放在助動詞（do / does / can）之後**：`He doesn't often eat fast food.`（他不常吃速食。）\n3. **放在一般動詞之前**：`I usually walk to school.`（我通常走路上學。）\n4. **特別注意 — 簡答句的位置**：因為簡答句中 Be 動詞或助動詞位於句尾，為避免語氣突兀，頻率副詞要放在 **Be 動詞／助動詞「前面」**！\n   - `Are you often late for school?` $\\rightarrow$ `No, I never am.` / `Yes, I sometimes am.`\n   - `Does he always get up early?` $\\rightarrow$ `Yes, he always does.`\n5. **例外補充**：`sometimes` 彈性最大，除了上述位置，還可以放在**句首或句尾**（例如：`Sometimes I read comic books.`）。\n\n### 2. 頻率問句：How often\n- `How often do you brush your teeth?` $\\rightarrow$ `I brush my teeth twice a day.`（常見次數回答：`once` 一次、`twice` 兩次、`three times` 三次）。\n- **注意**：`seldom`（很少）和 `never`（從不）本身已帶否定意味，**不可再與 `don't / doesn't / isn't` 連用**，避免雙重否定！",
+      "tables": [
+        {
+          "caption": "頻率副詞程度與例句對照表",
+          "headers": [
+            "頻率副詞",
+            "中文意義",
+            "約略頻率",
+            "句中位置例句（Be 後／動前）"
+          ],
+          "rows": [
+            [
+              "always",
+              "總是、一直",
+              "100%",
+              "She is always kind. / He always gets up at six."
+            ],
+            [
+              "usually",
+              "通常",
+              "80%",
+              "We usually have lunch at school."
+            ],
+            [
+              "often",
+              "常常",
+              "60%",
+              "Do you often play basketball?"
+            ],
+            [
+              "sometimes",
+              "有時候",
+              "40%",
+              "Sometimes it rains in May. / I am sometimes late."
+            ],
+            [
+              "seldom",
+              "很少、幾乎不",
+              "15%",
+              "My dad seldom drinks coffee. (帶否定意涵)"
+            ],
+            [
+              "never",
+              "從不、絕不",
+              "0%",
+              "I never tell a lie. (帶否定意涵)"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-frequency-scale",
+          "kind": "svg",
+          "caption": "圖 1-3-2：常見頻率副詞百分比光譜圖",
+          "alt_text": "從 0% never 到 100% always 的頻率副詞數線圖",
+          "code": "<svg viewBox=\"0 0 600 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <linearGradient id=\"freqGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n      <stop offset=\"0%\" stop-color=\"#e74c3c\"/>\n      <stop offset=\"50%\" stop-color=\"#f39c12\"/>\n      <stop offset=\"100%\" stop-color=\"#27ae60\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"40\" y=\"52\" width=\"520\" height=\"10\" rx=\"5\" fill=\"url(#freqGrad)\"/>\n  <circle cx=\"40\" cy=\"57\" r=\"6\" fill=\"#c0392b\"/>\n  <text x=\"40\" y=\"34\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#c0392b\">never</text>\n  <text x=\"40\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#555\">0% (從不)</text>\n  <circle cx=\"125\" cy=\"57\" r=\"6\" fill=\"#d35400\"/>\n  <text x=\"125\" y=\"34\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">seldom</text>\n  <text x=\"125\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#555\">15% (很少)</text>\n  <circle cx=\"245\" cy=\"57\" r=\"6\" fill=\"#e67e22\"/>\n  <text x=\"245\" y=\"34\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#e67e22\">sometimes</text>\n  <text x=\"245\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#555\">40% (有時)</text>\n  <circle cx=\"355\" cy=\"57\" r=\"6\" fill=\"#2980b9\"/>\n  <text x=\"355\" y=\"34\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2980b9\">often</text>\n  <text x=\"355\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#555\">60% (常常)</text>\n  <circle cx=\"460\" cy=\"57\" r=\"6\" fill=\"#1e8449\"/>\n  <text x=\"460\" y=\"34\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">usually</text>\n  <text x=\"460\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#555\">80% (通常)</text>\n  <circle cx=\"560\" cy=\"57\" r=\"6\" fill=\"#145a32\"/>\n  <text x=\"560\" y=\"34\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#145a32\">always</text>\n  <text x=\"560\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#555\">100% (總是)</text>\n  <text x=\"300\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2c3e50\">位置口訣：Be 動詞之後、一般動詞之前；簡答放 Be/助動詞之前</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "寫 `He doesn't never play computer games.` 或 `Is he always late? Yes, he is always.`。",
+          "correction": "錯！第一句為雙重否定，應改為 `He never plays computer games.`（`never` 後的動詞一樣要依主詞變化！）；第二句是簡答句，頻率副詞須放在 `is` 前面，改為 `Yes, he always is.`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：頻率副詞位置與簡答判斷",
+          "problem_md": "請選出或寫出正確句子：\n1. 將 `always` 放入 `My sister is happy.` 中。\n2. 回答問題：`Do you often go to the movies?`（請用 `seldom` 做簡答）",
+          "hint_md": "第 1 題找 Be 動詞 `is`；第 2 題是簡答句，頻率副詞放助動詞前面。",
+          "solution_md": "1. **My sister is always happy.**（Be 動詞之後）\n2. **No, I seldom do.**（簡答放助動詞 `do` 之前，且 `seldom` 表否定，開頭用 `No`）"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "A: ____ your sister ____ a dog?\nB: No, she doesn't. She has two cats.",
+      "options": [
+        "(A) Do ; has",
+        "(B) Does ; have",
+        "(C) Does ; has",
+        "(D) Is ; have"
+      ],
+      "answer": "(B)",
+      "explanation_md": "主詞 `your sister` 為第三人稱單數，一般動詞疑問句須借用助動詞 `Does`，而助動詞後方的動詞必須還原為原形 `have`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "Jason is a good student. He ____ late for school.",
+      "options": [
+        "(A) doesn't never",
+        "(B) never is",
+        "(C) is never",
+        "(D) never does"
+      ],
+      "answer": "(C)",
+      "explanation_md": "`late` 是形容詞，需搭配 Be 動詞 `is`（不可用助動詞 `doesn't`），頻率副詞 `never` 放在 Be 動詞之後，故選 `is never`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "A: Does Tom always help his mom with the housework?\nB: Yes, ____.",
+      "options": [
+        "(A) he does always",
+        "(B) always he does",
+        "(C) he is always",
+        "(D) he always does"
+      ],
+      "answer": "(D)",
+      "explanation_md": "問句以助動詞 `Does` 提問，簡答須用 `does`；且在簡答句中，頻率副詞必須放在助動詞之前，故選 `he always does`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "A: ____ ____ do you visit your grandparents?\nB: Twice a month.",
+      "answer": "How often",
+      "explanation_md": "答句回答「一個月兩次」（頻率），因此問句需使用詢問頻率的疑問詞組 `How often`。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

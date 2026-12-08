@@ -1,0 +1,350 @@
+{
+  "id": "sh-12-bio-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "選修上",
+    "subject": "biology",
+    "subject_name": "生物",
+    "unit_code": "1",
+    "unit_title": "選修生物 III–IV：分子生物與演化生態",
+    "section_code": "1-1",
+    "section_title": "DNA 複製、轉錄、轉譯與操縱組調控",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "DNA複製",
+      "轉錄",
+      "轉譯",
+      "中心法則",
+      "操縱組",
+      "基因調控",
+      "108課綱"
+    ],
+    "estimated_minutes": 60
+  },
+  "prerequisites": [
+    "sh-10-bio-01-03"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：DNA 半保留複製機制與複製叉酵素合作",
+      "highlight_box": {
+        "label": "核心定理與原則",
+        "content_md": "1. **半保留複製（Semiconservative Replication）**：Meselson 與 Stahl 以 $^{15}\\text{N}$、$^{14}\\text{N}$ 同位素密度梯度離心實驗證實，子代 DNA 皆保留**一股親代舊股**與**一股新合成股**。\n2. **方向性鐵則**：所有 **DNA 聚合酶**皆只能將去氧核糖核苷三磷酸（dNTP）接在新生股的 **$3'$ 端游離 $-\\text{OH}$** 上，故新生股合成方向必為 **$5' \\rightarrow 3'$**（模板讀取方向為 $3' \\rightarrow 5'$）。"
+      },
+      "markdown_content": "在細胞週期的 **S 期（合成期）**，雙股 DNA 必須精確複製以傳遞遺傳訊息給子細胞。由於雙股 DNA 呈**反向平行（antiparallel）**排列，而 DNA 聚合酶僅能沿 $5' \\rightarrow 3'$ 方向延長核酸鏈，因此複製叉（replication fork）兩側的合成模式截然不同：\n\n1. **複製起點與解旋**：\n   - 原核生物（環狀 DNA）通常只有**單一複製起點**；真核生物（線狀染色體）則具有**多個複製起點**以縮短複製時間。\n   - **解旋酶（Helicase）**打斷鹼基間的氫鍵使雙股分開；**單股 DNA 結合蛋白（SSB）**附著於單股模板上防止重新配對；**拓樸異構酶（Topoisomerase）**切開並重接磷酸雙酯鍵以釋放複製叉前方的超螺旋張力。\n2. **引子合成與股鏈延伸**：\n   - DNA 聚合酶**無法從頭合成**新股，必須先由 **RNA 引子酶（Primase）**以模板合成一段短的 **RNA 引子（primer）**，提供游離的 $3'-\\text{OH}$ 端。\n   - **領先股（Leading strand）**：模板方向為 $3' \\rightarrow 5'$（與複製叉前進方向一致），僅需**一個 RNA 引子**即可由 DNA 聚合酶 III 連續合成。\n   - **延遲股（Lagging strand）**：模板方向為 $5' \\rightarrow 3'$（與複製叉前進方向相反），必須分段合成朝向遠離複製叉方向的短片段，稱為**岡崎片段（Okazaki fragments）**，每一片段皆須先合成一段 RNA 引子。\n3. **引子置換與缺口接合**：\n   - 在大腸桿菌中，**DNA 聚合酶 I** 負責移除 RNA 引子並以去氧核糖核苷酸填補空缺；最後由 **DNA 連接酶（DNA ligase）**催化形成磷酸雙酯鍵，將岡崎片段接合成完整連續的新股。\n4. **真核端粒（Telomere）縮短問題**：線狀染色體末端的延遲股在 RNA 引子移除後，因缺乏上游 $3'-\\text{OH}$ 供 DNA 聚合酶填補，每次複製會使染色體末端略微縮短；生殖細胞與癌細胞可藉由**端粒酶（Telomerase）**利用自身攜帶的 RNA 模板延長端粒。",
+      "tables": [
+        {
+          "caption": "DNA 複製過程參與之關鍵酵素與蛋白質功能比較表",
+          "headers": [
+            "酵素 / 蛋白質名稱",
+            "主要生理功能",
+            "作用化學鍵 / 產物",
+            "備註"
+          ],
+          "rows": [
+            [
+              "解旋酶（Helicase）",
+              "沿複製叉移動，解開雙股 DNA 螺旋",
+              "打斷鹼基對之間的**氫鍵**",
+              "消耗 ATP"
+            ],
+            [
+              "拓樸異構酶（Topoisomerase）",
+              "解除複製叉前方因解旋產生的超螺旋扭轉張力",
+              "暫時切斷並重新接合磷酸雙酯鍵",
+              "避免 DNA 斷裂打結"
+            ],
+            [
+              "單股結合蛋白（SSB）",
+              "穩定分開的單股 DNA 模板",
+              "非共價結合單股 DNA 骨架",
+              "防止單股再度形成雙股或被核酸酶分解"
+            ],
+            [
+              "引子酶（Primase）",
+              "合成一小段與模板互補的 **RNA 引子**",
+              "形成磷酸雙酯鍵（提供 $3'-\\text{OH}$）",
+              "屬於一種特化的 RNA 聚合酶"
+            ],
+            [
+              "DNA 聚合酶 III（原核）",
+              "催化 dNTP 聚合，沿 $5' \\rightarrow 3'$ 方向延長 DNA 鏈",
+              "形成磷酸雙酯鍵並釋放焦磷酸（$\\text{PP}_i$）",
+              "具 $3' \\rightarrow 5'$ 外切校正（proofreading）活性"
+            ],
+            [
+              "DNA 聚合酶 I（原核）",
+              "移除 RNA 引子並補上對應的 DNA 核苷酸",
+              "具 $5' \\rightarrow 3'$ 外切與聚合活性",
+              "置換完成後仍留有一個切口（nick）"
+            ],
+            [
+              "DNA 連接酶（DNA ligase）",
+              "將相鄰岡崎片段或置換後的切口共價連接",
+              "催化形成**磷酸雙酯鍵**",
+              "需消耗 ATP（或 $\\text{NAD}^+$）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-replication-fork",
+          "kind": "svg",
+          "caption": "圖 1-1-1：DNA 半保留複製叉結構、領先股與延遲股（岡崎片段）合成方向示意圖",
+          "alt_text": "複製叉向右前進，上方領先股連續向複製叉方向 5' 到 3' 合成，下方延遲股分段遠離複製叉方向合成多個岡崎片段",
+          "code": "<svg viewBox=\"0 0 640 290\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"4\" y=\"4\" width=\"632\" height=\"282\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"320\" y=\"26\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0f172a\">DNA 複製叉：領先股（連續）vs. 延遲股（不連續岡崎片段）</text>\n\n  <!-- Upper parental template (3' left to 5' right) -->\n  <line x1=\"45\" y1=\"70\" x2=\"445\" y2=\"70\" stroke=\"#1e3a8a\" stroke-width=\"3\"/>\n  <line x1=\"445\" y1=\"70\" x2=\"485\" y2=\"132\" stroke=\"#1e3a8a\" stroke-width=\"3\"/>\n  <line x1=\"485\" y1=\"132\" x2=\"605\" y2=\"132\" stroke=\"#1e3a8a\" stroke-width=\"3\"/>\n  <text x=\"26\" y=\"74\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">3'</text>\n  <text x=\"612\" y=\"136\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">5'</text>\n  <text x=\"165\" y=\"54\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">親代模板股（3' → 5'）</text>\n\n  <!-- Lower parental template (5' left to 3' right) -->\n  <line x1=\"45\" y1=\"225\" x2=\"445\" y2=\"225\" stroke=\"#1e3a8a\" stroke-width=\"3\"/>\n  <line x1=\"445\" y1=\"225\" x2=\"485\" y2=\"162\" stroke=\"#1e3a8a\" stroke-width=\"3\"/>\n  <line x1=\"485\" y1=\"162\" x2=\"605\" y2=\"162\" stroke=\"#1e3a8a\" stroke-width=\"3\"/>\n  <text x=\"26\" y=\"229\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">5'</text>\n  <text x=\"612\" y=\"166\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">3'</text>\n  <text x=\"165\" y=\"245\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">親代模板股（5' → 3'）</text>\n\n  <!-- Leading strand (new: 5' left to 3' right) -->\n  <rect x=\"45\" y=\"91\" width=\"24\" height=\"6\" fill=\"#ea580c\"/>\n  <line x1=\"69\" y1=\"94\" x2=\"428\" y2=\"94\" stroke=\"#15803d\" stroke-width=\"3\"/>\n  <polygon points=\"438,94 424,88 424,100\" fill=\"#15803d\"/>\n  <text x=\"26\" y=\"98\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">5'</text>\n  <text x=\"443\" y=\"98\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">3'</text>\n  <text x=\"235\" y=\"116\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">領先股（連續合成 5' → 3'）</text>\n\n  <!-- Lagging strand Okazaki fragments (new: 5' right to 3' left) -->\n  <!-- Fragment 1 -->\n  <line x1=\"55\" y1=\"200\" x2=\"150\" y2=\"200\" stroke=\"#15803d\" stroke-width=\"3\"/>\n  <polygon points=\"45,200 59,194 59,206\" fill=\"#15803d\"/>\n  <rect x=\"150\" y=\"197\" width=\"20\" height=\"6\" fill=\"#ea580c\"/>\n  <text x=\"26\" y=\"204\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">3'</text>\n  <text x=\"173\" y=\"204\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">5'</text>\n\n  <!-- Fragment 2 -->\n  <line x1=\"200\" y1=\"200\" x2=\"295\" y2=\"200\" stroke=\"#15803d\" stroke-width=\"3\"/>\n  <polygon points=\"190,200 204,194 204,206\" fill=\"#15803d\"/>\n  <rect x=\"295\" y=\"197\" width=\"20\" height=\"6\" fill=\"#ea580c\"/>\n  <text x=\"180\" y=\"188\" font-size=\"12\" fill=\"#15803d\">3'</text>\n  <text x=\"318\" y=\"204\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">5'</text>\n\n  <!-- Fragment 3 -->\n  <line x1=\"345\" y1=\"200\" x2=\"420\" y2=\"200\" stroke=\"#15803d\" stroke-width=\"3\"/>\n  <polygon points=\"335,200 349,194 349,206\" fill=\"#15803d\"/>\n  <rect x=\"420\" y=\"197\" width=\"20\" height=\"6\" fill=\"#ea580c\"/>\n  <text x=\"325\" y=\"188\" font-size=\"12\" fill=\"#15803d\">3'</text>\n  <text x=\"443\" y=\"204\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">5'</text>\n\n  <text x=\"255\" y=\"174\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">延遲股：岡崎片段（分段 5' → 3' 合成）</text>\n\n  <!-- Helicase & Fork direction -->\n  <polygon points=\"460,147 488,128 488,166\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/>\n  <text x=\"478\" y=\"151\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#854d0e\">解旋酶</text>\n  <line x1=\"515\" y1=\"105\" x2=\"578\" y2=\"105\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <polygon points=\"586,105 574,100 574,110\" fill=\"#dc2626\"/>\n  <text x=\"550\" y=\"94\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#dc2626\">複製叉前進方向</text>\n\n  <!-- Legend -->\n  <rect x=\"50\" y=\"260\" width=\"16\" height=\"6\" fill=\"#ea580c\"/>\n  <text x=\"72\" y=\"267\" font-size=\"12\" fill=\"#334155\">RNA 引子（由引子酶合成）</text>\n  <line x1=\"250\" y1=\"263\" x2=\"270\" y2=\"263\" stroke=\"#15803d\" stroke-width=\"3\"/>\n  <text x=\"276\" y=\"267\" font-size=\"12\" fill=\"#334155\">新生 DNA 股</text>\n  <text x=\"400\" y=\"267\" font-size=\"12\" fill=\"#7c2d12\">★ 片段間缺口由 DNA 連接酶接合</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "延遲股的合成方向是 $3' \\rightarrow 5'$，所以和領先股相反。",
+          "correction": "極易誤解！**無論領先股或延遲股，新生 DNA 的合成方向永遠是 $5' \\rightarrow 3'$**。兩者的差異在於「相對於複製叉移動方向」：領先股朝向複製叉前進方向連續合成；延遲股則背離複製叉方向分段合成。"
+        },
+        {
+          "myth": "RNA 引子是由 DNA 聚合酶直接合成，且複製完成後會永遠留在子代 DNA 中。",
+          "correction": "錯！DNA 聚合酶無法從頭啟動聚合，引子必須由 **RNA 引子酶（Primase）**合成；複製結束前，該段 RNA 引子會被 DNA 聚合酶 I 切除並置換為 DNA，最後由 DNA 連接酶封口。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：Meselson-Stahl 半保留複製同位素比例計算",
+          "problem_md": "將含有全重鏈（$^{15}\\text{N}/^{15}\\text{N}$）的大腸桿菌移入僅含 $^{14}\\text{N}$ 的培養基中，令其連續進行 $3$ 次細胞分裂（複製 $3$ 個世代）。試求第 $3$ 代子代 DNA 分子中：\n(1) 含 $^{15}\\text{N}$ 的 DNA 分子數佔總 DNA 分子數的比例為何？\n(2) 全輕鏈（$^{14}\\text{N}/^{14}\\text{N}$）與半重半輕鏈（$^{15}\\text{N}/^{14}\\text{N}$）的分子數比為何？",
+          "hint_md": "不管複製幾代，親代原本的 $2$ 條 $^{15}\\text{N}$ 單股永遠不會消失，只會分別進入 $2$ 個不同的雙股 DNA 分子中。",
+          "solution_md": "設親代共有 $1$ 個雙股 DNA 分子（含 $2$ 條 $^{15}\\text{N}$ 單股）。\n1. 經過 $n = 3$ 次複製後，總雙股 DNA 分子數為 $2^3 = 8$ 個。\n2. 依據**半保留複製**原則，原始 $2$ 條 $^{15}\\text{N}$ 單股各自作為模板，形成 $2$ 個 $^{15}\\text{N}/^{14}\\text{N}$ 雜合分子；其餘 $8 - 2 = 6$ 個皆為 $^{14}\\text{N}/^{14}\\text{N}$ 全輕鏈分子。\n3. 故：\n   - (1) 含 $^{15}\\text{N}$ 的 DNA 分子比例為 $\\frac{2}{8} = \\frac{1}{4}$（$25\\%$）。\n   - (2) 全輕鏈：雜合鏈 $= 6 : 2 = 3 : 1$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：中心法則—轉錄、轉錄後修飾與轉譯",
+      "highlight_box": {
+        "label": "中心法則與核心規律",
+        "content_md": "- **中心法則（Central Dogma）**：$\\text{DNA} \\xrightarrow{\\text{轉錄}} \\text{RNA} \\xrightarrow{\\text{轉譯}} \\text{多肽鏈（蛋白質）}$（部分反轉錄病毒可進行 $\\text{RNA} \\xrightarrow{\\text{反轉錄酶}} \\text{DNA}$）。\n- **鹼基配對**：轉錄時遵循 $A \\rightarrow U$、$T \\rightarrow A$、$G \\leftrightarrow C$；新生 RNA 方向亦為 **$5' \\rightarrow 3'$**，模板股讀取方向為 **$3' \\rightarrow 5'$**。\n- **核糖體方向**：核糖體沿 mRNA 的 **$5' \\rightarrow 3'$** 移動，合成多肽鏈由 **N 端（胺基端）$\\rightarrow$ C 端（羧基端）**。"
+      },
+      "markdown_content": "基因表現包含**轉錄**與**轉譯**兩大階段，在原核與真核生物中有顯著的空間與機制差異：\n\n1. **轉錄（Transcription）**：\n   - **RNA 聚合酶（RNA polymerase）**辨識基因上游的**啟動子（Promoter）**並從頭起始合成，**不需要引子**，亦無 DNA 聚合酶般的校對機制。\n   - 雙股 DNA 中實際被讀取作為模板的一股稱為**模板股（template strand，又稱反義股）**；另一股未作為模板但鹼基序列與 mRNA 幾乎相同（僅 $T$ 換成 $U$）者稱為**編碼股（coding strand，又稱有義股）**。\n   - **真核生物轉錄後修飾（RNA Processing）**：細胞核內合成的**前驅 mRNA（pre-mRNA）**須經三項加工才成為成熟 mRNA 並輸出至細胞質：\n     1. **$5'$ 端加帽（$5'$ cap）**：加上甲基化鳥糞嘌呤核苷酸，保護 mRNA 不被水解並協助核糖體結合。\n     2. **$3'$ 端加尾（Poly-A tail）**：接上約 $100 \\sim 250$ 個腺苷酸，維持穩定度與協助核輸出。\n     3. **RNA 剪接（Splicing）**：藉由**剪接體（Spliceosome）**切除**內含子（Intron）**，將**外顯子（Exon）**連接起來；藉由**選擇性剪接（Alternative splicing）**，同一基因可產生多種不同蛋白質。\n2. **轉譯（Translation）**：\n   - **遺傳密碼（密碼子 Codon）**：mRNA 上每 $3$ 個相鄰核苷酸構成一個密碼子，共 $4^3 = 64$ 種，其中 **$\\text{AUG}$** 為起始密碼子（編碼甲硫胺酸 Met），**$\\text{UAA}$、$\\text{UAG}$、$\\text{UGA}$** 為終止密碼子（不對應任何胺基酸，由釋放因子辨識）。遺傳密碼具有**簡併性（簡並性，degeneracy）**與跨物種的**通用性**。\n   - **tRNA 與核糖體**：tRNA 藉**胺醯-tRNA 合成酶**在 $3'$ 端接上特定胺基酸，並以**反密碼子（Anticodon）**與 mRNA 密碼子反向互補配對（第 3 位鹼基具**搖擺配對 wobble** 彈性）。核糖體大次單元具 **E（離開）、P（肽醯）、A（胺醯）** 三個位點，由肽醯轉移酶催化形成**肽鍵**。",
+      "tables": [
+        {
+          "caption": "原核生物 vs. 真核生物基因轉錄與轉譯特徵比較表",
+          "headers": [
+            "比較項目",
+            "原核生物（如大腸桿菌）",
+            "真核生物（如人類、酵母菌）"
+          ],
+          "rows": [
+            [
+              "轉錄與轉譯場所",
+              "皆在細胞質中進行，可**邊轉錄邊轉譯（偶聯）**",
+              "轉錄在**細胞核**，轉譯在**細胞質**（時空完全分隔）"
+            ],
+            [
+              "RNA 聚合酶種類",
+              "主要僅 $1$ 種核心酵素",
+              "至少 $3$ 種（RNA Pol I、II、III；mRNA 由 Pol II 合成）"
+            ],
+            [
+              "啟動子辨識機制",
+              "$\\sigma$ 因子直接辨識 $-10$、$-35$ 區",
+              "須一般**轉錄因子（TFs）**先結合 TATA box 再招募酵素"
+            ],
+            [
+              "轉錄後修飾",
+              "幾乎無內含子，**無需**加帽、加尾或剪接",
+              "須進行 **$5'$ 加帽、$3'$ 多腺苷酸尾、RNA 剪接**"
+            ],
+            [
+              "核糖體規格",
+              "$70\\text{S}$（$50\\text{S} + 30\\text{S}$）",
+              "$80\\text{S}$（$60\\text{S} + 40\\text{S}$）；粒線體與葉綠體內為 $70\\text{S}$"
+            ],
+            [
+              "多肽鏈起始胺基酸",
+              "甲醯甲硫胺酸（fMet）",
+              "甲硫胺酸（Met）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-central-dogma",
+          "kind": "mermaid",
+          "caption": "圖 1-1-2：真核生物遺傳訊息流向與轉錄後修飾流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28, 'padding': 8}}}%%\nflowchart TD\n  A[雙股 DNA 基因] -->|RNA聚合酶II 轉錄| B[前驅 mRNA <br/>pre-mRNA]\n  B -->|5'加帽 + 3'加尾 + 剪接切除內含子| C[成熟 mRNA]\n  C -->|經核孔進入細胞質| D[核糖體 80S 結合]\n  D -->|tRNA 攜帶胺基酸配對 A-P-E 位點| E[多肽鏈 N端→C端]\n  E -->|摺疊與修飾| F[具功能蛋白質]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "轉譯終止時，終止密碼子（UAA、UAG、UGA）會與對應的「終止 tRNA」結合。",
+          "correction": "錯！細胞內**沒有**對應終止密碼子的 tRNA。當核糖體 A 位點移至終止密碼子時，是由蛋白質性質的**釋放因子（Release factor）**進入 A 位點，促使多肽鏈水解離去並解離核糖體。"
+        },
+        {
+          "myth": "真核細胞內所有 DNA 轉錄出來的密碼子數量，乘以 3 就是最終蛋白質的胺基酸數目。",
+          "correction": "需留意三項扣減：(1) **內含子（Intron）**會在剪接時被切除；(2) 成熟 mRNA 兩端還有不轉譯的 **$5'$-UTR 與 $3'$-UTR**；(3) **終止密碼子**不對應任何胺基酸。故實際多肽鏈長度遠短於原始基因長度。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：DNA 模板股、mRNA 密碼子與多肽鏈序列推導",
+          "problem_md": "某段真核基因外顯子區段的雙股 DNA 序列如下（僅列出編碼區）：\n- 甲股：$5'-\\text{ATG GCT TTC TAA}-3'$\n- 乙股：$3'-\\text{TAC CGA AAG ATT}-5'$\n\n若轉錄出的 mRNA 可被正確轉譯，試判斷：(1) 哪一股為**模板股**？(2) 轉譯時對應第 2 個密碼子的 **tRNA 反密碼子**序列為何（需標示方向）？(3) 此段序列可轉譯出幾個胺基酸？",
+          "hint_md": "先比對哪一股轉錄後能產生起始密碼子 $5'-\\text{AUG}-3'$ 與終止密碼子，並注意密碼子與反密碼子之間為反向平行互補配對。",
+          "solution_md": "1. 若以**乙股**（$3' \\rightarrow 5'$）為模板股，依鹼基互補原則轉錄出：\n   $$\\text{mRNA}: 5'-\\text{AUG GCU UUC UAA}-3'$$\n   剛好以起始密碼子 $\\text{AUG}$ 開頭，並以終止密碼子 $\\text{UAA}$ 結尾！故**乙股為模板股**（甲股為編碼股）。\n2. mRNA 第 2 個密碼子為 $5'-\\text{GCU}-3'$，tRNA 反密碼子與其反向互補配對，故序列為 **$3'-\\text{CGA}-5'$**（或寫為 $5'-\\text{AGC}-3'$）。\n3. 序列含 $4$ 組三聯體密碼，其中最後一組 $\\text{UAA}$ 為終止密碼子不編碼胺基酸，故此段序列共可轉譯出 **$3$ 個胺基酸**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：原核操縱組調控與真核基因表現調控",
+      "highlight_box": {
+        "label": "操縱組核心判斷法則",
+        "content_md": "- **誘導型（Inducible，如乳糖操縱組 *lac* operon）**：平時**關閉**；受質（異乳糖）作為誘導物結合抑制蛋白使其失活而**開啟**，屬於異化分解代謝調控。\n- **抑制型（Repressible，如色胺酸操縱組 *trp* operon）**：平時**開啟**；終產物（色胺酸）作為輔抑制物（corepressor）活化抑制蛋白而**關閉**，屬於同化合成負回饋調控。"
+      },
+      "markdown_content": "為節省能量與資源，細菌常將功能相關的結構基因串聯在同一個**啟動子（Promoter, P）**與**操作子（Operator, O）**下游，由一條多順反子（polycistronic）mRNA 共同轉錄，此調控單位稱為**操縱組（Operon）**（由 Jacob 與 Monod 提出）。\n\n1. **乳糖操縱組（*lac* operon）的雙重調控**：\n   - 結構基因包含 *lacZ*（$\\beta$-半乳糖苷酶）、*lacY*（透性酶）、*lacA*（轉乙醯基酶）；上游另有**調節基因（*lacI*）**持續表現抑制蛋白（Repressor）。\n   - **負調控（有／無乳糖）**：\n     - **無乳糖時**：抑制蛋白具活性，緊密結合於**操作子（O）**上，阻擋 RNA 聚合酶前進，基因關閉。\n     - **有乳糖時**：少量**異乳糖（allolactose，誘導物）**結合抑制蛋白並改變其立體構形，使其脫離操作子，讓 RNA 聚合酶得以轉錄。\n   - **正調控（葡萄糖濃度影響 cAMP-CAP）**：當環境**缺乏葡萄糖**時，細胞內環腺苷單磷酸（**cAMP**）濃度上升並活化 **CAP（分解代謝物活化蛋白）**，結合至啟動子上游大幅提高 RNA 聚合酶親和力。唯有「**無葡萄糖且有乳糖**」時，*lac* 操縱組才會**大量表現**。\n2. **色胺酸操縱組（*trp* operon）**：\n   - 無色胺酸時，抑制蛋白呈**無活性狀態**，無法結合操作子，細菌持續合成色胺酸；當環境已有充足**色胺酸**時，色胺酸與抑制蛋白結合使其**活化**，阻斷自身合成，達成負回饋節約。\n3. **真核生物基因調控層次（補充概論）**：真核無操縱組結構，主要透過**表觀遺傳修飾**（組蛋白乙醯化使染色質鬆散利於轉錄、DNA 甲基化常抑制轉錄）、**增強子（Enhancer）與特定轉錄因子**調控轉錄速率，以及轉錄後選擇性剪接與微小 RNA（miRNA）調控 mRNA 穩定性。",
+      "tables": [
+        {
+          "caption": "大腸桿菌乳糖操縱組（lac）與色胺酸操縱組（trp）調控比較表",
+          "headers": [
+            "比較項目",
+            "乳糖操縱組（*lac* operon）",
+            "色胺酸操縱組（*trp* operon）"
+          ],
+          "rows": [
+            [
+              "代謝途徑類型",
+              "分解代謝（分解乳糖取得能量）",
+              "合成代謝（合成必需胺基酸）"
+            ],
+            [
+              "調控類型",
+              "**誘導型**（平時關閉，有受質才開啟）",
+              "**抑制型**（平時開啟，有終產物才關閉）"
+            ],
+            [
+              "抑制蛋白剛合成時的活性",
+              "**有活性**（能直接結合操作子 O）",
+              "**無活性**（不能直接結合操作子 O）"
+            ],
+            [
+              "效應分子角色",
+              "異乳糖（**誘導物 Inducer**），使抑制蛋白**失活**",
+              "色胺酸（**輔抑制物 Corepressor**），使抑制蛋白**活化**"
+            ],
+            [
+              "無葡萄糖＋有乳糖時",
+              "cAMP 高、CAP 活化＋抑制蛋白脫離 $\\rightarrow$ **大量轉錄**",
+              "（視色胺酸有無而定）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-lac-operon",
+          "kind": "svg",
+          "caption": "圖 1-1-3：乳糖操縱組（lac operon）在無乳糖與有乳糖狀態下的負調控切換機制",
+          "alt_text": "上半部顯示無乳糖時活性抑制蛋白結合於操作子阻擋 RNA 聚合酶；下半部顯示異乳糖結合抑制蛋白使其構形改變脫離操作子，RNA 聚合酶得以進行轉錄",
+          "code": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"4\" y=\"4\" width=\"632\" height=\"252\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n\n  <!-- Top Panel: Lactose Absent -->\n  <rect x=\"16\" y=\"14\" width=\"608\" height=\"110\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#fca5a5\" stroke-width=\"1.2\"/>\n  <text x=\"30\" y=\"34\" font-size=\"13\" font-weight=\"bold\" fill=\"#991b1b\">(1) 環境無乳糖時：操縱組關閉（無法轉錄）</text>\n\n  <!-- DNA track top -->\n  <line x1=\"30\" y1=\"86\" x2=\"605\" y2=\"86\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <rect x=\"45\" y=\"74\" width=\"65\" height=\"24\" rx=\"3\" fill=\"#c084fc\" stroke=\"#6b21a8\"/>\n  <text x=\"77\" y=\"90\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">lacI</text>\n  <rect x=\"150\" y=\"74\" width=\"60\" height=\"24\" rx=\"3\" fill=\"#60a5fa\" stroke=\"#1d4ed8\"/>\n  <text x=\"180\" y=\"90\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">啟動子 P</text>\n  <rect x=\"215\" y=\"74\" width=\"60\" height=\"24\" rx=\"3\" fill=\"#facc15\" stroke=\"#a16207\"/>\n  <text x=\"245\" y=\"90\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#713f12\">操作子 O</text>\n  <rect x=\"290\" y=\"74\" width=\"85\" height=\"24\" rx=\"3\" fill=\"#4ade80\" stroke=\"#15803d\"/>\n  <text x=\"332\" y=\"90\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#14532d\">lacZ</text>\n  <rect x=\"380\" y=\"74\" width=\"85\" height=\"24\" rx=\"3\" fill=\"#4ade80\" stroke=\"#15803d\"/>\n  <text x=\"422\" y=\"90\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#14532d\">lacY</text>\n  <rect x=\"470\" y=\"74\" width=\"85\" height=\"24\" rx=\"3\" fill=\"#4ade80\" stroke=\"#15803d\"/>\n  <text x=\"512\" y=\"90\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#14532d\">lacA</text>\n\n  <!-- RNA Pol blocked & Active Repressor -->\n  <ellipse cx=\"178\" cy=\"58\" rx=\"26\" ry=\"14\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n  <text x=\"178\" y=\"62\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e3a8a\">RNA聚合酶</text>\n  <rect x=\"227\" y=\"46\" width=\"36\" height=\"28\" rx=\"6\" fill=\"#ef4444\" stroke=\"#7f1d1d\" stroke-width=\"1.5\"/>\n  <text x=\"245\" y=\"63\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">抑制蛋白</text>\n  <text x=\"390\" y=\"58\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">✕ 抑制蛋白佔據 O，阻擋轉錄</text>\n\n  <!-- Bottom Panel: Lactose Present -->\n  <rect x=\"16\" y=\"134\" width=\"608\" height=\"112\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#86efac\" stroke-width=\"1.2\"/>\n  <text x=\"30\" y=\"154\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">(2) 環境有乳糖（且缺葡萄糖）時：操縱組開啟（進行轉錄）</text>\n\n  <!-- DNA track bottom -->\n  <line x1=\"30\" y1=\"206\" x2=\"605\" y2=\"206\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <rect x=\"45\" y=\"194\" width=\"65\" height=\"24\" rx=\"3\" fill=\"#c084fc\" stroke=\"#6b21a8\"/>\n  <text x=\"77\" y=\"210\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">lacI</text>\n  <rect x=\"150\" y=\"194\" width=\"60\" height=\"24\" rx=\"3\" fill=\"#60a5fa\" stroke=\"#1d4ed8\"/>\n  <text x=\"180\" y=\"210\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">啟動子 P</text>\n  <rect x=\"215\" y=\"194\" width=\"60\" height=\"24\" rx=\"3\" fill=\"#facc15\" stroke=\"#a16207\"/>\n  <text x=\"245\" y=\"210\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#713f12\">操作子 O</text>\n  <rect x=\"290\" y=\"194\" width=\"85\" height=\"24\" rx=\"3\" fill=\"#4ade80\" stroke=\"#15803d\"/>\n  <text x=\"332\" y=\"210\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#14532d\">lacZ</text>\n  <rect x=\"380\" y=\"194\" width=\"85\" height=\"24\" rx=\"3\" fill=\"#4ade80\" stroke=\"#15803d\"/>\n  <text x=\"422\" y=\"210\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#14532d\">lacY</text>\n  <rect x=\"470\" y=\"194\" width=\"85\" height=\"24\" rx=\"3\" fill=\"#4ade80\" stroke=\"#15803d\"/>\n  <text x=\"512\" y=\"210\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#14532d\">lacA</text>\n\n  <!-- Inactive repressor with allolactose -->\n  <ellipse cx=\"82\" cy=\"170\" rx=\"22\" ry=\"12\" fill=\"#fca5a5\" stroke=\"#991b1b\" stroke-width=\"1.2\" stroke-dasharray=\"3,2\"/>\n  <circle cx=\"106\" cy=\"170\" r=\"7\" fill=\"#f97316\" stroke=\"#9a3412\"/>\n  <text x=\"117\" y=\"174\" font-size=\"12\" font-weight=\"bold\" fill=\"#9a3412\">異乳糖結合使其失活</text>\n\n  <!-- Moving RNA Pol -->\n  <ellipse cx=\"285\" cy=\"176\" rx=\"26\" ry=\"14\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n  <text x=\"285\" y=\"180\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e3a8a\">RNA聚合酶</text>\n  <line x1=\"316\" y1=\"176\" x2=\"540\" y2=\"176\" stroke=\"#15803d\" stroke-width=\"2.2\"/>\n  <polygon points=\"548,176 536,171 536,181\" fill=\"#15803d\"/>\n  <text x=\"432\" y=\"168\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#15803d\">順利轉錄出多順反子 mRNA</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要培養基中有乳糖，大腸桿菌的乳糖操縱組就會開到最大量表現。",
+          "correction": "不完全正確！當培養基**同時存在高濃度葡萄糖與乳糖**時，細菌優先利用葡萄糖，細胞內 **cAMP 濃度低**、CAP 無法活化，因此 *lac* 操縱組僅能維持極低量的基礎轉錄；必須「**無葡萄糖且有乳糖**」才會大量表現。"
+        },
+        {
+          "myth": "*lacI* 基因的突變一定會導致 *lac* 操縱組永遠關閉。",
+          "correction": "剛好相反！*lacI* 負責製造具活性的抑制蛋白。若 *lacI* 發生無效突變（失去功能），抑制蛋白無法製造或無法結合操作子，結果反而使結構基因**無論有無乳糖都持續表現（結構性表現）**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：乳糖操縱組突變株表型判讀",
+          "problem_md": "大腸桿菌 *lac* 操縱組包含調節基因 $I$、啟動子 $P$、操作子 $O$ 及結構基因 $Z$。若發生下列單一突變，在**無乳糖**與**有乳糖（且無葡萄糖）**環境下，是否會合成正常的 $\\beta$-半乳糖苷酶？\n(1) 突變株甲：$I^-$（抑制蛋白無法與操作子 $O$ 結合）。\n(2) 突變株乙：$O^c$（操作子序列突變，使正常抑制蛋白無法辨識結合）。\n(3) 突變株丙：$I^s$（超抑制蛋白突變，失去與異乳糖結合的能力，但仍能結合 $O$）。",
+          "hint_md": "先看「抑制蛋白能否有效黏在 $O$ 上」：只要黏得住就關閉，黏不住就開啟。",
+          "solution_md": "1. **突變株甲（$I^-$）**：抑制蛋白無法結合 $O$，RNA 聚合酶皆可通行，故**有、無乳糖時皆持續合成**（結構性表現）。\n2. **突變株乙（$O^c$）**：操作子無法被抑制蛋白結合，結果與甲相同，**有、無乳糖時皆持續合成**。\n3. **突變株丙（$I^s$）**：即使環境中有乳糖（異乳糖），抑制蛋白仍緊緊黏在 $O$ 上不放，故**有、無乳糖時皆完全關閉（無法合成）**。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "關於真核細胞與原核細胞 DNA 複製過程的敘述，下列何者**正確**？",
+      "options": [
+        "(A) 解旋酶負責打斷雙股 DNA 鹼基對之間的氫鍵以形成複製叉",
+        "(B) 延遲股的岡崎片段是以 $3' \\rightarrow 5'$ 方向進行延長",
+        "(C) DNA 聚合酶可直接在單股模板上從頭合成新股，不需任何引子",
+        "(D) 真核生物線狀染色體只有單一複製起點，故複製速度較原核慢"
+      ],
+      "answer": "(A)",
+      "explanation_md": "(C) DNA 聚合酶須由 RNA 引子酶提供引子的 $3'-\\text{OH}$ 端才能聚合；(B) 岡崎片段的新生方向依然為 $5' \\rightarrow 3'$；(D) 真核生物具有**多個複製起點**以加速染色體複製。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "某雙股 DNA 分子含有 $1000$ 個鹼基對，其中腺嘌呤（$A$）佔全部鹼基總數的 $22\\%$。若此 DNA 連續進行 $2$ 次半保留複製，共需從環境中消耗多少個游離的鳥糞嘌呤核苷酸（$\\text{dGTP}$）？",
+      "options": [
+        "(A) $560$",
+        "(B) $1680$",
+        "(C) $1120$",
+        "(D) $2240$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "1. 雙股 DNA 共有 $1000 \\times 2 = 2000$ 個鹼基。\n2. 依 Chargaff 法則，$A = T = 22\\%$，則 $G = C = \\frac{100\\% - 44\\%}{2} = 28\\%$。\n3. 每個雙股 DNA 分子含 $G$ 的數量為 $2000 \\times 28\\% = 560$ 個。\n4. 複製 $2$ 次共產生 $2^2 = 4$ 個 DNA 分子，扣除親代原有的 $1$ 個，淨新增 $4 - 1 = 3$ 個 DNA 分子的原料，故共消耗 $560 \\times 3 = 1680$ 個 $\\text{dGTP}$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "比較真核生物與原核生物的基因表現（轉錄與轉譯），下列哪些敘述**正確**？（應選兩項）",
+      "options": [
+        "(A) 原核生物沒有核膜阻隔，可邊進行轉錄邊進行轉譯",
+        "(B) 真核生物的成熟 mRNA 須在細胞質中切除內含子並加上 $5'$ 端帽",
+        "(C) 兩者轉譯時，核糖體皆沿 mRNA 的 $5' \\rightarrow 3'$ 方向移動",
+        "(D) 終止密碼子可與攜帶甲硫胺酸的 tRNA 結合以終止轉譯",
+        "(E) 真核細胞內所有 mRNA 皆由 RNA 聚合酶 I 負責轉錄"
+      ],
+      "answer": "(A)、(C)",
+      "explanation_md": "(B) 真核生物前驅 mRNA 的加帽、加尾與剪接皆發生於**細胞核**內；(D) 終止密碼子不對應任何 tRNA，而是由釋放因子辨識；(E) 真核生物 mRNA 由 **RNA 聚合酶 II** 轉錄。",
+      "answer_type": "multi_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "大腸桿菌在僅含**高濃度葡萄糖與高濃度乳糖**的混合培養基中生長時，其細胞內 cAMP 濃度與乳糖操縱組（*lac* operon）的表現狀態最接近下列何者？",
+      "options": [
+        "(A) cAMP 濃度高，CAP 活化且抑制蛋白脫離，操縱組大量表現",
+        "(B) cAMP 濃度高，抑制蛋白緊密結合操作子，操縱組完全關閉",
+        "(C) cAMP 濃度低，CAP 未活化但抑制蛋白脫離，操縱組僅極微弱表現",
+        "(D) cAMP 濃度低，抑制蛋白無法與異乳糖結合，操縱組大量表現"
+      ],
+      "answer": "(C)",
+      "explanation_md": "高濃度葡萄糖會抑制腺苷酸環化酶活性，使細胞內 **cAMP 濃度偏低**，CAP 無法活化以強力招募 RNA 聚合酶；雖然乳糖（異乳糖）可使抑制蛋白脫離操作子，但缺乏 CAP 正調控協助下，*lac* 操縱組僅維持極微弱轉錄。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-05",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "已知某大腸桿菌一段多肽鏈含 $50$ 個胺基酸（包含起始胺基酸且不考慮轉錄後切除），則對應的成熟 mRNA 編碼區（含終止密碼子）至少含有________個核苷酸；若為色胺酸操縱組（*trp* operon），當環境中色胺酸充足時，色胺酸會作為________（填「誘導物」或「輔抑制物」）活化抑制蛋白以關閉轉錄。（兩格答案請以頓號「、」分隔）",
+      "answer": "153、輔抑制物",
+      "explanation_md": "每個胺基酸對應 $1$ 組 $3$ 核苷酸密碼子，加上 $1$ 組不編碼胺基酸的終止密碼子，故至少有 $(50 + 1) \\times 3 = 153$ 個核苷酸。色胺酸操縱組屬於抑制型操縱組，終產物色胺酸扮演**輔抑制物**角色，與抑制蛋白結合使其活化並阻斷基因表現。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

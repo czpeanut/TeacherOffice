@@ -1,0 +1,290 @@
+{
+  "id": "sh-11-math-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "1",
+    "unit_title": "第三冊（數A / 數B 共通主軸）",
+    "section_code": "1-2",
+    "section_title": "指數與對數函數（含數B按比例成長模型）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "108課綱",
+      "高二數學",
+      "數A",
+      "數B",
+      "指數函數",
+      "對數函數",
+      "換底公式",
+      "按比例成長模型",
+      "半衰期"
+    ],
+    "estimated_minutes": 60
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：指數函數與對數函數的圖形與反函數對稱（數A / 數B 共通）",
+      "highlight_box": {
+        "label": "核心定義與對稱性質",
+        "content_md": "設底數 $a > 0$ 且 $a \\neq 1$：\n1. **指數函數** $y = a^x$：\n   - 定義域：$\\mathbb{R}$，值域：$(0, \\infty)$（恆正，漸近線為 $x$ 軸 $y = 0$）。\n   - 恆過定點 $(0, 1)$；凹口恆向上。\n2. **對數函數** $y = \\log_a x$：\n   - 定義域：$(0, \\infty)$（真數恆正），值域：$\\mathbb{R}$（漸近線為 $y$ 軸 $x = 0$）。\n   - 恆過定點 $(1, 0)$；凹口恆向下（當 $a>1$）或向上（當 $0<a<1$）。\n3. **互為反函數**：$y = a^x$ 與 $y = \\log_a x$ 圖形對稱於直線 **$y = x$**。"
+      },
+      "markdown_content": "高一（第一冊）已學過科學記號、實數指數律與常用對數 $\\log x$，高二（第三冊）進一步推廣至一般底數 $a$ 的**對數定義**（$a^y = x \\iff y = \\log_a x$），並探討函數圖形與不等式。\n\n### 底數 $a$ 對單調性的影響\n- **當 $a > 1$（嚴格遞增）**：$x_1 < x_2 \\iff a^{x_1} < a^{x_2}$ 且 $\\log_a x_1 < \\log_a x_2$（不等號方向**不變**）。\n- **當 $0 < a < 1$（嚴格遞減）**：$x_1 < x_2 \\iff a^{x_1} > a^{x_2}$ 且 $\\log_a x_1 > \\log_a x_2$（不等號方向**反轉**！）。\n\n### 底數對稱與圖形變換\n- $y = a^x$ 與 $y = \\left(\\frac{1}{a}\\right)^x = a^{-x}$ 圖形對稱於 **$y$ 軸**。\n- $y = \\log_a x$ 與 $y = \\log_{\\frac{1}{a}} x = -\\log_a x$ 圖形對稱於 **$x$ 軸**。\n- 在第一象限中，底數越大的指數函數 $y = a^x$（$a>1$）上升越陡峭；而底數越大的對數函數 $y = \\log_a x$（$a>1$）在 $x > 1$ 時位置越低（越靠近 $x$ 軸）。",
+      "tables": [
+        {
+          "caption": "指數函數與對數函數性質全方位比較表",
+          "headers": [
+            "比較項目",
+            "$y = a^x\\ (a>1)$",
+            "$y = a^x\\ (0<a<1)$",
+            "$y = \\log_a x\\ (a>1)$",
+            "$y = \\log_a x\\ (0<a<1)$"
+          ],
+          "rows": [
+            [
+              "定義域",
+              "$\\mathbb{R}$",
+              "$\\mathbb{R}$",
+              "$x > 0$",
+              "$x > 0$"
+            ],
+            [
+              "值域",
+              "$y > 0$",
+              "$y > 0$",
+              "$\\mathbb{R}$",
+              "$\\mathbb{R}$"
+            ],
+            [
+              "必過定點",
+              "$(0, 1)$",
+              "$(0, 1)$",
+              "$(1, 0)$",
+              "$(1, 0)$"
+            ],
+            [
+              "漸近線",
+              "$x$ 軸（$y=0$）",
+              "$x$ 軸（$y=0$）",
+              "$y$ 軸（$x=0$）",
+              "$y$ 軸（$x=0$）"
+            ],
+            [
+              "增減性",
+              "嚴格遞增",
+              "嚴格遞減",
+              "嚴格遞增",
+              "嚴格遞減"
+            ],
+            [
+              "凹凸性",
+              "凹口向上",
+              "凹口向上",
+              "凹口向下",
+              "凹口向上"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-exp-log-symmetry",
+          "kind": "svg",
+          "caption": "圖 1-2-1：y = 2ˣ 與 y = log₂x 對稱於直線 y = x 之函數圖形",
+          "alt_text": "坐標平面上 y=2^x 過 (0,1) 與 (1,2)，y=log_2(x) 過 (1,0) 與 (2,1)，兩曲線對稱於 y=x 虛線",
+          "code": "<svg viewBox=\"0 0 360 280\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"272\" rx=\"8\" fill=\"#fafafa\" stroke=\"#e0e0e0\"/>\n  <!-- Origin at (120, 180), scale 35px per unit -->\n  <!-- Axes -->\n  <line x1=\"30\" y1=\"180\" x2=\"335\" y2=\"180\" stroke=\"#333\" stroke-width=\"1.8\"/>\n  <line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"260\" stroke=\"#333\" stroke-width=\"1.8\"/>\n  <text x=\"338\" y=\"184\" font-size=\"12\" font-weight=\"bold\">x</text>\n  <text x=\"125\" y=\"28\" font-size=\"12\" font-weight=\"bold\">y</text>\n  <text x=\"104\" y=\"196\" font-size=\"12\" fill=\"#333\">O</text>\n  <!-- Symmetry line y = x: from (-2,-2)->(50,250) to (4,4)->(260,40) -->\n  <line x1=\"50\" y1=\"250\" x2=\"270\" y2=\"30\" stroke=\"#7f8c8d\" stroke-width=\"1.6\" stroke-dasharray=\"6,4\"/>\n  <text x=\"272\" y=\"38\" font-size=\"12\" font-weight=\"bold\" fill=\"#7f8c8d\">y = x</text>\n  <!-- y = 2^x: (-2,0.25)->(50,171), (-1,0.5)->(85,162.5), (0,1)->(120,145), (1,2)->(155,110), (2,4)->(190,40) -->\n  <path d=\"M 40 175 C 75 170, 98 160, 120 145 C 142 130, 165 95, 193 32\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.6\"/>\n  <circle cx=\"120\" cy=\"145\" r=\"3.8\" fill=\"#c0392b\"/>\n  <circle cx=\"155\" cy=\"110\" r=\"3.8\" fill=\"#c0392b\"/>\n  <text x=\"198\" y=\"48\" font-size=\"13\" font-weight=\"bold\" fill=\"#c0392b\">y = 2ˣ</text>\n  <text x=\"82\" y=\"142\" font-size=\"11\" fill=\"#c0392b\">(0,1)</text>\n  <text x=\"158\" y=\"104\" font-size=\"11\" fill=\"#c0392b\">(1,2)</text>\n  <!-- y = log_2(x): (0.25,-2)->(129,250), (0.5,-1)->(137.5,215), (1,0)->(155,180), (2,1)->(190,145), (4,2)->(260,110) -->\n  <path d=\"M 127 258 C 133 220, 142 195, 155 180 C 175 157, 215 130, 310 96\" fill=\"none\" stroke=\"#2471a3\" stroke-width=\"2.6\"/>\n  <circle cx=\"155\" cy=\"180\" r=\"3.8\" fill=\"#2471a3\"/>\n  <circle cx=\"190\" cy=\"145\" r=\"3.8\" fill=\"#2471a3\"/>\n  <text x=\"272\" y=\"122\" font-size=\"13\" font-weight=\"bold\" fill=\"#2471a3\">y = log₂x</text>\n  <text x=\"150\" y=\"196\" font-size=\"11\" fill=\"#2471a3\">(1,0)</text>\n  <text x=\"195\" y=\"158\" font-size=\"11\" fill=\"#2471a3\">(2,1)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "解對數不等式 $\\log_{\\frac{1}{2}}(x - 3) > -2$ 時，直接取底數 $\\frac{1}{2}$ 得到 $x - 3 > \\left(\\frac{1}{2}\\right)^{-2} = 4$，解出 $x > 7$。",
+          "correction": "犯了雙重錯誤！第一，底數 $\\frac{1}{2} < 1$，去對數時不等號必須**反轉**為 $x - 3 < 4$；第二，必須同時檢查**真數大於零** $x - 3 > 0$！正確答案應為 $3 < x < 7$。"
+        },
+        {
+          "myth": "忘記對數函數的底數限制，誤以為 $a$ 可以等於 $1$ 或為負數。",
+          "correction": "對數 $\\log_a b$ 存在的前提為「底數 $a > 0$ 且 $a \\neq 1$，真數 $b > 0$」。解方程式若有未知數在底數或真數，最後務必代回驗根！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：利用圖形與單調性解對數不等式",
+          "problem_md": "試求不等式 $\\log_{\\frac{1}{3}}(2x - 1) \\ge \\log_{\\frac{1}{3}}(x + 2)$ 的解。",
+          "hint_md": "先寫出所有真數大於 $0$ 的限制條件，再因底數小於 $1$ 而將不等號轉向。",
+          "solution_md": "1. **真數限制**：\n   $$2x - 1 > 0 \\implies x > \\frac{1}{2}; \\quad x + 2 > 0 \\implies x > -2$$\n   取交集得 $x > \\frac{1}{2}$。\n2. **比較大小（底數 $a = \\frac{1}{3} \\in (0, 1)$，函數遞減，不等號反轉）**：\n   $$2x - 1 \\le x + 2 \\implies x \\le 3$$\n3. **合併範圍**：\n   $$\\frac{1}{2} < x \\le 3$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：對數運算律、換底公式與指數方程式（數A / 數B 共通）",
+      "highlight_box": {
+        "label": "對數核心運算公式",
+        "content_md": "設 $a, b, c > 0$ 且 $a, c \\neq 1$，$x, y > 0$，$r, k \\in \\mathbb{R}$：\n1. **四則轉換**：\n   - $\\log_a(xy) = \\log_a x + \\log_a y$\n   - $\\log_a\\left(\\frac{x}{y}\\right) = \\log_a x - \\log_a y$\n2. **次方拉出與換底**：\n   - $\\log_{a^k}(x^r) = \\frac{r}{k}\\log_a x$（$k \\neq 0$）\n   - **換底公式**：$\\log_a b = \\frac{\\log_c b}{\\log_c a}$，推論：$\\log_a b \\cdot \\log_b a = 1$、$\\log_a b \\cdot \\log_b c = \\log_a c$（連鎖律）\n3. **對數恆等式**：$a^{\\log_a x} = x$"
+      },
+      "markdown_content": "對數的本質是「把乘法化為加法、把次方化為乘法」。在計算與解方程式時，最核心的策略是**「統一底數」**。\n\n### 常用解題技巧\n1. **換元法解指數方程式**：例如遇到 $4^x - 5 \\cdot 2^x + 4 = 0$，可令 $t = 2^x$（**務必註明 $t > 0$**），化為二次方程式 $t^2 - 5t + 4 = 0$。\n2. **兩邊取對數**：當未知數在指數且底數不同（如 $2^x = 3^{x-1}$），或未知數同時出現在底數與指數（如 $x^{\\log x} = 100x$）時，兩邊同取常用對數 $\\log$。\n3. **內插法與首數尾數估計**：利用已知 $\\log 2 \\approx 0.3010$、$\\log 3 \\approx 0.4771$，可推得所有僅含質因數 $2, 3, 5$ 的對數近似值（其中 $\\log 5 = 1 - \\log 2 \\approx 0.6990$）。",
+      "tables": [
+        {
+          "caption": "常用對數運算易混淆公式對照",
+          "headers": [
+            "正確公式",
+            "常見錯誤寫法（務必避免）",
+            "說明"
+          ],
+          "rows": [
+            [
+              "$\\log_a(xy) = \\log_a x + \\log_a y$",
+              "$\\log_a(x + y) = \\log_a x + \\log_a y$",
+              "真數相乘才變相加，真數相加不可拆"
+            ],
+            [
+              "$\\log_a\\left(\\frac{x}{y}\\right) = \\log_a x - \\log_a y$",
+              "$\\frac{\\log_a x}{\\log_a y} = \\log_a x - \\log_a y$",
+              "對數相除是換底公式的逆運算（等於 $\\log_y x$）"
+            ],
+            [
+              "$\\log_a(x^r) = r\\log_a x$",
+              "$(\\log_a x)^r = r\\log_a x$",
+              "次方必須在真數上才能提到前面"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "簡化 $\\log_2 x^2 = 2\\log_2 x$ 時忽略 $x$ 的正負號。",
+          "correction": "若題目寫 $\\log_2(x^2)$ 且僅知 $x \\neq 0$，則 $x$ 可能為負數，拆出平方時應寫為 $2\\log_2 |x|$，否則會遺失負根！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：換底公式與連鎖消去化簡",
+          "problem_md": "試化簡並求值：$\\left(\\log_2 9 + \\log_4 3\\right) \\cdot \\left(\\log_3 4 + \\log_9 8\\right)$。",
+          "solution_md": "將各對數的底數與真數化為質數 $2$ 與 $3$ 的冪次：\n1. $\\log_2 9 + \\log_4 3 = \\log_2(3^2) + \\log_{2^2} 3 = 2\\log_2 3 + \\frac{1}{2}\\log_2 3 = \\frac{5}{2}\\log_2 3$\n2. $\\log_3 4 + \\log_9 8 = \\log_3(2^2) + \\log_{3^2}(2^3) = 2\\log_3 2 + \\frac{3}{2}\\log_3 2 = \\frac{7}{2}\\log_3 2$\n3. 相乘並利用 $\\log_2 3 \\cdot \\log_3 2 = 1$：\n   $$\\left(\\frac{5}{2}\\log_2 3\\right)\\left(\\frac{7}{2}\\log_3 2\\right) = \\frac{35}{4} \\times 1 = \\frac{35}{4}$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：按比例成長模型與實務應用（數B特色強化 / 數A通用）",
+      "highlight_box": {
+        "label": "按比例成長與衰減模型",
+        "content_md": "若某量隨時間呈現**每單位時間以固定比例 $r$ 成長（或衰減）**，稱為**按比例成長模型**（指數模型）：\n$$N(t) = N_0 (1 + r)^t$$\n- $N_0$：初始量（$t = 0$ 時的數值）\n- $r > 0$ 為成長率（例如複利）；$-1 < r < 0$ 為衰減率（例如放射性半衰期、藥物代謝）\n- **倍增時間 / 半衰期公式**：設每經過 $T$ 單位時間變為原本的 $k$ 倍，則 $N(t) = N_0 \\cdot k^{\\frac{t}{T}}$"
+      },
+      "markdown_content": "在 108 課綱**數B**中，特別強調**「按比例成長模型」（Proportional Growth Model）**在商管複利、人口成長、流行病初期擴散、物理半衰期與聲強分貝 / 地震規模等真實情境的應用。\n\n### 兩大核心應用類型\n1. **對數尺度（Logarithmic Scale）**：當數值跨越好幾個數量級（例如聲音強度相差 $10^{12}$ 倍、地震能量相差 $10^{15}$ 倍），科學上改用對數刻度來壓縮尺度：\n   - **分貝數**：$L = 10\\log\\left(\\frac{I}{I_0}\\right)$（每增加 $10$ 分貝，聲強 $I$ 變為 $10$ 倍）\n   - **芮氏地震規模與能量**：$\\log E = 4.8 + 1.5 M$（規模每增加 $1$，釋放能量變為 $10^{1.5} \\approx 31.6$ 倍；增加 $2$，能量變為 $1000$ 倍）\n   - **酸鹼值**：$\\text{pH} = -\\log[\\text{H}^+]$\n2. **半對數坐標圖（數B常見考題）**：若 $y = A \\cdot b^x$ 兩邊取常用對數得 $\\log y = \\log A + (\\log b)x$。在以 $(x, \\log y)$ 為坐標的半對數圖上，指數成長曲線會變成**一條斜率為 $\\log b$ 的直線**！",
+      "tables": [
+        {
+          "caption": "生活與科學常見指數 / 對數模型速查",
+          "headers": [
+            "應用情境",
+            "數學模型",
+            "關鍵性質解讀"
+          ],
+          "rows": [
+            [
+              "銀行複利（年利率 $r$）",
+              "$A(n) = P(1+r)^n$",
+              "本利和隨期數 $n$ 呈指數成長"
+            ],
+            [
+              "放射性半衰期 $T$",
+              "$M(t) = M_0 \\left(\\frac{1}{2}\\right)^{\\frac{t}{T}}$",
+              "每過一個半衰期 $T$，剩餘量減半"
+            ],
+            [
+              "分貝公式",
+              "$L = 10\\log\\left(\\frac{I}{I_0}\\right)$",
+              "分貝相加 $\\iff$ 聲音強度相乘"
+            ],
+            [
+              "地震規模 $M$ 與能量 $E$",
+              "$\\log E = 4.8 + 1.5M$",
+              "規模差 $\\Delta M$，能量比為 $10^{1.5\\Delta M}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-growth-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-2-2：按比例成長與對數建模解題流程",
+          "alt_text": "從真實問題辨識初始值與成長率、建立指數模型、依所求目標決定直接代值或取對數求解時間的流程圖",
+          "code": "flowchart TD\n  A[\"讀取初始值 N0 與比例 r\"] --> B[\"建立模型 <br/>N(t) = N0(1+r)^t\"]\n  B --> C{\"題目所求目標？\"}\n  C -->|\"已知時間 t 求數量\"| D[\"直接代入指數冪次計算\"]\n  C -->|\"已知數量求時間 t\"| E[\"兩邊同取 log 解一次式\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "聲音從 $60$ 分貝變成 $70$ 分貝時，以為「能量只增加 $\\frac{10}{60} \\approx 16.7\\%$」，或以為兩個 $60$ 分貝的喇叭同時響會變成 $120$ 分貝。",
+          "correction": "分貝是**對數尺度**！分貝加 $10$ 代表強度變為 **$10$ 倍**。兩個 $60$ 分貝音源疊加，強度變為 $2I$，分貝增加 $10\\log 2 \\approx 3$ 分貝，總音量約為 $63$ 分貝，而非 $120$ 分貝。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：按比例成長模型與雙倍時間（數B核心應用）",
+          "problem_md": "某新創公司的使用者人數目前為 $10{,}000$ 人，若每年皆以 $20\\%$ 的年成長率按比例增加，請問大約經過多少年後，使用者人數會超過 $100{,}000$ 人？（已知 $\\log 2 \\approx 0.3010,\\ \\log 3 \\approx 0.4771$）",
+          "solution_md": "1. **建立按比例成長模型**：\n   設經過 $n$ 年後人數為 $N(n) = 10000 \\times (1 + 0.2)^n = 10000 \\times 1.2^n$。\n2. **列出不等式**：\n   $$10000 \\times 1.2^n > 100000 \\implies 1.2^n > 10$$\n3. **兩邊取常用對數 $\\log$**：\n   $$n \\log(1.2) > \\log 10 = 1$$\n   其中 $\\log(1.2) = \\log\\left(\\frac{12}{10}\\right) = 2\\log 2 + \\log 3 - 1 \\approx 2(0.3010) + 0.4771 - 1 = 0.0791$。\n4. **求解 $n$**：\n   $$n > \\frac{1}{0.0791} \\approx 12.64$$\n\n   **結論**：大約需要 **$13$ 年**後使用者人數會超過 $100{,}000$ 人。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "比較 $a = \\log_2 3$、$b = \\log_4 7$、$c = \\log_{\\frac{1}{2}} \\frac{1}{5}$ 的大小關係，下列何者正確？",
+      "options": [
+        "(A) $a > b > c$",
+        "(B) $c > a > b$",
+        "(C) $c > b > a$",
+        "(D) $b > a > c$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "全部換成以 $2$ 為底：\n$a = \\log_2 3 = \\log_4 9$；$b = \\log_4 7$，因底數 $4 > 1$，故 $a > b$。\n又 $c = \\log_{2^{-1}}(5^{-1}) = \\log_2 5$，因 $5 > 3$，故 $\\log_2 5 > \\log_2 3$，即 $c > a$。\n因此 $c > a > b$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "已知 $f(x) = \\log_3(x - 2) + 1$，則函數 $y = f(x)$ 的反函數圖形必通過下列哪一個點？",
+      "options": [
+        "(A) $(3, 1)$",
+        "(B) $(3, 3)$",
+        "(C) $(1, 3)$",
+        "(D) $(2, 1)$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "函數 $f(x) = \\log_3(x-2) + 1$ 在 $x - 2 = 1$（即 $x = 3$）時，$f(3) = \\log_3 1 + 1 = 1$，故必過點 $(3, 1)$。反函數圖形與原函數對稱於 $y = x$，故必過對稱點 $(1, 3)$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "解指數方程式 $9^x - 4 \\cdot 3^{x+1} + 27 = 0$，求所有實數解 $x$ 的總和。",
+      "answer": "3",
+      "explanation_md": "令 $t = 3^x > 0$，則 $9^x = t^2$ 且 $3^{x+1} = 3t$。原式化為：\n$t^2 - 12t + 27 = 0 \\implies (t - 3)(t - 9) = 0$\n得 $t = 3$ 或 $t = 9$（皆大於 $0$ 合乎條件）。\n故 $3^x = 3 \\implies x = 1$，或 $3^x = 9 \\implies x = 2$。兩解總和為 $1 + 2 = 3$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "（數B模型）某放射性物質的半衰期為 $10$ 年。若現有 $80$ 公克該物質，試問至少需經過多少整數年後，其剩餘質量才會少於 $5$ 公克？",
+      "answer": "41",
+      "explanation_md": "設經過 $t$ 年後剩餘質量 $M(t) = 80 \\cdot \\left(\\frac{1}{2}\\right)^{\\frac{t}{10}}$。\n依題意：$80 \\cdot \\left(\\frac{1}{2}\\right)^{\\frac{t}{10}} < 5 \\implies \\left(\\frac{1}{2}\\right)^{\\frac{t}{10}} < \\frac{1}{16} = \\left(\\frac{1}{2}\\right)^4$。\n因底數 $\\frac{1}{2} < 1$，故 $\\frac{t}{10} > 4 \\implies t > 40$。\n注意題目要求「少於」（嚴格小於）$5$ 公克，故至少需經過 $41$ 年。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

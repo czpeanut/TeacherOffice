@@ -1,0 +1,304 @@
+{
+  "id": "jh-7-eng-02-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "下",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "2",
+    "unit_title": "第二冊：現在進行式與過去簡單式",
+    "section_code": "2-2",
+    "section_title": "可數/不可數名詞與數量詞",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 2,
+    "tags": [
+      "可數名詞",
+      "不可數名詞",
+      "數量詞",
+      "How many/How much",
+      "There is/are",
+      "108課綱"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "jh-7-eng-01-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：可數名詞 vs. 不可數名詞與計量單位",
+      "highlight_box": {
+        "label": "不可數名詞三大鐵則",
+        "content_md": "不可數名詞沒有固定形狀或難以一個個計算（液體、氣體、粉狀、物質材料、抽象概念）：\n1. 前面**不可加 `a / an` 或數字**（不可寫 `a water`、`two breads`）。\n2. 字尾**絕對不可加 `s / es`**（不可寫 `waters`、`moneys`、`homeworks`）。\n3. 當主詞時，永遠視為**單數**，搭配單數動詞（`is` / `does` / `V-s`）。"
+      },
+      "markdown_content": "英文名詞依據能否直接計算個數，分為**可數名詞**（countable nouns）與**不可數名詞**（uncountable nouns）。\n\n### 常見易混淆的不可數名詞（國中必考！）\n- **液體／氣體**：`water`（水）、`milk`（牛奶）、`juice`（果汁）、`tea`（茶）、`coffee`（咖啡）、`air`（空氣）。\n- **粉狀／顆粒／塊狀食物**：`rice`（米飯）、`bread`（麵包）、`meat`（肉）、`beef`（牛肉）、`pork`（豬肉）、`cheese`（起司）、`sugar`（糖）、`salt`（鹽）、`chocolate`（巧克力）。\n- **抽象／集合概念**：`money`（錢）、`time`（時間）、`homework`（功課）、`work`（工作）、`music`（音樂）、`news`（新聞，雖有 s 但為不可數單數！）、`advice`（建議）。\n\n### 不可數名詞的計數方法：「數字 + 容器/單位詞 + of + 不可數名詞」\n當我們想表達「一杯水」、「兩片麵包」時，**複數的 `s / es` 要加在「單位詞」上**，不可數名詞本身依然維持單數原形！\n- `a glass of water`（一杯水） $\\rightarrow$ `two glasses of water`（兩杯水）\n- `a piece of bread`（一片麵包） $\\rightarrow$ `three pieces of bread`（三片麵包）\n- **注意動詞搭配**：此時主詞的核心是「單位詞」的數量！例如：`Two glasses of milk **are** on the table.`（桌上有兩杯牛奶，單位為複數 `glasses`，故用 `are`）。",
+      "tables": [
+        {
+          "caption": "常見不可數名詞計量單位與搭配總表",
+          "headers": [
+            "單位詞",
+            "單數寫法",
+            "複數寫法（注意 s 加在單位詞）",
+            "常見搭配名詞"
+          ],
+          "rows": [
+            [
+              "cup（杯，熱飲常用）",
+              "a cup of coffee",
+              "two cups of coffee",
+              "coffee, tea, hot chocolate"
+            ],
+            [
+              "glass（玻璃杯，冷飲常用）",
+              "a glass of water",
+              "three glasses of water",
+              "water, milk, juice"
+            ],
+            [
+              "bottle（瓶）",
+              "a bottle of juice",
+              "four bottles of juice",
+              "water, juice, cola"
+            ],
+            [
+              "bowl（碗）",
+              "a bowl of rice",
+              "two bowls of rice",
+              "rice, soup, noodles(可數複數)"
+            ],
+            [
+              "piece（片／張／條）",
+              "a piece of cake",
+              "five pieces of paper",
+              "bread, cake, pizza, paper, cheese, news"
+            ],
+            [
+              "box / bag / can",
+              "a bag of flour",
+              "two cans of cola",
+              "flour(麵粉), sugar, salt, cola"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "英文的「功課」很多寫成 `many homeworks`；「麵包」寫成 `two breads`。",
+          "correction": "錯！`homework`、`bread`、`money`、`news` 都是**不可數名詞**，字尾絕不能加 `s`！多量功課應寫 `a lot of homework`；兩片麵包要藉助單位詞 `two pieces of bread`（或 `two loaves of bread`）。"
+        },
+        {
+          "myth": "看到 `Two bottles of water` 中有 `water`，動詞選 `is`。",
+          "correction": "錯！加入單位詞後，主詞的單複數看的是**單位詞**（`bottles` 為複數），所以動詞要用 `are`：`Two bottles of water are on the desk.`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：不可數名詞與單位詞動詞搭配",
+          "problem_md": "請選出或填入正確的形式：\n1. There ____ (be) some rice in the bowl, and there ____ (be) two bowls of rice on the table.\n2. Mom needs three ____ (box) of ____ (chocolate) for the party.",
+          "hint_md": "第 1 題前句看 `rice`（不可數），後句看單位詞 `bowls`（複數）；第 2 題複數變化加在單位詞 `box` 上，不可數名詞 `chocolate` 保持原形。",
+          "solution_md": "1. 前句填 **is**；後句單位詞 `bowls` 為複數，填 **are**。\n2. `box` 字尾為 x，複數加 `es` 變 **boxes**；`chocolate` 為不可數名詞不加 s，填 **chocolate**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：數量詞（many / much / some / any）與 There is / There are",
+      "highlight_box": {
+        "label": "數量詞搭配圖譜",
+        "content_md": "- **只接「複數可數名詞」**：`many`（許多）、`a few`（幾個）、`several`（數個）\n- **只接「不可數名詞」**：`much`（許多）、`a little`（一點點）\n- **兩者皆可接（萬用型）**：`some`（一些，用於肯定句）、`any`（任何／一些，用於否定與疑問句）、`a lot of` / `lots of`（許多，多用於肯定句）"
+      },
+      "markdown_content": "### 1. `some` 與 `any` 的差異\n- **some** 常用於**肯定句**：`I have some comic books.` / `There is some milk in the glass.`\n- **any** 常用於**否定句與疑問句**：`I don't have any money.` / `Do you have any sisters?`\n- **例外禮貌用法**：當疑問句是在「**主動提供、邀請或請求**」，且期待對方回答 Yes 時，疑問句也會用 **some**！如：`Would you like some tea?`（你要喝點茶嗎？）。\n\n### 2. `There is / There are`（某處有某物）與就近原則\n表示「在某個地方存在某人或某物」，不可與 `have / has`（某人擁有）混用！\n- `There is + 單數可數名詞 / 不可數名詞 + 地點`\n- `There are + 複數可數名詞 + 地點`\n- **就近原則**：當 `There be` 後面同時列舉多項名詞時，Be 動詞要跟**離它最近的那個名詞**決定單複數！\n  - `There **is** a pen and two books on the desk.`（最近的 `a pen` 為單數 $\\rightarrow$ `is`）\n  - `There **are** two books and a pen on the desk.`（最近的 `two books` 為複數 $\\rightarrow$ `are`）",
+      "tables": [
+        {
+          "caption": "常用數量詞與名詞類型搭配總表",
+          "headers": [
+            "數量詞",
+            "中文意義",
+            "可接名詞類型",
+            "常見使用句型"
+          ],
+          "rows": [
+            [
+              "many",
+              "許多的",
+              "複數可數名詞",
+              "肯定／否定／疑問句皆可（如 many students）"
+            ],
+            [
+              "much",
+              "許多的",
+              "不可數名詞",
+              "多用於否定與疑問句（如 much water），肯定句常改用 a lot of"
+            ],
+            [
+              "a lot of / lots of",
+              "許多的",
+              "複數可數 ＆ 不可數",
+              "多用於肯定句（如 a lot of friends / a lot of time）"
+            ],
+            [
+              "some",
+              "一些",
+              "複數可數 ＆ 不可數",
+              "肯定句；表邀請或請求的疑問句（Would you like some...?）"
+            ],
+            [
+              "any",
+              "一些／任何",
+              "複數可數 ＆ 不可數",
+              "否定句與一般疑問句（Do you have any...?）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-quantifier-tree",
+          "kind": "mermaid",
+          "caption": "圖 2-2-1：數量詞與名詞單複數搭配選擇圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  N[判斷名詞屬性] --> C[複數可數名詞: books]\n  N --> U[不可數名詞: water]\n  C --> Q1[many <br/>/ a few / some / any / a lot of]\n  U --> Q2[much <br/>/ a little / some / any / a lot of]\n  Q1 --> V1[搭配複數動詞 are]\n  Q2 --> V2[搭配單數動詞 is]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「桌上有三本書」翻譯成 `There have three books on the table.`。",
+          "correction": "錯！`There` 開頭表「某處存在某物」只能用 **There is / There are**，絕對不能寫 `There have`！正確為 `There are three books on the table.`。"
+        },
+        {
+          "myth": "寫 `I have much homework?` 或 `Do you have some water?`。",
+          "correction": "錯！一般詢問有無的疑問句要用 `any`（`Do you have any water?`）；`much` 在肯定句較少單獨使用，建議用 `a lot of homework`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：There is / There are 與數量詞選擇",
+          "problem_md": "填入適當的詞語：\n1. There ____ (is/are) some juice and three apples in the fridge.\n2. We don't have ____ (some/any) sugar at home, so let's buy ____ (some/any).",
+          "hint_md": "第 1 題適用「就近原則」，看離空格最近的 `some juice`；第 2 題前半是否定句，後半是肯定祈使句。",
+          "solution_md": "1. 離空格最近的是不可數名詞 `some juice`，故填 **is**。\n2. 前半句為否定句（`don't`），填 **any**；後半句為肯定建議句，填 **some**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：How many vs. How much（數量與價格問句）",
+      "highlight_box": {
+        "label": "兩大疑問詞組公式",
+        "content_md": "- **How many + 複數可數名詞 + ... ?**：問可數物品「有多少個」（即使答案只有 1 個或 0 個，問句名詞仍必用**複數**！）。\n- **How much + 不可數名詞 + ... ?**：問不可數物品「有多少量」。\n- **How much + is / are + 主詞 ?**：問物品「多少錢（價格）」（也可用 `How much does/do + 主詞 + cost?`）。"
+      },
+      "markdown_content": "詢問「數量」與「價錢」是國中七年級段考的必考題型，兩者的結構差異如下：\n\n### 1. 詢問「數量」\n- **How many** 後方一定要緊接**複數可數名詞**：\n  - `How many brothers do you have?` $\\rightarrow$ `I have one (brother).` / `I have two.`\n  - `How many students are there in your class?` $\\rightarrow$ `There are thirty.`\n- **How much** 後方一定要緊接**不可數名詞**（不可加 s）：\n  - `How much water do you drink every day?` $\\rightarrow$ `I drink two bottles of water.`\n  - `How much pork is there on the plate?` $\\rightarrow$ `There is a little.`\n\n### 2. 詢問「價錢」（只能用 How much！）\n問價格時，動詞的單複數取決於**後面詢問的商品是單數／不可數，還是複數**：\n- 單數商品／不可數名詞：`How much **is** this T-shirt?` / `How much **is** the beef?` $\\rightarrow$ `**It is** 500 dollars.`\n- 複數商品（如鞋子、褲子、兩顆蘋果）：`How much **are** those shoes?` $\\rightarrow$ `**They are** 1,200 dollars.`\n- **計量單位的陷阱**：如果問題是問「多少**瓶**水」（單位詞 `bottles` 可數），要改用 **How many**！如：`How many bottles of water do you want?`。",
+      "tables": [
+        {
+          "caption": "How many 與 How much 用法對照表",
+          "headers": [
+            "疑問詞組",
+            "用途",
+            "後面緊接名詞",
+            "問句與答句範例"
+          ],
+          "rows": [
+            [
+              "How many",
+              "問可數物品數量",
+              "複數可數名詞",
+              "How many pens are there? There is one. / There are five."
+            ],
+            [
+              "How much",
+              "問不可數物品分量",
+              "不可數名詞（單數）",
+              "How much milk is there? There are two glasses."
+            ],
+            [
+              "How much",
+              "問物品價格",
+              "無（直接接 Be 動詞 is/are）",
+              "How much is the cake? It is 300 dollars."
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "因為我猜對方只有一隻貓，所以問 `How many cat do you have?`。",
+          "correction": "錯！無論實際答案是 0、1 還是 100，**`How many` 後面的名詞永遠要用複數**：`How many **cats** do you have?`。"
+        },
+        {
+          "myth": "看到問「多少杯茶」，因為茶不可數就寫 `How much cups of tea...`。",
+          "correction": "錯！`cup`（杯）是可以數的單位詞！只要後面緊接的是可數的單位詞（`cups, bottles, boxes`），前面就要用 **How many**：`How many cups of tea do you want?`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：依畫線部分造 How many / How much 問句",
+          "problem_md": "針對畫線部分造原問句：\n1. There are **twenty-eight** students in Class 701.\n2. Mom needs **two bags of** flour to make the cake.\n3. The pair of sneakers is **two thousand dollars**.",
+          "hint_md": "第 1 題問學生人數（可數）；第 2 題畫線包含可數單位詞 `two bags of`，注意疑問詞選用！第 3 題問價錢，且主詞核心為 `The pair`（單數）。",
+          "solution_md": "1. **How many students are there in Class 701?**\n2. **How many bags of flour does Mom need to make the cake?**（注意畫線的是單位詞數量 `two`，故問「幾袋」用 `How many bags of flour`；若畫線是 `two bags of`，也可依語意問 `How much flour does Mom need...`）\n3. **How much is the pair of sneakers?**（`pair` 為單數，故用 `is`）"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "A: Do we have ____ milk in the kitchen?\nB: No, we don't have ____. Let's buy ____ at the supermarket.",
+      "options": [
+        "(A) some ; any ; some",
+        "(B) many ; any ; some",
+        "(C) any ; some ; any",
+        "(D) any ; any ; some"
+      ],
+      "answer": "(D)",
+      "explanation_md": "`milk` 為不可數名詞，不可用 `many`；一般疑問句與否定句用 `any`，肯定句用 `some`，故依序為 `any ; any ; some`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "____ a banana and two apples on the plate.",
+      "options": [
+        "(A) There is",
+        "(B) There have",
+        "(C) There are",
+        "(D) They are"
+      ],
+      "answer": "(A)",
+      "explanation_md": "表示「某處有某物」應使用 `There is / There are`（不可用 `There have`）；依就近原則，離空格最近的是單數名詞 `a banana`，故選 `There is`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "A: ____ cups of coffee does your dad drink every day?\nB: Only one cup. He doesn't drink ____ coffee.",
+      "options": [
+        "(A) How much ; many",
+        "(B) How many ; much",
+        "(C) How many ; many",
+        "(D) How much ; much"
+      ],
+      "answer": "(B)",
+      "explanation_md": "第一格緊接可數複數單位詞 `cups`，故用 `How many`；第二格後方為不可數名詞 `coffee`，且在否定句中表示「很多」，故選 `much`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "請填入適當的 Be 動詞或動詞形式：\nTwo glasses of orange juice ____ (be) NT$100, and my sister ____ (want) to buy them.",
+      "answer": "are ; wants",
+      "explanation_md": "`Two glasses` 為複數單位詞，Be 動詞應搭配複數 `are`；後半句主詞 `my sister` 為第三人稱單數，動詞 `want` 須加 `s`。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

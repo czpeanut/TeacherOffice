@@ -1,0 +1,309 @@
+{
+  "id": "sh-10-math-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "1",
+    "unit_title": "第一冊 Ch1：數與式",
+    "section_code": "1-1",
+    "section_title": "實數系、根式運算與算幾不等式",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "實數系",
+      "循環小數",
+      "根式運算",
+      "雙重根式",
+      "算幾不等式",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "jh-8-math-02-01",
+    "jh-8-math-02-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：實數系架構、循環小數化分數與無理數性質",
+      "highlight_box": {
+        "label": "核心定義與口訣",
+        "content_md": "1. **有理數 $\\mathbb{Q}$**：凡能寫成最簡分數 $\\frac{q}{p}$（$p, q \\in \\mathbb{Z},\\ p \\neq 0,\\ \\gcd(p,q)=1$）的數皆為有理數，包含**有限小數**與**循環小數**。\n2. **有限小數判別**：最簡分數 $\\frac{q}{p}$ 能化為有限小數 $\\iff$ 分母 $p$ 的質因數**只有 $2$ 或 $5$**。\n3. **循環小數化分數口訣**：「小數點後幾位循環就寫幾個 $9$，幾位不循環就補幾個 $0$ 當分母；分子用全部數字減去不循環部分。」\n   - 例：$0.a\\overline{bc} = \\frac{abc - a}{990}$。\n4. **無理數**：不循環的無限小數（如 $\\sqrt{2}, \\pi$）。若 $a, b \\in \\mathbb{Q}$ 且 $a + b\\sqrt{k} = 0$（$\\sqrt{k}$ 為無理數），則必有 $a = 0$ 且 $b = 0$。"
+      },
+      "markdown_content": "高中數與式的起點是將國中學過的數完整納入**實數系 $\\mathbb{R}$**。實數可依「能否化為分數」二分法為**有理數**與**無理數**。\n\n### 1. 有理數的封閉性與稠密性\n- **封閉性**：有理數對加減乘除（除數不為 $0$）具有封閉性，即任意兩個有理數做四則運算結果仍為有理數；但無理數不具封閉性，例如 $\\sqrt{2} + (-\\sqrt{2}) = 0$、$\\sqrt{2} \\times \\sqrt{2} = 2$，結果反而變回有理數。\n- **稠密性**：任意兩個相異實數之間，必存在無限多個有理數與無限多個無理數。\n\n### 2. 循環小數為何必為有理數？\n以 $x = 0.2\\overline{36}$ 為例，利用移位消去循環節：\n$$1000x = 236.3636\\dots,\\quad 10x = 2.3636\\dots$$\n兩式相減得 $990x = 236 - 2 = 234 \\implies x = \\frac{234}{990} = \\frac{13}{55}$。\n\n### 3. 無理數在數線上的幾何定位\n雖然無理數無法寫成分數，但如 $\\sqrt{2}, \\sqrt{3}, \\sqrt{5}$ 等平方根，皆可利用**畢氏定理**與圓規在數線上精確作圖定位，說明實數與數線上的點具有「**一一對應**」關係。",
+      "tables": [
+        {
+          "caption": "實數系成員性質與判別總整理",
+          "headers": [
+            "數的類別",
+            "能否化為分數",
+            "小數表現形式",
+            "代表例子",
+            "判別關鍵"
+          ],
+          "rows": [
+            [
+              "整數 $\\mathbb{Z}$",
+              "可（分母為 $1$）",
+              "無小數部分",
+              "$-3, 0, 7$",
+              "有限小數的特例"
+            ],
+            [
+              "有限小數",
+              "可",
+              "小數點後位數有限",
+              "$0.25, \\frac{3}{15}=0.2$",
+              "化為最簡分數後，分母質因數僅含 $2$ 或 $5$"
+            ],
+            [
+              "循環小數",
+              "可",
+              "無限位數但週期重複",
+              "$0.\\overline{3}=\\frac{1}{3}, 0.2\\overline{36}$",
+              "最簡分數分母含有 $2, 5$ 以外的質因數"
+            ],
+            [
+              "無理數",
+              "不可",
+              "無限且不循環小數",
+              "$\\sqrt{2}, \\pi, 0.1010010001\\dots$",
+              "非完全平方數的開根號、圓周率 $\\pi$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-real-number-tree",
+          "kind": "mermaid",
+          "caption": "圖 1-1-1：實數系分類架構心智圖",
+          "alt_text": "實數分為有理數與無理數，有理數再分為整數與非整數分數（含有限小數與循環小數）",
+          "code": "flowchart TD\n  R[\"實數 R（數線上所有點）\"] --> Q[\"有理數 Q<br/>（可化為最簡分數 q/p）\"]\n  R --> Irr[\"無理數（無限不循環小數，<br/>如 √2, π）\"]\n  Q --> Z[\"整數 Z<br/>（正整數、0、負整數）\"]\n  Q --> F[\"分數（非整數）\"]\n  F --> Fin[\"有限小數<br/>（分母質因數僅 2 或 5）\"]\n  F --> Rec[\"循環小數<br/>（分母含 2, 5 以外質因數）\"]"
+        },
+        {
+          "visual_id": "vis-sqrt2-numberline",
+          "kind": "svg",
+          "caption": "圖 1-1-2：利用畢氏定理在數線上作圖定位無理數 √2",
+          "alt_text": "在數線 0 到 1 上構造邊長為 1 的等腰直角三角形，以原點為圓心、斜邊 √2 為半徑畫弧交數線於 √2",
+          "code": "<svg viewBox=\"0 0 420 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <line x1=\"35\" y1=\"155\" x2=\"385\" y2=\"155\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <polygon points=\"385,151 395,155 385,159\" fill=\"#334155\"/>\n  <!-- Right triangle O(100,155), A(200,155), B(200,55) -->\n  <polygon points=\"100,155 200,155 200,55\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"2\"/>\n  <polyline points=\"188,155 188,143 200,143\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.6\"/>\n  <!-- Arc from B(200,55) to P(241.42,155), radius=141.42 centered at O(100,155) -->\n  <path d=\"M 200,55 A 141.42,141.42 0 0,1 241.42,155\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <!-- Ticks -->\n  <line x1=\"100\" y1=\"150\" x2=\"100\" y2=\"160\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"200\" y1=\"150\" x2=\"200\" y2=\"160\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"300\" y1=\"150\" x2=\"300\" y2=\"160\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <circle cx=\"100\" cy=\"155\" r=\"3.5\" fill=\"#0369a1\"/>\n  <circle cx=\"200\" cy=\"55\" r=\"3.5\" fill=\"#0369a1\"/>\n  <circle cx=\"241.42\" cy=\"155\" r=\"4\" fill=\"#dc2626\"/>\n  <!-- Labels -->\n  <text x=\"100\" y=\"177\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">0 (O)</text>\n  <text x=\"200\" y=\"177\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">1 (A)</text>\n  <text x=\"241.42\" y=\"178\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">√2</text>\n  <text x=\"300\" y=\"177\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">2</text>\n  <text x=\"205\" y=\"46\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">B</text>\n  <text x=\"212\" y=\"108\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">1</text>\n  <text x=\"142\" y=\"96\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">√2</text>\n  <text x=\"150\" y=\"147\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0369a1\">1</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「無限小數就是無理數；而且兩個無理數相加或相乘，結果一定還是無理數。」",
+          "correction": "兩句都錯！**循環小數**也是無限小數，但它可以化為分數，屬於**有理數**。此外，無理數對加減乘除沒有封閉性，例如 $\\sqrt{3} + (-\\sqrt{3}) = 0$、$(1+\\sqrt{2})(1-\\sqrt{2}) = -1$ 皆為有理數。"
+        },
+        {
+          "myth": "「看到分數 $\\frac{3}{15}$ 的分母有質因數 $3$，就立刻判定它不是有限小數。」",
+          "correction": "判別有限小數前必須先**約分為最簡分數**！$\\frac{3}{15} = \\frac{1}{5} = 0.2$，分母只剩質因數 $5$，其實是有限小數。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：循環小數化分數與運算",
+          "problem_md": "將 $0.2\\overline{36}$ 化為最簡分數，並計算 $1.\\overline{4} + 0.2\\overline{6}$ 的值（以最簡分數表示）。",
+          "hint_md": "套用口訣「有循環補 $9$、不循環補 $0$，分子全減不循環」，注意帶分數 $1.\\overline{4} = 1 + 0.\\overline{4}$。",
+          "solution_md": "1. 化簡 $0.2\\overline{36}$：小數點後共 3 位，其中 2 位循環、1 位不循環：\n   $$0.2\\overline{36} = \\frac{236 - 2}{990} = \\frac{234}{990} = \\frac{13}{55}$$\n2. 計算 $1.\\overline{4} + 0.2\\overline{6}$：\n   - $1.\\overline{4} = 1 + \\frac{4}{9} = \\frac{13}{9}$\n   - $0.2\\overline{6} = \\frac{26 - 2}{90} = \\frac{24}{90} = \\frac{4}{15}$\n   - 兩者相加：$\\frac{13}{9} + \\frac{4}{15} = \\frac{65 + 12}{45} = \\frac{77}{45}$。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：利用有理數與無理數的獨立性求係數",
+          "problem_md": "設 $a, b$ 皆為有理數，若 $(2 + \\sqrt{3})a + (1 - 2\\sqrt{3})b = 5 - 5\\sqrt{3}$，求 $a$ 與 $b$ 的值。",
+          "hint_md": "先依「有理數部分」與「$\\sqrt{3}$ 係數部分」重新整理成 $A + B\\sqrt{3} = 0$ 的形式。",
+          "solution_md": "1. 將原式展開並將有理部與 $\\sqrt{3}$ 項分組：\n   $$(2a + b - 5) + (a - 2b + 5)\\sqrt{3} = 0$$\n2. 因為 $a, b \\in \\mathbb{Q}$，故 $2a + b - 5$ 與 $a - 2b + 5$ 皆為有理數，且 $\\sqrt{3}$ 為無理數，因此兩部分必須同時為 $0$：\n   $$\\begin{cases} 2a + b = 5 \\\\ a - 2b = -5 \\end{cases}$$\n3. 解聯立方程式得 $a = 1,\\ b = 3$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：高次乘法公式、雙重根式化簡與分母有理化",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **三次乘法公式**：\n   - $(a \\pm b)^3 = a^3 \\pm 3a^2b + 3ab^2 \\pm b^3$\n   - $a^3 \\pm b^3 = (a \\pm b)(a^2 \\mp ab + b^2)$\n   - $(a+b+c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca)$\n2. **雙重根式化簡**（當 $a > b > 0$）：\n   $$\\sqrt{(a + b) + 2\\sqrt{ab}} = \\sqrt{a} + \\sqrt{b},\\qquad \\sqrt{(a + b) - 2\\sqrt{ab}} = \\sqrt{a} - \\sqrt{b}$$\n3. **根式基本性質**：$\\sqrt{x^2} = |x|$（非負性）。"
+      },
+      "markdown_content": "高中代數常需處理立方和差與對稱式求值，此外當根號內還有根號時，稱為**雙重根式**，是段考與學測常考的化簡技巧。\n\n### 1. 雙重根式化簡三步驟\n想將 $\\sqrt{p \\pm q\\sqrt{r}}$ 化簡，關鍵是將內層根號前的係數**強迫湊成 $2$**：\n1. **調係數**：若前係數不是 $2$（例如 $4$ 或 $1$），透過提出 $2$ 或上下同乘 $\\sqrt{2}$ 將形式化為 $\\sqrt{S \\pm 2\\sqrt{P}}$。\n2. **找兩數**：尋找兩正數 $a > b > 0$，滿足「和 $a+b = S$」且「積 $ab = P$」。\n3. **寫結果**：直接開出 $\\sqrt{a} \\pm \\sqrt{b}$（減法務必寫成「**大減小**」，確保結果為正）。\n\n### 2. 分母有理化與對稱式\n遇到分母為 $\\sqrt{a} \\pm \\sqrt{b}$ 時，乘以**有理化因式** $\\sqrt{a} \\mp \\sqrt{b}$，利用平方差公式消去分母根號；進而常可得到互為倒數的 $x$ 與 $\\frac{1}{x}$，搭配 $x^2 + \\frac{1}{x^2} = \\left(x + \\frac{1}{x}\\right)^2 - 2$ 與 $x^3 + \\frac{1}{x^3} = \\left(x + \\frac{1}{x}\\right)^3 - 3\\left(x + \\frac{1}{x}\\right)$ 快速求解。",
+      "tables": [
+        {
+          "caption": "雙重根式化簡題型與解法策略對照表",
+          "headers": [
+            "題型外觀",
+            "係數調整技巧",
+            "範例拆解"
+          ],
+          "rows": [
+            [
+              "$\\sqrt{S \\pm 2\\sqrt{P}}$",
+              "係數已為 $2$，直接找 $a+b=S, ab=P$",
+              "$\\sqrt{7 - 2\\sqrt{10}} = \\sqrt{5} - \\sqrt{2}$"
+            ],
+            [
+              "$\\sqrt{S \\pm 2k\\sqrt{r}}$",
+              "把多餘的 $k$ 平方後塞進根號內",
+              "$\\sqrt{11 + 4\\sqrt{6}} = \\sqrt{11 + 2\\sqrt{24}} = \\sqrt{8} + \\sqrt{3}$"
+            ],
+            [
+              "$\\sqrt{S \\pm \\sqrt{P}}$（無係數 $2$）",
+              "分子分母同乘 $2$（即整體提 $\\frac{1}{\\sqrt{2}}$）",
+              "$\\sqrt{4 + \\sqrt{15}} = \\frac{\\sqrt{8 + 2\\sqrt{15}}}{\\sqrt{2}} = \\frac{\\sqrt{5}+\\sqrt{3}}{\\sqrt{2}}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-double-radical-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-1-3：雙重根式化簡判斷流程圖",
+          "alt_text": "先檢查內根號前係數是否為 2，不足則同乘 2/2、過多則移入根號內，再配對和與積並取大減小",
+          "code": "flowchart TD\n  A[\"觀察內層根號前係數\"] -->|係數為 2| B[\"直接配對 <br/>a+b=S, ab=P\"]\n  A -->|係數為 2k| C[\"將 k² <br/>移入根號內化為 2√(k²r)\"]\n  A -->|係數為 1| D[\"上下同乘 2/2 湊出 2\"]\n  C --> B\n  D --> B\n  B --> E[\"寫出 √a ± √b<br/>（務必大減小）\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「化簡 $\\sqrt{5 - 2\\sqrt{6}}$ 時，因為 $2+3=5$ 且 $2\\times 3=6$，所以答案是 $\\sqrt{2} - \\sqrt{3}$。」",
+          "correction": "算術平方根 $\\sqrt{A}$ 的值必大於或等於 $0$！因為 $\\sqrt{2} < \\sqrt{3}$，所以 $\\sqrt{2} - \\sqrt{3} < 0$ 是錯的，正確答案必須是「大減小」的 $\\sqrt{3} - \\sqrt{2}$。"
+        },
+        {
+          "myth": "「直接寫 $\\sqrt{(1-\\sqrt{2})^2} = 1 - \\sqrt{2}$。」",
+          "correction": "忘記 $\\sqrt{x^2} = |x|$！因為 $1 - \\sqrt{2} < 0$，所以 $\\sqrt{(1-\\sqrt{2})^2} = |1 - \\sqrt{2}| = \\sqrt{2} - 1$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：雙重根式化簡與整數/小數部分",
+          "problem_md": "化簡下列各式：\n(1) $\\sqrt{4 + \\sqrt{15}}$\n(2) 設 $\\sqrt{7 - 2\\sqrt{10}}$ 的整數部分為 $a$，小數部分為 $b$，求 $a$ 與 $b$。",
+          "hint_md": "第 (1) 題先上下同乘 $2$ 湊出 $2\\sqrt{15}$；第 (2) 題先化簡根式，再估算近似值。",
+          "solution_md": "1. **化簡 $\\sqrt{4 + \\sqrt{15}}$**：\n   $$\\sqrt{4 + \\sqrt{15}} = \\frac{\\sqrt{8 + 2\\sqrt{15}}}{\\sqrt{2}} = \\frac{\\sqrt{5} + \\sqrt{3}}{\\sqrt{2}} = \\frac{\\sqrt{10} + \\sqrt{6}}{2}$$\n2. **求整數與小數部分**：\n   - 先化簡：$\\sqrt{7 - 2\\sqrt{10}} = \\sqrt{5} - \\sqrt{2}$。\n   - 估算範圍：$\\sqrt{5} \\approx 2.236$，$\\sqrt{2} \\approx 1.414$，相減約為 $0.822$（亦可直接檢查：$0 < \\sqrt{5} - \\sqrt{2} < 1$）。\n   - 故整數部分 $a = 0$，小數部分 $b = (\\sqrt{5} - \\sqrt{2}) - 0 = \\sqrt{5} - \\sqrt{2}$。"
+        },
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：分母有理化搭配對稱立方求值",
+          "problem_md": "設 $x = \\frac{1}{\\sqrt{3} - \\sqrt{2}}$，求 $x^3 + \\frac{1}{x^3}$ 的值。",
+          "hint_md": "先將 $x$ 分母有理化，觀察 $x$ 與 $\\frac{1}{x}$ 的和。",
+          "solution_md": "1. 分母有理化：$x = \\frac{\\sqrt{3} + \\sqrt{2}}{(\\sqrt{3}-\\sqrt{2})(\\sqrt{3}+\\sqrt{2})} = \\sqrt{3} + \\sqrt{2}$，且 $\\frac{1}{x} = \\sqrt{3} - \\sqrt{2}$。\n2. 計算 $x + \\frac{1}{x} = (\\sqrt{3}+\\sqrt{2}) + (\\sqrt{3}-\\sqrt{2}) = 2\\sqrt{3}$。\n3. 利用立方和公式：\n   $$x^3 + \\frac{1}{x^3} = \\left(x + \\frac{1}{x}\\right)^3 - 3 \\cdot x \\cdot \\frac{1}{x}\\left(x + \\frac{1}{x}\\right) = (2\\sqrt{3})^3 - 3(2\\sqrt{3}) = 24\\sqrt{3} - 6\\sqrt{3} = 18\\sqrt{3}$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：算幾不等式（AM-GM）與極值問題",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "對任意兩個**正實數** $a > 0,\\ b > 0$：\n$$\\frac{a + b}{2} \\ge \\sqrt{ab}$$\n等號成立的充要條件為 **$a = b$**。\n- **使用口訣**：「**一正、二定、三相等**」（正數條件、和或積為定值、確認等號可同時成立）。"
+      },
+      "markdown_content": "**算幾不等式**指出兩正數的**算術平均數** $\\frac{a+b}{2}$ 恆大於或等於其**幾何平均數** $\\sqrt{ab}$。\n\n### 1. 代數證明\n因為 $a, b > 0$，利用完全平方非負：\n$$(\\sqrt{a} - \\sqrt{b})^2 \\ge 0 \\implies a - 2\\sqrt{ab} + b \\ge 0 \\implies \\frac{a+b}{2} \\ge \\sqrt{ab}$$\n當且僅當 $\\sqrt{a} = \\sqrt{b}$（即 $a = b$）時等號成立。\n\n### 2. 幾何直覺（半圓模型）\n以線段長 $a + b$ 為直徑作半圓，設圓心為 $O$，分點為 $H$，作垂線 $\\overline{PH} \\perp \\overline{AB}$ 交半圓於 $P$：\n- 圓半徑 $\\overline{OP} = \\frac{a+b}{2}$（算術平均數）。\n- 由直角三角形母子相似性質得高 $\\overline{PH} = \\sqrt{ab}$（幾何平均數）。\n- 在直角 $\\triangle OHP$ 中，斜邊大於或等於股，故 $\\overline{OP} \\ge \\overline{PH}$，且只有當 $H$ 與圓心 $O$ 重合（$a = b$）時兩者相等。",
+      "tables": [
+        {
+          "caption": "算幾不等式常見考法與解題策略",
+          "headers": [
+            "已知與目標",
+            "拆解方向",
+            "等號成立條件"
+          ],
+          "rows": [
+            [
+              "已知 $a + b = k$（和定），求 $ab$ 最大值",
+              "$ab \\le \\left(\\frac{a+b}{2}\\right)^2 = \\frac{k^2}{4}$",
+              "$a = b = \\frac{k}{2}$"
+            ],
+            [
+              "已知 $ab = k$（積定），求 $a + b$ 最小值",
+              "$a + b \\ge 2\\sqrt{ab} = 2\\sqrt{k}$",
+              "$a = b = \\sqrt{k}$"
+            ],
+            [
+              "分子分母同含變數，如 $x + \\frac{4}{x-1}$（$x > 1$）",
+              "先配項湊出可消去的定積：$(x-1) + \\frac{4}{x-1} + 1$",
+              "$x - 1 = \\frac{4}{x-1} \\implies x = 3$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-am-gm-semicircle",
+          "kind": "svg",
+          "caption": "圖 1-1-4：算幾不等式的半圓幾何證明圖（斜邊 (a+b)/2 ≥ 垂高 √(ab)）",
+          "alt_text": "以 a+b 為直徑的半圓中，半徑 OP 長為 (a+b)/2，垂直於直徑的弦半長 PH 為 √(ab)，顯見半徑大於等於高",
+          "code": "<svg viewBox=\"0 0 420 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Semicircle center O(210,165), radius R=130 -->\n  <path d=\"M 80,165 A 130,130 0 0,1 340,165 Z\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"2.2\"/>\n  <!-- Triangle APB and radius OP, height PH: H(160,165), P(160,45) -->\n  <line x1=\"80\" y1=\"165\" x2=\"160\" y2=\"45\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"340\" y1=\"165\" x2=\"160\" y2=\"45\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"210\" y1=\"165\" x2=\"160\" y2=\"45\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <line x1=\"160\" y1=\"165\" x2=\"160\" y2=\"45\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n  <!-- Right angle marks at H(160,165) -->\n  <polyline points=\"160,153 172,153 172,165\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n  <!-- Points -->\n  <circle cx=\"80\" cy=\"165\" r=\"3.5\" fill=\"#15803d\"/>\n  <circle cx=\"340\" cy=\"165\" r=\"3.5\" fill=\"#15803d\"/>\n  <circle cx=\"210\" cy=\"165\" r=\"3.5\" fill=\"#2563eb\"/>\n  <circle cx=\"160\" cy=\"165\" r=\"3.5\" fill=\"#dc2626\"/>\n  <circle cx=\"160\" cy=\"45\" r=\"4\" fill=\"#15803d\"/>\n  <!-- Labels -->\n  <text x=\"68\" y=\"170\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\">A</text>\n  <text x=\"346\" y=\"170\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\">B</text>\n  <text x=\"160\" y=\"33\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\">P</text>\n  <text x=\"156\" y=\"182\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">H</text>\n  <text x=\"210\" y=\"182\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">O</text>\n  <text x=\"120\" y=\"183\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">a</text>\n  <text x=\"250\" y=\"183\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">b</text>\n  <text x=\"148\" y=\"110\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">√ab</text>\n  <text x=\"195\" y=\"100\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">(a+b)/2</text>\n  <text x=\"210\" y=\"205\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#1e293b\">直角 △OHP 中，斜邊 OP ≥ 股 PH ⟹ (a+b)/2 ≥ √ab</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「兩次使用算幾不等式相乘求最小值：$(x+\\frac{1}{x})(x+\\frac{4}{x}) \\ge 2\\sqrt{1} \\cdot 2\\sqrt{4} = 8$。」",
+          "correction": "違反「**三相等**」原則！第一個等號成立於 $x = 1$，第二個等號成立於 $x = 2$，兩者無法同時成立，所以 $8$ 並不是真正的最小值！正確做法是先展開成 $x^2 + \\frac{4}{x^2} + 5$ 再套用一次算幾不等式，最小值為 $2\\sqrt{4}+5 = 9$（於 $x=\\sqrt{2}$ 成立）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-05",
+          "title": "範例 5：算幾不等式求極值與圍籬問題",
+          "problem_md": "(1) 設 $x > 0$，求 $4x + \\frac{9}{x}$ 的最小值及此時 $x$ 的值。\n(2) 農夫欲用長 $60$ 公尺的圍欄，靠著一道長牆圍出一個矩形菜園（靠牆那側不須圍欄），求此菜園的最大面積。",
+          "hint_md": "第 (1) 題直接令 $a=4x,\\ b=\\frac{9}{x}$；第 (2) 題設垂直牆邊長為 $x$，平行牆邊長為 $y$，依 $2x+y=60$ 配對使用算幾不等式。",
+          "solution_md": "1. **求 $4x + \\frac{9}{x}$ 的最小值**：\n   因為 $x > 0$，故 $4x > 0,\\ \\frac{9}{x} > 0$。由算幾不等式：\n   $$\\frac{4x + \\frac{9}{x}}{2} \\ge \\sqrt{4x \\cdot \\frac{9}{x}} = \\sqrt{36} = 6 \\implies 4x + \\frac{9}{x} \\ge 12$$\n   等號成立於 $4x = \\frac{9}{x} \\implies x^2 = \\frac{9}{4} \\implies x = \\frac{3}{2}$（負不合）。故最小值為 $12$，發生在 $x = \\frac{3}{2}$。\n2. **求矩形菜園最大面積**：\n   設垂直牆面的兩邊長各為 $x$ 公尺，平行牆面的邊長為 $y$ 公尺（$x, y > 0$），則總長 $2x + y = 60$，面積為 $xy$。\n   由算幾不等式：\n   $$\\frac{2x + y}{2} \\ge \\sqrt{2xy} \\implies \\frac{60}{2} \\ge \\sqrt{2xy} \\implies 30 \\ge \\sqrt{2xy}$$\n   兩邊平方得 $2xy \\le 900 \\implies xy \\le 450$。\n   等號成立於 $2x = y = 30$（即 $x = 15, y = 30$），故最大面積為 $450$ 平方公尺。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列各數中，哪一個化為小數後是**有限小數**？",
+      "options": [
+        "(A) $\\frac{21}{28}$",
+        "(B) $\\frac{9}{35}$",
+        "(C) $\\frac{7}{24}$",
+        "(D) $\\frac{11}{30}$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "先將各分數約為最簡分數：(C) $\\frac{7}{2^3 \\cdot 3}$ 分母含 $3$；(B) $\\frac{9}{5 \\cdot 7}$ 分母含 $7$；(A) $\\frac{21}{28} = \\frac{3}{4} = \\frac{3}{2^2} = 0.75$，分母質因數只有 $2$，為有限小數；(D) $\\frac{11}{2 \\cdot 3 \\cdot 5}$ 分母含 $3$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "化簡雙重根式 $\\sqrt{11 - 6\\sqrt{2}}$ 的結果為何？（以 $a + b\\sqrt{2}$ 或最簡根式作答）",
+      "answer": "3 - √2",
+      "explanation_md": "先將 $6\\sqrt{2}$ 改寫為 $2\\sqrt{9 \\times 2} = 2\\sqrt{18}$，原式成為 $\\sqrt{11 - 2\\sqrt{18}}$。因 $9 + 2 = 11$ 且 $9 \\times 2 = 18$，故為 $\\sqrt{9} - \\sqrt{2} = 3 - \\sqrt{2}$。",
+      "answer_type": "fill_in",
+      "answer_display": "$3 - \\sqrt{2}$"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "設 $x > 2$，則函數 $f(x) = x + \\frac{9}{x - 2}$ 的最小值為何？",
+      "options": [
+        "(A) $6$",
+        "(B) $8$",
+        "(C) $7$",
+        "(D) $9$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "因為 $x > 2$，所以 $x - 2 > 0$。將原式配項改寫為 $f(x) = (x - 2) + \\frac{9}{x - 2} + 2$，套用算幾不等式：$(x - 2) + \\frac{9}{x - 2} \\ge 2\\sqrt{(x - 2) \\cdot \\frac{9}{x - 2}} = 6$，因此 $f(x) \\ge 6 + 2 = 8$（等號成立於 $x - 2 = 3 \\implies x = 5$）。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "設 $x = \\frac{\\sqrt{5} + 1}{\\sqrt{5} - 1}$，$y = \\frac{\\sqrt{5} - 1}{\\sqrt{5} + 1}$，求 $x^2 + xy + y^2$ 的值。",
+      "answer": "8",
+      "explanation_md": "1. 分母有理化：\n   $$x = \\frac{(\\sqrt{5}+1)^2}{5-1} = \\frac{6+2\\sqrt{5}}{4} = \\frac{3+\\sqrt{5}}{2},\\quad y = \\frac{3-\\sqrt{5}}{2}$$\n2. 計算對稱和與積：\n   $$x + y = 3,\\quad xy = \\frac{9 - 5}{4} = 1$$\n3. 代入配方法：\n   $$x^2 + xy + y^2 = (x + y)^2 - xy = 3^2 - 1 = 8$$",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

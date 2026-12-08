@@ -1,0 +1,283 @@
+{
+  "id": "jh-7-math-02-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第一冊 Ch2：分數的運算與指數",
+    "section_code": "2-1",
+    "section_title": "因數與倍數（質因數分解、最大公因數、最小公倍數）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "因數與倍數",
+      "倍數判別法",
+      "質因數分解",
+      "最大公因數",
+      "最小公倍數",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "jh-7-math-01-03"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：因數、倍數判別法與質數、合數",
+      "highlight_box": {
+        "label": "核心定義",
+        "content_md": "1. **因數與倍數**：若整數 $a$ 能被非零整數 $b$ 整除（商為整數、餘數為 $0$），則稱 $b$ 是 $a$ 的因數，$a$ 是 $b$ 的倍數。\n2. **質數與合數**：大於 $1$ 的整數中，除了 $1$ 與本身外沒有其他正因數的數稱為**質數**；超過兩個正因數的數稱為**合數**。\n   - **$1$ 既不是質數，也不是合數**。\n   - **$2$ 是最小的質數，也是唯一的偶質數**。"
+      },
+      "markdown_content": "在七年級討論因數與倍數時，範圍聚焦在**正整數**（負整數的因數可在正因數前加上負號，但標準分解式與質數只討論正整數）。\n\n熟記 $2, 3, 4, 5, 9, 11$ 的倍數判別法，能大幅加快質因數分解與約分的速度。",
+      "tables": [
+        {
+          "caption": "常用倍數判別法速查表（必考工具）",
+          "headers": [
+            "倍數",
+            "判別規則",
+            "範例檢驗"
+          ],
+          "rows": [
+            [
+              "$2$ 的倍數",
+              "個位數字是 $0, 2, 4, 6, 8$（偶數）",
+              "$1358$ 個位為 $8 \\implies$ 是 $2$ 的倍數"
+            ],
+            [
+              "$5$ 的倍數",
+              "個位數字是 $0$ 或 $5$",
+              "$745$ 個位為 $5 \\implies$ 是 $5$ 的倍數"
+            ],
+            [
+              "$4$ 的倍數",
+              "末兩位數字所組成的數是 $4$ 的倍數",
+              "$3724$ 末兩位 $24$ 可被 $4$ 整除 $\\implies$ 是"
+            ],
+            [
+              "$3$ 的倍數",
+              "各位數字的總和是 $3$ 的倍數",
+              "$417$：$4+1+7=12$（$3$ 的倍數）$\\implies$ 是"
+            ],
+            [
+              "$9$ 的倍數",
+              "各位數字的總和是 $9$ 的倍數",
+              "$756$：$7+5+6=18$（$9$ 的倍數）$\\implies$ 是"
+            ],
+            [
+              "$11$ 的倍數",
+              "（奇數位數字和）$-$（偶數位數字和）是 $11$ 的倍數（含 $0$）",
+              "$9185$：$(9+8)-(1+5)=11 \\implies$ 是"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「$1$ 是最小的質數」或「所有奇數都是質數（如誤以為 $51, 91$ 是質數）」。",
+          "correction": "錯！$1$ 只有 $1$ 個正因數，**既非質數也非合數**；$51 = 3 \\times 17$、$91 = 7 \\times 13$，都是合數！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：倍數判別法求未知數字",
+          "problem_md": "已知五位數 $473\\square 2$ 同時是 $3$ 的倍數，也是 $11$ 的倍數，求 $\\square$ 內可填入的數字為何？",
+          "hint_md": "先利用 $11$ 的倍數判別法縮小 $\\square$ 的可能值，再檢驗 $3$ 的倍數。",
+          "solution_md": "1. 由 $11$ 的倍數判別法：\n   - 奇數位和（萬、百、個位）：$4 + 3 + 2 = 9$\n   - 偶數位和（千、十位）：$7 + \\square$\n   - 兩者差為 $(7 + \\square) - 9 = \\square - 2$，必須是 $11$ 的倍數（因 $\\square$ 為 $0\\sim 9$），故 $\\square - 2 = 0 \\implies \\square = 2$。\n2. 檢驗 $3$ 的倍數：數字和 $4 + 7 + 3 + 2 + 2 = 18$，是 $3$ 的倍數。\n故 $\\square = 2$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：質因數分解與標準分解式",
+      "highlight_box": {
+        "label": "核心定義",
+        "content_md": "將一個大於 $1$ 的合數寫成若干個**質因數連乘積**的過程，稱為**質因數分解**。\n將質因數**由小到大**排列，並將相同質因數寫成**指數（次方）**形式，稱為該數的**標準分解式**。"
+      },
+      "markdown_content": "任何大於 $1$ 的整數，其標準分解式都是**唯一**的。實作時常用「樹狀圖」或「短除法」從最小的質因數 $2, 3, 5, 7, 11, \\dots$ 依序試除。\n\n### 由標準分解式判斷因數\n若甲數 $= 2^3 \\times 3^2 \\times 5$：\n- **質因數**只有底數的質數：$2, 3, 5$（共 $3$ 個）。\n- **判斷某數是否為甲的因數**：該數的質因數種類不能超出甲數，且每個質因數的次方都必須**小於或等於**甲數對應的次方。\n  - 例如 $2^2 \\times 3$ 是因數；$2^4$ 或 $2 \\times 7$ 都不是因數。",
+      "tables": [
+        {
+          "caption": "容易誤判為質數的常見合數提醒表",
+          "headers": [
+            "數字",
+            "質因數分解",
+            "特別注意"
+          ],
+          "rows": [
+            [
+              "$51$",
+              "$3 \\times 17$",
+              "數字和 $5+1=6$，可被 $3$ 整除"
+            ],
+            [
+              "$57$",
+              "$3 \\times 19$",
+              "數字和 $5+7=12$，可被 $3$ 整除"
+            ],
+            [
+              "$87$",
+              "$3 \\times 29$",
+              "數字和 $8+7=15$，可被 $3$ 整除"
+            ],
+            [
+              "$91$",
+              "$7 \\times 13$",
+              "必背！常出現在質數陷阱題"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-factor-tree",
+          "kind": "svg",
+          "caption": "圖 2-1-1：60 的樹狀圖質因數分解與標準分解式",
+          "alt_text": "60 分解為 2 與 30，30 分解為 2 與 15，15 分解為 3 與 5 的樹狀圖",
+          "code": "<svg viewBox=\"0 0 460 260\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Branches -->\n  <line x1=\"230\" y1=\"42\" x2=\"150\" y2=\"96\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <line x1=\"230\" y1=\"42\" x2=\"310\" y2=\"96\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <line x1=\"310\" y1=\"116\" x2=\"250\" y2=\"168\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <line x1=\"310\" y1=\"116\" x2=\"370\" y2=\"168\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <line x1=\"370\" y1=\"188\" x2=\"325\" y2=\"230\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <line x1=\"370\" y1=\"188\" x2=\"415\" y2=\"230\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <!-- Composite nodes -->\n  <circle cx=\"230\" cy=\"34\" r=\"20\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n  <text x=\"230\" y=\"39\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0369a1\">60</text>\n  <circle cx=\"310\" cy=\"106\" r=\"19\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n  <text x=\"310\" y=\"111\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0369a1\">30</text>\n  <circle cx=\"370\" cy=\"178\" r=\"18\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n  <text x=\"370\" y=\"183\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0369a1\">15</text>\n  <!-- Prime leaf nodes -->\n  <circle cx=\"150\" cy=\"106\" r=\"18\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.2\"/>\n  <text x=\"150\" y=\"111\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#15803d\">2</text>\n  <circle cx=\"250\" cy=\"178\" r=\"18\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.2\"/>\n  <text x=\"250\" y=\"183\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#15803d\">2</text>\n  <circle cx=\"325\" cy=\"236\" r=\"18\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.2\"/>\n  <text x=\"325\" y=\"241\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#15803d\">3</text>\n  <circle cx=\"415\" cy=\"236\" r=\"18\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.2\"/>\n  <text x=\"415\" y=\"241\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#15803d\">5</text>\n  <!-- Legend & formula -->\n  <rect x=\"20\" y=\"160\" width=\"175\" height=\"75\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"108\" y=\"184\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">綠圈＝質因數</text>\n  <text x=\"108\" y=\"206\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\">60 = 2 × 2 × 3 × 5</text>\n  <text x=\"108\" y=\"226\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">標準分解式：2² × 3 × 5</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "把 $60$ 的標準分解式寫成 $2^2 \\times 15$ 或 $5 \\times 3 \\times 2^2$。",
+          "correction": "錯！標準分解式有兩大規定：**底數必須全是質數**（$15$ 是合數不可留下），且**質因數必須由小到大排列**，正確為 $2^2 \\times 3 \\times 5$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：標準分解式與因數判斷",
+          "problem_md": "將 $540$ 寫成標準分解式，並判斷下列何者是 $540$ 的因數：$2^2 \\times 3^2$、$2^3 \\times 5$、$3^3 \\times 5$。",
+          "solution_md": "1. 用短除法分解 $540$：\n   $540 \\div 2 = 270$，$270 \\div 2 = 135$，$135 \\div 3 = 45$，$45 \\div 3 = 15$，$15 \\div 3 = 5$。\n   因此 $540 = 2^2 \\times 3^3 \\times 5$。\n2. 比較各質因數次方（不可超過 $2^2, 3^3, 5^1$）：\n   - $2^2 \\times 3^2$：各次方皆不超過 $\\implies$ **是因數**。\n   - $2^3 \\times 5$：$2$ 的次方 $3 > 2$ $\\implies$ **不是因數**。\n   - $3^3 \\times 5$：各次方皆不超過 $\\implies$ **是因數**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：最大公因數與最小公倍數",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "記號：最大公因數記為 $(a, b)$，最小公倍數記為 $[a, b]$。\n1. **標準分解式求法**：\n   - **$(a, b)$（取交集、小次方）**：只取**共同**擁有的質因數，指數取**較小**者。\n   - **$[a, b]$（取聯集、大次方）**：取**所有**出現過的質因數，指數取**較大**者。\n2. **互質**：若 $(a, b) = 1$，稱 $a$ 與 $b$ **互質**，此時 $[a, b] = a \\times b$。\n3. **重要性質（僅限兩數）**：$(a, b) \\times [a, b] = a \\times b$。"
+      },
+      "markdown_content": "### 短除法求三數 $(a, b, c)$ 與 $[a, b, c]$ 的關鍵差異\n- 求**最大公因數 $(a, b, c)$**：必須找到**三個數共同**的質因數才能除，直到三數沒有共同公因數為止。\n- 求**最小公倍數 $[a, b, c]$**：先除三數共同因數，若沒有，只要其中**任意兩數**還有共同質因數就繼續除（不能整除的數直接抄下來），直到**兩兩互質**為止！",
+      "tables": [
+        {
+          "caption": "最大公因數與最小公倍數比較總整理",
+          "headers": [
+            "比較項目",
+            "最大公因數 $(a, b)$",
+            "最小公倍數 $[a, b]$"
+          ],
+          "rows": [
+            [
+              "標準分解式口訣",
+              "取**共有**質因數的**最小次方**",
+              "取**所有**質因數的**最大次方**"
+            ],
+            [
+              "三數短除法停止條件",
+              "三數無共同質因數即停止",
+              "直到**兩兩互質**才停止"
+            ],
+            [
+              "互質時的數值",
+              "$(a, b) = 1$",
+              "$[a, b] = a \\times b$"
+            ],
+            [
+              "生活應用關鍵字",
+              "平分、分裝、裁切最大正方形、等距種樹（求每份/每段最大）",
+              "週期循環、同時再相遇、拼成最小正方形、最少人數（求總量最小）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-gcd-lcm-flow",
+          "kind": "mermaid",
+          "caption": "圖 2-1-2：應用題判斷使用最大公因數或最小公倍數的思考流程",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[\"閱讀應用題\"] --> B{\"題意是把大東西拆小<br/>還是把小單位拼大?\"}\n  B -->|\"拆小、平分、裁切、分組\"| C[\"求公因數 <br/>/ 最大公因數 (a, b)\"]\n  B -->|\"拼大、週期相遇、同時發生\"| D[\"求公倍數 <br/>/ 最小公倍數 [a, b]\"]\n  C --> E[\"注意有餘數要先扣掉再求 <br/>(a, b)\"]\n  D --> F[\"注意同時多或不足的餘數調整\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "三個數 $12, 15, 20$ 用短除法求最小公倍數時，因為找不到三者共同因數，就直接寫 $12 \\times 15 \\times 20$。",
+          "correction": "錯！$12$ 與 $15$ 可先除以 $3$ 得 $4, 5, 20$；接著 $4$ 與 $20$ 可除以 $4$（或兩次 $2$）；最後 $5$ 與 $5$ 可除以 $5$。正確 $[12, 15, 20] = 60$！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：標準分解式求 $(a,b)$ 與 $[a,b]$",
+          "problem_md": "已知 $A = 2^3 \\times 3^2 \\times 5$，$B = 2^2 \\times 3^3 \\times 7$，請以標準分解式表示 $(A, B)$ 與 $[A, B]$。",
+          "solution_md": "- $(A, B)$ 取共有質因數 $2, 3$ 的較小次方：\n  $$(A, B) = 2^2 \\times 3^2$$\n- $[A, B]$ 取所有質因數 $2, 3, 5, 7$ 的較大次方：\n  $$[A, B] = 2^3 \\times 3^3 \\times 5 \\times 7$$"
+        },
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：分組與週期應用題",
+          "problem_md": "甲、乙兩輛公車早上 $6:00$ 同時從總站發車，甲車每 $12$ 分鐘一班，乙車每 $18$ 分鐘一班。請問兩車下次同時發車是幾點幾分？",
+          "hint_md": "「週期性同時再相遇」屬於最小公倍數問題，先求 $[12, 18]$。",
+          "solution_md": "1. 求兩發車週期的最小公倍數：$[12, 18] = 36$（分鐘）。\n2. 從早上 $6:00$ 經過 $36$ 分鐘，下次同時發車時間為 **$6:36$**。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一個數是**質數**？",
+      "options": [
+        "(A) $1$",
+        "(B) $51$",
+        "(C) $91$",
+        "(D) $73$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "$1$ 既非質數也非合數；$51 = 3 \\times 17$；$91 = 7 \\times 13$；只有 $73$ 是質數。故選 (D)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "求 $48$ 與 $72$ 的最大公因數與最小公倍數之和為多少？",
+      "answer": "168",
+      "explanation_md": "$(48, 72) = 24$，$[48, 72] = 144$，兩數之和為 $24 + 144 = 168$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "已知兩數 $A, B$ 的最大公因數為 $12$，最小公倍數為 $180$。若 $A = 36$，則 $B$ 為何？",
+      "options": [
+        "(A) $60$",
+        "(B) $48$",
+        "(C) $72$",
+        "(D) $90$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "利用兩數性質 $A \\times B = (A, B) \\times [A, B]$，得 $36 \\times B = 12 \\times 180 \\implies B = \\frac{12 \\times 180}{36} = 60$。選 (A)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "有一塊長 $84$ 公分、寬 $60$ 公分的長方形紙板，要將它全部剪成大小相同的正方形（邊長為正整數公分，且不可有剩餘）。請問最少可以剪成幾塊正方形？",
+      "answer": "35",
+      "explanation_md": "要剪成最少塊，正方形邊長要最大，即求 $(84, 60) = 12$（公分）。長邊可剪 $84 \\div 12 = 7$ 份，寬邊可剪 $60 \\div 12 = 5$ 份，共可剪成 $7 \\times 5 = 35$ 塊。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

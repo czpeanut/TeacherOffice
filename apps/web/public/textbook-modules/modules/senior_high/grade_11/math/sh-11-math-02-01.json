@@ -1,0 +1,291 @@
+{
+  "id": "sh-11-math-02-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第四冊（數A 理工 / 數B 商管分流）",
+    "section_code": "2-1",
+    "section_title": "空間向量（數A含外積；數B含球面經緯線）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "高二下數學",
+      "數A",
+      "數B",
+      "空間向量",
+      "三垂線定理",
+      "向量外積",
+      "平行六面體體積",
+      "球面經緯線"
+    ],
+    "estimated_minutes": 70
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：空間坐標系、三垂線定理與空間向量內積（數A / 數B 共通基礎）",
+      "highlight_box": {
+        "label": "空間概念與坐標核心公式",
+        "content_md": "1. **三垂線定理**：設直線 $AB$ 垂直平面 $E$ 於 $B$，且在平面 $E$ 上直線 $BC$ 垂直於直線 $L$（垂足為 $C$），則必有 **$AC \\perp L$**。\n2. **空間兩點距離與投影**：設 $P(a, b, c)$，則：\n   - 到 $xy$ 平面距離為 $|c|$；到 $z$ 軸距離為 $\\sqrt{a^2 + b^2}$。\n   - 關於 $xy$ 平面的對稱點為 $(a, b, -c)$；關於 $z$ 軸的對稱點為 $(-a, -b, c)$。\n3. **空間向量內積與柯西不等式**：設 $\\vec{u} = (u_1, u_2, u_3),\\ \\vec{v} = (v_1, v_2, v_3)$：\n   - $\\vec{u} \\cdot \\vec{v} = |\\vec{u}||\\vec{v}|\\cos\\theta = u_1 v_1 + u_2 v_2 + u_3 v_3$\n   - $(u_1^2 + u_2^2 + u_3^2)(v_1^2 + v_2^2 + v_3^2) \\ge (u_1 v_1 + u_2 v_2 + u_3 v_3)^2$"
+      },
+      "markdown_content": "第四冊正式開始**數A（理工）**與**數B（商管/人文）**分流。在空間幾何起點上，兩者皆學習空間概念（直線與平面關係、兩面角、三垂線定理）與空間直角坐標系（右手定則：$x$ 軸向前、$y$ 軸向右、$z$ 軸向上）。\n\n### 空間兩直線的三種位置關係\n1. **相交於一點**（共平面）\n2. **平行**（共平面且無交點，記作 $L_1 // L_2$）\n3. **歪斜（Skew）**：**不共平面**，因此既不平行也不相交（例如正立方體上的前面底邊與右側垂直邊）。\n\n### 距離與對稱記憶口訣\n- **投影/對稱口訣：「在誰上面，誰不變；其餘變零（投影）或變號（對稱）」**。\n  例如對 $x$ 軸投影，保留 $x$ 坐標得 $(a, 0, 0)$；對 $x$ 軸對稱，保留 $x$ 坐標、$y, z$ 變號得 $(a, -b, -c)$。\n  對 $yz$ 平面對稱，保留 $y, z$ 坐標、$x$ 變號得 $(-a, b, c)$。",
+      "tables": [
+        {
+          "caption": "空間點 $P(a, b, c)$ 投影點、對稱點與距離速查表",
+          "headers": [
+            "參考對象",
+            "投影點坐標",
+            "對稱點坐標",
+            "點 $P$ 到該對象距離"
+          ],
+          "rows": [
+            [
+              "$xy$ 平面（$z=0$）",
+              "$(a, b, 0)$",
+              "$(a, b, -c)$",
+              "$|c|$"
+            ],
+            [
+              "$yz$ 平面（$x=0$）",
+              "$(0, b, c)$",
+              "$(-a, b, c)$",
+              "$|a|$"
+            ],
+            [
+              "$x$ 軸",
+              "$(a, 0, 0)$",
+              "$(a, -b, -c)$",
+              "$\\sqrt{b^2 + c^2}$"
+            ],
+            [
+              "$z$ 軸",
+              "$(0, 0, c)$",
+              "$(-a, -b, c)$",
+              "$\\sqrt{a^2 + b^2}$"
+            ],
+            [
+              "原點 $O(0,0,0)$",
+              "$(0, 0, 0)$",
+              "$(-a, -b, -c)$",
+              "$\\sqrt{a^2 + b^2 + c^2}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-three-perpendiculars",
+          "kind": "svg",
+          "caption": "圖 2-1-1：三垂線定理立體示意圖（AB ⊥ 平面 E，BC ⊥ L 則 AC ⊥ L）",
+          "alt_text": "空間平面 E 上有直線 L，AB 垂直平面 E 於 B，BC 垂直 L 於 C，連接 AC 亦垂直 L",
+          "code": "<svg viewBox=\"0 0 380 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"4\" y=\"4\" width=\"372\" height=\"202\" rx=\"8\" fill=\"#fafafa\" stroke=\"#e0e0e0\"/>\n  <!-- Plane E parallelogram -->\n  <polygon points=\"30,175 265,175 345,105 110,105\" fill=\"#eaf2f8\" stroke=\"#2471a3\" stroke-width=\"1.8\"/>\n  <text x=\"45\" y=\"164\" font-size=\"13\" font-weight=\"bold\" fill=\"#2471a3\">平面 E</text>\n  <!-- Line L on plane E: from (175,165) to (290,115) -->\n  <line x1=\"165\" y1=\"168\" x2=\"305\" y2=\"112\" stroke=\"#2c3e50\" stroke-width=\"2.2\"/>\n  <text x=\"308\" y=\"114\" font-size=\"13\" font-weight=\"bold\" fill=\"#2c3e50\">L</text>\n  <!-- Points B=(130,138), C=(235,140), A=(130,38) -->\n  <!-- Vertical AB -->\n  <line x1=\"130\" y1=\"38\" x2=\"130\" y2=\"138\" stroke=\"#c0392b\" stroke-width=\"2.4\"/>\n  <!-- Right angle at B -->\n  <polyline points=\"130,126 142,126 142,138\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.5\"/>\n  <!-- BC on plane -->\n  <line x1=\"130\" y1=\"138\" x2=\"235\" y2=\"140\" stroke=\"#1e8449\" stroke-width=\"2.2\"/>\n  <!-- Right angle at C on plane (between BC and L) -->\n  <polyline points=\"223,140 227,133 239,133\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"1.5\"/>\n  <!-- Slant line AC -->\n  <line x1=\"130\" y1=\"38\" x2=\"235\" y2=\"140\" stroke=\"#d35400\" stroke-width=\"2.4\" stroke-dasharray=\"6,3\"/>\n  <!-- Dots and Labels -->\n  <circle cx=\"130\" cy=\"38\" r=\"3.5\" fill=\"#c0392b\"/>\n  <circle cx=\"130\" cy=\"138\" r=\"3.5\" fill=\"#2c3e50\"/>\n  <circle cx=\"235\" cy=\"140\" r=\"3.5\" fill=\"#2c3e50\"/>\n  <text x=\"125\" y=\"28\" font-size=\"13\" font-weight=\"bold\" fill=\"#c0392b\">A</text>\n  <text x=\"112\" y=\"145\" font-size=\"13\" font-weight=\"bold\" fill=\"#2c3e50\">B</text>\n  <text x=\"242\" y=\"154\" font-size=\"13\" font-weight=\"bold\" fill=\"#2c3e50\">C</text>\n  <text x=\"184\" y=\"76\" font-size=\"12\" font-weight=\"bold\" fill=\"#d35400\">結論：AC ⊥ L</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "認為空間中「垂直於同一條直線的兩條直線必互相平行」。",
+          "correction": "這是平面幾何才成立的性質！在**空間**中，垂直於同一條直線（例如 $z$ 軸）的兩條直線（例如 $x$ 軸與 $y$ 軸，或不同高度的水平線），可能**相交、平行或歪斜**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：空間柯西不等式求極值",
+          "problem_md": "設實數 $x, y, z$ 滿足 $x^2 + y^2 + z^2 = 14$，求 $2x - y + 3z$ 的最大值與最小值，以及發生最大值時的 $(x, y, z)$。",
+          "solution_md": "令空間向量 $\\vec{u} = (x, y, z)$、$\\vec{v} = (2, -1, 3)$，由空間柯西不等式：\n$$(x^2 + y^2 + z^2)(2^2 + (-1)^2 + 3^2) \\ge (2x - y + 3z)^2$$\n代入 $x^2 + y^2 + z^2 = 14$ 且 $2^2 + (-1)^2 + 3^2 = 14$：\n$$14 \\times 14 \\ge (2x - y + 3z)^2 \\implies -14 \\le 2x - y + 3z \\le 14$$\n故**最大值為 $14$，最小值為 $-14$**。\n當最大值發生時，$\\vec{u}$ 與 $\\vec{v}$ 同向且 $|\\vec{u}| = |\\vec{v}| = \\sqrt{14}$，即 $(x, y, z) = (2, -1, 3)$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：空間向量外積與三階行列式體積（數A專屬核心）",
+      "highlight_box": {
+        "label": "外積定義與幾何意義（數A必背）",
+        "content_md": "設 $\\vec{a} = (a_1, a_2, a_3)$、$\\vec{b} = (b_1, b_2, b_3)$，定義**外積** $\\vec{a} \\times \\vec{b}$ 為一空間向量：\n$$\\vec{a} \\times \\vec{b} = \\left(\\begin{vmatrix} a_2 & a_3 \\\\ b_2 & b_3 \\end{vmatrix},\\ \\begin{vmatrix} a_3 & a_1 \\\\ b_3 & b_1 \\end{vmatrix},\\ \\begin{vmatrix} a_1 & a_2 \\\\ b_1 & b_2 \\end{vmatrix}\\right) = (a_2 b_3 - a_3 b_2,\\ a_3 b_1 - a_1 b_3,\\ a_1 b_2 - a_2 b_1)$$\n1. **方向性**：$\\vec{a} \\times \\vec{b}$ 同時垂直於 $\\vec{a}$ 與 $\\vec{b}$（符合右手定則），是求**平面法向量**的最強工具。\n2. **長度與面積**：$|\\vec{a} \\times \\vec{b}| = |\\vec{a}||\\vec{b}|\\sin\\theta =$ 以 $\\vec{a}, \\vec{b}$ 為鄰邊的**平行四邊形面積**（三角形面積為其一半）。\n3. **平行六面體體積**：由 $\\vec{a}, \\vec{b}, \\vec{c}$ 所張之平行六面體體積為 $V = |(\\vec{a} \\times \\vec{b}) \\cdot \\vec{c}| = \\left|\\det\\begin{pmatrix} a_1 & a_2 & a_3 \\\\ b_1 & b_2 & b_3 \\\\ c_1 & c_2 & c_3 \\end{pmatrix}\\right|$；四面體體積為 $\\frac{1}{6}V$。"
+      },
+      "markdown_content": "在**數A**的空間向量單元中，**外積（Cross Product）**是極為核心的工具。與「內積得出純量（實數）」不同，**外積的結果是一個新的向量**，且僅定義於三維空間。\n\n### 外積與內積的關鍵性質對照\n- **反交換律**：$\\vec{a} \\times \\vec{b} = -(\\vec{b} \\times \\vec{a})$（交換兩向量會反向！），因此 $\\vec{a} \\times \\vec{a} = \\vec{0}$。\n- **共線（平行）判定**：$\\vec{a} // \\vec{b} \\iff \\vec{a} \\times \\vec{b} = \\vec{0}$。\n- **拉格朗日恆等式**：$|\\vec{a} \\times \\vec{b}|^2 + (\\vec{a} \\cdot \\vec{b})^2 = |\\vec{a}|^2 |\\vec{b}|^2$。\n- **三向量共平面判定**：若 $\\vec{a}, \\vec{b}, \\vec{c}$ 共平面，則張成的平行六面體體積為 $0$，即三階行列式 $\\det(\\vec{a}, \\vec{b}, \\vec{c}) = 0$。",
+      "tables": [
+        {
+          "caption": "空間向量內積 vs. 外積比較表（數A）",
+          "headers": [
+            "比較項目",
+            "內積 $\\vec{a} \\cdot \\vec{b}$",
+            "外積 $\\vec{a} \\times \\vec{b}$"
+          ],
+          "rows": [
+            [
+              "運算結果型態",
+              "純量（實數）",
+              "空間向量"
+            ],
+            [
+              "大小公式",
+              "$|\\vec{a}||\\vec{b}|\\cos\\theta$",
+              "$|\\vec{a}||\\vec{b}|\\sin\\theta$（必非負）"
+            ],
+            [
+              "交換律",
+              "成立：$\\vec{a}\\cdot\\vec{b} = \\vec{b}\\cdot\\vec{a}$",
+              "反交換：$\\vec{a}\\times\\vec{b} = -(\\vec{b}\\times\\vec{a})$"
+            ],
+            [
+              "結果為零的意義",
+              "兩向量互相垂直（或有零向量）",
+              "兩向量互相平行（或有零向量）"
+            ],
+            [
+              "幾何應用",
+              "夾角、距離、正射影、垂直判定",
+              "公垂向量（法向量）、空間三角形面積、六面體體積"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算外積第二分量時忘記負號或順序未輪換，錯算成 $(a_2 b_3 - a_3 b_2,\\ a_1 b_3 - a_3 b_1,\\ a_1 b_2 - a_2 b_1)$。",
+          "correction": "強烈建議使用「**重複抄兩遍法**」：將 $\\vec{a}, \\vec{b}$ 寫成兩列並重複抄一次前三行，頭尾兩行劃掉，中間依序做三個 $2\\times 2$ 行列式（交叉相減），保證正負號零失誤！"
+        },
+        {
+          "myth": "求空間中四點 $A, B, C, D$ 所圍四面體體積時，直接把平行六面體體積除以 $2$ 或 $3$。",
+          "correction": "三角錐（四面體）體積 $=$ $\\frac{1}{3} \\times \\text{底面積} \\times \\text{高}$ $= \\frac{1}{3} \\times \\left(\\frac{1}{2} \\text{平行四邊形面積}\\right) \\times \\text{高} = \\mathbf{\\frac{1}{6}}$ 平行六面體體積！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：外積求空間三角形面積與公垂向量（數A）",
+          "problem_md": "已知空間中三點 $A(1, 0, 2)$、$B(3, 1, 1)$、$C(2, -1, 4)$，試求：\n(1) 同時垂直於 $\\overrightarrow{AB}$ 與 $\\overrightarrow{AC}$ 的一個單位向量。\n(2) $\\triangle ABC$ 的面積。",
+          "solution_md": "1. 先寫出兩邊向量：\n   $$\\overrightarrow{AB} = (2, 1, -1), \\quad \\overrightarrow{AC} = (1, -1, 2)$$\n2. 計算外積 $\\overrightarrow{AB} \\times \\overrightarrow{AC}$：\n   - $x$ 分量：$1(2) - (-1)(-1) = 2 - 1 = 1$\n   - $y$ 分量：$(-1)(1) - 2(2) = -1 - 4 = -5$\n   - $z$ 分量：$2(-1) - 1(1) = -2 - 1 = -3$\n   得 $\\vec{n} = \\overrightarrow{AB} \\times \\overrightarrow{AC} = (1, -5, -3)$，長度 $|\\vec{n}| = \\sqrt{1^2 + (-5)^2 + (-3)^2} = \\sqrt{35}$。\n3. **(1) 單位公垂向量**：$\\pm \\frac{\\vec{n}}{|\\vec{n}|} = \\pm \\left(\\frac{1}{\\sqrt{35}}, -\\frac{5}{\\sqrt{35}}, -\\frac{3}{\\sqrt{35}}\\right)$。\n4. **(2) $\\triangle ABC$ 面積**：$\\frac{1}{2}|\\overrightarrow{AB} \\times \\overrightarrow{AC}| = \\frac{\\sqrt{35}}{2}$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：球面經緯線、緯圓半徑與大圓距離（數B專屬特色）",
+      "highlight_box": {
+        "label": "球面幾何核心公式（數B必考）",
+        "content_md": "設地球視為半徑為 $R$ 的正球體（中心在原點 $O$，$z$ 軸指向北極 $N$）：\n1. **緯度 $\\phi$ 的緯圓（小圓）半徑**：\n   $$r = R\\cos\\phi$$\n   （北緯 $\\phi$ 平面方程式為 $z = R\\sin\\phi$；南緯則 $z = -R\\sin\\phi$）\n2. **經度 $\\theta$ 與緯度 $\\phi$ 的空間直角坐標**（東經取正，西經取負；北緯取正，南緯取負）：\n   $$P = (R\\cos\\phi\\cos\\theta,\\ R\\cos\\phi\\sin\\theta,\\ R\\sin\\phi)$$\n3. **球面最短距離（大圓劣弧長）**：\n   若球面上兩點 $A, B$ 對球心 $O$ 的張角（球心角）為 $\\alpha$ 弧度，則球面最短距離（沿大圓航線）為 **$R\\alpha$**，其中 $\\cos\\alpha = \\frac{\\overrightarrow{OA} \\cdot \\overrightarrow{OB}}{R^2}$。"
+      },
+      "markdown_content": "在 108 課綱**數B**第四冊中，刪去了外積與行列式，改以生活化且跨地理科的**「地球球面經緯線與大圓航線」**作為空間幾何的重點。\n\n### 大圓（Great Circle）與小圓（Small Circle）\n- **大圓**：通過**球心**的平面截球面所得的圓（半徑等於球半徑 $R$）。**所有經線（含其對面經線組成的經圓）**以及**赤道（緯度 $0^\\circ$）**都是大圓。\n- **小圓**：不通過球心的平面截球面所得的圓。除赤道外，所有緯線（如北回歸線北緯 $23.5^\\circ$）皆為小圓。\n\n### 兩地沿同經線 vs. 沿同緯線的移動\n1. **同經度（沿經線向北或向南）**：直接沿大圓移動，緯度差 $\\Delta\\phi$（弧度）即為球心角，距離 $= R \\cdot \\Delta\\phi$。\n2. **同緯度（沿緯圓向東或向西）**：若沿**緯線**走，是走在半徑為 $r = R\\cos\\phi$ 的小圓上，距離 $= (R\\cos\\phi) \\cdot \\Delta\\theta$；但若問「**球面上兩點的最短距離**」，飛機航線會偏往高緯度沿**大圓**飛行，必須用 $\\overrightarrow{OA}\\cdot\\overrightarrow{OB}$ 求球心角 $\\alpha$ 後計算 $R\\alpha$，通常大圓距離會**短於**同緯線弧長！",
+      "tables": [
+        {
+          "caption": "球面大圓航線與緯圓航線比較表（數B）",
+          "headers": [
+            "路徑種類",
+            "圓半徑",
+            "計算公式",
+            "幾何特性"
+          ],
+          "rows": [
+            [
+              "同經線移動（緯度差 $\\Delta\\phi$）",
+              "$R$",
+              "$R \\cdot \\Delta\\phi$",
+              "本身即大圓弧，已是最短球面路徑"
+            ],
+            [
+              "沿同緯線 $\\phi$ 移動（經度差 $\\Delta\\theta$）",
+              "$R\\cos\\phi$",
+              "$R\\cos\\phi \\cdot \\Delta\\theta$",
+              "僅當 $\\phi = 0^\\circ$（赤道）時為最短路徑"
+            ],
+            [
+              "任意兩點最短球面距離",
+              "$R$",
+              "$R\\alpha$（$\\cos\\alpha = \\frac{\\overrightarrow{OA}\\cdot\\overrightarrow{OB}}{R^2}$）",
+              "大圓劣弧為球面上兩點間真正最短路徑"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-sphere-lat-lon",
+          "kind": "svg",
+          "caption": "圖 2-1-2：球面經緯線與北緯 φ 緯圓半徑 r = R cos φ 幾何關係",
+          "alt_text": "球心 O、北極 N、赤道大圓與北緯 phi 的緯圓，標出緯圓半徑 r = R cos phi 與高度 z = R sin phi",
+          "code": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"242\" rx=\"8\" fill=\"#fafafa\" stroke=\"#e0e0e0\"/>\n  <!-- Sphere centered at (165, 130), radius R = 95 -->\n  <circle cx=\"165\" cy=\"130\" r=\"95\" fill=\"#ebf5fb\" stroke=\"#2471a3\" stroke-width=\"2\"/>\n  <!-- Equator ellipse -->\n  <ellipse cx=\"165\" cy=\"130\" rx=\"95\" ry=\"22\" fill=\"none\" stroke=\"#7f8c8d\" stroke-width=\"1.4\" stroke-dasharray=\"4,4\"/>\n  <!-- Latitude phi=36 deg: y = 130 - 95*sin(36) = 130 - 55.8 = 74.2; rx = 95*cos(36) = 76.9 -->\n  <ellipse cx=\"165\" cy=\"74\" rx=\"77\" ry=\"16\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"2\"/>\n  <!-- Z-axis (N-S pole) -->\n  <line x1=\"165\" y1=\"20\" x2=\"165\" y2=\"238\" stroke=\"#2c3e50\" stroke-width=\"1.5\" stroke-dasharray=\"5,3\"/>\n  <!-- Center O=(165,130), Latitude center C=(165,74), Point P on latitude=(242,74) -->\n  <line x1=\"165\" y1=\"130\" x2=\"242\" y2=\"74\" stroke=\"#c0392b\" stroke-width=\"2.2\"/>\n  <line x1=\"165\" y1=\"74\" x2=\"242\" y2=\"74\" stroke=\"#1e8449\" stroke-width=\"2.2\"/>\n  <line x1=\"165\" y1=\"130\" x2=\"260\" y2=\"130\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/>\n  <!-- Angle phi at O -->\n  <path d=\"M 195 130 A 30 30 0 0 0 189 112\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.6\"/>\n  <text x=\"200\" y=\"122\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">φ</text>\n  <!-- Dots and Labels -->\n  <circle cx=\"165\" cy=\"130\" r=\"3\" fill=\"#2c3e50\"/>\n  <circle cx=\"165\" cy=\"74\" r=\"3\" fill=\"#1e8449\"/>\n  <circle cx=\"242\" cy=\"74\" r=\"3.5\" fill=\"#c0392b\"/>\n  <text x=\"170\" y=\"25\" font-size=\"12\" font-weight=\"bold\" fill=\"#2c3e50\">北極 N</text>\n  <text x=\"148\" y=\"144\" font-size=\"12\" font-weight=\"bold\" fill=\"#2c3e50\">O</text>\n  <text x=\"247\" y=\"72\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">P (北緯 φ)</text>\n  <text x=\"186\" y=\"66\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">r = R cos φ</text>\n  <text x=\"198\" y=\"100\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">R</text>\n  <text x=\"122\" y=\"106\" font-size=\"11\" fill=\"#2c3e50\">R sin φ</text>\n  <text x=\"264\" y=\"136\" font-size=\"11\" fill=\"#7f8c8d\">赤道 (0°)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算「同在北緯 $60^\\circ$ 上，東經 $20^\\circ$ 到東經 $80^\\circ$ 的最短球面距離」時，誤以為就是沿緯圓的距離 $\\frac{1}{6} \\times 2\\pi (R\\cos 60^\\circ)$。",
+          "correction": "沿緯線走的是**小圓弧**（$\\frac{\\pi}{6}R$），但「最短球面距離」必須沿**大圓弧**！利用兩點弦長或向量內積可得 $\\cos\\alpha = \\cos^2 60^\\circ \\cos 60^\\circ + \\sin^2 60^\\circ = \\frac{1}{8} + \\frac{3}{4} = \\frac{7}{8}$，大圓距離 $R\\arccos(\\frac{7}{8})$ 其實比 $\\frac{\\pi}{6}R$ 更短！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：北緯 60° 緯圓周長與同經度球面距離（數B）",
+          "problem_md": "將地球視為半徑為 $R$ 的正球體。已知 $A$ 點位於「北緯 $60^\\circ$、東經 $120^\\circ$」，$B$ 點位於「北緯 $60^\\circ$、西經 $60^\\circ$」（恰與 $A$ 點在同一經圓的兩側），試求：\n(1) 北緯 $60^\\circ$ 緯圓的圓周長。\n(2) 沿緯圓從 $A$ 到 $B$ 的距離，與沿大圓從 $A$ 到 $B$ 的最短球面距離各為何？",
+          "solution_md": "1. **(1) 北緯 $60^\\circ$ 緯圓半徑**：\n   $$r = R\\cos 60^\\circ = \\frac{1}{2}R$$\n   故緯圓圓周長 $= 2\\pi r = 2\\pi \\left(\\frac{1}{2}R\\right) = \\pi R$。\n2. **(2) 沿緯圓距離**：\n   東經 $120^\\circ$ 與西經 $60^\\circ$ 的經度差為 $120^\\circ + 60^\\circ = 180^\\circ$（半圓），故沿緯圓距離為 $\\frac{1}{2}(\\pi R) = \\frac{\\pi}{2}R$。\n3. **沿大圓最短距離**：\n   因兩點經度相差 $180^\\circ$，連同北極 $N$ 共在同一經圓上。北極 $N$ 到 $A$ 與到 $B$ 的緯度差皆為 $90^\\circ - 60^\\circ = 30^\\circ$，故 $\\angle AOB = 30^\\circ + 30^\\circ = 60^\\circ = \\frac{\\pi}{3}$ 弧度。\n   因此沿大圓（經過北極點！）的最短球面距離為：\n   $$R \\cdot \\frac{\\pi}{3} = \\frac{\\pi}{3}R$$\n   顯然 $\\frac{\\pi}{3}R < \\frac{\\pi}{2}R$，越極航線比沿緯線省距離！"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "（數A/數B共通）在空間坐標系中，點 $P(3, -4, 5)$ 到 $y$ 軸的距離為何？",
+      "options": [
+        "(A) $4$",
+        "(B) $\\sqrt{34}$",
+        "(C) $5$",
+        "(D) $\\sqrt{41}$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "點 $P(3, -4, 5)$ 在 $y$ 軸上的投影點為 $(0, -4, 0)$，故到 $y$ 軸的距離為 $\\sqrt{3^2 + 5^2} = \\sqrt{9 + 25} = \\sqrt{34}$。",
+      "answer_type": "single_choice",
+      "track": "共通"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "（數A）已知空間中三向量 $\\vec{a} = (1, 0, 2)$、$\\vec{b} = (2, 1, -1)$、$\\vec{c} = (1, 3, k)$ 共平面，則實數 $k$ 之值為何？",
+      "answer": "-13",
+      "explanation_md": "三向量共平面表示所張平行六面體體積為 $0$，即行列式為 $0$：\n$$\\det\\begin{pmatrix} 1 & 0 & 2 \\\\ 2 & 1 & -1 \\\\ 1 & 3 & k \\end{pmatrix} = 1(k + 3) - 0 + 2(6 - 1) = k + 13 = 0$$\n解得 $k = -13$。",
+      "answer_type": "fill_in",
+      "track": "數A",
+      "answer_display": "$-13$"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "（數B）將地球視為半徑為 $R$ 的球體，若甲地為北緯 $30^\\circ$、東經 $120^\\circ$，乙地為南緯 $15^\\circ$、東經 $120^\\circ$，則甲、乙兩地沿著經線的球面距離為何？",
+      "options": [
+        "(A) $\\frac{\\pi}{12}R$",
+        "(B) $\\frac{\\pi}{6}R$",
+        "(C) $\\frac{\\pi}{4}R$",
+        "(D) $\\frac{\\pi}{3}R$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "甲、乙兩地同在東經 $120^\\circ$ 的經線上，從北緯 $30^\\circ$ 到南緯 $15^\\circ$ 的緯度差（即球心角）為 $30^\\circ + 15^\\circ = 45^\\circ = \\frac{\\pi}{4}$ 弧度。經線是大圓，故球面距離為 $R \\cdot \\frac{\\pi}{4} = \\frac{\\pi}{4}R$。",
+      "answer_type": "single_choice",
+      "track": "數B"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "（數A）設 $\\vec{a} = (1, 2, -2)$、$\\vec{b} = (2, -1, 2)$，試求以 $\\vec{a}, \\vec{b}$ 為兩鄰邊所張成的平行四邊形面積。",
+      "answer": "√65",
+      "explanation_md": "先求外積 $\\vec{a} \\times \\vec{b}$：\n- $x$ 分量：$2(2) - (-2)(-1) = 4 - 2 = 2$\n- $y$ 分量：$(-2)(2) - 1(2) = -4 - 2 = -6$\n- $z$ 分量：$1(-1) - 2(2) = -1 - 4 = -5$\n得 $\\vec{a}\\times\\vec{b} = (2, -6, -5)$，故平行四邊形面積為 $|\\vec{a}\\times\\vec{b}| = \\sqrt{2^2 + (-6)^2 + (-5)^2} = \\sqrt{4 + 36 + 25} = \\sqrt{65}$。",
+      "answer_type": "calculation",
+      "track": "數A",
+      "answer_display": "$\\sqrt{65}$"
+    }
+  ],
+  "extensions": []
+}

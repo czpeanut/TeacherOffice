@@ -1,0 +1,274 @@
+{
+  "id": "jh-9-sci-01-04",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "上",
+    "subject": "science",
+    "subject_name": "自然（理化／地科）",
+    "unit_code": "1",
+    "unit_title": "第五冊（九上）：直線運動、牛頓定律、功與能、基本電學與地科上",
+    "section_code": "1-4",
+    "section_title": "靜電現象、串並聯電路、電壓與歐姆定律",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "靜電感應",
+      "感應起電",
+      "電量與電流",
+      "串聯與並聯",
+      "歐姆定律",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：靜電現象與起電方式",
+      "highlight_box": {
+        "label": "基本電荷與起電鐵律",
+        "content_md": "1. 任何起電過程皆為**電子（負電）的轉移**，原子核內的**質子（正電）不會移動**。\n2. 最小電量單位（基本電荷）：$e = 1.6 \\times 10^{-19}\\ \\text{C}$；因此 $1\\ \\text{C}$（庫侖）約相當於 $6.25 \\times 10^{18}$ 個電子所帶的電量。\n3. **庫侖定律**：兩點電荷間的靜電力大小 $F \\propto \\frac{q_1 q_2}{r^2}$（同性電相斥、異性電相吸）。"
+      },
+      "markdown_content": "### 1. 三種起電方式比較\n- **摩擦起電**（適用於**絕緣體**）：不同材質互相摩擦時，電子由束縛力弱的一方轉移至束縛力強的一方，兩者帶**等量異性電**。（例：絲絹摩擦玻璃棒 $\\to$ 玻璃棒失電子帶正電；毛皮摩擦塑膠尺 $\\to$ 塑膠尺得電子帶負電）。\n- **接觸起電**（適用於**導體**）：帶電體與不帶電導體接觸後，電子重新分配，兩者帶**同性電**。\n- **感應起電**（適用於**導體**）：帶電體靠近導體（不接觸）引發**靜電感應**（近端感應異性電、遠端感應同性電），接著**接地**（或分開兩接觸導體），再**先斷開接地、後移走帶電體**，即可使導體帶上與原帶電體**異性**的電荷。\n\n> 💡 **特別注意**：不帶電的小紙片會被帶電塑膠尺吸引，是因為紙片內部發生**靜電感應**（近端感應出異性電、遠端為同性電），因異性電距離較近，吸引力大於排斥力，故整體表現為**相吸**。",
+      "tables": [
+        {
+          "caption": "三種靜電起電方式核心比較表",
+          "headers": [
+            "起電方式",
+            "適用材質",
+            "是否接觸",
+            "最後帶電性質",
+            "實例與關鍵步驟"
+          ],
+          "rows": [
+            [
+              "摩擦起電",
+              "絕緣體為主",
+              "是（摩擦）",
+              "兩物體帶**等量異性電**",
+              "毛皮摩擦塑膠尺（尺帶負電、毛皮帶正電）"
+            ],
+            [
+              "接觸起電",
+              "導體",
+              "是（直接接觸）",
+              "與原帶電體帶**同性電**",
+              "帶負電金屬棒碰觸金屬球，電子流向金屬球"
+            ],
+            [
+              "感應起電",
+              "導體",
+              "否（先靠近再接地）",
+              "與原帶電體帶**異性電**",
+              "步驟：帶電體靠近 $\\to$ 手指觸碰（接地） $\\to$ **先移開手指** $\\to$ **後移開帶電體**"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-electrostatic-induction",
+          "kind": "svg",
+          "caption": "圖 1-4-1：利用帶負電棒進行「感應起電」的四個標準步驟",
+          "alt_text": "步驟一帶負電棒靠近金屬球使近端帶正電遠端帶負電，步驟二接地使負電導走，步驟三斷開接地，步驟四移開負電棒使金屬球均勻帶正電",
+          "code": "<svg viewBox=\"0 0 540 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Step 1 -->\n  <rect x=\"10\" y=\"12\" width=\"122\" height=\"150\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"71\" y=\"30\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">1. 靠近感應</text>\n  <rect x=\"18\" y=\"65\" width=\"34\" height=\"18\" rx=\"3\" fill=\"#93c5fd\" stroke=\"#2563eb\"/>\n  <text x=\"35\" y=\"78\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">- - -</text>\n  <circle cx=\"92\" cy=\"74\" r=\"24\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <text x=\"77\" y=\"78\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">+</text>\n  <text x=\"102\" y=\"78\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">-</text>\n  <rect x=\"88\" y=\"98\" width=\"8\" height=\"35\" fill=\"#94a3b8\"/>\n  <text x=\"71\" y=\"152\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">近端異性、遠端同性</text>\n  <!-- Step 2 -->\n  <rect x=\"142\" y=\"12\" width=\"122\" height=\"150\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"203\" y=\"30\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">2. 手指接地</text>\n  <rect x=\"150\" y=\"65\" width=\"34\" height=\"18\" rx=\"3\" fill=\"#93c5fd\" stroke=\"#2563eb\"/>\n  <text x=\"167\" y=\"78\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">- - -</text>\n  <circle cx=\"220\" cy=\"74\" r=\"24\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <text x=\"205\" y=\"78\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">+</text>\n  <line x1=\"244\" y1=\"74\" x2=\"258\" y2=\"74\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <line x1=\"258\" y1=\"74\" x2=\"258\" y2=\"102\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <line x1=\"250\" y1=\"102\" x2=\"266\" y2=\"102\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <line x1=\"253\" y1=\"106\" x2=\"263\" y2=\"106\" stroke=\"#059669\" stroke-width=\"1.5\"/>\n  <rect x=\"216\" y=\"98\" width=\"8\" height=\"35\" fill=\"#94a3b8\"/>\n  <text x=\"203\" y=\"152\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#059669\">電子流向地球</text>\n  <!-- Step 3 -->\n  <rect x=\"274\" y=\"12\" width=\"122\" height=\"150\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"335\" y=\"30\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">3. 先斷開接地</text>\n  <rect x=\"282\" y=\"65\" width=\"34\" height=\"18\" rx=\"3\" fill=\"#93c5fd\" stroke=\"#2563eb\"/>\n  <text x=\"299\" y=\"78\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">- - -</text>\n  <circle cx=\"354\" cy=\"74\" r=\"24\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"339\" y=\"78\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">+</text>\n  <rect x=\"350\" y=\"98\" width=\"8\" height=\"35\" fill=\"#94a3b8\"/>\n  <text x=\"335\" y=\"152\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#dc2626\">鎖住淨正電荷</text>\n  <!-- Step 4 -->\n  <rect x=\"406\" y=\"12\" width=\"124\" height=\"150\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#fca5a5\"/>\n  <text x=\"468\" y=\"30\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">4. 移走帶電棒</text>\n  <circle cx=\"468\" cy=\"74\" r=\"24\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <text x=\"468\" y=\"65\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">+</text>\n  <text x=\"455\" y=\"83\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">+</text>\n  <text x=\"481\" y=\"83\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">+</text>\n  <rect x=\"464\" y=\"98\" width=\"8\" height=\"35\" fill=\"#94a3b8\"/>\n  <text x=\"468\" y=\"152\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#b91c1c\">均勻帶正電(異性)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "感應起電時，先移開帶電棒再移開接地的手指，結果都一樣。",
+          "correction": "大錯特錯！若先移開帶電棒，被束縛的電荷會立刻與大地中和（或電子流回），金屬球最後會**恢復電中性**。必須「**先斷接地、後移帶電棒**」！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：基本電荷與電量計算",
+          "problem_md": "毛皮與塑膠尺互相摩擦後，塑膠尺帶 $-3.2 \\times 10^{-6}\\ \\text{C}$ 的電量。請問過程中約有多少個電子轉移？是由誰轉移到誰？",
+          "hint_md": "帶負電代表「得到電子」，利用 $Q = N \\times e$ 計算電子數目 $N$。",
+          "solution_md": "1. 塑膠尺帶負電，代表獲得多餘電子，故電子由**毛皮轉移至塑膠尺**（毛皮同時帶 $+3.2 \\times 10^{-6}\\ \\text{C}$）。\n2. 轉移的電子數量：\n$$N = \\frac{|Q|}{e} = \\frac{3.2 \\times 10^{-6}}{1.6 \\times 10^{-19}} = 2 \\times 10^{13}\\ \\text{個}$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：電流、電壓與串並聯電路規律",
+      "highlight_box": {
+        "label": "電流與電壓核心公式",
+        "content_md": "1. **電流（$I$）**：$I = \\frac{Q}{t}$（單位時間通過截面的電量），$1\\ \\text{A（安培）} = 1\\ \\text{C/s} = 1000\\ \\text{mA}$。\n2. **電壓（$V$）**：$V = \\frac{E}{Q}$（單位電量所獲得或消耗的能量），$1\\ \\text{V（伏特）} = 1\\ \\text{J/C}$。\n3. **電表接法**：安培計**串聯**（內電阻極小，不可單獨並聯電池）；伏特計**並聯**（內電阻極大），皆須**正極接電池正極端、負極接電池負極端**。"
+      },
+      "markdown_content": "### 1. 電流方向 vs. 電子流方向\n在金屬導體中，實際移動的是帶負電的**自由電子**（由電池負極出發，經外電路流回正極）。但物理學習慣將**正電荷移動的方向**定義為「**電流方向**」（由電池正極流出、經外電路流回負極），因此**電流方向與電子流方向剛好相反**。\n\n### 2. 串聯與並聯電路規律（會考必考）\n- **串聯電路**：只有單一通路，各處電流處處相等（$I_{\\text{總}} = I_1 = I_2$）；總電壓等於各元件電壓和（$V_{\\text{總}} = V_1 + V_2$）；任一燈泡燒毀，其餘燈泡全部熄滅。\n- **並聯電路**：有多條分支通路，各分支電壓相等（$V_{\\text{總}} = V_1 = V_2$）；總電流等於各分支電流和（$I_{\\text{總}} = I_1 + I_2$）；任一分支斷路，其他分支仍可正常運作（居家插座與電燈皆採**並聯**）。",
+      "tables": [
+        {
+          "caption": "電阻器（或燈泡）串聯與並聯電路規律總整理",
+          "headers": [
+            "比較項目",
+            "串聯電路",
+            "並聯電路"
+          ],
+          "rows": [
+            [
+              "電流（$I$）關係",
+              "$I_{\\text{總}} = I_1 = I_2$（處處相等）",
+              "$I_{\\text{總}} = I_1 + I_2$（分流相加）"
+            ],
+            [
+              "電壓（$V$）關係",
+              "$V_{\\text{總}} = V_1 + V_2$（分壓相加）",
+              "$V_{\\text{總}} = V_1 = V_2$（各支路等壓）"
+            ],
+            [
+              "總電阻（$R_{\\text{總}}$）",
+              "$R_{\\text{總}} = R_1 + R_2$（愈串愈大）",
+              "$\\frac{1}{R_{\\text{總}}} = \\frac{1}{R_1} + \\frac{1}{R_2}$（愈並愈小）"
+            ],
+            [
+              "電池連接特性",
+              "正負相接：總電壓相加、總電流容量不變",
+              "正接正、負接負：總電壓不變、可用時間延長"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-series-parallel",
+          "kind": "svg",
+          "caption": "圖 1-4-2：串聯電路與並聯電路的電阻、電流與電表接法示意圖",
+          "alt_text": "左側串聯電路安培計與R1、R2串接，右側並聯電路R1與R2並排連接且伏特計並聯測量電壓",
+          "code": "<svg viewBox=\"0 0 540 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Series Circuit -->\n  <rect x=\"15\" y=\"12\" width=\"245\" height=\"165\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"137\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">串聯電路（I 相等，V 相加）</text>\n  <polyline points=\"60,145 45,145 45,60 80,60\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <polyline points=\"130,60 155,60\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <polyline points=\"205,60 230,60 230,145 145,145\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <polyline points=\"115,145 60,145\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <!-- Battery -->\n  <line x1=\"125\" y1=\"132\" x2=\"125\" y2=\"158\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <line x1=\"135\" y1=\"139\" x2=\"135\" y2=\"151\" stroke=\"#334155\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"145\" y2=\"145\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"115\" y1=\"145\" x2=\"125\" y2=\"145\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"120\" y=\"128\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">+</text>\n  <!-- Resistors R1, R2 -->\n  <rect x=\"80\" y=\"50\" width=\"50\" height=\"20\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <text x=\"105\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">R₁</text>\n  <rect x=\"155\" y=\"50\" width=\"50\" height=\"20\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <text x=\"180\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">R₂</text>\n  <!-- Ammeter in series -->\n  <circle cx=\"45\" cy=\"102\" r=\"13\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <text x=\"45\" y=\"107\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">A</text>\n  <text x=\"137\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">安培計串聯測電流</text>\n  <!-- Right: Parallel Circuit -->\n  <rect x=\"280\" y=\"12\" width=\"245\" height=\"165\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#bbf7d0\"/>\n  <text x=\"402\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#065f46\">並聯電路（V 相等，I 相加）</text>\n  <!-- Main loop -->\n  <polyline points=\"390,148 315,148 315,58 375,58\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <polyline points=\"425,58 485,58 485,148 415,148\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <!-- Middle branch -->\n  <line x1=\"315\" y1=\"100\" x2=\"375\" y2=\"100\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"425\" y1=\"100\" x2=\"485\" y2=\"100\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <!-- R1, R2 -->\n  <rect x=\"375\" y=\"48\" width=\"50\" height=\"20\" rx=\"3\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n  <text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#065f46\">R₁</text>\n  <rect x=\"375\" y=\"90\" width=\"50\" height=\"20\" rx=\"3\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n  <text x=\"400\" y=\"104\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#065f46\">R₂</text>\n  <!-- Battery -->\n  <line x1=\"397\" y1=\"135\" x2=\"397\" y2=\"161\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <line x1=\"407\" y1=\"142\" x2=\"407\" y2=\"154\" stroke=\"#334155\" stroke-width=\"3.5\"/>\n  <line x1=\"407\" y1=\"148\" x2=\"415\" y2=\"148\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"390\" y1=\"148\" x2=\"397\" y2=\"148\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <!-- Voltmeter in parallel -->\n  <polyline points=\"345,58 345,126 382,126\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.6\" stroke-dasharray=\"3,2\"/>\n  <polyline points=\"418,126 455,126 455,58\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.6\" stroke-dasharray=\"3,2\"/>\n  <circle cx=\"400\" cy=\"126\" r=\"11\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.8\"/>\n  <text x=\"400\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#6d28d9\">V</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "測量時不小心把安培計「並聯」在電池兩端，安培計會沒有反應。",
+          "correction": "非常危險！安培計的內部電阻極小，若直接並聯電池會形成**短路**，產生極大電流而瞬間燒毀安培計與電池！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：電流計算與電量換算",
+          "problem_md": "某導線在 $2$ 分鐘內共有 $360\\ \\text{C}$ 的電量通過橫截面，求導線上的平均電流為多少安培？相當於多少毫安培（$\\text{mA}$）？",
+          "hint_md": "先將時間換算成「秒（$\\text{s}$）」，再代入 $I = \\frac{Q}{t}$。",
+          "solution_md": "1. 時間 $t = 2 \\times 60 = 120\\ \\text{s}$。\n2. 電流 $I = \\frac{Q}{t} = \\frac{360}{120} = 3\\ \\text{A}$。\n3. 換算毫安培：$3\\ \\text{A} = 3 \\times 1000 = 3000\\ \\text{mA}$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：電阻與歐姆定律",
+      "highlight_box": {
+        "label": "歐姆定律與電阻決定式",
+        "content_md": "1. **歐姆定律**：在定溫下，金屬導體兩端的電壓 $V$ 與通過的電流 $I$ 成正比，其比值為電阻 $R$：\n$$R = \\frac{V}{I} \\iff V = I \\cdot R$$\n單位：**歐姆（$\\Omega$）**，$1\\ \\Omega = 1\\ \\text{V/A}$。\n2. **電阻大小決定因素**（同材質、同溫度下）：$R \\propto \\frac{L}{A}$（與導線長度 $L$ 成**正比**，與截面積 $A$ 成**反比**）。"
+      },
+      "markdown_content": "### 1. 電阻的物理意義\n電阻是導體阻礙自由電子流動的程度。**電阻本身是導體的固有性質**（取決於材質、長度、截面積與溫度），對歐姆式導體而言，**電阻 $R$ 不會隨外加電壓 $V$ 或電流 $I$ 改變而改變**。\n\n### 2. 歐姆式導體 vs. 非歐姆式導體\n- **歐姆式導體**（如金屬導線、定值碳膜電阻）：$V\\text{-}I$ 關係圖為通過原點的**斜直線**，遵循歐姆定律。\n- **非歐姆式導體**（如二極體、發光中的鎢絲燈泡）：因溫度顯著改變或單向導通特性，$V\\text{-}I$ 圖為**曲線**（斜率不固定）。",
+      "tables": [
+        {
+          "caption": "歐姆式導體與非歐姆式導體 V-I 圖形特性比較",
+          "headers": [
+            "導體類型",
+            "代表元件",
+            "V-I 關係圖形",
+            "電阻 $R = V/I$ 變化",
+            "是否遵守歐姆定律"
+          ],
+          "rows": [
+            [
+              "歐姆式導體",
+              "定值電阻器、定溫金屬導線",
+              "通過原點的**斜直線**",
+              "定值（與 $V$、$I$ 無關）",
+              "是"
+            ],
+            [
+              "非歐姆式導體",
+              "白熾燈泡（溫度升高）",
+              "向上彎曲的曲線（$V$ 越大 $R$ 越大）",
+              "隨溫度上升而變大",
+              "否"
+            ],
+            [
+              "半導體元件",
+              "二極體（LED）",
+              "非對稱曲線（僅單向導通）",
+              "依正反向偏壓劇烈變化",
+              "否"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-ohms-law-vi",
+          "kind": "svg",
+          "caption": "圖 1-4-3：歐姆式導體的 V-I 關係圖（斜率越大代表電阻越大）",
+          "alt_text": "橫軸為電流I、縱軸為電壓V的座標圖，甲直線斜率大於乙直線，代表電阻 R甲 大於 R乙",
+          "code": "<svg viewBox=\"0 0 460 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <line x1=\"70\" y1=\"165\" x2=\"360\" y2=\"165\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"70\" y1=\"165\" x2=\"70\" y2=\"25\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"368\" y=\"169\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">I (A)</text>\n  <text x=\"45\" y=\"28\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">V (V)</text>\n  <text x=\"54\" y=\"178\" font-size=\"12\" fill=\"#334155\">0</text>\n  <!-- Grid guides -->\n  <line x1=\"190\" y1=\"165\" x2=\"190\" y2=\"45\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"70\" y1=\"65\" x2=\"190\" y2=\"65\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"70\" y1=\"115\" x2=\"190\" y2=\"115\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <text x=\"190\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">2</text>\n  <text x=\"54\" y=\"119\" text-anchor=\"end\" font-size=\"12\" fill=\"#475569\">6</text>\n  <text x=\"54\" y=\"69\" text-anchor=\"end\" font-size=\"12\" fill=\"#475569\">12</text>\n  <!-- Line A: R = 6 ohm -->\n  <line x1=\"70\" y1=\"165\" x2=\"215\" y2=\"44\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n  <circle cx=\"190\" cy=\"65\" r=\"4\" fill=\"#dc2626\"/>\n  <text x=\"222\" y=\"52\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">甲 (R = 12/2 = 6 Ω)</text>\n  <!-- Line B: R = 3 ohm -->\n  <line x1=\"70\" y1=\"165\" x2=\"310\" y2=\"65\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n  <circle cx=\"190\" cy=\"115\" r=\"4\" fill=\"#2563eb\"/>\n  <text x=\"316\" y=\"72\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">乙 (R = 6/2 = 3 Ω)</text>\n  <text x=\"340\" y=\"122\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">V-I 圖斜率 = 電阻 R</text>\n  <text x=\"340\" y=\"142\" font-size=\"11\" fill=\"#475569\">R甲 &gt; R乙</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「將原本接 $6\\ \\text{V}$ 電池的定值電阻改接 $12\\ \\text{V}$ 電池，因為 $R = V/I$，所以電阻會變成原來的 $2$ 倍。」",
+          "correction": "錯！對歐姆式導體而言，電阻 $R$ 是固定值，電壓變為 $2$ 倍時，電流 $I$ 也會同步變為 $2$ 倍，兩者的比值 $R = V/I$ 保持**不變**！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：串並聯電路與歐姆定律綜合計算",
+          "problem_md": "將電阻 $R_1 = 3\\ \\Omega$ 與 $R_2 = 6\\ \\Omega$ **並聯**後，接上電壓 $12\\ \\text{V}$ 的電池組。求：(1) 通過 $R_1$ 與 $R_2$ 的電流各為多少？(2) 流經電池的總電流與電路總電阻各為多少？",
+          "hint_md": "並聯電路各支路電壓皆等於電池總電壓 $12\\ \\text{V}$。",
+          "solution_md": "1. 並聯時 $V_1 = V_2 = 12\\ \\text{V}$，由 $I = \\frac{V}{R}$ 得：\n   - $I_1 = \\frac{12}{3} = 4\\ \\text{A}$\n   - $I_2 = \\frac{12}{6} = 2\\ \\text{A}$\n2. 總電流 $I_{\\text{總}} = I_1 + I_2 = 4 + 2 = 6\\ \\text{A}$。\n3. 總電阻 $R_{\\text{總}} = \\frac{V_{\\text{總}}}{I_{\\text{總}}} = \\frac{12}{6} = 2\\ \\Omega$（亦符合 $\\frac{1}{R_{\\text{總}}} = \\frac{1}{3} + \\frac{1}{6} = \\frac{1}{2}$）。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "甲、乙兩金屬球均置於絕緣架上，甲球帶正電、乙球不帶電。若將甲、乙兩球接觸後再分開，兩球的帶電情形與電荷移動方向為何？",
+      "options": [
+        "(A) 兩球皆帶正電；質子由甲球移向乙球",
+        "(B) 兩球皆變為電中性；正負電荷互相中和",
+        "(C) 甲帶正電、乙帶負電；電子由甲球移向乙球",
+        "(D) 兩球皆帶正電；電子由乙球移向甲球"
+      ],
+      "answer": "(D)",
+      "explanation_md": "接觸起電後兩導體帶同性電（皆帶正電）。由於質子位於原子核內不可自由移動，故是乙球的**自由電子**被甲球吸引而移向甲球，導致乙球失去電子而帶正電。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "一條均勻圓柱形銅導線的電阻為 $4\\ \\Omega$。若在定溫下將此導線拉長使長度變為原來的 $2$ 倍（總體積不變），則新導線的電阻變為多少歐姆？",
+      "options": [
+        "(A) $16\\ \\Omega$",
+        "(B) $4\\ \\Omega$",
+        "(C) $8\\ \\Omega$",
+        "(D) $2\\ \\Omega$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "導線體積 $V = L \\times A$ 固定，當長度 $L$ 變為 $2$ 倍時，截面積 $A$ 會縮減為原來的 $\\frac{1}{2}$ 倍。因 $R \\propto \\frac{L}{A}$，故新電阻變為原來的 $\\frac{2}{1/2} = 4$ 倍，即 $4 \\times 4 = 16\\ \\Omega$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "將 $4\\ \\Omega$ 與 $8\\ \\Omega$ 兩個電阻器**串聯**後，接上 $24\\ \\text{V}$ 的電源，則 $8\\ \\Omega$ 電阻器兩端的電壓為多少伏特？",
+      "answer": "16",
+      "explanation_md": "串聯總電阻 $R_{\\text{總}} = 4 + 8 = 12\\ \\Omega$，電路電流 $I = \\frac{24}{12} = 2\\ \\text{A}$。串聯各處電流相同，故 $8\\ \\Omega$ 電阻兩端電壓 $V_2 = I \\times R_2 = 2 \\times 8 = 16\\ \\text{V}$。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

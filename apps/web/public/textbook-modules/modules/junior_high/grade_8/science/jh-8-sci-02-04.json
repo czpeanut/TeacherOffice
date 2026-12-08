@@ -1,0 +1,291 @@
+{
+  "id": "jh-8-sci-02-04",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "下",
+    "subject": "science",
+    "subject_name": "自然（理化／地科）",
+    "unit_code": "2",
+    "unit_title": "第四冊：化學反應、酸鹼鹽、有機物與力與壓力",
+    "section_code": "2-4",
+    "section_title": "力的測量（虎克定律）、摩擦力、壓力與浮力",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "虎克定律",
+      "力的合成",
+      "摩擦力",
+      "固體壓力",
+      "液體壓力",
+      "大氣壓力",
+      "浮力",
+      "108課綱"
+    ],
+    "estimated_minutes": 60
+  },
+  "prerequisites": [
+    "jh-8-sci-01-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：力的測量（虎克定律）、兩力平衡與摩擦力",
+      "highlight_box": {
+        "label": "核心定律與公式",
+        "content_md": "1. **虎克定律**：在**彈性限度內**，彈簧的**伸長量（$\\Delta x = L - L_0$）與所受外力 $F$ 成正比**：$$F = k \\cdot \\Delta x$$\n2. **兩力平衡條件**：兩力**大小相等、方向相反、作用在同一直線且同一物體上**，此時 **合力 $= 0$**，物體保持靜止或等速度運動。\n3. **摩擦力影響因素**：僅與**接觸面性質（粗糙程度）**及**正向力（垂直壓力）**有關，與接觸面積大小無關。"
+      },
+      "markdown_content": "力的作用可使物體發生**形變**或**改變運動狀態**。描述力必須具備三要素：**大小**、**方向**與**作用點**；常用單位為公克重（$\\text{gw}$）、公斤重（$\\text{kgw}$）與牛頓（$\\text{N}$，$1\\ \\text{kgw} \\approx 9.8\\ \\text{N}$）。\n\n- **摩擦力的三種狀態**（以水平推力 $F$ 推靜置於水平桌面的木塊為例）：\n  1. **靜摩擦力（$f_s$）**：物體未推動前（靜止，合力 $= 0$），靜摩擦力永遠**等於外加水平推力**（$f_s = F$）。\n  2. **最大靜摩擦力（$f_{\\text{max}}$）**：物體「**恰要開始滑動**」瞬間的摩擦力，與正向力成正比（木塊上方疊加物體會使 $f_{\\text{max}}$ 變大）。\n  3. **動摩擦力（$f_k$）**：物體開始滑動後所受的阻力，為一定值（不隨速度大小改變），且通常 **$f_k < f_{\\text{max}}$**。",
+      "tables": [
+        {
+          "caption": "靜摩擦力、最大靜摩擦力與動摩擦力比較表",
+          "headers": [
+            "摩擦力類型",
+            "物體運動狀態",
+            "摩擦力大小判斷",
+            "減少／增加摩擦力方法"
+          ],
+          "rows": [
+            [
+              "靜摩擦力 ($f_s$)",
+              "靜止不動（$F < f_{\\text{max}}$）",
+              "等於外力（$f_s = F$）",
+              "增加接觸面粗糙度可提高防滑力"
+            ],
+            [
+              "最大靜摩擦力 ($f_{\\text{max}}$)",
+              "恰要滑動瞬間（$F = f_{\\text{max}}$）",
+              "與**正向力**成正比（$f_{\\text{max}} \\propto N$）",
+              "止滑墊、鞋底刻紋（增加摩擦）"
+            ],
+            [
+              "動摩擦力 ($f_k$)",
+              "滑動中（$F > f_{\\text{max}}$ 或等速中）",
+              "略小於 $f_{\\text{max}}$ 的**定值**",
+              "加潤滑油、改滑動為滾動（滾珠軸承）、氣墊船（減少摩擦）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-friction-graph",
+          "kind": "svg",
+          "caption": "圖 2-4-1：木塊所受摩擦力 f 與水平推力 F 的關係圖",
+          "alt_text": "橫軸為水平推力 F，縱軸為摩擦力 f；靜止區為過原點 45 度斜線至最大靜摩擦力頂點，滑動後下降並維持動摩擦力水平線",
+          "code": "<svg viewBox=\"0 0 480 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Axes -->\n  <line x1=\"65\" y1=\"165\" x2=\"445\" y2=\"165\" stroke=\"#333\" stroke-width=\"2\"/>\n  <line x1=\"65\" y1=\"165\" x2=\"65\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/>\n  <text x=\"395\" y=\"184\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">外力 F (gw)</text>\n  <text x=\"16\" y=\"32\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">摩擦力 f</text>\n  <text x=\"50\" y=\"180\" font-size=\"11\" fill=\"#333\">0</text>\n  <!-- Dashed guides -->\n  <line x1=\"65\" y1=\"45\" x2=\"185\" y2=\"45\" stroke=\"#95a5a6\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"185\" y1=\"45\" x2=\"185\" y2=\"165\" stroke=\"#95a5a6\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"65\" y1=\"75\" x2=\"185\" y2=\"75\" stroke=\"#95a5a6\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <!-- Friction curve: (65,165) -> (185,45) drop to (185,75) -> (420,75) -->\n  <line x1=\"65\" y1=\"165\" x2=\"185\" y2=\"45\" stroke=\"#2471a3\" stroke-width=\"3\"/>\n  <line x1=\"185\" y1=\"45\" x2=\"185\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"1.8\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"185\" y1=\"75\" x2=\"420\" y2=\"75\" stroke=\"#1e8449\" stroke-width=\"3\"/>\n  <circle cx=\"185\" cy=\"45\" r=\"4.5\" fill=\"#c0392b\"/>\n  <circle cx=\"185\" cy=\"75\" r=\"4\" fill=\"#1e8449\"/>\n  <!-- Labels -->\n  <text x=\"18\" y=\"49\" font-size=\"11\" font-weight=\"bold\" fill=\"#c0392b\">f<tspan baseline-shift=\"sub\" font-size=\"70%\">max</tspan></text>\n  <text x=\"26\" y=\"79\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e8449\">f<tspan baseline-shift=\"sub\" font-size=\"70%\">動</tspan></text>\n  <text x=\"175\" y=\"182\" font-size=\"11\" font-weight=\"bold\" fill=\"#c0392b\">F₀</text>\n  <text x=\"195\" y=\"38\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">恰要啟動點</text>\n  <text x=\"82\" y=\"132\" font-size=\"11\" font-weight=\"bold\" fill=\"#2471a3\">靜止區：f = F</text>\n  <text x=\"250\" y=\"64\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">滑動區：動摩擦力為定值</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要外力一直加大，彈簧的「全長」就會與外力成正比。",
+          "correction": "錯！與外力成正比的是「**伸長量**（全長減去原長）」，不是彈簧全長；且一旦超過**彈性限度**，虎克定律便不再成立。"
+        },
+        {
+          "myth": "一塊重 $500\\ \\text{gw}$ 的磚塊與桌面最大靜摩擦力為 $200\\ \\text{gw}$。若人施水平推力 $120\\ \\text{gw}$，磚塊不動，此時摩擦力為 $200\\ \\text{gw}$。",
+          "correction": "錯！靜止時合力必須為 $0$，因此靜摩擦力等於外推力 **$120\\ \\text{gw}$**（方向與推力相反），不會憑空大於外力。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：虎克定律求彈簧原長與未知物重",
+          "problem_md": "某輕質彈簧下端懸掛 $20\\ \\text{gw}$ 砝碼時全長為 $14\\ \\text{cm}$；改掛 $50\\ \\text{gw}$ 砝碼時全長為 $20\\ \\text{cm}$（皆在彈性限度內）。試求：(1) 彈簧原長 $L_0$；(2) 若改掛某未知物體後彈簧全長變為 $17\\ \\text{cm}$，該物體重多少克重？",
+          "solution_md": "1. 利用力差與長度差求彈簧伸長比例：\n$$\\frac{\\Delta F}{\\Delta L} = \\frac{50 - 20}{20 - 14} = \\frac{30\\ \\text{gw}}{6\\ \\text{cm}} = 5\\ \\text{gw/cm}$$（每增加 $5\\ \\text{gw}$ 伸長 $1\\ \\text{cm}$）。\n2. 掛 $20\\ \\text{gw}$ 時伸長 $\\frac{20}{5} = 4\\ \\text{cm}$，故原長 $L_0 = 14 - 4 = \\mathbf{10\\ \\text{cm}}$。\n3. 全長 $17\\ \\text{cm}$ 時伸長量 $= 17 - 10 = 7\\ \\text{cm}$，故物重 $= 7 \\times 5 = \\mathbf{35\\ \\text{gw}}$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：固體壓力、液體壓力與大氣壓力",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **壓力定義**：$$P = \\frac{F_{\\perp}}{A}$$（垂直作用力除以接觸面積；$1\\ \\text{Pa} = 1\\ \\text{N/m}^2$）。\n2. **液體壓力公式**：$$P_{\\text{液}} = h \\cdot D_{\\text{液}}$$（只與液面下**垂直深度 $h$** 與**液體密度 $D$** 有關，與容器形狀無關；同液體同水平面壓力相等）。\n3. **帕斯卡原理**（液壓機）：$$\\frac{F_1}{A_1} = \\frac{F_2}{A_2}$$\n4. **一大氣壓標準值**：$1\\ \\text{atm} = 76\\ \\text{cmHg} = 1033.6\\ \\text{gw/cm}^2 \\approx 1013\\ \\text{hPa（百帕）}$。"
+      },
+      "markdown_content": "**壓力**是單位面積上所受的垂直作用力。正向力相同時，接觸面積越小，壓力越大（如圖釘尖端、菜刀磨利）；接觸面積越大，壓力越小（如滑雪板、書包寬背帶）。\n\n- **靜止液體壓力的特性**：\n  1. 液壓方向永遠與容器壁或物體接觸面**垂直**，且同深度的上、下、左、右各方向壓力相等。\n  2. **連通管原理**：裝同一種靜止液體的連通管，無論形狀粗細，各管液面必在同一水平線上（因為同水平面壓力相等）。\n- **大氣壓力（托里切利實驗）**：\n  - 大氣壓力來自空氣的重量，越往高處空氣越稀薄，大氣壓力**越小**（約每升高 $100\\ \\text{m}$ 下降 $0.8\\text{–}1\\ \\text{cmHg}$）。\n  - 托里切利以水銀柱測大氣壓，無論玻璃管粗細或傾斜（只要管頂仍為真空），**垂直高度差恆維持 $76\\ \\text{cm}$**；若改用水測量，需高達 $1033.6\\ \\text{cm} \\approx 10.3\\ \\text{m}$ 的水柱才能支撐一大氣壓。",
+      "tables": [
+        {
+          "caption": "固體壓力、液體壓力與大氣壓力綜合比較表",
+          "headers": [
+            "壓力類型",
+            "計算公式或決定因素",
+            "方向特性",
+            "生活應用與現象"
+          ],
+          "rows": [
+            [
+              "固體壓力",
+              "$P = \\frac{F}{A}$",
+              "垂直於接觸面",
+              "鐵軌枕木增大面積減壓；針頭細小增壓"
+            ],
+            [
+              "靜止液壓",
+              "$P = h \\cdot D_{\\text{液}}$",
+              "垂直於接觸面（同深度各方向相等）",
+              "水庫大壩上窄下寬；連通管水位等高；液壓千斤頂"
+            ],
+            [
+              "大氣壓力",
+              "由空氣層總重決定（海平面 $1\\ \\text{atm}$）",
+              "四面八方（垂直接觸面）",
+              "吸管喝飲料、真空吸盤、馬德堡半球實驗"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-pascal-press",
+          "kind": "svg",
+          "caption": "圖 2-4-2：帕斯卡原理（液壓千斤頂：小面積施小力，大面積獲得大舉力）",
+          "alt_text": "連通密閉液體裝置，左側小活塞面積 A1 施向下力 F1，右側大活塞面積 A2 產生向上舉力 F2，兩側液體壓強相等",
+          "code": "<svg viewBox=\"0 0 480 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- U-shaped hydraulic cylinder -->\n  <path d=\"M 90,65 L 90,170 L 390,170 L 390,65 L 280,65 L 280,125 L 145,125 L 145,65 Z\" fill=\"#aed6f1\" stroke=\"#2471a3\" stroke-width=\"2.5\"/>\n  <!-- Small piston A1 -->\n  <rect x=\"92\" y=\"60\" width=\"51\" height=\"14\" fill=\"#7f8c8d\" stroke=\"#2c3e50\" stroke-width=\"1.8\"/>\n  <line x1=\"117\" y1=\"18\" x2=\"117\" y2=\"58\" stroke=\"#c0392b\" stroke-width=\"3\"/>\n  <polygon points=\"117,58 111,48 123,48\" fill=\"#c0392b\"/>\n  <text x=\"126\" y=\"34\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">F₁</text>\n  <text x=\"92\" y=\"92\" font-size=\"12\" font-weight=\"bold\" fill=\"#1b4f72\">面積 A₁</text>\n  <!-- Large piston A2 -->\n  <rect x=\"282\" y=\"60\" width=\"106\" height=\"14\" fill=\"#7f8c8d\" stroke=\"#2c3e50\" stroke-width=\"1.8\"/>\n  <line x1=\"335\" y1=\"58\" x2=\"335\" y2=\"18\" stroke=\"#1e8449\" stroke-width=\"4\"/>\n  <polygon points=\"335,18 328,28 342,28\" fill=\"#1e8449\"/>\n  <text x=\"348\" y=\"34\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">F₂ (舉起汽車)</text>\n  <text x=\"312\" y=\"92\" font-size=\"12\" font-weight=\"bold\" fill=\"#1b4f72\">面積 A₂</text>\n  <!-- Equation label -->\n  <text x=\"162\" y=\"152\" font-size=\"13\" font-weight=\"bold\" fill=\"#1b4f72\">密閉液體傳遞壓力相等：F₁ / A₁ = F₂ / A₂</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "做托里切利實驗時，若把裝水銀的玻璃管往旁邊傾斜 $30^\\circ$，管內水銀柱的垂直高度也會變短或變長。",
+          "correction": "錯！大氣壓力支撐的是「**垂直高度差**」，只要管頂保持真空，傾斜後**垂直高度仍為 $76\\ \\text{cm}$**，改變的只是水銀沿傾斜管壁佔據的「長度」變長而已。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：帕斯卡原理液壓機計算",
+          "problem_md": "某液壓千斤頂的小活塞面積為 $5\\ \\text{cm}^2$，大活塞面積為 $250\\ \\text{cm}^2$。若想在大活塞上舉起一輛重 $1500\\ \\text{kgw}$ 的汽車，需要在小活塞上至少施加多少公斤重（$\\text{kgw}$）的向下推力？",
+          "solution_md": "1. 由帕斯卡原理 $\\frac{F_1}{A_1} = \\frac{F_2}{A_2}$ 列式：\n$$\\frac{F_1}{5} = \\frac{1500}{250}$$\n2. 化簡求解：\n$$\\frac{F_1}{5} = 6 \\implies F_1 = 30\\ \\text{kgw}$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：浮力（阿基米德原理）與浮沉條件",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **阿基米德原理**（適用所有流體與浮沉體）：$$\\text{浮力 } B = \\text{排開液體重} = V_{\\text{液面下}} \\times D_{\\text{液}}$$\n2. **視重差法**（彈簧秤測沉體）：$$B = W_{\\text{空氣中}} - W_{\\text{液體中}}$$\n3. **浮體平衡公式**（當 $D_{\\text{物}} < D_{\\text{液}}$）：$$B = W_{\\text{物}} \\implies V_{\\text{液面下}} \\cdot D_{\\text{液}} = V_{\\text{物}} \\cdot D_{\\text{物}}$$"
+      },
+      "markdown_content": "**浮力（Buoyancy）**產生的原因是物體上下表面所受的**液體壓力差**（下方深度較深、上推壓力較大），因此浮力方向永遠**鉛直向上**。\n\n- **浮體 vs. 沉體的核心判斷**：\n  - 若 **$D_{\\text{物}} < D_{\\text{液}}$**（浮體）：物體部分露出液面靜止平衡（**合力 $= 0$**），此時 **$B = W_{\\text{物}}$**。\n    - 推論：同一個物體浮於不同密度的液體時（例如輪船從淡水河駛入大海），因皆為浮體，**所受浮力都等於船重（浮力不變）**；但海水密度較大，所需排開液體體積 $V_{\\text{排}}$ 較小，故船身會**上浮一些（吃水較淺）**。\n  - 若 **$D_{\\text{物}} > D_{\\text{液}}$**（沉體）：物體完全沉入液底（$V_{\\text{液面下}} = V_{\\text{物}}$），此時 **$B = V_{\\text{物}} \\cdot D_{\\text{液}} < W_{\\text{物}}$**。沉體完全沒入水中後，無論再往下沉多深，因排開水體積與水密度皆不變，**浮力保持定值**。",
+      "tables": [
+        {
+          "caption": "浮體與沉體公式選用與變因對照表",
+          "headers": [
+            "物體狀態",
+            "密度關係",
+            "浮力與物重關係",
+            "常用計算公式",
+            "常見情境題型"
+          ],
+          "rows": [
+            [
+              "浮體",
+              "$D_{\\text{物}} < D_{\\text{液}}$",
+              "$B = W_{\\text{物}}$（合力 $= 0$）",
+              "$B = W_{\\text{物}} = V_{\\text{下}} \\cdot D_{\\text{液}}$",
+              "輪船由河入海、冰塊融化水面變化"
+            ],
+            [
+              "懸浮體",
+              "$D_{\\text{物}} = D_{\\text{液}}$",
+              "$B = W_{\\text{物}}$（合力 $= 0$）",
+              "$B = W_{\\text{物}} = V_{\\text{物}} \\cdot D_{\\text{液}}$",
+              "魚鰾調節、潛水艇懸停水層"
+            ],
+            [
+              "沉體",
+              "$D_{\\text{物}} > D_{\\text{液}}$",
+              "$B < W_{\\text{物}}$",
+              "$B = V_{\\text{物}} \\cdot D_{\\text{液}} = W_{\\text{空}} - W_{\\text{液}}$",
+              "銅塊沉底後求容器底支撐正向力 $N = W - B$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-buoyancy-strategy",
+          "kind": "mermaid",
+          "caption": "圖 2-4-3：國中浮力題型快速解題決策樹",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  Q[浮力計算問題] --> C{已知條件為何?}\n  C -->|浮體 靜止浮在液面| F[直接用 B = W物]\n  C -->|已知空氣重與液中視重| S[直接用 B <br/>= W空 - W液]\n  C -->|已知液面下體積與液體密度| A[阿基米德 <br/>B = V下 × D液]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "鐵塊沉在水底比木塊浮在水面上的「浮力」一定比較小。",
+          "correction": "錯！浮力大小只看「**排開液體的重量**（$V_{\\text{液面下}} \\cdot D_{\\text{液}}$）」，若大鐵塊體積遠大於小木塊，大鐵塊排開的水反而更多，因此大鐵塊的浮力可以比小木塊更大（只是大鐵塊自身重量更重才沉底）。"
+        },
+        {
+          "myth": "一杯水面上浮著一塊純冰塊，當冰塊完全融化成水後，杯內水面會上升。",
+          "correction": "錯！純冰塊浮在純水面上時，$B = W_{\\text{冰}} = V_{\\text{下}} \\cdot D_{\\text{水}}$；冰塊融化成水後質量不變，所佔體積為 $V_{\\text{融}} = \\frac{M_{\\text{冰}}}{D_{\\text{水}}} = V_{\\text{下}}$，恰好補滿原本排開的水體積，因此**水面高度完全不變**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：彈簧秤測沉體體積與密度",
+          "problem_md": "一塊金屬塊掛在彈簧秤下，在空氣中測得重量為 $270\\ \\text{gw}$；將金屬塊完全浸入純水中（$D_{\\text{水}} = 1.0\\ \\text{g/cm}^3$）測得重量為 $170\\ \\text{gw}$；若改將此金屬塊完全浸入某未知液體中，測得重量為 $190\\ \\text{gw}$。試求：(1) 金屬塊在水中所受浮力與金屬塊體積；(2) 金屬塊密度；(3) 未知液體的密度。",
+          "solution_md": "1. **水中浮力與體積**：\n$$B_{\\text{水}} = W_{\\text{空}} - W_{\\text{水}} = 270 - 170 = 100\\ \\text{gw}$$\n因完全沒入水中，由 $B_{\\text{水}} = V_{\\text{物}} \\cdot D_{\\text{水}}$ 得 $100 = V_{\\text{物}} \\times 1.0 \\implies V_{\\text{物}} = \\mathbf{100\\ \\text{cm}^3}$。\n2. **金屬塊密度**：\n$$D_{\\text{物}} = \\frac{M_{\\text{物}}}{V_{\\text{物}}} = \\frac{270}{100} = \\mathbf{2.7\\ \\text{g/cm}^3}$$\n3. **未知液體密度**：\n$$B_{\\text{液}} = 270 - 190 = 80\\ \\text{gw} = V_{\\text{物}} \\cdot D_{\\text{液}} = 100 \\cdot D_{\\text{液}} \\implies D_{\\text{液}} = \\mathbf{0.8\\ \\text{g/cm}^3}$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "質量 $2\\ \\text{kg}$ 的木塊靜置於水平桌面上，已知木塊與桌面間的最大靜摩擦力為 $800\\ \\text{gw}$，動摩擦力為 $600\\ \\text{gw}$。若小華用 $500\\ \\text{gw}$ 的水平向右推力推此木塊，則木塊所受的摩擦力大小與方向為何？",
+      "options": [
+        "(A) $500\\ \\text{gw}$，向左",
+        "(B) $600\\ \\text{gw}$，向左",
+        "(C) $800\\ \\text{gw}$，向左",
+        "(D) $500\\ \\text{gw}$，向右"
+      ],
+      "answer": "(A)",
+      "explanation_md": "因為推力 $500\\ \\text{gw}$ 小於最大靜摩擦力 $800\\ \\text{gw}$，木塊保持靜止（合力 $= 0$），故此時靜摩擦力大小等於外推力 $500\\ \\text{gw}$，方向與推力相反（向左）。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "一艘貨輪從淡水河（密度 $1.0\\ \\text{g/cm}^3$）滿載貨物駛入海水（密度 $1.03\\ \\text{g/cm}^3$）中（假設貨物總重不變）。下列關於貨輪所受浮力與吃水深度的變化，何者**正確**？",
+      "options": [
+        "(A) 浮力變大，船身下沉一些",
+        "(B) 浮力不變，船身上浮一些",
+        "(C) 浮力變大，船身上浮一些",
+        "(D) 浮力變小，船身下沉一些"
+      ],
+      "answer": "(B)",
+      "explanation_md": "貨輪在淡水與海水中皆為浮體，因此所受浮力恆等於船與貨物總重（**浮力不變**）。因海水密度較大，由 $B = V_{\\text{下}} \\cdot D_{\\text{液}}$ 知所需排開海水體積變小，故船身會**上浮一些**。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "一長方體實心磚塊的長、寬、高分別為 $20\\ \\text{cm}$、$10\\ \\text{cm}$、$5\\ \\text{cm}$，總質量為 $2\\ \\text{kg}$。將此磚塊平放在水平桌面上，試問磚塊對桌面造成的最大壓力與最小壓力分別為多少 $\\text{gw/cm}^2$？",
+      "options": [
+        "(A) 最大 $40\\ \\text{gw/cm}^2$、最小 $20\\ \\text{gw/cm}^2$",
+        "(B) 最大 $20\\ \\text{gw/cm}^2$、最小 $10\\ \\text{gw/cm}^2$",
+        "(C) 最大 $40\\ \\text{gw/cm}^2$、最小 $10\\ \\text{gw/cm}^2$",
+        "(D) 最大 $100\\ \\text{gw/cm}^2$、最小 $10\\ \\text{gw/cm}^2$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "磚塊總重 $W = 2000\\ \\text{gw}$。最小接觸面積為 $10 \\times 5 = 50\\ \\text{cm}^2$，產生最大壓力 $P_{\\text{max}} = \\frac{2000}{50} = 40\\ \\text{gw/cm}^2$；最大接觸面積為 $20 \\times 10 = 200\\ \\text{cm}^2$，產生最小壓力 $P_{\\text{min}} = \\frac{2000}{200} = 10\\ \\text{gw/cm}^2$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "有一木塊體積為 $100\\ \\text{cm}^3$、密度為 $0.6\\ \\text{g/cm}^3$，將其輕輕放入裝滿純水（密度 $1.0\\ \\text{g/cm}^3$）的大燒杯中。待木塊靜止平衡後，請問木塊「露出水面」的體積為多少立方公分（$\\text{cm}^3$）？",
+      "answer": "40",
+      "explanation_md": "木塊密度小於水，故為浮體。木塊總重 $W = V_{\\text{物}} \\cdot D_{\\text{物}} = 100 \\times 0.6 = 60\\ \\text{gw}$。平衡時浮力 $B = W = 60\\ \\text{gw} = V_{\\text{下}} \\times 1.0 \\implies V_{\\text{下}} = 60\\ \\text{cm}^3$。因此露出水面的體積 $= 100 - 60 = 40\\ \\text{cm}^3$。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

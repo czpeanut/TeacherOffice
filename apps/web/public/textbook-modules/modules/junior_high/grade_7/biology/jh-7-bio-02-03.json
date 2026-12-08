@@ -1,0 +1,367 @@
+{
+  "id": "jh-7-bio-02-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "下",
+    "subject": "biology",
+    "subject_name": "生物",
+    "unit_code": "2",
+    "unit_title": "第二冊：運輸、協調、生殖遺傳與演化生態",
+    "section_code": "2-3",
+    "section_title": "細胞分裂、減數分裂與孟德爾遺傳法則",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "染色體",
+      "細胞分裂",
+      "減數分裂",
+      "無性生殖",
+      "孟德爾",
+      "棋盤方格法",
+      "ABO血型",
+      "性染色體",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "jh-7-bio-02-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：染色體、細胞分裂與減數分裂",
+      "highlight_box": {
+        "label": "核心比較口訣",
+        "content_md": "- **細胞分裂**：染色體複製 $1$ 次、分裂 $1$ 次 $\\rightarrow$ 產生 $2$ 個子細胞，套數不變（$2n \\rightarrow 2n$）。\n- **減數分裂**：染色體複製 $1$ 次、分裂 $2$ 次 $\\rightarrow$ 產生 $4$ 個配子，套數減半（$2n \\rightarrow n$）。\n- 人類體細胞有 $46$ 條（$23$ 對）染色體；精子與卵細胞各有 $23$ 條（不成對）。"
+      },
+      "markdown_content": "細胞核內的**染色體**由 **DNA**（去氧核糖核酸，包含決定性狀的**基因**）與蛋白質構成。一般體細胞中的染色體兩兩成對（一條來自父方、一條來自母方），大小形狀相似，稱為**同源染色體**（雙套 $2n$）；生殖細胞（精子、卵細胞）的染色體不成對（單套 $n$）。\n\n1. **細胞分裂（有絲分裂）**：發生於多細胞生物生長、修補受損組織，以及單細胞／無性生殖。染色體複製一次、細胞分裂一次，產生 $2$ 個遺傳物質完全相同的子細胞。\n2. **減數分裂**：僅發生於產生**配子**（生殖細胞）的過程。染色體僅複製一次，但連續分裂兩次（第一次分裂使**同源染色體分離**；第二次分裂使複製染色體分離），最後形成 $4$ 個染色體數目減半（$n$）的配子。藉此確保精卵受精後，受精卵恢復成 $2n$，維持世代染色體數目恆定。\n3. **無性生殖 vs. 有性生殖**：\n   - **無性生殖**：不經配子結合，僅行細胞分裂，子代性狀與親代幾乎完全相同（例：變形蟲分裂生殖、酵母菌出芽生殖、渦蟲斷裂生殖、青黴菌孢子繁殖、馬鈴薯塊莖與落地生根葉緣芽等營養器官繁殖、植物組織培養）。\n   - **有性生殖**：經減數分裂產生配子並受精結合，子代同時獲得雙親遺傳物質，具**遺傳變異**，較能適應環境劇變（例：開花植物結種子、動物產卵胎生）。",
+      "tables": [
+        {
+          "caption": "細胞分裂 vs. 減數分裂全方位比較表",
+          "headers": [
+            "比較項目",
+            "細胞分裂",
+            "減數分裂"
+          ],
+          "rows": [
+            [
+              "發生目的／場所",
+              "生長、修補組織、無性生殖（體細胞）",
+              "產生精、卵配子（動物生殖腺；植物花藥與胚珠）"
+            ],
+            [
+              "染色體複製次數",
+              "$1$ 次",
+              "$1$ 次"
+            ],
+            [
+              "細胞分裂次數",
+              "$1$ 次",
+              "$2$ 次"
+            ],
+            [
+              "產生子細胞數",
+              "$2$ 個",
+              "$4$ 個"
+            ],
+            [
+              "子細胞染色體數",
+              "與母細胞相同（$2n \\rightarrow 2n$，成對）",
+              "為母細胞的一半（$2n \\rightarrow n$，不成對）"
+            ],
+            [
+              "子細胞遺傳差異",
+              "與母細胞完全相同",
+              "因同源染色體分離組合，彼此具遺傳變異"
+            ]
+          ]
+        },
+        {
+          "caption": "無性生殖 vs. 有性生殖比較表",
+          "headers": [
+            "比較項目",
+            "無性生殖",
+            "有性生殖"
+          ],
+          "rows": [
+            [
+              "細胞分裂方式",
+              "僅行細胞分裂",
+              "減數分裂（生配子）＋ 受精後細胞分裂"
+            ],
+            [
+              "配子結合（受精）",
+              "無",
+              "有"
+            ],
+            [
+              "子代變異與適應力",
+              "變異極小（保留親代優良性狀，快速繁衍）",
+              "變異較大（利於族群適應環境變化與演化）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-cell-vs-meiosis",
+          "kind": "svg",
+          "caption": "圖 2-3-1：細胞分裂（上）與減數分裂（下）染色體數目及變化比較示意圖（以 2n=4 為例）",
+          "alt_text": "上圖顯示 2n=4 母細胞複製一次分裂一次產生兩個 2n=4 子細胞；下圖顯示 2n=4 複製一次連續分裂兩次產生四個 n=2 配子",
+          "code": "<svg viewBox=\"0 0 580 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <text x=\"36\" y=\"68\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1b4f72\">細胞分裂</text>\n  <circle cx=\"110\" cy=\"64\" r=\"30\" fill=\"#ebf5fb\" stroke=\"#2980b9\" stroke-width=\"1.8\"/>\n  <line x1=\"98\" y1=\"46\" x2=\"98\" y2=\"82\" stroke=\"#2471a3\" stroke-width=\"3\"/>\n  <line x1=\"106\" y1=\"46\" x2=\"106\" y2=\"82\" stroke=\"#c0392b\" stroke-width=\"3\"/>\n  <line x1=\"116\" y1=\"56\" x2=\"116\" y2=\"76\" stroke=\"#2471a3\" stroke-width=\"3\"/>\n  <line x1=\"124\" y1=\"56\" x2=\"124\" y2=\"76\" stroke=\"#c0392b\" stroke-width=\"3\"/>\n  <text x=\"110\" y=\"107\" font-size=\"10\" text-anchor=\"middle\" fill=\"#555\">母細胞 (2n=4)</text>\n\n  <line x1=\"146\" y1=\"64\" x2=\"182\" y2=\"64\" stroke=\"#555\" stroke-width=\"2\"/>\n  <polygon points=\"184,64 176,60 176,68\" fill=\"#555\"/>\n  <text x=\"164\" y=\"54\" font-size=\"10\" text-anchor=\"middle\" fill=\"#555\">複製1次</text>\n\n  <circle cx=\"220\" cy=\"64\" r=\"30\" fill=\"#ebf5fb\" stroke=\"#2980b9\" stroke-width=\"1.8\"/>\n  <path d=\"M204,46 L210,82 M210,46 L204,82\" stroke=\"#2471a3\" stroke-width=\"2.4\"/>\n  <path d=\"M216,46 L222,82 M222,46 L216,82\" stroke=\"#c0392b\" stroke-width=\"2.4\"/>\n  <path d=\"M228,56 L232,76 M232,56 L228,76\" stroke=\"#2471a3\" stroke-width=\"2.4\"/>\n  <path d=\"M236,56 L240,76 M240,56 L236,76\" stroke=\"#c0392b\" stroke-width=\"2.4\"/>\n\n  <line x1=\"256\" y1=\"64\" x2=\"298\" y2=\"64\" stroke=\"#555\" stroke-width=\"2\"/>\n  <polygon points=\"300,64 292,60 292,68\" fill=\"#555\"/>\n  <text x=\"277\" y=\"54\" font-size=\"10\" text-anchor=\"middle\" fill=\"#555\">分裂1次</text>\n\n  <circle cx=\"345\" cy=\"40\" r=\"22\" fill=\"#d4efdf\" stroke=\"#1e8449\" stroke-width=\"1.8\"/>\n  <line x1=\"335\" y1=\"27\" x2=\"335\" y2=\"53\" stroke=\"#2471a3\" stroke-width=\"2.5\"/>\n  <line x1=\"341\" y1=\"27\" x2=\"341\" y2=\"53\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n  <line x1=\"349\" y1=\"33\" x2=\"349\" y2=\"48\" stroke=\"#2471a3\" stroke-width=\"2.5\"/>\n  <line x1=\"355\" y1=\"33\" x2=\"355\" y2=\"48\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n\n  <circle cx=\"345\" cy=\"90\" r=\"22\" fill=\"#d4efdf\" stroke=\"#1e8449\" stroke-width=\"1.8\"/>\n  <line x1=\"335\" y1=\"77\" x2=\"335\" y2=\"103\" stroke=\"#2471a3\" stroke-width=\"2.5\"/>\n  <line x1=\"341\" y1=\"77\" x2=\"341\" y2=\"103\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n  <line x1=\"349\" y1=\"83\" x2=\"349\" y2=\"98\" stroke=\"#2471a3\" stroke-width=\"2.5\"/>\n  <line x1=\"355\" y1=\"83\" x2=\"355\" y2=\"98\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n\n  <text x=\"478\" y=\"60\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#196f3d\">產生 2 個子細胞</text>\n  <text x=\"478\" y=\"80\" font-size=\"11\" text-anchor=\"middle\" fill=\"#333\">染色體數目不變 (2n=4)</text>\n\n  <line x1=\"15\" y1=\"120\" x2=\"565\" y2=\"120\" stroke=\"#dcdde1\" stroke-width=\"1.5\"/>\n\n  <text x=\"36\" y=\"175\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#922b21\">減數分裂</text>\n  <circle cx=\"110\" cy=\"172\" r=\"28\" fill=\"#fdedec\" stroke=\"#c0392b\" stroke-width=\"1.8\"/>\n  <line x1=\"98\" y1=\"155\" x2=\"98\" y2=\"189\" stroke=\"#2471a3\" stroke-width=\"3\"/>\n  <line x1=\"106\" y1=\"155\" x2=\"106\" y2=\"189\" stroke=\"#c0392b\" stroke-width=\"3\"/>\n  <line x1=\"116\" y1=\"164\" x2=\"116\" y2=\"182\" stroke=\"#2471a3\" stroke-width=\"3\"/>\n  <line x1=\"124\" y1=\"164\" x2=\"124\" y2=\"182\" stroke=\"#c0392b\" stroke-width=\"3\"/>\n\n  <line x1=\"144\" y1=\"172\" x2=\"178\" y2=\"172\" stroke=\"#555\" stroke-width=\"2\"/>\n  <polygon points=\"180,172 172,168 172,176\" fill=\"#555\"/>\n  <text x=\"161\" y=\"162\" font-size=\"10\" text-anchor=\"middle\" fill=\"#555\">複製1次</text>\n\n  <circle cx=\"214\" cy=\"172\" r=\"28\" fill=\"#fdedec\" stroke=\"#c0392b\" stroke-width=\"1.8\"/>\n  <path d=\"M198,155 L204,189 M204,155 L198,189\" stroke=\"#2471a3\" stroke-width=\"2.4\"/>\n  <path d=\"M210,155 L216,189 M216,155 L210,189\" stroke=\"#c0392b\" stroke-width=\"2.4\"/>\n  <path d=\"M222,164 L226,182 M226,164 L222,182\" stroke=\"#2471a3\" stroke-width=\"2.4\"/>\n  <path d=\"M230,164 L234,182 M234,164 L230,182\" stroke=\"#c0392b\" stroke-width=\"2.4\"/>\n\n  <line x1=\"248\" y1=\"172\" x2=\"286\" y2=\"172\" stroke=\"#555\" stroke-width=\"2\"/>\n  <polygon points=\"288,172 280,168 280,176\" fill=\"#555\"/>\n  <text x=\"267\" y=\"162\" font-size=\"10\" text-anchor=\"middle\" fill=\"#555\">第1次分裂</text>\n\n  <circle cx=\"314\" cy=\"148\" r=\"18\" fill=\"#fef9e7\" stroke=\"#d35400\" stroke-width=\"1.5\"/>\n  <path d=\"M307,137 L312,159 M312,137 L307,159\" stroke=\"#2471a3\" stroke-width=\"2\"/>\n  <path d=\"M318,142 L322,155 M322,142 L318,155\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n  <circle cx=\"314\" cy=\"196\" r=\"18\" fill=\"#fef9e7\" stroke=\"#d35400\" stroke-width=\"1.5\"/>\n  <path d=\"M307,185 L312,207 M312,185 L307,207\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n  <path d=\"M318,190 L322,203 M322,190 L318,203\" stroke=\"#2471a3\" stroke-width=\"2\"/>\n\n  <line x1=\"338\" y1=\"172\" x2=\"378\" y2=\"172\" stroke=\"#555\" stroke-width=\"2\"/>\n  <polygon points=\"380,172 372,168 372,176\" fill=\"#555\"/>\n  <text x=\"358\" y=\"162\" font-size=\"10\" text-anchor=\"middle\" fill=\"#555\">第2次分裂</text>\n\n  <circle cx=\"404\" cy=\"134\" r=\"11\" fill=\"#fdebd0\" stroke=\"#d35400\" stroke-width=\"1.4\"/>\n  <line x1=\"401\" y1=\"127\" x2=\"401\" y2=\"141\" stroke=\"#2471a3\" stroke-width=\"2\"/>\n  <line x1=\"407\" y1=\"130\" x2=\"407\" y2=\"139\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n\n  <circle cx=\"404\" cy=\"160\" r=\"11\" fill=\"#fdebd0\" stroke=\"#d35400\" stroke-width=\"1.4\"/>\n  <line x1=\"401\" y1=\"153\" x2=\"401\" y2=\"167\" stroke=\"#2471a3\" stroke-width=\"2\"/>\n  <line x1=\"407\" y1=\"156\" x2=\"407\" y2=\"165\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n\n  <circle cx=\"404\" cy=\"186\" r=\"11\" fill=\"#fdebd0\" stroke=\"#d35400\" stroke-width=\"1.4\"/>\n  <line x1=\"401\" y1=\"179\" x2=\"401\" y2=\"193\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n  <line x1=\"407\" y1=\"182\" x2=\"407\" y2=\"191\" stroke=\"#2471a3\" stroke-width=\"2\"/>\n\n  <circle cx=\"404\" cy=\"212\" r=\"11\" fill=\"#fdebd0\" stroke=\"#d35400\" stroke-width=\"1.4\"/>\n  <line x1=\"401\" y1=\"205\" x2=\"401\" y2=\"219\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n  <line x1=\"407\" y1=\"208\" x2=\"407\" y2=\"217\" stroke=\"#2471a3\" stroke-width=\"2\"/>\n\n  <text x=\"495\" y=\"166\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#922b21\">產生 4 個配子</text>\n  <text x=\"495\" y=\"186\" font-size=\"11\" text-anchor=\"middle\" fill=\"#333\">染色體數目減半 (n=2)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "減數分裂時染色體複製 $1$ 次、分裂 $2$ 次，因此最後產生的 $4$ 個配子基因完全相同。",
+          "correction": "錯！減數第一次分裂時，來自父方與母方的同源染色體會各自獨立分配到子細胞，因此產生的配子基因組合具有高度多樣性。"
+        },
+        {
+          "myth": "地瓜發芽種植與植物開花結種子，都屬於營養器官繁殖。",
+          "correction": "錯！地瓜（塊根）、馬鈴薯（塊莖）與落地生根（葉）是利用「根、莖、葉」等營養器官進行**無性生殖**；而「花、果實、種子」是生殖器官，屬於**有性生殖**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：果蠅細胞分裂與減數分裂染色體計算",
+          "problem_md": "果蠅體細胞內共有 $8$ 條染色體（$4$ 對同源染色體）。今取果蠅一顆精母細胞進行**減數分裂**產生精子，以及一顆體細胞進行 $1$ 次**細胞分裂**。\n(1) 該精母細胞共產生幾個精子？每個精子內含有幾條染色體？\n(2) 該體細胞分裂後產生幾個子細胞？每個子細胞內含有幾對同源染色體？",
+          "solution_md": "(1) 精母細胞經減數分裂會產生 **$4$ 個精子**，染色體數目減半為 $8 \\div 2 = \\mathbf{4}$ **條**（不成對）。\n(2) 體細胞經 $1$ 次細胞分裂產生 **$2$ 個子細胞**，染色體套數不變，仍含有 $8$ 條染色體，即 **$4$ 對同源染色體**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：孟德爾遺傳法則與棋盤方格法",
+      "highlight_box": {
+        "label": "核心法則",
+        "content_md": "- 控制同一性狀的成對遺傳因子稱為**等位基因**，分別位於同源染色體的相對位置。\n- 雜交實驗：$TT \\times tt \\rightarrow F_1$ 全為 $Tt$（顯性）；$Tt \\times Tt \\rightarrow F_2$ 基因型比例 $TT : Tt : tt = 1 : 2 : 1$，表現型比例 **顯性 : 隱性 $= 3 : 1$**。"
+      },
+      "markdown_content": "奧地利科學家**孟德爾**以豌豆進行雜交實驗，提出遺傳的基本規律：\n\n1. **顯性與隱性**：控制高莖的顯性基因寫為 $T$，控制矮莖的隱性基因寫為 $t$。\n   - 基因型為 $TT$（純品系顯性）或 $Tt$（雜種）時，皆表現**高莖**（表現型）。\n   - 唯有基因型為 $tt$（純品系隱性）時，才會表現**矮莖**。\n2. **分離律與棋盤方格法（Punnett square）**：親代形成配子時，成對的等位基因會隨同源染色體分離而進入不同配子中（例如 $Tt$ 個體產生 $T$ 與 $t$ 兩種配子的機率各佔 $\\frac{1}{2}$）。受精時精卵隨機結合，可利用棋盤方格法精確算出子代的基因型與表現型機率。\n3. **獨立機率原則**：每一次受精生殖皆為**獨立事件**，前一胎的性狀不會影響下一胎的出現機率。",
+      "tables": [
+        {
+          "caption": "常見單基因遺傳交配組合與子代比例總整理（以高莖 T、矮莖 t 為例）",
+          "headers": [
+            "親代基因型組合",
+            "子代基因型比例",
+            "子代表現型比例（高莖 : 矮莖）"
+          ],
+          "rows": [
+            [
+              "$TT \\times TT$",
+              "全為 $TT$",
+              "全為高莖（$100\\%$）"
+            ],
+            [
+              "$TT \\times tt$",
+              "全為 $Tt$",
+              "全為高莖（$100\\%$）"
+            ],
+            [
+              "$TT \\times Tt$",
+              "$TT : Tt = 1 : 1$",
+              "全為高莖（$100\\%$）"
+            ],
+            [
+              "$Tt \\times Tt$",
+              "$TT : Tt : tt = 1 : 2 : 1$",
+              "高莖 : 矮莖 $= 3 : 1$（顯性 $\\frac{3}{4}$、隱性 $\\frac{1}{4}$）"
+            ],
+            [
+              "$Tt \\times tt$（測交）",
+              "$Tt : tt = 1 : 1$",
+              "高莖 : 矮莖 $= 1 : 1$（各佔 $\\frac{1}{2}$）"
+            ],
+            [
+              "$tt \\times tt$",
+              "全為 $tt$",
+              "全為矮莖（$100\\%$）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-punnett-square",
+          "kind": "svg",
+          "caption": "圖 2-3-2：棋盤方格法推算子代基因型與表現型比例（Tt × Tt 與 Tt × tt）",
+          "alt_text": "左側為 Tt 乘以 Tt 的棋盤方格得出 TT:Tt:tt 為 1:2:1 且高莖比矮莖為 3:1；右側為 Tt 乘以 tt 得出 1:1",
+          "code": "<svg viewBox=\"0 0 580 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <text x=\"145\" y=\"22\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2c3e50\">Tt × Tt（第一子代自花授粉）</text>\n  <text x=\"115\" y=\"42\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2980b9\">T</text>\n  <text x=\"175\" y=\"42\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2980b9\">t</text>\n  <text x=\"68\" y=\"80\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">T</text>\n  <text x=\"68\" y=\"130\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">t</text>\n  <rect x=\"85\" y=\"50\" width=\"60\" height=\"50\" fill=\"#d5f5e3\" stroke=\"#555\" stroke-width=\"1.5\"/>\n  <rect x=\"145\" y=\"50\" width=\"60\" height=\"50\" fill=\"#d5f5e3\" stroke=\"#555\" stroke-width=\"1.5\"/>\n  <rect x=\"85\" y=\"100\" width=\"60\" height=\"50\" fill=\"#d5f5e3\" stroke=\"#555\" stroke-width=\"1.5\"/>\n  <rect x=\"145\" y=\"100\" width=\"60\" height=\"50\" fill=\"#fadbd8\" stroke=\"#555\" stroke-width=\"1.5\"/>\n  <text x=\"115\" y=\"80\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#196f3d\">TT（高）</text>\n  <text x=\"175\" y=\"80\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#196f3d\">Tt（高）</text>\n  <text x=\"115\" y=\"130\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#196f3d\">Tt（高）</text>\n  <text x=\"175\" y=\"130\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#922b21\">tt（矮）</text>\n  <text x=\"145\" y=\"174\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">基因型 TT : Tt : tt = 1 : 2 : 1</text>\n  <text x=\"145\" y=\"194\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#196f3d\">表現型 高莖 : 矮莖 = 3 : 1</text>\n\n  <text x=\"435\" y=\"22\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2c3e50\">Tt × tt（測交）</text>\n  <text x=\"405\" y=\"42\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2980b9\">t</text>\n  <text x=\"465\" y=\"42\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2980b9\">t</text>\n  <text x=\"358\" y=\"80\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">T</text>\n  <text x=\"358\" y=\"130\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">t</text>\n  <rect x=\"375\" y=\"50\" width=\"60\" height=\"50\" fill=\"#d5f5e3\" stroke=\"#555\" stroke-width=\"1.5\"/>\n  <rect x=\"435\" y=\"50\" width=\"60\" height=\"50\" fill=\"#d5f5e3\" stroke=\"#555\" stroke-width=\"1.5\"/>\n  <rect x=\"375\" y=\"100\" width=\"60\" height=\"50\" fill=\"#fadbd8\" stroke=\"#555\" stroke-width=\"1.5\"/>\n  <rect x=\"435\" y=\"100\" width=\"60\" height=\"50\" fill=\"#fadbd8\" stroke=\"#555\" stroke-width=\"1.5\"/>\n  <text x=\"405\" y=\"80\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#196f3d\">Tt（高）</text>\n  <text x=\"465\" y=\"80\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#196f3d\">Tt（高）</text>\n  <text x=\"405\" y=\"130\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#922b21\">tt（矮）</text>\n  <text x=\"465\" y=\"130\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#922b21\">tt（矮）</text>\n  <text x=\"435\" y=\"174\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">基因型 Tt : tt = 1 : 1</text>\n  <text x=\"435\" y=\"194\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#196f3d\">表現型 高莖 : 矮莖 = 1 : 1</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "父母兩人都表現顯性性狀（如都是雙眼皮），生出的孩子絕對不可能出現隱性性狀（單眼皮）。",
+          "correction": "錯！只要父母雙方都帶有一個隱性基因（即基因型皆為 $Aa$），就有 $\\frac{1}{4}$ 的機率生出基因型為 $aa$ 的單眼皮子女。"
+        },
+        {
+          "myth": "理論上生下隱性性狀的機率是 $\\frac{1}{4}$，所以一對 $Aa \\times Aa$ 夫妻生了三個顯性小孩後，第四個一定是隱性。",
+          "correction": "錯！每一次受精都是**獨立事件**，前三胎結果不會影響第四胎，第四胎出現隱性性狀的機率依然是 $\\frac{1}{4}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：由子代性狀反推親代基因型與機率",
+          "problem_md": "已知人類美人窩為顯性性狀（以 $A$ 表示），無美人窩為隱性性狀（以 $a$ 表示）。小明的爸爸和媽媽都有美人窩，但小明沒有美人窩。\n(1) 請寫出爸爸、媽媽與小明的基因型。\n(2) 若父母再生第二胎，生出「有美人窩女生」的機率為多少？",
+          "hint_md": "「無中生有」是判斷隱性性狀與親代雜合子（$Aa$）的黃金關鍵；性別機率與性狀機率彼此獨立，需相乘。",
+          "solution_md": "(1) 小明無美人窩（隱性），基因型必為 **$aa$**，這兩個 $a$ 基因分別來自爸爸與媽媽；又父母均有美人窩，故爸爸與媽媽的基因型皆為 **$Aa$**。\n(2) $Aa \\times Aa$ 生出有美人窩（$AA$ 或 $Aa$）的機率為 $\\frac{3}{4}$，生出女生的機率為 $\\frac{1}{2}$。兩事件獨立，同時滿足的機率為：\n$$\\frac{3}{4} \\times \\frac{1}{2} = \\frac{3}{8}$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：人類性別決定、ABO 血型、突變與生物技術",
+      "highlight_box": {
+        "label": "核心重點",
+        "content_md": "- 人類第 $23$ 對為**性染色體**：女性 $XX$（卵只含 $X$），男性 $XY$（精子含 $X$ 或 $Y$ 各半）。\n- **ABO 血型**受 $I^A$、$I^B$、$i$ 三種等位基因控制，$I^A$ 與 $I^B$ 對 $i$ 為顯性，同時擁有 $I^A I^B$ 則表現 **AB 型**。\n- 僅**生殖細胞**突變會遺傳給後代；**複製動物（如桃莉羊）**屬於無性生殖。"
+      },
+      "markdown_content": "1. **人類性別遺傳**：人類 $23$ 對染色體中，前 $22$ 對為體染色體，第 $23$ 對為性染色體。\n   - 女性體細胞：$44 + XX$（卵細胞為 $22 + X$）。\n   - 男性體細胞：$44 + XY$（精子為 $22 + X$ 或 $22 + Y$）。\n   - 子女性別取決於父親提供的精子類型，生男與生女機率各為 $\\frac{1}{2}$。\n2. **人類 ABO 血型**：屬於複等位基因遺傳（但每個人體細胞內仍只成對帶有其中 $2$ 個基因）。\n3. **突變與遺傳疾病**：基因在複製時若受到 X 射線、紫外線、化學物質或自然發生異常改變，稱為**突變**。大多數突變對生物有害，且只有發生在**生殖細胞（精／卵）**的突變才能遺傳給子代。**性聯遺傳**疾病（如紅綠色盲、血友病）基因位於 $X$ 染色體上，因男性只有一條 $X$ 染色體，罹患機率顯著高於女性。\n4. **生物技術**：\n   - **複製動物（桃莉羊）**：將白面母羊的乳腺細胞核植入已去核的黑面母羊卵細胞中，再植入代理孕母子宮發育。桃莉羊性狀與**提供細胞核的白面母羊**完全相同，屬於**無性生殖**。\n   - **基因轉殖**：將特定生物基因（如人類胰島素基因）轉殖入細菌（大腸桿菌）或動植物體內，使其表現新性狀或大量製造藥物。",
+      "tables": [
+        {
+          "caption": "人類 ABO 血型表現型與基因型對照表",
+          "headers": [
+            "表現型（血型）",
+            "可能的基因型",
+            "說明"
+          ],
+          "rows": [
+            [
+              "A 型",
+              "$I^A I^A$ 或 $I^A i$",
+              "$I^A$ 對 $i$ 為顯性"
+            ],
+            [
+              "B 型",
+              "$I^B I^B$ 或 $I^B i$",
+              "$I^B$ 對 $i$ 為顯性"
+            ],
+            [
+              "AB 型",
+              "$I^A I^B$",
+              "$I^A$ 與 $I^B$ 為共顯性（無顯隱之分）"
+            ],
+            [
+              "O 型",
+              "$ii$",
+              "必須兩個皆為隱性基因 $i$ 才表現"
+            ]
+          ]
+        },
+        {
+          "caption": "複製羊「桃莉」的細胞來源與角色分工表",
+          "headers": [
+            "參與羊隻",
+            "提供的構造",
+            "對桃莉羊的影響"
+          ],
+          "rows": [
+            [
+              "甲羊（白面母羊）",
+              "乳腺細胞的**細胞核**",
+              "提供完整遺傳物質 DNA，決定桃莉羊的所有遺傳性狀（白面）"
+            ],
+            [
+              "乙羊（黑面母羊）",
+              "去除細胞核的卵細胞（細胞質）",
+              "提供胚胎初期發育所需的養分與胞器，不影響核基因性狀"
+            ],
+            [
+              "丙羊（黑面母羊）",
+              "子宮（代理孕母）",
+              "提供胚胎發育場所與營養，與桃莉羊無遺傳血緣關係"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-biotech-flow",
+          "kind": "mermaid",
+          "caption": "圖 2-3-3：桃莉羊細胞核移植（無性生殖）與基因轉殖技術流程比較",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 24, 'padding': 6}}}%%\nflowchart TD\n  A[甲羊乳腺細胞核] --> C[融合為重組細胞]\n  B[乙羊去核卵細胞質] --> C\n  C --> D[植入丙羊子宮發育]\n  D --> E[桃莉羊：性狀完全同甲羊]\n  F[人類胰島素基因] --> G[轉殖入大腸桿菌]\n  G --> H[大量合成人類胰島素]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "爸爸是 A 型、媽媽是 B 型，生出的小孩血型只可能是 A、B 或 AB 型，絕不會是 O 型。",
+          "correction": "錯！若爸爸基因型為 $I^A i$、媽媽基因型為 $I^B i$，兩人都可能將 $i$ 基因傳給小孩，因此小孩四種血型（A、B、AB、O）都有可能出現，機率各佔 $\\frac{1}{4}$！"
+        },
+        {
+          "myth": "生不出男孩子是因為媽媽的卵細胞只帶有 $X$ 染色體。",
+          "correction": "錯！所有正常女性的卵細胞本來都只帶有一條 $X$ 染色體；決定胎兒性別為男（$XY$）或女（$XX$）的關鍵在於**父親的精子**帶有 $Y$ 還是 $X$ 染色體。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：ABO 血型與性別複合機率計算",
+          "problem_md": "一對夫妻中，先生血型為 A 型，太太血型為 B 型，他們的第一個孩子是 **O 型女孩**。\n(1) 請推算先生與太太的血型基因型。\n(2) 若他們再生第二胎，生出 **AB 型男孩** 的機率是多少？",
+          "solution_md": "(1) 第一個孩子為 O 型，基因型必為 $ii$，兩個 $i$ 基因分別來自父母雙方；又先生為 A 型、太太為 B 型，故先生基因型為 **$I^A i$**，太太基因型為 **$I^B i$**。\n(2) 繪製棋盤方格，$I^A i \\times I^B i$ 產生四種血型（$I^A I^B$、$I^A i$、$I^B i$、$ii$）機率各佔 $\\frac{1}{4}$，故為 AB 型的機率為 $\\frac{1}{4}$；生出男孩的機率為 $\\frac{1}{2}$。同時為 AB 型男孩的機率為：\n$$\\frac{1}{4} \\times \\frac{1}{2} = \\frac{1}{8}$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "某生物體細胞的染色體數目為 $24$ 條（$12$ 對），請問該生物經過減數分裂產生的正常卵細胞中，染色體數目與形式為何？",
+      "options": [
+        "(A) $24$ 條，成對存在",
+        "(B) $12$ 條，成對存在",
+        "(C) $6$ 條，不成對",
+        "(D) $12$ 條，不成對"
+      ],
+      "answer": "(D)",
+      "explanation_md": "減數分裂會使同源染色體分離，產生的配子染色體數目減半為 12 條，且兩兩不成對（單套 n）。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "人類女性正常未受精的**卵細胞**中，其染色體組成應如何表示？",
+      "options": [
+        "(A) $22 + X$",
+        "(B) $44 + XX$",
+        "(C) $22 + Y$",
+        "(D) $22 + XX$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "人類體細胞有 44 條體染色體與 2 條性染色體（女性為 44 + XX）。經減數分裂形成卵細胞後，染色體減半為 22 條體染色體與 1 條 X 性染色體，即 22 + X。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "關於複製羊「桃莉」的培育過程與結果，下列敘述何者**正確**？",
+      "options": [
+        "(A) 桃莉羊的誕生過程有經過精卵受精，屬於有性生殖",
+        "(B) 桃莉羊的遺傳性狀與提供乳腺細胞核的母羊完全相同",
+        "(C) 桃莉羊的遺傳性狀與提供去核卵細胞的母羊完全相同",
+        "(D) 代理孕母羊的血液會直接決定桃莉羊的毛色與性別"
+      ],
+      "answer": "(B)",
+      "explanation_md": "細胞核內含有主要的遺傳物質 DNA，因此桃莉羊的遺傳性狀與提供「乳腺細胞核」的母羊完全相同；此過程未經配子結合，屬於無性生殖。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "豌豆紫花（$P$）對白花（$p$）為顯性。若將基因型為 $Pp$ 的紫花豌豆與白花豌豆（$pp$）進行雜交，子代中出現白花豌豆的機率為________。（請以最簡分數如 1/2 表示）",
+      "answer": "1/2",
+      "explanation_md": "$Pp$ 可產生 $P$ 與 $p$ 兩種配子各佔 $1/2$，$pp$ 僅產生 $p$ 配子，結合後子代基因型為 $Pp$（紫花）與 $pp$（白花）各佔 $1/2$。",
+      "answer_type": "fill_in",
+      "answer_display": "$\\dfrac{1}{2}$"
+    }
+  ],
+  "extensions": []
+}

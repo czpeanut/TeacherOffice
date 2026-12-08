@@ -1,0 +1,334 @@
+{
+  "id": "sh-10-eng-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "上",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第一冊：五大基本句型、時態與分詞構句",
+    "section_code": "1-1",
+    "section_title": "五大基本句型與時態總整理",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "五大基本句型",
+      "連綴動詞",
+      "授與動詞",
+      "使役與感官動詞",
+      "十二種時態",
+      "108課綱",
+      "學測核心"
+    ],
+    "estimated_minutes": 50
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：英文五大基本句型與動詞分類精析",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "**動詞決定句型**：抓準主要動詞，就能拆解長難句！\n1. **S + Vi**（主詞 + 完全不及物動詞）→ 不接賓語，**無被動語態**\n2. **S + LV + SC**（主詞 + 連綴動詞 + 主詞補語）→ 補語為**名詞或形容詞**（非副詞）\n3. **S + Vt + O**（主詞 + 完全及物動詞 + 受詞）→ 直接接受詞，**不加介系詞**\n4. **S + Vt + IO + DO**（主詞 + 授與動詞 + 間接受詞[人] + 直接受詞[物]）→ 互換須配 `to` / `for` / `of`\n5. **S + Vt + O + OC**（主詞 + 不完全及物動詞 + 受詞 + 受詞補語）→ 判斷 **O 與 OC 的主動/被動關係**"
+      },
+      "markdown_content": "在高中英文閱讀與寫作中，所有長難句都是由「**五大基本句型**」擴充修飾而來。判別句型的關鍵在於認識動詞的性質（是否需要受詞、是否需要補語）。\n\n### 一、不及物與連綴句型（無受詞、無被動）\n1. **句型一：`S + Vi`（完全不及物）**\n   - 語意已完整，後方不接名詞作受詞，只能接**副詞或介系詞片語**作修飾語。\n   - **學測高頻陷阱**：`happen`、`occur`、`take place`（發生）、`appear`、`disappear`、`arrive`、`exist` 皆為不及物動詞，**絕對沒有被動語態**（不可寫成 *was happened*）。\n   - 若要接賓語，必須先加介系詞，如 *listen **to** music*、*agree **with** you*。\n2. **句型二：`S + LV + SC`（連綴動詞句型）**\n   - **連綴動詞（Linking Verbs）** 如同「等號（`=`）」，將主詞與說明主詞狀態或身分的**主詞補語（SC）**連接起來，因此補語必須用**形容詞或名詞**，不可用副詞。\n   - 四大類連綴動詞：\n     - `be` 動詞：`am / is / are / was / were`\n     - 感官類：`look`（看起來）、`sound`（聽起來）、`smell`（聞起來）、`taste`（嚐起來）、`feel`（感覺起來）\n     - 變化類：`become`、`get`、`grow`、`turn`、`go`、`come`（例：*Leaves turn red in fall.*）\n     - 維持與推測類：`keep`、`stay`、`remain`、`seem`、`appear`、`prove`\n   - **注意**：`look / smell / taste / feel` 當「連綴動詞」時後接形容詞且無進行式/被動式；但當「動作動詞」表「看、聞、嚐、摸」時，可接副詞或受詞（例：*She looked **angrily** at the thief.*）。\n\n### 二、及物動詞句型（可形成被動語態）\n3. **句型三：`S + Vt + O`（完全及物）**\n   - 動詞後方直接接受詞，中文翻譯常帶有「把、跟、進入、接近」，導致學生誤加介系詞。以下動詞**本身已包含介系詞語意，後方不可再加介系詞**：\n     - `discuss`（討論，不可加 about）、`marry`（與……結婚，不可加 with）、`enter`（進入，不可加 into）、`approach`（接近，不可加 to）、`mention`（提及，不可加 about）、`resemble`（像，不可加 to/with）、`attend`（參加，不可加 to）。\n4. **句型四：`S + Vt + IO + DO`（授與動詞）**\n   - 表「給某人某物」，常可改寫為 `S + Vt + DO + 介系詞 + IO`：\n     - 配 **`to`**（動作有方向性傳遞給對象）：`give`, `send`, `lend`, `show`, `teach`, `tell`, `offer`, `hand`, `write`\n     - 配 **`for`**（為某人而做/代勞）：`buy`, `make`, `cook`, `get`, `find`, `prepare`, `order`\n     - 配 **`of`**（向某人要求/詢問）：`ask`, `require`\n   - **代名詞語序鐵則**：當直接受詞（DO）為代名詞 `it` 或 `them` 時，**只能放在動詞後**，不可放句尾（例：*Give **it to me**.* ✅ / *Give me it.* ❌）。\n5. **句型五：`S + Vt + O + OC`（不完全及物）**\n   - 受詞補語（OC）用來補充說明「受詞的狀態或動作」，`O` 與 `OC` 之間存在隱含的主謂關係（`O = OC` 或 `O 做 OC`）。\n   - **三大高頻考點**：\n     - **使役動詞**：`make / have / let + O + V原形`（主動）或 `+ p.p.`（被動）；`get + O + to V`（主動）或 `+ p.p.`（被動）。**注意**：`make` 改為被動語態時，原本省略的 `to` 必須還原（`be made to V`）。\n     - **感官動詞**：`see / watch / notice / hear / feel + O + V原形`（強調事實全過程）、`+ V-ing`（強調正在進行）、`+ p.p.`（受詞被……）。\n     - **狀態保持／發現動詞**：`keep / leave / find + O + Adj. / V-ing / p.p.`（例：*We found the window **broken**.* / *Don't keep me **waiting**.*）。",
+      "tables": [
+        {
+          "caption": "英文五大基本句型結構與代表動詞總表",
+          "headers": [
+            "句型",
+            "基本公式",
+            "動詞性質",
+            "補語／受詞限制",
+            "經典例句"
+          ],
+          "rows": [
+            [
+              "第一句型",
+              "S + Vi",
+              "完全不及物",
+              "無受詞、無被動；可接副詞/介系詞片語",
+              "The accident happened last night."
+            ],
+            [
+              "第二句型",
+              "S + LV + SC",
+              "連綴動詞",
+              "SC 須為名詞或形容詞（不可用副詞）",
+              "The proposal sounds practical."
+            ],
+            [
+              "第三句型",
+              "S + Vt + O",
+              "完全及物",
+              "直接接受詞，可轉為被動語態",
+              "We discussed the plan in detail."
+            ],
+            [
+              "第四句型",
+              "S + Vt + IO + DO",
+              "授與動詞",
+              "IO(人) + DO(物) 互換須加 to / for / of",
+              "My aunt bought me a watch. (= bought a watch for me)"
+            ],
+            [
+              "第五句型",
+              "S + Vt + O + OC",
+              "不完全及物",
+              "OC 依 O 主被動選用 Adj. / N / V / to V / V-ing / p.p.",
+              "The news made everyone excited."
+            ]
+          ]
+        },
+        {
+          "caption": "高中高頻及物／不及物易混淆動詞與授與動詞介系詞對照",
+          "headers": [
+            "分類項目",
+            "常見高頻動詞",
+            "正誤辨析重點"
+          ],
+          "rows": [
+            [
+              "純不及物（不可被動）",
+              "happen, occur, take place, appear, disappear, remain, belong to",
+              "❌ The earthquake was happened. → ✅ The earthquake happened."
+            ],
+            [
+              "純及物（不可多加介系詞）",
+              "discuss, marry, enter, approach, mention, resemble, attend, reach",
+              "❌ discuss about the issue → ✅ discuss the issue"
+            ],
+            [
+              "授與動詞 + to",
+              "give, send, lend, show, teach, tell, offer, hand, pass",
+              "He lent a bike to me. / 代名詞：He lent it to me."
+            ],
+            [
+              "授與動詞 + for",
+              "buy, make, cook, get, find, prepare, choose, save",
+              "She made a cake for her son."
+            ],
+            [
+              "使役／感官受詞補語",
+              "make/have/let (+ V), get (+ to V), see/hear (+ V/V-ing/p.p.)",
+              "I heard my name called.（名字「被叫」用 p.p.）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-five-patterns-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-1-1：三步驟快速判定英文五大基本句型流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  V[找出主要動詞] --> Q1{動詞後是否需要名詞作受詞?}\n  Q1 -->|否| Q2{是否需要形容詞/名詞補充說明主詞?}\n  Q2 -->|否: 語意已完整| P1[第一句型: S + Vi]\n  Q2 -->|是: 連綴動詞| P2[第二句型:<br/> S + LV + SC]\n  Q1 -->|是| Q3{後方有幾個概念成分?}\n  Q3 -->|單一受詞 O| P3[第三句型:<br/> S + Vt + O]\n  Q3 -->|雙名詞且人≠物| P4[第四句型:<br/> S + Vt + IO + DO]\n  Q3 -->|O 後有詞補充說明 O| P5[第五句型:<br/> S + Vt + O + OC]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "受中文「討論關於……」「與……結婚」「看起來很開心地」影響，寫出 *discuss about the problem*、*marry with him* 或 *She looks happily.*。",
+          "correction": "錯！`discuss` 與 `marry` 都是**完全及物動詞**，直接接受詞即可（`discuss the problem`、`marry him`）；`look` 表「看起來」時為**連綴動詞**，後接形容詞作主詞補語（`She looks happy.`）。"
+        },
+        {
+          "myth": "看到「被發生」或「使役動詞被動」，寫出 *The fire was happened yesterday.* 或 *He was made wash the dishes.*。",
+          "correction": "錯！`happen` 為不及物動詞，絕無被動（應寫 *The fire happened yesterday.*）；而主動使役動詞 `make sb. V` 改為被動時，**原本省略的 `to` 必須還原**：*He was made **to wash** the dishes.*"
+        },
+        {
+          "myth": "第四句型直接受詞為代名詞時，仍按照中文語序寫成 *Please give me it.*。",
+          "correction": "錯！當直接受詞為人稱代名詞 `it` 或 `them` 時，不可置於句尾，必須用介系詞改寫為：*Please give **it to me**.*"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：連綴動詞與及物／不及物動詞高頻陷阱",
+          "problem_md": "選出文法完全正確的選項：\nAt the meeting, the manager ______ the budget issue, and his tone sounded ______.\n(A) discussed about; seriously  (B) discussed; serious  (C) discussed about; serious  (D) discussed; seriously",
+          "hint_md": "先判斷 `discuss` 是否為及物動詞；再判斷 `sound`（聽起來）是否為連綴動詞。",
+          "solution_md": "答案：**`(B)`**\n- 解析：\n  1. `discuss` 為**完全及物動詞**，直接接受詞 `the budget issue`，不可加 `about`。\n  2. `sound`（聽起來）為**連綴動詞**，後方須接形容詞 `serious` 作主詞補語（形容 `his tone`），不可用副詞 `seriously`。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：第五句型使役與感官動詞的主被動補語判斷",
+          "problem_md": "填入適當的動詞形式：\n1. Because his car broke down, Leo had it ______ (repair) at the garage.\n2. When I walked past the classroom, I heard someone ______ (play) the piano inside.",
+          "hint_md": "判斷「受詞」與「補語動詞」之間是主動還是被動關係。",
+          "solution_md": "1. **repaired**：受詞 `it`（車子）與 `repair`（修理）為**被動關係**（車子「被」修理），故使役動詞 `have` 後接過去分詞 `repaired`。\n2. **playing**：受詞 `someone` 主動彈鋼琴，且題意強調走過教室時「正在」聽到，感官動詞 `heard` 後接現在分詞 `playing`（若強調聽到完整一首過程可用原形 `play`，此處進行感更自然）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：英文十二種時態架構與學測高頻時態辨析",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "**12 種時態 = 3 種時間（現在／過去／未來） × 4 種狀態（簡單／進行／完成／完成進行）**\n1. **過去完成式（had + p.p.）**＝「**過去的過去**」，必須有另一個過去事件作為時間基準點。\n2. **未來完成式（will have + p.p.）**＝「**截至未來某時點將已完成**」，常配 `by + 未來時間`。\n3. **時間／條件副詞子句鐵則**：主句為未來式時，由 `when / before / after / until / as soon as / if / unless` 引導的**副詞子句用現在簡單式代替未來式**！"
+      },
+      "markdown_content": "國中學過現在簡單、過去簡單、未來、進行與現在完成式；進入高中後，學測與段考常考的是**跨時間軸的先後對照（完成式體系）**以及**副詞子句與名詞子句的時態區分**。\n\n### 一、完成式家族的三條基準線\n1. **現在完成式（`have/has + p.p.`）**：以「**現在**」為基準，表示過去發生並持續到現在的狀態、經驗或剛完成的結果。**不可**與明確過去時間副詞（`yesterday`, `in 2020`, `two days ago`）連用。\n2. **過去完成式（`had + p.p.`）**：以「**過去某事件**」為基準，表示比該過去事件**更早發生**的動作（俗稱「過去的過去」）。\n   - 例：*By the time I arrived at the station, the train **had** already **left**.*（我到車站時，火車早就開走了。）\n   - **注意**：若句中已有 `before` 或 `after` 明確指出先後順序，現代英文兩邊皆可用過去簡單式，但考試填空若強調先發生且未用 `before/after` 區分（如 `when` / `by the time`），選 `had + p.p.`。\n3. **未來完成式（`will have + p.p.`）**：以「**未來某時間點**」為基準，表示到那時為止動作已經完成或狀態已持續多久。\n   - 關鍵時間詞：`by + 未來時間`（`by next month`、`by the end of this year`、`by the time + 現在式子句`）。\n   - 例：*By next June, she **will have studied** at this high school for three years.*\n4. **現在完成進行式（`have/has been + V-ing`）**：強調從過去某時開始，**一直持續到現在且此刻仍在進行中**（帶出「未完待續」或「剛停下來仍看得出痕跡」）。\n   - 例：*It **has been raining** heavily all morning.*\n\n### 二、時態替代與狀態動詞禁忌\n- **副詞子句「以現在代未來」 vs. 名詞子句「依真實時間」**：\n  - 時間／條件**副詞子句**：*I will call you **when** she **arrives** tomorrow.*（不能寫 *will arrive*）\n  - **名詞子句**（作動詞受詞，常出現於 `know / ask / wonder / tell + if / when...`）：**必須用未來式**！\n    - 例：*I don't know **when** she **will arrive** tomorrow.*（`when` 引導受詞子句，譯為「何時」，須用 `will arrive`。）\n    - 例：*Ask him **if** he **will join** us tonight.*（`if` 譯為「是否」，為名詞子句，須用 `will join`。）\n- **不可用進行式的「狀態動詞（Stative Verbs）」**：\n  - 認知／情感：`know`, `understand`, `remember`, `believe`, `love`, `hate`, `want`\n  - 所屬／存在：`own`, `possess`, `belong to`, `contain`, `consist of`, `seem`, `appear`\n  - 例：*This dictionary **belongs** to me.*（不可寫 *is belonging*）。",
+      "tables": [
+        {
+          "caption": "英文十二種時態全覽與公式矩陣表",
+          "headers": [
+            "動作狀態 \\ 時間軸",
+            "現在 (Present)",
+            "過去 (Past)",
+            "未來 (Future)"
+          ],
+          "rows": [
+            [
+              "簡單式 (Simple)",
+              "V / V-s（事實、習慣、真理）",
+              "V-ed（過去明確時間發生的事）",
+              "will + V / be going to + V"
+            ],
+            [
+              "進行式 (Continuous)",
+              "am/is/are + V-ing",
+              "was/were + V-ing（過去某刻正發生）",
+              "will be + V-ing（未來某刻將正進行）"
+            ],
+            [
+              "完成式 (Perfect)",
+              "have/has + p.p.（從過去至今/經驗）",
+              "had + p.p.（過去的過去）",
+              "will have + p.p.（截至未來某時已完成）"
+            ],
+            [
+              "完成進行式 (Perfect Continuous)",
+              "have/has been + V-ing（持續至今未停）",
+              "had been + V-ing（持續到過去某點）",
+              "will have been + V-ing（持續到未來某時）"
+            ]
+          ]
+        },
+        {
+          "caption": "學測高頻時間標記詞與對應時態速查表",
+          "headers": [
+            "時間標記／句型線索",
+            "對應核心時態",
+            "經典例句"
+          ],
+          "rows": [
+            [
+              "yesterday / last night / in 2019 / ... ago",
+              "過去簡單式 (V-ed)",
+              "She graduated from junior high in 2023."
+            ],
+            [
+              "since + 過去點 / for + 一段時間 / so far / lately",
+              "現在完成式 (have/has + p.p.)",
+              "We have known each other for five years."
+            ],
+            [
+              "by the time + 過去式 / before + 過去動作",
+              "過去完成式 (had + p.p.)",
+              "When I got home, Mom had already cooked dinner."
+            ],
+            [
+              "by + 未來時間 / by the time + 現在式",
+              "未來完成式 (will have + p.p.)",
+              "By 2030, the company will have built ten factories."
+            ],
+            [
+              "when / if / unless + 副詞子句（表未來）",
+              "現在簡單式代替未來式",
+              "We won't leave until the rain stops."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-twelve-tenses-timeline",
+          "kind": "svg",
+          "caption": "圖 1-1-2：三大完成式（過去完成、現在完成、未來完成）時間軸基準對照圖",
+          "alt_text": "時間軸顯示過去完成式在過去基準點之前，現在完成式跨足過去到現在，未來完成式跨至未來基準點",
+          "code": "<svg viewBox=\"0 0 680 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arrow-t\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <!-- Main Timeline -->\n  <line x1=\"30\" y1=\"130\" x2=\"645\" y2=\"130\" stroke=\"#334155\" stroke-width=\"2.5\" marker-end=\"url(#arrow-t)\"/>\n  <!-- Key Time Points -->\n  <circle cx=\"100\" cy=\"130\" r=\"5\" fill=\"#9a3412\"/>\n  <circle cx=\"220\" cy=\"130\" r=\"6\" fill=\"#ea580c\"/>\n  <circle cx=\"380\" cy=\"130\" r=\"7\" fill=\"#1d4ed8\"/>\n  <circle cx=\"560\" cy=\"130\" r=\"6\" fill=\"#7e22ce\"/>\n  <!-- Point Labels Below -->\n  <text x=\"100\" y=\"156\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#9a3412\">更早的過去</text>\n  <text x=\"220\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ea580c\">過去某點 (Past)</text>\n  <text x=\"220\" y=\"174\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">V-ed 基準點</text>\n  <text x=\"380\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">現在 (Now)</text>\n  <text x=\"560\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#7e22ce\">未來某點 (Future)</text>\n  <text x=\"560\" y=\"174\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">by + 未來時間</text>\n  <!-- Past Perfect Span -->\n  <rect x=\"100\" y=\"88\" width=\"120\" height=\"8\" rx=\"4\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1.5\"/>\n  <line x1=\"100\" y1=\"96\" x2=\"100\" y2=\"124\" stroke=\"#c2410c\" stroke-width=\"1.4\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"220\" y1=\"96\" x2=\"220\" y2=\"123\" stroke=\"#c2410c\" stroke-width=\"1.4\" stroke-dasharray=\"3,3\"/>\n  <text x=\"160\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#c2410c\">過去完成式</text>\n  <text x=\"160\" y=\"68\" text-anchor=\"middle\" font-size=\"11\" fill=\"#9a3412\">had + p.p.</text>\n  <line x1=\"160\" y1=\"74\" x2=\"160\" y2=\"87\" stroke=\"#c2410c\" stroke-width=\"1.4\"/>\n  <!-- Present Perfect Span -->\n  <rect x=\"228\" y=\"104\" width=\"152\" height=\"8\" rx=\"4\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n  <line x1=\"380\" y1=\"112\" x2=\"380\" y2=\"122\" stroke=\"#1d4ed8\" stroke-width=\"1.4\" stroke-dasharray=\"3,3\"/>\n  <text x=\"304\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">現在完成式</text>\n  <text x=\"304\" y=\"68\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e40af\">have/has + p.p.</text>\n  <line x1=\"304\" y1=\"74\" x2=\"304\" y2=\"103\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n  <!-- Future Perfect Span -->\n  <rect x=\"388\" y=\"88\" width=\"172\" height=\"8\" rx=\"4\" fill=\"#e9d5ff\" stroke=\"#7e22ce\" stroke-width=\"1.5\"/>\n  <line x1=\"560\" y1=\"96\" x2=\"560\" y2=\"123\" stroke=\"#7e22ce\" stroke-width=\"1.4\" stroke-dasharray=\"3,3\"/>\n  <text x=\"474\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#7e22ce\">未來完成式</text>\n  <text x=\"474\" y=\"68\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b21a8\">will have + p.p.</text>\n  <line x1=\"474\" y1=\"74\" x2=\"474\" y2=\"87\" stroke=\"#7e22ce\" stroke-width=\"1.4\"/>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要看到 `if` 或 `when` 引導的子句，未來時間一律不能用 `will`。",
+          "correction": "錯！只有當 `if`（如果）與 `when`（當……時）引導「**時間或條件副詞子句**」時，才用現在式代未來式。若它們放在 `know / ask / wonder` 後方引導「**名詞子句**」（譯為「是否」或「何時」），表示未來仍須使用 `will`！例如：*I don't know **when** he **will come** back.*"
+        },
+        {
+          "myth": "在沒有「過去時間基準點」的單句中，隨意使用過去完成式 `had + p.p.` 來代表「很久以前的事」。",
+          "correction": "錯！`had + p.p.` 必須依附於另一個「過去基準點」（「過去的過去」）。若單純描述過去發生的事實（即使很久以前），應使用過去簡單式 `V-ed`。例：*Columbus discovered America in 1492.*（不用 `had discovered`）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：過去完成式與未來完成式的基準時間判別",
+          "problem_md": "填入適當的動詞時態：\n1. By the time the firefighters arrived, the fire ______ (destroy) half of the warehouse.\n2. By the end of this semester, we ______ (learn) more than 1,500 new words.",
+          "hint_md": "第 1 題基準點 `arrived` 是過去式；第 2 題基準點 `the end of this semester` 尚未到來（未來時間）。",
+          "solution_md": "1. **had destroyed**：`arrived` 為過去時間點，「大火燒毀倉庫」發生在消防員抵達之前，屬「過去的過去」，故用過去完成式 `had destroyed`。\n2. **will have learned**：`By the end of this semester` 為未來時間期限，表示屆時將已完成累積，故用未來完成式 `will have learned`。"
+        },
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：when / if 名詞子句與副詞子句的時態陷阱",
+          "problem_md": "單選題：*Nobody knows when the typhoon ______ Taiwan, but we will cancel the trip if it ______ tomorrow.*\n(A) hits; comes  (B) will hit; will come  (C) hits; will come  (D) will hit; comes",
+          "hint_md": "判斷兩個子句分別是 `knows` 的受詞（名詞子句）還是表達條件的副詞子句。",
+          "solution_md": "答案：**`(D)`**\n- 解析：\n  1. 第一格 `when the typhoon ... Taiwan` 作及物動詞 `knows` 的受詞，為**名詞子句**（譯為「颱風何時會襲擊臺灣」），須依真實未來時間用 `will hit`。\n  2. 第二格 `if it ... tomorrow` 為**條件副詞子句**（譯為「如果明天它來的話」），主句為未來式 `will cancel`，故條件子句須以現在簡單式 `comes` 代替未來式。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "The newly invented medicine ______ very effective, so many patients look forward to trying it.",
+      "options": [
+        "(A) proves",
+        "(B) is proved",
+        "(C) is proving",
+        "(D) proves to"
+      ],
+      "answer": "(A)",
+      "explanation_md": "`prove` 當「證明是、結果顯示為……」時為**連綴動詞**（第二句型 `S + LV + SC`），後面直接接形容詞 `very effective`，且連綴動詞無被動語態與進行式，故選 (A) `proves`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "The noisy construction outside kept the residents ______ all night, which made everyone very ______.",
+      "options": [
+        "(A) awake; angrily",
+        "(B) awake; angry",
+        "(C) awaking; angry",
+        "(D) awaken; angrily"
+      ],
+      "answer": "(B)",
+      "explanation_md": "本題測驗第五句型 `S + Vt + O + OC`：`keep + O + Adj.`（`awake` 為形容詞「清醒的」）；`make + O + Adj.`（`angry` 為形容詞「生氣的」）。受詞補語須使用形容詞說明受詞狀態，不可誤選副詞 `angrily`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "Before Sarah moved to Taipei last year, she ______ in Tainan for nearly ten years.",
+      "options": [
+        "(A) lives",
+        "(B) has lived",
+        "(C) had lived",
+        "(D) will have lived"
+      ],
+      "answer": "(C)",
+      "explanation_md": "題幹基準點為去年發生的過去事件 `moved to Taipei last year`，「住在臺南將近十年」發生在搬去臺北之前並持續到搬家那一刻，屬於「過去的過去」持續動作，因此使用過去完成式 `had lived`。不可選現在完成式 `has lived`，因為居住狀態已於去年搬家時結束。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "依句意與主動／被動關係改寫句子：\n*The strict coach made the players run five kilometers every morning.*\n→ The players ______ ______ ______ ______ five kilometers every morning by the strict coach.",
+      "answer": "were made to run",
+      "explanation_md": "原句為過去式主動使役句型 `made + O + V原形`。改寫為被動語態時，主詞為複數 `The players`，be 動詞用 `were`；且主動使役動詞 `make` 變被動時，**原本省略的不定詞符號 `to` 必須還原**，故填入 `were made to run`。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

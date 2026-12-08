@@ -1,0 +1,289 @@
+{
+  "id": "jh-7-math-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "1",
+    "unit_title": "第一冊 Ch1：數與數線",
+    "section_code": "1-1",
+    "section_title": "正數與負數（負數意義、數線與絕對值）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 2,
+    "tags": [
+      "正數",
+      "負數",
+      "數線",
+      "相反數",
+      "絕對值",
+      "108課綱"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：正數、負數的意義與性質符號",
+      "highlight_box": {
+        "label": "核心定義",
+        "content_md": "比 $0$ 大的數稱為**正數**（記為 $+$，正號常可省略）；比 $0$ 小的數稱為**負數**（記為 $-$，負號不可省略）。\n**$0$ 既不是正數，也不是負數**，而是正負數的分界基準。"
+      },
+      "markdown_content": "在日常生活中，許多量具有**相反的意義**（例如賺錢與賠錢、向東走與向西走、零上與零下溫度）。為了清楚區分這兩種方向或狀態，我們先選定一個**基準點**（通常定為 $0$），並規定其中一種意義為「正」，另一種相反意義為「負」。\n\n- **性質符號 vs 運算符號**：寫在正負數前面的「$+$、$-$」若用來表示數的性質（正或負），稱為**性質符號**（讀作「正、負」）；若用來表示加減運算，稱為**運算符號**（讀作「加、減」）。\n- **同號數與異號數**：同為正數或同為負數的兩個數稱為**同號數**（例如 $5$ 與 $3.2$、$-4$ 與 $-\\frac{1}{2}$）；一正一負的兩個數稱為**異號數**。",
+      "tables": [
+        {
+          "caption": "生活中常見的「相對意義量」正負表示對照表",
+          "headers": [
+            "生活情境",
+            "基準（記為 $0$）",
+            "正向（記為 $+$）",
+            "負向（記為 $-$）"
+          ],
+          "rows": [
+            [
+              "溫度計（攝氏）",
+              "$0^\\circ\\text{C}$（冰點）",
+              "零上 $25^\\circ\\text{C}$ 記為 $+25^\\circ\\text{C}$",
+              "零下 $8^\\circ\\text{C}$ 記為 $-8^\\circ\\text{C}$"
+            ],
+            [
+              "海拔高度",
+              "海平面（$0$ 公尺）",
+              "高於海平面 $3952$ 公尺記為 $+3952$",
+              "低於海平面 $400$ 公尺記為 $-400$"
+            ],
+            [
+              "收支記帳",
+              "收支平衡",
+              "收入 $500$ 元記為 $+500$",
+              "支出 $320$ 元記為 $-320$"
+            ],
+            [
+              "基準分數比較",
+              "全班平均 $75$ 分",
+              "考 $82$ 分記為 $+7$",
+              "考 $69$ 分記為 $-6$"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「$0$ 是最小的正數」或「帶負號的數 $-a$ 一定是負數」。",
+          "correction": "錯！$0$ **既不是正數也不是負數**。此外，$-a$ 代表「$a$ 的相反數」：若 $a = -5$，則 $-a = -(-5) = 5$，反而是正數！"
+        },
+        {
+          "myth": "段考以 $70$ 分為基準，小華考 $65$ 分記為 $-5$，小明記為 $+8$，則小明比小華多 $8$ 分。",
+          "correction": "錯！$+8$ 表示小明考 $70 + 8 = 78$ 分，$-5$ 表示小華考 $70 - 5 = 65$ 分，兩人相差 $78 - 65 = 13$ 分，而非 $8$ 分。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：以基準量表示正負數",
+          "problem_md": "某次數學小考以 $80$ 分為基準，高於基準的記為正，低於基準的記為負。已知甲生得 $92$ 分，乙生記為 $-7$ 分，丙生得 $80$ 分。請分別寫出甲生的記法、乙生的實際分數，以及丙生的記法。",
+          "hint_md": "實際分數 $=$ 基準分數 $+$ 記法數值。",
+          "solution_md": "1. 甲生：$92 - 80 = +12$，記為 **$+12$**（或 $12$）。\n2. 乙生：$80 + (-7) = 73$，實際分數為 **$73$ 分**。\n3. 丙生：$80 - 80 = 0$，記為 **$0$**。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：相對方向的行程紀錄",
+          "problem_md": "小宇從教室出發，規定向東走記為正，向西走記為負。若他先向東走 $15$ 公尺，記為 $+15$ 公尺，接著他走到記為 $-22$ 公尺的位置（相對於教室），請問他的最終位置在教室的哪一方、距離幾公尺？",
+          "solution_md": "因為向東為正，所以「$-22$ 公尺」表示在**向西**方向，距離教室 **$22$ 公尺**處。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：數線三要素與數的大小比較",
+      "highlight_box": {
+        "label": "核心觀念",
+        "content_md": "構成一條數線必須具備**三要素**：**原點**（基準點 $0$）、**正向**（通常向右並畫箭頭）、**單位長**（固定等距刻度）。\n**比大小原則**：在水平數線上，**越右邊的數越大，越左邊的數越小**。"
+      },
+      "markdown_content": "數線是將「數」與「幾何位置」結合的重要工具。每一個正數、負數與 $0$，在數線上都有**唯一**的一個點與它對應。\n\n### 如何畫出標準數線？\n1. 畫一條水平直線，在右端畫上箭頭表示**正向**。\n2. 在直線上任取一點標示為原點 $O$（對應數為 $0$）。\n3. 取適當固定長度作為**單位長**（$1$ 單位），向右依序標出 $1, 2, 3, \\dots$，向左依序標出 $-1, -2, -3, \\dots$。\n\n### 負數比大小的關鍵直覺\n- 正數永遠大於 $0$，負數永遠小於 $0$（正數 $> 0 >$ 負數）。\n- 兩個負數比較大小時，數字部分越大的負數反而**越左邊、越小**。例如：$3 > 2$，但 $-3 < -2$。",
+      "tables": [
+        {
+          "caption": "數線上的數分類與大小比較規律",
+          "headers": [
+            "數的種類",
+            "在原點 $O$ 的哪一側",
+            "大小比較原則",
+            "範例"
+          ],
+          "rows": [
+            [
+              "正數（$> 0$）",
+              "原點右側",
+              "數字越大，數值越大",
+              "$2.5 > 1.8$"
+            ],
+            [
+              "零（$= 0$）",
+              "恰好在原點 $O$",
+              "介於正數與負數之間",
+              "$-1 < 0 < 1$"
+            ],
+            [
+              "負數（$< 0$）",
+              "原點左側",
+              "去掉負號後數字越大，原數反而越小",
+              "$-5 < -2 < -0.3$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-number-line-elements",
+          "kind": "svg",
+          "caption": "圖 1-1-1：數線三要素（原點、正向、單位長）與小數點位標示",
+          "alt_text": "一條水平數線標示原點 O、向右箭頭正向、0到1之間的單位長，以及點 A(-2.5) 與點 B(1.5)",
+          "code": "<svg viewBox=\"0 0 540 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arrow-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1f2937\"/>\n    </marker>\n  </defs>\n  <!-- Main axis -->\n  <line x1=\"35\" y1=\"95\" x2=\"505\" y2=\"95\" stroke=\"#1f2937\" stroke-width=\"2.5\" marker-end=\"url(#arrow-r)\"/>\n  <text x=\"512\" y=\"100\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">正向</text>\n  <!-- Unit length bracket between 0 and 1 -->\n  <path d=\"M 270 79 L 270 69 L 330 69 L 330 79\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.8\"/>\n  <text x=\"300.0\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">單位長 = 1</text>\n  <!-- Ticks -->\n  <line x1=\"90\" y1=\"88\" x2=\"90\" y2=\"102\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"90\" y=\"121\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">-3</text><line x1=\"150\" y1=\"88\" x2=\"150\" y2=\"102\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"150\" y=\"121\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">-2</text><line x1=\"210\" y1=\"88\" x2=\"210\" y2=\"102\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"210\" y=\"121\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">-1</text><line x1=\"270\" y1=\"88\" x2=\"270\" y2=\"102\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"270\" y=\"123\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">0 (原點 O)</text><line x1=\"330\" y1=\"88\" x2=\"330\" y2=\"102\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"330\" y=\"121\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">1</text><line x1=\"390\" y1=\"88\" x2=\"390\" y2=\"102\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"390\" y=\"121\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">2</text><line x1=\"450\" y1=\"88\" x2=\"450\" y2=\"102\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"450\" y=\"121\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">3</text>\n  <!-- Sample points -->\n  <circle cx=\"120.0\" cy=\"95\" r=\"5\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"1.5\"/>\n  <text x=\"120.0\" y=\"79\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">A(-2.5)</text>\n  <circle cx=\"360.0\" cy=\"95\" r=\"5\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1.5\"/>\n  <text x=\"360.0\" y=\"79\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">B(1.5)</text>\n  <text x=\"270\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4b5563\">數線上越往右邊的數越大，越往左邊的數越小：-2.5 &lt; 0 &lt; 1.5</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "在數線上標示 $-1\\frac{1}{3}$ 時，點在 $0$ 和 $-1$ 之間。",
+          "correction": "錯！$-1\\frac{1}{3} = -1 - \\frac{1}{3}$，代表從原點向左走 $1$ 單位再向左走 $\\frac{1}{3}$ 單位，因此點在 **$-1$ 與 $-2$ 之間**（靠近 $-1$）。"
+        },
+        {
+          "myth": "比較 $-\\frac{3}{4}$ 與 $-\\frac{2}{3}$ 時，因為 $3 > 2$，所以 $-\\frac{3}{4} > -\\frac{2}{3}$。",
+          "correction": "錯！先通分比較正數部分：$\\frac{3}{4} = \\frac{9}{12} > \\frac{8}{12} = \\frac{2}{3}$；加上負號後方向相反，故 **$-\\frac{3}{4} < -\\frac{2}{3}$**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：多個正負數的大小排列",
+          "problem_md": "請將下列五個數由小到大排列：$-3.2$、$0$、$-\\frac{7}{2}$、$1.5$、$-3$。",
+          "hint_md": "先把分數化成小數：$-\\frac{7}{2} = -3.5$，再依負數、$0$、正數排列。",
+          "solution_md": "1. 將各數化為小數比較：$-\\frac{7}{2} = -3.5$。\n2. 比較負數部分：因為 $3.5 > 3.2 > 3$，所以 $-3.5 < -3.2 < -3$。\n3. 納入 $0$ 與正數 $1.5$，由小到大排列為：\n$$-\\frac{7}{2} < -3.2 < -3 < 0 < 1.5$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：相反數與絕對值",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "1. **相反數**：在數線上位於原點兩側、與原點距離相等的兩數互為相反數。$a$ 的相反數為 $-a$，且 $a + (-a) = 0$（$0$ 的相反數仍是 $0$）。\n2. **絕對值**：數線上表示數 $a$ 的點與原點 $O$ 的**距離**，記作 $|a|$。\n   - 距離必不為負，因此 **$|a| \\ge 0$**。\n   - 互為相反數的兩數絕對值相等：$|a| = |-a|$。"
+      },
+      "markdown_content": "### 1. 相反數的幾何意義\n在數線上，$-3$ 在原點左方 $3$ 單位，$+3$ 在原點右方 $3$ 單位，兩者對稱於原點 $O$，因此 $-3$ 與 $3$ 互為相反數。一般而言，在一個數前面加上負號，就是取它的相反數，例如 $-(-4) = 4$。\n\n### 2. 絕對值的三大性質\n- **非負性**：任何數的絕對值都大於或等於 $0$，即 $|a| \\ge 0$。若 $|a| + |b| = 0$，必有 $a = 0$ 且 $b = 0$。\n- **絕對值與比大小**：兩負數中，絕對值越大的數，離原點越遠（越左邊），數值反而**越小**。\n- **絕對值方程式**：若 $|x| = k$（其中 $k > 0$），代表在數線上距離原點 $k$ 單位的點，左右各有一個，故 $x = k$ 或 $x = -k$（記為 $x = \\pm k$）。",
+      "tables": [
+        {
+          "caption": "相反數與絕對值的異同比較",
+          "headers": [
+            "比較項目",
+            "相反數",
+            "絕對值 $|a|$"
+          ],
+          "rows": [
+            [
+              "幾何意義",
+              "在數線上與原點等距且分居左右兩側的點",
+              "數線上該點到原點 $O$ 的距離"
+            ],
+            [
+              "正負號",
+              "正數的相反數為負；負數的相反數為正",
+              "永遠 $\\ge 0$（不可能是負數）"
+            ],
+            [
+              "$0$ 的情況",
+              "$0$ 的相反數是 $0$",
+              "$|0| = 0$"
+            ],
+            [
+              "範例（以 $-5$ 為例）",
+              "$-5$ 的相反數是 $5$",
+              "$|-5| = 5$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-abs-opposite",
+          "kind": "svg",
+          "caption": "圖 1-1-2：相反數（-3 與 3）對稱於原點，且絕對值皆等於距離 3",
+          "alt_text": "數線上標示 -3 與 3 互為相反數，各有弧線連回原點 O 標示 |-3|=3 與 |3|=3",
+          "code": "<svg viewBox=\"0 0 520 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#374151\"/>\n    </marker>\n  </defs>\n  <line x1=\"25\" y1=\"105\" x2=\"495\" y2=\"105\" stroke=\"#374151\" stroke-width=\"2.2\" marker-end=\"url(#arr-b)\"/>\n  <line x1=\"52\" y1=\"99\" x2=\"52\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"52\" y=\"129\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">-4</text><line x1=\"104\" y1=\"99\" x2=\"104\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"104\" y=\"129\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">-3</text><line x1=\"156\" y1=\"99\" x2=\"156\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"156\" y=\"129\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">-2</text><line x1=\"208\" y1=\"99\" x2=\"208\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"208\" y=\"129\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">-1</text><line x1=\"260\" y1=\"99\" x2=\"260\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"260\" y=\"129\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">0</text><line x1=\"312\" y1=\"99\" x2=\"312\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"312\" y=\"129\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">1</text><line x1=\"364\" y1=\"99\" x2=\"364\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"364\" y=\"129\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">2</text><line x1=\"416\" y1=\"99\" x2=\"416\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"416\" y=\"129\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">3</text><line x1=\"468\" y1=\"99\" x2=\"468\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"468\" y=\"129\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">4</text>\n  <!-- Opposite points -3 and +3 -->\n  <circle cx=\"104\" cy=\"105\" r=\"5.5\" fill=\"#dc2626\"/>\n  <circle cx=\"416\" cy=\"105\" r=\"5.5\" fill=\"#2563eb\"/>\n  <circle cx=\"260\" cy=\"105\" r=\"4.5\" fill=\"#111827\"/>\n  <!-- Distance arcs -->\n  <path d=\"M 104 93 Q 182.0 50 260 93\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n  <text x=\"182.0\" y=\"60\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">|-3| = 3 (距離 3 單位)</text>\n  <path d=\"M 260 93 Q 338.0 50 416 93\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n  <text x=\"338.0\" y=\"60\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">|3| = 3 (距離 3 單位)</text>\n  <text x=\"260\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4b5563\">-3 與 3 互為相反數，到原點 O 的距離相等，絕對值皆為 3</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「絕對值等於 $6$ 的數只有 $6$。」",
+          "correction": "錯！數線上到原點距離為 $6$ 的點有左右兩個：右邊是 $6$，左邊是 $-6$，所以 $|x|=6$ 的解為 $6$ 或 $-6$。"
+        },
+        {
+          "myth": "「絕對值小於 $3$ 的整數只有 $1, 2$（或 $0, 1, 2$）。」",
+          "correction": "錯！負整數 $-1, -2$ 的絕對值也小於 $3$！因此絕對值小於 $3$ 的整數共有 $-2, -1, 0, 1, 2$，共 **$5$ 個**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：絕對值計算與解整數個數",
+          "problem_md": "(1) 計算 $|-8| + |5| - |-3|$ 的值。\n(2) 滿足 $|a| < 4.5$ 的整數 $a$ 共有多少個？",
+          "hint_md": "先求出每個絕對值再加減；第 (2) 題列出所有距離原點小於 $4.5$ 的正負整數與 $0$。",
+          "solution_md": "(1) 原式 $= 8 + 5 - 3 = 10$。\n(2) 因為 $|a| < 4.5$，代表 $a$ 到原點距離小於 $4.5$：\n- 正整數有 $1, 2, 3, 4$（$4$ 個）\n- 負整數有 $-1, -2, -3, -4$（$4$ 個）\n- 加上 $0$（$1$ 個）\n總計 $4 + 4 + 1 = 9$ 個整數。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "關於正數、負數與 $0$ 的敘述，下列何者**正確**？",
+      "options": [
+        "(A) $0$ 是最小的正數",
+        "(B) 所有的負數都小於 $0$",
+        "(C) 一個數的絕對值可能是負數",
+        "(D) $-5$ 的相反數是 $-5$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "$0$ 既非正數也非負數；負數皆小於 $0$；絕對值代表距離，必 $\\ge 0$；$-5$ 的相反數為 $5$。故選 (B)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "請比較大小：$-3\\frac{1}{4}$ ____ $-3.2$（請填入 `>`、`=` 或 `<`）。",
+      "answer": "<",
+      "explanation_md": "$-3\\frac{1}{4} = -3.25$。因為 $3.25 > 3.2$，加上負號後方向相反，所以 $-3.25 < -3.2$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "在數線上，若甲數的絕對值大於乙數的絕對值，且甲數 $< 0$、乙數 $< 0$，則下列敘述何者正確？",
+      "options": [
+        "(A) 甲數 $>$ 乙數",
+        "(B) 甲數與乙數互為相反數",
+        "(C) 甲數 $<$ 乙數",
+        "(D) 無法比較大小"
+      ],
+      "answer": "(C)",
+      "explanation_md": "兩數皆為負數時，絕對值越大表示離原點越遠（在數線越左邊），因此數值越小。故甲數 $<$ 乙數，選 (C)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "已知 $|甲 - 3| + |乙 + 5| = 0$，求甲 $+$ 乙的相反數為何？",
+      "answer": "2",
+      "explanation_md": "因為絕對值必 $\\ge 0$，兩非負數相加為 $0$ 時，各自必為 $0$：$\\text{甲} - 3 = 0 \\implies \\text{甲} = 3$；$\\text{乙} + 5 = 0 \\implies \\text{乙} = -5$。因此甲 $+$ 乙 $= 3 + (-5) = -2$，其相反數為 $2$。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

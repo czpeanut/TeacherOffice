@@ -1,0 +1,297 @@
+{
+  "id": "jh-7-eng-02-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "下",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "2",
+    "unit_title": "第二冊：現在進行式與過去簡單式",
+    "section_code": "2-3",
+    "section_title": "Be動詞與一般動詞過去簡單式",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 2,
+    "tags": [
+      "過去簡單式",
+      "was/were",
+      "規則動詞-ed",
+      "不規則動詞",
+      "助動詞did",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "jh-7-eng-01-01",
+    "jh-7-eng-01-03"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：Be 動詞的過去簡單式（was / were）與過去時間副詞",
+      "highlight_box": {
+        "label": "核心對應公式",
+        "content_md": "**過去簡單式**用來表達「**過去某個時間點發生的動作或存在過的狀態**」。\n- `am / is` $\\rightarrow$ **was**（否定縮寫 `wasn't`）\n- `are` $\\rightarrow$ **were**（否定縮寫 `weren't`）\n- **必考過去時間副詞**：`yesterday`（昨天）、`last night / week / year`（昨晚／上週／去年）、`two days ago`（兩天前）、`before`（以前）、`in 2020`（在過去年份）。"
+      },
+      "markdown_content": "當句子的時間設定在過去，且描述當時的「狀態、身分、年齡、位置或天氣」時，須將 Be 動詞改為過去式 `was` 或 `were`。\n\n### 1. 主詞搭配與句型變換\n- **單數主詞（`I / he / she / it` / 單數名詞）**搭配 **was**（特別注意：**I** 的過去式也是 **was**！）。\n- **複數主詞（`you / we / they` / 複數名詞）**搭配 **were**。\n- **否定與疑問句**：與現在式 Be 動詞規則完全相同，直接加 `not` 或將 `was / were` 移至句首。\n  - 肯定句：`She was a nurse ten years ago.`\n  - 否定句：`She wasn't a nurse ten years ago.`\n  - 疑問句：`Were you at home last night?` $\\rightarrow$ `Yes, I was.` / `No, I wasn't.`\n\n### 2. 「以前有……」：`There was / There were`\n- `There was a big tree here before.`（以前這裡有棵大樹。）\n- `There weren't any smartphones fifty years ago.`（五十年前沒有智慧型手機。）",
+      "tables": [
+        {
+          "caption": "Be 動詞現在式與過去式總整理及過去時間副詞搭配",
+          "headers": [
+            "人稱與主詞",
+            "現在式 Be 動詞",
+            "過去式 Be 動詞",
+            "過去否定縮寫",
+            "常考過去時間副詞陷阱"
+          ],
+          "rows": [
+            [
+              "I",
+              "am",
+              "was",
+              "wasn't",
+              "yesterday morning（昨天早上）"
+            ],
+            [
+              "he / she / it / 單數名詞",
+              "is",
+              "was",
+              "wasn't",
+              "last weekend（上週末，不可加 the/on）"
+            ],
+            [
+              "you / we / they / 複數名詞",
+              "are",
+              "were",
+              "weren't",
+              "three hours ago（三小時前，ago 放時間後）"
+            ],
+            [
+              "There is / There are",
+              "is / are",
+              "was / were",
+              "wasn't / weren't",
+              "this morning（今天早上，視語境常用過去式）"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「昨天晚上」翻譯成 `yesterday night` 或 `in last week`。",
+          "correction": "錯！英文習慣說 **last night**（昨晚），不說 `yesterday night`；另外，`yesterday`、`last ...`、`... ago` 本身已是時間副詞，前面**絕對不可加介系詞 `in / on / at`**（不寫 `on yesterday` 或 `in last Sunday`）。"
+        },
+        {
+          "myth": "問 `Were you busy yesterday?` 時，簡答寫 `Yes, I were.`。",
+          "correction": "錯！問句主詞是 `you`，回答變成「我（`I`）」，而 `I` 搭配的過去式 Be 動詞是 **was**，故簡答應為 `Yes, I was.`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：Be 動詞過去式與時間副詞轉換",
+          "problem_md": "填入正確的 Be 動詞形式：\n1. Where ____ (be) you and your sister at 8:00 last night? We ____ (be) at the night market.\n2. There ____ (be) a small bookstore near my school two years ago, but now it ____ (be) a coffee shop.",
+          "hint_md": "第 1 題 `you and your sister` 為複數；第 2 題注意前半句有 `two years ago`（過去），後半句有 `now`（現在）。",
+          "solution_md": "1. `you and your sister` 是「你們」（複數），且時間為 `last night`，填 **were**；答句主詞為 `We`，填 **were**。\n2. 前半句 `two years ago` 配單數 `a small bookstore`，填 **was**；後半句 `now` 配 `it`，填 **is**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：一般動詞過去式的規則變化與不規則變化",
+      "highlight_box": {
+        "label": "動詞過去式變形總覽",
+        "content_md": "- **超好記特性**：一般動詞的過去式**不分人稱、不分單複數**，所有人稱共用同一個過去式字形（例如：`I played`, `He played`, `They played`）。\n- **規則變化四大招**：直接 `+ ed`、字尾 `e` 直接 `+ d`、子音 `+ y` 去 `y + ied`、短母音 `+` 單子音「重複字尾 `+ ed`」。\n- **不規則變化**：需依「AAA / ABA / ABB / ABC」四型分類熟記！"
+      },
+      "markdown_content": "在過去簡單式的肯定句中，一般動詞必須寫成**過去式（V-ed 或不規則過去式）**。\n\n### 1. 規則變化拼字口訣\n1. **一般動詞**：直接 `+ ed`（`walk → walked`, `clean → cleaned`）。\n2. **字尾為不發音的 e**：直接 `+ d`（`like → liked`, `live → lived`, `use → used`）。\n3. **子音 + y 結尾**：去 y `+ ied`（`study → studied`, `cry → cried`, `try → tried`）；**母音 + y 直接 `+ ed`**（`play → played`, `stay → stayed`）。\n4. **重音節為「短母音 + 單子音」**：重複字尾 `+ ed`（`stop → stopped`, `plan → planned`, `shop → shopped`）。\n\n### 2. 常見不規則動詞過去式（國中必背核心字群）\n不規則變化沒有固定公式，建議依「原形 — 過去式 — 過去分詞」的變化型態一起記（七年級先掌握原形與過去式）：\n- **AAA 型（原形與過去式完全相同）**：`cut → cut`, `put → put`, `read → read`（注意發音：原形 /riːd/，過去式 /rɛd/！）, `hurt → hurt`, `cost → cost`。\n- **ABB / ABA 型**：`have → had`, `buy → bought`, `bring → brought`, `catch → caught`, `teach → taught`, `make → made`, `say → said`, `tell → told`, `sell → sold`, `sit → sat`, `win → won`, `run → ran`, `come → came`。\n- **ABC 型（全變）**：`go → went`, `do → did`, `see → saw`, `eat → ate`, `take → took`, `give → gave`, `write → wrote`, `ride → rode`, `swim → swam`, `sing → sang`, `drink → drank`, `know → knew`, `fly → flew`。",
+      "tables": [
+        {
+          "caption": "國中七年級必考一般動詞過去式變化精選表",
+          "headers": [
+            "變化分類",
+            "規則說明 / 型態",
+            "原形 → 過去式範例"
+          ],
+          "rows": [
+            [
+              "規則變化 (1)",
+              "直接 + ed / 字尾 e + d",
+              "watch → watched, help → helped, dance → danced, move → moved"
+            ],
+            [
+              "規則變化 (2)",
+              "子音+y 去y+ied / 重音短母+單子 雙寫+ed",
+              "study → studied, carry → carried / stop → stopped, mop → mopped"
+            ],
+            [
+              "不規則 (AAA 型)",
+              "原形與過去式拼法相同",
+              "read → read (/rɛd/), cut → cut, put → put, let → let, hit → hit"
+            ],
+            [
+              "不規則 (常見變形)",
+              "母音或字尾特殊改變",
+              "go → went, do → did, have → had, see → saw, eat → ate, take → took"
+            ],
+            [
+              "不規則 (動作類)",
+              "日常生活高頻動詞",
+              "buy → bought, make → made, give → gave, write → wrote, sleep → slept"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "`read` 的過去式是 `readed`；`buy` 的過去式是 `buyed`；`play` 去 y 加 `ied`。",
+          "correction": "錯！`read` 過去式拼法不變（仍為 **read**，但讀音像 red）；`buy` 是不規則動詞 **bought**；`play` 是「母音 a + y」，不可去 y，直接加 `ed`（**played**）。"
+        },
+        {
+          "myth": "主詞是第三人稱單數時，過去式還要加 s，寫成 `He wents to Taipei yesterday.`。",
+          "correction": "錯！只有「現在簡單式」有三單加 s 的規則；**過去簡單式完全不分人稱**，一律直接寫過去式 `He went to Taipei yesterday.`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：規則與不規則過去式動詞填空",
+          "problem_md": "將括號內動詞改為過去式：\n1. Tina ____ (study) math for two hours last night, and then she ____ (sleep) well.\n2. My dad ____ (stop) his car and ____ (buy) some fruit on his way home yesterday.",
+          "hint_md": "注意 `study`（子音+y）、`sleep`（不規則）、`stop`（短母音+單子音）、`buy`（不規則）。",
+          "solution_md": "1. `study` 變 **studied**；`sleep` 為不規則 **slept**。\n2. `stop` 重複 p 加 ed 變 **stopped**；`buy` 為不規則 **bought**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：過去式助動詞 did 的應用與時態時間軸總整理",
+      "highlight_box": {
+        "label": "did 照妖鏡鐵則",
+        "content_md": "過去式一般動詞變否定或疑問句時，必須請出助動詞 **did**（所有人稱通用，無單複數之分）：\n- **否定句**：`主詞 + didn't + 原形動詞`\n- **Yes/No 疑問句**：`Did + 主詞 + 原形動詞 ... ?`\n- **核心鐵則**：**did / didn't 一出現，後面的動詞立刻變回原形（絕對不可再保留過去式）！**"
+      },
+      "markdown_content": "助動詞 `did` 就像現在式的 `do / does` 一樣，專職幫忙一般動詞造否定句與疑問句，而且**不分主詞人稱全部用 `did`**。\n\n### 1. 句型轉換範例\n- 肯定句：`Kevin **saw** a movie yesterday.`\n- 否定句：`Kevin **didn't see** a movie yesterday.`（`saw` 必須還原成 `see`！）\n- 疑問句：`**Did** Kevin **see** a movie yesterday?`\n- 簡答：`Yes, he **did**.` / `No, he **didn't**.`\n- Wh- 問句：`What **did** you **do** last weekend?` $\\rightarrow$ `I **went** camping with my family.`（答句沒有 `did` 時，動詞要寫回過去式 `went`！）。\n\n### 2. Be 動詞 vs. 一般動詞過去式混用陷阱\n**千萬不可以把 `was / were` 和 `did` 放在同一個簡單句中**！\n- 有「動作動詞（如 `go, eat, play`）」時，用 `did / didn't`。\n- 沒有動作動詞（如形容詞 `happy, tired` 或地點 `at home`）時，用 `was / were`。",
+      "tables": [
+        {
+          "caption": "七年級三大基礎時態總比較表",
+          "headers": [
+            "時態名稱",
+            "使用時機",
+            "動詞形式（肯定句）",
+            "疑問／否定助動詞",
+            "常見時間副詞"
+          ],
+          "rows": [
+            [
+              "現在簡單式",
+              "習慣、事實、真理",
+              "V / V-s (三單) 或 am/is/are",
+              "do / does (Be動詞自轉)",
+              "every day, usually, always"
+            ],
+            [
+              "現在進行式",
+              "此刻正在發生",
+              "am / is / are + V-ing",
+              "am / is / are 自轉",
+              "now, right now, Look!, Listen!"
+            ],
+            [
+              "過去簡單式",
+              "過去已結束的動作／狀態",
+              "V-ed (不規則) 或 was/were",
+              "did (Be動詞 was/were 自轉)",
+              "yesterday, last night, ...ago"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-tense-timeline",
+          "kind": "svg",
+          "caption": "圖 2-3-1：七年級三大基礎時態時間軸與動詞形式對照",
+          "alt_text": "時間軸由左至右標示過去簡單式、現在進行式與現在簡單式的時間關係與結構",
+          "code": "<svg viewBox=\"0 0 640 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Main Timeline Axis -->\n  <line x1=\"30\" y1=\"100\" x2=\"590\" y2=\"100\" stroke=\"#34495e\" stroke-width=\"3\"/>\n  <polygon points=\"590,94 604,100 590,106\" fill=\"#34495e\"/>\n  <text x=\"610\" y=\"104\" font-size=\"12\" font-weight=\"bold\" fill=\"#34495e\">時間</text>\n\n  <!-- Past Simple Box -->\n  <rect x=\"45\" y=\"12\" width=\"180\" height=\"56\" rx=\"8\" fill=\"#fdebd0\" stroke=\"#d35400\" stroke-width=\"2\"/>\n  <text x=\"135\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#a04000\">過去簡單式 (Past)</text>\n  <text x=\"135\" y=\"49\" text-anchor=\"middle\" font-size=\"11\" fill=\"#5d4037\">was/were 或 V-ed (配 did)</text>\n  <text x=\"135\" y=\"63\" text-anchor=\"middle\" font-size=\"10\" fill=\"#784212\">yesterday / last... / ...ago</text>\n  <line x1=\"135\" y1=\"68\" x2=\"135\" y2=\"100\" stroke=\"#d35400\" stroke-width=\"2\" stroke-dasharray=\"3,3\"/>\n  <circle cx=\"135\" cy=\"100\" r=\"6\" fill=\"#d35400\"/>\n\n  <!-- Present Continuous Box -->\n  <rect x=\"250\" y=\"12\" width=\"180\" height=\"56\" rx=\"8\" fill=\"#d6eaf8\" stroke=\"#2980b9\" stroke-width=\"2\"/>\n  <text x=\"340\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1b4f72\">現在進行式 (Now)</text>\n  <text x=\"340\" y=\"49\" text-anchor=\"middle\" font-size=\"11\" fill=\"#154360\">am / is / are + V-ing</text>\n  <text x=\"340\" y=\"63\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1b4f72\">now / Look! / Listen!</text>\n  <line x1=\"340\" y1=\"68\" x2=\"340\" y2=\"100\" stroke=\"#2980b9\" stroke-width=\"2\" stroke-dasharray=\"3,3\"/>\n  <circle cx=\"340\" cy=\"100\" r=\"6\" fill=\"#2980b9\"/>\n\n  <!-- Axis Labels -->\n  <text x=\"135\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#a04000\">過去點</text>\n  <text x=\"340\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1b4f72\">此刻</text>\n  <text x=\"550\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" fill=\"#555\">未來</text>\n\n  <!-- Present Simple Span -->\n  <line x1=\"230\" y1=\"136\" x2=\"540\" y2=\"136\" stroke=\"#27ae60\" stroke-width=\"3\"/>\n  <circle cx=\"230\" cy=\"136\" r=\"4\" fill=\"#27ae60\"/>\n  <circle cx=\"540\" cy=\"136\" r=\"4\" fill=\"#27ae60\"/>\n  <rect x=\"265\" y=\"146\" width=\"240\" height=\"48\" rx=\"8\" fill=\"#d5f5e3\" stroke=\"#27ae60\" stroke-width=\"2\"/>\n  <text x=\"385\" y=\"165\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#145a32\">現在簡單式 (習慣／事實)</text>\n  <text x=\"385\" y=\"183\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e8449\">V / V-s (配 do/does) ｜ every day</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "寫 `Did you ate breakfast?` 或 `She didn't went to school.`。",
+          "correction": "錯！只要出現助動詞 `did / didn't`，後面的動詞就一定要還原成**原形動詞**：`Did you **eat** breakfast?` 與 `She didn't **go** to school.`。"
+        },
+        {
+          "myth": "寫 `I wasn't watch TV last night.` 或 `Did you at home yesterday?`。",
+          "correction": "錯！第一句有一般動詞 `watch`，否定必須用助動詞 `didn't`（`I didn't watch TV...`）；第二句沒有一般動詞（`at home` 是地方介系詞片語），必須用 Be 動詞 `Were`（`Were you at home yesterday?`）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：過去式否定與疑問句改寫",
+          "problem_md": "依提示改寫句子：\n1. `Bella rode a bicycle to school this morning.`（改為否定句）\n2. `Did you have a good time at the party?`（請先肯定簡答，再補寫「我們吃了披薩」）",
+          "hint_md": "第 1 題 `rode` 遇到 `didn't` 要還原為原形 `ride`；第 2 題簡答用 `did`，詳答時沒有 `did`，`eat` 要改為過去式 `ate`。",
+          "solution_md": "1. **Bella didn't ride a bicycle to school this morning.**\n2. **Yes, I did. We ate pizza (at the party).**"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "A: ____ you at the library yesterday afternoon?\nB: No, I ____. I ____ at home and read a comic book.",
+      "options": [
+        "(A) Did ; didn't ; was",
+        "(B) Were ; weren't ; am",
+        "(C) Were ; wasn't ; was",
+        "(D) Was ; wasn't ; were"
+      ],
+      "answer": "(C)",
+      "explanation_md": "問句中 `at the library` 為地點，無一般動詞，須搭配與 `you` 對應的過去式 Be 動詞 `Were`；回答時主詞為 `I`，過去式 Be 動詞改用 `was`，否定簡答為 `No, I wasn't.`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "A: What did Kevin ____ last Sunday?\nB: He ____ basketball with his classmates.",
+      "options": [
+        "(A) did ; play",
+        "(B) did ; played",
+        "(C) do ; plays",
+        "(D) do ; played"
+      ],
+      "answer": "(D)",
+      "explanation_md": "問句已有過去式助動詞 `did`，後面動詞必須還原為原形 `do`；答句描述上週日已發生的動作，且句中無 `did`，故 `play` 須用過去式 `played`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "My sister ____ a lot of fruit and ____ some milk before she went to bed last night.",
+      "options": [
+        "(A) ate ; drank",
+        "(B) ate ; drinked",
+        "(C) eats ; drinks",
+        "(D) eat ; drank"
+      ],
+      "answer": "(A)",
+      "explanation_md": "由 `last night` 與 `went` 可知本句為過去簡單式；`eat` 的過去式為不規則 `ate`，`drink` 的過去式為不規則 `drank`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "short_answer",
+      "level": "intermediate",
+      "question_md": "依提示改寫句子：`Jack wrote three letters to his grandma last week.`（改為 Yes/No 疑問句）",
+      "answer": "Did Jack write three letters to his grandma last week?",
+      "explanation_md": "過去式一般動詞造 Yes/No 疑問句時，句首須加上助動詞 `Did`，並將原本的過去式動詞 `wrote` 還原為原形動詞 `write`。",
+      "answer_type": "short_answer"
+    }
+  ],
+  "extensions": []
+}

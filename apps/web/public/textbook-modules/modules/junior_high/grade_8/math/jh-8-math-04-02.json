@@ -1,0 +1,188 @@
+{
+  "id": "jh-8-math-04-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "4",
+    "unit_title": "第四冊 Ch3–4：平面幾何（三角形與平行）",
+    "section_code": "3-2",
+    "section_title": "角平分線與中垂線性質",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "角平分線",
+      "中垂線",
+      "垂直平分線",
+      "等腰三角形",
+      "尺規作圖",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 45
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：中垂線（垂直平分線）性質與等腰三角形",
+      "highlight_box": {
+        "label": "核心定理與口訣",
+        "content_md": "1. **中垂線性質**：線段中垂線上的任意一點，到**線段兩端點的距離相等**。\n   - 逆定理：若一點到線段兩端點等距離，則此點必在該線段的**中垂線**上。\n   > 口訣：**「中垂線上任一點，到兩端點等距離」**。\n2. **等腰三角形性質**：\n   - 兩底角相等（等邊對等角）。\n   - **頂角平分線**、**底邊上的高**與**底邊上的中線（中垂線）**，「三線合一」為同一條直線！"
+      },
+      "markdown_content": "### 1. 幾何證明與尺規作圖連結\n設直線 $L$ 為 $\\overline{AB}$ 的中垂線（垂直且平分 $\\overline{AB}$ 於 $M$）。對於 $L$ 上任一點 $P$，由於 $\\overline{AM} = \\overline{BM}$、$\\angle PMA = \\angle PMB = 90^\\circ$、$\\overline{PM} = \\overline{PM}$，可得 $\\triangle PMA \\cong \\triangle PMB$（**SAS 全等**），故 **$\\overline{PA} = \\overline{PB}$**。\n\n### 2. 會考常見題型：中垂線轉移邊長\n題目常在三角形內作其中一邊的中垂線交另一邊於 $P$，此時只要立即標記 **$\\overline{PA} = \\overline{PB}$**，就能將折線周長轉換成直線線段相加！",
+      "tables": [
+        {
+          "caption": "中垂線與角平分線核心性質超級對照表",
+          "headers": [
+            "比較項目",
+            "中垂線（垂直平分線）",
+            "角平分線（分角線）"
+          ],
+          "rows": [
+            [
+              "定義對象",
+              "線段 $\\overline{AB}$",
+              "角 $\\angle ABC$"
+            ],
+            [
+              "等距離對象",
+              "到**線段兩端點** $A, B$ 等距離",
+              "到**角的兩邊** $\\overrightarrow{BA}, \\overrightarrow{BC}$ 垂直距離相等"
+            ],
+            [
+              "證明全等依據",
+              "SAS 全等（兩股與直角）",
+              "AAS 全等（斜邊共用、直角、角平分角）"
+            ],
+            [
+              "相關三角形性質",
+              "等腰三角形頂點必在底邊中垂線上",
+              "角平分線將三角形面積依兩鄰邊比例切分"
+            ],
+            [
+              "在三角形中的三線交點",
+              "三邊中垂線交於**外心**（到三頂點等距）",
+              "三角平分線交於**內心**（到三邊等距）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-bisectors",
+          "kind": "svg",
+          "caption": "圖 3-2-1：中垂線性質（左：PA = PB）與角平分線性質（右：PD = PE）對照圖",
+          "alt_text": "左圖顯示中垂線上一點 P 到線段 AB 兩端點距離相等，右圖顯示角平分線上一點 P 到兩邊垂直距離相等",
+          "code": "<svg viewBox=\"0 0 500 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Perpendicular Bisector -->\n  <line x1=\"35\" y1=\"165\" x2=\"215\" y2=\"165\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n  <line x1=\"125\" y1=\"30\" x2=\"125\" y2=\"190\" stroke=\"#1d6fa5\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <rect x=\"125\" y=\"155\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#1d6fa5\" stroke-width=\"1.5\"/>\n  <!-- Equal tick marks on AM and MB -->\n  <line x1=\"78\" y1=\"160\" x2=\"82\" y2=\"170\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <line x1=\"168\" y1=\"160\" x2=\"172\" y2=\"170\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <!-- Point P(125,60) connected to A(45,165) and B(205,165) -->\n  <line x1=\"125\" y1=\"60\" x2=\"45\" y2=\"165\" stroke=\"#e11d48\" stroke-width=\"2\"/>\n  <line x1=\"125\" y1=\"60\" x2=\"205\" y2=\"165\" stroke=\"#e11d48\" stroke-width=\"2\"/>\n  <circle cx=\"125\" cy=\"60\" r=\"4\" fill=\"#e11d48\"/>\n  <circle cx=\"45\" cy=\"165\" r=\"3.5\" fill=\"#1e293b\"/>\n  <circle cx=\"205\" cy=\"165\" r=\"3.5\" fill=\"#1e293b\"/>\n  <text x=\"134\" y=\"58\" font-size=\"13\" font-weight=\"bold\" fill=\"#e11d48\">P</text>\n  <text x=\"38\" y=\"184\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">A</text>\n  <text x=\"202\" y=\"184\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">B</text>\n  <text x=\"112\" y=\"184\" font-size=\"12\" fill=\"#1d6fa5\">M</text>\n  <text x=\"125\" y=\"206\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">中垂線：PA = PB</text>\n  <!-- Right: Angle Bisector -->\n  <!-- Vertex O=(275,165), ray1 along horizontal to (465,165), ray2 at -40 deg: cos40=0.766, sin40=0.643 => (435, 31) -->\n  <line x1=\"275\" y1=\"165\" x2=\"465\" y2=\"165\" stroke=\"#1e293b\" stroke-width=\"2.3\"/>\n  <line x1=\"275\" y1=\"165\" x2=\"445\" y2=\"48\" stroke=\"#1e293b\" stroke-width=\"2.3\"/>\n  <!-- Angle bisector at ~-17.3 deg: let ray2 angle be -34.6 deg (445,48: dx=170, dy=-117, atan2=-34.54 deg). Bisector = -17.27 deg -->\n  <line x1=\"275\" y1=\"165\" x2=\"465\" y2=\"106\" stroke=\"#1e8449\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <!-- Point P on bisector at r=125: Px = 275 + 125*cos(17.27)=394.4, Py = 165 - 125*sin(17.27)=127.9 -->\n  <!-- Perpendicular to horizontal: D=(394.4, 165). Distance = 37.1 -->\n  <!-- Perpendicular to ray2 (unit dir (0.824, -0.567)): proj = 125*cos(17.27)=119.4 => E=(275+119.4*0.824, 165-119.4*0.567)=(373.4, 97.3) -->\n  <line x1=\"394.4\" y1=\"127.9\" x2=\"394.4\" y2=\"165\" stroke=\"#d35400\" stroke-width=\"2\"/>\n  <line x1=\"394.4\" y1=\"127.9\" x2=\"373.4\" y2=\"97.3\" stroke=\"#d35400\" stroke-width=\"2\"/>\n  <rect x=\"385.4\" y=\"156\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"1.4\"/>\n  <polyline points=\"366.8,101.8 371.3,108.4 377.9,103.9\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"1.4\"/>\n  <circle cx=\"394.4\" cy=\"127.9\" r=\"4\" fill=\"#d35400\"/>\n  <text x=\"260\" y=\"172\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">O</text>\n  <text x=\"403\" y=\"122\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">P</text>\n  <text x=\"390\" y=\"182\" font-size=\"12\" font-weight=\"bold\" fill=\"#d35400\">D</text>\n  <text x=\"362\" y=\"92\" font-size=\"12\" font-weight=\"bold\" fill=\"#d35400\">E</text>\n  <text x=\"375\" y=\"206\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">角平分線：PD = PE</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "題目給「$L$ 是 $\\overline{AB}$ 的中垂線」，只想到垂直卻忘了平分，或反過來把「中線」當成「中垂線」。",
+          "correction": "**中垂線**必須同時滿足「垂直」與「平分」；三角形頂點連到對邊中點的線段叫做**中線**，除非是等腰三角形頂角連到底邊，否則中線通常不垂直對邊！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：中垂線與三角形周長轉換",
+          "problem_md": "在 $\\triangle ABC$ 中，$\\overline{AB} = 10$，$\\overline{AC} = 14$，作 $\\overline{BC}$ 的中垂線 $L$ 交 $\\overline{AC}$ 於 $P$ 點，求 $\\triangle ABP$ 的周長。",
+          "hint_md": "中垂線 $L$ 交 $\\overline{AC}$ 於 $P$，故 $\\overline{PB} = \\overline{PC}$。",
+          "solution_md": "1. 因為 $P$ 在 $\\overline{BC}$ 的中垂線上，由中垂線性質得 $\\overline{PB} = \\overline{PC}$。\n2. $\\triangle ABP$ 周長 $= \\overline{AB} + \\overline{AP} + \\overline{PB} = \\overline{AB} + (\\overline{AP} + \\overline{PC}) = \\overline{AB} + \\overline{AC} = 10 + 14 = 24$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：角平分線性質與面積比應用",
+      "highlight_box": {
+        "label": "核心定理與推論",
+        "content_md": "1. **角平分線性質**：角平分線上的任意一點，到**角的兩邊垂直距離相等**。\n   - 逆定理：若角內部一點到兩邊垂直距離相等，則此點必在該角的**角平分線**上。\n   > 口訣：**「分角線上任一點，到兩邊等距離」**。\n2. **會考高頻推論（等高比底 / 同高看邊）**：\n   在 $\\triangle ABC$ 中，若 $\\overline{AD}$ 平分 $\\angle BAC$ 交 $\\overline{BC}$ 於 $D$，由於點 $D$ 到 $\\overline{AB}$ 與 $\\overline{AC}$ 的高相等，故：\n   $$\\triangle ABD\\ \\text{面積} : \\triangle ACD\\ \\text{面積} = \\overline{AB} : \\overline{AC}$$"
+      },
+      "markdown_content": "### 1. 角平分線性質證明\n設 $\\overrightarrow{OP}$ 平分 $\\angle AOB$，且 $\\overline{PD} \\perp \\overrightarrow{OA}$、$\\overline{PE} \\perp \\overrightarrow{OB}$。在 $\\triangle OPD$ 與 $\\triangle OPE$ 中：\n- $\\angle POD = \\angle POE$（角平分線）\n- $\\angle ODP = \\angle OEP = 90^\\circ$（垂直距離）\n- $\\overline{OP} = \\overline{OP}$（共用邊）\n\n因此 $\\triangle OPD \\cong \\triangle OPE$（**AAS 全等**），故 **$\\overline{PD} = \\overline{PE}$**。\n\n### 2. 綜合應用：直角三角形作內角平分線\n當直角 $\\triangle ABC$（$\\angle C = 90^\\circ$）的銳角 $\\angle A$ 作角平分線交 $\\overline{BC}$ 於 $D$ 時，常從 $D$ 點向斜邊 $\\overline{AB}$ 作垂線 $\\overline{DE}$，立即得到 **$\\overline{DE} = \\overline{DC}$** 且 **$\\overline{AE} = \\overline{AC}$**，再搭配畢氏定理或面積拆分即可迅速破題！",
+      "tables": [
+        {
+          "caption": "角平分線輔助線作法與常考結論表",
+          "headers": [
+            "題目情境",
+            "關鍵輔助線作法",
+            "直接得到的結論"
+          ],
+          "rows": [
+            [
+              "角平分線上一點已知一邊垂線",
+              "向另一邊作垂線",
+              "兩垂線段等長（AAS 全等）"
+            ],
+            [
+              "求 $\\triangle ABD$ 與 $\\triangle ACD$ 面積比",
+              "利用 $D$ 到兩邊等高",
+              "面積比 $= \\overline{AB} : \\overline{AC}$"
+            ],
+            [
+              "求角平分線上一點到某一邊距離",
+              "利用「面積拆分法」",
+              "$\\triangle ABC$ 面積 $= \\frac{1}{2}(\\overline{AB}+\\overline{AC}) \\times h$"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "認為「點 $P$ 在 $\\angle AOB$ 平分線上，所以點 $P$ 到兩邊任意點連線都相等」。",
+          "correction": "錯！必須是**垂直距離**（即點到直線的最短距離）才會相等！斜著連線長度並不一定相等。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：角平分線與面積拆分法求距離",
+          "problem_md": "在 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$，$\\overline{AC} = 6$，$\\overline{BC} = 8$。若 $\\overline{AD}$ 平分 $\\angle BAC$ 並交 $\\overline{BC}$ 於 $D$，求 $\\overline{CD}$ 的長度。",
+          "hint_md": "先用畢氏定理求 $\\overline{AB} = 10$，再從 $D$ 向 $\\overline{AB}$ 作垂線 $\\overline{DE}$，並利用 $\\triangle ABC = \\triangle ACD + \\triangle ABD$ 面積相等求解。",
+          "solution_md": "1. 由畢氏定理得斜邊 $\\overline{AB} = \\sqrt{6^2 + 8^2} = 10$。\n2. 作 $\\overline{DE} \\perp \\overline{AB}$ 於 $E$，由角平分線性質得 $\\overline{DE} = \\overline{CD} = x$。\n3. 利用面積和相等：\n   $$\\triangle ABC\\ \\text{面積} = \\triangle ACD\\ \\text{面積} + \\triangle ABD\\ \\text{面積}$$\n   $$\\frac{1}{2} \\times 6 \\times 8 = \\frac{1}{2} \\times 6 \\times x + \\frac{1}{2} \\times 10 \\times x$$\n   $24 = 3x + 5x = 8x \\implies x = 3$，故 $\\overline{CD} = 3$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "關於線段與角平分線的性質，下列敘述何者**正確**？",
+      "options": [
+        "(A) 角平分線上的點到角兩邊任意兩點等距離",
+        "(B) 等腰三角形的任一邊上中線必垂直該邊",
+        "(C) 中垂線上的點到線段兩端點等距離",
+        "(D) 若 $\\overline{PA} = \\overline{PB}$，則 $P$ 點必是 $\\overline{AB}$ 的中點"
+      ],
+      "answer": "(C)",
+      "explanation_md": "(A) 必須是垂直距離；(B) 只有底邊中線才垂直底邊；(D) $P$ 只要在 $\\overline{AB}$ 的中垂線上就滿足 $\\overline{PA}=\\overline{PB}$，不一定在中點上。故 (C) 正確。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "在 $\\triangle ABC$ 中，$\\overline{AB} = 8$，$\\overline{AC} = 12$，且 $\\overline{AD}$ 為 $\\angle BAC$ 的角平分線（$D$ 在 $\\overline{BC}$ 上）。若 $\\triangle ABD$ 的面積為 $14$，則 $\\triangle ACD$ 的面積為多少？",
+      "answer": "21",
+      "explanation_md": "由角平分線性質，$D$ 到 $\\overline{AB}$ 與 $\\overline{AC}$ 等高，故面積比 $= \\overline{AB} : \\overline{AC} = 8 : 12 = 2 : 3$。設 $\\triangle ACD$ 面積為 $x$，則 $2 : 3 = 14 : x \\implies x = 21$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "在直角 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$，$\\overline{AC} = 6$，$\\overline{BC} = 8$。作斜邊 $\\overline{AB}$ 的中垂線交 $\\overline{BC}$ 於 $D$ 點，請求出 $\\overline{CD}$ 的長度。",
+      "answer": "7/4",
+      "explanation_md": "1. 因 $D$ 在 $\\overline{AB}$ 的中垂線上，故 $\\overline{AD} = \\overline{BD}$。\n2. 設 $\\overline{CD} = x$，則 $\\overline{AD} = \\overline{BD} = 8 - x$。\n3. 在直角 $\\triangle ACD$ 中套用畢氏定理：\n$$6^2 + x^2 = (8 - x)^2 \\implies 36 + x^2 = 64 - 16x + x^2 \\implies 16x = 28 \\implies x = \\frac{7}{4}$$",
+      "answer_type": "calculation",
+      "answer_display": "$\\dfrac{7}{4}$"
+    }
+  ],
+  "extensions": []
+}

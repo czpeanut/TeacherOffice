@@ -1,0 +1,221 @@
+{
+  "id": "jh-7-math-05-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "5",
+    "unit_title": "第二冊 Ch2：直角坐標平面與二元一次方程式的圖形",
+    "section_code": "2-1",
+    "section_title": "認識直角坐標平面",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 2,
+    "tags": [
+      "直角坐標平面",
+      "數對",
+      "象限",
+      "點的平移",
+      "兩軸距離",
+      "108課綱"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "jh-7-math-01-01",
+    "jh-7-math-04-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：直角坐標平面與點的平移",
+      "highlight_box": {
+        "label": "核心定義",
+        "content_md": "1. **直角坐標系**：由水平數線（**$x$ 軸 / 橫軸**，向右為正）與鉛垂數線（**$y$ 軸 / 縱軸**，向上為正）垂直相交於**原點 $O(0, 0)$** 構成。\n2. **點的坐標記法**：寫成有序數對 **$(a, b)$**（**先看 $x$ 坐標、再看 $y$ 坐標**）。\n3. **點的平移口訣**：**右加左減改 $x$，上加下減改 $y$**。"
+      },
+      "markdown_content": "在平面上要精確定位一個點，必須同時給出橫向位置（$x$ 坐標）與縱向位置（$y$ 坐標）。\n\n### 寫出坐標與平移的實作方法\n- **讀坐標**：從點 $P$ 往 $x$ 軸作鉛垂線讀出橫坐標 $a$，往 $y$ 軸作水平線讀出縱坐標 $b$，即記為 $P(a, b)$。\n- **點的平移**：若點 $P(x, y)$ 向右移 $h$ 單位、向下移 $k$ 單位（$h, k > 0$），則新坐標為 $(x + h, y - k)$。",
+      "tables": [
+        {
+          "caption": "坐標平面上點的平移變化對照表（設 h > 0, k > 0）",
+          "headers": [
+            "平移方向",
+            "改變的坐標",
+            "原點 $P(x, y)$ 移動後的新坐標"
+          ],
+          "rows": [
+            [
+              "向右移動 $h$ 單位",
+              "$x$ 坐標增加 $h$",
+              "$(x + h, y)$"
+            ],
+            [
+              "向左移動 $h$ 單位",
+              "$x$ 坐標減少 $h$",
+              "$(x - h, y)$"
+            ],
+            [
+              "向上移動 $k$ 單位",
+              "$y$ 坐標增加 $k$",
+              "$(x, y + k)$"
+            ],
+            [
+              "向下移動 $k$ 單位",
+              "$y$ 坐標減少 $k$",
+              "$(x, y - k)$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-cartesian-plane",
+          "kind": "svg",
+          "caption": "圖 2-1-1：直角坐標平面、四個象限正負符號與點 A(3, 2)、B(-3, 0) 的位置",
+          "alt_text": "包含網格、x軸、y軸、原點 O、四個象限正負符號以及點 A(3,2) 和 B(-3,0) 的坐標圖",
+          "code": "<svg viewBox=\"0 0 460 295\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr-c\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <line x1=\"80\" y1=\"33\" x2=\"80\" y2=\"257\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"80\" y=\"159\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">-5</text><line x1=\"108\" y1=\"33\" x2=\"108\" y2=\"257\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"108\" y=\"159\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">-4</text><line x1=\"136\" y1=\"33\" x2=\"136\" y2=\"257\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"136\" y=\"159\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">-3</text><line x1=\"164\" y1=\"33\" x2=\"164\" y2=\"257\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"164\" y=\"159\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">-2</text><line x1=\"192\" y1=\"33\" x2=\"192\" y2=\"257\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"192\" y=\"159\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">-1</text><line x1=\"220\" y1=\"33\" x2=\"220\" y2=\"257\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"248\" y1=\"33\" x2=\"248\" y2=\"257\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"248\" y=\"159\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">1</text><line x1=\"276\" y1=\"33\" x2=\"276\" y2=\"257\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"276\" y=\"159\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">2</text><line x1=\"304\" y1=\"33\" x2=\"304\" y2=\"257\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"304\" y=\"159\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">3</text><line x1=\"332\" y1=\"33\" x2=\"332\" y2=\"257\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"332\" y=\"159\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">4</text><line x1=\"360\" y1=\"33\" x2=\"360\" y2=\"257\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"360\" y=\"159\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">5</text><line x1=\"80\" y1=\"257\" x2=\"360\" y2=\"257\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"210\" y=\"261\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">-4</text><line x1=\"80\" y1=\"229\" x2=\"360\" y2=\"229\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"210\" y=\"233\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">-3</text><line x1=\"80\" y1=\"201\" x2=\"360\" y2=\"201\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"210\" y=\"205\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">-2</text><line x1=\"80\" y1=\"173\" x2=\"360\" y2=\"173\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"210\" y=\"177\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">-1</text><line x1=\"80\" y1=\"145\" x2=\"360\" y2=\"145\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"80\" y1=\"117\" x2=\"360\" y2=\"117\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"210\" y=\"121\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">1</text><line x1=\"80\" y1=\"89\" x2=\"360\" y2=\"89\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"210\" y=\"93\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">2</text><line x1=\"80\" y1=\"61\" x2=\"360\" y2=\"61\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"210\" y=\"65\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">3</text><line x1=\"80\" y1=\"33\" x2=\"360\" y2=\"33\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"210\" y=\"37\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">4</text>\n  <!-- Axes -->\n  <line x1=\"68\" y1=\"145\" x2=\"378\" y2=\"145\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr-c)\"/>\n  <line x1=\"220\" y1=\"269\" x2=\"220\" y2=\"15\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr-c)\"/>\n  <text x=\"384\" y=\"149\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">x</text>\n  <text x=\"228\" y=\"19\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">y</text>\n  <text x=\"210\" y=\"159\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">O</text>\n\n  <!-- Quadrant labels -->\n  <text x=\"298.4\" y=\"58.2\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">第一象限 (+, +)</text>\n  <text x=\"141.60000000000002\" y=\"58.2\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">第二象限 (-, +)</text>\n  <text x=\"141.60000000000002\" y=\"237.39999999999998\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#7c3aed\">第三象限 (-, -)</text>\n  <text x=\"298.4\" y=\"237.39999999999998\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#d97706\">第四象限 (+, -)</text>\n\n  <!-- Projection for A(3, 2) -->\n  <line x1=\"304\" y1=\"89\" x2=\"304\" y2=\"145\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"304\" y1=\"89\" x2=\"220\" y2=\"89\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"304\" cy=\"89\" r=\"5\" fill=\"#dc2626\"/>\n  <text x=\"312\" y=\"81\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">A(3, 2)</text>\n\n  <!-- Point B(-3, 0) on x-axis -->\n  <circle cx=\"136\" cy=\"145\" r=\"5\" fill=\"#0284c7\"/>\n  <text x=\"136\" y=\"133\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0284c7\">B(-3, 0) 在 x 軸上</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "讀出點在 $y$ 軸上方 $2$ 格、$x$ 軸右方 $3$ 格時，把坐標寫成 $(2, 3)$。",
+          "correction": "錯！坐標規定永遠是**先橫後縱 $(x, y)$**，所以先寫向右 $3$ 格，再寫向上 $2$ 格，應為 **$(3, 2)$**！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：點的平移求新坐標",
+          "problem_md": "在直角坐標平面上，將點 $A(-2, 5)$ 先向右移動 $6$ 單位，再向下移動 $8$ 單位後到達點 $B$，求點 $B$ 的坐標。",
+          "solution_md": "依「右加左減改 $x$，上加下減改 $y$」：\n- $x$ 坐標：$-2 + 6 = 4$\n- $y$ 坐標：$5 - 8 = -3$\n故點 $B$ 的坐標為 **$(4, -3)$**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：四個象限與點到兩軸的距離",
+      "highlight_box": {
+        "label": "核心公式與觀念",
+        "content_md": "1. **四象限順序**：從右上角為第一象限起，依**逆時針**方向依序為第一、二、三、四象限。\n2. **坐標軸上的點**：凡是落在 $x$ 軸上（$y=0$）或 $y$ 軸上（$x=0$）的點，**皆不屬於任何象限**！\n3. **點到兩軸的距離**：對平面上任意一點 $P(a, b)$：\n   - 到 **$x$ 軸**的距離 $= |b|$（看 $y$ 坐標的絕對值）\n   - 到 **$y$ 軸**的距離 $= |a|$（看 $x$ 坐標的絕對值）"
+      },
+      "markdown_content": "判斷象限只要看 $x$ 與 $y$ 的正負符號即可；而計算點到兩坐標軸的距離時，因為距離不可能是負數，務必要加上**絕對值**，且特別小心「到 $x$ 軸的距離反而是看 $y$ 坐標」！",
+      "tables": [
+        {
+          "caption": "坐標平面各區域符號特徵與距離公式總整理",
+          "headers": [
+            "所在位置",
+            "$x$ 坐標正負",
+            "$y$ 坐標正負",
+            "範例點"
+          ],
+          "rows": [
+            [
+              "第一象限",
+              "$x > 0$（$+$）",
+              "$y > 0$（$+$）",
+              "$(3, 5)$"
+            ],
+            [
+              "第二象限",
+              "$x < 0$（$-$）",
+              "$y > 0$（$+$）",
+              "$(-2, 4)$"
+            ],
+            [
+              "第三象限",
+              "$x < 0$（$-$）",
+              "$y < 0$（$-$）",
+              "$(-3, -1)$"
+            ],
+            [
+              "第四象限",
+              "$x > 0$（$+$）",
+              "$y < 0$（$-$）",
+              "$(6, -2)$"
+            ],
+            [
+              "$x$ 軸上（不屬任何象限）",
+              "任意實數",
+              "$y = 0$",
+              "$(-4, 0)$"
+            ],
+            [
+              "$y$ 軸上（不屬任何象限）",
+              "$x = 0$",
+              "任意實數",
+              "$(0, 7)$"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「點 $(0, -5)$ 在第四象限」或是「點 $(-3, 4)$ 到 $x$ 軸的距離是 $3$」。",
+          "correction": "兩個都錯！(1) $(0, -5)$ 的 $x=0$，在 **$y$ 軸上，不屬於任何象限**；(2) 點 $(-3, 4)$ 到 $x$ 軸的垂直距離看 $y$ 坐標，應為 **$|4| = 4$**（到 $y$ 軸距離才是 $|-3| = 3$）！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：由距離與象限反求坐標",
+          "problem_md": "已知點 $P$ 在**第四象限**內，且 $P$ 點到 $x$ 軸的距離為 $3$，到 $y$ 軸的距離為 $7$，求點 $P$ 的坐標。",
+          "hint_md": "第四象限符號為 $(+, -)$；到 $y$ 軸距離決定 $|x|$，到 $x$ 軸距離決定 $|y|$。",
+          "solution_md": "1. 到 $y$ 軸距離為 $7 \\implies |x| = 7$；到 $x$ 軸距離為 $3 \\implies |y| = 3$。\n2. 因為點 $P$ 在第四象限，所以 $x > 0$ 且 $y < 0$。\n3. 故 $x = 7,\\ y = -3$，點 $P$ 的坐標為 **$(7, -3)$**。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一個點在直角坐標平面的**第二象限**內？",
+      "options": [
+        "(A) $(3, -2)$",
+        "(B) $(-4, 5)$",
+        "(C) $(0, 5)$",
+        "(D) $(-3, -1)$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "第二象限符號為 $(-, +)$。$(0, 5)$ 在 $y$ 軸上不屬於任何象限，故選 (B)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "點 $A(-5, 8)$ 到 $x$ 軸的距離與到 $y$ 軸的距離總和為多少？",
+      "answer": "13",
+      "explanation_md": "到 $x$ 軸距離為 $|8| = 8$，到 $y$ 軸距離為 $|-5| = 5$，總和為 $8 + 5 = 13$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "將點 $P(a, b)$ 向左移動 $4$ 單位、再向上移動 $3$ 單位後，到達點 $Q(-1, 2)$，則原點 $P$ 的坐標為何？",
+      "options": [
+        "(A) $(-5, 5)$",
+        "(B) $(3, 5)$",
+        "(C) $(3, -1)$",
+        "(D) $(-5, -1)$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "依題意 $a - 4 = -1 \\implies a = 3$；$b + 3 = 2 \\implies b = -1$。故 $P(3, -1)$，選 (C)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "已知點 $M(a, b)$ 在第三象限且 $|a| < |b|$，判斷點 $N(-a, a - b)$ 在哪一個象限。",
+      "answer": "第一象限",
+      "explanation_md": "點 $M(a, b)$ 在第三象限，故 $a < 0$、$b < 0$，因此 $-a > 0$。又因為 $|a| < |b|$ 且兩數皆為負，所以 $a > b$，得 $a - b > 0$。因橫、縱坐標皆為正 $(+, +)$，故點 $N$ 在第一象限。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

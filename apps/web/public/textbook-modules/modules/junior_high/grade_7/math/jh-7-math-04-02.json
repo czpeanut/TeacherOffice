@@ -1,0 +1,192 @@
+{
+  "id": "jh-7-math-04-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "4",
+    "unit_title": "第二冊 Ch1：二元一次聯立方程式",
+    "section_code": "1-2",
+    "section_title": "二元一次聯立方程式的解法（代入、加減消去法）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "二元一次聯立方程式",
+      "代入消去法",
+      "加減消去法",
+      "無解與無限多組解",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "jh-7-math-04-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：聯立方程式的意義與代入消去法",
+      "highlight_box": {
+        "label": "核心戰略：消去一個未知數",
+        "content_md": "將兩個二元一次方程式並列（記為大括號 $\\begin{cases} \\dots \\\\ \\dots \\end{cases}$），稱為**二元一次聯立方程式**；同時滿足兩式的 $(x, y)$ 稱為聯立方程式的解。\n**代入消去法三步驟**：\n1. 從其中一式整理成「$x = \\dots$」或「$y = \\dots$」。\n2. **加上括號**代入另一式，消去一個未知數變成一元一次方程式並求解。\n3. 將求出的值回代第 1 步式子，算出另一個未知數。"
+      },
+      "markdown_content": "解二元一次聯立方程式的最高指導原則，就是「**把二元變一元**」！\n\n當題目中已經寫好「$y = 2x - 1$」，或是其中一式有某個未知數的係數為 **$1$ 或 $-1$** 時，使用**代入消去法**最為直接快速。",
+      "tables": [
+        {
+          "caption": "代入消去法 vs 加減消去法 選用策略對照表",
+          "headers": [
+            "方法名稱",
+            "最適合的題型特徵",
+            "核心技巧提醒"
+          ],
+          "rows": [
+            [
+              "**代入消去法**",
+              "已表成 $y = ax+b$，或某未知數係數為 $\\pm 1$",
+              "代入另一式時，**整個算式務必加上括號**"
+            ],
+            [
+              "**加減消去法**",
+              "兩式同未知數係數相等、互為相反數，或可通乘公倍數對齊",
+              "同號相減（注意每項變號），異號相加"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-system-methods",
+          "kind": "mermaid",
+          "caption": "圖 1-2-1：二元一次聯立方程式解法選擇心智圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"整理聯立方程式\"] --> B{\"是否有係數為 ±1<br/>或已寫成 y = ... ?\"}\n  B -->|\"是\"| C[\"優先用代入消去法\"]\n  B -->|\"否\"| D[\"兩式對齊用加減消去法\"]\n  C --> E[\"解出一元並回代求另一元\"]\n  D --> E"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "將 $y = 2x + 3$ 代入 $5x - y = 9$ 時，漏掉括號寫成 $5x - 2x + 3 = 9$。",
+          "correction": "大錯！減去整個 $y$ 時必須加括號：$5x - (2x + 3) = 9 \\implies 5x - 2x - 3 = 9$！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：代入消去法求解",
+          "problem_md": "解聯立方程式 $\\begin{cases} y = 3x - 5 \\\\ 2x + 3y = 18 \\end{cases}$。",
+          "solution_md": "1. 將第一式 $y = 3x - 5$（加括號）代入第二式：\n$$2x + 3(3x - 5) = 18$$\n2. 解一元一次方程式：\n$$2x + 9x - 15 = 18 \\implies 11x = 33 \\implies x = 3$$\n3. 將 $x = 3$ 代回第一式：\n$$y = 3(3) - 5 = 4$$\n故聯立方程式的解為 **$x = 3,\\ y = 4$**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：加減消去法與無解、無限多組解判別",
+      "highlight_box": {
+        "label": "核心口訣",
+        "content_md": "**加減消去法口訣**：先將兩式對齊為 $ax + by = c$ 形式；選擇較好消去的未知數，乘以適當倍數使其係數的絕對值相同，接著「**同號相減、異號相加**」。"
+      },
+      "markdown_content": "### 進階與特殊技巧\n1. **係數含分數或小數**：先利用等量乘法公理把兩式各自化為整係數方程式再消去。\n2. **對稱係數題型**（如 $\\begin{cases} 19x + 21y = 61 \\\\ 21x + 19y = 59 \\end{cases}$）：不要硬乘公倍數！直接將「**兩式相加**」與「**兩式相減**」，就能化簡出超簡單的 $x + y$ 與 $x - y$！\n3. **無解與無限多組解**：\n   - 消去後得到 **$0 = 0$**（兩式其實是倍數相同式）$\\implies$ **無限多組解**。\n   - 消去後得到 **$0 = k$（$k \\neq 0$）**（左右矛盾）$\\implies$ **無解**。",
+      "tables": [
+        {
+          "caption": "二元一次聯立方程式解的個數判斷表",
+          "headers": [
+            "消去後化簡結果",
+            "兩式係數關係 $\\begin{cases} a_1x+b_1y=c_1 \\\\ a_2x+b_2y=c_2 \\end{cases}$",
+            "解的狀況"
+          ],
+          "rows": [
+            [
+              "算出唯一 $x, y$",
+              "$\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2}$",
+              "**恰有一組解**"
+            ],
+            [
+              "化簡變成 $0 = k$（$k \\neq 0$）",
+              "$\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$",
+              "**無解**"
+            ],
+            [
+              "化簡變成 $0 = 0$",
+              "$\\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}$",
+              "**無限多組解**"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算 $(3x + 2y) - (3x - 5y) = 10 - (-4)$ 時，誤算成 $-3y = 6$。",
+          "correction": "錯！兩式相減時**每一個符號都要減**：$2y - (-5y) = 2y + 5y = 7y$，且 $10 - (-4) = 14$，所以正確是 $7y = 14 \\implies y = 2$！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：加減消去法標準題",
+          "problem_md": "解聯立方程式 $\\begin{cases} 3x + 2y = 12 \\\\ 5x - 3y = 1 \\end{cases}$。",
+          "hint_md": "將第一式 $\\times 3$、第二式 $\\times 2$，使 $y$ 的係數變成 $+6$ 與 $-6$，再兩式相加！",
+          "solution_md": "1. 令第一式為 (1)、第二式為 (2)。\n2. (1)$\\times 3$ 得 $9x + 6y = 36$；(2)$\\times 2$ 得 $10x - 6y = 2$。\n3. 兩式相加消去 $y$：\n$$19x = 38 \\implies x = 2$$\n4. 代回 (1) 式：$3(2) + 2y = 12 \\implies 2y = 6 \\implies y = 3$。\n答：**$x = 2,\\ y = 3$**。"
+        },
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：對稱係數巧解",
+          "problem_md": "解聯立方程式 $\\begin{cases} 17x + 23y = 63 \\\\ 23x + 17y = 57 \\end{cases}$。",
+          "solution_md": "1. 兩式相加：$40x + 40y = 120 \\implies x + y = 3$ ... (3)\n2. 第二式減第一式：$6x - 6y = -6 \\implies x - y = -1$ ... (4)\n3. 由 (3) + (4)：$2x = 2 \\implies x = 1$；代入 (3) 得 $y = 2$。\n答：**$x = 1,\\ y = 2$**。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "解聯立方程式 $\\begin{cases} x = 2y - 1 \\\\ 3x - 4y = 5 \\end{cases}$，則 $x + y$ 的值為何？",
+      "options": [
+        "(A) $9$",
+        "(B) $11$",
+        "(C) $13$",
+        "(D) $15$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "代入得 $3(2y - 1) - 4y = 5 \\implies 6y - 3 - 4y = 5 \\implies 2y = 8 \\implies y = 4$；回代得 $x = 7$。故 $x + y = 7 + 4 = 11$。選 (B)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "解聯立方程式 $\\begin{cases} 2x + 5y = 16 \\\\ 2x - 3y = 0 \\end{cases}$，則 $x = $ ____，$y = $ ____。（依序填寫，以逗號分隔）",
+      "answer": "3, 2",
+      "explanation_md": "兩式相減得 $8y = 16 \\implies y = 2$；代回第二式得 $2x = 6 \\implies x = 3$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "若聯立方程式 $\\begin{cases} 3x - 2y = 6 \\\\ ax + 4y = 5 \\end{cases}$ **無解**，則 $a$ 的值為何？",
+      "options": [
+        "(A) $3$",
+        "(B) $-3$",
+        "(C) $-6$",
+        "(D) $6$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "第一式 $\\times (-2)$ 得 $-6x + 4y = -12$。要與 $ax + 4y = 5$ 無解，必須使 $x, y$ 係數成比例但常數不相等，故 $a = -6$（此時兩式左邊相同、右邊 $-12 \\neq 5$）。選 (C)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "解聯立方程式 $\\begin{cases} \\frac{x}{2} + \\frac{y}{3} = 4 \\\\ 0.3x - 0.2y = 0 \\end{cases}$。",
+      "answer": "x = 4, y = 6",
+      "explanation_md": "第一式兩邊同乘 $6$ 得 $3x + 2y = 24$；第二式兩邊同乘 $10$ 得 $3x - 2y = 0$。兩式相加得 $6x = 24 \\implies x = 4$；代回 $3(4) - 2y = 0 \\implies y = 6$。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

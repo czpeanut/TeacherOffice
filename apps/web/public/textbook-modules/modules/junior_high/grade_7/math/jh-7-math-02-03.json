@@ -1,0 +1,233 @@
+{
+  "id": "jh-7-math-02-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第一冊 Ch2：分數的運算與指數",
+    "section_code": "2-3",
+    "section_title": "指數記法與科學記號",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "指數律",
+      "零次方",
+      "負指數",
+      "科學記號",
+      "位數判斷",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "jh-7-math-01-03",
+    "jh-7-math-02-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：指數律與零次方、負整數次方",
+      "highlight_box": {
+        "label": "核心公式（五大指數律）",
+        "content_md": "設 $a, b \\neq 0$，$m, n$ 為整數：\n1. **同底相乘，指數相加**：$a^m \\times a^n = a^{m+n}$\n2. **同底相除，指數相減**：$a^m \\div a^n = a^{m-n}$\n3. **次方再乘方，指數相乘**：$(a^m)^n = a^{mn}$\n4. **乘積的次方，次方分配**：$(a \\times b)^n = a^n \\times b^n$\n5. **零指數與負整數指數（特別用於 $10$ 的冪次）**：$a^0 = 1$；$10^{-n} = \\frac{1}{10^n}$"
+      },
+      "markdown_content": "在 108 課綱中，七年級主要先以正整數指數建立指數律，並透過「每次除以 $10$」的規律延伸出 **$10^0 = 1$** 與 **$10^{-n} = \\frac{1}{10^n}$**，作為學習科學記號的基礎。\n\n### 指數律記憶關鍵\n- 指數律只適用於**乘法與除法**（同底數相乘除，或同指數相乘除）。\n- **加減法沒有指數律**！遇到如 $2^5 + 2^5$ 時，要看成「$2$ 個 $2^5$」$= 2 \\times 2^5 = 2^6$。",
+      "tables": [
+        {
+          "caption": "指數律正確公式與常見誤區對照表",
+          "headers": [
+            "運算類型",
+            "正確法則",
+            "常見錯誤寫法",
+            "範例驗證"
+          ],
+          "rows": [
+            [
+              "同底相乘",
+              "$a^m \\times a^n = a^{m+n}$",
+              "誤寫成 $a^{m \\times n}$",
+              "$2^3 \\times 2^4 = 2^7 = 128$"
+            ],
+            [
+              "同底相除",
+              "$a^m \\div a^n = a^{m-n}$",
+              "誤寫成 $a^{m \\div n}$",
+              "$3^6 \\div 3^2 = 3^4 = 81$"
+            ],
+            [
+              "次方再次方",
+              "$(a^m)^n = a^{mn}$",
+              "誤寫成 $a^{m+n}$",
+              "$(2^3)^2 = 2^6 = 64$"
+            ],
+            [
+              "零次方",
+              "$a^0 = 1$（$a \\neq 0$）",
+              "誤寫成 $0$",
+              "$7^0 = 1,\\ (-5)^0 = 1$"
+            ],
+            [
+              "同底相加",
+              "提出公因數合併",
+              "誤寫成 $a^{m+m}$",
+              "$3^4 + 3^4 + 3^4 = 3 \\times 3^4 = 3^5$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-powers-of-10",
+          "kind": "svg",
+          "caption": "圖 2-3-1：從 10³ 到 10⁻³ 的規律遞推，自然理解 10⁰ = 1 與負指數",
+          "alt_text": "從左到右顯示 10 的 3 次方到 -3 次方每次除以 10 的數值變化圖",
+          "code": "<svg viewBox=\"0 0 530 145\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr-p10\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#6b7280\"/>\n    </marker>\n  </defs>\n  <rect x=\"17\" y=\"52\" width=\"56\" height=\"58\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><text x=\"45\" y=\"76\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">10³</text><text x=\"45\" y=\"99\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">1000</text><line x1=\"74\" y1=\"42\" x2=\"88\" y2=\"42\" stroke=\"#6b7280\" stroke-width=\"1.6\" marker-end=\"url(#arr-p10)\"/><text x=\"81.0\" y=\"34\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">÷10</text><rect x=\"89\" y=\"52\" width=\"56\" height=\"58\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><text x=\"117\" y=\"76\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">10²</text><text x=\"117\" y=\"99\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">100</text><line x1=\"146\" y1=\"42\" x2=\"160\" y2=\"42\" stroke=\"#6b7280\" stroke-width=\"1.6\" marker-end=\"url(#arr-p10)\"/><text x=\"153.0\" y=\"34\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">÷10</text><rect x=\"161\" y=\"52\" width=\"56\" height=\"58\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><text x=\"189\" y=\"76\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">10¹</text><text x=\"189\" y=\"99\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">10</text><line x1=\"218\" y1=\"42\" x2=\"232\" y2=\"42\" stroke=\"#6b7280\" stroke-width=\"1.6\" marker-end=\"url(#arr-p10)\"/><text x=\"225.0\" y=\"34\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">÷10</text><rect x=\"233\" y=\"52\" width=\"56\" height=\"58\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.8\"/><text x=\"261\" y=\"76\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#059669\">10⁰</text><text x=\"261\" y=\"99\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">1</text><line x1=\"290\" y1=\"42\" x2=\"304\" y2=\"42\" stroke=\"#6b7280\" stroke-width=\"1.6\" marker-end=\"url(#arr-p10)\"/><text x=\"297.0\" y=\"34\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">÷10</text><rect x=\"305\" y=\"52\" width=\"56\" height=\"58\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><text x=\"333\" y=\"76\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#dc2626\">10⁻¹</text><text x=\"333\" y=\"99\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">0.1</text><line x1=\"362\" y1=\"42\" x2=\"376\" y2=\"42\" stroke=\"#6b7280\" stroke-width=\"1.6\" marker-end=\"url(#arr-p10)\"/><text x=\"369.0\" y=\"34\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">÷10</text><rect x=\"377\" y=\"52\" width=\"56\" height=\"58\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><text x=\"405\" y=\"76\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#dc2626\">10⁻²</text><text x=\"405\" y=\"99\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">0.01</text><line x1=\"434\" y1=\"42\" x2=\"448\" y2=\"42\" stroke=\"#6b7280\" stroke-width=\"1.6\" marker-end=\"url(#arr-p10)\"/><text x=\"441.0\" y=\"34\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">÷10</text><rect x=\"449\" y=\"52\" width=\"56\" height=\"58\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><text x=\"477\" y=\"76\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#dc2626\">10⁻³</text><text x=\"477\" y=\"99\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">0.001</text>\n  <text x=\"265\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4b5563\">指數每減 1 就除以 10，因此自然得出 10⁰ = 1，10⁻ⁿ = 1 / 10ⁿ</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算 $5^3 \\times 5^2$ 時，把指數相乘得到 $5^6$；或者看到 $2^4 + 2^4$ 寫成 $2^8$。",
+          "correction": "錯！同底相乘是指數**相加**：$5^3 \\times 5^2 = 5^{3+2} = 5^5$；同底相加沒有指數律，$2^4 + 2^4 = 2 \\times 2^4 = 2^5$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：指數律化簡與換底",
+          "problem_md": "化簡並以乘方形式表示：\n(1) $(2^3)^4 \\times 2^5 \\div 4^2$\n(2) $25^3 \\times 4^6$",
+          "hint_md": "(1) 先把 $4$ 改寫為 $2^2$；(2) 把 $25 = 5^2$ 與 $4 = 2^2$ 拆開，湊成 $10$ 的次方！",
+          "solution_md": "(1) $4^2 = (2^2)^2 = 2^4$，故：\n$$\\text{原式} = 2^{12} \\times 2^5 \\div 2^4 = 2^{12+5-4} = 2^{13}$$\n(2) $25^3 \\times 4^6 = (5^2)^3 \\times (2^2)^6 = 5^6 \\times 2^{12} = 5^6 \\times 2^6 \\times 2^6 = (5 \\times 2)^6 \\times 2^6 = 10^6 \\times 64 = 6.4 \\times 10^7$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：科學記號的表示、大小比較與運算",
+      "highlight_box": {
+        "label": "核心定義",
+        "content_md": "任何正數都可以寫成 **$a \\times 10^n$** 的形式，稱為**科學記號**，其中：\n- **$1 \\le a < 10$**（$a$ 的整數部分只能有 $1$ 位非零數字！）\n- **$n$ 為整數**（正整數、$0$ 或負整數）。"
+      },
+      "markdown_content": "科學記號專門用來簡潔地記錄「極大」或「極小」的數（如天文距離、人口數、奈米尺度）。\n\n### 科學記號與位數判斷秘訣\n將一個正數改寫成 $a \\times 10^n$（$1 \\le a < 10$）：\n- 當 $n > 0$（大數）：這個數的整數部分共有 **$n + 1$ 位數**。\n- 當 $n < 0$（純小數）：這個數從**小數點後第 $|n|$ 位**開始出現第一個非零數字。\n\n### 科學記號的比較大小與運算\n1. **比大小**：先比較 $10$ 的次方 **$n$**（$n$ 越大數越大）；若 $n$ 相同，再比較前面的係數 **$a$**。\n2. **乘除運算**：係數與係數相乘除，$10$ 的冪次依指數律相加減，最後記得調整成 $1 \\le a < 10$。\n3. **加減運算**：將兩數調整成**相同的 $10^n$** 後再提出公因數做加減。",
+      "tables": [
+        {
+          "caption": "科學記號 $a \\times 10^n$ 與位數/小數點位置對照表",
+          "headers": [
+            "原數",
+            "科學記號",
+            "$n$ 值",
+            "位數 / 非零數字位置"
+          ],
+          "rows": [
+            [
+              "$380000$",
+              "$3.8 \\times 10^5$",
+              "$5$",
+              "整數部分共 $5+1 = 6$ 位數"
+            ],
+            [
+              "$7.5$",
+              "$7.5 \\times 10^0$",
+              "$0$",
+              "整數部分共 $0+1 = 1$ 位數"
+            ],
+            [
+              "$0.0042$",
+              "$4.2 \\times 10^{-3}$",
+              "$-3$",
+              "小數點後第 $3$ 位開始出現非零數字 $4$"
+            ],
+            [
+              "$0.000009$",
+              "$9 \\times 10^{-6}$",
+              "$-6$",
+              "小數點後第 $6$ 位開始出現非零數字 $9$"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算 $(4 \\times 10^5) \\times (5 \\times 10^3)$ 後，直接寫答案為 $20 \\times 10^8$。",
+          "correction": "錯！$20$ 不符合 $1 \\le a < 10$ 的規定！必須把 $20$ 改寫為 $2 \\times 10^1$，所以正確科學記號為 $2 \\times 10^1 \\times 10^8 = 2 \\times 10^9$。"
+        },
+        {
+          "myth": "以為 $2.3 \\times 10^{-4}$ 比 $5.1 \\times 10^{-5}$ 小（只看到 $-4$ 的數字比 $-5$ 小）。",
+          "correction": "錯！負整數中 **$-4 > -5$**！$10^{-4} = 0.0001$ 比 $10^{-5} = 0.00001$ 大 $10$ 倍，因此 $2.3 \\times 10^{-4} > 5.1 \\times 10^{-5}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：科學記號的換算與乘除計算",
+          "problem_md": "已知 $1$ 奈米 $= 10^{-9}$ 公尺。若某種病毒的直徑約為 $120$ 奈米，請問此直徑是多少公尺？（請以科學記號表示）",
+          "solution_md": "1. $120$ 奈米 $= 120 \\times 10^{-9}$ 公尺。\n2. 將 $120$ 化為 $1.2 \\times 10^2$：\n$$1.2 \\times 10^2 \\times 10^{-9} = 1.2 \\times 10^{2 + (-9)} = 1.2 \\times 10^{-7}\\text{（公尺）}$$"
+        },
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：科學記號的加減運算",
+          "problem_md": "計算 $(3.6 \\times 10^6) + (4.5 \\times 10^5)$，並以科學記號表示結果。",
+          "hint_md": "先將較小次方 $10^5$ 配合較大次方化成 $10^6$，或全化成 $10^5$ 後再調整。",
+          "solution_md": "將兩項統一成 $10^6$：\n- $4.5 \\times 10^5 = 0.45 \\times 10^6$\n- 原式 $= (3.6 + 0.45) \\times 10^6 = 4.05 \\times 10^6$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一個算式是**正確**的？",
+      "options": [
+        "(A) $3^2 \\times 3^4 = 3^8$",
+        "(B) $(5^2)^3 = 5^5$",
+        "(C) $4^3 + 4^3 = 4^6$",
+        "(D) $(-2)^0 = 1$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "(A) $3^2 \\times 3^4 = 3^6$；(B) $(5^2)^3 = 5^6$；(D) 任何非零數的 $0$ 次方皆為 $1$；(C) $4^3 + 4^3 = 2 \\times 4^3 = 2^7$。故選 (D)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "將 $0.000705$ 以科學記號表示為何？",
+      "answer": "7.05 × 10^-4",
+      "explanation_md": "第一個非零數字 $7$ 在小數點後第 $4$ 位，故寫作 $7.05 \\times 10^{-4}$。",
+      "answer_type": "fill_in",
+      "answer_display": "$7.05  \\times  10^{-4}$"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "已知 $a = 8.2 \\times 10^{-6}$、$b = 3.9 \\times 10^{-5}$、$c = 4.5 \\times 10^{-6}$，則 $a, b, c$ 三數的大小順序為何？",
+      "options": [
+        "(A) $b > a > c$",
+        "(B) $a > c > b$",
+        "(C) $b > c > a$",
+        "(D) $c > a > b$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "先比 $10$ 的次方：$-5 > -6$，故 $b$ 最大；再比 $a$ 與 $c$ 的係數：$8.2 > 4.5$，故 $a > c$。因此 $b > a > c$，選 (A)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "計算 $(6.4 \\times 10^{-3}) \\div (8 \\times 10^4)$，並以科學記號表示答案。",
+      "answer": "8 × 10^-8",
+      "explanation_md": "係數相除 $6.4 \\div 8 = 0.8$，$10$ 的冪次相減 $10^{-3-4} = 10^{-7}$。故得 $0.8 \\times 10^{-7} = (8 \\times 10^{-1}) \\times 10^{-7} = 8 \\times 10^{-8}$。",
+      "answer_type": "calculation",
+      "answer_display": "$8  \\times  10^{-8}$"
+    }
+  ],
+  "extensions": []
+}

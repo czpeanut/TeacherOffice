@@ -1,0 +1,276 @@
+{
+  "id": "jh-8-eng-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "上",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第三冊：過去進行式、不定詞/動名詞與未來式",
+    "section_code": "1-1",
+    "section_title": "過去進行式與從屬連接詞 (when / while)",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 2,
+    "tags": [
+      "過去進行式",
+      "when",
+      "while",
+      "從屬連接詞",
+      "時態辨析",
+      "108課綱"
+    ],
+    "estimated_minutes": 40
+  },
+  "prerequisites": [
+    "現在進行式",
+    "過去簡單式"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：過去進行式的構成與使用時機",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "**過去進行式肯定句型**：`主詞 + was / were + V-ing`\n- **單數主詞**（`I / He / She / It / 單數名詞`）搭配 `was`\n- **複數主詞**（`You / We / They / 複數名詞`）搭配 `were`\n- **使用時機**：表示「**過去某個特定時間點**」或「**過去某段時間內**」正在進行的動作。"
+      },
+      "markdown_content": "過去進行式用來描繪過去某一時刻「正在發生」的畫面，常與明確的過去時間點連用，例如 `at 8:00 last night`、`at that time`、`then` 等。\n\n### 1. 句型變化規則\n- **肯定句**：`S + was / were + V-ing ...`\n  例：Amy `was reading` a comic book at 9 p.m. yesterday.（Amy 昨天晚上九點正在看漫畫。）\n- **否定句**：`S + wasn't / weren't + V-ing ...`\n  例：They `weren't playing` basketball then.（他們那時沒有在打籃球。）\n- **Yes/No 疑問句**：`Was / Were + S + V-ing ...?`\n  例：`Were` you `sleeping` at that time? — Yes, I `was`. / No, I `wasn't`.\n- **Wh- 疑問句**：`Wh-疑問詞 + was / were + S + V-ing ...?`\n  例：What `was` Tom `doing` at 7:30 this morning?\n\n### 2. 不能使用進行式的「狀態動詞」\n表達心理狀態、感官知覺或所有關係的動詞，通常**不用**於過去進行式，應改用**過去簡單式**：\n- 心理與認知：`know`（知道）、`think`（認為）、`believe`（相信）、`understand`（了解）、`remember`（記得）\n- 情感好惡：`like`（喜歡）、`love`（愛）、`hate`（討厭）、`want`（想要）、`need`（需要）\n- 所有關係：`have`（擁有，表「吃／舉辦／玩得開心」時可用進行式）、`own`（擁有）",
+      "tables": [
+        {
+          "caption": "過去進行式 vs. 現在進行式 vs. 過去簡單式對照表",
+          "headers": [
+            "時態名稱",
+            "動詞結構",
+            "核心語意",
+            "常見時間副詞"
+          ],
+          "rows": [
+            [
+              "現在進行式",
+              "am / is / are + V-ing",
+              "現在說話當下正在進行的動作",
+              "now, right now, Look!, Listen!"
+            ],
+            [
+              "過去進行式",
+              "was / were + V-ing",
+              "過去某一特定時刻正在進行的動作",
+              "at 8:00 last night, at that time, then"
+            ],
+            [
+              "過去簡單式",
+              "V-ed / 不規則過去式",
+              "過去已發生並結束的事實或習慣",
+              "yesterday, last week, two days ago"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到「昨天晚上」就一定用過去進行式：I was watching TV last night.",
+          "correction": "視語意而定！若只是陳述昨天晚上做過這件事（沒有強調特定時刻正在做），通常用過去簡單式 `I watched TV last night.`；若加上特定時間點如 `at 8:00 last night`，才用過去進行式 `I was watching TV at 8:00 last night.`。"
+        },
+        {
+          "myth": "主詞是 you 時，過去式單數「你」應該用 was。",
+          "correction": "錯！無論 `you` 指「你」或「你們」，be 動詞過去式一律搭配 `were`（`Were you studying?`）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：過去進行式基本句型與時間點判斷",
+          "problem_md": "根據句意填入適當的動詞形式：\n1. A: What ______ your brother ______ (do) at 10 p.m. last Sunday?\n   B: He ______ (take) a shower then.\n2. At that time, I ______ (know) the answer, so I raised my hand.",
+          "hint_md": "第 1 題有明確過去時間點 `at 10 p.m. last Sunday` 與 `then`；第 2 題動詞 `know` 屬於認知狀態動詞。",
+          "solution_md": "1. 主詞 `your brother` 為第三人稱單數，搭配時間點 `at 10 p.m. last Sunday` 與 `then`，動作正在進行：\n   - A: What **was** your brother **doing** at 10 p.m. last Sunday?\n   - B: He **was taking** a shower then.（去 e 加 ing）\n2. `know` 為狀態動詞，不用進行式，故填過去簡單式：**knew**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：從屬連接詞 when 與 while 的用法與時態搭配",
+      "highlight_box": {
+        "label": "關鍵辨析口訣",
+        "content_md": "- **`when`（當……的時候）**：後面接**短暫／瞬間動作**（過去簡單式 `V-ed`）為主，亦可接持續動作。\n- **`while`（當……的期間）**：強調動作持續進行，後面接**持續動作**（過去進行式 `was/were + V-ing`）。\n- **口訣**：「長動作正在進行，短動作突然打斷」→ **長用進行 (`while`)，短用過去 (`when`)**。"
+      },
+      "markdown_content": "在敘述過去事件時，常使用從屬連接詞 `when` 或 `while` 連接主要子句與時間副詞子句，表達兩個動作之間的先後或同時關係。\n\n### 1. 三大經典搭配情境\n- **情境 A：長動作進行中，被短動作打斷（最常考）**\n  - `S1 + was/were + V-ing` + `when + S2 + V-ed`.\n    例：I `was sleeping` **when** the phone `rang`.（電話響時，我正在睡覺。）\n  - `While + S1 + was/were + V-ing`, `S2 + V-ed`.\n    例：**While** I `was sleeping`, the phone `rang`.（在我睡覺期間，電話響了。）\n- **情境 B：兩個長動作同時持續進行**\n  - `S1 + was/were + V-ing` + `while` + `S2 + was/were + V-ing`.\n    例：Mom `was cooking` dinner **while** Dad `was washing` the car.（媽媽煮晚餐時，爸爸正在洗車。）\n- **情境 C：兩個連續發生的短動作（僅用 `when`）**\n  - `When + S1 + V-ed`, `S2 + V-ed`.\n    例：**When** I `got` home, I `took` off my shoes.（我一回到家就脫掉鞋子。）\n\n### 2. 逗號位置規則\n- `When / While` 子句放**句首**時，兩子句之間**必須加逗號**。\n- `When / While` 子句放**句中**時，通常**不加逗號**。",
+      "tables": [
+        {
+          "caption": "when 與 while 用法完整比較表",
+          "headers": [
+            "連接詞",
+            "後方常接時態",
+            "動作特性",
+            "是否可接兩短動作連續發生",
+            "例句示範"
+          ],
+          "rows": [
+            [
+              "when",
+              "過去簡單式 (V-ed) 或 過去進行式",
+              "可接短暫瞬間動作或持續動作",
+              "可以（When A happened, B happened.）",
+              "We were eating dinner when Eric arrived."
+            ],
+            [
+              "while",
+              "過去進行式 (was/were + V-ing)",
+              "強調一段時間內持續進行的動作",
+              "不可以（不可接單純瞬間動作）",
+              "While we were eating dinner, Eric arrived."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-when-while-timeline",
+          "kind": "svg",
+          "caption": "圖 1-1-1：過去進行式與過去簡單式的時間軸關係（長動作被短動作打斷）",
+          "alt_text": "一條過去時間軸，上方長條波浪代表 was/were V-ing 持續動作，中間垂直箭頭代表 when + V-ed 瞬間打斷動作",
+          "code": "<svg viewBox=\"0 0 560 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n    <marker id=\"arrow-red\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <!-- Main Timeline -->\n  <line x1=\"35\" y1=\"150\" x2=\"525\" y2=\"150\" stroke=\"#334155\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/>\n  <text x=\"65\" y=\"174\" font-size=\"13\" font-weight=\"bold\" fill=\"#475569\" text-anchor=\"middle\">過去</text>\n  <text x=\"460\" y=\"174\" font-size=\"13\" font-weight=\"bold\" fill=\"#475569\" text-anchor=\"middle\">現在 (Now)</text>\n  <circle cx=\"460\" cy=\"150\" r=\"5\" fill=\"#334155\"/>\n  <!-- Long action bar -->\n  <rect x=\"85\" y=\"92\" width=\"260\" height=\"28\" rx=\"14\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"215\" y=\"111\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">持續長動作：was / were + V-ing</text>\n  <!-- While bracket -->\n  <text x=\"215\" y=\"80\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"middle\">While I was sleeping (期間)</text>\n  <!-- Interrupting short action -->\n  <line x1=\"215\" y1=\"36\" x2=\"215\" y2=\"142\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"4,3\" marker-end=\"url(#arrow-red)\"/>\n  <circle cx=\"215\" cy=\"150\" r=\"5\" fill=\"#dc2626\"/>\n  <rect x=\"125\" y=\"10\" width=\"180\" height=\"24\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"215\" y=\"27\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">瞬間打斷：when the phone rang</text>\n  <text x=\"280\" y=\"198\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\" text-anchor=\"middle\">I was sleeping when the phone rang. ＝ While I was sleeping, the phone rang.</text>\n</svg>"
+        },
+        {
+          "visual_id": "vis-when-while-mermaid",
+          "kind": "mermaid",
+          "caption": "圖 1-1-2：when 與 while 子句時態判斷流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[連接兩個過去動作] --> B{是否為兩者同時持續進行?}\n  B -->|是| C[主句用過去進行式 <br/>+ while + 子句用過去進行式]\n  B -->|否| D{是一長一短互相交會嗎?}\n  D -->|是| E[長動作: <br/>was/were + V-ing]\n  D -->|是| F[短動作: <br/>V-ed 過去簡單式]\n  E --> G[用 while <br/>帶出長動作 / 用 when 帶出短動作]\n  D -->|否：連續短動作| H[兩句皆用過去簡單式 <br/>+ when]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要看到 when 就一定要用過去簡單式，看到 while 就一定要用過去進行式，完全不能互換。",
+          "correction": "不能直接畫等號！`when` 其實也可接過去進行式（如 `When I was walking home, I saw a dog.`），但國中會考考題通常以 `when + 過去簡單式`、`while + 過去進行式` 來區分語意，切忌在 `while` 後面接瞬間動作如 `arrived`、`rang`。"
+        },
+        {
+          "myth": "將 `When the bell rang, we were having class.` 改寫成 `While` 句型時寫成 `While the bell rang, we were having class.`",
+          "correction": "錯！`while` 後面必須接持續進行的動作（長動作），正確改寫應將 `while` 移到「正在上課」那一句：`While we were having class, the bell rang.`"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：when 與 while 的句型轉換與時態填空",
+          "problem_md": "請依提示完成句子：\n1. I was walking in the park when I met my old friend.（用 `While` 放句首改寫，句意不變）\n2. While my sister ______ (listen) to music, my brother ______ (play) video games.",
+          "hint_md": "第 1 題注意 `While` 必須引導持續動作；第 2 題為兩個同時進行的動作。",
+          "solution_md": "1. **While** I **was walking** in the park**,** I **met** my old friend.（注意句首子句後需加逗號）\n2. 兩人同時各自進行持續性的動作，兩格皆用過去進行式：**was listening**；**was playing**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：時間副詞與綜合時態判別（簡單式 vs. 進行式）",
+      "highlight_box": {
+        "label": "段考解題三步驟",
+        "content_md": "1. **抓時間線索**：區分是「整段過去時間（yesterday）」還是「過去某一刻（at 7 last night）」。\n2. **看動詞屬性**：狀態動詞（know, like, have表擁有）不用進行式。\n3. **辨動作長短**：一長一短搭配 `when / while` 時，判斷哪個動作正在背景發生。"
+      },
+      "markdown_content": "國中段考與會考常將「現在進行式」、「過去簡單式」與「過去進行式」混合出題，考驗學生能否從上下文語境判斷動作發生的時間點。\n\n### 常見陷阱對比\n- **有時間點 vs. 無特定時間點**：\n  - What `did` you `do` last night?（昨晚做了什麼？$\\rightarrow$ 問整晚的事實）\n  - What `were` you `doing` at nine last night?（昨晚九點正在做什麼？$\\rightarrow$ 問特定時刻進行中的動作）\n- **過去習慣 vs. 過去進行**：\n  - My grandpa `walked` the dog every morning ten years ago.（十年前每天早上的習慣 $\\rightarrow$ 用**過去簡單式**，不可用進行式）",
+      "tables": [
+        {
+          "caption": "時間關鍵字與動詞時態快速對應表",
+          "headers": [
+            "時間／語境線索",
+            "適用時態",
+            "例句"
+          ],
+          "rows": [
+            [
+              "at + 過去時間點 (at 8:00 yesterday)",
+              "過去進行式",
+              "She was studying English at 8:00 yesterday."
+            ],
+            [
+              "then / at that time（那時）",
+              "過去進行式",
+              "We were having dinner at that time."
+            ],
+            [
+              "every day + 過去時間 (every day last summer)",
+              "過去簡單式（過去習慣）",
+              "He swam every day last summer."
+            ],
+            [
+              "Look! / Listen! / now",
+              "現在進行式",
+              "Look! The bus is coming."
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到 `then` 一定就是過去簡單式「然後」。",
+          "correction": "小心！`then` 在句中有兩種意思：當「然後」表動作接續時用過去簡單式（`I got up, and then I brushed my teeth.`）；當「那時（at that time）」表過去某時刻正在進行時，要搭配過去進行式（`I was sleeping then.`）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：對話情境中的時態判別",
+          "problem_md": "A: I called you at eight last night, but nobody answered. Where were you?\nB: Sorry, I ______ in the kitchen, so I didn't hear the phone.\n(A) cook  (B) cooked  (C) was cooking  (D) am cooking",
+          "hint_md": "A 問的是「昨晚八點打電話給你那瞬間」，B 正在做什麼才沒聽到電話。",
+          "solution_md": "答案為 **(C) was cooking**。\n解析：由前句 `called you at eight last night` 可知，昨晚八點電話響起的那一刻，B **正在廚房煮飯**，屬於過去特定時間點進行中的動作，故選過去進行式 `was cooking`。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "Lisa ______ the piano in her room at five yesterday afternoon.",
+      "options": [
+        "(A) was practicing",
+        "(B) practiced",
+        "(C) is practicing",
+        "(D) practices"
+      ],
+      "answer": "(A)",
+      "explanation_md": "句尾有明確的過去時間點 `at five yesterday afternoon`（昨天下午五點整），強調該時刻正在進行的動作，故主詞 `Lisa` 搭配過去進行式 `was practicing`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "______ my brother was taking a nap on the sofa, Mom came home with some fruit.",
+      "options": [
+        "(A) Before",
+        "(B) While",
+        "(C) Because",
+        "(D) After"
+      ],
+      "answer": "(B)",
+      "explanation_md": "前方子句為過去進行式 `was taking a nap`（持續動作），後方子句為過去簡單式 `came home`（打斷的短動作），表示「當哥哥正在午睡期間，媽媽買水果回家了」，故選 `While`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "A: Why didn't you join our online meeting at 3 p.m.?\nB: Oh, I ______ a heavy box into my room then and ______ my phone.\n",
+      "options": [
+        "(A) moved; wasn't noticing",
+        "(B) am moving; don't notice",
+        "(C) was moving; didn't notice",
+        "(D) was moving; wasn't noticing"
+      ],
+      "answer": "(C)",
+      "explanation_md": "第一格搭配 `at 3 p.m.` 與 `then`（那時），描述當時正在搬重箱子，用過去進行式 `was moving`；第二格動詞 `notice`（注意到）為瞬間感官認知動詞，不用進行式，且整句為過去情境，故選過去簡單式否定 `didn't notice`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "依提示改寫句子（請注意標點符號與大小寫）：\nWhen the earthquake hit, Kevin was brushing his teeth.\n（請用 `While` 置於句首改寫，維持原意）",
+      "answer": "While Kevin was brushing his teeth, the earthquake hit.",
+      "explanation_md": "`while` 必須引導持續進行的動作（`was brushing his teeth`），且從屬子句放句首時，兩子句之間須加上逗號，主句為短動作 `the earthquake hit`。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

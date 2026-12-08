@@ -1,0 +1,2528 @@
+{
+  "curriculum_version": "108-tw-2026.3-verified",
+  "grades": [
+    {
+      "grade": 7,
+      "stage": "junior_high",
+      "label": "國中七年級（國一：第一冊、第二冊）",
+      "subjects": [
+        {
+          "subject": "chinese",
+          "subject_name": "國文",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第一冊：古典詩詞與記敘散文",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-7-chi-01-01",
+                  "section_code": "1-1",
+                  "section_title": "絕句與律詩格律判別",
+                  "module_path": "modules/junior_high/grade_7/chinese/jh-7-chi-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-chi-01-02",
+                  "section_code": "1-2",
+                  "section_title": "記敘文寫作結構與常見修辭（譬喻、轉化、排比）",
+                  "module_path": "modules/junior_high/grade_7/chinese/jh-7-chi-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-chi-01-03",
+                  "section_code": "1-3",
+                  "section_title": "論語選讀與文言虛字入門（之、乎、者、也）",
+                  "module_path": "modules/junior_high/grade_7/chinese/jh-7-chi-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第二冊：寓言、筆記小說與抒情散文",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-7-chi-02-01",
+                  "section_code": "2-1",
+                  "section_title": "筆記小說與寓言寓意分析",
+                  "module_path": "modules/junior_high/grade_7/chinese/jh-7-chi-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-chi-02-02",
+                  "section_code": "2-2",
+                  "section_title": "現代詩意象與借景抒情技巧",
+                  "module_path": "modules/junior_high/grade_7/chinese/jh-7-chi-02-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "english",
+          "subject_name": "英文",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第一冊：基礎句型與現在簡單式",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-7-eng-01-01",
+                  "section_code": "1-1",
+                  "section_title": "Be動詞、人稱代名詞與疑問句",
+                  "module_path": "modules/junior_high/grade_7/english/jh-7-eng-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-eng-01-02",
+                  "section_code": "1-2",
+                  "section_title": "名詞單複數、冠詞與指示代名詞",
+                  "module_path": "modules/junior_high/grade_7/english/jh-7-eng-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-eng-01-03",
+                  "section_code": "1-3",
+                  "section_title": "現在簡單式與頻率副詞",
+                  "module_path": "modules/junior_high/grade_7/english/jh-7-eng-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第二冊：現在進行式與過去簡單式",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-7-eng-02-01",
+                  "section_code": "2-1",
+                  "section_title": "現在進行式與祈使句",
+                  "module_path": "modules/junior_high/grade_7/english/jh-7-eng-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-eng-02-02",
+                  "section_code": "2-2",
+                  "section_title": "可數/不可數名詞與數量詞",
+                  "module_path": "modules/junior_high/grade_7/english/jh-7-eng-02-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-eng-02-03",
+                  "section_code": "2-3",
+                  "section_title": "Be動詞與一般動詞過去簡單式",
+                  "module_path": "modules/junior_high/grade_7/english/jh-7-eng-02-03.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "math",
+          "subject_name": "數學",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第一冊 Ch1：數與數線",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-7-math-01-01",
+                  "section_code": "1-1",
+                  "section_title": "正數與負數（負數意義、數線與絕對值）",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-math-01-02",
+                  "section_code": "1-2",
+                  "section_title": "正負數的加減",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-math-01-03",
+                  "section_code": "1-3",
+                  "section_title": "正負數的乘除與整數四則運算",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第一冊 Ch2：分數的運算與指數",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-7-math-02-01",
+                  "section_code": "2-1",
+                  "section_title": "因數與倍數（質因數分解、最大公因數、最小公倍數）",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-math-02-02",
+                  "section_code": "2-2",
+                  "section_title": "分數的加減與乘除",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-02-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-math-02-03",
+                  "section_code": "2-3",
+                  "section_title": "指數記法與科學記號",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-02-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "3",
+              "unit_title": "第一冊 Ch3：代數式與一元一次方程式",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-7-math-03-01",
+                  "section_code": "3-1",
+                  "section_title": "代數式的化簡",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-03-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-math-03-02",
+                  "section_code": "3-2",
+                  "section_title": "一元一次方程式的列式與求解",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-03-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-math-03-03",
+                  "section_code": "3-3",
+                  "section_title": "一元一次方程式應用問題",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-03-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "4",
+              "unit_title": "第二冊 Ch1：二元一次聯立方程式",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-7-math-04-01",
+                  "section_code": "1-1",
+                  "section_title": "二元一次方程式",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-04-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-math-04-02",
+                  "section_code": "1-2",
+                  "section_title": "二元一次聯立方程式的解法（代入、加減消去法）",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-04-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-math-04-03",
+                  "section_code": "1-3",
+                  "section_title": "應用問題",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-04-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "5",
+              "unit_title": "第二冊 Ch2：直角坐標平面與二元一次方程式的圖形",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-7-math-05-01",
+                  "section_code": "2-1",
+                  "section_title": "認識直角坐標平面",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-05-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-math-05-02",
+                  "section_code": "2-2",
+                  "section_title": "二元一次方程式的圖形",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-05-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "6",
+              "unit_title": "第二冊 Ch3–5：比例式、不等式與統計圖表",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-7-math-06-01",
+                  "section_code": "6-1",
+                  "section_title": "比例與比值、正比與反比",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-06-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-math-06-02",
+                  "section_code": "6-2",
+                  "section_title": "一元一次不等式的意義、解法與應用",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-06-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-math-06-03",
+                  "section_code": "6-3",
+                  "section_title": "統計圖表（長條、圓形、折線圖）與平均數、中位數、眾數",
+                  "module_path": "modules/junior_high/grade_7/math/jh-7-math-06-03.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "biology",
+          "subject_name": "生物",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第一冊：科學方法、細胞與養分",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-7-bio-01-01",
+                  "section_code": "1-1",
+                  "section_title": "細胞的構造與功能",
+                  "module_path": "modules/junior_high/grade_7/biology/jh-7-bio-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-bio-01-02",
+                  "section_code": "1-2",
+                  "section_title": "顯微鏡操作、生命現象與物質進出細胞（擴散、滲透）",
+                  "module_path": "modules/junior_high/grade_7/biology/jh-7-bio-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-bio-01-03",
+                  "section_code": "1-3",
+                  "section_title": "酵素特性、光合作用與消化作用",
+                  "module_path": "modules/junior_high/grade_7/biology/jh-7-bio-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第二冊：運輸、協調、生殖遺傳與演化生態",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-7-bio-02-01",
+                  "section_code": "2-1",
+                  "section_title": "植物維管束與動物循環系統",
+                  "module_path": "modules/junior_high/grade_7/biology/jh-7-bio-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-bio-02-02",
+                  "section_code": "2-2",
+                  "section_title": "神經與內分泌系統、體溫與血糖恆定",
+                  "module_path": "modules/junior_high/grade_7/biology/jh-7-bio-02-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-bio-02-03",
+                  "section_code": "2-3",
+                  "section_title": "細胞分裂、減數分裂與孟德爾遺傳法則",
+                  "module_path": "modules/junior_high/grade_7/biology/jh-7-bio-02-03.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-bio-02-04",
+                  "section_code": "2-4",
+                  "section_title": "生物演化（天擇說）、五界分類與生態系",
+                  "module_path": "modules/junior_high/grade_7/biology/jh-7-bio-02-04.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "history",
+          "subject_name": "歷史",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第一冊：臺灣史（上）— 史前至清帝國時期",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-7-his-01-01",
+                  "section_code": "1-1",
+                  "section_title": "史前文化與臺灣南島語族",
+                  "module_path": "modules/junior_high/grade_7/history/jh-7-his-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-his-01-02",
+                  "section_code": "1-2",
+                  "section_title": "荷西治臺與鄭氏時期",
+                  "module_path": "modules/junior_high/grade_7/history/jh-7-his-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-his-01-03",
+                  "section_code": "1-3",
+                  "section_title": "清帝國治臺政策、開港通商與社會文化變遷",
+                  "module_path": "modules/junior_high/grade_7/history/jh-7-his-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第二冊：臺灣史（下）— 日治至當代臺灣",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-7-his-02-01",
+                  "section_code": "2-1",
+                  "section_title": "日治時期政治統治、殖民經濟與文化反抗運動",
+                  "module_path": "modules/junior_high/grade_7/history/jh-7-his-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-his-02-02",
+                  "section_code": "2-2",
+                  "section_title": "戰後臺灣政治民主化、外交處境與經濟發展",
+                  "module_path": "modules/junior_high/grade_7/history/jh-7-his-02-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "geography",
+          "subject_name": "地理",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第一冊：臺灣的環境與地理特徵",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-7-geo-01-01",
+                  "section_code": "1-1",
+                  "section_title": "位置、經緯網、地圖判讀與世界中的臺灣",
+                  "module_path": "modules/junior_high/grade_7/geography/jh-7-geo-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-geo-01-02",
+                  "section_code": "1-2",
+                  "section_title": "臺灣五大地形、海岸與島嶼",
+                  "module_path": "modules/junior_high/grade_7/geography/jh-7-geo-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-geo-01-03",
+                  "section_code": "1-3",
+                  "section_title": "臺灣氣候（季風、雨量）與水文特徵",
+                  "module_path": "modules/junior_high/grade_7/geography/jh-7-geo-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第二冊：臺灣的人文環境與區域特色",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-7-geo-02-01",
+                  "section_code": "2-1",
+                  "section_title": "臺灣的人口分布、結構與多元族群",
+                  "module_path": "modules/junior_high/grade_7/geography/jh-7-geo-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-geo-02-02",
+                  "section_code": "2-2",
+                  "section_title": "臺灣的聚落、交通與產業發展",
+                  "module_path": "modules/junior_high/grade_7/geography/jh-7-geo-02-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-geo-02-03",
+                  "section_code": "2-3",
+                  "section_title": "臺灣四大區域特色與環境永續保育",
+                  "module_path": "modules/junior_high/grade_7/geography/jh-7-geo-02-03.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "civics",
+          "subject_name": "公民與社會",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第一冊：個人、家庭與校園生活",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-7-civ-01-01",
+                  "section_code": "1-1",
+                  "section_title": "公民身分、人性尊嚴、人權保障與性別平等",
+                  "module_path": "modules/junior_high/grade_7/civics/jh-7-civ-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-civ-01-02",
+                  "section_code": "1-2",
+                  "section_title": "親屬關係、變遷中的家庭與校園公共事務參與",
+                  "module_path": "modules/junior_high/grade_7/civics/jh-7-civ-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第二冊：社會秩序、團體與多元文化",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-7-civ-02-01",
+                  "section_code": "2-1",
+                  "section_title": "文化道德規範與大眾傳播媒體影響",
+                  "module_path": "modules/junior_high/grade_7/civics/jh-7-civ-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-7-civ-02-02",
+                  "section_code": "2-2",
+                  "section_title": "社會團體、志願結社與多元文化",
+                  "module_path": "modules/junior_high/grade_7/civics/jh-7-civ-02-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "stage": "junior_high",
+      "label": "國中八年級（國二：第三冊、第四冊）",
+      "subjects": [
+        {
+          "subject": "chinese",
+          "subject_name": "國文",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第三冊：古體詩、樂府詩與修辭",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-8-chi-01-01",
+                  "section_code": "1-1",
+                  "section_title": "古體詩、樂府詩與近體詩比較",
+                  "module_path": "modules/junior_high/grade_8/chinese/jh-8-chi-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-chi-01-02",
+                  "section_code": "1-2",
+                  "section_title": "對偶、借代、誇飾修辭與詠物散文",
+                  "module_path": "modules/junior_high/grade_8/chinese/jh-8-chi-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第四冊：論說文與古典章回小說",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-8-chi-02-01",
+                  "section_code": "2-1",
+                  "section_title": "論說文三要素與正反論證技巧",
+                  "module_path": "modules/junior_high/grade_8/chinese/jh-8-chi-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-chi-02-02",
+                  "section_code": "2-2",
+                  "section_title": "古典小說人物對話與情節張力",
+                  "module_path": "modules/junior_high/grade_8/chinese/jh-8-chi-02-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "english",
+          "subject_name": "英文",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第三冊：過去進行式、不定詞/動名詞與未來式",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-8-eng-01-01",
+                  "section_code": "1-1",
+                  "section_title": "過去進行式與從屬連接詞 (when / while)",
+                  "module_path": "modules/junior_high/grade_8/english/jh-8-eng-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-eng-01-02",
+                  "section_code": "1-2",
+                  "section_title": "不定詞 (to V) 與動名詞 (V-ing) 用法比較",
+                  "module_path": "modules/junior_high/grade_8/english/jh-8-eng-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-eng-01-03",
+                  "section_code": "1-3",
+                  "section_title": "未來式 (will / be going to) 與授與動詞",
+                  "module_path": "modules/junior_high/grade_8/english/jh-8-eng-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第四冊：比較級最高級、感官與使役動詞",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-8-eng-02-01",
+                  "section_code": "2-1",
+                  "section_title": "形容詞與副詞的比較級與最高級",
+                  "module_path": "modules/junior_high/grade_8/english/jh-8-eng-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-eng-02-02",
+                  "section_code": "2-2",
+                  "section_title": "感官動詞與使役動詞句型",
+                  "module_path": "modules/junior_high/grade_8/english/jh-8-eng-02-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "math",
+          "subject_name": "數學",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第三冊 Ch1–2：乘法公式、多項式、平方根與畢氏定理",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-8-math-01-01",
+                  "section_code": "1-1",
+                  "section_title": "乘法公式（和平方、差平方、平方差）",
+                  "module_path": "modules/junior_high/grade_8/math/jh-8-math-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-math-01-02",
+                  "section_code": "1-2",
+                  "section_title": "多項式的加減乘除運算",
+                  "module_path": "modules/junior_high/grade_8/math/jh-8-math-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-math-01-03",
+                  "section_code": "2-1",
+                  "section_title": "平方根、根式四則運算與畢氏定理（勾股定理）",
+                  "module_path": "modules/junior_high/grade_8/math/jh-8-math-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第三冊 Ch3–4：因式分解與一元二次方程式",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-8-math-02-01",
+                  "section_code": "3-1",
+                  "section_title": "提公因式法與利用乘法公式因式分解",
+                  "module_path": "modules/junior_high/grade_8/math/jh-8-math-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-math-02-02",
+                  "section_code": "3-2",
+                  "section_title": "十字交乘法因式分解",
+                  "module_path": "modules/junior_high/grade_8/math/jh-8-math-02-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-math-02-03",
+                  "section_code": "4-1",
+                  "section_title": "一元二次方程式（因式分解、配方法、公式解與判別式）",
+                  "module_path": "modules/junior_high/grade_8/math/jh-8-math-02-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "3",
+              "unit_title": "第四冊 Ch1–2：數列級數與線型函數",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-8-math-03-01",
+                  "section_code": "1-1",
+                  "section_title": "等差數列與等差級數",
+                  "module_path": "modules/junior_high/grade_8/math/jh-8-math-03-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-math-03-02",
+                  "section_code": "1-2",
+                  "section_title": "等比數列與等比中項",
+                  "module_path": "modules/junior_high/grade_8/math/jh-8-math-03-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-math-03-03",
+                  "section_code": "2-1",
+                  "section_title": "線型函數與其圖形",
+                  "module_path": "modules/junior_high/grade_8/math/jh-8-math-03-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "4",
+              "unit_title": "第四冊 Ch3–4：平面幾何（三角形與平行）",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-8-math-04-01",
+                  "section_code": "3-1",
+                  "section_title": "內角與外角、三角形全等性質 (SSS/SAS/ASA/AAS/RHS)",
+                  "module_path": "modules/junior_high/grade_8/math/jh-8-math-04-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-math-04-02",
+                  "section_code": "3-2",
+                  "section_title": "角平分線與中垂線性質",
+                  "module_path": "modules/junior_high/grade_8/math/jh-8-math-04-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-math-04-03",
+                  "section_code": "4-1",
+                  "section_title": "平行線判定、平行四邊形與特殊四邊形",
+                  "module_path": "modules/junior_high/grade_8/math/jh-8-math-04-03.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "science",
+          "subject_name": "自然（理化／地科）",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第三冊：基本測量、物質世界、波動光學與熱學",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-8-sci-01-01",
+                  "section_code": "1-1",
+                  "section_title": "質量、體積、密度、溶液濃度與溶解度",
+                  "module_path": "modules/junior_high/grade_8/science/jh-8-sci-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-sci-01-02",
+                  "section_code": "1-2",
+                  "section_title": "波的傳播、聲音三要素與回聲",
+                  "module_path": "modules/junior_high/grade_8/science/jh-8-sci-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-sci-01-03",
+                  "section_code": "1-3",
+                  "section_title": "光的反射、折射與透鏡成像",
+                  "module_path": "modules/junior_high/grade_8/science/jh-8-sci-01-03.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-sci-01-04",
+                  "section_code": "1-4",
+                  "section_title": "溫度、比熱、熱量計算與熱傳播方式",
+                  "module_path": "modules/junior_high/grade_8/science/jh-8-sci-01-04.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第四冊：化學反應、酸鹼鹽、有機物與力與壓力",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-8-sci-02-01",
+                  "section_code": "2-1",
+                  "section_title": "原子與分子、元素週期表、莫耳數與質量守恆",
+                  "module_path": "modules/junior_high/grade_8/science/jh-8-sci-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-sci-02-02",
+                  "section_code": "2-2",
+                  "section_title": "氧化還原、電解質、pH值與酸鹼中和",
+                  "module_path": "modules/junior_high/grade_8/science/jh-8-sci-02-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-sci-02-03",
+                  "section_code": "2-3",
+                  "section_title": "反應速率、化學平衡與有機化合物",
+                  "module_path": "modules/junior_high/grade_8/science/jh-8-sci-02-03.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-sci-02-04",
+                  "section_code": "2-4",
+                  "section_title": "力的測量（虎克定律）、摩擦力、壓力與浮力",
+                  "module_path": "modules/junior_high/grade_8/science/jh-8-sci-02-04.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "history",
+          "subject_name": "歷史",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第三冊：中國史與東亞史（上）— 先秦至晚清",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-8-his-01-01",
+                  "section_code": "1-1",
+                  "section_title": "商周至隋唐時期的國家體制、民族與文化",
+                  "module_path": "modules/junior_high/grade_8/history/jh-8-his-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-his-01-02",
+                  "section_code": "1-2",
+                  "section_title": "宋元多民族並立與明清東亞朝貢貿易",
+                  "module_path": "modules/junior_high/grade_8/history/jh-8-his-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-his-01-03",
+                  "section_code": "1-3",
+                  "section_title": "西力衝擊下的東亞與晚清自強改革",
+                  "module_path": "modules/junior_high/grade_8/history/jh-8-his-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第四冊：中國史與東亞史（下）— 民國至當代東亞",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-8-his-02-01",
+                  "section_code": "2-1",
+                  "section_title": "中華民國建立、新文化運動與對日抗戰",
+                  "module_path": "modules/junior_high/grade_8/history/jh-8-his-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-his-02-02",
+                  "section_code": "2-2",
+                  "section_title": "國共局勢、改革開放與當代東亞區域互動",
+                  "module_path": "modules/junior_high/grade_8/history/jh-8-his-02-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "geography",
+          "subject_name": "地理",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第三冊：中國地理與東北亞",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-8-geo-01-01",
+                  "section_code": "1-1",
+                  "section_title": "中國三級階梯地形、氣候與人口族群",
+                  "module_path": "modules/junior_high/grade_8/geography/jh-8-geo-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-geo-01-02",
+                  "section_code": "1-2",
+                  "section_title": "中國產業轉型、經濟發展與東北亞（日韓）",
+                  "module_path": "modules/junior_high/grade_8/geography/jh-8-geo-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第四冊：亞洲其他區域（東南亞、南亞與西亞北非）",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-8-geo-02-01",
+                  "section_code": "2-1",
+                  "section_title": "東南亞與南亞（季風、宗教與人口壓力）",
+                  "module_path": "modules/junior_high/grade_8/geography/jh-8-geo-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-geo-02-02",
+                  "section_code": "2-2",
+                  "section_title": "西亞與北非（伊斯蘭文化與石油經濟）",
+                  "module_path": "modules/junior_high/grade_8/geography/jh-8-geo-02-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "civics",
+          "subject_name": "公民與社會",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第三冊：國家、民主政治與政府體制",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-8-civ-01-01",
+                  "section_code": "1-1",
+                  "section_title": "國家組成、民主法治、政黨與選舉制度",
+                  "module_path": "modules/junior_high/grade_8/civics/jh-8-civ-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-civ-01-02",
+                  "section_code": "1-2",
+                  "section_title": "五權分立與中央地方權限劃分",
+                  "module_path": "modules/junior_high/grade_8/civics/jh-8-civ-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第四冊：民事、刑事與少年法律生活",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-8-civ-02-01",
+                  "section_code": "2-1",
+                  "section_title": "民法契約、侵權行為與消費權益",
+                  "module_path": "modules/junior_high/grade_8/civics/jh-8-civ-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-8-civ-02-02",
+                  "section_code": "2-2",
+                  "section_title": "法律意義與少年法律權益保障（民法、刑法、少事法初探）",
+                  "module_path": "modules/junior_high/grade_8/civics/jh-8-civ-02-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "stage": "junior_high",
+      "label": "國中九年級（國三：第五冊、第六冊）",
+      "subjects": [
+        {
+          "subject": "chinese",
+          "subject_name": "國文",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第五冊：詞曲選讀與經典古文",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-9-chi-01-01",
+                  "section_code": "1-1",
+                  "section_title": "宋詞婉約豪放派與元曲格律比較",
+                  "module_path": "modules/junior_high/grade_9/chinese/jh-9-chi-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-chi-01-02",
+                  "section_code": "1-2",
+                  "section_title": "經典古文文意與句法分析",
+                  "module_path": "modules/junior_high/grade_9/chinese/jh-9-chi-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第六冊：會考閱讀素養與寫作總整理",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-9-chi-02-01",
+                  "section_code": "2-1",
+                  "section_title": "長文圖表判讀與跨文本比較",
+                  "module_path": "modules/junior_high/grade_9/chinese/jh-9-chi-02-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "english",
+          "subject_name": "英文",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第五冊：現在完成式、被動語態與關係子句",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-9-eng-01-01",
+                  "section_code": "1-1",
+                  "section_title": "現在完成式 (have/has + p.p.) 與時間副詞",
+                  "module_path": "modules/junior_high/grade_9/english/jh-9-eng-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-eng-01-02",
+                  "section_code": "1-2",
+                  "section_title": "被動語態與名詞子句 (that / wh-)",
+                  "module_path": "modules/junior_high/grade_9/english/jh-9-eng-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-eng-01-03",
+                  "section_code": "1-3",
+                  "section_title": "關係代名詞 (who/which/that) 與關係副詞",
+                  "module_path": "modules/junior_high/grade_9/english/jh-9-eng-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第六冊：進階時態與會考閱讀克漏字總整理",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-9-eng-02-01",
+                  "section_code": "2-1",
+                  "section_title": "過去完成式與假設語氣入門",
+                  "module_path": "modules/junior_high/grade_9/english/jh-9-eng-02-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "math",
+          "subject_name": "數學",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第五冊 Ch1：相似形",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-9-math-01-01",
+                  "section_code": "1-1",
+                  "section_title": "比例線段（平行線截比例線段）",
+                  "module_path": "modules/junior_high/grade_9/math/jh-9-math-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-math-01-02",
+                  "section_code": "1-2",
+                  "section_title": "相似多邊形與三角形相似性質",
+                  "module_path": "modules/junior_high/grade_9/math/jh-9-math-01-02.json",
+                  "status": "ready",
+                  "extensions": [
+                    {
+                      "id": "ext-math-menelaus",
+                      "title": "【課外補充】孟氏定理 (Menelaus's Theorem) 與共線判別",
+                      "module_path": "modules/extensions/math/ext-math-menelaus.json",
+                      "status": "ready"
+                    },
+                    {
+                      "id": "ext-math-ceva",
+                      "title": "【課外補充】西瓦定理 (Ceva's Theorem) 與共點判別",
+                      "module_path": "modules/extensions/math/ext-math-ceva.json",
+                      "status": "ready"
+                    }
+                  ]
+                },
+                {
+                  "id": "jh-9-math-01-03",
+                  "section_code": "1-3",
+                  "section_title": "相似三角形的應用與影子問題",
+                  "module_path": "modules/junior_high/grade_9/math/jh-9-math-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第五冊 Ch2–3：圓性質、幾何推理與三角形的心",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-9-math-02-01",
+                  "section_code": "2-1",
+                  "section_title": "點、直線與圓的位置關係",
+                  "module_path": "modules/junior_high/grade_9/math/jh-9-math-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-math-02-02",
+                  "section_code": "2-2",
+                  "section_title": "圓心角、圓周角、弦切角與圓內接四邊形",
+                  "module_path": "modules/junior_high/grade_9/math/jh-9-math-02-02.json",
+                  "status": "ready",
+                  "extensions": [
+                    {
+                      "id": "ext-math-ptolemy",
+                      "title": "【課外補充】托勒密定理 (Ptolemy's Theorem)",
+                      "module_path": "modules/extensions/math/ext-math-ptolemy.json",
+                      "status": "ready"
+                    },
+                    {
+                      "id": "ext-math-power-of-point",
+                      "title": "【課外補充】圓冪性質（切割線與相交弦定理）",
+                      "module_path": "modules/extensions/math/ext-math-power-of-point.json",
+                      "status": "ready"
+                    }
+                  ]
+                },
+                {
+                  "id": "jh-9-math-02-03",
+                  "section_code": "3-1",
+                  "section_title": "幾何推理與三角形的外心、內心與重心",
+                  "module_path": "modules/junior_high/grade_9/math/jh-9-math-02-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "3",
+              "unit_title": "第六冊 Ch1–3：二次函數、機率統計與立體圖形",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-9-math-03-01",
+                  "section_code": "1-1",
+                  "section_title": "二次函數圖形（拋物線）與最大最小值應用",
+                  "module_path": "modules/junior_high/grade_9/math/jh-9-math-03-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-math-03-02",
+                  "section_code": "2-1",
+                  "section_title": "機率（樹狀圖與樣本空間）與四分位距、盒狀圖",
+                  "module_path": "modules/junior_high/grade_9/math/jh-9-math-03-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-math-03-03",
+                  "section_code": "3-1",
+                  "section_title": "立體圖形（柱體、錐體的表面積與體積）",
+                  "module_path": "modules/junior_high/grade_9/math/jh-9-math-03-03.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "science",
+          "subject_name": "自然（理化／地科）",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第五冊（九上）：直線運動、牛頓定律、功與能、基本電學與地科上",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-9-sci-01-01",
+                  "section_code": "1-1",
+                  "section_title": "位置、位移、速度與等加速度運動 (x-t / v-t 圖)",
+                  "module_path": "modules/junior_high/grade_9/science/jh-9-sci-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-sci-01-02",
+                  "section_code": "1-2",
+                  "section_title": "牛頓三大運動定律",
+                  "module_path": "modules/junior_high/grade_9/science/jh-9-sci-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-sci-01-03",
+                  "section_code": "1-3",
+                  "section_title": "功與功率、動能位能、力學能守恆與槓桿滑輪",
+                  "module_path": "modules/junior_high/grade_9/science/jh-9-sci-01-03.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-sci-01-04",
+                  "section_code": "1-4",
+                  "section_title": "靜電現象、串並聯電路、電壓與歐姆定律",
+                  "module_path": "modules/junior_high/grade_9/science/jh-9-sci-01-04.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-sci-01-05",
+                  "section_code": "1-5",
+                  "section_title": "地球構造、板塊構造與岩石循環（地科上）",
+                  "module_path": "modules/junior_high/grade_9/science/jh-9-sci-01-05.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第六冊（九下）：電與磁、大氣海洋、天文與全球變遷",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-9-sci-02-01",
+                  "section_code": "2-1",
+                  "section_title": "電流熱效應、電功率、電流磁效應與電磁感應",
+                  "module_path": "modules/junior_high/grade_9/science/jh-9-sci-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-sci-02-02",
+                  "section_code": "2-2",
+                  "section_title": "氣壓鋒面、氣象災害與洋流潮汐（地科下）",
+                  "module_path": "modules/junior_high/grade_9/science/jh-9-sci-02-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-sci-02-03",
+                  "section_code": "2-3",
+                  "section_title": "日月地運動（四季月相）、太陽系與全球氣候變遷",
+                  "module_path": "modules/junior_high/grade_9/science/jh-9-sci-02-03.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "history",
+          "subject_name": "歷史",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第五冊：世界史（上）— 古文明至近代歐洲",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-9-his-01-01",
+                  "section_code": "1-1",
+                  "section_title": "上古四大文明、希臘羅馬與三大普世宗教",
+                  "module_path": "modules/junior_high/grade_9/history/jh-9-his-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-his-01-02",
+                  "section_code": "1-2",
+                  "section_title": "中古歐洲、文藝復興、宗教改革與科學革命",
+                  "module_path": "modules/junior_high/grade_9/history/jh-9-his-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第六冊：世界史（下）— 近代革命至當代世界",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-9-his-02-01",
+                  "section_code": "2-1",
+                  "section_title": "法國大革命、工業革命與民族/帝國主義",
+                  "module_path": "modules/junior_high/grade_9/history/jh-9-his-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-his-02-02",
+                  "section_code": "2-2",
+                  "section_title": "兩次世界大戰、冷戰格局與全球化發展",
+                  "module_path": "modules/junior_high/grade_9/history/jh-9-his-02-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "geography",
+          "subject_name": "地理",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第五冊：世界區域地理（歐、非、美、大洋洲與極地）",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-9-geo-01-01",
+                  "section_code": "1-1",
+                  "section_title": "歐洲、俄羅斯與漠南非洲",
+                  "module_path": "modules/junior_high/grade_9/geography/jh-9-geo-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-geo-01-02",
+                  "section_code": "1-2",
+                  "section_title": "美洲、大洋洲與極地",
+                  "module_path": "modules/junior_high/grade_9/geography/jh-9-geo-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第六冊：跨領域環境議題與會考總複習",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-9-geo-02-01",
+                  "section_code": "2-1",
+                  "section_title": "全球環境變遷、永續發展與地圖圖表綜合判讀",
+                  "module_path": "modules/junior_high/grade_9/geography/jh-9-geo-02-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "civics",
+          "subject_name": "公民與社會",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第五冊：經濟生活與資源分配",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "jh-9-civ-01-01",
+                  "section_code": "1-1",
+                  "section_title": "需求與供給、價格決定與機會成本",
+                  "module_path": "modules/junior_high/grade_9/civics/jh-9-civ-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "jh-9-civ-01-02",
+                  "section_code": "1-2",
+                  "section_title": "政府角色、市場失靈、稅收與國際貿易",
+                  "module_path": "modules/junior_high/grade_9/civics/jh-9-civ-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第六冊：跨科統整與會考素養題型",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "jh-9-civ-02-01",
+                  "section_code": "2-1",
+                  "section_title": "人權、法治、政治、經濟跨科議題綜合演練",
+                  "module_path": "modules/junior_high/grade_9/civics/jh-9-civ-02-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "stage": "senior_high",
+      "label": "高中十年級（高一：第一冊、第二冊，部定必修）",
+      "subjects": [
+        {
+          "subject": "chinese",
+          "subject_name": "國文",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第一冊：核心古文入門與現代散文",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-10-chi-01-01",
+                  "section_code": "1-1",
+                  "section_title": "先秦史傳散文（燭之武退秦師）",
+                  "module_path": "modules/senior_high/grade_10/chinese/sh-10-chi-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-chi-01-02",
+                  "section_code": "1-2",
+                  "section_title": "秦漢史傳與魏晉散文（鴻門宴、桃花源記）",
+                  "module_path": "modules/senior_high/grade_10/chinese/sh-10-chi-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第二冊：唐宋古文與韻文基礎",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "sh-10-chi-02-01",
+                  "section_code": "2-1",
+                  "section_title": "唐代論說文（師說：結構與古今詞義辨析）",
+                  "module_path": "modules/senior_high/grade_10/chinese/sh-10-chi-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-chi-02-02",
+                  "section_code": "2-2",
+                  "section_title": "禮記選讀（大同與小康）與近體詩賞析",
+                  "module_path": "modules/senior_high/grade_10/chinese/sh-10-chi-02-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "english",
+          "subject_name": "英文",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第一冊：五大基本句型、時態與分詞構句",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-10-eng-01-01",
+                  "section_code": "1-1",
+                  "section_title": "五大基本句型與時態總整理",
+                  "module_path": "modules/senior_high/grade_10/english/sh-10-eng-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-eng-01-02",
+                  "section_code": "1-2",
+                  "section_title": "分詞構句的簡化與還原規則",
+                  "module_path": "modules/senior_high/grade_10/english/sh-10-eng-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第二冊：假設語氣與關係子句進階",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "sh-10-eng-02-01",
+                  "section_code": "2-1",
+                  "section_title": "與現在/過去事實相反的假設語氣",
+                  "module_path": "modules/senior_high/grade_10/english/sh-10-eng-02-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "math",
+          "subject_name": "數學",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第一冊 Ch1：數與式",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-10-math-01-01",
+                  "section_code": "1-1",
+                  "section_title": "實數系、根式運算與算幾不等式",
+                  "module_path": "modules/senior_high/grade_10/math/sh-10-math-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-math-01-02",
+                  "section_code": "1-2",
+                  "section_title": "絕對值方程式與不等式",
+                  "module_path": "modules/senior_high/grade_10/math/sh-10-math-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-math-01-03",
+                  "section_code": "1-3",
+                  "section_title": "指數律與常用對數（首數與尾數）",
+                  "module_path": "modules/senior_high/grade_10/math/sh-10-math-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第一冊 Ch2–3：直線與圓、多項式函數",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-10-math-02-01",
+                  "section_code": "2-1",
+                  "section_title": "直線方程式、斜率與點到直線距離",
+                  "module_path": "modules/senior_high/grade_10/math/sh-10-math-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-math-02-02",
+                  "section_code": "2-2",
+                  "section_title": "圓的方程式與圓切線",
+                  "module_path": "modules/senior_high/grade_10/math/sh-10-math-02-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-math-02-03",
+                  "section_code": "3-1",
+                  "section_title": "多項式除法原理、餘式定理與三次函數圖形",
+                  "module_path": "modules/senior_high/grade_10/math/sh-10-math-02-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "3",
+              "unit_title": "第二冊 Ch1–3：數列級數、數據分析與排列組合機率",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "sh-10-math-03-01",
+                  "section_code": "1-1",
+                  "section_title": "等差/等比數列與數學歸納法",
+                  "module_path": "modules/senior_high/grade_10/math/sh-10-math-03-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-math-03-02",
+                  "section_code": "2-1",
+                  "section_title": "一維與二維數據分析（相關係數、迴歸直線）",
+                  "module_path": "modules/senior_high/grade_10/math/sh-10-math-03-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-math-03-03",
+                  "section_code": "3-1",
+                  "section_title": "計數原理、排列組合、古典機率與期望值",
+                  "module_path": "modules/senior_high/grade_10/math/sh-10-math-03-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "4",
+              "unit_title": "第二冊 Ch4：三角比",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "sh-10-math-04-01",
+                  "section_code": "4-1",
+                  "section_title": "銳角三角比（進階銜接廣義角與正餘弦定理）",
+                  "module_path": "modules/senior_high/grade_10/math/sh-10-math-04-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-math-04-02",
+                  "section_code": "4-2",
+                  "section_title": "廣義角三角比與極坐標",
+                  "module_path": "modules/senior_high/grade_10/math/sh-10-math-04-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-math-04-03",
+                  "section_code": "4-3",
+                  "section_title": "正弦定理與餘弦定理",
+                  "module_path": "modules/senior_high/grade_10/math/sh-10-math-04-03.json",
+                  "status": "ready",
+                  "extensions": [
+                    {
+                      "id": "ext-math-stewart",
+                      "title": "【課外補充】史都華定理 (Stewart's Theorem) 與中線長公式",
+                      "module_path": "modules/extensions/math/ext-math-stewart.json",
+                      "status": "ready"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "physics",
+          "subject_name": "物理",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "必修物理 Ch1–6",
+              "semester": "全",
+              "sections": [
+                {
+                  "id": "sh-10-phy-01-01",
+                  "section_code": "1-1",
+                  "section_title": "科學態度、物理量與四大基本交互作用力",
+                  "module_path": "modules/senior_high/grade_10/physics/sh-10-phy-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-phy-01-02",
+                  "section_code": "1-2",
+                  "section_title": "物體的運動、牛頓定律與克卜勒行星運動定律",
+                  "module_path": "modules/senior_high/grade_10/physics/sh-10-phy-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-phy-01-03",
+                  "section_code": "1-3",
+                  "section_title": "電與磁的統一、波動光學、能量與量子現象入門",
+                  "module_path": "modules/senior_high/grade_10/physics/sh-10-phy-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "chemistry",
+          "subject_name": "化學",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "必修化學 Ch1–4",
+              "semester": "全",
+              "sections": [
+                {
+                  "id": "sh-10-che-01-01",
+                  "section_code": "1-1",
+                  "section_title": "物質分類、原子結構與元素週期表",
+                  "module_path": "modules/senior_high/grade_10/chemistry/sh-10-che-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-che-01-02",
+                  "section_code": "1-2",
+                  "section_title": "化學鍵、化學式與化學計量",
+                  "module_path": "modules/senior_high/grade_10/chemistry/sh-10-che-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-che-01-03",
+                  "section_code": "1-3",
+                  "section_title": "溶液濃度、酸鹼與氧化還原反應、生活中的化學",
+                  "module_path": "modules/senior_high/grade_10/chemistry/sh-10-che-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "biology",
+          "subject_name": "生物",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "必修生物 Ch1–4",
+              "semester": "全",
+              "sections": [
+                {
+                  "id": "sh-10-bio-01-01",
+                  "section_code": "1-1",
+                  "section_title": "細胞構造與功能、能量代謝與細胞週期",
+                  "module_path": "modules/senior_high/grade_10/biology/sh-10-bio-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-bio-01-02",
+                  "section_code": "1-2",
+                  "section_title": "生物的協調與恆定（神經、內分泌）",
+                  "module_path": "modules/senior_high/grade_10/biology/sh-10-bio-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-bio-01-03",
+                  "section_code": "1-3",
+                  "section_title": "生殖遺傳（DNA/基因表現）、演化與生態環境",
+                  "module_path": "modules/senior_high/grade_10/biology/sh-10-bio-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "earth_science",
+          "subject_name": "地球科學",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "必修地科 Ch1–6",
+              "semester": "全",
+              "sections": [
+                {
+                  "id": "sh-10-ear-01-01",
+                  "section_code": "1-1",
+                  "section_title": "地球起源與地質年代、固體地球與板塊地震",
+                  "module_path": "modules/senior_high/grade_10/earth_science/sh-10-ear-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-ear-01-02",
+                  "section_code": "1-2",
+                  "section_title": "大氣天氣災害、海洋運動與聖嬰現象",
+                  "module_path": "modules/senior_high/grade_10/earth_science/sh-10-ear-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-ear-01-03",
+                  "section_code": "1-3",
+                  "section_title": "宇宙天文觀測、氣候變遷與永續發展",
+                  "module_path": "modules/senior_high/grade_10/earth_science/sh-10-ear-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "history",
+          "subject_name": "歷史",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第一冊：臺灣史",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-10-his-01-01",
+                  "section_code": "1-1",
+                  "section_title": "臺灣最早的住民與大航海、明清移民社會",
+                  "module_path": "modules/senior_high/grade_10/history/sh-10-his-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-his-01-02",
+                  "section_code": "1-2",
+                  "section_title": "統治體制更迭（日治、戰後）與追求權益的聲音",
+                  "module_path": "modules/senior_high/grade_10/history/sh-10-his-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第二冊：東亞史",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "sh-10-his-02-01",
+                  "section_code": "2-1",
+                  "section_title": "傳統政治權威、賦役社會與近代以前人群移動",
+                  "module_path": "modules/senior_high/grade_10/history/sh-10-his-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-his-02-02",
+                  "section_code": "2-2",
+                  "section_title": "近代東亞人群移動、現代化變法與當代局勢",
+                  "module_path": "modules/senior_high/grade_10/history/sh-10-his-02-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "geography",
+          "subject_name": "地理",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第一冊：地理技能與地理系統（通論上）",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-10-geo-01-01",
+                  "section_code": "1-1",
+                  "section_title": "地圖本質、投影與地理資訊系統 (GIS)",
+                  "module_path": "modules/senior_high/grade_10/geography/sh-10-geo-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-geo-01-02",
+                  "section_code": "1-2",
+                  "section_title": "地形系統（營力與地形）與氣候系統（大氣環流）",
+                  "module_path": "modules/senior_high/grade_10/geography/sh-10-geo-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第二冊：人文與經濟系統（通論下）",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "sh-10-geo-02-01",
+                  "section_code": "2-1",
+                  "section_title": "人口、聚落都市化與一二三級產業區位",
+                  "module_path": "modules/senior_high/grade_10/geography/sh-10-geo-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-geo-02-02",
+                  "section_code": "2-2",
+                  "section_title": "環境議題與永續發展",
+                  "module_path": "modules/senior_high/grade_10/geography/sh-10-geo-02-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "civics",
+          "subject_name": "公民與社會",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第一冊：自我、社會、文化與法律制度",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-10-civ-01-01",
+                  "section_code": "1-1",
+                  "section_title": "公民身分、性別結構與國家認同",
+                  "module_path": "modules/senior_high/grade_10/civics/sh-10-civ-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-civ-01-02",
+                  "section_code": "1-2",
+                  "section_title": "公平正義、憲法基本權、民法與刑法",
+                  "module_path": "modules/senior_high/grade_10/civics/sh-10-civ-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第二冊：政治參與與政府體制",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "sh-10-civ-02-01",
+                  "section_code": "2-1",
+                  "section_title": "民主政治、政府體制（總統/內閣/雙首長制）與選舉",
+                  "module_path": "modules/senior_high/grade_10/civics/sh-10-civ-02-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "stage": "senior_high",
+      "label": "高中十一年級（高二：第三冊、第四冊）",
+      "subjects": [
+        {
+          "subject": "chinese",
+          "subject_name": "國文",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第三冊：唐宋賦文與明清小品",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-11-chi-01-01",
+                  "section_code": "1-1",
+                  "section_title": "宋代辭賦（赤壁賦：主客問答與生命哲學）",
+                  "module_path": "modules/senior_high/grade_11/chinese/sh-11-chi-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-chi-01-02",
+                  "section_code": "1-2",
+                  "section_title": "明清散文（項脊軒志、晚遊六橋待月記）",
+                  "module_path": "modules/senior_high/grade_11/chinese/sh-11-chi-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第四冊：經典史論與臺灣古典文學",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "sh-11-chi-02-01",
+                  "section_code": "2-1",
+                  "section_title": "出師表、諫逐客書與虯髯客傳",
+                  "module_path": "modules/senior_high/grade_11/chinese/sh-11-chi-02-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "english",
+          "subject_name": "英文",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第三冊：倒裝句型與強調句",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-11-eng-01-01",
+                  "section_code": "1-1",
+                  "section_title": "倒裝句型與強調句 (It is... that...)",
+                  "module_path": "modules/senior_high/grade_11/english/sh-11-eng-01-01.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第四冊：複合關係代名詞與篇章結構",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "sh-11-eng-02-01",
+                  "section_code": "2-1",
+                  "section_title": "複合關係代名詞與克漏字解題邏輯",
+                  "module_path": "modules/senior_high/grade_11/english/sh-11-eng-02-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "math",
+          "subject_name": "數學",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第三冊（數A / 數B 共通主軸）",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-11-math-01-01",
+                  "section_code": "1-1",
+                  "section_title": "三角函數（弧度量、函數圖形、數A和差角與疊合）",
+                  "module_path": "modules/senior_high/grade_11/math/sh-11-math-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-math-01-02",
+                  "section_code": "1-2",
+                  "section_title": "指數與對數函數（含數B按比例成長模型）",
+                  "module_path": "modules/senior_high/grade_11/math/sh-11-math-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-math-01-03",
+                  "section_code": "1-3",
+                  "section_title": "平面向量（線性組合、內積與正射影）",
+                  "module_path": "modules/senior_high/grade_11/math/sh-11-math-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第四冊（數A 理工 / 數B 商管分流）",
+              "semester": "下",
+              "sections": [
+                {
+                  "id": "sh-11-math-02-01",
+                  "section_code": "2-1",
+                  "section_title": "空間向量（數A含外積；數B含球面經緯線）",
+                  "module_path": "modules/senior_high/grade_11/math/sh-11-math-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-math-02-02",
+                  "section_code": "2-2",
+                  "section_title": "空間平面與直線（數A） / 圓錐曲線（數B）",
+                  "module_path": "modules/senior_high/grade_11/math/sh-11-math-02-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-math-02-03",
+                  "section_code": "2-3",
+                  "section_title": "矩陣（線性變換與反方陣）",
+                  "module_path": "modules/senior_high/grade_11/math/sh-11-math-02-03.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-math-02-04",
+                  "section_code": "2-4",
+                  "section_title": "條件機率、貝氏定理與獨立性",
+                  "module_path": "modules/senior_high/grade_11/math/sh-11-math-02-04.json",
+                  "status": "ready",
+                  "extensions": [
+                    {
+                      "id": "ext-math-menelaus",
+                      "title": "【課外補充】孟氏定理（向量分點公式與幾何雙重證明）",
+                      "module_path": "modules/extensions/math/ext-math-menelaus.json",
+                      "status": "ready"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "physics",
+          "subject_name": "物理",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "選修物理 I（力學一）",
+              "semester": "選修上",
+              "sections": [
+                {
+                  "id": "sh-11-phy-01-01",
+                  "section_code": "1-1",
+                  "section_title": "直線運動、平面運動（拋射）與等速率圓周運動",
+                  "module_path": "modules/senior_high/grade_11/physics/sh-11-phy-01-01.json",
+                  "status": "ready",
+                  "extensions": [
+                    {
+                      "id": "ext-phy-calculus-motion",
+                      "title": "【課外補充】微積分在運動學與變力作功的應用",
+                      "module_path": "modules/extensions/physics/ext-phy-calculus-motion.json",
+                      "status": "ready"
+                    }
+                  ]
+                },
+                {
+                  "id": "sh-11-phy-01-02",
+                  "section_code": "1-2",
+                  "section_title": "牛頓運動定律、週期運動與萬有引力",
+                  "module_path": "modules/senior_high/grade_11/physics/sh-11-phy-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "選修物理 II（力學二與熱學）",
+              "semester": "選修下",
+              "sections": [
+                {
+                  "id": "sh-11-phy-02-01",
+                  "section_code": "2-1",
+                  "section_title": "靜力平衡、質點系動量守恆與碰撞",
+                  "module_path": "modules/senior_high/grade_11/physics/sh-11-phy-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-phy-02-02",
+                  "section_code": "2-2",
+                  "section_title": "功與能、重力位能、熱學與理想氣體方程式",
+                  "module_path": "modules/senior_high/grade_11/physics/sh-11-phy-02-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "chemistry",
+          "subject_name": "化學",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "選修化學 I（物質與反應）",
+              "semester": "選修上",
+              "sections": [
+                {
+                  "id": "sh-11-che-01-01",
+                  "section_code": "1-1",
+                  "section_title": "理想氣體方程式、道爾頓分壓定律與溶液依數性質",
+                  "module_path": "modules/senior_high/grade_11/chemistry/sh-11-che-01-01.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "選修化學 II（反應速率與平衡）",
+              "semester": "選修下",
+              "sections": [
+                {
+                  "id": "sh-11-che-02-01",
+                  "section_code": "2-1",
+                  "section_title": "反應級數、速率定律式、勒沙特列原理與酸鹼滴定",
+                  "module_path": "modules/senior_high/grade_11/chemistry/sh-11-che-02-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "biology",
+          "subject_name": "生物",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "選修生物 I（細胞與能量代謝）",
+              "semester": "選修上",
+              "sections": [
+                {
+                  "id": "sh-11-bio-01-01",
+                  "section_code": "1-1",
+                  "section_title": "光合作用光反應與卡爾文循環、有氧呼吸",
+                  "module_path": "modules/senior_high/grade_11/biology/sh-11-bio-01-01.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "選修生物 II（動植物生理學）",
+              "semester": "選修下",
+              "sections": [
+                {
+                  "id": "sh-11-bio-02-01",
+                  "section_code": "2-1",
+                  "section_title": "植物激素與動物循環、消化、神經與免疫系統",
+                  "module_path": "modules/senior_high/grade_11/biology/sh-11-bio-02-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "history",
+          "subject_name": "歷史",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第三冊：世界史",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-11-his-01-01",
+                  "section_code": "1-1",
+                  "section_title": "古代文化、基督教與伊斯蘭世界",
+                  "module_path": "modules/senior_high/grade_11/history/sh-11-his-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-his-01-02",
+                  "section_code": "1-2",
+                  "section_title": "歐洲自由民主發展、西方帝國主義與冷戰後世界",
+                  "module_path": "modules/senior_high/grade_11/history/sh-11-his-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "geography",
+          "subject_name": "地理",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第三冊：區域地理（臺灣與中國、世界區域）",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-11-geo-01-01",
+                  "section_code": "1-1",
+                  "section_title": "臺灣與中國區域發展差異及兩岸互動",
+                  "module_path": "modules/senior_high/grade_11/geography/sh-11-geo-01-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "civics",
+          "subject_name": "公民與社會",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第三冊：經濟與全球關連",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-11-civ-01-01",
+                  "section_code": "1-1",
+                  "section_title": "市場機能、市場失靈、國民所得與永續發展",
+                  "module_path": "modules/senior_high/grade_11/civics/sh-11-civ-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-civ-01-02",
+                  "section_code": "1-2",
+                  "section_title": "國際貿易、WTO 與科技倫理衝擊",
+                  "module_path": "modules/senior_high/grade_11/civics/sh-11-civ-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "stage": "senior_high",
+      "label": "高中十二年級（高三：第五冊＋加深加廣選修）",
+      "subjects": [
+        {
+          "subject": "chinese",
+          "subject_name": "國文",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第五冊：明清小說與臺灣古典選文",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-12-chi-01-01",
+                  "section_code": "1-1",
+                  "section_title": "勞山道士、勸和論、鹿港乘桴記與畫菊自序",
+                  "module_path": "modules/senior_high/grade_12/chinese/sh-12-chi-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-chi-01-02",
+                  "section_code": "1-2",
+                  "section_title": "國學常識與學測國寫（知性/情意）實戰",
+                  "module_path": "modules/senior_high/grade_12/chinese/sh-12-chi-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "english",
+          "subject_name": "英文",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "第五冊：高三進階閱讀與學測英文作文",
+              "semester": "上",
+              "sections": [
+                {
+                  "id": "sh-12-eng-01-01",
+                  "section_code": "1-1",
+                  "section_title": "論說文轉承詞、主題句與高級句型替換",
+                  "module_path": "modules/senior_high/grade_12/english/sh-12-eng-01-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "math",
+          "subject_name": "數學",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "選修數甲/數乙：極限與微積分",
+              "semester": "選修上",
+              "sections": [
+                {
+                  "id": "sh-12-math-01-01",
+                  "section_code": "1-1",
+                  "section_title": "數列極限、無窮等比級數與函數連續性",
+                  "module_path": "modules/senior_high/grade_12/math/sh-12-math-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-math-01-02",
+                  "section_code": "1-2",
+                  "section_title": "導數、切線與多項式函數極值（凹凸性）",
+                  "module_path": "modules/senior_high/grade_12/math/sh-12-math-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-math-01-03",
+                  "section_code": "1-3",
+                  "section_title": "黎曼和、定積分與曲線下面積",
+                  "module_path": "modules/senior_high/grade_12/math/sh-12-math-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "選修數甲/數乙：複數平面、二次曲線與機率統計二",
+              "semester": "選修下",
+              "sections": [
+                {
+                  "id": "sh-12-math-02-01",
+                  "section_code": "2-1",
+                  "section_title": "複數極式與隸美弗定理（數甲）",
+                  "module_path": "modules/senior_high/grade_12/math/sh-12-math-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-math-02-02",
+                  "section_code": "2-2",
+                  "section_title": "拋物線、橢圓與雙曲線標準式（數甲）",
+                  "module_path": "modules/senior_high/grade_12/math/sh-12-math-02-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-math-02-03",
+                  "section_code": "2-3",
+                  "section_title": "隨機變數、二項分布與常態分布（數甲/數乙）",
+                  "module_path": "modules/senior_high/grade_12/math/sh-12-math-02-03.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "physics",
+          "subject_name": "物理",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "選修物理 III：波動、光及聲音",
+              "semester": "選修上",
+              "sections": [
+                {
+                  "id": "sh-12-phy-01-01",
+                  "section_code": "1-1",
+                  "section_title": "波動、都普勒效應、雙狹縫干涉與單狹縫繞射",
+                  "module_path": "modules/senior_high/grade_12/physics/sh-12-phy-01-01.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "選修物理 IV–V：電磁現象與量子現象",
+              "semester": "選修下",
+              "sections": [
+                {
+                  "id": "sh-12-phy-02-01",
+                  "section_code": "2-1",
+                  "section_title": "靜電學、電場電位與電流磁效應（安培定律）",
+                  "module_path": "modules/senior_high/grade_12/physics/sh-12-phy-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-phy-02-02",
+                  "section_code": "2-2",
+                  "section_title": "法拉第電磁感應、交流電與量子論/原子結構",
+                  "module_path": "modules/senior_high/grade_12/physics/sh-12-phy-02-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "chemistry",
+          "subject_name": "化學",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "選修化學 III–V：電化學、有機與材料化學",
+              "semester": "選修下",
+              "sections": [
+                {
+                  "id": "sh-12-che-01-01",
+                  "section_code": "1-1",
+                  "section_title": "氧化還原滴定、伏打電池與電解電鍍",
+                  "module_path": "modules/senior_high/grade_12/chemistry/sh-12-che-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-che-01-02",
+                  "section_code": "1-2",
+                  "section_title": "有機化合物官能基、異構物與聚合物",
+                  "module_path": "modules/senior_high/grade_12/chemistry/sh-12-che-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "biology",
+          "subject_name": "生物",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "選修生物 III–IV：分子生物與演化生態",
+              "semester": "選修下",
+              "sections": [
+                {
+                  "id": "sh-12-bio-01-01",
+                  "section_code": "1-1",
+                  "section_title": "DNA 複製、轉錄、轉譯與操縱組調控",
+                  "module_path": "modules/senior_high/grade_12/biology/sh-12-bio-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-bio-01-02",
+                  "section_code": "1-2",
+                  "section_title": "演化歷程、系統分類與族群群聚生態",
+                  "module_path": "modules/senior_high/grade_12/biology/sh-12-bio-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "history",
+          "subject_name": "歷史",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "族群、性別與科技環境史專題",
+              "semester": "加深加廣",
+              "sections": [
+                {
+                  "id": "sh-12-his-01-01",
+                  "section_code": "1-1",
+                  "section_title": "族群、性別與現代科技環境史專題探究",
+                  "module_path": "modules/senior_high/grade_12/history/sh-12-his-01-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "geography",
+          "subject_name": "地理",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "空間資訊科技與環境變遷",
+              "semester": "加深加廣",
+              "sections": [
+                {
+                  "id": "sh-12-geo-01-01",
+                  "section_code": "1-1",
+                  "section_title": "遙感探測與全球氣候變遷調適策略",
+                  "module_path": "modules/senior_high/grade_12/geography/sh-12-geo-01-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "civics",
+          "subject_name": "公民與社會",
+          "units": [
+            {
+              "unit_code": "1",
+              "unit_title": "現代社會與經濟、民主政治與法律",
+              "semester": "加深加廣",
+              "sections": [
+                {
+                  "id": "sh-12-civ-01-01",
+                  "section_code": "1-1",
+                  "section_title": "總體經濟指標（GDP/物價）與中央銀行貨幣政策",
+                  "module_path": "modules/senior_high/grade_12/civics/sh-12-civ-01-01.json",
+                  "status": "ready"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

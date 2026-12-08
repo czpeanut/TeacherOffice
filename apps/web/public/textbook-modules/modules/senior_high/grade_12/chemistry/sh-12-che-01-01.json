@@ -1,0 +1,374 @@
+{
+  "id": "sh-12-che-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "選修上",
+    "subject": "chemistry",
+    "subject_name": "化學",
+    "unit_code": "1",
+    "unit_title": "選修化學 III–V：電化學、有機與材料化學",
+    "section_code": "1-1",
+    "section_title": "氧化還原滴定、伏打電池與電解電鍍",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "氧化還原滴定",
+      "伏打電池",
+      "標準還原電位",
+      "電解與電鍍",
+      "法拉第電解定律",
+      "選修化學",
+      "108課綱"
+    ],
+    "estimated_minutes": 60
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：氧化還原反應平衡與氧化還原滴定",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "1. **電子得失守恆（當量法則）**：達滴定當量點時，$\\text{氧化劑獲得電子總莫耳數} = \\text{還原劑失去電子總莫耳數}$，即\n$$n_{\\text{氧化劑}} \\times |\\Delta \\text{ON}|_{\\text{氧化劑}} = n_{\\text{還原劑}} \\times |\\Delta \\text{ON}|_{\\text{還原劑}}$$\n2. **半反應平衡口訣（酸性溶液）**：「先平主元素 $\\rightarrow$ 缺 $\\text{O}$ 補 $\\text{H}_2\\text{O}$ $\\rightarrow$ 缺 $\\text{H}$ 補 $\\text{H}^+$ $\\rightarrow$ 補 $e^-$ 平電荷」（鹼性溶液可先依酸性平衡後，兩邊同加 $\\text{OH}^-$ 消去 $\\text{H}^+$）。\n3. **過錳酸鉀滴定環境**：必須以**稀硫酸（$\\text{H}_2\\text{SO}_4$）**酸化，不可用 $\\text{HCl}$（$\\text{Cl}^-$ 會被氧化為 $\\text{Cl}_2$）或 $\\text{HNO}_3$（具強氧化力干擾滴定）。"
+      },
+      "markdown_content": "**氧化還原反應**本質上是電子的轉移過程，可透過**氧化數法**或**離子半反應法**進行方程式平衡，並進一步應用於定量分析的**氧化還原滴定**。\n\n### 1. 常見氧化劑與還原劑的半反應\n在定量滴定實驗中，常用標準氧化劑溶液滴定未知濃度的還原劑，或採間接滴定法測定氧化劑含量：\n- **過錳酸鉀（$\\text{KMnO}_4$）滴定**：$\\text{MnO}_4^-$ 呈紫紅色，在酸性條件下被還原為幾近無色的 $\\text{Mn}^{2+}$，因此**不需額外加入指示劑**（以自身顏色變化指示終點：溶液由無色轉為**淡粉紅色**且維持 $30$ 秒不褪色）。反應為：$\\text{MnO}_4^- + 8\\text{H}^+ + 5e^- \\rightarrow \\text{Mn}^{2+} + 4\\text{H}_2\\text{O}$。\n- **二鉻酸鉀（$\\text{K}_2\\text{Cr}_2\\text{O}_7$）滴定**：在酸性溶液中，橘紅色的 $\\text{Cr}_2\\text{O}_7^{2-}$ 被還原為綠色的 $\\text{Cr}^{3+}$（每莫耳 $\\text{Cr}_2\\text{O}_7^{2-}$ 得 $6\\ \\text{mol}\\ e^-$），因顏色轉變不易精準肉眼判讀，常須搭配二苯胺磺酸鈉等氧化還原指示劑。\n- **碘量法（$\\text{I}_2 / \\text{S}_2\\text{O}_3^{2-}$ 滴定）**：\n  - **直接碘滴定（Iodimetry）**：直接以 $\\text{I}_2$ 標準液滴定強還原劑（如維生素 C）。\n  - **間接碘滴定（Iodometry）**：先讓待測氧化劑（如 $\\text{ClO}^-$、$\\text{Cu}^{2+}$、$\\text{IO}_3^-$）與過量 $\\text{KI}$ 反應生成 $\\text{I}_2$，再以硫代硫酸鈉（$\\text{Na}_2\\text{S}_2\\text{O}_3$）標準液滴定析出的 $\\text{I}_2$：$\\text{I}_2 + 2\\text{S}_2\\text{O}_3^{2-} \\rightarrow 2\\text{I}^- + \\text{S}_4\\text{O}_6^{2-}$。\n  - **澱粉指示劑加入時機**：須等 $\\text{I}_2$ 被滴定至呈現**淡黃色**（接近終點）時再加入澱粉液，以免大量 $\\text{I}_2$ 與澱粉結合過緊造成終點拖延；滴定終點為**深藍色恰好褪去變為無色**。",
+      "tables": [
+        {
+          "caption": "高中常見氧化劑與還原劑半反應及電子轉移數歸納表",
+          "headers": [
+            "試劑（酸鹼環境）",
+            "反應前後物種變化",
+            "氧化數變化（每分子/離子）",
+            "顏色變化與指示劑備註"
+          ],
+          "rows": [
+            [
+              "$\\text{KMnO}_4$（強酸性）",
+              "$\\text{MnO}_4^- \\rightarrow \\text{Mn}^{2+}$",
+              "$+7 \\rightarrow +2$（得 $5e^-$）",
+              "紫紅 $\\rightarrow$ 無色；**自身即為指示劑**"
+            ],
+            [
+              "$\\text{KMnO}_4$（中性或微鹼性）",
+              "$\\text{MnO}_4^- \\rightarrow \\text{MnO}_2\\downarrow$",
+              "$+7 \\rightarrow +4$（得 $3e^-$）",
+              "紫紅 $\\rightarrow$ 棕黑色沉澱（少用於直接滴定）"
+            ],
+            [
+              "$\\text{K}_2\\text{Cr}_2\\text{O}_7$（酸性）",
+              "$\\text{Cr}_2\\text{O}_7^{2-} \\rightarrow 2\\text{Cr}^{3+}$",
+              "$+6 \\rightarrow +3$（共得 $6e^-$）",
+              "橘紅 $\\rightarrow$ 綠色；須外加氧化還原指示劑"
+            ],
+            [
+              "草酸 $\\text{H}_2\\text{C}_2\\text{O}_4$（酸性）",
+              "$\\text{H}_2\\text{C}_2\\text{O}_4 \\rightarrow 2\\text{CO}_2\\uparrow$",
+              "$+3 \\rightarrow +4$（共失 $2e^-$）",
+              "需加熱至 $60\\text{–}70{}^\\circ\\text{C}$ 加速起始反應"
+            ],
+            [
+              "硫代硫酸根 $\\text{S}_2\\text{O}_3^{2-}$",
+              "$2\\text{S}_2\\text{O}_3^{2-} \\rightarrow \\text{S}_4\\text{O}_6^{2-}$",
+              "$+2 \\rightarrow +2.5$（每個失 $1e^-$）",
+              "與 $\\text{I}_2$ 反應；近終點加澱粉呈深藍 $\\rightarrow$ 無色"
+            ],
+            [
+              "雙氧水 $\\text{H}_2\\text{O}_2$（作還原劑）",
+              "$\\text{H}_2\\text{O}_2 \\rightarrow \\text{O}_2\\uparrow$",
+              "$-1 \\rightarrow 0$（共失 $2e^-$）",
+              "遇 $\\text{MnO}_4^-$ 時 $\\text{H}_2\\text{O}_2$ 作還原劑放出氧氣"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-redox-titration-curve",
+          "kind": "svg",
+          "caption": "圖 1-1-1：以過錳酸鉀（$\\text{KMnO}_4$）滴定酸性草酸（$\\text{H}_2\\text{C}_2\\text{O}_4$）溶液之電位滴定曲線與終點判讀",
+          "alt_text": "過錳酸鉀滴定草酸的電位對滴定體積曲線，在當量點 20.0 mL 處電位急劇上升，並標示滴定前後顏色由無色轉為淡粉紅色",
+          "code": "<svg viewBox=\"0 0 560 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Background panel -->\n  <rect x=\"10\" y=\"10\" width=\"540\" height=\"225\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <!-- Axes -->\n  <line x1=\"70\" y1=\"195\" x2=\"345\" y2=\"195\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <line x1=\"70\" y1=\"195\" x2=\"70\" y2=\"35\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <polygon points=\"345,191 354,195 345,199\" fill=\"#1e293b\"/>\n  <polygon points=\"66,35 70,26 74,35\" fill=\"#1e293b\"/>\n  <text x=\"285\" y=\"216\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">加入 KMnO₄ 體積 (mL)</text>\n  <text x=\"22\" y=\"32\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">電位 E (V)</text>\n  <!-- Grid & Equivalence line -->\n  <line x1=\"200\" y1=\"42\" x2=\"200\" y2=\"195\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <text x=\"186\" y=\"212\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Veq = 20.0</text>\n  <text x=\"55\" y=\"212\" font-size=\"11\" fill=\"#475569\">0</text>\n  <!-- Curve -->\n  <path d=\"M 72,165 C 125,163 185,156 196,132 L 204,68 C 214,48 270,45 332,44\" fill=\"none\" stroke=\"#7e22ce\" stroke-width=\"3\"/>\n  <!-- Equivalence point dot -->\n  <circle cx=\"200\" cy=\"100\" r=\"5\" fill=\"#dc2626\"/>\n  <text x=\"212\" y=\"103\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">當量點（電位突躍）</text>\n  <text x=\"82\" y=\"152\" font-size=\"11\" fill=\"#334155\">溶液呈無色（H₂C₂O₄ 過量）</text>\n  <text x=\"215\" y=\"62\" font-size=\"11\" fill=\"#7e22ce\">過量 MnO₄⁻ 呈淡粉紅</text>\n  <!-- Right Info Box -->\n  <rect x=\"368\" y=\"34\" width=\"168\" height=\"162\" rx=\"6\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>\n  <text x=\"380\" y=\"56\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">自身指示劑終點判讀</text>\n  <line x1=\"380\" y1=\"64\" x2=\"524\" y2=\"64\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <circle cx=\"392\" cy=\"86\" r=\"10\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text x=\"410\" y=\"90\" font-size=\"11\" fill=\"#334155\">終點前：無色透明</text>\n  <circle cx=\"392\" cy=\"122\" r=\"10\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"1.5\"/>\n  <text x=\"410\" y=\"120\" font-size=\"11\" font-weight=\"bold\" fill=\"#be185d\">滴定終點：淡粉紅</text>\n  <text x=\"410\" y=\"135\" font-size=\"10\" fill=\"#64748b\">(搖勻維持 30 秒不褪)</text>\n  <circle cx=\"392\" cy=\"162\" r=\"10\" fill=\"#a855f7\" stroke=\"#6b21a8\" stroke-width=\"1.5\"/>\n  <text x=\"410\" y=\"166\" font-size=\"11\" fill=\"#6b21a8\">滴定過量：深紫紅</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "過錳酸鉀滴定時，只要用強酸酸化即可，使用鹽酸（$\\text{HCl}$）或稀硝酸（$\\text{HNO}_3$）效果與硫酸相同。",
+          "correction": "錯！$\\text{MnO}_4^-$ 的氧化力足以將 $\\text{Cl}^-$ 氧化為 $\\text{Cl}_2$，導致 $\\text{KMnO}_4$ 消耗體積偏大；而 $\\text{HNO}_3$ 本身是強氧化劑，會搶先氧化待測還原劑使 $\\text{KMnO}_4$ 消耗偏小。因此只能選用不具氧化還原干擾的**稀硫酸（$\\text{H}_2\\text{SO}_4$）**。"
+        },
+        {
+          "myth": "配製 $\\text{KMnO}_4$ 滴定時，為了減少誤差，可以先將 $\\text{KMnO}_4$ 溶液加熱煮沸並存放於透明玻璃瓶中。",
+          "correction": "錯！$\\text{KMnO}_4$ 照光或遇熱易分解產生 $\\text{MnO}_2$（且 $\\text{MnO}_2$ 會催化進一步分解），故 $\\text{KMnO}_4$ 標準液必須**貯存於棕色玻璃瓶**中，且滴定前須經草酸鈉（$\\text{Na}_2\\text{C}_2\\text{O}_4$）標定。"
+        },
+        {
+          "myth": "間接碘滴定中，一開始就加入澱粉指示劑可以讓實驗更省事、顏色更明顯。",
+          "correction": "錯！若 $\\text{I}_2$ 濃度尚高時即加入澱粉，碘分子會緊密嵌入澱粉螺旋結構形成不易解離的錯合物，使終點褪色遲緩、造成顯著滴定誤差，因此必須等溶液褪為**淡黃色**後才加澱粉。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：過錳酸鉀滴定草酸之濃度測定",
+          "problem_md": "取 $25.0\\ \\text{mL}$ 的 $0.10\\ \\text{M}$ 草酸（$\\text{H}_2\\text{C}_2\\text{O}_4$）水溶液，加入適量稀硫酸酸化並加熱至 $65{}^\\circ\\text{C}$，以未知濃度的過錳酸鉀（$\\text{KMnO}_4$）溶液滴定。當消耗 $20.0\\ \\text{mL}$ 的 $\\text{KMnO}_4$ 溶液時，溶液呈現淡粉紅色且 $30$ 秒內不褪色，試求此 $\\text{KMnO}_4$ 溶液的體積莫耳濃度（$\\text{M}$）。",
+          "hint_md": "利用電子得失守恆：$n(\\text{MnO}_4^-) \\times 5 = n(\\text{H}_2\\text{C}_2\\text{O}_4) \\times 2$。",
+          "solution_md": "1. **寫出離子淨反應式**：\n$$2\\text{MnO}_4^- + 5\\text{H}_2\\text{C}_2\\text{O}_4 + 6\\text{H}^+ \\rightarrow 2\\text{Mn}^{2+} + 10\\text{CO}_2 + 8\\text{H}_2\\text{O}$$\n2. **計算草酸莫耳數與失去電子莫耳數**：\n   - $n(\\text{H}_2\\text{C}_2\\text{O}_4) = 0.10\\ \\text{M} \\times 0.0250\\ \\text{L} = 2.5 \\times 10^{-3}\\ \\text{mol}$\n   - 每莫耳草酸中 $2$ 個 $\\text{C}$ 由 $+3$ 升至 $+4$，共失去 $2\\ \\text{mol}\\ e^-$，故失去電子總莫耳數為：\n$$n_{e^-} = 2.5 \\times 10^{-3} \\times 2 = 5.0 \\times 10^{-3}\\ \\text{mol}$$\n3. **依電子得失守恆求 $\\text{KMnO}_4$ 濃度**：\n   - 每莫耳 $\\text{MnO}_4^-$ 得到 $5\\ \\text{mol}\\ e^-$，故：\n$$n(\\text{MnO}_4^-) = \\frac{5.0 \\times 10^{-3}}{5} = 1.0 \\times 10^{-3}\\ \\text{mol}$$\n   - 體積莫耳濃度為：\n$$[\\text{KMnO}_4] = \\frac{1.0 \\times 10^{-3}\\ \\text{mol}}{0.0200\\ \\text{L}} = 0.050\\ \\text{M}$$"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：間接碘滴定測定市售漂白水有效氯（$\\text{ClO}^-$）濃度",
+          "problem_md": "取 $20.0\\ \\text{mL}$ 稀釋後的漂白水（含 $\\text{NaClO}$），加入過量酸性 $\\text{KI}$ 溶液使次氯酸根完全反應析出 $\\text{I}_2$，隨後以 $0.20\\ \\text{M}$ 的硫代硫酸鈉（$\\text{Na}_2\\text{S}_2\\text{O}_3$）標準液滴定（近終點時加澱粉液），共消耗 $25.0\\ \\text{mL}$ 達終點。試求稀釋後漂白水中 $\\text{ClO}^-$ 的體積莫耳濃度。",
+          "hint_md": "先找出 $\\text{ClO}^- \\rightarrow \\text{Cl}^-$ 與 $\\text{I}_2 \\rightarrow 2\\text{S}_2\\text{O}_3^{2-}$ 之間的莫耳當量比。",
+          "solution_md": "1. **列出兩步驟反應方程式**：\n   - 步驟一：$\\text{ClO}^- + 2\\text{I}^- + 2\\text{H}^+ \\rightarrow \\text{Cl}^- + \\text{I}_2 + \\text{H}_2\\text{O}$\n   - 步驟二：$\\text{I}_2 + 2\\text{S}_2\\text{O}_3^{2-} \\rightarrow 2\\text{I}^- + \\text{S}_4\\text{O}_6^{2-}$\n2. **建立化學計量橋梁**：\n$$1\\ \\text{mol}\\ \\text{ClO}^- \\leftrightarrow 1\\ \\text{mol}\\ \\text{I}_2 \\leftrightarrow 2\\ \\text{mol}\\ \\text{S}_2\\text{O}_3^{2-}$$\n   （或直接看電子轉移：$\\text{Cl}$ 由 $+1$ 降至 $-1$ 得 $2e^-$；每個 $\\text{S}_2\\text{O}_3^{2-}$ 失 $1e^-$，故莫耳比 $\\text{ClO}^- : \\text{S}_2\\text{O}_3^{2-} = 1 : 2$。）\n3. **計算 $\\text{ClO}^-$ 濃度**：\n   - $n(\\text{S}_2\\text{O}_3^{2-}) = 0.20\\ \\text{M} \\times 0.0250\\ \\text{L} = 5.0 \\times 10^{-3}\\ \\text{mol}$\n   - $n(\\text{ClO}^-) = \\frac{5.0 \\times 10^{-3}}{2} = 2.5 \\times 10^{-3}\\ \\text{mol}$\n   - $[\\text{ClO}^-] = \\frac{2.5 \\times 10^{-3}\\ \\text{mol}}{0.0200\\ \\text{L}} = 0.125\\ \\text{M}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：伏打電池、標準還原電位與常見化學電池",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "1. **電池電動勢公式**：\n$$E^\\circ_{\\text{cell}} = E^\\circ_{\\text{還原}}(\\text{陰極}) - E^\\circ_{\\text{還原}}(\\text{陽極}) = E^\\circ_{\\text{還原}}(\\text{陰極}) + E^\\circ_{\\text{氧化}}(\\text{陽極})$$\n2. **自發性判準（與自由能 $\\Delta G^\\circ$ 關係）**：\n$$\\Delta G^\\circ = -n F E^\\circ_{\\text{cell}}$$\n   當 $E_{\\text{cell}} > 0$ 時，$\\Delta G < 0$，電池反應**可自發進行**。\n3. **電極核心口訣**：「**陽極氧化、陰極還原**」（不論伏打電池或電解池皆成立！）；在伏打電池中：**陽極為負極（電子流出端）、陰極為正極（電子流入端）**。"
+      },
+      "markdown_content": "**伏打電池（Voltaic cell，又稱伽伐尼電池 Galvanic cell）**利用自發的氧化還原反應，將化學能直接轉變為電能。\n\n### 1. 鋅銅電池構造與鹽橋功用\n以標準鋅銅電池 $\\text{Zn}(s) | \\text{Zn}^{2+}(1\\ \\text{M}) // \\text{Cu}^{2+}(1\\ \\text{M}) | \\text{Cu}(s)$ 為例：\n- **陽極（負極，發生氧化）**：$\\text{Zn}(s) \\rightarrow \\text{Zn}^{2+}(aq) + 2e^-$，鋅片質量漸減。\n- **陰極（正極，發生還原）**：$\\text{Cu}^{2+}(aq) + 2e^- \\rightarrow \\text{Cu}(s)$，銅片質量漸增，溶液藍色變淡。\n- **鹽橋（內裝強電解質如 $\\text{KNO}_3$、$\\text{KCl}$ 瓊脂）功用**：\n  1. 溝通兩半電池形成**通路**。\n  2. **維持兩半電池電中性**：鹽橋內**陽離子（$\\text{K}^+$）游向陰極（正極杯）**，**陰離子（$\\text{NO}_3^-$）游向陽極（負極杯）**。\n  3. 注意：電子**只在外電路導線流動**（陽極 $\\rightarrow$ 陰極），**絕不進入鹽橋或電解質溶液**。\n\n### 2. 標準還原電位（$E^\\circ_{\\text{red}}$）與能斯特效應\n- 國際規定在 $25{}^\\circ\\text{C}$、溶液 $1.0\\ \\text{M}$、氣體 $1\\ \\text{atm}$ 下，以**標準氫電極（SHE）**：$\\text{Pt}(s)|\\text{H}_2(1\\ \\text{atm})|\\text{H}^+(1\\ \\text{M})$ 之電位定為 **$0.00\\ \\text{V}$**。\n- **$E^\\circ$ 為強度性質**：將半反應係數乘以倍數（例如 $\\times 2$），**電位 $E^\\circ$ 數值不變**；僅在反應逆寫時變號（$E^\\circ_{\\text{ox}} = -E^\\circ_{\\text{red}}$）。\n- **$E^\\circ_{\\text{red}}$ 越大者**：氧化態越容易得電子被還原，即氧化態為越強的**氧化劑**（如 $\\text{F}_2 > \\text{MnO}_4^- > \\text{Cl}_2 > \\text{Ag}^+ > \\text{Cu}^{2+}$）；反之還原態為越強的**還原劑**（如 $\\text{Li} > \\text{K} > \\text{Na} > \\text{Zn}$）。\n- **濃度對電位的影響（能斯特方程式定性與定量）**：在 $25{}^\\circ\\text{C}$ 時，$E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.0592}{n}\\log Q$。依據勒沙特列原理，**增加反應物離子濃度或降低生成物離子濃度**使平衡向右移動，$E_{\\text{cell}}$ **升高**。",
+      "tables": [
+        {
+          "caption": "常見實用化學電池構造與電極反應比較表",
+          "headers": [
+            "電池種類",
+            "陽極（負極）反應",
+            "陰極（正極）反應",
+            "電解液與特點"
+          ],
+          "rows": [
+            [
+              "鉛酸蓄電池（放電）",
+              "$\\text{Pb} + \\text{SO}_4^{2-} \\rightarrow \\text{PbSO}_4 + 2e^-$",
+              "$\\text{PbO}_2 + 4\\text{H}^+ + \\text{SO}_4^{2-} + 2e^- \\rightarrow \\text{PbSO}_4 + 2\\text{H}_2\\text{O}$",
+              "$\\text{H}_2\\text{SO}_4(aq)$；**兩極皆生成 $\\text{PbSO}_4$ 增重**，放電時硫酸濃度下降、密度變小，可充電再生"
+            ],
+            [
+              "鹼性乾電池（一次電池）",
+              "$\\text{Zn} + 2\\text{OH}^- \\rightarrow \\text{ZnO} + \\text{H}_2\\text{O} + 2e^-$",
+              "$2\\text{MnO}_2 + \\text{H}_2\\text{O} + 2e^- \\rightarrow \\text{Mn}_2\\text{O}_3 + 2\\text{OH}^-$",
+              "$\\text{KOH}$ 糊狀物；電位約 $1.5\\ \\text{V}$ 且輸出穩定，不易漏液"
+            ],
+            [
+              "鋰離子電池（二次電池）",
+              "$\\text{Li}_x\\text{C}_6 \\rightarrow x\\text{Li}^+ + 6\\text{C} + xe^-$",
+              "$\\text{Li}_{1-x}\\text{CoO}_2 + x\\text{Li}^+ + xe^- \\rightarrow \\text{LiCoO}_2$",
+              "無水有機溶劑鋰鹽；重量輕、能量密度高（約 $3.7\\ \\text{V}$）"
+            ],
+            [
+              "氫氧燃料電池（鹼性）",
+              "$2\\text{H}_2 + 4\\text{OH}^- \\rightarrow 4\\text{H}_2\\text{O} + 4e^-$",
+              "$\\text{O}_2 + 2\\text{H}_2\\text{O} + 4e^- \\rightarrow 4\\text{OH}^-$",
+              "$\\text{KOH}(aq)$；總反應 $2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$，無污染、效率高"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-daniell-cell",
+          "kind": "svg",
+          "caption": "圖 1-1-2：標準鋅銅伏打電池構造、電子流向與鹽橋離子遷移示意圖",
+          "alt_text": "鋅銅電池示意圖，左側鋅片在硫酸鋅溶液中為陽極負極失去電子，電子經外電路流向右側銅片陰極正極，鹽橋內硝酸根游向左側、鉀離子游向右側",
+          "code": "<svg viewBox=\"0 0 580 265\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Voltmeter & Wire -->\n  <polyline points=\"130,90 130,36 258,36\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <polyline points=\"322,36 450,36 450,90\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <circle cx=\"290\" cy=\"36\" r=\"24\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <text x=\"269\" y=\"33\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">伏特計</text>\n  <text x=\"272\" y=\"48\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">1.10 V</text>\n  <!-- Electron Flow Arrows -->\n  <line x1=\"160\" y1=\"25\" x2=\"230\" y2=\"25\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <polygon points=\"228,21 238,25 228,29\" fill=\"#dc2626\"/>\n  <text x=\"166\" y=\"19\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">e⁻ 流向</text>\n  <line x1=\"350\" y1=\"25\" x2=\"420\" y2=\"25\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <polygon points=\"418,21 428,25 418,29\" fill=\"#dc2626\"/>\n  <text x=\"356\" y=\"19\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">e⁻ 流向</text>\n  <!-- Left Beaker (Zn half-cell) -->\n  <rect x=\"65\" y=\"130\" width=\"150\" height=\"105\" fill=\"#f1f5f9\" fill-opacity=\"0.7\"/>\n  <polyline points=\"65,115 65,235 215,235 215,115\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <rect x=\"115\" y=\"90\" width=\"30\" height=\"115\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <text x=\"72\" y=\"103\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Zn 陽極 (−)</text>\n  <text x=\"80\" y=\"224\" font-size=\"11\" fill=\"#334155\">ZnSO₄(aq) 1 M</text>\n  <text x=\"73\" y=\"182\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Zn → Zn²⁺ + 2e⁻</text>\n  <!-- Right Beaker (Cu half-cell) -->\n  <rect x=\"365\" y=\"130\" width=\"150\" height=\"105\" fill=\"#bae6fd\" fill-opacity=\"0.65\"/>\n  <polyline points=\"365,115 365,235 515,235 515,115\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <rect x=\"435\" y=\"90\" width=\"30\" height=\"115\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"1.5\"/>\n  <text x=\"418\" y=\"103\" font-size=\"12\" font-weight=\"bold\" fill=\"#92400e\">Cu 陰極 (+)</text>\n  <text x=\"382\" y=\"224\" font-size=\"11\" fill=\"#0369a1\">CuSO₄(aq) 1 M</text>\n  <text x=\"374\" y=\"182\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">Cu²⁺ + 2e⁻ → Cu</text>\n  <!-- Salt Bridge -->\n  <path d=\"M 185,175 L 185,95 Q 185,78 202,78 L 378,78 Q 395,78 395,95 L 395,175 L 375,175 L 375,100 Q 375,96 371,96 L 209,96 Q 205,96 205,100 L 205,175 Z\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.8\"/>\n  <text x=\"246\" y=\"91\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">鹽橋 (KNO₃)</text>\n  <!-- Ion migration arrows inside/below salt bridge -->\n  <text x=\"212\" y=\"122\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">← NO₃⁻ (向陽極)</text>\n  <text x=\"296\" y=\"142\" font-size=\"11\" font-weight=\"bold\" fill=\"#0369a1\">K⁺ → (向陰極)</text>\n  <text x=\"195\" y=\"255\" font-size=\"11\" fill=\"#475569\">總反應：Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "若半反應方程式係數乘以 $2$ 倍（例如 $2\\text{Cu}^{2+} + 4e^- \\rightarrow 2\\text{Cu}$），標準還原電位 $E^\\circ$ 也要乘以 $2$ 倍變成 $+0.68\\ \\text{V}$。",
+          "correction": "錯！電位 $E^\\circ = -\\frac{\\Delta G^\\circ}{nF}$ 代表**每莫耳電子**的能量變化，屬於**強度性質**，不會隨化學計量係數倍數而改變，故 $E^\\circ$ 仍為 $+0.34\\ \\text{V}$。"
+        },
+        {
+          "myth": "伏打電池放電時，電子從陽極出發，經過外電路到達陰極，再穿過鹽橋回到陽極形成迴路。",
+          "correction": "錯！電子只能在金屬導線與電極內移動，**絕對不會進入溶液或鹽橋**；鹽橋與溶液內靠的是**陰、陽離子的定向遷移**來傳導電流與平衡電荷。"
+        },
+        {
+          "myth": "鉛酸蓄電池放電時，負極（陽極）因鉛溶解而質量減輕。",
+          "correction": "錯！負極反應為 $\\text{Pb} + \\text{SO}_4^{2-} \\rightarrow \\text{PbSO}_4(s) + 2e^-$，生成的硫酸鉛難溶於水且附著於極板上，因此放電時**陽極（$\\text{Pb}$）與陰極（$\\text{PbO}_2$）質量雙雙增加**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：標準電池電位計算與濃度對電動勢的影響",
+          "problem_md": "已知 $25{}^\\circ\\text{C}$ 時兩標準還原電位為：$\\text{Ag}^+(aq) + e^- \\rightarrow \\text{Ag}(s)$，$E^\\circ = +0.80\\ \\text{V}$；$\\text{Ni}^{2+}(aq) + 2e^- \\rightarrow \\text{Ni}(s)$，$E^\\circ = -0.25\\ \\text{V}$。\n(1) 試寫出此自發電池的全反應與標準電動勢 $E^\\circ_{\\text{cell}}$。\n(2) 若將陽極半電池的離子濃度調降至 $0.010\\ \\text{M}$，而陰極維持 $1.0\\ \\text{M}$，電池電動勢 $E_{\\text{cell}}$ 會如何變化？並計算之。",
+          "hint_md": "標準還原電位較大者作陰極；再代入能斯特方程式 $E = E^\\circ - \\frac{0.0592}{n}\\log Q$。",
+          "solution_md": "1. **判斷陰陽極與全反應**：\n   - 因 $+0.80\\ \\text{V} > -0.25\\ \\text{V}$，故 $\\text{Ag}^+/\\text{Ag}$ 作**陰極（還原）**，$\\text{Ni}/\\text{Ni}^{2+}$ 作**陽極（氧化）**。\n   - 平衡電子數後得全反應：\n$$\\text{Ni}(s) + 2\\text{Ag}^+(aq) \\rightarrow \\text{Ni}^{2+}(aq) + 2\\text{Ag}(s) \\quad (n = 2)$$\n   - 標準電動勢：\n$$E^\\circ_{\\text{cell}} = E^\\circ_{\\text{陰}} - E^\\circ_{\\text{陽}} = 0.80 - (-0.25) = +1.05\\ \\text{V}$$\n2. **濃度改變對電動勢的影響**：\n   - 降低生成物 $[\\text{Ni}^{2+}]$ 使反應向右趨勢增大，故 **$E_{\\text{cell}}$ 變大**。\n   - 反應商 $Q = \\frac{[\\text{Ni}^{2+}]}{[\\text{Ag}^+]^2} = \\frac{0.010}{1.0^2} = 10^{-2}$。\n   - 代入 $25{}^\\circ\\text{C}$ 能斯特方程式：\n$$E_{\\text{cell}} = 1.05 - \\frac{0.0592}{2} \\log(10^{-2}) = 1.05 - 0.0296 \\times (-2) \\approx 1.11\\ \\text{V}$$"
+        },
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：鉛酸蓄電池放電之質量與硫酸消耗計算",
+          "problem_md": "某汽車鉛酸蓄電池在放電過程中，外電路共流出 $0.40\\ \\text{mol}$ 的電子。假設放電前電池內含足量稀硫酸，試求：\n(1) 負極板與正極板各自增加的質量（原子量：$\\text{Pb}=207$、$\\text{S}=32$、$\\text{O}=16$）。\n(2) 消耗了多少莫耳的 $\\text{H}_2\\text{SO}_4$？",
+          "solution_md": "1. **檢視電極半反應（每轉移 $2\\ \\text{mol}\\ e^-$）**：\n   - **負極（陽極）**：$\\text{Pb}(s) + \\text{SO}_4^{2-} \\rightarrow \\text{PbSO}_4(s) + 2e^-$，每轉移 $2\\ \\text{mol}\\ e^-$，極板增加 $1\\ \\text{mol}\\ \\text{SO}_4$（$32 + 16 \\times 4 = 96\\ \\text{g}$）。\n   - 現流出 $0.40\\ \\text{mol}\\ e^-$，故負極增重：\n$$\\Delta m_{\\text{負}} = \\frac{0.40}{2} \\times 96 = 19.2\\ \\text{g}$$\n   - **正極（陰極）**：$\\text{PbO}_2(s) + 4\\text{H}^+ + \\text{SO}_4^{2-} + 2e^- \\rightarrow \\text{PbSO}_4(s) + 2\\text{H}_2\\text{O}$，每轉移 $2\\ \\text{mol}\\ e^-$，極板由 $\\text{PbO}_2$ 變為 $\\text{PbSO}_4$，淨增 $\\text{SO}_2$ 質量（$32 + 32 = 64\\ \\text{g}$）。\n   - 現流出 $0.40\\ \\text{mol}\\ e^-$，故正極增重：\n$$\\Delta m_{\\text{正}} = \\frac{0.40}{2} \\times 64 = 12.8\\ \\text{g}$$\n2. **總反應與硫酸消耗量**：\n   - 全反應：$\\text{Pb} + \\text{PbO}_2 + 2\\text{H}_2\\text{SO}_4 \\rightarrow 2\\text{PbSO}_4 + 2\\text{H}_2\\text{O}$（對應 $n = 2\\ \\text{mol}\\ e^-$）。\n   - 故每 $1\\ \\text{mol}\\ e^-$ 消耗 $1\\ \\text{mol}\\ \\text{H}_2\\text{SO}_4$，共消耗 **$0.40\\ \\text{mol}\\ \\text{H}_2\\text{SO}_4$**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：電解、法拉第電解定律與電鍍",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "1. **法拉第電解定律公式**：\n$$Q = I \\times t = n_{e^-} \\times F \\quad (1\\ \\text{F} \\approx 96500\\ \\text{C/mol}\\ e^-)$$\n   析出或溶解物質莫耳數 $n = \\frac{n_{e^-}}{z} = \\frac{I \\cdot t}{96500 \\cdot z}$（$z$ 為半反應轉移電子數），質量 $m = n \\times M$。\n2. **放電順序記憶口訣（惰性電極水溶液）**：\n   - **陰極搶得電子（還原）**：$\\text{Ag}^+ > \\text{Cu}^{2+} > \\text{H}^+(\\text{酸}) > \\text{H}_2\\text{O} > \\text{Zn}^{2+}, \\text{Al}^{3+}, \\text{Na}^+, \\text{K}^+$。\n   - **陽極搶失電子（氧化）**：活性電極（如 $\\text{Cu}, \\text{Ag}$）$>$ $\\text{I}^- > \\text{Br}^- > \\text{Cl}^-(\\text{濃}) > \\text{OH}^- / \\text{H}_2\\text{O} > \\text{SO}_4^{2-}, \\text{NO}_3^-, \\text{F}^-$。\n3. **電鍍鐵則**：「**被鍍物接陰極（負極）、鍍層金屬接陽極（正極）、電解液含鍍層金屬離子**」。"
+      },
+      "markdown_content": "**電解（Electrolysis）**是以外加直流電源強迫原本非自發的氧化還原反應進行，將**電能轉變為化學能**。\n\n### 1. 水溶液電解產物與 pH 值變化分析\n當電解槽接上外電源時，連接電源**正極**者為**陽極**（發生氧化），連接電源**負極**者為**陰極**（發生還原）：\n- **電解熔融鹽（如熔融 $\\text{NaCl}$）**：無水分子競爭，陰極析出金屬鈉（$\\text{Na}^+ + e^- \\rightarrow \\text{Na}$），陽極產生氯氣（$2\\text{Cl}^- \\rightarrow \\text{Cl}_2 + 2e^-$）。\n- **惰性電極（$\\text{Pt}$ 或石墨）電解水溶液**：\n  - **稀 $\\text{H}_2\\text{SO}_4$、$\\text{Na}_2\\text{SO}_4$、$\\text{KNO}_3$、$\\text{NaOH}$ 水溶液**：本質皆為**電解水**！陰極產生 $\\text{H}_2$（$2\\text{H}_2\\text{O} + 2e^- \\rightarrow \\text{H}_2\\uparrow + 2\\text{OH}^-$），陽極產生 $\\text{O}_2$（$2\\text{H}_2\\text{O} \\rightarrow \\text{O}_2\\uparrow + 4\\text{H}^+ + 4e^-$），體積比 $\\text{H}_2 : \\text{O}_2 = 2 : 1$。\n  - **濃 $\\text{NaCl}$ 水溶液（氯鹼工業）**：陰極水還原產 $\\text{H}_2$ 與 $\\text{OH}^-$（使溶液變鹼、$\\text{pH}$ 上升）；陽極因過電位效應，由 $\\text{Cl}^-$ 優先氧化產生 $\\text{Cl}_2$。\n  - **$\\text{CuSO}_4$ 水溶液（$\\text{Pt}$ 電極）**：陰極析出 $\\text{Cu}$（$\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$）；陽極為水氧化產 $\\text{O}_2$ 與 $\\text{H}^+$，故溶液**藍色變淡且 $\\text{pH}$ 下降**。\n\n### 2. 電鍍與銅的電解精煉\n- **電鍍**：將欲鍍物置於陰極，鍍層金屬（如銅、銀、鎳）置於陽極。陽極氧化溶解補充的離子數恰好等於陰極還原析出的離子數，因此**電鍍液中金屬離子濃度維持不變**。\n- **電解精煉粗銅**：以**粗銅作陽極**、**純銅片作陰極**、含硫酸的 $\\text{CuSO}_4$ 為電解液。活性大於銅的雜質（$\\text{Zn}$、$\\text{Fe}$）先氧化成離子留在溶液中（不會在陰極還原）；活性小於銅的貴金屬（$\\text{Ag}$、$\\text{Au}$、$\\text{Pt}$）不氧化而沉降於陽極下方形成「**陽極泥**」。",
+      "tables": [
+        {
+          "caption": "伏打電池與電解池核心異同比較表",
+          "headers": [
+            "比較項目",
+            "伏打電池（放電）",
+            "電解池（含電鍍）"
+          ],
+          "rows": [
+            [
+              "能量轉換",
+              "化學能 $\\rightarrow$ 電能",
+              "電能 $\\rightarrow$ 化學能"
+            ],
+            [
+              "反應自發性",
+              "**自發**反應（$E_{\\text{cell}} > 0$，$\\Delta G < 0$）",
+              "**非自發**反應（須外接直流電源，$\\Delta G > 0$）"
+            ],
+            [
+              "陽極定義與正負",
+              "發生**氧化**反應；**負極**（電子流出）",
+              "發生**氧化**反應；**正極**（接電源正極）"
+            ],
+            [
+              "陰極定義與正負",
+              "發生**還原**反應；**正極**（電子流入）",
+              "發生**還原**反應；**負極**（接電源負極）"
+            ],
+            [
+              "電極設置",
+              "兩半電池常以鹽橋或多孔隔膜隔開",
+              "通常置於同一槽內（無需鹽橋）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-electrolysis-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-1-3：水溶液電解產物判斷流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 18, 'rankSpacing': 34, 'padding': 10}}}%%\nflowchart TD\n  A[電解水溶液] --> B[檢查陽極材質]\n  B -->|活性電極 Cu 或 Ag| C[陽極自身氧化溶解 <br/>M → Mⁿ⁺ + ne⁻]\n  B -->|惰性電極 Pt 或石墨| D[比較陰離子與水氧化順序]\n  D -->|含大量 Cl⁻, Br⁻, I⁻| E[鹵素離子放電產 X₂]\n  D -->|含 NO₃⁻, SO₄²⁻, F⁻| F[水氧化產 O₂ 與 H⁺]\n  A --> G[檢查陰極陽離子]\n  G -->|Ag⁺, Cu²⁺ 等低活性金屬| H[金屬離子還原析出]\n  G -->|Na⁺, K⁺, Al³⁺ 等高活性金屬| I[水還原產 H₂ 與 OH⁻]"
+        },
+        {
+          "visual_id": "vis-electroplating-diagram",
+          "kind": "svg",
+          "caption": "圖 1-1-4：在鐵鑰匙表面電鍍銅（Cu）之裝置與離子反應示意圖",
+          "alt_text": "電鍍銅裝置圖，直流電源正極連接純銅棒陽極，負極連接鐵鑰匙陰極，浸入硫酸銅電解液中，銅離子向陰極移動還原鍍在鑰匙上",
+          "code": "<svg viewBox=\"0 0 560 240\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Power Supply -->\n  <rect x=\"215\" y=\"14\" width=\"130\" height=\"42\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"242\" y=\"33\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">直流電源 (DC)</text>\n  <text x=\"226\" y=\"49\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">(+) 正極</text>\n  <text x=\"294\" y=\"49\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">(−) 負極</text>\n  <!-- Wires -->\n  <polyline points=\"215,35 155,35 155,95\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <polyline points=\"345,35 405,35 405,95\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <text x=\"165\" y=\"28\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">← e⁻</text>\n  <text x=\"362\" y=\"28\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">e⁻ →</text>\n  <!-- Electrolytic Tank -->\n  <rect x=\"95\" y=\"120\" width=\"370\" height=\"102\" fill=\"#bae6fd\" fill-opacity=\"0.6\"/>\n  <polyline points=\"95,95 95,222 465,222 465,95\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <!-- Anode (Cu) -->\n  <rect x=\"140\" y=\"95\" width=\"30\" height=\"100\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"1.5\"/>\n  <text x=\"104\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#92400e\">陽極：純銅片</text>\n  <text x=\"104\" y=\"212\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">Cu → Cu²⁺ + 2e⁻</text>\n  <!-- Cathode (Iron Key) -->\n  <circle cx=\"405\" cy=\"118\" r=\"13\" fill=\"#64748b\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <circle cx=\"405\" cy=\"118\" r=\"5\" fill=\"#bae6fd\"/>\n  <rect x=\"399\" y=\"131\" width=\"12\" height=\"55\" fill=\"#64748b\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <rect x=\"388\" y=\"166\" width=\"11\" height=\"7\" fill=\"#64748b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <rect x=\"388\" y=\"177\" width=\"11\" height=\"7\" fill=\"#64748b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <text x=\"366\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">陰極：被鍍鐵鑰匙</text>\n  <text x=\"355\" y=\"212\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e40af\">Cu²⁺ + 2e⁻ → Cu</text>\n  <!-- Ion migration in solution -->\n  <line x1=\"215\" y1=\"156\" x2=\"345\" y2=\"156\" stroke=\"#0369a1\" stroke-width=\"2\"/>\n  <polygon points=\"343,152 353,156 343,160\" fill=\"#0369a1\"/>\n  <text x=\"246\" y=\"148\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">Cu²⁺ 移向陰極</text>\n  <text x=\"218\" y=\"182\" font-size=\"11\" fill=\"#334155\">CuSO₄(aq) [Cu²⁺ 濃度不變]</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "電解池中的正極稱為陰極、負極稱為陽極，跟伏打電池一樣。",
+          "correction": "錯！**「陽極必氧化、陰極必還原」**才是永恆鐵律。伏打電池陽極是負極；但**電解池陽極接外電源正極（為正極）、陰極接外電源負極（為負極）**，正負極性恰與伏打電池相反！"
+        },
+        {
+          "myth": "以惰性電極電解硫酸銅水溶液一段時間後，溶液的 $\\text{pH}$ 值會維持不變。",
+          "correction": "錯！惰性陽極上是水被氧化：$2\\text{H}_2\\text{O} \\rightarrow \\text{O}_2\\uparrow + 4\\text{H}^+ + 4e^-$，不斷產生 $\\text{H}^+$，因此溶液會**逐漸變酸（$\\text{pH}$ 下降）**；若是用**銅電極**電鍍硫酸銅，陽極補充 $\\text{Cu}^{2+}$ 而不產酸，溶液 $\\text{pH}$ 與濃度才不變。"
+        },
+        {
+          "myth": "計算電鍍時間或電流時，金屬離子價數不會影響法拉第定律的莫耳數計算。",
+          "correction": "錯！$1\\ \\text{F}$（$96500\\ \\text{C}$）只能析出 $1\\ \\text{mol}$ 單價離子（如 $\\text{Ag}^+$），但只能析出 $\\frac{1}{2}\\ \\text{mol}$ 二價離子（如 $\\text{Cu}^{2+}$）或 $\\frac{1}{3}\\ \\text{mol}$ 三價離子（如 $\\text{Al}^{3+}$），務必除以轉移電子數 $z$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-05",
+          "title": "範例 5：串聯電解槽之法拉第定量計算",
+          "problem_md": "將三個均裝有惰性鉑電極的電解槽串聯，甲槽裝 $\\text{AgNO}_3(aq)$、乙槽裝 $\\text{CuSO}_4(aq)$、丙槽裝稀 $\\text{H}_2\\text{SO}_4(aq)$。通以 $19.3\\ \\text{A}$ 的穩定直流電 $500\\ \\text{s}$ 後停止（$1\\ \\text{F} = 96500\\ \\text{C}$，原子量：$\\text{Ag}=108$、$\\text{Cu}=64$）。試求：\n(1) 流經串聯電路的電子總莫耳數。\n(2) 甲槽陰極析出銀的質量與乙槽陰極析出銅的質量。\n(3) 丙槽共產生氣體的總莫耳數。",
+          "hint_md": "串聯電路各處電流與時間相同，故通過各電解槽的電子莫耳數 $n_{e^-}$ 完全相等。",
+          "solution_md": "1. **計算總電量與電子莫耳數**：\n$$Q = I \\times t = 19.3\\ \\text{A} \\times 500\\ \\text{s} = 9650\\ \\text{C}$$\n$$n_{e^-} = \\frac{9650}{96500} = 0.10\\ \\text{mol}\\ e^-$$\n2. **甲、乙兩槽陰極析出金屬質量**：\n   - 甲槽（$\\text{Ag}^+ + e^- \\rightarrow \\text{Ag}$，$z=1$）：\n$$m_{\\text{Ag}} = \\frac{0.10}{1} \\times 108 = 10.8\\ \\text{g}$$\n   - 乙槽（$\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$，$z=2$）：\n$$m_{\\text{Cu}} = \\frac{0.10}{2} \\times 64 = 3.2\\ \\text{g}$$\n3. **丙槽產生氣體總莫耳數**：\n   - 稀硫酸電解即電解水：$2\\text{H}_2\\text{O} \\rightarrow 2\\text{H}_2\\uparrow + \\text{O}_2\\uparrow$（轉移 $4\\ \\text{mol}\\ e^-$ 時，共生成 $2 + 1 = 3\\ \\text{mol}$ 氣體）。\n   - 陰極 $n(\\text{H}_2) = \\frac{0.10}{2} = 0.050\\ \\text{mol}$；陽極 $n(\\text{O}_2) = \\frac{0.10}{4} = 0.025\\ \\text{mol}$。\n   - 氣體總莫耳數 $= 0.050 + 0.025 = 0.075\\ \\text{mol}$。"
+        },
+        {
+          "example_id": "ex-06",
+          "title": "範例 6：惰性電極電解硫酸銅水溶液的 pH 值計算",
+          "problem_md": "以鉑電極電解 $500\\ \\text{mL}$ 的 $0.20\\ \\text{M}\\ \\text{CuSO}_4$ 水溶液，通入 $0.050\\ \\text{F}$ 電量後停止（假設溶液體積維持 $500\\ \\text{mL}$ 不變）。請問此時溶液中的 $[\\text{Cu}^{2+}]$ 與 $\\text{pH}$ 值各為何？",
+          "solution_md": "1. **判斷兩極反應與反應限量**：\n   - 原溶液中 $n(\\text{Cu}^{2+}) = 0.20\\ \\text{M} \\times 0.500\\ \\text{L} = 0.10\\ \\text{mol}$。\n   - 陰極：$\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$，消耗 $\\text{Cu}^{2+}$ 為 $\\frac{0.050}{2} = 0.025\\ \\text{mol}$（尚未耗盡）。\n   - 陽極：$2\\text{H}_2\\text{O} \\rightarrow \\text{O}_2\\uparrow + 4\\text{H}^+ + 4e^-$，每通入 $1\\ \\text{mol}\\ e^-$ 生成 $1\\ \\text{mol}\\ \\text{H}^+$，故生成 $n(\\text{H}^+) = 0.050\\ \\text{mol}$。\n2. **計算剩餘 $[\\text{Cu}^{2+}]$ 與 $\\text{pH}$ 值**：\n   - 剩餘 $n(\\text{Cu}^{2+}) = 0.10 - 0.025 = 0.075\\ \\text{mol}$，故：\n$$[\\text{Cu}^{2+}] = \\frac{0.075\\ \\text{mol}}{0.500\\ \\text{L}} = 0.15\\ \\text{M}$$\n   - 氫離子濃度與 $\\text{pH}$：\n$$[\\text{H}^+] = \\frac{0.050\\ \\text{mol}}{0.500\\ \\text{L}} = 0.10\\ \\text{M} \\implies \\text{pH} = -\\log(0.10) = 1.0$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "關於過錳酸鉀（$\\text{KMnO}_4$）滴定酸性草酸溶液實驗的敘述，下列何者**正確**？",
+      "options": [
+        "(A) 可加入濃鹽酸來酸化溶液並提供所需的 $\\text{H}^+$",
+        "(B) 必須外加酚酞作為滴定終點的指示劑",
+        "(C) $\\text{MnO}_4^-$ 在酸性溶液中被還原成無色的 $\\text{Mn}^{2+}$，每莫耳獲得 $5$ 莫耳電子",
+        "(D) $\\text{KMnO}_4$ 標準液應預先煮沸並保存於透明玻璃瓶中方便觀察"
+      ],
+      "answer": "(C)",
+      "explanation_md": "(A) 不可用鹽酸，因 $\\text{Cl}^-$ 會被 $\\text{MnO}_4^-$ 氧化成 $\\text{Cl}_2$，應使用稀硫酸；(B) $\\text{KMnO}_4$ 自身為紫紅色，可作為自身指示劑；(C) 正確，錳的氧化數由 $+7$ 降至 $+2$；(D) $\\text{KMnO}_4$ 見光或加熱易分解，須儲於棕色玻璃瓶。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "在標準鋅銅伏打電池 $\\text{Zn}(s)|\\text{Zn}^{2+}(1\\ \\text{M})//\\text{Cu}^{2+}(1\\ \\text{M})|\\text{Cu}(s)$ 放電過程中，下列敘述何者**錯誤**？",
+      "options": [
+        "(A) 鋅電極為陽極（負極），發生氧化反應且質量減輕",
+        "(B) 外電路中電子由鋅電極流向銅電極",
+        "(C) 鹽橋（內含 $\\text{KNO}_3$）中的 $\\text{K}^+$ 離子游向銅半電池，$\\text{NO}_3^-$ 游向鋅半電池",
+        "(D) 若將半反應係數全數乘以 $2$ 倍，該電池的標準電動勢 $E^\\circ_{\\text{cell}}$ 會由 $1.10\\ \\text{V}$ 變為 $2.20\\ \\text{V}$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "標準還原電位與電池電動勢 $E^\\circ_{\\text{cell}}$ 均屬於**強度性質**，不會因反應方程式係數放大而改變，仍為 $1.10\\ \\text{V}$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "已知 $25{}^\\circ\\text{C}$ 時標準還原電位：$E^\\circ(\\text{Fe}^{3+}/\\text{Fe}^{2+}) = +0.77\\ \\text{V}$、$E^\\circ(\\text{Cu}^{2+}/\\text{Cu}) = +0.34\\ \\text{V}$、$E^\\circ(\\text{Fe}^{2+}/\\text{Fe}) = -0.44\\ \\text{V}$。下列關於此三組電對的推論，哪些**正確**？（應選兩項）",
+      "options": [
+        "(A) 氧化力最強的物種為 $\\text{Fe}^{3+}$",
+        "(B) 還原力最強的物種為 $\\text{Cu}$",
+        "(C) 金屬鐵放入 $\\text{CuSO}_4$ 溶液中無法自發反應",
+        "(D) $\\text{Fe}^{3+}$ 可自發將金屬銅氧化為 $\\text{Cu}^{2+}$",
+        "(E) $\\text{Fe}^{2+}$ 可自發將金屬銅氧化為 $\\text{Cu}^{2+}$"
+      ],
+      "answer": "(A)(D)",
+      "explanation_md": "(A) 正確，標準還原電位 $+0.77\\ \\text{V}$ 最大，故 $\\text{Fe}^{3+}$ 氧化力最強；(B) 電位最小者其還原態為最強還原劑，故最強還原劑是 $\\text{Fe}$；(C) $E^\\circ_{\\text{cell}}(\\text{Fe}+\\text{Cu}^{2+}) = 0.34 - (-0.44) = +0.78\\ \\text{V} > 0$，可自發反應；(D) 正確，$2\\text{Fe}^{3+} + \\text{Cu} \\rightarrow 2\\text{Fe}^{2+} + \\text{Cu}^{2+}$ 之 $E^\\circ_{\\text{cell}} = 0.77 - 0.34 = +0.43\\ \\text{V} > 0$；(E) 若反應為 $\\text{Fe}^{2+} + \\text{Cu} \\rightarrow \\text{Fe} + \\text{Cu}^{2+}$，$E^\\circ_{\\text{cell}} = -0.44 - 0.34 = -0.78\\ \\text{V} < 0$，非自發，故錯誤。",
+      "answer_type": "multi_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "欲在某金屬湯匙表面均勻電鍍一層純銀（$\\text{Ag}$），下列電鍍槽的設計與現象敘述，何者**正確**？",
+      "options": [
+        "(A) 可選用含 $\\text{Ag}^+$ 的錯離子溶液作為電鍍液，且電鍍前後銀離子濃度維持不變",
+        "(B) 純銀片應作為陰極，電鍍過程中質量會逐漸增加",
+        "(C) 金屬湯匙應連接外電源正極作為陽極",
+        "(D) 陽極會不斷產生氧氣並使電鍍液的 $\\text{pH}$ 值顯著降低"
+      ],
+      "answer": "(A)",
+      "explanation_md": "電鍍時被鍍物（湯匙）接電源負極作陰極，銀片接正極作陽極氧化溶解（$\\text{Ag} \\rightarrow \\text{Ag}^+ + e^-$），故陽極不產生氧氣，且陽極溶解與陰極析出的 $\\text{Ag}^+$ 莫耳數相等，電解液濃度不變。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-05",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "使用惰性石墨電極電解 $200\\ \\text{mL}$ 的 $1.0\\ \\text{M}\\ \\text{NaCl}$ 水溶液，通以 $9.65\\ \\text{A}$ 的直流電 $1000\\ \\text{s}$ 後停止（$1\\ \\text{F} = 96500\\ \\text{C}$，假設溶液體積維持 $200\\ \\text{mL}$ 不變且產物不與溶液反應）。試計算電解後溶液中的 $[\\text{OH}^-]$ 為多少 $\\text{M}$？",
+      "answer": "0.5",
+      "explanation_md": "總電量 $Q = 9.65\\ \\text{A} \\times 1000\\ \\text{s} = 9650\\ \\text{C}$，電子莫耳數 $n_{e^-} = \\frac{9650}{96500} = 0.10\\ \\text{mol}$。\n陰極水還原：$2\\text{H}_2\\text{O} + 2e^- \\rightarrow \\text{H}_2\\uparrow + 2\\text{OH}^-$，每通過 $1\\ \\text{mol}\\ e^-$ 生成 $1\\ \\text{mol}\\ \\text{OH}^-$，故生成 $n(\\text{OH}^-) = 0.10\\ \\text{mol}$。\n因此 $[\\text{OH}^-] = \\frac{0.10\\ \\text{mol}}{0.200\\ \\text{L}} = 0.50\\ \\text{M}$。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

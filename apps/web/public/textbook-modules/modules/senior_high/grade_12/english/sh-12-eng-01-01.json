@@ -1,0 +1,339 @@
+{
+  "id": "sh-12-eng-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "上",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第五冊：高三進階閱讀與學測英文作文",
+    "section_code": "1-1",
+    "section_title": "論說文轉承詞、主題句與高級句型替換",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "學測英文作文",
+      "轉承詞",
+      "主題句",
+      "高級句型",
+      "論說文",
+      "高三英文"
+    ],
+    "estimated_minutes": 50
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：論說文轉承詞（Transitions）與標點文法規則",
+      "highlight_box": {
+        "label": "核心口訣：語意＋詞性＋標點三合一",
+        "content_md": "學測作文與文意選填／篇章結構最常檢驗轉承詞的「**邏輯關係**」與「**詞性標點**」：\n- **連接副詞（Adverbial Conjuncts）**：`However`, `Therefore`, `Moreover`, `Nevertheless` 等**不可直接用逗號連接兩個完整子句**！必須寫成 `S + V; however, S + V.` 或 `S + V. However, S + V.`。\n- **從屬連接詞（Subordinators）**：`Although`, `Because`, `Whereas` 只能引導從屬子句，**不可**與對等連接詞 `but`、`so` 連用。\n- **介系詞片語（Prepositional Phrases）**：`Despite`, `In spite of`, `Due to`, `Owing to` 後方只能接**名詞（N）或動名詞（V-ing）**，不可直接接 `S + V`。"
+      },
+      "markdown_content": "一篇優秀的論說文必須具備**連貫性（Coherence）**與**銜接性（Cohesion）**。高三進階寫作與閱讀測驗中，轉承詞（Transitions / Discourse Markers）不只是「翻譯順暢」，更是向閱卷老師展現段落邏輯的關鍵路標。\n\n### 一、依句法詞性區分三大類\n1. **對等連接詞（Coordinating Conjunctions）**：如 `for`, `and`, `nor`, `but`, `or`, `yet`, `so`（口訣 **FANBOYS**）。連接兩個對等獨立子句時，通常於連接詞前加逗號：`S1 + V1, but S2 + V2.`。\n2. **連接副詞（Conjunctive Adverbs）**：如 `however`, `nevertheless`, `nonetheless`, `therefore`, `consequently`, `furthermore`, `moreover`, `in contrast`, `on the other hand`。性質為**副詞**而非連接詞，沒有連接兩個子句的文法功能。\n3. **介系詞（片語）**：如 `despite`, `in spite of`, `regardless of`, `because of`, `due to`, `owing to`, `on account of`, `in addition to`。後方須接名詞片語；若想接完整子句，須改用 `the fact that + S + V`。\n\n### 二、讓步與轉折的進階寫法\n- `Despite + N/V-ing, S + V.` ＝ `Despite the fact that S1 + V1, S2 + V2.`\n- `Admittedly, ...; however, ...`（誠然……；然而……）：學測論說文極佳的「先讓步後反駁」高分架構。",
+      "tables": [
+        {
+          "caption": "論說文高頻轉承詞語意分類與詞性對照表",
+          "headers": [
+            "邏輯關係",
+            "連接副詞 / 片語（接獨立句，需分號或句號）",
+            "從屬連接詞（+ S + V）",
+            "介系詞 / 片語（+ N / V-ing）"
+          ],
+          "rows": [
+            [
+              "對比 / 轉折",
+              "However, / Nevertheless, / Nonetheless, / On the contrary, / Conversely,",
+              "although / though / even though / whereas / while",
+              "despite / in spite of / regardless of"
+            ],
+            [
+              "因果 / 推論",
+              "Therefore, / Thus, / Hence, / Consequently, / As a result,",
+              "because / since / as / now that",
+              "because of / due to / owing to / on account of"
+            ],
+            [
+              "遞進 / 補充",
+              "Moreover, / Furthermore, / In addition, / Besides, / What is more,",
+              "—（可用 not only... but also... 對等連接）",
+              "in addition to / besides / apart from"
+            ],
+            [
+              "舉例 / 闡述",
+              "For example, / For instance, / Namely, / Specifically,",
+              "—",
+              "such as / like（置於句中名詞後）"
+            ],
+            [
+              "總結 / 歸納",
+              "In conclusion, / To sum up, / All in all, / Ultimately,",
+              "—",
+              "—"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-transition-syntax",
+          "kind": "mermaid",
+          "caption": "圖 1-1-1：轉折語意「雖然／但是」詞性與標點判斷流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[想表達轉折或讓步關係] --> B{後方接的結構為何?}\n  B -->|名詞或 V-ing| C[用介系詞:<br/> Despite / In spite of]\n  B -->|單一子句內接完整句| D{兩子句間有對等連接詞嗎?}\n  D -->|有 but / yet| E[用逗號連接:<br/> S1+V1, but S2+V2]\n  D -->|用 Although / Whereas| F[絕不加 but:<br/> Although S1+V1, S2+V2]\n  D -->|想用 However / Nevertheless| G[必須分號或句號隔開:<br/> S1+V1; however, S2+V2]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「AI brings convenience, however, it also raises privacy concerns.」用逗號直接連接兩句。",
+          "correction": "錯！這是學測作文最扣分的**逗號拼接（Comma Splice）**錯誤。`however` 是副詞，不具連接功能，必須改為 `... convenience; however, it also ...` 或 `... convenience. However, it also ...`。"
+        },
+        {
+          "myth": "「Although the policy is costly, but it benefits the public.」受中文「雖然……但是……」影響而同時使用。",
+          "correction": "錯！英文中**從屬連接詞**（`Although`）與**對等連接詞**（`but`）只能擇一使用，正確寫法為 `Although the policy is costly, it benefits the public.` 或 `The policy is costly, yet it benefits the public.`。"
+        },
+        {
+          "myth": "「Despite he tried hard, he failed to meet the deadline.」將 `despite` 後面直接接主詞和動詞。",
+          "correction": "錯！`despite`（以及 `in spite of`）是**介系詞**，不可直接接 `S + V`。應改為 `Despite his hard work, ...`、`Despite trying hard, ...` 或 `Despite the fact that he tried hard, ...`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：轉承詞精準選填與錯誤訂正",
+          "problem_md": "請選出最適當的選項並修正錯誤句子：\n1. ____ the rapid advancement of renewable energy, fossil fuels still dominate global power generation.\n   (A) Although  (B) Despite  (C) However  (D) Whereas\n2. 請修改以下逗號拼接句：`Online learning offers great flexibility, therefore, students must develop strong self-discipline.`",
+          "hint_md": "第 1 題先看空格後方是 `the rapid advancement...`（名詞片語）還是完整子句；第 2 題檢查 `therefore` 的詞性。",
+          "solution_md": "1. 正解為 **(B) Despite**。空格後方 `the rapid advancement of renewable energy` 為**名詞片語**，沒有動詞，因此須填入介系詞 `Despite`；(A)(D) 皆須接完整子句，(C) 為副詞且後方須有逗號隔開完整子句。\n2. `therefore` 為連接副詞，不可僅以逗號連接兩個子句。應改寫為：`Online learning offers great flexibility; therefore, students must develop strong self-discipline.` 或 `Online learning offers great flexibility, so students must develop strong self-discipline.`。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：主題句（Topic Sentence）撰寫公式與段落發展",
+      "highlight_box": {
+        "label": "主題句黃金公式",
+        "content_md": "**Topic Sentence = Topic（主題）+ Controlling Idea（核心觀點／論點方向）**\n- **NG 寫法（僅陳述事實或範圍過大）**：`Many teenagers use smartphones every day.`（沒有觀點，無法引導後續論證）\n- **高分寫法（點出明確立場與理由軸線）**：`Excessive smartphone use can severely undermine teenagers' academic focus and sleep quality.`（明確點出後續要談「專注力」與「睡眠品質」兩個面向）"
+      },
+      "markdown_content": "學測英文作文採**整體式評分（內容、組織、文法句構、字彙拼字）**。在「組織」項目要拿高分，每個本論段（Body Paragraph）的第一句必須是強而有力的**主題句（Topic Sentence）**，並嚴格遵守**段落單一性（Unity）**——全段所有細節都只為證明該主題句服務。\n\n### 一、主題句的三大地雷\n1. **單純事實（Fact）**：無法展開論證（如：`Taiwan is an island in East Asia.`）。\n2. **宣布式寫法（Announcement）**：流於僵硬（如：`In this paragraph, I will discuss the pros and cons of AI.`）。\n3. **範圍過廣（Too Broad）**：無法在一個 100 字的段落內說清楚（如：`Technology has changed human history.`）。\n\n### 二、標準論說段落「TEEL」四步展開法\n1. **T（Topic Sentence）**：提出本段單一明確的主張。\n2. **E（Explanation）**：解釋原因、背景或界定關鍵概念（Why / How）。\n3. **E（Evidence / Example）**：以具體實例、數據或生活情境佐證（For instance, ...）。\n4. **L（Link / Concluding Sentence）**：小結本段論點並回扣全文主旨（Thesis Statement）。",
+      "tables": [
+        {
+          "caption": "不同題型的主題句（Topic + Controlling Idea）高分示範對照表",
+          "headers": [
+            "作文題目方向",
+            "平庸／無效開頭（應避免）",
+            "高分主題句（含明確 Controlling Idea）",
+            "可延伸之論據方向"
+          ],
+          "rows": [
+            [
+              "社群媒體對青少年的影響",
+              "Social media is very popular among students nowadays.",
+              "Overreliance on social media often triggers anxiety and distorted self-image among adolescents.",
+              "演算法比較文化、FOMO 錯失恐懼、外觀焦慮"
+            ],
+            [
+              "遠距工作／線上學習利弊",
+              "Working from home has both advantages and disadvantages.",
+              "Remote work boosts employee productivity by eliminating commuting stress and allowing flexible schedules.",
+              "節省通勤時間、自主時間管理、專注度提升"
+            ],
+            [
+              "環保與減塑政策",
+              "Plastic pollution is a serious problem in the world.",
+              "Implementing stricter bans on single-use plastics is essential to safeguarding marine ecosystems.",
+              "海洋生物誤食微塑膠、替代環保材質推行"
+            ],
+            [
+              "時間管理與壓力調適",
+              "High school students are always very busy.",
+              "Prioritizing tasks through a daily schedule enables students to balance academic demands with mental well-being.",
+              "番茄鐘或四象限法、減少臨時抱佛腳焦慮"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-paragraph-teel",
+          "kind": "mermaid",
+          "caption": "圖 1-1-2：學測論說文段落「TEEL 結構」與雙段論證展開路徑",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28, 'padding': 8}}}%%\nflowchart TD\n  T[Topic Sentence:<br/> 主題 + 核心觀點] --> E1[Explanation:<br/> 闡述原因與邏輯推演]\n  E1 --> E2[Evidence:<br/> 具體事例或情境佐證]\n  E2 --> L[Link:<br/> 段落小結並回扣主題]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "主題句寫成 `I am going to talk about why reading is important.`。",
+          "correction": "避免「宣布式」主觀宣告！直接陳述論點本身更顯學術與成熟：`Cultivating a daily reading habit sharpens critical thinking and expands one's empathy.`。"
+        },
+        {
+          "myth": "同一段主題句只寫了「線上學習很方便」，但段落後半部卻突然開始寫「不過線上學習也容易讓學生分心」。",
+          "correction": "違反**段落單一性（Unity）**！若要同時論述優點與缺點，應分兩段撰寫（第一段談優勢、第二段以 `However` 轉折談挑戰），或是在主題句中就先預告對比關係。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：診斷並重寫平庸主題句",
+          "problem_md": "某生針對題目「Should High Schools Ban Smartphones on Campus?」寫了以下第一段主題句：\n> *Nowadays, almost every high school student has a smartphone, and it is a big issue.*\n\n請指出此句作為主題句的兩項缺點，並改寫為立場明確（贊成限制使用）的高分主題句。",
+          "hint_md": "檢查此句是否具備「明確立場（Controlling Idea）」以及是否能讓讀者預期後文的具體論點（例如：上課專心度、面對面互動）。",
+          "solution_md": "**原句缺點**：\n1. 前半句「幾乎每位高中生都有手機」僅為**一般常識／事實陳述**。\n2. 後半句 `it is a big issue` 過於空泛（Vague），沒有明確表達作者究竟支持或反對校園禁手機，也看不出本段要論證的面向。\n\n**改寫示範（贊成校園規範手機）**：\n> *Restricting smartphone use on campus plays a vital role in minimizing classroom distractions and fostering genuine face-to-face communication among students.*\n（說明：以動名詞片語 `Restricting smartphone use on campus` 當主詞，明確給出「減少課堂分心」與「促進真實互動」兩個可展開論述的 Controlling Ideas。）"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：學測作文高級句型替換與精準用字升級",
+      "highlight_box": {
+        "label": "高分句構三大武器",
+        "content_md": "要讓作文從「基本可懂（11–13 分）」躍升至「優異流暢（16–19 分）」，需適度運用**句型多樣性（Sentence Variety）**：\n1. **否定副詞／唯獨（Only）放句首倒裝**：`Not only + 助動詞/Be + S + V..., but ... also ...` / `Only by + V-ing + 助動詞 + S + V...`\n2. **分詞構句（Participle Construction）**：主動用 `V-ing`，被動用 `V-pp`（注意前後主詞必須一致！）\n3. **分裂句（Cleft Sentence）與虛主詞**：`It is ... that ...`（強調焦點）／ `It is imperative / crucial that S + (should) + V...`"
+      },
+      "markdown_content": "高三加深加廣英語文寫作強調「**精簡且具張力的表達**」。許多學生習慣連續使用 `I think...`, `There is...`, `People should...`, `very important` 等初階結構，容易造成句法單調。透過句型替換與高階動詞替換，能大幅提升語氣說服力。\n\n### 一、四大高分替換策略\n1. **否定副詞放句首倒裝（強調語氣）**：\n   - 將 `not only`, `never`, `seldom`, `rarely`, `little`, `hardly` 置於句首時，後方主要子句須採「疑問句語序（助動詞/Be動詞 + 主詞 + 原形動詞）」。\n   - 特別注意 `Only + 副詞/介系詞片語/副詞子句` 放句首時，倒裝發生在**後方的「主要子句」**，而非從屬子句本身。\n2. **分詞構句（提升簡潔度）**：\n   - 省略連接詞與相同主詞，將副詞子句精簡為 `V-ing`（主動）或 `(Being) V-pp`（被動）。\n   - 例：`Faced with mounting pressure, teenagers often seek solace online.`（取代 `When teenagers are faced with...`）。\n3. **名詞子句／動名詞作主詞（減少 `I think` 與 `People can`）**：\n   - 將「人」為主詞改為「事/概念」為主詞，更具客觀論說文風格。\n   - 例：`What matters most is not how fast we move, but whether we move in the right direction.`\n4. **高頻基礎詞彙升級（Word Choice）**：\n   - 避免萬用 `very + 形容詞`、`good/bad`、`help`、`make`，改用精準的學術高頻動詞與形容詞。",
+      "tables": [
+        {
+          "caption": "學測作文基礎句型／用字與高階替換對照表",
+          "headers": [
+            "替換項目",
+            "基礎平庸寫法（B1/B2 常見）",
+            "高階升級寫法（學測高分推薦）",
+            "文法／修辭亮點"
+          ],
+          "rows": [
+            [
+              "強調雙重好處",
+              "Reading can broaden our horizons, and it also reduces stress.",
+              "Not only can reading broaden our horizons, but it also alleviates stress.",
+              "Not only 放句首倒裝 + 精準動詞 alleviate"
+            ],
+            [
+              "表達唯一條件",
+              "We can solve the crisis only when we work together.",
+              "Only when we cooperate with one another can we resolve the crisis.",
+              "Only + 副詞子句置於句首，主要子句倒裝"
+            ],
+            [
+              "表達原因背景",
+              "Because she was encouraged by her teacher, she gained confidence.",
+              "Encouraged by her teacher, she gradually regained her confidence.",
+              "被動分詞構句（省略 Because she was）"
+            ],
+            [
+              "表達極為重要",
+              "It is very important for us to protect the environment.",
+              "It is imperative that we (should) take immediate action to safeguard the environment.",
+              "假設語氣句型 + 搭配詞 take action"
+            ],
+            [
+              "動詞升級：解決／促成",
+              "solve a problem / help people learn / make pollution worse",
+              "address (tackle) an issue / facilitate learning / exacerbate pollution",
+              "精準動詞搭配（Collocations）"
+            ],
+            [
+              "形容詞升級：好／壞／重要",
+              "very good / very bad / very important",
+              "beneficial, indispensable / detrimental, devastating / crucial, paramount",
+              "去除了無力的修飾語 very"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "寫 `Only by studying hard you can pass the exam.` 忘記倒裝；或寫 `Only when did he arrive...` 錯把從屬子句倒裝。",
+          "correction": "錯！`Only` 引導副詞要素置於句首時，倒裝一定要發生在**主要子句**：`Only by studying hard can you pass the exam.`；若接子句，則從屬子句維持正常語序：`Only when he arrived did the meeting begin.`。"
+        },
+        {
+          "myth": "寫出懸垂分詞（Dangling Participle）：`Walking down the street, the tall building caught my eye.`。",
+          "correction": "錯！分詞構句隱含的主詞**必須等於主要子句的主詞**。原句變成「高樓大廈走在街上」，語意荒謬！應改為 `Walking down the street, I saw the tall building.` 或 `As I walked down the street, the tall building caught my eye.`。"
+        },
+        {
+          "myth": "過度堆砌艱澀字彙（如用 `plethora`、`ubiquitous` 卻文法錯誤或搭配不當）。",
+          "correction": "學測評分看重「**精準與自然搭配（Collocation）**」勝過生僻單字。與其硬塞冷門字，不如熟練 `pose a threat to`、`bridge the gap between`、`strike a balance between` 等地道搭配詞。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：平庸句型升級改寫實戰",
+          "problem_md": "請依括號內提示的高級句型，改寫下列兩個句子：\n1. People can achieve sustainable development only by balancing economic growth and environmental protection.（將 `Only by...` 移至句首改寫為倒裝句）\n2. Because the city was devastated by the typhoon, it spent months rebuilding its infrastructure.（改寫為分詞構句）",
+          "hint_md": "第 1 題注意 `Only by + V-ing` 後方主要子句須將助動詞 `can` 移至主詞 `people` 前；第 2 題確認前後主詞皆為 `the city`，採被動分詞構句保留過去分詞。",
+          "solution_md": "1. **Only by balancing economic growth and environmental protection can people achieve sustainable development.**\n   （解析：`Only`＋介系詞片語置於句首，主要子句助動詞 `can` 倒裝至主詞 `people` 之前。）\n2. **Devastated by the typhoon, the city spent months rebuilding its infrastructure.**\n   （解析：原句 `Because the city was devastated...` 為主詞一致的被動副詞子句，省略連接詞 `Because`、主詞 `the city` 與 Be 動詞 `was`，保留過去分詞 `Devastated` 即成精簡的高分開頭。）"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "____ strict traffic regulations, the number of accidents during rush hour has continued to climb over the past year.",
+      "options": [
+        "(A) Although",
+        "(B) However",
+        "(C) Despite",
+        "(D) Whereas"
+      ],
+      "answer": "(C)",
+      "explanation_md": "空格後方 `strict traffic regulations` 為名詞片語，並非完整子句，故必須使用介系詞 **(C) Despite**（儘管）。(A) `Although` 與 (D) `Whereas` 為從屬連接詞，後方須接 `S + V`；(B) `However` 為副詞，句法結構不符。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一個句子在論說文「轉承詞與標點符號」的運用上完全正確？",
+      "options": [
+        "(A) Although urban green spaces are expensive to maintain, but they improve citizens' quality of life.",
+        "(B) Electric vehicles reduce tailpipe emissions, however, battery disposal remains an environmental challenge.",
+        "(C) Owing to the heavy rain poured down all morning, the outdoor graduation ceremony was postponed.",
+        "(D) The new curriculum emphasizes critical thinking; consequently, students are encouraged to ask deeper questions."
+      ],
+      "answer": "(D)",
+      "explanation_md": "(A) `Although` 與 `but` 不可連用；(B) `however` 為連接副詞，不可只用逗號連接兩個獨立子句（comma splice），`emissions` 後應用分號或句號；(D) 使用分號搭配連接副詞 `consequently,` 連接兩個因果關係子句，文法與標點皆完全正確；(C) `Owing to` 為介系詞片語，不可直接接完整子句 `the heavy rain poured down...`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "____ in a remote mountain village, the young artist draws endless inspiration from untouched nature.",
+      "options": [
+        "(A) Raised",
+        "(B) Raising",
+        "(C) Having raised",
+        "(D) To raise"
+      ],
+      "answer": "(A)",
+      "explanation_md": "本題測驗分詞構句與主被動判斷。主要子句的主詞為 `the young artist`，「在偏遠山村被撫養長大」對主詞而言是**被動**語態（原句為 `Because he/she was raised in a remote mountain village...`），故省略連接詞與 `was` 後，保留過去分詞 **(A) Raised**。(B) 與 (C) 皆為主動語態，表示「養育別人」，不合語意；(D) 表目的「為了養育」，亦不符。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "請選出最適合作為論說文段落「主題句（Topic Sentence）」的句子（該段欲論證「雙語教育對學生職涯的幫助」）：",
+      "options": [
+        "(A) Many schools in Taiwan have started offering bilingual courses in recent years.",
+        "(B) Bilingual education equips students with cross-cultural competence that significantly enhances their future career prospects.",
+        "(C) In this paragraph, I will explain two reasons why bilingual education is good.",
+        "(D) Learning two languages is very hard, and some students prefer math or science."
+      ],
+      "answer": "(B)",
+      "explanation_md": "優良的主題句須包含 **Topic（主題）＋ Controlling Idea（明確核心觀點）**。(B) 直接點明「雙語教育賦予跨文化能力，進而大幅提升未來職涯前景」，立場清楚且能精準引導後續論述。(A) 僅為事實陳述；(C) 為生硬的宣布式寫法（Announcement）；(D) 偏離題旨且立場混亂。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-05",
+      "type": "short_answer",
+      "level": "advanced",
+      "question_md": "請依提示將下列句子合併改寫為具備學測高分水準的句型（不可更動原意）：\n`Artificial intelligence saves companies substantial labor costs. It also helps workers avoid repetitive tasks.`\n（提示：請使用 **Not only ... but also ...** 的**倒裝句型**，並可將 `helps ... avoid` 替換為更精準的動詞搭配）",
+      "answer": "Not only does artificial intelligence save companies substantial labor costs, but it also frees workers from repetitive tasks.",
+      "explanation_md": "1. 將 `Not only` 置於句首時，後方第一個子句須進行倒裝；原動詞為現在簡單式一般動詞 `saves`，故借用助動詞 `does` 移至主詞 `artificial intelligence` 前，動詞還原為原形 `save`。\n2. 第二子句維持正常語序：`but it also...`。\n3. 將 `helps workers avoid` 升級為更道地的高階搭配 `frees workers from...` 或 `relieves workers of...`（亦可維持 `helps workers avoid` 或使用 `spares workers`）。",
+      "answer_type": "short_answer"
+    }
+  ],
+  "extensions": []
+}

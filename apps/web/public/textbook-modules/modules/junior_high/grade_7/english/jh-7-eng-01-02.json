@@ -1,0 +1,307 @@
+{
+  "id": "jh-7-eng-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "上",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第一冊：基礎句型與現在簡單式",
+    "section_code": "1-2",
+    "section_title": "名詞單複數、冠詞與指示代名詞",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 1,
+    "tags": [
+      "冠詞",
+      "a與an",
+      "名詞複數",
+      "指示代名詞",
+      "this/that",
+      "108課綱"
+    ],
+    "estimated_minutes": 40
+  },
+  "prerequisites": [
+    "jh-7-eng-01-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：不定冠詞 (a / an) 與定冠詞 (the)",
+      "highlight_box": {
+        "label": "核心判斷法則",
+        "content_md": "- **a / an** 只能放在**單數可數名詞**前，表示「一個（泛指）」。\n- 決定用 `a` 還是 `an`，看的是後面第一個字的**「開頭發音」**（母音開頭用 `an`、子音開頭用 `a`），**不是看拼字字母**！\n- **the** 表「這（那）個／些（特定已知的對象）」，單數、複數、不可數名詞前皆可使用。"
+      },
+      "markdown_content": "英文的可數名詞在單數時通常不能「光著身子」單獨出現，前面常需加上冠詞 `a`、`an`、`the` 或所有格（`my`、`your` 等）。\n\n### 1. 不定冠詞 a vs. an（重音與發音陷阱）\n母音字母有 `a, e, i, o, u`，但判斷 `a / an` 時必須聽**音標的第一個音**：\n- **拼寫為子音字母，但開頭不發音（實際為母音開頭）**：`an hour`（一小時，h 不發音）、`an honest boy`（誠實的男孩）。\n- **拼寫為母音字母 `u`，但發子音 /j/（類似 you 的開頭音）**：`a useful book`（一本有用的書）、`a university`（一所大學）、`a uniform`（一件制服）。\n- **注意形容詞插入時**：冠詞看的是**緊接在後面的第一個字**的發音！例如：`a box`，但變成「一個橘色的盒子」時要說 `an orange box`。\n\n### 2. 定冠詞 the 的四大使用時機\n1. **雙方都知道或前文已提過的事物**：`I have a dog. The dog is white.`\n2. **世界上獨一無二的事物**：`the sun`（太陽）、`the moon`（月亮）、`the earth`（地球）。\n3. **指定特定的人或物**：`The boy in red is my brother.`\n4. **所有格或指示代名詞（this / that / my）不能與 a / an / the 連用**：不可寫 `my the book` 或 `this a pen`。",
+      "tables": [
+        {
+          "caption": "冠詞 a / an / the 用法與常考陷阱字詞比較表",
+          "headers": [
+            "冠詞",
+            "適用名詞範圍",
+            "判斷標準",
+            "常考經典範例"
+          ],
+          "rows": [
+            [
+              "a",
+              "單數可數名詞（泛指）",
+              "緊接單字為「子音」開頭發音",
+              "a pen, a uniform (/j/), a useful tool, a European country"
+            ],
+            [
+              "an",
+              "單數可數名詞（泛指）",
+              "緊接單字為「母音」開頭發音",
+              "an apple, an egg, an hour (h不發音), an old man, an MP3 player"
+            ],
+            [
+              "the",
+              "單數／複數／不可數（特指）",
+              "特定對象、前文提過、獨一無二",
+              "the sun, the girls over there, the red book"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要看到 `u` 開頭的單字就一律用 `an`，看到 `h` 開頭就一律用 `a`。",
+          "correction": "錯！關鍵是**發音**而非字母拼寫。`hour` 中的 `h` 不發音，所以是 **an** hour；`uniform`、`university`、`useful` 的 `u` 發 /j/ 的子音，所以是 **a** uniform / **a** useful book！"
+        },
+        {
+          "myth": "「這是我的一本書」翻譯成 `This is my a book.`。",
+          "correction": "錯！所有格（`my, your, his`）與冠詞（`a, an, the`）都是「限定詞」，**不可以同時出現在同一個名詞前面**。正確說法為 `This is my book.` 或 `This is a book of mine.`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：冠詞綜合填空",
+          "problem_md": "請在空格中填入 `a`、`an`、`the` 或打 `X`（不填）：\n1. That is ____ orange eraser. ____ eraser is from Japan.\n2. Kevin is ____ honest boy, and he is in ____ junior high school uniform.",
+          "hint_md": "第 1 題第一次提到用不定冠詞，第二次提到改用定冠詞；第 2 題注意 `honest` 的 `h` 不發音，而 `junior` 以 /dʒ/ 子音開頭。",
+          "solution_md": "1. 第一格後方為母音開頭的 `orange`，填 **an**；第二格指前句剛提過的橡皮擦（特指），填 **The**。\n2. `honest` 開頭 `h` 不發音（母音開頭），填 **an**；`junior` 為子音開頭，填 **a**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：可數名詞單數變複數規則",
+      "highlight_box": {
+        "label": "名詞複數變化總整理",
+        "content_md": "可數名詞超過一個（2 個以上）時，字尾須變為**複數形**：\n1. 一般直接 **+ s**（`books`, `boys`）\n2. 字尾為 `s, x, z, ch, sh` 時 **+ es**（`buses`, `boxes`, `watches`）\n3. **子音 + y** 結尾：去 y **+ ies**（`babies`, `families`）\n4. **f / fe** 結尾：多數去 f/fe **+ ves**（`knives`, `leaves`, `wives`）\n5. **不規則變化**：需特別熟記（`man → men`, `child → children`, `tooth → teeth`, `sheep → sheep`）。"
+      },
+      "markdown_content": "在英文中，當名詞數量為兩個以上時，除了名詞本身要變成複數形，搭配的 **Be 動詞也要變成 `are`**，且前面**不可再加 `a / an`**。\n\n### 進階拼字提醒\n- **母音 + y 結尾**：直接 **+ s**，不可去 y！（如 `boy → boys`、`toy → toys`、`day → days`）。\n- **o 結尾**：有生命的常加 `-es`（`tomatoes`, `potatoes`, `heroes`）；無生命的或縮寫詞常直接加 `-s`（`photos`, `pianos`, `zoos`, `videos`）。\n- **單複數同形**：`sheep`（綿羊）、`deer`（鹿）、`fish`（魚的條數；種類才用 fishes）、`Chinese / Japanese`（中國人／日本人）。",
+      "tables": [
+        {
+          "caption": "國中必考可數名詞複數變化分類表",
+          "headers": [
+            "變化類型",
+            "規則說明",
+            "單數 → 複數範例"
+          ],
+          "rows": [
+            [
+              "一般名詞",
+              "字尾直接 + s",
+              "book → books, pen → pens, girl → girls"
+            ],
+            [
+              "s, x, z, ch, sh 結尾",
+              "字尾 + es",
+              "bus → buses, box → boxes, watch → watches, dish → dishes"
+            ],
+            [
+              "子音 + y 結尾",
+              "去 y + ies",
+              "baby → babies, story → stories, city → cities"
+            ],
+            [
+              "母音 + y 結尾",
+              "直接 + s",
+              "boy → boys, toy → toys, key → keys"
+            ],
+            [
+              "f / fe 結尾",
+              "多數去 f/fe + ves",
+              "knife → knives, leaf → leaves, wolf → wolves (例外：roof → roofs)"
+            ],
+            [
+              "o 結尾",
+              "常考字需記憶 +es 或 +s",
+              "+es: tomato → tomatoes, potato → potatoes / +s: photo → photos, piano → pianos"
+            ],
+            [
+              "不規則變化",
+              "母音改變或字尾特變",
+              "man → men, woman → women, child → children, foot → feet, tooth → teeth, mouse → mice"
+            ],
+            [
+              "單複數同形",
+              "單數與複數拼法完全相同",
+              "a sheep → two sheep, a deer → five deer, a fish → three fish"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "所有 `y` 結尾的名詞都要「去 y 加 ies」，所以 `boy` 的複數是 `boies`。",
+          "correction": "錯！只有「**子音 + y**」才去 y 加 ies（如 `baby → babies`）。`boy`、`toy`、`day` 是「母音（a, e, i, o, u）+ y」，直接加 `s` 即可（**boys**, **toys**, **days**）。"
+        },
+        {
+          "myth": "`child` 的複數是 `childs`，`people` 的複數是 `peoples`。",
+          "correction": "錯！`child` 的複數是不規則的 **children**；`people` 本身就是複數名詞（人們），例如：`There are many people here.`（不可再加 s）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：單數句改寫為複數句",
+          "problem_md": "將下列單數句改為複數句（數字以外的名詞與動詞皆須配合改寫）：\n1. `The woman has a cute baby.` → 改為 `Two ...`\n2. `Look! A yellow leaf is on the box.` → 改為 `Look! Some ...`",
+          "hint_md": "注意 `woman`、`baby`、`leaf`、`box` 的複數拼法，並同步調整動詞 `is → are`。",
+          "solution_md": "1. **Two women have cute babies.**（注意 `woman` 變 `women`，`baby` 去 y 加 `ies`，且拿掉 `a`）\n2. **Look! Some yellow leaves are on the boxes.**（`leaf` 去 f 加 `ves`，`is` 改 `are`，`box` 加 `es`）"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：指示代名詞（this / that / these / those）與問答規則",
+      "highlight_box": {
+        "label": "距離與單複數口訣",
+        "content_md": "- **近處單數** `this`（這個） $\\leftrightarrow$ **近處複數** `these`（這些）\n- **遠處單數** `that`（那個） $\\leftrightarrow$ **遠處複數** `those`（那些）\n- **問答大考點**：問句出現 `this / that`，答句要用 **it**；問句出現 `these / those`，答句要用 **they**！（問人時依性別可用 he/she 或 they）"
+      },
+      "markdown_content": "`this, that, these, those` 既可以單獨當「指示代名詞」當主詞，也可以放在名詞前面當「指示形容詞」（例如：`this book`、`those boys`）。\n\n### 問答句轉換規則\n1. **問句是單數指示代名詞（this / that）**：\n   - `What is this / that?` $\\rightarrow$ `It is a watch.`（答句主詞用 **it**，**不可**回答 `This is...` 或 `That is...`）。\n   - `Is this / that your pen?` $\\rightarrow$ `Yes, it is.` / `No, it isn't.`\n2. **問句是複數指示代名詞（these / those）**：\n   - `What are these / those?` $\\rightarrow$ `They are watches.`（答句主詞用 **they**，**不可**回答 `These are...`）。\n   - `Are these / those your keys?` $\\rightarrow$ `Yes, they are.` / `No, they aren't.`\n3. **介紹他人時（例外）**：打電話或介紹人時可用 `This is ...`（這一位是……），詢問對方身分時常問 `Who is that?`（那位是誰？），答句視情況用 `He/She is...`。",
+      "tables": [
+        {
+          "caption": "指示代名詞單複數與問答代名詞對照表",
+          "headers": [
+            "指示代名詞",
+            "距離",
+            "單複數",
+            "搭配 Be 動詞",
+            "問句範例",
+            "標準答句代名詞"
+          ],
+          "rows": [
+            [
+              "this",
+              "近",
+              "單數",
+              "is",
+              "What is this?",
+              "It is ... (It's ...)"
+            ],
+            [
+              "that",
+              "遠",
+              "單數",
+              "is",
+              "Is that a bird?",
+              "Yes, it is. / No, it isn't."
+            ],
+            [
+              "these",
+              "近",
+              "複數",
+              "are",
+              "What are these?",
+              "They are ... (They're ...)"
+            ],
+            [
+              "those",
+              "遠",
+              "複數",
+              "are",
+              "Are those your books?",
+              "Yes, they are. / No, they aren't."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-demonstratives-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-2-1：指示代名詞問句與答句主詞轉換關係圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  Q[問句主詞] --> S1[單數: this <br/>/ that]\n  Q --> P1[複數: these <br/>/ those]\n  S1 --> A1[問物品答句用:<br/> It is / it is]\n  S1 --> A2[問人答句用:<br/> He/She is]\n  P1 --> A3[無論人物答句皆用:<br/> They are / they are]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "問 `What are those?` 時，回答 `Those are buses.` 或 `It is a bus.`。",
+          "correction": "錯！英文為避免重複，問句用 `these / those` 時，答句必須改成代名詞 **they**（**They are buses.**）。此外，`that is` 可以縮寫為 `that's`，但 `this is`、`these are`、`those are` **不可縮寫**！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：指示代名詞問答與單複數互換",
+          "problem_md": "依提示作答或改寫：\n1. `Is that your notebook?`（請寫出肯定簡答與否定簡答）\n2. `What is this? It is a cherry.`（整組改為複數句）",
+          "hint_md": "第 1 題 `that` 在簡答中必須換成 `it`；第 2 題 `this` 的複數是 `these`，`cherry` 去 y 加 `ies`。",
+          "solution_md": "1. 肯定簡答：**Yes, it is.** ／ 否定簡答：**No, it isn't.**\n2. **What are these? They are cherries.**"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "My brother has ____ new watch and ____ old umbrella.",
+      "options": [
+        "(A) a ; a",
+        "(B) an ; an",
+        "(C) a ; an",
+        "(D) an ; a"
+      ],
+      "answer": "(C)",
+      "explanation_md": "`new` 以子音 /n/ 開頭，用 `a`；`old` 以母音 /o/ 開頭，用 `an`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "A: What are ____ over there?\nB: ____ are my father's tomato plants.",
+      "options": [
+        "(A) that ; It",
+        "(B) these ; These",
+        "(C) those ; Those",
+        "(D) those ; They"
+      ],
+      "answer": "(D)",
+      "explanation_md": "題目中有 `over there`（在那邊，指遠處），且 Be 動詞為複數 `are`，故問句應選 `those`；答句須使用人稱代名詞複數主格 `They` 回答。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "下列哪一組單字的複數形「全部正確」？",
+      "options": [
+        "(A) buses / families / children",
+        "(B) knives / tomatoes / sheeps",
+        "(C) boxs / toys / feet",
+        "(D) watches / womans / mice"
+      ],
+      "answer": "(A)",
+      "explanation_md": "(C) `box` 複數應為 `boxes`；(B) `sheep` 單複數同形，不可加 s；(D) `woman` 複數應為 `women`；(A) `buses`, `families`, `children` 全部正確。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "請填入正確的冠詞（`a` 或 `an`）：\nWe only have (1)____ hour to finish (2)____ useful report.",
+      "answer": "(1) an (2) a",
+      "explanation_md": "`hour` 的 `h` 不發音，實際以母音開頭，故填 `an`；`useful` 的 `u` 發子音 /j/，故填 `a`。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

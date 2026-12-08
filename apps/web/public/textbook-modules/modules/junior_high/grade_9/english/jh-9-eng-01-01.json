@@ -1,0 +1,305 @@
+{
+  "id": "jh-9-eng-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "上",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第五冊：現在完成式、被動語態與關係子句",
+    "section_code": "1-1",
+    "section_title": "現在完成式 (have/has + p.p.) 與時間副詞",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "現在完成式",
+      "過去分詞",
+      "since與for",
+      "been與gone",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 45
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：現在完成式的基本句型、三大語意與過去分詞",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "**基本結構**：`S + have / has + p.p.（過去分詞）`\n- 第三人稱單數（he / she / it / 單數名詞）用 `has`；其餘（I / you / we / they / 複數名詞）用 `have`。\n- **三大核心語意**：**「經驗」**（曾經……）、**「持續」**（從過去一直……到現在）、**「已完成」**（已經 / 剛剛……）。"
+      },
+      "markdown_content": "**現在完成式（Present Perfect）** 的本質是「**連結過去與現在**」的橋樑：動作或狀態在過去發生，但**一直持續到現在**，或**對現在造成影響 / 成為現在擁有的經驗**。\n\n### 一、句型變化\n1. **肯定句**：`S + have / has + p.p.`（可縮寫為 `I've`, `She's` 等；注意 `'s` 後接 `p.p.` 時是 `has`，不是 `is`）\n   - 例：*Kevin has lived in Kaohsiung for ten years.*（Kevin 已經住在高雄十年了，現在仍住在那裡。）\n2. **否定句**：`S + have / has + not + p.p.`（縮寫：`haven't` / `hasn't`）\n   - 例：*I haven't finished my homework yet.*（我還沒寫完作業。）\n3. **Yes/No 疑問句與簡答**：`Have / Has + S + p.p. ...?`\n   - 簡答：`Yes, S + have / has.` / `No, S + haven't / hasn't.`\n   - 例：*Have you ever seen a whale? — Yes, I have. / No, I haven't.*\n\n### 二、現在完成式 vs. 過去簡單式\n- **過去簡單式（V-ed）**：強調動作發生在**過去某個明確時間點**（如 `yesterday`, `last night`, `two days ago`, `in 2020`），與現在無關。\n- **現在完成式（have/has + p.p.）**：**不能**搭配明確的過去時間點，強調從過去累積到現在的結果或持續狀態。",
+      "tables": [
+        {
+          "caption": "現在完成式三大語意與常用搭配詞總整理",
+          "headers": [
+            "語意分類",
+            "中文譯法",
+            "常見搭配關鍵字",
+            "經典例句"
+          ],
+          "rows": [
+            [
+              "經驗",
+              "曾經……過",
+              "ever, never, before, once, twice, ...times",
+              "Have you ever eaten stinky tofu?"
+            ],
+            [
+              "持續",
+              "一直……（到現在）",
+              "for + 一段時間, since + 過去起點, How long",
+              "She has studied English since 2021."
+            ],
+            [
+              "已完成 / 剛完成",
+              "已經…… / 還沒……",
+              "already, yet, just, recently, so far",
+              "The train has already left."
+            ]
+          ]
+        },
+        {
+          "caption": "國中會考高頻不規則動詞三態（原形 - 過去式 - 過去分詞）",
+          "headers": [
+            "變化類型",
+            "原形 (V)",
+            "過去式 (V-ed)",
+            "過去分詞 (p.p.)",
+            "常見同類字"
+          ],
+          "rows": [
+            [
+              "A-B-C 型",
+              "see / eat / write",
+              "saw / ate / wrote",
+              "seen / eaten / written",
+              "take-took-taken, give-gave-given, drive-drove-driven"
+            ],
+            [
+              "A-B-C 型",
+              "go / do / know",
+              "went / did / knew",
+              "gone / done / known",
+              "fly-flew-flown, grow-grew-grown, speak-spoke-spoken"
+            ],
+            [
+              "A-B-B 型",
+              "buy / teach / catch",
+              "bought / taught / caught",
+              "bought / taught / caught",
+              "bring-brought-brought, think-thought-thought, keep-kept-kept"
+            ],
+            [
+              "A-B-A 型",
+              "come / run / become",
+              "came / ran / became",
+              "come / run / become",
+              "—（原形與 p.p. 同形）"
+            ],
+            [
+              "A-A-A 型",
+              "read / put / cut",
+              "read / put / cut",
+              "read / put / cut",
+              "hit, hurt, cost, let, set（注意 read 過去式/p.p. 讀音為 /rɛd/）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-present-perfect-timeline",
+          "kind": "svg",
+          "caption": "圖 1-1-1：過去簡單式（過去單點）與現在完成式（延續至現在）時間軸對照",
+          "alt_text": "時間軸顯示過去簡單式為過去單一時間點，現在完成式則由過去延續或影響到現在 Now",
+          "code": "<svg viewBox=\"0 0 640 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arrow-pp\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <!-- Main Timeline -->\n  <line x1=\"35\" y1=\"125\" x2=\"600\" y2=\"125\" stroke=\"#334155\" stroke-width=\"2.5\" marker-end=\"url(#arrow-pp)\"/>\n  <!-- Past Simple Annotation -->\n  <text x=\"115\" y=\"28\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#c2410c\">過去簡單式 (V-ed)</text>\n  <text x=\"115\" y=\"46\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7c2d12\">僅發生於過去某點</text>\n  <line x1=\"115\" y1=\"55\" x2=\"115\" y2=\"116\" stroke=\"#ea580c\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"115\" cy=\"125\" r=\"6\" fill=\"#ea580c\"/>\n  <text x=\"115\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">過去明確時間</text>\n  <text x=\"115\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">(yesterday / 2020)</text>\n  <!-- Present Perfect Annotation -->\n  <text x=\"330\" y=\"28\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\">現在完成式 (have/has + p.p.)</text>\n  <text x=\"330\" y=\"46\" text-anchor=\"middle\" font-size=\"11\" fill=\"#166534\">從過去持續至今 / 經驗 / 影響現在</text>\n  <line x1=\"330\" y1=\"54\" x2=\"330\" y2=\"84\" stroke=\"#16a34a\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <rect x=\"240\" y=\"88\" width=\"180\" height=\"8\" rx=\"4\" fill=\"#86efac\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <line x1=\"240\" y1=\"96\" x2=\"240\" y2=\"120\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"420\" y1=\"96\" x2=\"420\" y2=\"118\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-dasharray=\"3,3\"/>\n  <circle cx=\"240\" cy=\"125\" r=\"5\" fill=\"#16a34a\"/>\n  <circle cx=\"420\" cy=\"125\" r=\"7\" fill=\"#1d4ed8\"/>\n  <text x=\"240\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">過去起點</text>\n  <text x=\"240\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">(since / for)</text>\n  <text x=\"420\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">現在 (Now)</text>\n  <!-- Future Marker -->\n  <line x1=\"545\" y1=\"119\" x2=\"545\" y2=\"131\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <text x=\"545\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">未來 (Future)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要句中有「過去的時間」，就都可以用現在完成式，例如 *I have seen the movie yesterday.*。",
+          "correction": "錯！`yesterday`、`last week`、`two days ago` 是**明確的過去時間副詞**，只能搭配**過去簡單式**（*I saw the movie yesterday.*）。現在完成式不可與明確過去時間副詞連用！"
+        },
+        {
+          "myth": "看到縮寫 `He's + 動詞` 就一定是 `He is`。",
+          "correction": "錯！`He's` 可能是 `He is`（後接 V-ing / 形容詞 / 名詞）或 `He has`（後接 p.p.）。例如 *He's finished his work.* 中的 `'s` 是 `has`！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：現在完成式與過去簡單式的時態判別",
+          "problem_md": "填入適當的動詞形式：\n1. Amy ______ (be) to Japan three times, and she wants to go there again.\n2. Amy ______ (go) to Japan last summer with her family.",
+          "hint_md": "觀察時間副詞或次數副詞：`three times` 表截至目前的「經驗」；`last summer` 為「明確過去時間」。",
+          "solution_md": "1. **has been**：`three times` 表示截至目前為止的累積經驗，應用現在完成式；Amy 為第三人稱單數，故填 `has been`。\n2. **went**：句尾有明確過去時間 `last summer`（去年夏天），必須使用過去簡單式 `went`。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：since 引導的子句與主要子句時態搭配",
+          "problem_md": "改寫句子：*Mr. Lin moved to Tainan in 2018. He still lives there now.*\n請用 `since` 合併為一句現在完成式：",
+          "hint_md": "`since` 後方接「過去時間點」或「過去簡單式子句」，主要子句用現在完成式。",
+          "solution_md": "答案：**Mr. Lin has lived in Tainan since 2018.**（或 **Mr. Lin has lived in Tainan since he moved there in 2018.**）\n- 解析：從 2018 年搬家後一直居住至今，屬於「持續」語意，故主要子句動詞改為 `has lived`；而 `since` 後方則接過去時間點 `2018`。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：時間副詞辨析與 have been to / have gone to",
+      "highlight_box": {
+        "label": "高頻考點總整理",
+        "content_md": "1. **`for + 一段時間`**（for three years） vs. **`since + 過去時間起點 / 過去式子句`**（since 2020 / since I was a child）。\n2. **`already`**（已經，肯定句） vs. **`yet`**（已經／尚未，疑問／否定句放句尾）。\n3. **`have been to + 地方`**（去過，**人已回**） vs. **`have gone to + 地方`**（去了，**人未回**） vs. **`have been in + 地方`**（待在某地一段時間）。"
+      },
+      "markdown_content": "### 一、時間副詞位置與句型限制\n- **`already`（已經）**：用於**肯定句**，常放 `have/has` 與 `p.p.` 之間，或放句尾。\n- **`yet`（尚未／已經）**：用於**否定句**（譯為「還沒有」）或**疑問句**（譯為「已經……了嗎？」），通常放**句尾**。\n- **`just`（剛剛）**：用於**肯定句**，放 `have/has` 與 `p.p.` 之間（例：*He has just arrived.*）。\n- **`ever`（曾經）與 `never`（從未）**：`ever` 多用於疑問句（*Have you ever...?*）；`never` 本身即具否定意義，不再加 `not`。\n\n### 二、`have been to` / `have gone to` / `have been in` 必考辨析\n- **`have/has been to + 地點`**：表示「**曾經去過**某地（現在人已經回來了）」，常與 `ever, never, once, twice` 等連用。\n- **`have/has gone to + 地點`**：表示「**已經去了**某地（現在人在當地或正在前往途中，**不在現場**）」。**注意**：主詞不可為第一人稱（`I / we`）或第二人稱（`you`），因為對話者就在現場！\n- **`have/has been in + 地點 (+ for 一段時間 / since ...)`**：表示「**一直待在**某地多久」，強調持續居住或停留。\n\n> 💡 **瞬間動詞陷阱**：`die`（死）、`buy`（買）、`leave`（離開）、`arrive`（到達）、`join`（加入）等**瞬間動作動詞**，不能在肯定句中直接搭配 `for + 一段時間` 或 `How long`！必須改寫為可持續的狀態動詞或形容詞：\n- `has died` → `has been dead`（已經過世多久）\n- `has left` → `has been away`（已經離開多久）\n- `has bought` → `has had / owned`（已經擁有這物品多久）",
+      "tables": [
+        {
+          "caption": "have been to / have gone to / have been in 比較表",
+          "headers": [
+            "片語結構",
+            "中文意義",
+            "說話時人是否在現場",
+            "可用主詞與常見搭配"
+          ],
+          "rows": [
+            [
+              "have/has been to + 地點",
+              "曾經去過某地",
+              "已回來（在現場）",
+              "所有人稱皆可；常配 ever, never, twice, before"
+            ],
+            [
+              "have/has gone to + 地點",
+              "已經去了某地",
+              "未回來（不在現場）",
+              "限第三人稱（he/she/they）；不可搭配次數（如 twice）"
+            ],
+            [
+              "have/has been in + 地點",
+              "一直待在某地",
+              "仍在該地點中",
+              "所有人稱皆可；常配 for + 一段時間 / since + 起點"
+            ]
+          ]
+        },
+        {
+          "caption": "for 與 since 的互換與句型公式",
+          "headers": [
+            "介系詞 / 連接詞",
+            "後方接續內容",
+            "問句開頭",
+            "例句"
+          ],
+          "rows": [
+            [
+              "for",
+              "一段時間（數字 + 時間單位）",
+              "How long ...?",
+              "He has taught math for five years."
+            ],
+            [
+              "since",
+              "過去時間點（年份/日期/ago）或過去式子句",
+              "How long ...?",
+              "He has taught math since 2021. / since he graduated."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-pp-decision-tree",
+          "kind": "mermaid",
+          "caption": "圖 1-1-2：現在完成式常見高頻考點判斷流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  Q[判斷現在完成式考點] --> T1{問時間長度或起點?}\n  T1 -->|一段時間 e.g. 3 years| F[用 for]\n  T1 -->|過去起點 / 過去式子句| S[用 since]\n  Q --> T2{判斷地點狀態?}\n  T2 -->|去過已回 / 接次數| B[have/has <br/>been to]\n  T2 -->|去了未回 / 限第三人稱| G[have/has <br/>gone to]\n  T2 -->|持續待在某地多久| I[have/has <br/>been in]\n  Q --> T3{句尾表已經或尚未?}\n  T3 -->|肯定句| A[already]\n  T3 -->|疑問 / 否定句| Y[yet]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "*Have you gone to Taipei before?* 或 *Tom has gone to Taipei twice.*",
+          "correction": "雙重錯誤！第二人稱 `you` 不會問「你去了不在這裡嗎」；且「去過兩次」表示人已經回來，兩句都必須用 `been to`（*Have you been to Taipei before?* / *Tom has been to Taipei twice.*）。"
+        },
+        {
+          "myth": "*My grandfather has died for five years.*",
+          "correction": "錯！`die` 是瞬間結束的動作，無法持續五年。表示「過世五年了」必須轉換成狀態形容詞：`My grandfather has been dead for five years.`（若要用 `died`，則改為過去簡單式：`My grandfather died five years ago.`）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：have been to 與 have gone to 情境判斷",
+          "problem_md": "對話填空：\nA: Where is Brian? I can't find him anywhere.\nB: He ______ the library. He said he needed to borrow some books.",
+          "hint_md": "A 找不到 Brian，代表 Brian 目前「人不在現場，去了還沒回來」。",
+          "solution_md": "答案：**has gone to**\n- 解析：Brian 人現在不在現場，去了圖書館還沒回來，且主詞為第三人稱單數 `He`，故選用 `has gone to`。"
+        },
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：瞬間動詞與持續時間轉換",
+          "problem_md": "單選題：*How long ______ your brother ______ this new bike?*\n(A) has; bought  (B) did; buy  (C) has; had  (D) was; buying",
+          "hint_md": "`How long` 詢問「持續多久」，`buy`（買）是瞬間動作，不能持續！",
+          "solution_md": "答案：**`(C)`**\n- 解析：`How long` 搭配現在完成式詢問狀態持續的時間長度；「買（buy）」是一瞬間的動作，無法與 `How long` 連用，須改為表「擁有」的持續動詞 `have`（過去分詞為 `had`），故選 `has; had`。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "A: Have you finished reading the novel ______?\nB: No, I haven't. I've ______ read ten pages.",
+      "options": [
+        "(A) already; yet",
+        "(B) ever; already",
+        "(C) yet; never",
+        "(D) yet; just"
+      ],
+      "answer": "(D)",
+      "explanation_md": "疑問句句尾表示「已經……了嗎？」用 `yet`；B 回答「還沒，我『剛剛』才讀了十頁」，肯定句中放 `have` 與 `p.p.` 之間可用 `just`。若選 (C) `never` 則與後面 `read ten pages` 語意矛盾。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "Susan ______ in this hospital ______ she graduated from college five years ago.",
+      "options": [
+        "(A) has worked; since",
+        "(B) worked; since",
+        "(C) works; for",
+        "(D) has worked; for"
+      ],
+      "answer": "(A)",
+      "explanation_md": "後方接過去簡單式子句 `she graduated from college five years ago`（一個過去時間起點），因此連接詞必用 `since`，且主要子句須使用現在完成式 `has worked`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "A: ______ your parents ever ______ to Hualien?\nB: Yes, they ______ there last month and loved the ocean view.",
+      "options": [
+        "(A) Have; gone; went",
+        "(B) Have; been; went",
+        "(C) Have; been; have gone",
+        "(D) Did; go; have been"
+      ],
+      "answer": "(B)",
+      "explanation_md": "第一句有 `ever` 問「曾經去過嗎」，應用現在完成式且人已回用 `Have... been`；第二句有明確過去時間 `last month`（上個月），必須改用過去簡單式 `went`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "依提示改寫句子（將過去事件改寫為持續至今的現在完成式）：\n*The old man left his hometown twenty years ago.*\n$\\rightarrow$ The old man ______ ______ ______ from his hometown for twenty years.",
+      "answer": "has been away",
+      "explanation_md": "`leave`（離開）為瞬間動作動詞，搭配 `for twenty years` 必須改為持續狀態片語 `be away`，配合現在完成式與單數主詞 `The old man`，填入 `has been away`。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

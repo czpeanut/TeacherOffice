@@ -1,0 +1,211 @@
+{
+  "id": "jh-7-math-06-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "6",
+    "unit_title": "第二冊 Ch6：比例、不等式與統計圖表",
+    "section_code": "6-3",
+    "section_title": "統計圖表（長條、圓形、折線圖）與平均數、中位數、眾數",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 2,
+    "tags": [
+      "長條圖",
+      "圓形圖",
+      "折線圖",
+      "平均數",
+      "中位數",
+      "眾數",
+      "108課綱"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "jh-7-math-06-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：三大統計圖表（長條圖、圓形圖、折線圖）",
+      "highlight_box": {
+        "label": "核心公式與選圖原則",
+        "content_md": "- **長條圖**：比較不同類別的**數量多寡**（長條間有間隔，表離散類別）。\n- **折線圖**：觀察數量隨時間推移的**變化趨勢**（上升、下降、波動）。\n- **圓形圖**：呈現各部分佔總體的**比例（百分比）**。\n  - **圓心角公式**：$\\text{圓心角} = 360^\\circ \\times \\frac{\\text{部分數量}}{\\text{總數量}} = 360^\\circ \\times \\text{所佔百分比}$"
+      },
+      "markdown_content": "整理資料時，選擇合適的統計圖表能讓數據說話。七年級 108 課綱聚焦於讀懂並活用**長條圖、圓形圖與折線圖**（以及連續分組資料的直方圖基礎判讀）。\n\n### 圓形圖計算兩大方向\n1. **已知數量求圓心角**：先算該項目佔總數的比例 $\\frac{\\text{部分}}{\\text{全部}}$，再乘以 $360^\\circ$。\n2. **已知某項目的圓心角與數量，反推總數**：例如某社團人數 $12$ 人且圓心角為 $90^\\circ$，因為佔全體 $\\frac{90^\\circ}{360^\\circ} = \\frac{1}{4}$，故總人數 $= 12 \\div \\frac{1}{4} = 48$ 人。",
+      "tables": [
+        {
+          "caption": "常見統計圖表功能與適用情境對照表",
+          "headers": [
+            "統計圖表",
+            "縱軸 / 表現形式",
+            "最適合呈現的資訊",
+            "生活範例"
+          ],
+          "rows": [
+            [
+              "**長條圖**",
+              "長條高度表示各類別數量",
+              "比較不同類別資料的多寡",
+              "各班捐書數量、各社團人數比較"
+            ],
+            [
+              "**折線圖**",
+              "折線斜率表示增減速度",
+              "連續時間下的趨勢與變化起伏",
+              "一周每日氣溫變化、每月營業額趨勢"
+            ],
+            [
+              "**圓形圖**",
+              "扇形面積 / 圓心角表示佔比",
+              "各項目佔全體的百分比結構",
+              "家庭每月支出比例、政黨得票率分布"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-charts-combo",
+          "kind": "svg",
+          "caption": "圖 6-3-1：同一份社團人數資料分別以長條圖（比數量）與圓形圖（比比例）呈現",
+          "alt_text": "左側為籃球18、羽球12、吉他10、桌球8的長條圖，右側為對應百分比與圓心角的圓形圖",
+          "code": "<svg viewBox=\"0 0 540 218\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left Bar Chart -->\n  <text x=\"135\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">長條圖（比較各社團人數）</text>\n  <line x1=\"36\" y1=\"40\" x2=\"36\" y2=\"175\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n  <line x1=\"36\" y1=\"175\" x2=\"245\" y2=\"175\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n  <rect x=\"48\" y=\"67\" width=\"30\" height=\"108\" rx=\"3\" fill=\"#3b82f6\"/><text x=\"63\" y=\"61\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">18</text><text x=\"63\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">籃球</text><rect x=\"96\" y=\"103\" width=\"30\" height=\"72\" rx=\"3\" fill=\"#10b981\"/><text x=\"111\" y=\"97\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">12</text><text x=\"111\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">羽球</text><rect x=\"144\" y=\"115\" width=\"30\" height=\"60\" rx=\"3\" fill=\"#f59e0b\"/><text x=\"159\" y=\"109\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">10</text><text x=\"159\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">吉他</text><rect x=\"192\" y=\"127\" width=\"30\" height=\"48\" rx=\"3\" fill=\"#8b5cf6\"/><text x=\"207\" y=\"121\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">8</text><text x=\"207\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">桌球</text>\n\n  <!-- Right Pie Chart -->\n  <text x=\"395\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">圓形圖（呈現各社團佔比與圓心角）</text>\n  <path d=\"M 395 112 L 395.00 48.00 A 64 64 0 0 1 440.25 157.25 Z\" fill=\"#3b82f6\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"474.5\" y=\"81.4\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">籃球 37.5%</text><path d=\"M 395 112 L 440.25 157.25 A 64 64 0 0 1 349.75 157.25 Z\" fill=\"#10b981\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"395.0\" y=\"192.0\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">羽球 25%</text><path d=\"M 395 112 L 349.75 157.25 A 64 64 0 0 1 339.57 80.00 Z\" fill=\"#f59e0b\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"309.7\" y=\"122.4\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">吉他 20.8%</text><path d=\"M 395 112 L 339.57 80.00 A 64 64 0 0 1 395.00 48.00 Z\" fill=\"#8b5cf6\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"352.0\" y=\"42.7\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">桌球 16.7%</text>\n  <text x=\"395\" y=\"206\" text-anchor=\"middle\" font-size=\"11\" fill=\"#4b5563\">總人數 48 人；例如羽球 12/48 = 25% → 圓心角 360° × 25% = 90°</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "在圓形圖中，看到某項目佔 $30\\%$，就直接寫它的圓心角是 $30^\\circ$。",
+          "correction": "錯！整個圓周是 **$360^\\circ$** 而非 $100^\\circ$！$30\\%$ 對應的圓心角必須是 $360^\\circ \\times 30\\% = 108^\\circ$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：圓形圖比例與圓心角反推人數",
+          "problem_md": "某班學生對早餐飲料的偏好圓形圖中，選擇「紅茶」的圓心角為 $108^\\circ$，選擇「豆漿」的佔 $25\\%$，其餘 $18$ 人選擇「鮮奶」。\n(1) 選擇「紅茶」的學生佔全班的百分之多少？\n(2) 全班共有多少人？",
+          "solution_md": "(1) 紅茶比例 $= \\frac{108^\\circ}{360^\\circ} = \\frac{3}{10} = 30\\%$。\n(2) 鮮奶佔全班比例 $= 100\\% - 30\\% - 25\\% = 45\\%$。\n設全班有 $x$ 人，則 $45\\% \\times x = 18 \\implies x = 18 \\div 0.45 = 40$（人）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：平均數、中位數與眾數",
+      "highlight_box": {
+        "label": "三大集中趨勢統計量",
+        "content_md": "1. **算術平均數**：$\\text{平均數} = \\frac{\\text{所有數值總和}}{\\text{資料總個數}}$（易受極端大或極端小的數值影響）。\n2. **中位數**：將資料**由小到大排列**後，居於最中間位置的數值。\n   - 資料總數 $n$ 為**奇數**：第 $\\frac{n+1}{2}$ 筆資料。\n   - 資料總數 $n$ 為**偶數**：第 $\\frac{n}{2}$ 筆與第 $\\frac{n}{2}+1$ 筆兩數的**平均數**。\n3. **眾數**：資料中**出現次數最多**的數值（可能有不只一個，也可能大家都只出現一次而沒有眾數）。"
+      },
+      "markdown_content": "平均數、中位數與眾數都是用來代表一組資料「集中趨勢」的代表值，但各有適用時機：\n- 當資料出現**極端值**（例如公司薪資有極少數超高薪主管）時，**平均數會被大幅拉高**，此時**中位數**更能代表多數人的真實水準！\n- 在選舉投票、鞋店進貨統計「最受歡迎尺碼」時，**眾數**最有參考價值。\n\n### 次數分配表／長條圖找中位數與眾數\n看到次數統計表時，先算出「**總次數 $n$**」，確認中位數落在「由小到大累加次數的第幾個位置」，再對照出原本的數值（千萬不要把「次數」當成「數值」來算！）。",
+      "tables": [
+        {
+          "caption": "平均數、中位數、眾數 計算與特性比較表",
+          "headers": [
+            "統計量",
+            "求法步驟",
+            "受極端值影響",
+            "唯一性"
+          ],
+          "rows": [
+            [
+              "**算術平均數**",
+              "總和 $\\div$ 個數",
+              "**會**（極敏感）",
+              "唯一"
+            ],
+            [
+              "**中位數**",
+              "**先由小到大排序**，再找正中間值（偶數筆取中兩數平均）",
+              "**不受**極端值影響",
+              "唯一"
+            ],
+            [
+              "**眾數**",
+              "找出出現**次數最多**的資料值",
+              "不受影響",
+              "可能不止一個（或沒有）"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "求資料「$7, 2, 9, 4, 5$」的中位數時，沒有排序就直接取正中間的 $9$！",
+          "correction": "大錯！找中位數的第一步永遠是**先由小到大排列**！排序後為 $2, 4, 5, 7, 9$，因此正確中位數是 **$5$**。"
+        },
+        {
+          "myth": "某班小考成績：$70$ 分有 $3$ 人、$80$ 分有 $10$ 人、$90$ 分有 $7$ 人，誤以為「眾數是 $10$」。",
+          "correction": "錯！$10$ 是「人數（次數）」，真正的資料數值是「分數」，出現最多次的分數是 **$80$ 分**，所以眾數是 **$80$ 分**！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：求一組資料的平均數、中位數與眾數",
+          "problem_md": "某小組 $8$ 位同學的投籃進球數分別為：$5, 8, 6, 4, 8, 7, 9, 1$。\n請分別求出這組資料的平均數、中位數與眾數。",
+          "solution_md": "1. **平均數**：\n$$\\frac{5 + 8 + 6 + 4 + 8 + 7 + 9 + 1}{8} = \\frac{48}{8} = 6\\text{（球）}$$\n2. **中位數**：先由小到大排列：$1, 4, 5, 6, 7, 8, 8, 9$（共 $8$ 筆，偶數筆）。取第 $4$ 筆（$6$）與第 $5$ 筆（$7$）的平均：\n$$\\frac{6 + 7}{2} = 6.5\\text{（球）}$$\n3. **眾數**：$8$ 出現 $2$ 次為最多，故眾數為 **$8$ 球**。"
+        },
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：由次數分配表求中位數",
+          "problem_md": "下表記錄某班 $25$ 位同學家中兄弟姊妹的人數：\n- $0$ 人：$4$ 位同學\n- $1$ 人：$11$ 位同學\n- $2$ 人：$7$ 位同學\n- $3$ 人：$3$ 位同學\n求這 $25$ 筆資料的中位數與眾數。",
+          "solution_md": "1. 總共有 $25$ 筆資料（奇數），中位數為由小到大排列後的第 $\\frac{25+1}{2} = 13$ 筆資料。\n2. 累加次數：\n   - $0$ 人佔第 $1 \\sim 4$ 位\n   - $1$ 人佔第 $5 \\sim 15$ 位（第 $13$ 位落在這一組！）\n   故中位數為 **$1$ 人**。\n3. 出現次數最多的是 $1$ 人（共 $11$ 位同學），故眾數也是 **$1$ 人**。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "某組資料為：$12, 15, 10, 18, 15, 20, 15$。關於這組資料的敘述，下列何者**正確**？",
+      "options": [
+        "(A) 中位數為 $18$",
+        "(B) 平均數為 $15$",
+        "(C) 眾數為 $18$",
+        "(D) 沒有眾數"
+      ],
+      "answer": "(B)",
+      "explanation_md": "總和 $= 105$，平均數 $= 105 \\div 7 = 15$；排序後 $10, 12, 15, 15, 15, 18, 20$，中位數為 $15$，眾數為 $15$。故選 (B)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "在圓形圖中，若甲項目佔全體資料的 $35\\%$，則甲項目所佔扇形的圓心角為多少度？",
+      "answer": "126",
+      "explanation_md": "$360^\\circ \\times 35\\% = 360 \\times 0.35 = 126^\\circ$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "若想呈現「臺灣過去十年間每年的平均氣溫變化趨勢」，使用下列哪一種統計圖表最適合？",
+      "options": [
+        "(A) 長條圖",
+        "(B) 圓形圖",
+        "(C) 折線圖",
+        "(D) 次數分配表"
+      ],
+      "answer": "(C)",
+      "explanation_md": "折線圖最適合呈現資料隨時間推移的上升、下降或波動變化趨勢。選 (C)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "已知 $6$ 個正整數由小到大排列為 $3, 5, x, 9, 12, 15$，且這組資料的中位數為 $8$。求 $x$ 的值與這 $6$ 個數的算術平均數。",
+      "answer": "x = 7，平均數 = 8.5",
+      "explanation_md": "$6$ 筆資料的中位數為第 $3$ 筆與第 $4$ 筆的平均：$\\frac{x + 9}{2} = 8 \\implies x + 9 = 16 \\implies x = 7$。總和 $= 3 + 5 + 7 + 9 + 12 + 15 = 51$，平均數 $= 51 \\div 6 = 8.5$。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

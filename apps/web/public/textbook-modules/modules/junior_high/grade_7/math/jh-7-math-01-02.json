@@ -1,0 +1,277 @@
+{
+  "id": "jh-7-math-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "1",
+    "unit_title": "第一冊 Ch1：數與數線",
+    "section_code": "1-2",
+    "section_title": "正負數的加減",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 2,
+    "tags": [
+      "正負數加法",
+      "正負數減法",
+      "去括號法則",
+      "數線兩點距離",
+      "108課綱"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "jh-7-math-01-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：正負數的加法與運算律",
+      "highlight_box": {
+        "label": "核心口訣",
+        "content_md": "1. **同號數相加**：保留原來的性質符號，數字部分（絕對值）**相加**。\n2. **異號數相加**：取絕對值較大者的性質符號，數字部分**大減小**。\n3. 互為相反數的兩數相加等於 $0$：$a + (-a) = 0$。"
+      },
+      "markdown_content": "透過數線的移動可以直觀理解正負數的加法：**加上正數**代表往右移動，**加上負數**代表往左移動。\n\n例如計算 $(-2) + 5$：先從原點走到 $-2$，再向右移動 $5$ 單位，最後停在 $3$，故 $(-2) + 5 = 3$。\n\n### 加法運算律（簡化計算利器）\n- **交換律**：$a + b = b + a$\n- **結合律**：$(a + b) + c = a + (b + c)$\n善用交換律與結合律，將「互為相反數」或「能湊成整十、整百」的數先合併，可大幅減少計算錯誤。",
+      "tables": [
+        {
+          "caption": "正負數加法四種情境總整理",
+          "headers": [
+            "算式類型",
+            "性質符號判斷",
+            "計算方法",
+            "範例"
+          ],
+          "rows": [
+            [
+              "正 $+$ 正",
+              "正（$+$）",
+              "兩數直接相加",
+              "$3 + 5 = 8$"
+            ],
+            [
+              "負 $+$ 負",
+              "負（$-$）",
+              "兩數絕對值相加，冠上負號",
+              "$(-3) + (-5) = -(3+5) = -8$"
+            ],
+            [
+              "正 $+$ 負（正較大）",
+              "正（$+$）",
+              "絕對值大減小",
+              "$8 + (-3) = +(8-3) = 5$"
+            ],
+            [
+              "正 $+$ 負（負較大）",
+              "負（$-$）",
+              "絕對值大減小，冠上負號",
+              "$3 + (-8) = -(8-3) = -5$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-addition-numberline",
+          "kind": "svg",
+          "caption": "圖 1-2-1：數線圖解 (-2) + 5 = 3",
+          "alt_text": "數線上從 -2 向右移動 5 單位到達 3 的弧線箭頭示意圖",
+          "code": "<svg viewBox=\"0 0 520 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#374151\"/>\n    </marker>\n    <marker id=\"arr-move\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#059669\"/>\n    </marker>\n  </defs>\n  <line x1=\"20\" y1=\"105\" x2=\"495\" y2=\"105\" stroke=\"#374151\" stroke-width=\"2.2\" marker-end=\"url(#arr-axis)\"/>\n  <line x1=\"46\" y1=\"99\" x2=\"46\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"46\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">-4</text><line x1=\"92\" y1=\"99\" x2=\"92\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"92\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">-3</text><line x1=\"138\" y1=\"99\" x2=\"138\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"138\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">-2</text><line x1=\"184\" y1=\"99\" x2=\"184\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"184\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">-1</text><line x1=\"230\" y1=\"99\" x2=\"230\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"230\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">0</text><line x1=\"276\" y1=\"99\" x2=\"276\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"276\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">1</text><line x1=\"322\" y1=\"99\" x2=\"322\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"322\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">2</text><line x1=\"368\" y1=\"99\" x2=\"368\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"368\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">3</text><line x1=\"414\" y1=\"99\" x2=\"414\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"414\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">4</text><line x1=\"460\" y1=\"99\" x2=\"460\" y2=\"111\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"460\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">5</text>\n  <circle cx=\"138\" cy=\"105\" r=\"5.5\" fill=\"#dc2626\"/>\n  <text x=\"138\" y=\"91\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">起點 -2</text>\n  <circle cx=\"368\" cy=\"105\" r=\"5.5\" fill=\"#059669\"/>\n  <text x=\"368\" y=\"91\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">終點 3</text>\n  <path d=\"M 138 77 Q 253.0 29 368 77\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.2\" marker-end=\"url(#arr-move)\"/>\n  <text x=\"253.0\" y=\"43\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#059669\">向右移動 5 單位 (+5)</text>\n  <text x=\"260\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4b5563\">(-2) + 5 = 3：先從 0 到 -2，再往正方向(右)走 5 格抵達 3</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算 $(-6) + (-4)$ 時，誤用「負負得正」寫成 $+10$。",
+          "correction": "錯！「負負得正」是用在**乘法、除法或去括號**，加法沒有負負得正！賠 $6$ 元又賠 $4$ 元，總共賠 $10$ 元，應為 **$-10$**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：利用結合律簡算連加",
+          "problem_md": "計算 $(-37) + 48 + (-63) + (-48)$。",
+          "hint_md": "先找出相反數 $48$ 與 $-48$，以及可湊成 $-100$ 的 $-37$ 與 $-63$。",
+          "solution_md": "利用加法交換律與結合律重新分組：\n$$\\text{原式} = [(-37) + (-63)] + [48 + (-48)] = (-100) + 0 = -100$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：正負數的減法與去括號法則",
+      "highlight_box": {
+        "label": "核心法則",
+        "content_md": "**減法轉加法**：減去一個數，等於加上這個數的相反數，即：\n$$a - b = a + (-b),\\qquad a - (-b) = a + b$$"
+      },
+      "markdown_content": "當算式中出現連續的性質符號與運算符號（例如 $5 - (-3)$ 或 $5 + (-3)$）時，我們可以利用**去括號法則**把式子簡化為單純的正負項並列：\n- 括號前面是「$+$」號：去括號後，括號內的性質符號**不變**。\n  - $a + (+b) = a + b$\n  - $a + (-b) = a - b$\n- 括號前面是「$-$」號：去括號後，括號內的每一項性質符號都**要變號**。\n  - $a - (+b) = a - b$\n  - $a - (-b) = a + b$\n  - $a - (b - c) = a - b + c$（特別留意第二項變號！）",
+      "tables": [
+        {
+          "caption": "去括號符號變化速查表",
+          "headers": [
+            "原式寫法",
+            "等價運算（轉加法）",
+            "去括號結果",
+            "數值範例"
+          ],
+          "rows": [
+            [
+              "$a + (+b)$",
+              "$a + b$",
+              "$a + b$",
+              "$7 + (+4) = 7 + 4 = 11$"
+            ],
+            [
+              "$a + (-b)$",
+              "$a + (-b)$",
+              "$a - b$",
+              "$7 + (-4) = 7 - 4 = 3$"
+            ],
+            [
+              "$a - (+b)$",
+              "$a + (-b)$",
+              "$a - b$",
+              "$7 - (+4) = 7 - 4 = 3$"
+            ],
+            [
+              "$a - (-b)$",
+              "$a + b$",
+              "$a + b$",
+              "$7 - (-4) = 7 + 4 = 11$"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算 $12 - (5 - 8)$ 時，直接去括號寫成 $12 - 5 - 8$。",
+          "correction": "錯！括號前是負號，括號內每一項都要變號，所以 $12 - (5 - 8) = 12 - 5 + 8 = 15$（或是先算括號內：$12 - (-3) = 12 + 3 = 15$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：去括號與絕對值混合加減",
+          "problem_md": "計算 $(-15) - (-23) + |(-9) - 4|$。",
+          "hint_md": "先算出絕對值裡面的 $(-9) - 4$，再去括號加減。",
+          "solution_md": "1. 先處理減法與絕對值：\n   - $(-15) - (-23) = -15 + 23 = 8$\n   - $|(-9) - 4| = |-13| = 13$\n2. 原式 $= 8 + 13 = 21$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：數線上兩點的距離與中點",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "在數線上，若 $A$ 點表示 $a$、$B$ 點表示 $b$，則：\n- **$A, B$ 兩點間的距離**：$\\overline{AB} = |a - b| = |b - a|$（若已知大小，直接寫**大數 $-$ 小數**）。\n- **$A, B$ 兩點的中點坐標**：$M = \\frac{a + b}{2}$。"
+      },
+      "markdown_content": "在 1-1 中我們學過 $|a| = |a - 0|$ 代表 $a$ 到原點 $0$ 的距離；推廣到任意兩點 $A(a)$ 與 $B(b)$ 時，兩點之間的距離就是坐標相減後取絕對值 $|a - b|$。\n\n若題目告知「點 $A$ 的坐標為 $a$，且點 $B$ 與點 $A$ 的距離為 $d$（$d > 0$）」，因為不知道 $B$ 在 $A$ 的右邊還是左邊，所以點 $B$ 的坐標會有**兩組解**：\n- 在 $A$ 的右邊：$b = a + d$\n- 在 $A$ 的左邊：$b = a - d$",
+      "tables": [
+        {
+          "caption": "數線兩點距離與坐標反推公式彙整",
+          "headers": [
+            "已知條件",
+            "所求項目",
+            "計算方式",
+            "範例"
+          ],
+          "rows": [
+            [
+              "兩點 $A(a)$、$B(b)$",
+              "距離 $\\overline{AB}$",
+              "$|a - b|$ 或 大數 $-$ 小數",
+              "$A(-4), B(3) \\implies |3-(-4)|=7$"
+            ],
+            [
+              "兩點 $A(a)$、$B(b)$",
+              "中點 $M$ 坐標",
+              "$\\frac{a+b}{2}$",
+              "$A(-4), B(6) \\implies \\frac{-4+6}{2}=1$"
+            ],
+            [
+              "一點 $A(a)$ 與距離 $d$",
+              "另一點 $B$ 坐標",
+              "$a + d$ 或 $a - d$（兩解）",
+              "$A(-2), d=5 \\implies 3$ 或 $-7$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-distance-numberline",
+          "kind": "svg",
+          "caption": "圖 1-2-2：數線上兩點 A(-4) 與 B(3) 的距離為 |3 - (-4)| = 7",
+          "alt_text": "數線上標示 A(-4) 與 B(3)，上方標注線段距離為 7",
+          "code": "<svg viewBox=\"0 0 520 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr-d\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#374151\"/>\n    </marker>\n  </defs>\n  <line x1=\"20\" y1=\"100\" x2=\"495\" y2=\"100\" stroke=\"#374151\" stroke-width=\"2.2\" marker-end=\"url(#arr-d)\"/>\n  <line x1=\"40\" y1=\"94\" x2=\"40\" y2=\"106\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"40\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">-5</text><line x1=\"84\" y1=\"94\" x2=\"84\" y2=\"106\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"84\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">-4</text><line x1=\"128\" y1=\"94\" x2=\"128\" y2=\"106\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"128\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">-3</text><line x1=\"172\" y1=\"94\" x2=\"172\" y2=\"106\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"172\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">-2</text><line x1=\"216\" y1=\"94\" x2=\"216\" y2=\"106\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"216\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">-1</text><line x1=\"260\" y1=\"94\" x2=\"260\" y2=\"106\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"260\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">0</text><line x1=\"304\" y1=\"94\" x2=\"304\" y2=\"106\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"304\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">1</text><line x1=\"348\" y1=\"94\" x2=\"348\" y2=\"106\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"348\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">2</text><line x1=\"392\" y1=\"94\" x2=\"392\" y2=\"106\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"392\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">3</text><line x1=\"436\" y1=\"94\" x2=\"436\" y2=\"106\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"436\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">4</text>\n  <circle cx=\"84\" cy=\"100\" r=\"5.5\" fill=\"#7c3aed\"/>\n  <text x=\"84\" y=\"86\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#7c3aed\">A(-4)</text>\n  <circle cx=\"392\" cy=\"100\" r=\"5.5\" fill=\"#7c3aed\"/>\n  <text x=\"392\" y=\"86\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#7c3aed\">B(3)</text>\n  <path d=\"M 84 72 L 84 58 L 392 58 L 392 72\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"2\"/>\n  <text x=\"238.0\" y=\"50\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#7c3aed\">AB 距離 = |3 - (-4)| = 7</text>\n  <text x=\"260\" y=\"144\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4b5563\">數線上任意兩點 A(a)、B(b) 的距離等於兩點坐標差的絕對值 |a - b|</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "數線上 $A(-2)$，若 $\\overline{AB} = 6$，則 $B$ 點坐標一定是 $-2 + 6 = 4$。",
+          "correction": "錯！題目沒說 $B$ 在 $A$ 的右邊還是左邊，因此左邊的 $-2 - 6 = -8$ 也是正確答案，共有 $4$ 與 $-8$ 兩個解！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：由距離反推坐標與中點應用",
+          "problem_md": "數線上有 $A(-7)$ 與 $B(5)$ 兩點。\n(1) 求 $\\overline{AB}$ 的長度與 $A, B$ 的中點坐標 $M$。\n(2) 若點 $C$ 在數線上且 $|c - 5| = 9$，求 $c$ 的可能值。",
+          "solution_md": "(1) $\\overline{AB} = |5 - (-7)| = |5 + 7| = 12$；中點 $M = \\frac{(-7) + 5}{2} = \\frac{-2}{2} = -1$。\n(2) $|c - 5| = 9$ 表示點 $C$ 到 $5$ 的距離為 $9$：\n- 往右 $9$ 單位：$c = 5 + 9 = 14$\n- 往左 $9$ 單位：$c = 5 - 9 = -4$\n故 $c = 14$ 或 $-4$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "計算 $(-18) - (-25) + (-7)$ 的結果為何？",
+      "options": [
+        "(A) $-50$",
+        "(B) $-14$",
+        "(C) $14$",
+        "(D) $0$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "去括號得 $-18 + 25 - 7 = 7 - 7 = 0$。故選 (D)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "數線上 $P(-9)$ 與 $Q(4)$ 兩點之間的距離 $\\overline{PQ}$ 為多少？",
+      "answer": "13",
+      "explanation_md": "$\\overline{PQ} = |4 - (-9)| = |4 + 9| = 13$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "下列哪一個算式的結果與 $100 - (37 - 19)$ **不相等**？",
+      "options": [
+        "(A) $100 - 37 - 19$",
+        "(B) $100 + (-37) + 19$",
+        "(C) $100 - 37 + 19$",
+        "(D) $100 - 18$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "$100 - (37 - 19) = 100 - 18 = 82$；去括號應變號為 $100 - 37 + 19 = 82$。選項 (A) 為 $100 - 37 - 19 = 44$，不相等。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "已知數線上點 $A$ 的坐標為 $-6$，若點 $B$ 與點 $A$ 的距離為 $11$，且點 $B$ 在原點的左側，求點 $B$ 的坐標。",
+      "answer": "-17",
+      "explanation_md": "與 $A(-6)$ 相距 $11$ 的點為 $-6 + 11 = 5$ 或 $-6 - 11 = -17$。因為題目限定點 $B$ 在原點左側（負數），所以 $B$ 點坐標為 $-17$。",
+      "answer_type": "calculation",
+      "answer_display": "$-17$"
+    }
+  ],
+  "extensions": []
+}

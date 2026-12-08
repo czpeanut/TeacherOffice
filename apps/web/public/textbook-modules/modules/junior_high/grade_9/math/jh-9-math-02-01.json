@@ -1,0 +1,209 @@
+{
+  "id": "jh-9-math-02-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第五冊 Ch2–3：圓性質、幾何推理與三角形的心",
+    "section_code": "2-1",
+    "section_title": "點、直線與圓的位置關係",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "點與圓",
+      "直線與圓",
+      "切線性質",
+      "弦心距",
+      "圓外切四邊形",
+      "108課綱"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "jh-8-math-04-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：點與圓、直線與圓的位置關係及切線性質",
+      "highlight_box": {
+        "label": "核心判別",
+        "content_md": "設圓 $O$ 的半徑為 $r$：\n1. **點 $P$ 與圓的位置關係**（設 $d = \\overline{OP}$）：\n   - $d < r \\iff$ 點 $P$ 在**圓內**\n   - $d = r \\iff$ 點 $P$ 在**圓上**\n   - $d > r \\iff$ 點 $P$ 在**圓外**\n2. **直線 $L$ 與圓的位置關係**（設 $d$ 為圓心 $O$ 到直線 $L$ 的垂直距離）：\n   - $d > r \\iff$ **不相交**（$0$ 個交點）\n   - $d = r \\iff$ **相切**（$1$ 個交點，稱為切點；$L$ 為切線）\n   - $d < r \\iff$ **相交於兩點**（$L$ 為割線，兩交點連線段為弦）\n3. **切線基本性質**：圓的切線必**垂直**於過切點的半徑（若 $L$ 切圓 $O$ 於 $A$，則 $\\overline{OA} \\perp L$）。"
+      },
+      "markdown_content": "判斷點或直線與圓的位置關係，唯一的標準就是「**比較距離 $d$ 與半徑 $r$ 的大小**」。\n\n特別要注意直線與圓「**相切**」時的直角結構：只要題目出現「切線」與「切點」，第一時間就把「圓心」與「切點」連起來，立刻就能得到一個 $90^\\circ$ 直角，進而使用**畢氏定理**或**直角三角形相似**來解題！\n\n反之，若過半徑外端點 $A$ 作垂直於該半徑 $\\overline{OA}$ 的直線 $L$，因為圓心到 $L$ 的距離正好等於半徑 $r$，所以 $L$ 必為圓 $O$ 的切線。",
+      "tables": [
+        {
+          "caption": "直線 L 與圓 O 的位置關係比較表（圓心到直線距離為 d，半徑為 r）",
+          "headers": [
+            "位置關係",
+            "d 與 r 的關係",
+            "交點個數",
+            "直線名稱與幾何意義"
+          ],
+          "rows": [
+            [
+              "相離（不相交）",
+              "$d > r$",
+              "$0$ 個",
+              "直線完全在圓的外部"
+            ],
+            [
+              "相切",
+              "$d = r$",
+              "$1$ 個（切點）",
+              "$L$ 為**切線**，且過切點的半徑 $\\overline{OA} \\perp L$"
+            ],
+            [
+              "相交（割線）",
+              "$d < r$",
+              "$2$ 個",
+              "$L$ 為**割線**，圓內兩交點所夾線段稱為**弦**"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-line-circle-pos",
+          "kind": "svg",
+          "caption": "圖 2-1-1：直線與圓的三種位置關係（d > r、d = r、d < r）",
+          "alt_text": "左圖呈現直線在圓外不相交，中圖呈現直線與圓相切且半徑垂直切線，右圖呈現割線與圓相交於兩點",
+          "code": "<svg viewBox=\"0 0 560 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: d > r -->\n  <circle cx=\"95\" cy=\"82\" r=\"50\" fill=\"#eef6fc\" stroke=\"#1d6fa5\" stroke-width=\"2.2\"/>\n  <circle cx=\"95\" cy=\"82\" r=\"3\" fill=\"#1d6fa5\"/>\n  <line x1=\"25\" y1=\"152\" x2=\"165\" y2=\"152\" stroke=\"#d35400\" stroke-width=\"2.2\"/>\n  <line x1=\"95\" y1=\"82\" x2=\"95\" y2=\"152\" stroke=\"#4b5563\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <rect x=\"95\" y=\"143\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"#4b5563\" stroke-width=\"1.4\"/>\n  <text x=\"95\" y=\"72\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d6fa5\">O</text>\n  <text x=\"105\" y=\"118\" font-size=\"12\" fill=\"#4b5563\">d</text>\n  <text x=\"155\" y=\"145\" font-size=\"12\" font-weight=\"bold\" fill=\"#d35400\">L</text>\n  <text x=\"95\" y=\"186\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">d &gt; r：不相交（0 交點）</text>\n  <!-- Middle: d = r -->\n  <circle cx=\"280\" cy=\"82\" r=\"50\" fill=\"#eafaf1\" stroke=\"#1e8449\" stroke-width=\"2.2\"/>\n  <circle cx=\"280\" cy=\"82\" r=\"3\" fill=\"#1e8449\"/>\n  <line x1=\"205\" y1=\"132\" x2=\"355\" y2=\"132\" stroke=\"#d35400\" stroke-width=\"2.4\"/>\n  <line x1=\"280\" y1=\"82\" x2=\"280\" y2=\"132\" stroke=\"#1e8449\" stroke-width=\"2\"/>\n  <rect x=\"280\" y=\"123\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"1.5\"/>\n  <circle cx=\"280\" cy=\"132\" r=\"3.5\" fill=\"#d35400\"/>\n  <text x=\"280\" y=\"72\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">O</text>\n  <text x=\"290\" y=\"110\" font-size=\"12\" fill=\"#1e8449\">r</text>\n  <text x=\"280\" y=\"149\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#d35400\">切點 A</text>\n  <text x=\"348\" y=\"125\" font-size=\"12\" font-weight=\"bold\" fill=\"#d35400\">L</text>\n  <text x=\"280\" y=\"186\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">d = r：相切（1 切點）</text>\n  <!-- Right: d < r -->\n  <circle cx=\"465\" cy=\"82\" r=\"50\" fill=\"#fef5e7\" stroke=\"#d97706\" stroke-width=\"2.2\"/>\n  <circle cx=\"465\" cy=\"82\" r=\"3\" fill=\"#d97706\"/>\n  <line x1=\"395\" y1=\"112\" x2=\"535\" y2=\"112\" stroke=\"#d35400\" stroke-width=\"2.2\"/>\n  <line x1=\"465\" y1=\"82\" x2=\"465\" y2=\"112\" stroke=\"#4b5563\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <rect x=\"465\" y=\"103\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"#4b5563\" stroke-width=\"1.4\"/>\n  <circle cx=\"425\" cy=\"112\" r=\"3\" fill=\"#d35400\"/>\n  <circle cx=\"505\" cy=\"112\" r=\"3\" fill=\"#d35400\"/>\n  <text x=\"465\" y=\"72\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#d97706\">O</text>\n  <text x=\"473\" y=\"100\" font-size=\"12\" fill=\"#4b5563\">d</text>\n  <text x=\"530\" y=\"105\" font-size=\"12\" font-weight=\"bold\" fill=\"#d35400\">L</text>\n  <text x=\"465\" y=\"186\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">d &lt; r：相交（2 交點）</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "題目給圓 $O$ 的「直徑」為 $10$，直接拿 $10$ 去跟距離 $d$ 比較大小。",
+          "correction": "千萬小心！比較判別式 $d$ 與 $r$ 用的是「**半徑 $r$**」，若直徑為 $10$，則半徑 $r = 5$，必須先除以 $2$ 再與 $d$ 比較。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：切線與畢氏定理求切線段長",
+          "problem_md": "已知圓 $O$ 的半徑為 $5$，直線 $L$ 與圓 $O$ 相切於 $A$ 點。若 $P$ 為直線 $L$ 上一點且 $\\overline{OP} = 13$，求切線段 $\\overline{AP}$ 的長度；又若另有一點 $Q$ 滿足 $\\overline{OQ} = 4$，請問點 $Q$ 在圓內、圓上或圓外？",
+          "hint_md": "連接圓心 $O$ 與切點 $A$，構成直角 $\\triangle OAP$。",
+          "solution_md": "1. 因為 $L$ 切圓 $O$ 於 $A$，所以 $\\overline{OA} \\perp L$，即 $\\angle OAP = 90^\\circ$。\n2. 在直角 $\\triangle OAP$ 中，由畢氏定理：\n   $$\\overline{AP} = \\sqrt{\\overline{OP}^2 - \\overline{OA}^2} = \\sqrt{13^2 - 5^2} = \\sqrt{169 - 25} = 12$$\n3. 因為 $\\overline{OQ} = 4 < 5$（半徑），所以點 $Q$ 在**圓內**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：弦心距性質、切線長性質與圓外切四邊形",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **弦心距與垂徑定理**：從圓心 $O$ 作弦 $\\overline{AB}$ 的垂線交於 $M$（$\\overline{OM}$ 稱為弦心距），則 $M$ 必為 $\\overline{AB}$ **中點**，且：\n   $$r^2 = \\overline{OM}^2 + \\left(\\frac{1}{2}\\overline{AB}\\right)^2$$\n   （同圓或等圓中：弦愈長，弦心距愈短；等弦對等弦心距。）\n2. **切線長性質**：過圓外一點 $P$ 作圓 $O$ 的兩條切線，切點為 $A, B$，則：\n   - **兩切線等長**：$\\overline{PA} = \\overline{PB}$\n   - **對稱軸性質**：$\\overline{PO}$ 平分 $\\angle APB$ 與 $\\angle AOB$，且 $\\overline{PO}$ 垂直平分 $\\overline{AB}$。\n3. **圓外切四邊形性質**：四邊形 $ABCD$ 外切於圓 $O$，則兩組**對邊長之和相等**：\n   $$\\overline{AB} + \\overline{CD} = \\overline{AD} + \\overline{BC}$$"
+      },
+      "markdown_content": "弦心距與切線長是圓與線段計算題的兩大主力：\n\n### 1. 弦心距的「半弦直角三角形」\n圓中任意一條弦 $\\overline{AB}$ 連同兩端點的半徑 $\\overline{OA}$、$\\overline{OB}$，會組成一個等腰三角形 $\\triangle OAB$。由等腰三角形「三線合一」可知，作 $\\overline{OM} \\perp \\overline{AB}$ 時，不僅平分弦 $\\overline{AB}$，也同時平分圓心角 $\\angle AOB$。\n\n### 2. 切線長與圓外切多邊形\n過圓外一點 $P$ 的兩條切線段 $\\overline{PA} = \\overline{PB}$，可由 $\\triangle OAP \\cong \\triangle OBP$（**RHS 全等**）證明。將此性質套用到四邊形的四個頂點（每個頂點各有兩段等長切線段），將兩組對邊分別相加，就會發現四組切線段各出現一次，因此必有「**對邊和相等**」！",
+      "tables": [
+        {
+          "caption": "圓心距、弦長與切線長重要性質彙整",
+          "headers": [
+            "幾何性質",
+            "適用條件",
+            "重要關係式"
+          ],
+          "rows": [
+            [
+              "弦心距畢氏定理",
+              "圓半徑 $r$、弦長 $L$、弦心距 $d$",
+              "$r^2 = d^2 + \\left(\\frac{L}{2}\\right)^2$"
+            ],
+            [
+              "等弦與弦長比較",
+              "同一圓或半徑相等的兩圓",
+              "弦長 $\\overline{AB} > \\overline{CD} \\iff$ 弦心距 $d_{AB} < d_{CD}$"
+            ],
+            [
+              "圓外一點兩切線",
+              "$\\overline{PA}, \\overline{PB}$ 切圓 $O$ 於 $A, B$",
+              "$\\overline{PA} = \\overline{PB}$，$\\triangle OAP \\cong \\triangle OBP$（RHS）"
+            ],
+            [
+              "圓外切四邊形",
+              "四邊皆與同一圓相切",
+              "$\\overline{AB} + \\overline{CD} = \\overline{AD} + \\overline{BC}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-tangent-chord",
+          "kind": "svg",
+          "caption": "圖 2-1-2：弦心距畢氏直角三角形（左）與圓外一點兩切線性質（右）",
+          "alt_text": "左圖為圓心 O 到弦 AB 的弦心距 OM 形成直角三角形；右圖為圓外一點 P 作兩條等長切線 PA 與 PB",
+          "code": "<svg viewBox=\"0 0 540 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Chord & distance -->\n  <circle cx=\"125\" cy=\"102\" r=\"65\" fill=\"#eef6fc\" stroke=\"#1d6fa5\" stroke-width=\"2.2\"/>\n  <line x1=\"73\" y1=\"141\" x2=\"177\" y2=\"141\" stroke=\"#1f2937\" stroke-width=\"2.5\"/>\n  <line x1=\"125\" y1=\"102\" x2=\"73\" y2=\"141\" stroke=\"#1d6fa5\" stroke-width=\"2\"/>\n  <line x1=\"125\" y1=\"102\" x2=\"125\" y2=\"141\" stroke=\"#d35400\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n  <rect x=\"125\" y=\"132\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"1.4\"/>\n  <circle cx=\"125\" cy=\"102\" r=\"3\" fill=\"#1d6fa5\"/>\n  <text x=\"127\" y=\"93\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d6fa5\">O</text>\n  <text x=\"60\" y=\"147\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">A</text>\n  <text x=\"182\" y=\"147\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">B</text>\n  <text x=\"125\" y=\"157\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">M</text>\n  <text x=\"92\" y=\"116\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d6fa5\">r</text>\n  <text x=\"130\" y=\"124\" font-size=\"12\" font-weight=\"bold\" fill=\"#d35400\">d</text>\n  <text x=\"125\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">弦心距：r² = d² + (½ AB)²</text>\n  <!-- Divider -->\n  <line x1=\"260\" y1=\"20\" x2=\"260\" y2=\"202\" stroke=\"#d1d5db\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <!-- Right: Two tangents from P -->\n  <circle cx=\"355\" cy=\"102\" r=\"56\" fill=\"#eafaf1\" stroke=\"#1e8449\" stroke-width=\"2.2\"/>\n  <line x1=\"383\" y1=\"53.5\" x2=\"467\" y2=\"102\" stroke=\"#d35400\" stroke-width=\"2.4\"/>\n  <line x1=\"383\" y1=\"150.5\" x2=\"467\" y2=\"102\" stroke=\"#d35400\" stroke-width=\"2.4\"/>\n  <line x1=\"355\" y1=\"102\" x2=\"383\" y2=\"53.5\" stroke=\"#1e8449\" stroke-width=\"1.8\"/>\n  <line x1=\"355\" y1=\"102\" x2=\"383\" y2=\"150.5\" stroke=\"#1e8449\" stroke-width=\"1.8\"/>\n  <line x1=\"355\" y1=\"102\" x2=\"467\" y2=\"102\" stroke=\"#4b5563\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"355\" cy=\"102\" r=\"3\" fill=\"#1e8449\"/>\n  <circle cx=\"383\" cy=\"53.5\" r=\"3.2\" fill=\"#d35400\"/>\n  <circle cx=\"383\" cy=\"150.5\" r=\"3.2\" fill=\"#d35400\"/>\n  <circle cx=\"467\" cy=\"102\" r=\"3.5\" fill=\"#1f2937\"/>\n  <text x=\"340\" y=\"106\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">O</text>\n  <text x=\"385\" y=\"44\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">A</text>\n  <text x=\"385\" y=\"168\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">B</text>\n  <text x=\"475\" y=\"106\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">P</text>\n  <text x=\"400\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">切線長：PA = PB，OA ⊥ PA</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「弦愈長，弦心距也愈長。」",
+          "correction": "剛好相反！弦愈靠近圓心，弦愈長、弦心距反而愈**短**（直徑是最長的弦，其弦心距為 $0$）。"
+        },
+        {
+          "myth": "圓內接四邊形也有「對邊和相等」的性質。",
+          "correction": "弄混了！「**圓外切四邊形**」才是對邊和相等（$\\overline{AB}+\\overline{CD}=\\overline{AD}+\\overline{BC}$）；而「**圓內接四邊形**」是對角互補（$\\angle A + \\angle C = 180^\\circ$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：弦心距與弦長互換計算",
+          "problem_md": "圓 $O$ 中有一弦 $\\overline{AB} = 16$，其弦心距 $\\overline{OM} = 6$。若圓 $O$ 中另有一弦 $\\overline{CD}$ 的弦心距為 $8$，求圓 $O$ 的半徑與弦 $\\overline{CD}$ 的長度。",
+          "hint_md": "先利用 $\\overline{AB}$ 與其弦心距算出半徑 $r$，再反推 $\\overline{CD}$ 的一半。",
+          "solution_md": "1. 半弦長 $\\overline{AM} = \\frac{16}{2} = 8$，在直角 $\\triangle OAM$ 中求半徑：\n   $$r = \\overline{OA} = \\sqrt{6^2 + 8^2} = 10$$\n2. 設 $\\overline{CD}$ 的中點為 $N$，弦心距 $\\overline{ON} = 8$，則：\n   $$\\overline{CN} = \\sqrt{r^2 - \\overline{ON}^2} = \\sqrt{10^2 - 8^2} = 6$$\n3. 故弦長 $\\overline{CD} = 2 \\times \\overline{CN} = 12$。"
+        },
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：圓外切四邊形對邊和",
+          "problem_md": "四邊形 $ABCD$ 外切於圓 $O$，已知 $\\overline{AB} = 7$、$\\overline{BC} = 10$、$\\overline{CD} = 9$，求 $\\overline{AD}$ 的長度與四邊形 $ABCD$ 的周長。",
+          "hint_md": "利用圓外切四邊形「兩組對邊長之和相等」。",
+          "solution_md": "1. 因為四邊形 $ABCD$ 外切於圓 $O$，故：\n   $$\\overline{AB} + \\overline{CD} = \\overline{AD} + \\overline{BC}$$\n2. 代入數值：$7 + 9 = \\overline{AD} + 10 \\implies \\overline{AD} = 6$。\n3. 周長 $= (\\overline{AB} + \\overline{CD}) + (\\overline{AD} + \\overline{BC}) = 16 + 16 = 32$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "已知圓 $O$ 的**直徑**為 $12$ 公分，若圓心 $O$ 到直線 $L$ 的垂直距離為 $6$ 公分，則直線 $L$ 與圓 $O$ 有幾個交點？",
+      "options": [
+        "(A) $0$ 個",
+        "(B) $1$ 個",
+        "(C) $2$ 個",
+        "(D) 無法判斷"
+      ],
+      "answer": "(B)",
+      "explanation_md": "圓 $O$ 的直徑為 $12$ 公分，故半徑 $r = 6$ 公分。因為圓心到直線 $L$ 的距離 $d = 6 = r$，所以直線 $L$ 與圓 $O$ 相切，恰有 $1$ 個交點。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "已知圓 $O$ 的半徑為 $13$，圓中有一條長度為 $24$ 的弦 $\\overline{AB}$，則此弦的弦心距為多少？",
+      "answer": "5",
+      "explanation_md": "設弦心距為 $d$，半弦長為 $\\frac{24}{2} = 12$。由畢氏定理得 $d = \\sqrt{13^2 - 12^2} = \\sqrt{169 - 144} = 5$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "過圓外一點 $P$ 作圓 $O$ 的兩條切線，切點分別為 $A$、$B$。已知圓 $O$ 半徑為 $5$，切線段 $\\overline{PA} = 12$，求：\n1. $\\overline{PO}$ 的長度。\n2. 兩切點連線 $\\overline{AB}$ 的長度。",
+      "answer": "PO = 13；AB = 120/13",
+      "explanation_md": "1. 連接 $\\overline{OA}$，因為 $\\overline{PA}$ 為切線，故 $\\angle OAP = 90^\\circ$。由畢氏定理得 $\\overline{PO} = \\sqrt{5^2 + 12^2} = 13$。\n2. 因為 $\\overline{PO}$ 垂直平分 $\\overline{AB}$（設交點為 $H$），$\\overline{AH}$ 即為直角 $\\triangle OAP$ 斜邊 $\\overline{PO}$ 上的高。利用面積法：\n$$\\frac{1}{2} \\times 5 \\times 12 = \\frac{1}{2} \\times 13 \\times \\overline{AH} \\implies \\overline{AH} = \\frac{60}{13}$$\n故兩切點連線 $\\overline{AB} = 2\\overline{AH} = \\frac{120}{13}$。",
+      "answer_type": "calculation",
+      "answer_display": "$\\overline{PO} = 13$；$\\overline{AB} = \\dfrac{120}{13}$"
+    }
+  ],
+  "extensions": []
+}

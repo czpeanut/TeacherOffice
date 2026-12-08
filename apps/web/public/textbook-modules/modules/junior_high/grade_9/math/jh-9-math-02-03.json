@@ -1,0 +1,251 @@
+{
+  "id": "jh-9-math-02-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第五冊 Ch2–3：圓性質、幾何推理與三角形的心",
+    "section_code": "3-1",
+    "section_title": "幾何推理與三角形的外心、內心與重心",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "幾何證明",
+      "外心",
+      "內心",
+      "重心",
+      "108課綱",
+      "會考必考"
+    ],
+    "estimated_minutes": 55
+  },
+  "prerequisites": [
+    "jh-8-math-03-02",
+    "jh-9-math-02-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：幾何推理與證明的標準架構",
+      "highlight_box": {
+        "label": "證明三步驟",
+        "content_md": "撰寫幾何證明時，務必包含完整的邏輯鏈：\n1. **已知**：列出題目給定的邊長、角度、平行或垂直條件。\n2. **求證**：明確寫出要證明的目標。\n3. **證明過程**：以「因為……（依據定義或定理）……所以……」條理推導，必要時畫出**輔助線**（如連接對角線、作高、延長線段）。"
+      },
+      "markdown_content": "幾何證明是將直觀觀察化為嚴謹推理的過程。國中階段最常使用的推理橋梁包括：\n- **三角形全等判別**：SSS、SAS、ASA、AAS、RHS（尤其善用共用邊、對頂角、平行線內錯角）。\n- **中垂線與角平分線性質**：中垂線上任一點到線段兩端點等距離；角平分線上任一點到角兩邊等距離。\n- **三角形相似與圓性質**：AA 相似、圓周角與切線垂直半徑。\n\n在非選擇題中，務必寫清楚**對應頂點順序**與**所使用的性質名稱**（例如：$\\triangle ABD \\cong \\triangle ACD$（SSS 全等））。",
+      "tables": [
+        {
+          "caption": "幾何證明常見推理工具與輔助線策略",
+          "headers": [
+            "證明目標",
+            "常用推理依據",
+            "常用輔助線策略"
+          ],
+          "rows": [
+            [
+              "兩線段相等或兩角相等",
+              "三角形全等（SSS/SAS/ASA/AAS/RHS）、等腰三角形性質",
+              "連接兩點構造一對全等三角形"
+            ],
+            [
+              "兩直線垂直",
+              "平角等分（兩鄰角相等且和為 $180^\\circ$）、畢氏逆定理、半圓圓周角",
+              "連接圓上兩端點形成直徑圓周角"
+            ],
+            [
+              "線段比例或乘積相等",
+              "平行線截比例線段、AA 相似三角形",
+              "過分點作平行線、利用對頂角或共用角"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "證明全等時，寫出「SSA（兩邊與其中一邊對角相等）」或「AAA（三角相等）」就下結論兩三角形全等。",
+          "correction": "SSA 不能保證全等（除非兩角為直角，即 **RHS**）；AAA 只能證明「**相似**」，無法保證「全等」！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：等腰三角形「三線合一」幾何證明",
+          "problem_md": "已知：在 $\\triangle ABC$ 中，$\\overline{AB} = \\overline{AC}$，$D$ 為 $\\overline{BC}$ 的中點。\n求證：$\\overline{AD} \\perp \\overline{BC}$ 且 $\\overline{AD}$ 平分 $\\angle BAC$。",
+          "hint_md": "比較 $\\triangle ABD$ 與 $\\triangle ACD$ 的三邊關係。",
+          "solution_md": "**證明**：\n1. 在 $\\triangle ABD$ 與 $\\triangle ACD$ 中：\n   - $\\overline{AB} = \\overline{AC}$（已知）\n   - $\\overline{BD} = \\overline{CD}$（$D$ 為 $\\overline{BC}$ 中點）\n   - $\\overline{AD} = \\overline{AD}$（共用邊）\n2. 故 $\\triangle ABD \\cong \\triangle ACD$（**SSS 全等**）。\n3. 由全等三角形對應角相等，得：\n   - $\\angle BAD = \\angle CAD$，即 $\\overline{AD}$ 平分 $\\angle BAC$。\n   - $\\angle ADB = \\angle ADC$，又 $B$、$D$、$C$ 共線，故 $\\angle ADB + \\angle ADC = 180^\\circ \\implies \\angle ADB = \\angle ADC = 90^\\circ$，即 $\\overline{AD} \\perp \\overline{BC}$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：三角形的外心與內心",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **外心 $O$（外接圓圓心）**：\n   - 作法：三邊**中垂線**交點；性質：**到三頂點等距離**（$\\overline{OA}=\\overline{OB}=\\overline{OC}=R$）。\n   - 直角三角形外心在**斜邊中點**，$R = \\frac{1}{2}\\text{斜邊長}$。\n   - 角度公式（銳角 $\\triangle$）：$\\angle BOC = 2\\angle A$；（鈍角 $\\triangle$ 且 $\\angle A > 90^\\circ$）：$\\angle BOC = 360^\\circ - 2\\angle A$。\n2. **內心 $I$（內切圓圓心）**：\n   - 作法：三內角**角平分線**交點；性質：**到三邊垂直距離相等**（$= r$）。\n   - 面積公式：$\\triangle ABC \\text{ 面積} = \\frac{1}{2} \\times \\text{周長} \\times r$。\n   - 直角三角形內切圓半徑：$r = \\frac{\\text{兩股和} - \\text{斜邊}}{2}$。\n   - 角度公式：$\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle A$。"
+      },
+      "markdown_content": "### 外心 $O$ 的位置判斷\n外心是三角形外接圓的圓心，會隨三角形的最大角改變位置：\n- **銳角三角形**：外心在三角形**內部**。\n- **直角三角形**：外心在**斜邊中點**（因此直角三角形「斜邊上的中線等於斜邊的一半」）。\n- **鈍角三角形**：外心在三角形**外部**（與最大角分居對邊的兩側）。\n\n### 內心 $I$ 的切線與面積應用\n內切圓與三角形三邊各相切於一點，因此內心永遠在三角形**內部**。\n- 連接 $\\overline{IA}$、$\\overline{IB}$、$\\overline{IC}$，可將 $\\triangle ABC$ 分成三個高皆為 $r$ 的三角形，面積比等於對應底邊長比：$\\triangle IAB : \\triangle IBC : \\triangle ICA = \\overline{AB} : \\overline{BC} : \\overline{CA}$。\n- 由切線長性質，直角三角形兩股減去斜邊剩下的兩段正好構成邊長為 $r$ 的正方形兩邊，因此快速公式 $r = \\frac{a+b-c}{2}$ 極為好用！",
+      "tables": [
+        {
+          "caption": "不同類型三角形的外心位置與角度公式對照表",
+          "headers": [
+            "三角形種類",
+            "外心 O 的位置",
+            "外接圓半徑 R 與角度性質"
+          ],
+          "rows": [
+            [
+              "銳角三角形",
+              "三角形**內部**",
+              "$\\angle BOC = 2\\angle A$"
+            ],
+            [
+              "直角三角形（$\\angle C=90^\\circ$）",
+              "**斜邊中點**",
+              "$R = \\frac{\\text{斜邊}}{2}$，且 $\\overline{OC} = \\overline{OA} = \\overline{OB}$"
+            ],
+            [
+              "鈍角三角形（$\\angle A > 90^\\circ$）",
+              "三角形**外部**",
+              "$\\angle BOC = 360^\\circ - 2\\angle A$（注意優弧圓心角轉換！）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-circumcenter-incenter",
+          "kind": "svg",
+          "caption": "圖 3-1-1：外心 O（三中垂線交點，到三頂點等距）與內心 I（三角平分線交點，到三邊等距）",
+          "alt_text": "左圖呈現三角形與外接圓圓心 O，標示 OA=OB=OC=R；右圖呈現三角形與內切圓圓心 I，標示到三邊垂直半徑 r",
+          "code": "<svg viewBox=\"0 0 540 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Circumcenter (circle center (130, 102), R=72) -->\n  <!-- A(130, 30), B(68, 138), C(192, 138) equilateral-like or acute -->\n  <!-- Wait let's make non-equilateral acute on circle cx=130,cy=105,R=70: -->\n  <!-- A=(130-20, 105-67)=(110, 38) check dist: 20^2+67^2=400+4489=4889 ~ 70^2=4900! -->\n  <!-- B=(130-60, 105+36)=(70, 141) check: 60^2+36^2=3600+1296=4896 ~ 70^2 -->\n  <!-- C=(130+65, 105+26)=(195, 131) check: 65^2+26^2=4225+676=4901 ~ 70^2 -->\n  <circle cx=\"130\" cy=\"105\" r=\"70\" fill=\"#eef6fc\" fill-opacity=\"0.6\" stroke=\"#1d6fa5\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <polygon points=\"110,38 70,141 195,131\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"2.2\"/>\n  <line x1=\"130\" y1=\"105\" x2=\"110\" y2=\"38\" stroke=\"#d35400\" stroke-width=\"1.8\"/>\n  <line x1=\"130\" y1=\"105\" x2=\"70\" y2=\"141\" stroke=\"#d35400\" stroke-width=\"1.8\"/>\n  <line x1=\"130\" y1=\"105\" x2=\"195\" y2=\"131\" stroke=\"#d35400\" stroke-width=\"1.8\"/>\n  <circle cx=\"130\" cy=\"105\" r=\"3.5\" fill=\"#d35400\"/>\n  <text x=\"108\" y=\"28\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">A</text>\n  <text x=\"55\" y=\"149\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">B</text>\n  <text x=\"202\" y=\"138\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">C</text>\n  <text x=\"142\" y=\"103\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">O</text>\n  <text x=\"110\" y=\"75\" font-size=\"11\" font-weight=\"bold\" fill=\"#d35400\">R</text>\n  <text x=\"130\" y=\"205\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">外心 O：OA = OB = OC = R</text>\n  <!-- Divider -->\n  <line x1=\"268\" y1=\"18\" x2=\"268\" y2=\"210\" stroke=\"#d1d5db\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <!-- Right: Incenter -->\n  <!-- Triangle A(395, 32), B(320, 162), C(485, 162) -->\n  <!-- Sides: c = sqrt(75^2+130^2)=150.08, b = sqrt(90^2+130^2)=158.11, a = 165 -->\n  <!-- Incenter I: (aA+bB+cC)/(a+b+c): p = 473.19 -->\n  <!-- Ix = (165*395 + 158.11*320 + 150.08*485)/473.19 = (65175+50595+72789)/473.19 = 398.5 -->\n  <!-- Iy = (165*32 + 158.11*162 + 150.08*162)/473.19 = (5280+25614+24313)/473.19 = 116.7 -->\n  <!-- r = 162 - 116.7 = 45.3 -->\n  <polygon points=\"395,32 320,162 485,162\" fill=\"#eafaf1\" stroke=\"#1f2937\" stroke-width=\"2.2\"/>\n  <circle cx=\"398.5\" cy=\"116.7\" r=\"45.3\" fill=\"#ffffff\" fill-opacity=\"0.75\" stroke=\"#1e8449\" stroke-width=\"2\"/>\n  <!-- Angle bisectors dashed -->\n  <line x1=\"395\" y1=\"32\" x2=\"398.5\" y2=\"116.7\" stroke=\"#4b5563\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"320\" y1=\"162\" x2=\"398.5\" y2=\"116.7\" stroke=\"#4b5563\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"485\" y1=\"162\" x2=\"398.5\" y2=\"116.7\" stroke=\"#4b5563\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <!-- Perpendicular radius to BC -->\n  <line x1=\"398.5\" y1=\"116.7\" x2=\"398.5\" y2=\"162\" stroke=\"#d35400\" stroke-width=\"2\"/>\n  <rect x=\"398.5\" y=\"154\" width=\"8\" height=\"8\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"1.4\"/>\n  <circle cx=\"398.5\" cy=\"116.7\" r=\"3.5\" fill=\"#1e8449\"/>\n  <text x=\"395\" y=\"23\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">A</text>\n  <text x=\"305\" y=\"169\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">B</text>\n  <text x=\"491\" y=\"169\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">C</text>\n  <text x=\"408\" y=\"114\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">I</text>\n  <text x=\"404\" y=\"145\" font-size=\"12\" font-weight=\"bold\" fill=\"#d35400\">r</text>\n  <text x=\"402\" y=\"205\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">內心 I：到三邊垂直距離皆為 r</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要看見求外心夾角 $\\angle BOC$，不管三角形是不是鈍角三角形，都直接代 $\\angle BOC = 2\\angle A$。",
+          "correction": "小心！若 $\\angle A > 90^\\circ$（鈍角三角形），外心 $O$ 會在外部且優弧對到的圓心角為 $2\\angle A$，因此三角形內側夾角應為 $\\angle BOC = 360^\\circ - 2\\angle A$！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：直角三角形外心、內心半徑與角度計算",
+          "problem_md": "1. 已知直角三角形的兩股長分別為 $6$ 與 $8$，求其外接圓半徑 $R$ 與內切圓半徑 $r$。\n2. 在銳角 $\\triangle ABC$ 中，若 $\\angle A = 70^\\circ$，$O$ 為外心、$I$ 為內心，求 $\\angle BOC$ 與 $\\angle BIC$。",
+          "hint_md": "第 1 題先算斜邊長；第 2 題套用外心與內心的角度公式。",
+          "solution_md": "1. 斜邊長 $= \\sqrt{6^2 + 8^2} = 10$。\n   - 外心在斜邊中點，故 $R = \\frac{10}{2} = 5$。\n   - 內切圓半徑 $r = \\frac{6 + 8 - 10}{2} = 2$。\n2. 在銳角 $\\triangle ABC$ 中：\n   - 外心角度：$\\angle BOC = 2\\angle A = 2 \\times 70^\\circ = 140^\\circ$。\n   - 內心角度：$\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle A = 90^\\circ + 35^\\circ = 125^\\circ$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：三角形的重心與「三心」終極比較",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "**重心 $G$（物理平衡點）**：三條**中線**（頂點連到對邊中點）的交點，恆在三角形**內部**。\n1. **比例關係**：重心到頂點的距離為整條中線的 $\\frac{2}{3}$，即：\n   $$\\overline{AG} : \\overline{GD} = 2 : 1 \\quad\\text{（頂點到 }G : G\\text{ 到對邊中點} = 2 : 1\\text{）}$$\n2. **面積平分性質**：\n   - 三條中線將 $\\triangle ABC$ 分成 **$6$ 塊面積相等**的小三角形（每塊 $= \\frac{1}{6}\\triangle ABC$）。\n   - 連接重心與三頂點（$\\overline{GA}, \\overline{GB}, \\overline{GC}$）將 $\\triangle ABC$ 分成 **$3$ 塊面積相等**的三角形（每塊 $= \\frac{1}{3}\\triangle ABC$）。"
+      },
+      "markdown_content": "重心是「中線」的交點，它沒有固定的圓形對稱性，而是以**比例線段 $2:1$** 與**等面積分割**著稱。\n\n### 特殊三角形的三心位置\n- **等腰三角形**：外心、內心、重心三心**共線**（皆落在頂角角平分線／底邊中垂線上）。\n- **正三角形**：外心、內心、重心**三心重合**於同一點，且滿足 $R : r = 2 : 1$。\n- **直角三角形**：斜邊中點既是**外心**，也是斜邊中線的端點，因此外心到直角頂點的距離 $R$ 恰好就是斜邊中線長，再乘以 $\\frac{2}{3}$ 即為直角頂點到重心的距離 $\\overline{BG} = \\frac{2}{3}R$！",
+      "tables": [
+        {
+          "caption": "三角形三心（外心 O、內心 I、重心 G）終極比較表",
+          "headers": [
+            "比較項目",
+            "外心 O",
+            "內心 I",
+            "重心 G"
+          ],
+          "rows": [
+            [
+              "作圖方式",
+              "三邊**中垂線**交點",
+              "三內角**角平分線**交點",
+              "三**中線**交點"
+            ],
+            [
+              "所在位置",
+              "銳角內、直角斜邊中點、鈍角外",
+              "恆在三角形**內部**",
+              "恆在三角形**內部**"
+            ],
+            [
+              "核心距離性質",
+              "到**三頂點**等距（$= R$）",
+              "到**三邊**等距（$= r$）",
+              "頂點到 $G$ : $G$ 到中點 $= 2:1$"
+            ],
+            [
+              "關鍵公式",
+              "$\\angle BOC = 2\\angle A$（銳角）\n直角 $R = \\frac{\\text{斜邊}}{2}$",
+              "$\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle A$\n面積 $= \\frac{1}{2} \\times \\text{周長} \\times r$",
+              "三中線分割出 $6$ 個等面積三角形"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-centroid",
+          "kind": "svg",
+          "caption": "圖 3-1-2：重心 G 的 2:1 比例與六等分面積性質",
+          "alt_text": "三角形 ABC 的三條中線 AD、BE、CF 交於重心 G，標示 AG:GD = 2:1 與六塊等面積區域",
+          "code": "<svg viewBox=\"0 0 420 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- A(200, 26), B(70, 182), C(350, 182) -->\n  <!-- Midpoints: D=(210, 182), E=(275, 104), F=(135, 104) -->\n  <!-- Centroid G: ((200+70+350)/3, (26+182+182)/3) = (206.7, 130) -->\n  <polygon points=\"200,26 70,182 350,182\" fill=\"#fef5e7\" stroke=\"#1f2937\" stroke-width=\"2.4\"/>\n  <line x1=\"200\" y1=\"26\" x2=\"210\" y2=\"182\" stroke=\"#1d6fa5\" stroke-width=\"2\"/>\n  <line x1=\"70\" y1=\"182\" x2=\"275\" y2=\"104\" stroke=\"#1e8449\" stroke-width=\"2\"/>\n  <line x1=\"350\" y1=\"182\" x2=\"135\" y2=\"104\" stroke=\"#d35400\" stroke-width=\"2\"/>\n  <circle cx=\"206.7\" cy=\"130\" r=\"4\" fill=\"#d35400\"/>\n  <text x=\"200\" y=\"16\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">A</text>\n  <text x=\"54\" y=\"188\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">B</text>\n  <text x=\"358\" y=\"188\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">C</text>\n  <text x=\"210\" y=\"198\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d6fa5\">D</text>\n  <text x=\"284\" y=\"102\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">E</text>\n  <text x=\"118\" y=\"102\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">F</text>\n  <text x=\"220\" y=\"128\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">G</text>\n  <text x=\"186\" y=\"88\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d6fa5\">2</text>\n  <text x=\"195\" y=\"163\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d6fa5\">1</text>\n  <text x=\"210\" y=\"216\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">AG : GD = 2 : 1，六塊小三角形面積皆相等</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「只有銳角三角形的外心在內部，因此重心和內心在鈍角三角形時也會跑到外面。」",
+          "correction": "錯！只有**外心**位置會跑到外面；**內心**與**重心**無論在銳角、直角或鈍角三角形中，都**永遠在三角形內部**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：直角三角形外心與重心的黃金組合",
+          "problem_md": "在直角 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$，兩股長 $\\overline{AC} = 6$、$\\overline{BC} = 8$。若 $G$ 為 $\\triangle ABC$ 的重心，求 $\\overline{CG}$ 的長度。",
+          "hint_md": "延長 $\\overline{CG}$ 交斜邊 $\\overline{AB}$ 於中點 $D$，$D$ 恰好是直角三角形的外心！",
+          "solution_md": "1. 由畢氏定理得斜邊 $\\overline{AB} = \\sqrt{6^2 + 8^2} = 10$。\n2. 設斜邊中點為 $D$，因為直角三角形的斜邊中點為**外心**，故斜邊中線：\n   $$\\overline{CD} = \\frac{1}{2}\\overline{AB} = 5$$\n3. 因為 $G$ 為重心，所以 $\\overline{CG} = \\frac{2}{3}\\overline{CD} = \\frac{2}{3} \\times 5 = \\frac{10}{3}$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "在一個鈍角三角形中，下列哪一個點會落在三角形的**外部**？",
+      "options": [
+        "(A) 內心與重心皆會",
+        "(B) 內心",
+        "(C) 重心",
+        "(D) 外心"
+      ],
+      "answer": "(D)",
+      "explanation_md": "內心與重心恆在三角形內部；鈍角三角形的三邊中垂線交點（外心）會落在三角形外部。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "已知 $\\triangle ABC$ 的面積為 $48$，周長為 $24$，若 $I$ 為 $\\triangle ABC$ 的內心，則其內切圓半徑 $r$ 為多少？",
+      "answer": "4",
+      "explanation_md": "利用內心面積公式 $\\triangle ABC \\text{ 面積} = \\frac{1}{2} \\times \\text{周長} \\times r$，代入得 $48 = \\frac{1}{2} \\times 24 \\times r = 12r \\implies r = 4$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "在直角 $\\triangle ABC$ 中，$\\angle B = 90^\\circ$，$\\overline{AB} = 5$，$\\overline{BC} = 12$。設 $O$ 為外心、$I$ 為內心、$G$ 為重心，求：\n1. 外接圓半徑 $R$。\n2. 內切圓半徑 $r$。\n3. $\\overline{BG}$ 的長度。",
+      "answer": "R = 6.5 (或 13/2)；r = 2；BG = 13/3",
+      "explanation_md": "1. 斜邊長 $\\overline{AC} = \\sqrt{5^2 + 12^2} = 13$。外心 $O$ 在斜邊中點，故 $R = \\frac{13}{2} = 6.5$。\n2. 直角三角形內切圓半徑 $r = \\frac{5 + 12 - 13}{2} = \\frac{4}{2} = 2$。\n3. 斜邊上的中線 $\\overline{BO} = R = \\frac{13}{2}$，因為 $G$ 為重心，故 $\\overline{BG} = \\frac{2}{3}\\overline{BO} = \\frac{2}{3} \\times \\frac{13}{2} = \\frac{13}{3}$。",
+      "answer_type": "calculation",
+      "answer_display": "$R = 6.5$（或 $\\dfrac{13}{2}$）；$r = 2$；$\\overline{BG} = \\dfrac{13}{3}$"
+    }
+  ],
+  "extensions": []
+}

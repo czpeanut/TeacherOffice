@@ -1,0 +1,271 @@
+{
+  "id": "jh-9-sci-02-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "下",
+    "subject": "science",
+    "subject_name": "自然（理化／地科）",
+    "unit_code": "2",
+    "unit_title": "第六冊（九下）：電與磁、大氣海洋、天文與全球變遷",
+    "section_code": "2-2",
+    "section_title": "氣壓鋒面、氣象災害與洋流潮汐（地科下）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "大氣分層",
+      "高低氣壓",
+      "鋒面與梅雨",
+      "颱風與氣象災害",
+      "臺灣洋流",
+      "潮汐成因",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：大氣分層、氣壓中心與風向判讀",
+      "highlight_box": {
+        "label": "北半球氣壓與風向口訣",
+        "content_md": "1. **大氣分層（由下而上）**：對流層（天氣現象、溫度隨高度上升而下降） $\\to$ 平流層（含臭氧層吸收紫外線、溫度隨高度上升） $\\to$ 中氣層 $\\to$ 增溫層。\n2. **北半球地面氣流口訣**：\n   - **高氣壓（H）**：「高冷沉晴、**順時針向外**輻散」\n   - **低氣壓（L）**：「低暖升陰雨、**逆時針向內**輻合」"
+      },
+      "markdown_content": "### 1. 氣壓與風的形成\n大氣壓力來自空氣柱的重量，海平面平均氣壓為 $1\\ \\text{atm} = 76\\ \\text{cmHg} \\approx 1013\\ \\text{hPa}$（百帕），高度愈高氣壓愈低。風是由**高氣壓流向低氣壓**的空氣水平運動；在等壓線圖中，**等壓線愈密集，氣壓梯度愈大，風速愈強**。\n\n### 2. 科氏力與北半球高低氣壓環流\n受地球自轉產生**科氏力**影響，北半球運動中的氣流會向**右側**偏轉：\n- **高氣壓中心（H）**：中心空氣下沉增溫，水氣不易凝結，故多為**晴朗好天氣**；近地面氣流在北半球呈**順時針方向由中心向外流出**。\n- **低氣壓中心（L）**：近地面氣流在北半球呈**逆時針方向由外向中心流入**，中心空氣上升冷卻凝結成雲致雨，故多為**陰雨天氣**。\n\n### 3. 海陸風與臺灣季風\n- **海陸風**：因海水比熱大於砂石陸地，白天陸地增溫快形成低壓，吹**海風**；夜晚陸地降溫快形成高壓，吹**陸風**。\n- **季風**：臺灣夏季吹**西南季風**（暖濕）、冬季吹**東北季風**（冷乾或北部迎風面陰雨）。",
+      "tables": [
+        {
+          "caption": "北半球高氣壓與低氣壓中心特徵對照表",
+          "headers": [
+            "比較項目",
+            "高氣壓中心 (H)",
+            "低氣壓中心 (L)"
+          ],
+          "rows": [
+            [
+              "氣壓值分布",
+              "中心氣壓高於四周",
+              "中心氣壓低於四周"
+            ],
+            [
+              "近地面水平氣流（北半球）",
+              "**順時針向外**旋出（輻散）",
+              "**逆時針向內**旋入（輻合）"
+            ],
+            [
+              "中心垂直氣流",
+              "**下沉**氣流（增溫乾燥）",
+              "**上升**氣流（膨脹冷卻凝結）"
+            ],
+            [
+              "天氣現象",
+              "晴朗穩定、乾燥少雲",
+              "陰雨、多雲、易降雨"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-high-low-pressure",
+          "kind": "svg",
+          "caption": "圖 2-2-1：北半球高氣壓與低氣壓中心的水平旋轉與垂直氣流示意圖",
+          "alt_text": "左側北半球高氣壓呈現氣流下沉且順時針向外旋出，天氣晴朗；右側低氣壓呈現氣流逆時針向內旋入並上升成雲致雨",
+          "code": "<svg viewBox=\"0 0 540 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: High Pressure (H) -->\n  <rect x=\"15\" y=\"12\" width=\"245\" height=\"170\" rx=\"8\" fill=\"#fffbeb\" stroke=\"#fde68a\"/>\n  <text x=\"137\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b45309\">北半球高氣壓 (H)：晴朗</text>\n  <ellipse cx=\"137\" cy=\"130\" rx=\"70\" ry=\"24\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <text x=\"137\" y=\"135\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#dc2626\">H</text>\n  <!-- Downward arrow -->\n  <line x1=\"137\" y1=\"48\" x2=\"137\" y2=\"108\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <polygon points=\"137,114 131,104 143,104\" fill=\"#dc2626\"/>\n  <text x=\"152\" y=\"76\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">下沉氣流</text>\n  <!-- Clockwise outward arrows -->\n  <path d=\"M 155 122 Q 185 112 200 128\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <polygon points=\"204,132 194,129 200,122\" fill=\"#d97706\"/>\n  <path d=\"M 118 138 Q 88 148 72 132\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <polygon points=\"68,128 78,131 72,138\" fill=\"#d97706\"/>\n  <text x=\"137\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">順時針向外旋出</text>\n  <!-- Right: Low Pressure (L) -->\n  <rect x=\"280\" y=\"12\" width=\"245\" height=\"170\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#bfdbfe\"/>\n  <text x=\"402\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">北半球低氣壓 (L)：陰雨</text>\n  <ellipse cx=\"402\" cy=\"130\" rx=\"70\" ry=\"24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <text x=\"402\" y=\"135\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#2563eb\">L</text>\n  <!-- Cloud -->\n  <path d=\"M 372 60 Q 375 44 395 46 Q 406 38 420 48 Q 438 50 434 65 Q 402 68 372 60 Z\" fill=\"#94a3b8\"/>\n  <!-- Upward arrow -->\n  <line x1=\"402\" y1=\"114\" x2=\"402\" y2=\"72\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <polygon points=\"402,66 396,76 408,76\" fill=\"#2563eb\"/>\n  <text x=\"420\" y=\"88\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">上升成雲</text>\n  <!-- Counter-clockwise inward arrows -->\n  <path d=\"M 465 130 Q 445 144 422 138\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n  <polygon points=\"417,136 426,134 424,143\" fill=\"#1d4ed8\"/>\n  <path d=\"M 338 128 Q 358 114 382 120\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n  <polygon points=\"387,122 378,124 380,115\" fill=\"#1d4ed8\"/>\n  <text x=\"402\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">逆時針向內旋入</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「對流層高度愈高溫度愈低，平流層也是溫度隨高度降低。」",
+          "correction": "錯！只有對流層與中氣層的溫度隨高度上升而降低；**平流層**因富含**臭氧層**吸收太陽紫外線，因此溫度隨高度上升而**升高**（上暖下冷不易對流，適合噴射客機平穩飛行）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：地面天氣圖風向與天氣判讀",
+          "problem_md": "某日地面天氣圖上，臺灣西方（中國華中地區）為 $1028\\ \\text{hPa}$ 的高氣壓中心，而臺灣東方海面為 $1004\\ \\text{hPa}$ 的低氣壓中心。試推論臺灣當時最可能的風向與天氣狀況。",
+          "hint_md": "空氣由高氣壓流向低氣壓，且在北半球受科氏力影響會向「右」偏轉。",
+          "solution_md": "1. 西側高壓、東側低壓，氣壓梯度力指向**東方**。\n2. 受北半球科氏力向**右**偏轉影響，風向轉為偏**北風或西北風**（若高壓位於北方蒙古高壓則吹東北季風）。\n3. 臺灣此時位於冷高壓南下影響的前緣，氣溫較涼冷，迎風面可能有雲雨，背風面較乾爽。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：鋒面系統與臺灣常見氣象災害",
+      "highlight_box": {
+        "label": "四大鋒面與颱風核心",
+        "content_md": "1. **冷鋒**：冷氣團推暖氣團，鋒面坡度較陡，**鋒面過境時及鋒後**常伴隨短時強降雨（雷陣雨），過境後氣溫驟降、氣壓升高。\n2. **暖鋒**：暖氣團推冷氣團，坡度平緩，**鋒前**帶來長時間細雨（綿綿陰雨），過境後氣溫回升。\n3. **滯留鋒**：冷暖氣團勢力相當、徘徊不前，造成臺灣 $5\\text{–}6$ 月的**梅雨季**（易致豪雨成災）。\n4. **颱風**：熱帶海洋上形成之強烈**熱帶低氣壓**，北半球呈**逆時針**旋轉，中心「颱風眼」無風無雨（下沉氣流），眼牆風雨最強。"
+      },
+      "markdown_content": "### 1. 氣團與鋒面交界\n當大片性質均勻的暖氣團與冷氣團相遇時，兩者之間的不連續面稱為**鋒面**。因為冷空氣密度較大，永遠會位於鋒面的**下方**，迫使密度較小的暖空氣沿鋒面**向上爬升**而冷卻凝結成雲降雨。\n\n### 2. 臺灣的三大氣象災害\n- **梅雨滯留鋒豪雨**（5–6 月）：滯留鋒搭配西南氣流，容易在山區與中南部引發連續性豪雨及土石流。\n- **颱風**（7–9 月為主）：生成於水溫高於 $26^\\circ\\text{C}$ 的熱帶洋面（因赤道無科氏力，通常不在南北緯 $5^\\circ$ 以內生成）。颱風登陸陸地後因缺乏水氣供應且受地形摩擦，強度會迅速減弱。\n- **寒流（寒潮）**（冬季）：大陸冷氣團（蒙古高壓）大舉南下使臺北氣溫降至 $10^\\circ\\text{C}$ 以下，易造成農漁業寒害。",
+      "tables": [
+        {
+          "caption": "冷鋒、暖鋒與滯留鋒天氣特徵比較表",
+          "headers": [
+            "鋒面種類",
+            "形成機制",
+            "主要降雨區域與型態",
+            "過境後氣溫與氣壓變化",
+            "臺灣出現季節"
+          ],
+          "rows": [
+            [
+              "冷鋒",
+              "冷氣團主動推進，鏟起暖空氣",
+              "鋒面附近及**鋒後**，短時強降雨（積雨雲）",
+              "氣溫**下降**、氣壓**升高**",
+              "秋、冬、春為主"
+            ],
+            [
+              "暖鋒",
+              "暖氣團主動沿冷空氣斜坡爬升",
+              "**鋒前**較廣區域，連續性細雨（層雲）",
+              "氣溫**上升**、氣壓**下降**",
+              "中高緯度較常見"
+            ],
+            [
+              "滯留鋒",
+              "冷暖氣團勢力相當，徘徊停留",
+              "鋒面兩側（尤其暖空氣側）長時間降雨",
+              "長期陰雨綿綿或致災性豪雨",
+              "臺灣 **5–6 月梅雨季**"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-fronts",
+          "kind": "svg",
+          "caption": "圖 2-2-2：冷鋒（坡度陡）與暖鋒（坡度緩）的立體剖面及降雨區示意圖",
+          "alt_text": "左側冷鋒顯示冷氣團向暖氣團推進形成陡峭斜坡與積雨雲，右側暖鋒顯示暖氣團平緩爬升於冷氣團上方並於鋒前產生層狀雲降雨",
+          "code": "<svg viewBox=\"0 0 540 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Cold Front -->\n  <rect x=\"15\" y=\"12\" width=\"245\" height=\"160\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"137\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">冷鋒剖面（向右推進）</text>\n  <line x1=\"25\" y1=\"145\" x2=\"250\" y2=\"145\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <!-- Cold air wedge -->\n  <path d=\"M 25 145 L 175 145 Q 155 100 120 75 L 25 75 Z\" fill=\"#bfdbfe\" opacity=\"0.8\"/>\n  <path d=\"M 175 145 Q 155 100 120 75\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <text x=\"78\" y=\"122\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">冷氣團</text>\n  <line x1=\"55\" y1=\"132\" x2=\"125\" y2=\"132\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <polygon points=\"130,132 121,128 121,136\" fill=\"#2563eb\"/>\n  <!-- Warm air pushed up -->\n  <text x=\"215\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">暖氣團</text>\n  <!-- Cumulonimbus cloud -->\n  <path d=\"M 135 72 Q 145 45 170 48 Q 188 42 195 65 Q 170 78 135 72 Z\" fill=\"#64748b\"/>\n  <line x1=\"150\" y1=\"76\" x2=\"145\" y2=\"100\" stroke=\"#3b82f6\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n  <line x1=\"165\" y1=\"76\" x2=\"160\" y2=\"100\" stroke=\"#3b82f6\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n  <text x=\"137\" y=\"162\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">坡度陡、鋒面附近與鋒後短時強降雨</text>\n  <!-- Right: Warm Front -->\n  <rect x=\"280\" y=\"12\" width=\"245\" height=\"160\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"402\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">暖鋒剖面（向右推進）</text>\n  <line x1=\"290\" y1=\"145\" x2=\"515\" y2=\"145\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <!-- Cold air retreating -->\n  <polygon points=\"355,145 515,145 515,82\" fill=\"#dbeafe\" opacity=\"0.8\"/>\n  <line x1=\"355\" y1=\"145\" x2=\"515\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <text x=\"460\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">冷氣團</text>\n  <!-- Warm air gliding up -->\n  <text x=\"325\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">暖氣團</text>\n  <line x1=\"320\" y1=\"105\" x2=\"405\" y2=\"72\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <polygon points=\"410,70 400,70 404,78\" fill=\"#dc2626\"/>\n  <!-- Stratus cloud ahead -->\n  <rect x=\"390\" y=\"52\" width=\"110\" height=\"18\" rx=\"8\" fill=\"#94a3b8\"/>\n  <line x1=\"425\" y1=\"72\" x2=\"420\" y2=\"98\" stroke=\"#3b82f6\" stroke-width=\"1.2\" stroke-dasharray=\"3,2\"/>\n  <line x1=\"455\" y1=\"72\" x2=\"450\" y2=\"98\" stroke=\"#3b82f6\" stroke-width=\"1.2\" stroke-dasharray=\"3,2\"/>\n  <line x1=\"485\" y1=\"72\" x2=\"480\" y2=\"98\" stroke=\"#3b82f6\" stroke-width=\"1.2\" stroke-dasharray=\"3,2\"/>\n  <text x=\"402\" y=\"162\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">坡度緩、鋒前廣範圍連續細雨</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「颱風眼剛好經過的地方，風雨最強最危險。」",
+          "correction": "錯！颱風眼中心是**下沉氣流**，因此反而呈**無風無雨**（甚至可見陽光）的短暫平靜；但緊鄰颱風眼的**眼牆**才是風雨最猛烈的地方，當颱風眼離開時風雨會立刻從相反方向再度狂襲！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：冷鋒過境前後的氣象要素變化",
+          "problem_md": "某氣象站觀測到今日清晨開始氣溫突然從 $25^\\circ\\text{C}$ 驟降至 $15^\\circ\\text{C}$，風向由南風轉為北風，並伴隨短暫大雨後逐漸轉乾。請問通過該氣象站的鋒面為何？通過後氣壓如何變化？",
+          "hint_md": "依據氣溫驟降與陣雨特徵判斷鋒面種類，冷空氣密度較大，故氣壓上升。",
+          "solution_md": "1. 過境後氣溫明顯**驟降**、風向由暖南風轉為冷北風，且伴隨短時強降雨，符合**冷鋒**過境的典型特徵。\n2. 由於冷空氣密度較大，冷氣團取代暖氣團覆蓋測站後，地表承受的空氣柱重量增加，故氣壓會**逐漸升高**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：海洋構造、臺灣周圍洋流與潮汐",
+      "highlight_box": {
+        "label": "海流與潮汐必考重點",
+        "content_md": "1. **海水垂直溫度分層**（由上而下）：混合層（受風吹拂溫度均勻） $\\to$ 斜溫層（溫度隨深度急劇下降） $\\to$ 深水層（低溫約 $0\\text{–}4^\\circ\\text{C}$ 穩定）。\n2. **臺灣周圍洋流**：**黑潮**（終年由南向北流經臺灣東部，帶來暖水與洄游魚類）、**中國沿岸流**（冬季隨東北季風南下進入臺灣海峽，帶來冷水）、**南海海流**（夏季隨西南季風北上進入海峽）。\n3. **潮汐週期與大小潮**：半日潮兩次滿潮間隔約 **$12$ 小時 $25$ 分**；**朔（初一）、望（十五）**發生**大潮**，**上弦（初七、八）、下弦（廿二、三）**發生**小潮**。"
+      },
+      "markdown_content": "### 1. 臺灣周圍海流與氣候漁業\n- **黑潮**：屬於北太平洋副熱帶環流的西邊界流，水溫高、鹽度高、流速快，**終年穩定流經臺灣東岸**（另有支流終年流經臺灣海峽東部）。冬季黑潮支流帶來溫暖海水，與南下的**中國沿岸流**在海峽交會形成豐富漁場（如烏魚季）。\n- **聖嬰現象（El Niño）**：正常年赤道東風吹拂使西太平洋水溫較高；聖嬰年東風減弱，西太平洋暖水東移至秘魯外海，導致秘魯湧升流減弱、漁獲減少（南美洪水），而西太平洋（印尼、澳洲、臺灣周邊）反較乾旱或出現異常暖冬。\n\n### 2. 潮汐的成因與規律\n潮汐主要受**月球**（為主）與**太陽**的**萬有引力**共同作用。由於月球每天繞地球公轉約 $13^\\circ$，地球須自轉約 **$24$ 小時 $50$ 分**才能再度對準月球，因此每天漲退潮時間會比前一天**延後約 $50$ 分鐘**。",
+      "tables": [
+        {
+          "caption": "臺灣周圍三大海流季節與特性比較表",
+          "headers": [
+            "海流名稱",
+            "流向與範圍",
+            "水溫性質",
+            "出現季節"
+          ],
+          "rows": [
+            [
+              "**黑潮**（及其支流）",
+              "由南向北流經臺灣東部外海（支流經海峽東側）",
+              "**暖流**（高溫、高鹽、水色深藍）",
+              "**終年**存在"
+            ],
+            [
+              "**中國沿岸流**",
+              "沿中國東南沿海由北向南流入臺灣海峽",
+              "**寒流**（低溫、低鹽）",
+              "**冬季**（東北季風驅動）"
+            ],
+            [
+              "**南海海流**",
+              "由南海由南向北流入臺灣海峽",
+              "**暖流**",
+              "**夏季**（西南季風驅動）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-tides",
+          "kind": "svg",
+          "caption": "圖 2-2-3：日月地相對位置與大潮（朔、望）、小潮（上、下弦）示意圖",
+          "alt_text": "月球與太陽、地球成一直線時引潮力疊加產生大潮；當月球與太陽對地球垂直成直角時引潮力相抵產生小潮",
+          "code": "<svg viewBox=\"0 0 540 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Sun rays from left -->\n  <rect x=\"10\" y=\"25\" width=\"34\" height=\"140\" rx=\"12\" fill=\"#fef08a\" stroke=\"#eab308\" stroke-width=\"2\"/>\n  <text x=\"27\" y=\"98\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#854d0e\">太</text>\n  <text x=\"27\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#854d0e\">陽</text>\n  <line x1=\"48\" y1=\"55\" x2=\"90\" y2=\"55\" stroke=\"#eab308\" stroke-width=\"2\"/>\n  <polygon points=\"94,55 86,51 86,59\" fill=\"#eab308\"/>\n  <line x1=\"48\" y1=\"135\" x2=\"90\" y2=\"135\" stroke=\"#eab308\" stroke-width=\"2\"/>\n  <polygon points=\"94,135 86,131 86,139\" fill=\"#eab308\"/>\n  <!-- Left-Center: Spring Tide (朔/望) -->\n  <rect x=\"105\" y=\"15\" width=\"210\" height=\"160\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#93c5fd\"/>\n  <text x=\"210\" y=\"34\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#1e3a8a\">大潮（潮差最大：朔或望）</text>\n  <!-- Tidal bulge horizontal -->\n  <ellipse cx=\"210\" cy=\"98\" rx=\"46\" ry=\"24\" fill=\"#93c5fd\" opacity=\"0.65\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <circle cx=\"210\" cy=\"98\" r=\"18\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n  <text x=\"210\" y=\"103\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">地球</text>\n  <!-- New moon & Full moon -->\n  <circle cx=\"135\" cy=\"98\" r=\"10\" fill=\"#475569\" stroke=\"#1e293b\"/>\n  <text x=\"135\" y=\"122\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#334155\">朔(初一)</text>\n  <circle cx=\"285\" cy=\"98\" r=\"10\" fill=\"#fef9c3\" stroke=\"#ca8a04\"/>\n  <text x=\"285\" y=\"122\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#854d0e\">望(十五)</text>\n  <text x=\"210\" y=\"160\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">日月地成一直線，引潮力疊加</text>\n  <!-- Right: Neap Tide (上弦/下弦) -->\n  <rect x=\"330\" y=\"15\" width=\"195\" height=\"160\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"427\" y=\"34\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#334155\">小潮（潮差最小：上下弦）</text>\n  <ellipse cx=\"427\" cy=\"98\" rx=\"28\" ry=\"32\" fill=\"#bae6fd\" opacity=\"0.65\" stroke=\"#0284c7\" stroke-width=\"1.5\"/>\n  <circle cx=\"427\" cy=\"98\" r=\"18\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n  <text x=\"427\" y=\"103\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">地球</text>\n  <!-- Quarter moons -->\n  <circle cx=\"427\" cy=\"52\" r=\"9\" fill=\"#e2e8f0\" stroke=\"#64748b\"/>\n  <text x=\"468\" y=\"56\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#334155\">上/下弦</text>\n  <circle cx=\"427\" cy=\"142\" r=\"9\" fill=\"#e2e8f0\" stroke=\"#64748b\"/>\n  <text x=\"427\" y=\"165\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">日月引力互相垂直，部分抵銷</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「每天的滿潮時間都是固定的，今天中午 $12:00$ 滿潮，明天也是中午 $12:00$ 滿潮。」",
+          "correction": "錯！因為月球會繞地球公轉，導致地球自轉再度面對月球需要 $24$ 小時 $50$ 分，因此每天滿潮與乾潮時刻都會比前一天**延後約 $50$ 分鐘**（約 $12:50$ 滿潮）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：漲退潮時刻與安全戲水判斷",
+          "problem_md": "已知某海岸今日上午的滿潮時間為 $08:00$，乾潮時間為 $14:15$。若遊客想在「乾潮前後沙灘露出面積最大」時去潮間帶觀察生物，並確保安全，請問：(1) 今日下一次滿潮大約在幾點幾分？(2) 明天下午的乾潮大約在幾點幾分？",
+          "hint_md": "半日潮兩次滿潮間隔約 $12$ 小時 $25$ 分；相隔一天則延後約 $50$ 分鐘。",
+          "solution_md": "1. 今日下次滿潮時間：$\\text{08:00} + 12\\text{ 小時 }25\\text{ 分} = \\mathbf{20:25}$。\n2. 明日下午乾潮時間：$\\text{14:15} + 50\\text{ 分} = \\mathbf{15:05}$。\n（提醒：潮間帶觀察應在退潮後接近乾潮時前往，漲潮前即須提早離岸以免受困。）"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "關於北半球低氣壓中心的氣流運動與天氣特徵，下列敘述何者正確？",
+      "options": [
+        "(A) 近地面氣流呈逆時針向內旋入，中心空氣上升，容易成雲致雨",
+        "(B) 近地面氣流呈順時針向外旋出，中心空氣下沉，天氣晴朗",
+        "(C) 近地面氣流呈順時針向內旋入，中心空氣上升，天氣炎熱乾燥",
+        "(D) 近地面氣流呈逆時針向外旋出，中心空氣下沉，天氣陰雨"
+      ],
+      "answer": "(A)",
+      "explanation_md": "北半球低氣壓中心（L）的近地面空氣受科氏力向右偏轉影響，呈「逆時針向內」輻合流入中心，迫使中心空氣上升、絕熱膨脹冷卻而水氣凝結成雲致雨。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列關於臺灣周圍洋流與氣候的敘述，何者正確？",
+      "options": [
+        "(A) 黑潮是一股寒流，冬季才會流經臺灣東部海域",
+        "(B) 冬季東北季風會驅動中國沿岸流南下，帶來較低溫的海水進入臺灣海峽",
+        "(C) 夏季西南季風會將中國沿岸流吹往臺灣東部",
+        "(D) 臺灣海峽完全不受黑潮支流影響"
+      ],
+      "answer": "(B)",
+      "explanation_md": "黑潮為暖流且「終年」流經臺灣東部海域（另有支流進入臺灣海峽東側）；冬季在東北季風吹拂下，低溫的中國沿岸流南下進入臺灣海峽西側。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "short_answer",
+      "level": "intermediate",
+      "question_md": "農曆七月十五日（望）適逢中元節，小明到海邊觀察潮汐，發現當天的潮差特別大。請問這屬於「大潮」還是「小潮」？若想再次等到潮差一樣大的「大潮」，大約需要隔幾天？",
+      "answer": "大潮；大約隔 14～15 天（農曆八月初一朔）",
+      "explanation_md": "農曆十五（望）與農曆初一（朔）時，太陽、地球與月球三者幾乎連成一線，太陽與月球的引潮力互相疊加，形成潮差最大的「大潮」。從十五到下一次初一（朔）約相隔半個朔望月，即約 $14\\text{–}15$ 天。",
+      "answer_type": "short_answer"
+    }
+  ],
+  "extensions": []
+}

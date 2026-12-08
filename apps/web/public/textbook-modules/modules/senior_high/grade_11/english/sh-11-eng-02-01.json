@@ -1,0 +1,327 @@
+{
+  "id": "sh-11-eng-02-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "下",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "2",
+    "unit_title": "第四冊：複合關係代名詞與篇章結構",
+    "section_code": "2-1",
+    "section_title": "複合關係代名詞與克漏字解題邏輯",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "複合關係代名詞",
+      "複合關係副詞",
+      "讓步子句",
+      "名詞子句",
+      "克漏字",
+      "篇章結構",
+      "108課綱"
+    ],
+    "estimated_minutes": 55
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：複合關係代名詞 (whoever / whomever / whichever / whatever) 的雙重身分",
+      "highlight_box": {
+        "label": "核心拆解公式與兩大句法功能",
+        "content_md": "**複合關係代名詞 = 先行詞（泛指任何人／任何物） + 關係代名詞**\n- `whoever` = `anyone who`（凡是……的人；無論誰）\n- `whomever` = `anyone whom`（受格）\n- `whichever` = `any (one/ones) that`（限定範圍內「無論哪一個」）\n- `whatever` = `anything that`（凡是……的事物；無論什麼）\n\n**兩大機能鐵則**：\n1. **引導名詞子句**（作主詞／受詞／補語）：**不可**替換為 `no matter + Wh-`；作主詞時視為**單數**。\n2. **引導讓步副詞子句**（與主要子句以逗號隔開）：**可以**替換為 `no matter + Wh-`。"
+      },
+      "markdown_content": "一般關係代名詞（`who / which / that`）前方必須有明確的**先行詞**；而**複合關係代名詞（Compound Relative Pronouns）** 則是「買一送一」，它本身已經把「先行詞」與「關係代名詞」合併在同一個字裡，因此**前方絕對不能再出現先行詞**。\n\n### 一、如何區分「名詞子句」與「讓步副詞子句」？\n判斷關鍵在於：**把該子句遮起來，看剩下的部分是否還是一個完整的獨立句子！**\n1. **名詞子句用法**（遮起來後，主句會缺主詞、動詞受詞或介系詞受詞）：\n   - 作主詞：*Whoever arrives first **gets** the best seat.*（最先到的人得到最好的座位。注意：整體當單數主詞，動詞用 `gets`。）\n   - 作受詞：*You can choose **whichever** you like among these three books.*（你可以在這三本書中挑選你喜歡的任何一本。）\n   - 作介系詞受詞：*Give the prize to **whoever** finishes the puzzle.*（把獎品給完成拼圖的人。）\n2. **讓步副詞子句用法**（遮起來後，後面的主要子句主詞、受詞都齊全，文法完全獨立）：\n   - 例：*Whoever says so, I still believe in Lisa.*（無論誰這麼說，我依然相信 Lisa。）\n   - 此時因為表達「無論……都……（讓步語氣）」，完全等於 `No matter who says so, I still believe in Lisa.`。\n\n### 二、`whoever` vs. `whomever` 格位判斷黃金法則\n許多同學看到前面有介系詞（如 `to`, `for`, `with`）或及物動詞，就急著選受格 `whomever`，這是段考與學測最經典的陷阱！\n- **正確判斷順序**：介系詞或前面動詞的受詞是「**整個名詞子句**」，不是單一的連接詞！所以連接詞要用主格 `whoever` 還是受格 `whomever`，**完全取決於它在「自己所屬的子句內部」當主詞還是受詞**：\n  - *She will marry **whoever** loves her deeply.*（在子句 `whoever loves her deeply` 內，缺 `loves` 的**主詞** → 用 **`whoever`**）\n  - *She will marry **whomever** she truly loves.*（在子句 `whomever she truly loves` 內，已有主詞 `she`，缺 `loves` 的**受詞** → 用 **`whomever`**；現代口語亦常放寬用 `whoever`，但正式文法測驗仍以受格 `whomever` 為標準答案）",
+      "tables": [
+        {
+          "caption": "複合關係代名詞功能與替換對照總表",
+          "headers": [
+            "複合關係代名詞",
+            "名詞子句等價結構（不可用 no matter）",
+            "副詞子句等價結構（可用 no matter）",
+            "使用語境與限定條件"
+          ],
+          "rows": [
+            [
+              "whoever",
+              "anyone who（作子句主詞）",
+              "no matter who",
+              "無特定範圍限制；在子句內當主詞"
+            ],
+            [
+              "whomever",
+              "anyone whom（作子句受詞）",
+              "no matter whom",
+              "無特定範圍限制；在子句內當動詞或介系詞受詞"
+            ],
+            [
+              "whichever",
+              "any one/ones that",
+              "no matter which",
+              "有「特定選擇範圍」（常搭配 `of + 複數名詞`）"
+            ],
+            [
+              "whatever",
+              "anything that",
+              "no matter what",
+              "無特定範圍限制；表「任何事物」或「無論什麼」"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-compound-rel-decision",
+          "kind": "mermaid",
+          "caption": "圖 2-1-1：複合關係代名詞「功能辨識與格位判斷」決策樹",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[\"遇到 Wh-ever 子句\"] --> Q1{\"遮住該子句，主句仍完整嗎？\"}\n  Q1 -->|\"是（主句完整，多有逗號）\"| A1[\"讓步副詞子句：<br/>可換成 no matter + Wh-\"]\n  Q1 -->|\"否（主句缺主詞或受詞）\"| A2[\"名詞子句：<br/>不可用 no matter，當主詞用單數動詞\"]\n  A2 --> Q2{\"若為人，子句內部缺主詞嗎？\"}\n  Q2 -->|\"是\"| B1[\"選主格 whoever\"]\n  Q2 -->|\"否（缺受詞）\"| B2[\"選受格 whomever\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要看到中文意思翻作「無論誰 / 無論什麼」，就覺得 `whoever / whatever` 和 `no matter who / no matter what` 隨時都可以互換。",
+          "correction": "錯！**`no matter + Wh-` 只能引導「讓步副詞子句」，絕對不能當「名詞子句」的主詞或受詞**！\n- ✅ *No matter what happens, stay calm.*（副詞子句，主句 `stay calm` 完整）\n- ❌ *No matter what you say is fine with me.*（錯！缺主詞的名詞子句必須用 **`Whatever you say is fine with me.`**）"
+        },
+        {
+          "myth": "看到介系詞後面直接寫 `whomever`，例如 `Please give this note to whomever is in charge.`。",
+          "correction": "錯！介系詞 `to` 後面的受詞是整個名詞子句 `[whoever is in charge]`，而在子句裡面，空格後面直接是動詞 `is`，缺少的是**子句的主詞**，因此必須使用主格 **`whoever`**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：名詞子句與讓步副詞子句的判斷（`whatever` vs. `no matter what`）",
+          "problem_md": "單選題：*______ happens during the experiment, researchers must record every single detail accurately.*\n(A) Whatever  (B) No matter  (C) However  (D) Whichever",
+          "hint_md": "先遮住逗號前的子句，觀察主要子句 `researchers must record every single detail accurately` 是否已文法完整；再看空格後面緊接動詞 `happens`。",
+          "solution_md": "答案：**`(A)`**\n- 解析：逗號後主要子句主詞、動詞、受詞皆完整，故前方為讓步副詞子句。空格在子句中作 `happens` 的主詞（表「無論發生什麼事」），且無限定選項範圍，故選 `(A) Whatever`（此處可等價於 `No matter what`）。(B) 少了 `what`；(C) `however` 為副詞，不能當 `happens` 的主詞；(D) `whichever` 需有明確限定選擇範圍。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：介系詞後方名詞子句的主格 / 受格陷阱",
+          "problem_md": "單選題：*The scholarship will be awarded to ______ demonstrates the greatest improvement in community service.*\n(A) whomever  (B) whoever  (C) no matter who  (D) anyone",
+          "hint_md": "1. 介系詞 `to` 後方需要一個名詞子句作受詞（因此排除不可引導名詞子句的 `no matter who`）。\n2. 檢查空格在後方子句 `______ demonstrates...` 中擔任主詞還是受詞。",
+          "solution_md": "答案：**`(B)`**\n- 解析：介系詞 `to` 的受詞是整個名詞子句。先排除不能當名詞子句的 `(C) no matter who`；`(D) anyone` 後方缺少關係代名詞 `who`；在子句中動詞為 `demonstrates`，故缺主詞，應選主格 `(B) whoever`（等同於 `anyone who`）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：複合關係副詞 (`whenever / wherever / however`) 與倒裝／語序規則",
+      "highlight_box": {
+        "label": "高頻語序公式",
+        "content_md": "- **`however + 形容詞 / 副詞 + S + V`**（無論多麼……）\n  - ✅ *However **difficult the task may seem**, never give up.*\n  - ❌ *However the task may seem difficult, never give up.*\n- **`whatever + 名詞 + S + V`**（無論什麼樣的……）\n  - ✅ *Whatever **excuses he makes**, nobody believes him.*\n- **`whenever / wherever + S + V`**（每當／無論何時／無論何處）"
+      },
+      "markdown_content": "除了代名詞性的 `whoever / whatever / whichever` 外，由疑問副詞加上 `-ever` 構成的**複合關係副詞（`whenever, wherever, however`）** 專門用來修飾時間、地點與程度（方法），在高二克漏字與翻譯寫作中出現頻率極高。\n\n### 一、三大複合關係副詞的核心結構\n1. **`whenever`（每當……；無論何時）**：\n   - 等於 `at any time when`（表習慣性「每當」）或 `no matter when`（表讓步「無論何時」）。\n   - 例：*Whenever I smell freshly baked bread, I think of my grandmother.*（每當我聞到剛出爐的麵包香，我就想起外婆。）\n2. **`wherever`（無論在哪裡／到哪裡）**：\n   - 等於 `in/to any place where` 或 `no matter where`。\n   - 例：*Stray dogs seem to follow him **wherever** he goes.*（無論他去哪裡，流浪狗似乎都會跟著他。）\n3. **`however`（無論多麼……；無論如何）**：\n   - **重要結構差異**：一般轉折副詞 `However,` 置於句首且接逗號時意為「然而」；但若作為**複合關係副詞**引導讓步子句時，意為「無論多麼……」，**後方不可加逗號，且必須緊接「形容詞或副詞」**！\n   - 公式：`However + adj./adv. + S + V, 主要子句`（可與 `No matter how + adj./adv. + S + V` 互換）。\n   - 例：*However **busy** she is, she always spares time to call her parents.*（無論她有多忙，她總會抽空打電話給父母。）\n\n### 二、名詞修飾限定：`whatever + N` vs. `however + adj./adv.`\n當你想表達「無論什麼樣的（名詞）」與「無論多麼（形容詞／副詞）」時，千萬別把 `whatever` 和 `however` 搞混：\n- 後面接**名詞** → 用 **`whatever + (adj.) + 名詞 + S + V`**（此時 `whatever` 當複合關係形容詞）。\n  - 例：*Whatever **problems** arise, we will face them together.*\n- 後面接**形容詞或副詞**（沒有接名詞）→ 用 **`however + 形容詞/副詞 + S + V`**。\n  - 例：*However **challenging** the problem is, we can solve it.*",
+      "tables": [
+        {
+          "caption": "複合關係副詞與複合關係形容詞用法比較表",
+          "headers": [
+            "句型結構",
+            "可替換寫法",
+            "後方緊接詞性",
+            "標準例句"
+          ],
+          "rows": [
+            [
+              "whenever + S + V",
+              "no matter when / at any time when",
+              "主詞 + 動詞",
+              "Call me **whenever** you need a hand."
+            ],
+            [
+              "wherever + S + V",
+              "no matter where / anywhere that",
+              "主詞 + 動詞",
+              "**Wherever** you travel, keep your passport safe."
+            ],
+            [
+              "however + adj./adv. + S + V",
+              "no matter how + adj./adv. + S + V",
+              "**形容詞或副詞**（不可先接 S + V）",
+              "**However hard** it rains, the marathon will go on."
+            ],
+            [
+              "whatever + N + S + V",
+              "no matter what + N + S + V",
+              "**名詞**",
+              "**Whatever decision** you make, I will support you."
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到「無論他多麼努力」，直接逐字翻譯成 `However he works hard, ...`。",
+          "correction": "錯！`however` 表「無論多麼」時，會把原本在動詞後方的形容詞或副詞**整組拉到 `however` 緊鄰的後方**（語序為 `However + adj./adv. + S + V`）。正確應為：`However **hard** he works, ...`。"
+        },
+        {
+          "myth": "把表「無論多麼」的 `however` 與轉折副詞 `However,` 混淆，或把 `however` 後接名詞寫成 `However price it costs`。",
+          "correction": "錯！名詞前面要用 **`whatever`**（如 `Whatever price it costs`），`however` 只能搭配形容詞或副詞（如 `However expensive it is`）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：`however` 讓步子句語序與名詞修飾辨析",
+          "problem_md": "單選題：*______ tempting the offer seemed, the experienced investor refused to sign the contract without checking the details.*\n(A) Whatever  (B) However  (C) No matter what  (D) Whichever",
+          "hint_md": "觀察空格緊鄰的詞彙 `tempting`（誘人的）是什麼詞性，以及後面結構 `the offer seemed` 是否完整。",
+          "solution_md": "答案：**`(B)`**\n- 解析：空格後方緊接形容詞 `tempting`（作 `seemed` 的主詞補語，被提前至連接詞後），表達「無論這個提議看起來多麼誘人」，符合 `However + adj. + S + V` 的結構，故選 `(B) However`（等於 `No matter how`）。`Whatever` 與 `No matter what` 後方只能接名詞或直接充當主／受詞，不能單獨修飾形容詞 `tempting`。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：高中克漏字（綜合測驗）與篇章結構解題邏輯",
+      "highlight_box": {
+        "label": "克漏字與篇章結構「三明治掃描法則」",
+        "content_md": "**克漏字解題三步驟**：① **判詞性／句構**（看空格前後語法缺口）→ ② **抓邏輯連詞**（轉折、因果、遞進、舉例）→ ③ **核對語意搭配（Collocation）與時態**。\n\n**篇章結構三明治鎖定法**：不要只看選項意思順不順，務必核對空格「**上句（前線索）**」與「**下句（後線索）**」的三大物理連結：\n1. **代名詞回溯**（`they, it, this, such, these + N` 必須在前句找到對應名詞）\n2. **冠詞推進**（首次提及用 `a / an`，第二次提及改用 `the`）\n3. **邏輯轉折與主題鏈**（`However / Instead / For example` 承接特定前提）"
+      },
+      "markdown_content": "進入高中 11 年級（高二）後，英文段考與學測的**綜合測驗（克漏字）**不再只考單一文法點，而是把「詞彙搭配」、「複合關係詞／倒裝／分詞構句」與「跨句邏輯」融合在同一篇短文中；而**篇章結構（Discourse Structure）** 則測驗學生對段落連貫性（Coherence）與銜接詞（Cohesion）的敏銳度。\n\n### 一、克漏字（綜合測驗）四大核心題型與破解邏輯\n1. **句構與連接詞題（約佔 35%）**：\n   - 先數「主詞＋動詞」組數：兩組主謂之間若只有逗號，**必須**填入從屬連接詞、關係詞（含 `whoever / whatever`）或將其中一組化簡為**分詞構句**。\n   - 遇到逗號隔開、選項卻有 `However / Therefore / Moreover`（副詞）vs. `Although / Because`（連接詞）時，**先看標點與子句數量，直接刪掉詞性不合的選項**！\n2. **轉折與語意邏輯題（約佔 25%）**：\n   - 務必讀完**空格前後各一整句**，判斷兩句是「同向（遞進、因果、舉例）」還是「反向（讓步、轉折、對比）」。\n   - 常見轉折：`however`, `nevertheless`, `nonetheless`, `on the contrary`, `by contrast`。\n   - 常見因果：`therefore`, `consequently`, `as a result`, `accordingly`。\n3. **固定搭配與介系詞題（約佔 20%）**：\n   - 如 `result in`（導致）vs. `result from`（起因於）；`attribute A to B`（將 A 歸因於 B）；`be committed to + V-ing`（注意 `to` 為介系詞）。\n4. **單字語意辨析題（約佔 20%）**：\n   - 利用文章主題字群（Topic Vocabulary）與上下文正負評價（Positive / Negative tone）篩選答案。\n\n### 二、篇章結構（句子還原）實戰四步法\n1. **首句定調**：讀第一段首句與空格前後句，抓出該段核心主題（Topic Sentence）。\n2. **圈出選項關鍵線索**：先讀選項，圈出裡面的**代名詞（`it`, `this`, `they`, `such`）**、**時間副詞（`Later`, `Eventually`）**、**邏輯詞（`However`, `For instance`, `In addition`）**。\n3. **進行三明治對位**：\n   - 若選項開頭是 `For example, ...` → 空格前一句一定有**抽象原則或複數總稱**。\n   - 若選項出現 `These findings suggest...` → 空格前一句一定提到**研究數據或實驗發現**。\n   - 若選項出現 `Despite these benefits, ...` → 空格前一句一定在講**優點或好處**，而空格後一句開始轉向**缺點或挑戰**。\n4. **複查代名詞與主詞一致性**：把選好的句子放回原文默讀一遍，確認每個 `it / they / the + N` 都有明確的前文來源。",
+      "tables": [
+        {
+          "caption": "克漏字高頻邏輯連接詞與副詞功能速查表（含詞性提醒）",
+          "headers": [
+            "邏輯關係",
+            "連接詞（可連接兩子句，不需分號）",
+            "轉折／連接副詞（前後需句點或分號隔開）",
+            "介系詞片語（後接名詞／V-ing）"
+          ],
+          "rows": [
+            [
+              "對比與轉折",
+              "although, though, while, whereas",
+              "however, nevertheless, conversely, on the contrary",
+              "despite, in spite of, regardless of"
+            ],
+            [
+              "因果關係",
+              "because, since, as, so that",
+              "therefore, thus, consequently, hence",
+              "because of, due to, owing to, as a result of"
+            ],
+            [
+              "遞進與補充",
+              "not only... but also..., besides (that)",
+              "moreover, furthermore, in addition, additionally",
+              "in addition to, besides, apart from"
+            ],
+            [
+              "舉例與說明",
+              "such as（連接名詞列舉）",
+              "for example, for instance, namely, in other words",
+              "like, including"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-cloze-discourse-logic",
+          "kind": "mermaid",
+          "caption": "圖 2-1-2：克漏字與篇章結構「跨句線索鎖定」解題流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  P1[\"讀取空格前後完整兩句\"] --> P2{\"判斷考點類型\"}\n  P2 -->|\"句子結構／連接詞\"| G1[\"數動詞數量與標點，<br/>刪去詞性錯誤選項\"]\n  P2 -->|\"邏輯語意／轉折詞\"| G2[\"比對前後句正負態度：<br/>同向選因果遞進，反向選轉折\"]\n  P2 -->|\"篇章結構還原\"| G3[\"鎖定選項代名詞、<br/>定冠詞 the 與轉折詞回溯前文\"]\n  G1 --> V[\"代入原文默讀，<br/>驗證文法與語意連貫\"]\n  G2 --> V\n  G3 --> V"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看見前後句語意轉折，看到逗號後方就直接選 `Although` 或看見兩個完整子句間有逗號就直接選 `However`。",
+          "correction": "錯！**詞性決定標點**！`However` 是**副詞**，不能單獨用逗號連接兩個完整子句（必須寫 `... . However, ...` 或 `... ; however, ...`）；而 `Although` 是**從屬連接詞**，不可單獨當副詞用，後面不可馬上接逗號停頓（不可寫 `Although, he tried...`）。"
+        },
+        {
+          "myth": "做篇章結構題時，只讀選項大概的意思，覺得「這句話跟文章主題有關」就選進去，忽略代名詞指涉。",
+          "correction": "錯！學測篇章結構最常設計「主題相關但指涉斷裂」的誘答選項。若選項裡出現 `This problem` 或 `They`，但空格**前一句完全沒有提到任何問題或複數名詞**，該選項就絕對不能填在那個位置！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：克漏字綜合實戰（詞性＋轉折＋複合關係詞）",
+          "problem_md": "請閱讀以下短文並選出最適當的答案：\n> Urban rooftop gardens are becoming increasingly popular in densely populated cities. __(1)__ limited space on the ground, city planners have turned flat rooftops into productive green zones. __(2)__ lives near these elevated parks can enjoy fresher air and locally grown vegetables.\n\n(1) (A) Although  (B) Despite  (C) However  (D) Because of\n(2) (A) Anyone  (B) No matter who  (C) Whoever  (D) Whomever",
+          "hint_md": "(1) 觀察空格後方的 `limited space on the ground` 是名詞片語，不是完整子句；且語意上「空間有限」與「屋頂變成綠地」是讓步對比關係。\n(2) 觀察第二句的動詞是 `can enjoy`，空格必須擔任「整個主詞子句的複合連接詞」。",
+          "solution_md": "答案：**`(1) (B)`；`(2) (C)`**\n- 解析：\n  - **(1) `(B) Despite`**：空格後方僅有名詞片語 `limited space on the ground`（無動詞），須使用介系詞；且語意為「儘管地面空間有限，城市規劃者仍將屋頂轉為綠地」，屬讓步對比，故選 `(B) Despite`（`(A) Although` 後接完整子句；`(D) Because of` 語意因果不合）。\n  - **(2) `(C) Whoever`**：第二句需要「凡是住在這些空中公園附近的人」作為全句主詞（名詞子句），其中動詞為 `lives`，缺子句主詞。`(A) Anyone` 缺關係代名詞 `who`；`(B) No matter who` 不可引導名詞子句；`(D) Whomever` 為受格；故選主格 `(C) Whoever`。"
+        },
+        {
+          "example_id": "ex-05",
+          "title": "範例 5：篇章結構「代名詞與邏輯詞」三明治定錨練習",
+          "problem_md": "請為下列短文空格選出最適合的句子：\n> Microplastics have been detected in everything from deep-sea fish to bottled water. ____(1)____ Once inside the human bloodstream, these tiny particles may trigger chronic inflammation and disrupt hormone levels. Therefore, reducing single-use plastic is no longer merely an environmental slogan.\n\n選項：\n(A) In contrast, glass bottles are widely recycled around the world.\n(B) Recent studies even confirm that people unknowingly consume thousands of plastic fibers each week.\n(C) However, governments have already banned all plastic packaging.",
+          "hint_md": "特別留意空格**後一句**的開頭：`Once inside the human bloodstream, these tiny particles...`（一旦進入人體血液，這些微粒……），思考空格必須先交代「微粒如何進入人體」。",
+          "solution_md": "答案：**`(B)`**\n- 解析：前一句只提到微塑膠存在於深海魚與瓶裝水中；但空格後一句直接說「一旦進入人體血液中（`Once inside the human bloodstream`）」。唯有 `(B)` 提到「人類每週在不知不覺中吃進數千條塑膠纖維」，才能完美橋接「環境中的微塑膠」與「進入人體血液」之間的斷層。(A) 與後句無關；(C) 與最後一句「因此減少一次性塑膠不再只是口號」邏輯矛盾。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "______ wins the final match will represent our school in the national tournament next month.",
+      "options": [
+        "(A) Anyone",
+        "(B) No matter who",
+        "(C) Whoever",
+        "(D) Whomever"
+      ],
+      "answer": "(C)",
+      "explanation_md": "本句主要動詞為 `will represent`，前方需要一個名詞子句當主詞（表示「任何贏得決賽的人／隊伍」）。`(B) No matter who` 不能引導名詞子句；`(A) Anyone` 缺少關係代名詞 `who`；在子句 `______ wins the final match` 中缺主詞，故選主格 `(C) Whoever`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "______ busy Professor Lin is with her laboratory research, she always spares half an hour every Friday to mentor freshmen.",
+      "options": [
+        "(A) Whatever",
+        "(B) No matter what",
+        "(C) Whenever",
+        "(D) However"
+      ],
+      "answer": "(D)",
+      "explanation_md": "空格後方緊接形容詞 `busy`（形成 `However + adj. + S + V` 結構），表示「無論林教授有多忙碌」，故選 `(D) However`（等於 `No matter how`）。`Whatever` 與 `No matter what` 不可單獨修飾形容詞 `busy`；`Whenever` 後方應直接接主詞與動詞。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "Students may sign up for ______ of the three workshops best suits their career goals before Friday.",
+      "options": [
+        "(A) whichever",
+        "(B) whatever",
+        "(C) whoever",
+        "(D) no matter which"
+      ],
+      "answer": "(A)",
+      "explanation_md": "介系詞 `for` 後方需要一個名詞子句作受詞，因此先排除不能引導名詞子句的 `(D) no matter which`。又句中明確指出是在 `of the three workshops`（三場工作坊的限定範圍）中擇一，表「限定範圍內的任何一個」必須使用 `(A) whichever`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "克漏字邏輯判讀：*Many shoppers assume that eco-friendly products are always more expensive. ______, a recent consumer survey reveals that reusable items often save households hundreds of dollars each year.*",
+      "options": [
+        "(A) Therefore",
+        "(B) However",
+        "(C) Moreover",
+        "(D) Consequently"
+      ],
+      "answer": "(B)",
+      "explanation_md": "前句說明多數消費者「誤以為環保商品比較貴」，後句則提出調查數據顯示「重複使用物品每年能替家庭省下數百美元」。前後語意呈現明顯的**轉折對比**，且空格前後分別為句點與逗號，須填入轉折副詞 `(B) However`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-05",
+      "type": "short_answer",
+      "level": "intermediate",
+      "question_md": "句型改寫：請利用 `No matter...` 改寫下列句子，維持原意不變。\n原句：*Whatever difficulties you may encounter in a foreign country, remember to stay optimistic.*",
+      "answer": "No matter what difficulties you may encounter in a foreign country, remember to stay optimistic.",
+      "explanation_md": "原句中的 `Whatever difficulties you may encounter...` 為逗號前方的**讓步副詞子句**（主要子句 `remember to stay optimistic` 為完整祈使句），因此 `Whatever` 可直接替換為 `No matter what`，後接名詞 `difficulties` 與 `you may encounter...` 不變。",
+      "answer_type": "short_answer"
+    }
+  ],
+  "extensions": []
+}

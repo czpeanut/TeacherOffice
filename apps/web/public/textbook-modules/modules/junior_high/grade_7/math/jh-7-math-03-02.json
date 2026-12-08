@@ -1,0 +1,209 @@
+{
+  "id": "jh-7-math-03-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "3",
+    "unit_title": "第一冊 Ch3：代數式與一元一次方程式",
+    "section_code": "3-2",
+    "section_title": "一元一次方程式的列式與求解",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "一元一次方程式",
+      "等量公理",
+      "移項法則",
+      "去分母",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "jh-7-math-03-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：一元一次方程式與等量公理",
+      "highlight_box": {
+        "label": "核心定義",
+        "content_md": "1. **一元一次方程式**：只含有**一種未知數**，且未知數最高次數為 **$1$** 的**等式**（標準形式可化簡為 $ax = b$，$a \\neq 0$）。\n2. **方程式的解**：代入未知數後，能使等號左邊 $=$ 右邊的數。\n3. **等量公理**：等式兩邊同時加上、減去、乘以同一個數，或同時除以同一個**不為 $0$** 的數，等式仍然成立。"
+      },
+      "markdown_content": "一元一次方程式就像一個平衡的天平：左邊放著含未知數的式子，右邊放著另一個式子或數字。\n\n利用**等量公理**，我們可以逐步把未知數 $x$ 單獨留在等號的一邊，從而求出方程式的解。由等量公理還可推導出更快捷的**移項法則**：\n- 把等號某一邊的項「跨越等號移到另一邊」時，**「$+$」變「$-$」，「$-$」變「$+$」**；\n- 同理，係數由「$\\times$」移到另一邊變「$\\div$」（切記不是變正負號，而是倒數相乘！）。",
+      "tables": [
+        {
+          "caption": "等量公理與移項法則對照表",
+          "headers": [
+            "原理名稱",
+            "操作方式",
+            "範例（$3x - 5 = 10$）"
+          ],
+          "rows": [
+            [
+              "等量加法公理 / 移項",
+              "兩邊同加 $5$（或 $-5$ 移右變 $+5$）",
+              "$3x = 10 + 5 = 15$"
+            ],
+            [
+              "等量減法公理 / 移項",
+              "兩邊同減同數（或 $+a$ 移邊變 $-a$）",
+              "$5x + 2 = 12 \\implies 5x = 12 - 2$"
+            ],
+            [
+              "等量乘法公理",
+              "兩邊同乘非零數 $k$（去分母利器）",
+              "$\\frac{x}{4} = 3 \\implies x = 3 \\times 4 = 12$"
+            ],
+            [
+              "等量除法公理",
+              "兩邊同除以非零係數 $a$",
+              "$3x = 15 \\implies x = 15 \\div 3 = 5$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-balance-scale",
+          "kind": "svg",
+          "caption": "圖 3-2-1：以天平模型直觀理解等量公理求解 2x + 3 = 11",
+          "alt_text": "兩個平衡天平圖示，左圖顯示 2x+3 平衡於 11，右圖顯示兩邊同減 3 後 2x 平衡於 8",
+          "code": "<svg viewBox=\"0 0 540 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left Scale: 2x + 3 = 11 -->\n  <text x=\"130\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">步驟 1：天平平衡 2x + 3 = 11</text>\n  <!-- Fulcrum -->\n  <polygon points=\"130,132 115,156 145,156\" fill=\"#64748b\"/>\n  <line x1=\"45\" y1=\"130\" x2=\"215\" y2=\"130\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <!-- Left pan -->\n  <line x1=\"65\" y1=\"130\" x2=\"65\" y2=\"108\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <rect x=\"30\" y=\"74\" width=\"70\" height=\"34\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <text x=\"65\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">2x + 3</text>\n  <!-- Right pan -->\n  <line x1=\"195\" y1=\"130\" x2=\"195\" y2=\"108\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <rect x=\"160\" y=\"74\" width=\"70\" height=\"34\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.8\"/>\n  <text x=\"195\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b45309\">11</text>\n\n  <!-- Arrow between scales -->\n  <defs>\n    <marker id=\"arr-eq\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#059669\"/>\n    </marker>\n  </defs>\n  <line x1=\"242\" y1=\"100\" x2=\"298\" y2=\"100\" stroke=\"#059669\" stroke-width=\"2.2\" marker-end=\"url(#arr-eq)\"/>\n  <text x=\"270\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">兩邊同減 3</text>\n\n  <!-- Right Scale: 2x = 8 -->\n  <text x=\"410\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">步驟 2：2x = 8，再同除以 2</text>\n  <polygon points=\"410,132 395,156 425,156\" fill=\"#64748b\"/>\n  <line x1=\"325\" y1=\"130\" x2=\"495\" y2=\"130\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <line x1=\"345\" y1=\"130\" x2=\"345\" y2=\"108\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <rect x=\"310\" y=\"74\" width=\"70\" height=\"34\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <text x=\"345\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">2x</text>\n  <line x1=\"475\" y1=\"130\" x2=\"475\" y2=\"108\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <rect x=\"440\" y=\"74\" width=\"70\" height=\"34\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.8\"/>\n  <text x=\"475\" y=\"96\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#15803d\">8</text>\n\n  <text x=\"270\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">等量公理核心：等號兩邊同時「加、減、乘、除(非零)」相同的數，天平依然維持平衡！</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "解 $-3x = 12$ 時，把 $-3$ 移項到右邊寫成 $x = 12 + 3 = 15$。",
+          "correction": "錯！$-3$ 和 $x$ 之間是**乘法**關係（$(-3) \\times x = 12$），移過去是做**除法**而非加法！正確為 $x = \\frac{12}{-3} = -4$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：已知方程式的解反求係數",
+          "problem_md": "已知 $x = -2$ 是方程式 $3x + a = 2(x - 1)$ 的解，求 $a$ 的值。",
+          "hint_md": "方程式的解代入原方程式必使等號成立，直接把 $x = -2$ 代入變成關於 $a$ 的方程式！",
+          "solution_md": "將 $x = -2$ 代入原方程式：\n$$3(-2) + a = 2(-2 - 1)$$\n$$-6 + a = 2(-3) = -6$$\n$$a = -6 + 6 = 0$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：解含分數與小數的一元一次方程式",
+      "highlight_box": {
+        "label": "標準解題五步驟",
+        "content_md": "1. **去分母**：等號兩邊**每一項**同乘以各分母的最小公倍數。\n2. **去括號**：利用分配律展開（注意括號前負號要變號）。\n3. **移項**：將含 $x$ 的項移到左邊，常數項移到右邊。\n4. **合併同類項**：整理成 $ax = b$ 的形式。\n5. **係數化 $1$**：當 $a \\neq 0$ 時，兩邊同除以 $a$，得 $x = \\frac{b}{a}$（最後代回原式驗算）。"
+      },
+      "markdown_content": "當方程式同時出現小數與分數時，請注意兩種完全不同的處理手法：\n- **整條方程式同乘（等量乘法公理）**：等號左、右兩邊**每一項**都要乘以同一個數（用於去分母或去整行小數）。\n- **單一分式的分子分母擴分（分數基本性質）**：若只想把 $\\frac{0.2x - 0.1}{0.3}$ 變成整數，只將該分數的「分子與分母同乘 $10$」變成 $\\frac{2x - 1}{3}$，此時**等號另一邊的項不可跟著乘 $10$**！\n\n### 特殊解的判斷\n化簡成 $ax = b$ 後：\n- 若 $a \\neq 0$：**恰有一解** $x = \\frac{b}{a}$。\n- 若整理出 $0x = 0$（左右兩邊完全相等）：**無限多組解**。\n- 若整理出 $0x = b$（$b \\neq 0$，如 $0 = 5$）：**無解**。",
+      "tables": [
+        {
+          "caption": "解一元一次方程式化簡結果與解的個數判斷表",
+          "headers": [
+            "化簡後形式 $ax = b$",
+            "條件",
+            "解的個數",
+            "範例"
+          ],
+          "rows": [
+            [
+              "$ax = b$",
+              "$a \\neq 0$",
+              "恰有一解（$x = \\frac{b}{a}$）",
+              "$3x = 12 \\implies x = 4$"
+            ],
+            [
+              "$0x = 0$",
+              "$a = 0$ 且 $b = 0$",
+              "無限多組解（任意數皆可）",
+              "$2(x+1) = 2x + 2$"
+            ],
+            [
+              "$0x = b$",
+              "$a = 0$ 且 $b \\neq 0$",
+              "無解（矛盾）",
+              "$x + 3 = x + 5 \\implies 0 = 2$"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "解 $\\frac{x+1}{2} - 1 = \\frac{x-1}{3}$ 時，兩邊同乘 $6$ 卻寫成 $3(x+1) - 1 = 2(x-1)$。",
+          "correction": "錯！中間的常數項「$-1$」也是方程式的一項，必須**每一項都同乘 $6$**！正確應為 $3(x+1) - 6 = 2(x-1)$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：含分數與常數項的方程式求解",
+          "problem_md": "解方程式 $\\frac{2x - 1}{3} - 1 = \\frac{x + 3}{2}$。",
+          "hint_md": "兩邊每一項同乘 $[3, 2] = 6$，別忘了中間的 $1$ 也要乘 $6$！",
+          "solution_md": "1. 等號兩邊同乘 $6$ 去分母：\n$$2(2x - 1) - 6 = 3(x + 3)$$\n2. 去括號：\n$$4x - 2 - 6 = 3x + 9 \\implies 4x - 8 = 3x + 9$$\n3. 移項並合併同類項：\n$$4x - 3x = 9 + 8 \\implies x = 17$$\n（驗算：左邊 $\\frac{33}{3} - 1 = 10$，右邊 $\\frac{20}{2} = 10$，符合！）"
+        },
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：含小數分式的方程式求解",
+          "problem_md": "解方程式 $\\frac{0.3x - 0.2}{0.5} + 2 = \\frac{x + 4}{5}$。",
+          "solution_md": "1. 先將左側第一項的分子、分母同乘 $10$ 化整（$2$ 與右側不動）：\n$$\\frac{3x - 2}{5} + 2 = \\frac{x + 4}{5}$$\n2. 等號兩邊每一項同乘 $5$ 去分母：\n$$(3x - 2) + 10 = x + 4$$\n3. 整理並求解：\n$$3x + 8 = x + 4 \\implies 2x = -4 \\implies x = -2$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "解一元一次方程式 $5x - 7 = 2x + 8$，得 $x$ 的值為何？",
+      "options": [
+        "(A) $3$",
+        "(B) $-5$",
+        "(C) $\\frac{1}{3}$",
+        "(D) $5$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "移項得 $5x - 2x = 8 + 7 \\implies 3x = 15 \\implies x = 5$。選 (D)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "解方程式 $3(x - 4) = -2(x + 1)$，則 $x = $ ____。",
+      "answer": "2",
+      "explanation_md": "展開得 $3x - 12 = -2x - 2 \\implies 5x = 10 \\implies x = 2$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "若 $x = 3$ 是方程式 $ax - 5 = 2x + 1$ 的解，則 $a$ 的值為何？",
+      "options": [
+        "(A) $4$",
+        "(B) $3$",
+        "(C) $2$",
+        "(D) $5$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "將 $x = 3$ 代入得 $3a - 5 = 2(3) + 1 = 7 \\implies 3a = 12 \\implies a = 4$。選 (A)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "解一元一次方程式 $\\frac{x + 2}{4} - \\frac{2x - 1}{6} = 1$。",
+      "answer": "x = -4",
+      "explanation_md": "兩邊同乘 $12$ 得 $3(x + 2) - 2(2x - 1) = 12 \\implies 3x + 6 - 4x + 2 = 12 \\implies -x + 8 = 12 \\implies -x = 4 \\implies x = -4$。",
+      "answer_type": "calculation",
+      "answer_display": "$x = -4$"
+    }
+  ],
+  "extensions": []
+}

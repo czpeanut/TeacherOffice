@@ -1,0 +1,348 @@
+{
+  "id": "sh-11-phy-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "選修上",
+    "subject": "physics",
+    "subject_name": "物理",
+    "unit_code": "1",
+    "unit_title": "選修物理 I（力學一）",
+    "section_code": "1-1",
+    "section_title": "直線運動、平面運動（拋射）與等速率圓周運動",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "直線運動",
+      "運動函數圖形",
+      "等加速度運動",
+      "相對運動",
+      "斜向拋射",
+      "等速率圓周運動",
+      "向心加速度",
+      "108課綱"
+    ],
+    "estimated_minutes": 60
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：運動學基本物理量、運動圖形與等加速度直線運動",
+      "highlight_box": {
+        "label": "核心公式與圖形口訣",
+        "content_md": "- **位移與平均物理量**：位移 $\\Delta \\vec{x} = \\vec{x}_2 - \\vec{x}_1$（具方向性），路徑長 $S$ 為實際軌跡總長（恆非負）。平均速度 $\\vec{v}_{\\text{avg}} = \\frac{\\Delta \\vec{x}}{\\Delta t}$，平均加速度 $\\vec{a}_{\\text{avg}} = \\frac{\\Delta \\vec{v}}{\\Delta t}$。\n- **等加速度直線運動四大公式**（僅適用於加速度 $a$ 為定值）：\n  1. $v = v_0 + at$（缺 $\\Delta x$）\n  2. $\\Delta x = v_0 t + \\frac{1}{2}at^2$（缺 $v$）\n  3. $v^2 = v_0^2 + 2a\\Delta x$（缺 $t$）\n  4. $\\Delta x = \\frac{v_0 + v}{2}t$（缺 $a$）\n- **圖形轉換口訣**：「**斜率往下求、面積往上推**」——$x$-$t$ 圖切線斜率為 $v$、$v$-$t$ 圖切線斜率為 $a$；$a$-$t$ 圖下面積為 $\\Delta v$、$v$-$t$ 圖下面積為 $\\Delta x$。"
+      },
+      "markdown_content": "在選修物理的運動學中，我們必須精確區分純量與向量，並熟練運用**運動函數圖形**與**相對運動**來簡化問題。\n\n### 1. 位移與路徑長、速度與速率\n- **位移 $\\Delta \\vec{x}$**：從初位置指向末位置的有向線段，只與起點和終點有關，與過程無關。\n- **瞬時速度 $\\vec{v}$**：當時間間隔 $\\Delta t \\to 0$ 時平均速度的極限值，方向必沿軌跡切線方向，其量值即為**瞬時速率**。\n- **相對運動**：若以觀察者 $B$ 為參考座標系，物體 $A$ 相對於 $B$ 的位置、速度與加速度分別滿足向量相減：\n  $$\\vec{x}_{AB} = \\vec{x}_A - \\vec{x}_B,\\qquad \\vec{v}_{AB} = \\vec{v}_A - \\vec{v}_B,\\qquad \\vec{a}_{AB} = \\vec{a}_A - \\vec{a}_B$$\n  在自由落體或同受重力加速度的兩拋體間，因 $\\vec{a}_A = \\vec{a}_B = \\vec{g}$，故相對加速度 $\\vec{a}_{AB} = \\vec{0}$，兩物體在彼此眼中作**等速度直線運動**，極大簡化相遇問題！\n\n### 2. 等加速度運動的重要推論\n- **時間中點瞬時速度**：在等加速度運動中，某段時間的**平均速度**等於該段**時間中點**的瞬時速度，即 $\\bar{v} = \\frac{v_0 + v}{2} = v(t/2)$。\n- **等時間間隔位移差**：連續相同時間間隔 $T$ 內的位移差為定值：$\\Delta x_2 - \\Delta x_1 = aT^2$。\n- **自由落體與鉛直上拋對稱性**：在無空氣阻力下，鉛直上拋達最高點時 $v = 0$，但加速度仍為 $g$ 向下；上升與下降經過同一高度處時，速率相等、方向相反，且上升總時間等於下降總時間 $t_{\\text{上}} = t_{\\text{下}} = \\frac{v_0}{g}$。",
+      "tables": [
+        {
+          "caption": "直線運動函數圖形（x-t、v-t、a-t）物理意義對照表",
+          "headers": [
+            "圖形種類",
+            "縱軸截距",
+            "割線斜率意義",
+            "切線斜率意義",
+            "圖線與橫軸所圍有向面積"
+          ],
+          "rows": [
+            [
+              "$x$-$t$ 圖",
+              "初位置 $x_0$",
+              "平均速度 $\\bar{v}$",
+              "瞬時速度 $v$",
+              "無物理意義"
+            ],
+            [
+              "$v$-$t$ 圖",
+              "初速度 $v_0$",
+              "平均加速度 $\\bar{a}$",
+              "瞬時加速度 $a$",
+              "位移 $\\Delta x$（取絕對值總和為路徑長 $S$）"
+            ],
+            [
+              "$a$-$t$ 圖",
+              "初加速度 $a_0$",
+              "加加速度（急動度）平均變化率",
+              "瞬時急動度",
+              "速度變化量 $\\Delta v = v_2 - v_1$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-1-1-graphs",
+          "kind": "svg",
+          "caption": "圖 1-1-1：等加速度折返運動（v₀ > 0, a < 0）的 x-t、v-t、a-t 圖形對齊關係，t₀ 為折返時刻",
+          "alt_text": "並排展示等加速度折返運動的位置對時間拋物線、速度對時間斜直線與加速度對時間負值水平線，並以虛線對齊折返時刻 t₀",
+          "code": "<svg viewBox=\"0 0 540 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Panel 1: x-t -->\n  <line x1=\"35\" y1=\"180\" x2=\"165\" y2=\"180\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <line x1=\"35\" y1=\"180\" x2=\"35\" y2=\"32\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <polygon points=\"165,176 173,180 165,184\" fill=\"#1f2937\"/>\n  <polygon points=\"31,32 35,24 39,32\" fill=\"#1f2937\"/>\n  <polyline points=\"35,180 46,140.4 57,109.6 68,87.6 79,74.4 90,70 101,74.4 112,87.6 123,109.6 134,140.4 145,180\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <line x1=\"90\" y1=\"70\" x2=\"90\" y2=\"180\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"90\" cy=\"70\" r=\"3.5\" fill=\"#dc2626\"/>\n  <text x=\"42\" y=\"28\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text>\n  <text x=\"176\" y=\"184\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">t</text>\n  <text x=\"90\" y=\"197\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">t₀</text>\n  <text x=\"90\" y=\"54\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">折返點 (v=0)</text>\n  <text x=\"98\" y=\"214\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">x-t 圖（斜率=v）</text>\n  <!-- Panel 2: v-t -->\n  <line x1=\"210\" y1=\"110\" x2=\"345\" y2=\"110\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <line x1=\"210\" y1=\"185\" x2=\"210\" y2=\"32\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <polygon points=\"345,106 353,110 345,114\" fill=\"#1f2937\"/>\n  <polygon points=\"206,32 210,24 214,32\" fill=\"#1f2937\"/>\n  <polygon points=\"210,110 210,50 265,110\" fill=\"#dbeafe\"/>\n  <polygon points=\"265,110 320,170 320,110\" fill=\"#fee2e2\"/>\n  <line x1=\"210\" y1=\"50\" x2=\"320\" y2=\"170\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n  <circle cx=\"265\" cy=\"110\" r=\"3.5\" fill=\"#dc2626\"/>\n  <text x=\"217\" y=\"28\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">v</text>\n  <text x=\"356\" y=\"114\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">t</text>\n  <text x=\"196\" y=\"54\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">v₀</text>\n  <text x=\"265\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">t₀</text>\n  <text x=\"232\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e40af\">+Δx</text>\n  <text x=\"298\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">-Δx</text>\n  <text x=\"278\" y=\"214\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">v-t 圖（斜率=a）</text>\n  <!-- Panel 3: a-t -->\n  <line x1=\"385\" y1=\"70\" x2=\"515\" y2=\"70\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <line x1=\"385\" y1=\"185\" x2=\"385\" y2=\"32\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <polygon points=\"515,66 523,70 515,74\" fill=\"#1f2937\"/>\n  <polygon points=\"381,32 385,24 389,32\" fill=\"#1f2937\"/>\n  <rect x=\"385\" y=\"70\" width=\"110\" height=\"60\" fill=\"#fef3c7\"/>\n  <line x1=\"385\" y1=\"130\" x2=\"495\" y2=\"130\" stroke=\"#d97706\" stroke-width=\"2.6\"/>\n  <text x=\"392\" y=\"28\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">a</text>\n  <text x=\"526\" y=\"74\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">t</text>\n  <text x=\"440\" y=\"104\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">面積 = Δv</text>\n  <text x=\"440\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">a = 定值 &lt; 0</text>\n  <text x=\"452\" y=\"214\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">a-t 圖（面積=Δv）</text>\n</svg>"
+        },
+        {
+          "visual_id": "vis-1-1-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-1-2：運動學圖形斜率與面積之雙向推算關係",
+          "alt_text": "由 x-t 圖切線斜率得 v-t 圖再得 a-t 圖；反向由面積求變化量",
+          "code": "flowchart TD\n  X[x-t 位置圖] -->|切線斜率| V[v-t 速度圖]\n  V -->|切線斜率| A[a-t 加速度圖]\n  A -->|圖下面積 Δv| V\n  V -->|圖下面積 Δx| X"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「加速度 $a < 0$ 就代表物體一定在做『減速運動』。」",
+          "correction": "錯！正負號僅代表**方向**。物體究竟是加速還是減速，取決於**速度與加速度是否同向**：當 $v > 0$ 且 $a < 0$（異號）才是減速；若 $v < 0$ 且 $a < 0$（同號），物體其實正在沿負方向**愈來愈快**！"
+        },
+        {
+          "myth": "「平均速率一定等於初速率與末速率的算術平均 $\\frac{v_1 + v_2}{2}$，或等於平均速度的量值。」",
+          "correction": "錯！$\\frac{v_1+v_2}{2}$ **僅適用於等加速度且無折返**的情況；此外，一旦過程中有折返，路徑長大於位移量值（$S > |\\Delta x|$），因此平均速率會嚴格大於平均速度量值。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-1-1-01",
+          "title": "範例 1：折返直線運動的位移與路徑長",
+          "problem_md": "一車沿直線道路行駛，取向東為正方向，其初速度為 $v_0 = +12\\text{ m/s}$，並以等加速度 $a = -3\\text{ m/s}^2$ 運動。求在 $t = 0$ 至 $t = 6\\text{ s}$ 期間，車子的「位移」與「總路徑長」。",
+          "hint_md": "先找出速度為零的折返時刻 $t_0$，確認該時刻是否落在 $[0, 6]$ 區間內，再分別計算向東與向西兩段的距離。",
+          "solution_md": "1. **判斷折返時刻**：令 $v = v_0 + at = 12 - 3t = 0$，得折返時刻 $t_0 = 4\\text{ s}$（落在 $0$ 到 $6\\text{ s}$ 之間）。\n2. **求總位移**：直接套用等加速度位移公式：\n   $$\\Delta x = v_0 t + \\frac{1}{2}at^2 = 12(6) + \\frac{1}{2}(-3)(6^2) = 72 - 54 = +18\\text{ m（向東）}$$\n3. **求總路徑長**：分段計算向東位移 $\\Delta x_1$（$0\\sim 4\\text{ s}$）與向西位移 $\\Delta x_2$（$4\\sim 6\\text{ s}$）：\n   - $\\Delta x_1 = \\frac{12 + 0}{2} \\times 4 = +24\\text{ m}$\n   - $t=4\\text{ s}$ 時速度為 $0$，至 $t=6\\text{ s}$ 時 $v(6) = 12 - 3(6) = -6\\text{ m/s}$，故 $\\Delta x_2 = \\frac{0 + (-6)}{2} \\times 2 = -6\\text{ m}$\n   - 總路徑長 $S = |\\Delta x_1| + |\\Delta x_2| = 24 + 6 = 30\\text{ m}$。"
+        },
+        {
+          "example_id": "ex-1-1-02",
+          "title": "範例 2：利用相對運動解空中相遇問題",
+          "problem_md": "從高 $H = 45\\text{ m}$ 的塔頂自由釋放一石塊 $A$，同時在塔底地面以初速率 $v_0 = 15\\text{ m/s}$ 鉛直上拋另一石塊 $B$（取 $g = 10\\text{ m/s}^2$，忽略空氣阻力）。求兩石塊經過幾秒在空中相遇？相遇時距離地面多高？",
+          "hint_md": "兩石塊皆僅受重力作用，相對加速度為零，可用相對速度計算相遇時間。",
+          "solution_md": "1. **相對運動求相遇時間**：取向上為正，兩者加速度皆為 $a_A = a_B = -g$，故相對加速度 $a_{BA} = 0$。初相對速度 $v_{BA} = v_{B0} - v_{A0} = 15 - 0 = 15\\text{ m/s}$。\n   初始相對距離為 $45\\text{ m}$，故相遇時間：\n   $$t = \\frac{H}{v_{BA}} = \\frac{45}{15} = 3\\text{ s}$$\n2. **求相遇高度**：將 $t = 3\\text{ s}$ 代入石塊 $B$ 的高度公式：\n   $$y_B = v_0 t - \\frac{1}{2}gt^2 = 15(3) - \\frac{1}{2}(10)(3^2) = 45 - 45 = 0\\text{ m}$$\n   （意即兩石塊恰好在落地瞬間於地面相遇！）"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：平面運動的獨立性與拋射運動（水平拋射與斜向拋射）",
+      "highlight_box": {
+        "label": "核心公式：拋射運動",
+        "content_md": "- **運動獨立性**：水平方向等速度（$a_x = 0$）與鉛直方向等加速度（$a_y = -g$）互不干擾。\n- **水平拋射**（初速 $v_0$ 水平）：$x = v_0 t$，$y = -\\frac{1}{2}gt^2$（向下距離 $h = \\frac{1}{2}gt^2$）；速度偏角 $\\tan\\phi = \\frac{gt}{v_0}$ 與位置偏角 $\\tan\\alpha = \\frac{h}{x} = \\frac{gt}{2v_0}$ 滿足 $\\tan\\phi = 2\\tan\\alpha$。\n- **斜向拋射**（初速 $v_0$、仰角 $\\theta$，回到同高度平面）：\n  - 飛行時間 $T = \\frac{2v_0\\sin\\theta}{g}$\n  - 最大高度 $H = \\frac{v_0^2\\sin^2\\theta}{2g}$\n  - 水平射程 $R = \\frac{v_0^2\\sin 2\\theta}{g}$（當 $\\theta = 45^\\circ$ 時有最大射程 $R_{\\max} = \\frac{v_0^2}{g}$）\n  - 軌跡方程式：$y = x\\tan\\theta - \\frac{g}{2v_0^2\\cos^2\\theta}x^2$"
+      },
+      "markdown_content": "在平面（二維）運動中，牛頓運動定律告訴我們各垂直座標軸的運動各自獨立。將位置、速度與加速度投影至互相垂直的 $x$ 軸與 $y$ 軸，即可把複雜的曲線運動拆解為兩條獨立的一維運動。\n\n### 1. 水平拋射的重要幾何性質\n從高處水平拋出物體，落地時間僅由高度 $h$ 決定（$t = \\sqrt{\\frac{2h}{g}}$），與初速 $v_0$ 無關。另外，任意時刻速度向量反向延長線必交於水平初位置中點 $(x/2, 0)$，即速度傾角正切值為位置傾角正切值的兩倍（$\\tan\\phi = 2\\tan\\alpha$）。\n\n### 2. 斜向拋射的對稱性與互餘角性質\n- **對稱性**：在同水平面間運動時，最高點處 $v_y = 0$，但水平速度仍維持 $v_x = v_0\\cos\\theta$；上下對稱高度處的速率相等、與水平夾角對稱。\n- **互餘角等射程**：固定初速率 $v_0$ 時，仰角 $\\theta$ 與 $90^\\circ - \\theta$ 的 $\\sin 2\\theta$ 值相等，故水平射程 $R$ 相同，但飛行時間與最大高度不同（高拋角飛行時間較長）。\n- **斜面上的拋射技巧**：若物體從傾角為 $\\beta$ 的斜面拋出並落回斜面上，有時可將座標軸旋轉為**沿斜面（`//` 斜面）**與**垂直斜面（$\\perp$ 斜面）**兩軸。此時重力加速度需分解為 $a_{//} = \\pm g\\sin\\beta$ 與 $a_\\perp = -g\\cos\\beta$，當垂直斜面位移 $\\Delta y' = 0$ 時即為落回斜面時刻！",
+      "tables": [
+        {
+          "caption": "水平拋射與斜向拋射物理特徵比較表（均忽略空氣阻力）",
+          "headers": [
+            "比較項目",
+            "水平拋射（$\\theta = 0^\\circ$）",
+            "斜向拋射（$0^\\circ < \\theta < 90^\\circ$，同高度起落）"
+          ],
+          "rows": [
+            [
+              "水平方向運動",
+              "等速 $v_x = v_0$，$x = v_0 t$",
+              "等速 $v_x = v_0\\cos\\theta$，$x = (v_0\\cos\\theta)t$"
+            ],
+            [
+              "鉛直方向運動",
+              "初速為 $0$ 之自由落體，$h = \\frac{1}{2}gt^2$",
+              "初速 $v_0\\sin\\theta$ 之鉛直上拋，$y = (v_0\\sin\\theta)t - \\frac{1}{2}gt^2$"
+            ],
+            [
+              "飛行時間",
+              "$t = \\sqrt{\\frac{2h}{g}}$（僅與高度有關）",
+              "$T = \\frac{2v_0\\sin\\theta}{g}$（與初速鉛直分量成正比）"
+            ],
+            [
+              "最小速率位置",
+              "拋出點（$v_{\\min} = v_0$）",
+              "最高點（$v_{\\min} = v_0\\cos\\theta$）"
+            ],
+            [
+              "加速度",
+              "恆為 $g$ 向下（定值）",
+              "恆為 $g$ 向下（定值）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-1-1-projectile",
+          "kind": "svg",
+          "caption": "圖 1-1-3：斜向拋射軌跡拋物線——展示初速分量、最高點速度、重力加速度 g、最大高度 H 與水平射程 R",
+          "alt_text": "斜向拋射的對稱拋物線軌跡圖，標出初速分量 v0x 與 v0y、最高點水平速度、任意點切線速度與恆向下的 g",
+          "code": "<svg viewBox=\"0 0 480 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Axes -->\n  <line x1=\"40\" y1=\"200\" x2=\"445\" y2=\"200\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <line x1=\"40\" y1=\"200\" x2=\"40\" y2=\"25\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <polygon points=\"445,196 454,200 445,204\" fill=\"#1f2937\"/>\n  <polygon points=\"36,25 40,16 44,25\" fill=\"#1f2937\"/>\n  <!-- Parabola -->\n  <polyline points=\"40,200 76,151.4 112,113.6 148,86.6 184,70.4 220,65 256,70.4 292,86.6 328,113.6 364,151.4 400,200\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <!-- Initial velocity and components -->\n  <line x1=\"40\" y1=\"200\" x2=\"100\" y2=\"110\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n  <polygon points=\"95,112 103,105 101,116\" fill=\"#dc2626\"/>\n  <line x1=\"40\" y1=\"200\" x2=\"100\" y2=\"200\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-dasharray=\"4,2\"/>\n  <line x1=\"40\" y1=\"200\" x2=\"40\" y2=\"110\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-dasharray=\"4,2\"/>\n  <path d=\"M 65 200 A 25 25 0 0 0 54 179\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <!-- Top point -->\n  <line x1=\"220\" y1=\"65\" x2=\"220\" y2=\"200\" stroke=\"#9ca3af\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"220\" y1=\"65\" x2=\"282\" y2=\"65\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <polygon points=\"280,61 289,65 280,69\" fill=\"#dc2626\"/>\n  <line x1=\"220\" y1=\"65\" x2=\"220\" y2=\"102\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <polygon points=\"216,100 220,108 224,100\" fill=\"#d97706\"/>\n  <circle cx=\"220\" cy=\"65\" r=\"4\" fill=\"#1d4ed8\"/>\n  <!-- Descending point -->\n  <line x1=\"328\" y1=\"113.6\" x2=\"368\" y2=\"149.6\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <polygon points=\"363,150 373,154 368,144\" fill=\"#dc2626\"/>\n  <line x1=\"328\" y1=\"113.6\" x2=\"328\" y2=\"148\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <polygon points=\"324,146 328,154 332,146\" fill=\"#d97706\"/>\n  <circle cx=\"328\" cy=\"113.6\" r=\"4\" fill=\"#1d4ed8\"/>\n  <!-- Range dimension -->\n  <line x1=\"40\" y1=\"222\" x2=\"400\" y2=\"222\" stroke=\"#374151\" stroke-width=\"1.4\"/>\n  <polygon points=\"46,218 38,222 46,226\" fill=\"#374151\"/>\n  <polygon points=\"394,218 402,222 394,226\" fill=\"#374151\"/>\n  <!-- Labels -->\n  <text x=\"460\" y=\"204\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text>\n  <text x=\"48\" y=\"24\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">y</text>\n  <text x=\"108\" y=\"104\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">v₀</text>\n  <text x=\"72\" y=\"188\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">θ</text>\n  <text x=\"15\" y=\"135\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">v₀sinθ</text>\n  <text x=\"75\" y=\"214\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">v₀cosθ</text>\n  <text x=\"255\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">v = v₀cosθ</text>\n  <text x=\"231\" y=\"96\" font-size=\"12\" font-weight=\"bold\" fill=\"#d97706\">g</text>\n  <text x=\"208\" y=\"142\" font-size=\"12\" font-weight=\"bold\" fill=\"#4b5563\">H</text>\n  <text x=\"376\" y=\"158\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">v</text>\n  <text x=\"339\" y=\"145\" font-size=\"12\" font-weight=\"bold\" fill=\"#d97706\">g</text>\n  <text x=\"220\" y=\"239\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">R（水平射程）</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「斜向拋射到最高點時，速度和加速度都等於零。」",
+          "correction": "錯！最高點時僅有**鉛直分速度** $v_y = 0$，水平分速度依然為 $v_x = v_0\\cos\\theta \\ne 0$；且物體全程受重力，加速度恆為 $g$ 向下，最高點加速度並不是零！"
+        },
+        {
+          "myth": "「只要知道水平射程變大，飛行時間就一定比較長。」",
+          "correction": "錯！飛行時間僅由鉛直初速度 $v_0\\sin\\theta$ 決定，而水平射程還受到水平分速度影響。例如低仰角高速平射可能比高仰角慢速高拋擁有更遠的射程，但飛行時間反而較短。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-1-1-03",
+          "title": "範例 3：水平拋射落於斜面上",
+          "problem_md": "在傾角為 $\\theta = 37^\\circ$ 的長斜面頂端，以水平初速率 $v_0 = 20\\text{ m/s}$ 拋出一顆小球（已知 $\\sin 37^\\circ = 0.6,\\ \\cos 37^\\circ = 0.8,\\ g = 10\\text{ m/s}^2$）。求：\n(1) 小球經幾秒後落於斜面上？\n(2) 落於斜面上時，小球的速度量值為何？",
+          "hint_md": "小球落回斜面時，其水平位移 $x$ 與鉛直下落距離 $h$ 滿足幾何關係 $\\frac{h}{x} = \\tan 37^\\circ$。",
+          "solution_md": "1. **利用位移幾何關係求時間 $t$**：\n   水平位移 $x = v_0 t = 20t$，鉛直下落高度 $h = \\frac{1}{2}gt^2 = 5t^2$。\n   因落點在傾角 $37^\\circ$ 斜面上，故：\n   $$\\tan 37^\\circ = \\frac{h}{x} = \\frac{5t^2}{20t} = \\frac{t}{4}$$\n   由 $\\tan 37^\\circ = \\frac{3}{4}$，解得 $t = 3\\text{ s}$。\n2. **求落地瞬時速率**：\n   $t = 3\\text{ s}$ 時，水平分速度 $v_x = 20\\text{ m/s}$，鉛直分速度量值 $v_y = gt = 10 \\times 3 = 30\\text{ m/s}$。\n   故合速度量值為：\n   $$v = \\sqrt{v_x^2 + v_y^2} = \\sqrt{20^2 + 30^2} = 10\\sqrt{13}\\text{ m/s}$$"
+        },
+        {
+          "example_id": "ex-1-1-04",
+          "title": "範例 4：斜向拋射的高與射程比值",
+          "problem_md": "一砲彈從水平地面以仰角 $\\theta$ 斜向發射，若測得其最大高度 $H$ 恰好等於水平射程 $R$ 的 $\\frac{1}{4}$ 倍（即 $H = \\frac{1}{4}R$），則發射仰角 $\\theta$ 為何？",
+          "hint_md": "列出斜拋的最大高度 $H$ 與水平射程 $R$ 公式，將兩式相除消去 $v_0$ 與 $g$。",
+          "solution_md": "由斜拋公式 $H = \\frac{v_0^2\\sin^2\\theta}{2g}$ 與 $R = \\frac{v_0^2\\sin 2\\theta}{g} = \\frac{2v_0^2\\sin\\theta\\cos\\theta}{g}$，兩式相除：\n$$\\frac{H}{R} = \\frac{\\frac{\\sin^2\\theta}{2}}{2\\sin\\theta\\cos\\theta} = \\frac{1}{4}\\tan\\theta$$\n題意給定 $\\frac{H}{R} = \\frac{1}{4}$，故 $\\tan\\theta = 1 \\implies \\theta = 45^\\circ$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：等速率圓周運動與向心加速度",
+      "highlight_box": {
+        "label": "核心公式：圓周運動",
+        "content_md": "質點沿半徑為 $r$ 的圓周作等速率運動（週期 $T$、頻率 $f = 1/T$）：\n- **角速度**：$\\omega = \\frac{\\Delta\\theta}{\\Delta t} = \\frac{2\\pi}{T} = 2\\pi f$（單位：$\\text{rad/s}$）\n- **切線速率**：$v = r\\omega = \\frac{2\\pi r}{T}$\n- **向心加速度**（方向恆指向圓心，與瞬時速度垂直）：\n  $$a_c = \\frac{v^2}{r} = \\omega^2 r = v\\omega = \\frac{4\\pi^2 r}{T^2}$$"
+      },
+      "markdown_content": "等速率圓周運動雖然速率 $v$ 的大小維持不變，但由於速度是**向量**，每一瞬間的方向都在沿圓周切線改變，因此質點必然具有加速度！\n\n### 1. 向心加速度的幾何推導\n在極短時間 $\\Delta t$ 內，質點轉過微小圓心角 $\\Delta\\theta$，其速度向量從 $\\vec{v}_1$ 轉為 $\\vec{v}_2$（量值皆為 $v$）。將 $\\vec{v}_1$ 與 $\\vec{v}_2$ 移至同一起點構成等腰三角形，則速度變化量 $\\Delta\\vec{v} = \\vec{v}_2 - \\vec{v}_1$ 的量值在 $\\Delta\\theta \\to 0$ 時趨近弧長：$|\\Delta\\vec{v}| \\approx v\\Delta\\theta$，且方向垂直於速度方向而**指向圓心**。\n因此瞬時向心加速度量值為：\n$$a_c = \\lim_{\\Delta t \\to 0}\\frac{|\\Delta\\vec{v}|}{\\Delta t} = \\lim_{\\Delta t \\to 0} v\\frac{\\Delta\\theta}{\\Delta t} = v\\omega = \\frac{v^2}{r} = \\omega^2 r$$\n\n### 2. 切線加速度與法線（向心）加速度\n對於一般的變速率曲線運動，我們常將總加速度 $\\vec{a}$ 分解為兩個垂直分量：\n- **切線加速度 $a_t$**：平行（`//`）於瞬時速度方向，負責改變**速率大小**（$a_t = \\frac{dv}{dt}$）。\n- **法線（向心）加速度 $a_n$**：垂直於瞬時速度方向並指向曲率中心，負責改變**運動方向**（$a_n = \\frac{v^2}{r}$）。\n- 總加速度量值為 $a = \\sqrt{a_t^2 + a_n^2}$。而在「等速率」圓周運動中，$a_t = 0$，總加速度即等於向心加速度 $a_c$。",
+      "tables": [
+        {
+          "caption": "三種基本運動型態（等速直線、等加速度直線、等速率圓周）比較表",
+          "headers": [
+            "比較項目",
+            "等速度直線運動",
+            "等加速度直線運動",
+            "等速率圓周運動"
+          ],
+          "rows": [
+            [
+              "速率變化",
+              "不變",
+              "隨時間線性改變",
+              "不變"
+            ],
+            [
+              "速度方向",
+              "不變",
+              "不變（或僅反向折返）",
+              "隨時間連續改變（沿切線）"
+            ],
+            [
+              "加速度大小",
+              "$0$",
+              "定值（$\\ne 0$）",
+              "定值 $a_c = \\frac{v^2}{r}$"
+            ],
+            [
+              "加速度方向",
+              "無",
+              "恆定（`//` 運動直線）",
+              "隨時間連續改變（恆指向圓心）"
+            ],
+            [
+              "運動性質歸類",
+              "無加速度運動",
+              "等加速度運動",
+              "變加速度運動（週期性）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-1-1-circular",
+          "kind": "svg",
+          "caption": "圖 1-1-4：等速率圓周運動軌跡上的速度向量、向心加速度（左）與向量三角形 Δv 推導（右）",
+          "alt_text": "左側為圓周上兩點 P1、P2 與切線速度 v1、v2 及指向圓心的向心加速度 ac；右側為速度向量差 Δv = v2 - v1 的幾何三角形",
+          "code": "<svg viewBox=\"0 0 480 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left Panel: Circular trajectory -->\n  <circle cx=\"120\" cy=\"120\" r=\"72\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <circle cx=\"120\" cy=\"120\" r=\"3.5\" fill=\"#1f2937\"/>\n  <!-- Radii to P1 (192,120) and P2 (156,57.6) -->\n  <line x1=\"120\" y1=\"120\" x2=\"192\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"120\" y1=\"120\" x2=\"156\" y2=\"57.6\" stroke=\"#9ca3af\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <path d=\"M 145 120 A 25 25 0 0 0 132.5 98.4\" fill=\"none\" stroke=\"#4b5563\" stroke-width=\"1.4\"/>\n  <!-- v1 at P1 pointing up -->\n  <line x1=\"192\" y1=\"120\" x2=\"192\" y2=\"62\" stroke=\"#dc2626\" stroke-width=\"2.3\"/>\n  <polygon points=\"188,64 192,54 196,64\" fill=\"#dc2626\"/>\n  <!-- v2 at P2 pointing (-0.866,-0.5)*58 -->\n  <line x1=\"156\" y1=\"57.6\" x2=\"105.8\" y2=\"28.6\" stroke=\"#dc2626\" stroke-width=\"2.3\"/>\n  <polygon points=\"109,25 99,25 105,33\" fill=\"#dc2626\"/>\n  <!-- ac at P1 pointing left -->\n  <line x1=\"192\" y1=\"120\" x2=\"148\" y2=\"120\" stroke=\"#16a34a\" stroke-width=\"2.3\"/>\n  <polygon points=\"150,116 141,120 150,124\" fill=\"#16a34a\"/>\n  <circle cx=\"192\" cy=\"120\" r=\"4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"156\" cy=\"57.6\" r=\"4\" fill=\"#1d4ed8\"/>\n  <text x=\"108\" y=\"132\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">O</text>\n  <text x=\"144\" y=\"107\" font-size=\"11\" font-weight=\"bold\" fill=\"#4b5563\">Δθ</text>\n  <text x=\"202\" y=\"124\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">P₁</text>\n  <text x=\"162\" y=\"52\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">P₂</text>\n  <text x=\"202\" y=\"72\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">v₁</text>\n  <text x=\"92\" y=\"28\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">v₂</text>\n  <text x=\"166\" y=\"136\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">a<tspan baseline-shift=\"sub\" font-size=\"70%\">c</tspan></text>\n  <!-- Divider -->\n  <line x1=\"245\" y1=\"20\" x2=\"245\" y2=\"210\" stroke=\"#d1d5db\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <!-- Right Panel: Vector triangle -->\n  <!-- Origin (390,175), v1 tip (390,75), v2 tip (303.4,125) -->\n  <line x1=\"390\" y1=\"175\" x2=\"390\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n  <polygon points=\"386,84 390,75 394,84\" fill=\"#dc2626\"/>\n  <line x1=\"390\" y1=\"175\" x2=\"310\" y2=\"128.8\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n  <polygon points=\"314,126 303.4,125 310,133\" fill=\"#dc2626\"/>\n  <line x1=\"390\" y1=\"75\" x2=\"310\" y2=\"121.2\" stroke=\"#16a34a\" stroke-width=\"2.6\"/>\n  <polygon points=\"310,116 303.4,125 314,124\" fill=\"#16a34a\"/>\n  <path d=\"M 390 147 A 28 28 0 0 0 365.8 161\" fill=\"none\" stroke=\"#4b5563\" stroke-width=\"1.4\"/>\n  <text x=\"400\" y=\"130\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">v₁</text>\n  <text x=\"336\" y=\"166\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">v₂</text>\n  <text x=\"336\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">Δv = v₂ - v₁</text>\n  <text x=\"368\" y=\"142\" font-size=\"11\" font-weight=\"bold\" fill=\"#4b5563\">Δθ</text>\n  <text x=\"355\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">向量差推導（Δv 指向圓心）</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「等速率圓周運動的加速度大小不變，所以是等加速度運動。」",
+          "correction": "錯！加速度是向量，包含大小與方向。等速率圓周運動的向心加速度方向隨時指向圓心而改變，因此它是**變加速度運動**，不可套用等加速度四大公式！"
+        },
+        {
+          "myth": "「求圓周運動四分之一週期內的平均加速度，可以直接將兩端點的向心加速度向量相加除以 2。」",
+          "correction": "錯！平均加速度的定義是 $\\vec{a}_{\\text{avg}} = \\frac{\\vec{v}_2 - \\vec{v}_1}{\\Delta t}$，只有在等加速度運動中才等於首尾加速度的算術平均。圓周運動必須先用向量三角形求出 $|\\Delta\\vec{v}|$ 再除以時間 $\\Delta t$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-1-1-05",
+          "title": "範例 5：等速率圓周運動經四分之一週期的平均物理量",
+          "problem_md": "一質點沿半徑 $R = 4\\text{ m}$ 的圓周作等速率逆時針運動，已知週期為 $T = 2\\text{ s}$。試求質點在經過 $\\frac{1}{4}$ 週期（$\\Delta t = 0.5\\text{ s}$）的過程中：\n(1) 切線速率 $v$ 與瞬時向心加速度量值 $a_c$。\n(2) 這段期間的「平均速度量值」與「平均加速度量值」。",
+          "hint_md": "經 $T/4$ 圓心角為 $90^\\circ$，位移向量與速度變化向量分別構成等腰直角三角形的斜邊。",
+          "solution_md": "1. **切線速率與瞬時向心加速度**：\n   $$v = \\frac{2\\pi R}{T} = \\frac{2\\pi(4)}{2} = 4\\pi\\text{ m/s}$$\n   $$a_c = \\frac{v^2}{R} = \\frac{(4\\pi)^2}{4} = 4\\pi^2\\text{ m/s}^2$$\n2. **平均速度量值與平均加速度量值**（$\\Delta t = \\frac{T}{4} = 0.5\\text{ s}$）：\n   - 位移量值 $|\\Delta\\vec{r}| = \\sqrt{R^2 + R^2} = \\sqrt{2}R = 4\\sqrt{2}\\text{ m}$，故平均速度量值：\n     $$|\\vec{v}_{\\text{avg}}| = \\frac{|\\Delta\\vec{r}|}{\\Delta t} = \\frac{4\\sqrt{2}}{0.5} = 8\\sqrt{2}\\text{ m/s}$$\n   - 速度變化量量值 $|\\Delta\\vec{v}| = |\\vec{v}_2 - \\vec{v}_1| = \\sqrt{v^2 + v^2} = \\sqrt{2}v = 4\\sqrt{2}\\pi\\text{ m/s}$，故平均加速度量值：\n     $$|\\vec{a}_{\\text{avg}}| = \\frac{|\\Delta\\vec{v}|}{\\Delta t} = \\frac{4\\sqrt{2}\\pi}{0.5} = 8\\sqrt{2}\\pi\\text{ m/s}^2$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "sh-11-phy-01-01-q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "一質點沿直線運動，從靜止開始以等加速度前進。若其在第 $1\\text{ s}$ 內、第 $2\\text{ s}$ 內與第 $3\\text{ s}$ 內通過的位移分別為 $\\Delta x_1$、$\\Delta x_2$、$\\Delta x_3$，則 $\\Delta x_1 : \\Delta x_2 : \\Delta x_3$ 為何？",
+      "options": [
+        "(A) $1 : 2 : 3$",
+        "(B) $1 : 3 : 5$",
+        "(C) $1 : 4 : 9$",
+        "(D) $1 : \\sqrt{2} : \\sqrt{3}$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "由 $x(t) = \\frac{1}{2}at^2$，前 $1\\text{ s}$、前 $2\\text{ s}$、前 $3\\text{ s}$ 的累積位移比為 $1^2 : 2^2 : 3^2 = 1 : 4 : 9$。因此各秒內位移比為 $1 : (4-1) : (9-4) = 1 : 3 : 5$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "sh-11-phy-01-01-q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "甲、乙兩球分別從高度 $4h$ 與 $h$ 處同時以相同的水平初速率 $v_0$ 水平拋出，忽略空氣阻力，則甲、乙兩球的水平射程比 $R_\\text{甲} : R_\\text{乙}$ 為何？",
+      "options": [
+        "(A) $4 : 1$",
+        "(B) $\\sqrt{2} : 1$",
+        "(C) $2 : 1$",
+        "(D) $1 : 1$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "水平拋射的落地時間 $t = \\sqrt{\\frac{2H}{g}}$，故時間比 $t_\\text{甲} : t_\\text{乙} = \\sqrt{4h} : \\sqrt{h} = 2 : 1$。因水平初速 $v_0$ 相同，水平射程 $R = v_0 t$，故 $R_\\text{甲} : R_\\text{乙} = 2 : 1$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "sh-11-phy-01-01-q-03",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於平面運動與等速率圓周運動的敘述，下列哪些正確？（應選兩項）",
+      "options": [
+        "(A) 斜向拋射的物體到達最高點時，加速度量值為零",
+        "(B) 忽略空氣阻力時，斜向拋射物體於相同時間間隔內的速度變化量 $\\Delta\\vec{v}$ 均相同",
+        "(C) 等速率圓周運動因切線速率維持定值，故其瞬時加速度與瞬時速度互相垂直",
+        "(D) 兩顆以不同角速度作等速率圓周運動的質點，若切線速率相同，則半徑較大者向心加速度較大",
+        "(E) 水平拋射過程中，水平分速度與鉛直分速度同時隨時間等比例增大"
+      ],
+      "answer": "(B)(C)",
+      "explanation_md": "(A) 最高點加速度仍為 $g$ 向下；(B) 因加速度恆為定值 $\\vec{g}$，故 $\\Delta\\vec{v} = \\vec{g}\\Delta t$ 在相同時間間隔內完全相同，正確；(C) 等速率圓周運動僅有指向圓心的向心加速度，恆與切線速度垂直，正確；(D) $a_c = \\frac{v^2}{r}$，速率相同時半徑愈大則 $a_c$ 愈小；(E) 水平分速度恆定不變。",
+      "answer_type": "multi_choice"
+    },
+    {
+      "exercise_id": "sh-11-phy-01-01-q-04",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "某人造衛星繞地球作半徑為 $R = 7.2 \\times 10^6\\text{ m}$ 的等速率圓周運動，若繞行週期約為 $T = 6000\\text{ s}$，取 $\\pi^2 \\approx 10$，則該衛星的向心加速度量值約為多少 $\\text{m/s}^2$？",
+      "answer": "8 m/s^2",
+      "explanation_md": "代入圓周運動向心加速度公式：$a_c = \\frac{4\\pi^2 R}{T^2} \\approx \\frac{4 \\times 10 \\times 7.2 \\times 10^6}{(6 \\times 10^3)^2} = \\frac{2.88 \\times 10^8}{3.6 \\times 10^7} = 8\\text{ m/s}^2$。",
+      "answer_type": "fill_in",
+      "answer_display": "$8 m/s^{2}$"
+    },
+    {
+      "exercise_id": "sh-11-phy-01-01-q-05",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "從地面同一位置以相同初速率 $v_0 = 50\\text{ m/s}$ 分別以仰角 $\\theta_1 = 37^\\circ$ 與 $\\theta_2 = 53^\\circ$ 斜向拋射兩球（取 $g = 10\\text{ m/s}^2$，$\\sin 37^\\circ = 0.6$，$\\cos 37^\\circ = 0.8$）。求：\n(1) 兩球各自的飛行時間與最大高度。\n(2) 驗證兩球的水平射程是否相等，並求該水平射程。",
+      "answer": "飛行時間分別為 6 s 與 8 s；最大高度分別為 45 m 與 80 m；兩球水平射程相等，皆為 240 m",
+      "explanation_md": "1. **球 1（$37^\\circ$）**：鉛直初速 $v_{1y} = 50(0.6) = 30\\text{ m/s}$，水平初速 $v_{1x} = 50(0.8) = 40\\text{ m/s}$。\n   $T_1 = \\frac{2 v_{1y}}{g} = \\frac{60}{10} = 6\\text{ s}$，$H_1 = \\frac{v_{1y}^2}{2g} = \\frac{900}{20} = 45\\text{ m}$，$R_1 = v_{1x} T_1 = 40 \\times 6 = 240\\text{ m}$。\n2. **球 2（$53^\\circ$）**：鉛直初速 $v_{2y} = 50(0.8) = 40\\text{ m/s}$，水平初速 $v_{2x} = 50(0.6) = 30\\text{ m/s}$。\n   $T_2 = \\frac{2 v_{2y}}{g} = \\frac{80}{10} = 8\\text{ s}$，$H_2 = \\frac{v_{2y}^2}{2g} = \\frac{1600}{20} = 80\\text{ m}$，$R_2 = v_{2x} T_2 = 30 \\times 8 = 240\\text{ m}$。\n   可見互餘角（$37^\\circ + 53^\\circ = 90^\\circ$）發射時，水平射程完全相等。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": [
+    "ext-phy-calculus-motion"
+  ]
+}

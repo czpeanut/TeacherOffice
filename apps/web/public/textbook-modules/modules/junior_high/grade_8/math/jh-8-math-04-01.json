@@ -1,0 +1,253 @@
+{
+  "id": "jh-8-math-04-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "4",
+    "unit_title": "第四冊 Ch3–4：平面幾何（三角形與平行）",
+    "section_code": "3-1",
+    "section_title": "內角與外角、三角形全等性質 (SSS/SAS/ASA/AAS/RHS)",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "內角和",
+      "外角和",
+      "外角定理",
+      "全等三角形",
+      "SSS",
+      "SAS",
+      "ASA",
+      "AAS",
+      "RHS",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 60
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：三角形內外角定理與 $n$ 邊形內外角和",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **三角形內角和** $= 180^\\circ$；**三角形外角定理**：任一外角等於其**兩個不相鄰內角的和**（即 $\\angle 1 = \\angle A + \\angle B$）。\n2. **$n$ 邊形內角和** $= (n - 2) \\times 180^\\circ$（正 $n$ 邊形每個內角 $= \\frac{(n-2)\\times 180^\\circ}{n}$）。\n3. **任意凸多邊形外角和**恆為 **$360^\\circ$**（正 $n$ 邊形每個外角 $= \\frac{360^\\circ}{n}$）。"
+      },
+      "markdown_content": "### 1. 外角定理的幾何直觀與應用\n延長 $\\triangle ABC$ 的 $\\overline{BC}$ 至 $D$，則 $\\angle ACD$ 是 $\\angle C$ 的一組外角。由於 $\\angle ACD + \\angle ACB = 180^\\circ$ 且 $\\angle A + \\angle B + \\angle ACB = 180^\\circ$，可得：\n$$\\angle ACD = \\angle A + \\angle B$$\n**常見延伸模型**：\n- **飛鏢型（凹四邊形）**：凹入處的外角等於內部三個尖角的和（$\\angle D = \\angle A + \\angle B + \\angle C$）。\n- **8 字型（蝴蝶結型）**：兩對頂角相等，故兩側剩餘兩內角之和必相等（$\\angle A + \\angle B = \\angle C + \\angle D$）。\n\n### 2. 正 $n$ 邊形角度速算法\n欲求正 $n$ 邊形的單一內角時，**先算外角 $\\frac{360^\\circ}{n}$，再用 $180^\\circ - \\text{外角}$** 最快且不易算錯！",
+      "tables": [
+        {
+          "caption": "常見正多邊形內外角度數速查表",
+          "headers": [
+            "正多邊形",
+            "邊數 $n$",
+            "單一外角 ($\\frac{360^\\circ}{n}$)",
+            "內角和 $(n-2)\\times 180^\\circ$",
+            "單一內角"
+          ],
+          "rows": [
+            [
+              "正三角形",
+              "$3$",
+              "$120^\\circ$",
+              "$180^\\circ$",
+              "$60^\\circ$"
+            ],
+            [
+              "正方形",
+              "$4$",
+              "$90^\\circ$",
+              "$360^\\circ$",
+              "$90^\\circ$"
+            ],
+            [
+              "正五邊形",
+              "$5$",
+              "$72^\\circ$",
+              "$540^\\circ$",
+              "$108^\\circ$"
+            ],
+            [
+              "正六邊形",
+              "$6$",
+              "$60^\\circ$",
+              "$720^\\circ$",
+              "$120^\\circ$"
+            ],
+            [
+              "正八邊形",
+              "$8$",
+              "$45^\\circ$",
+              "$1080^\\circ$",
+              "$135^\\circ$"
+            ],
+            [
+              "正十二邊形",
+              "$12$",
+              "$30^\\circ$",
+              "$1800^\\circ$",
+              "$150^\\circ$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-exterior-angle",
+          "kind": "svg",
+          "caption": "圖 3-1-1：三角形外角定理與飛鏢型模型示意圖",
+          "alt_text": "左圖顯示三角形外角等于兩遠內角之和，右圖顯示飛鏢型凹四邊形角關係",
+          "code": "<svg viewBox=\"0 0 500 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Exterior angle theorem -->\n  <polygon points=\"45,155 170,155 110,45\" fill=\"#e8f4fd\" stroke=\"#1d6fa5\" stroke-width=\"2.2\"/>\n  <line x1=\"170\" y1=\"155\" x2=\"235\" y2=\"155\" stroke=\"#1d6fa5\" stroke-width=\"2.2\"/>\n  <!-- Arc for exterior angle at C(170,155): from BC+ (0 deg) to AC (-118 deg) -->\n  <path d=\"M 196 155 A 26 26 0 0 0 158 132\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"2\"/>\n  <text x=\"108\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d6fa5\">A</text>\n  <text x=\"32\" y=\"164\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d6fa5\">B</text>\n  <text x=\"166\" y=\"174\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d6fa5\">C</text>\n  <text x=\"238\" y=\"160\" font-size=\"14\" font-weight=\"bold\" fill=\"#64748b\">D</text>\n  <text x=\"195\" y=\"132\" font-size=\"13\" font-weight=\"bold\" fill=\"#e11d48\">∠ACD = ∠A + ∠B</text>\n  <!-- Right: Dart model -->\n  <polygon points=\"370,38 305,165 370,122 435,165\" fill=\"#fef5e7\" stroke=\"#d35400\" stroke-width=\"2.2\"/>\n  <text x=\"370\" y=\"28\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">A</text>\n  <text x=\"292\" y=\"172\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">B</text>\n  <text x=\"440\" y=\"172\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">C</text>\n  <text x=\"370\" y=\"144\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#e11d48\">D</text>\n  <text x=\"370\" y=\"190\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">∠BDC = ∠A + ∠B + ∠C</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "以為一個三角形只有 $3$ 個外角，所以外角和是將 $3$ 組互補的外角加起來；或是記錯為六個外角和是 $720^\\circ$。",
+          "correction": "多邊形的「外角和 $= 360^\\circ$」指的是**每個頂點只取一個外角**相加的結果；若把每個頂點的兩個外角全算進去則是 $720^\\circ$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：正多邊形內外角計算與星形角度和",
+          "problem_md": "1. 若一個正 $n$ 邊形的每一個內角都是 $140^\\circ$，求 $n$。\n2. 如五角星形（五個尖角分別為 $\\angle A, \\angle B, \\angle C, \\angle D, \\angle E$），求 $\\angle A + \\angle B + \\angle C + \\angle D + \\angle E$ 的度數。",
+          "hint_md": "第 1 題先求單一外角 $= 180^\\circ - 140^\\circ$；第 2 題利用三角形外角定理把五個角集中到中間一個三角形內。",
+          "solution_md": "1. 單一外角 $= 180^\\circ - 140^\\circ = 40^\\circ$，故邊數 $n = \\frac{360^\\circ}{40^\\circ} = 9$（正九邊形）。\n2. 由外角定理，將不相鄰兩角兩兩集中到五角星中間小三角形的兩個外角（或內角和），五個頂角總和恆為三角形內角和 $= 180^\\circ$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：三角形五大全等性質（SSS / SAS / ASA / AAS / RHS）",
+      "highlight_box": {
+        "label": "五大判別性質與禁區",
+        "content_md": "若兩三角形完全重疊（對應邊等長、對應角相等），稱為全等（記為 $\\cong$），共有五大判別性質：\n- **SSS**：三組對應邊相等\n- **SAS**：兩組對應邊與其**夾角**相等\n- **ASA**：兩組對應角與其**夾邊**相等\n- **AAS**：兩組對應角與其中一角的**對邊**相等\n- **RHS**：**直角**三角形中，**斜邊**（Hypotenuse）與**一股**（Side）對應相等\n\n> ⚠️ **兩大非全等陷阱（不可用來證全等！）**：**AAA**（只保證相似）與 **SSA**（可能有兩個不同形狀的三角形）。"
+      },
+      "markdown_content": "### 1. 符號對應順序鐵則\n寫出 $\\triangle ABC \\cong \\triangle DEF$ 時，頂點順序必須嚴格對應：代表 $\\angle A = \\angle D$、$\\angle B = \\angle E$、$\\angle C = \\angle F$，且 $\\overline{AB} = \\overline{DE}$、$\\overline{BC} = \\overline{EF}$、$\\overline{CA} = \\overline{FD}$。\n\n### 2. 為何 SSA 不一定全等？\n當已知兩邊與其中一邊的對角（SSA）時，以已知角對面那條邊為半徑畫圓，可能會與射線交於**兩個點**（一個形成銳角三角形、一個形成鈍角三角形），因此**不能**保證全等！\n- **例外**：當已知角為 $90^\\circ$（即 **RHS**），或已知角為鈍角，或對邊大於等於另一已知邊時才會唯一全等。",
+      "tables": [
+        {
+          "caption": "三角形全等性質條件與陷阱總整理表",
+          "headers": [
+            "性質簡稱",
+            "對應條件組成",
+            "是否保證全等",
+            "關鍵提醒"
+          ],
+          "rows": [
+            [
+              "SSS",
+              "三邊相等",
+              "是",
+              "三角形具有「剛性」（邊長固定形狀就固定）"
+            ],
+            [
+              "SAS",
+              "兩邊及其**夾角**相等",
+              "是",
+              "角一定要被兩邊夾在中間"
+            ],
+            [
+              "ASA",
+              "兩角及其**夾邊**相等",
+              "是",
+              "邊一定要被兩角夾在中間"
+            ],
+            [
+              "AAS",
+              "兩角及非夾邊相等",
+              "是",
+              "因三角形內角和 $180^\\circ$，兩角相等即第三角也相等，可轉成 ASA"
+            ],
+            [
+              "RHS",
+              "直角、斜邊及一股相等",
+              "是",
+              "**僅限直角三角形**，且必須包含**斜邊**"
+            ],
+            [
+              "SSA",
+              "兩邊及非夾角相等",
+              "**否**",
+              "可能出現銳角/鈍角兩種畫法"
+            ],
+            [
+              "AAA",
+              "三個角對應相等",
+              "**否**",
+              "大小可縮放，僅能保證「相似」"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-congruence-ssa",
+          "kind": "svg",
+          "caption": "圖 3-1-2：為何 SSA 不保證全等（以固定角 A 與兩邊 c, a 畫出兩種三角形）",
+          "alt_text": "固定角 A 與邊長 AB，以 B 為圓心 a 為半徑畫弧交射線於 C1 與 C2 兩點，形成兩個不全等的三角形",
+          "code": "<svg viewBox=\"0 0 440 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Ray AC -->\n  <line x1=\"45\" y1=\"165\" x2=\"370\" y2=\"165\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <!-- Side AB: A=(45,165), B=(155,55) -->\n  <line x1=\"45\" y1=\"165\" x2=\"155\" y2=\"55\" stroke=\"#1d6fa5\" stroke-width=\"2.5\"/>\n  <!-- Two possible third sides BC1 and BC2 of equal length R=125 -->\n  <!-- Wait: B=(155,55), y_line=165 => dy=110. If R=125, dx=sqrt(125^2-110^2)=sqrt(15625-12100)=sqrt(3525)≈59.4 -->\n  <!-- C1 = (155-59.4, 165) = (95.6, 165), C2 = (155+59.4, 165) = (214.4, 165) -->\n  <line x1=\"155\" y1=\"55\" x2=\"95.6\" y2=\"165\" stroke=\"#e11d48\" stroke-width=\"2.2\" stroke-dasharray=\"5,3\"/>\n  <line x1=\"155\" y1=\"55\" x2=\"214.4\" y2=\"165\" stroke=\"#1e8449\" stroke-width=\"2.5\"/>\n  <!-- Arc centered at B(155,55) through C1 and C2 -->\n  <path d=\"M 86 158 A 125 125 0 0 0 226 158\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <!-- Angle A arc -->\n  <path d=\"M 75 165 A 30 30 0 0 0 66 144\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"2\"/>\n  <!-- Points and Labels -->\n  <circle cx=\"45\" cy=\"165\" r=\"3.5\" fill=\"#1e293b\"/>\n  <circle cx=\"155\" cy=\"55\" r=\"3.5\" fill=\"#1e293b\"/>\n  <circle cx=\"95.6\" cy=\"165\" r=\"4\" fill=\"#e11d48\"/>\n  <circle cx=\"214.4\" cy=\"165\" r=\"4\" fill=\"#1e8449\"/>\n  <text x=\"32\" y=\"178\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">A</text>\n  <text x=\"155\" y=\"42\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">B</text>\n  <text x=\"92\" y=\"186\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#e11d48\">C₁</text>\n  <text x=\"218\" y=\"186\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">C₂</text>\n  <text x=\"82\" y=\"102\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d6fa5\">c</text>\n  <text x=\"116\" y=\"122\" font-size=\"12\" font-weight=\"bold\" fill=\"#e11d48\">a</text>\n  <text x=\"192\" y=\"122\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">a</text>\n  <text x=\"255\" y=\"92\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">△ABC₁ (鈍角) ≠ △ABC₂ (銳角)</text>\n  <text x=\"255\" y=\"114\" font-size=\"12\" fill=\"#475569\">共用 ∠A、c、a，但兩者不全等！</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到兩個直角三角形有兩股相等（例如 $\\angle C = \\angle F = 90^\\circ$，$\\overline{AC}=\\overline{DF}$，$\\overline{BC}=\\overline{EF}$），就寫成「RHS 全等」。",
+          "correction": "錯！兩股夾住直角，這是 **SAS 全等**，不是 RHS！**RHS 一定要有「斜邊」對應相等**才能使用。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：全等性質的判別與幾何證明應用",
+          "problem_md": "在正方形 $ABCD$ 中，延長 $\\overline{BC}$ 至 $E$，若點 $F$ 在 $\\overline{CD}$ 上且 $\\overline{CF} = \\overline{CE}$，連接 $\\overline{BF}$ 與 $\\overline{DE}$。\n1. 試證明 $\\triangle BCF \\cong \\triangle DCE$。\n2. 若 $\\angle CBF = 28^\\circ$，求 $\\angle EDC$ 與 $\\angle AED$（設 $DE$ 與 $BF$ 交於 $G$，求 $\\angle BGD$）。",
+          "hint_md": "利用正方形邊長相等（$\\overline{BC} = \\overline{DC}$）與內角皆為 $90^\\circ$，檢查夾角兩邊。",
+          "solution_md": "1. 在 $\\triangle BCF$ 與 $\\triangle DCE$ 中：\n   - $\\overline{BC} = \\overline{DC}$（正方形邊長相等）\n   - $\\angle BCF = \\angle DCE = 90^\\circ$（平角兩側皆直角）\n   - $\\overline{CF} = \\overline{CE}$（已知）\n   因此 $\\triangle BCF \\cong \\triangle DCE$（**SAS 全等**）。\n2. 由全等對應角相等，得 $\\angle EDC = \\angle CBF = 28^\\circ$。\n   又 $\\angle BFC = 90^\\circ - 28^\\circ = 62^\\circ = \\angle DFG$（對頂角），在 $\\triangle DFG$ 中：\n   $\\angle DGF = 180^\\circ - 28^\\circ - 62^\\circ = 90^\\circ$，故 $\\angle BGD = 90^\\circ$（即 $\\overline{BF} \\perp \\overline{DE}$）。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "若一個正多邊形的一個外角是 $36^\\circ$，則此正多邊形的內角和為多少度？",
+      "options": [
+        "(A) $1440^\\circ$",
+        "(B) $1260^\\circ$",
+        "(C) $1080^\\circ$",
+        "(D) $1800^\\circ$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "邊數 $n = \\frac{360^\\circ}{36^\\circ} = 10$（正十邊形）。內角和 $= (10 - 2) \\times 180^\\circ = 1440^\\circ$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "已知 $\\triangle ABC$ 與 $\\triangle DEF$ 中，$\\angle A = \\angle D = 90^\\circ$，$\\overline{BC} = \\overline{EF}$，$\\overline{AB} = \\overline{DE}$，則 $\\triangle ABC \\cong \\triangle DEF$ 是根據哪一個全等性質？",
+      "options": [
+        "(A) SSS",
+        "(B) RHS",
+        "(C) ASA",
+        "(D) SAS"
+      ],
+      "answer": "(B)",
+      "explanation_md": "$\\angle A = \\angle D = 90^\\circ$ 為直角（R），$\\overline{BC} = \\overline{EF}$ 為斜邊（H），$\\overline{AB} = \\overline{DE}$ 為一股（S），故為 **RHS 全等**。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "如 $\\triangle ABC$ 中，$\\overline{AB} = \\overline{AC}$，$D$ 為 $\\overline{BC}$ 上一點，且 $\\angle B = 50^\\circ$，$\\angle BAD = 30^\\circ$，求 $\\angle ADC$ 的度數。",
+      "answer": "80°",
+      "explanation_md": "在 $\\triangle ABD$ 中，$\\angle ADC$ 是外角，由外角定理直接得：$\\angle ADC = \\angle B + \\angle BAD = 50^\\circ + 30^\\circ = 80^\\circ$。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

@@ -1,0 +1,177 @@
+{
+  "id": "jh-9-sci-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "上",
+    "subject": "science",
+    "subject_name": "自然（理化／地科）",
+    "unit_code": "1",
+    "unit_title": "第五冊（九上）：直線運動、牛頓定律、功與能、基本電學與地科上",
+    "section_code": "1-2",
+    "section_title": "牛頓三大運動定律",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "牛頓第一運動定律",
+      "牛頓第二運動定律",
+      "牛頓第三運動定律",
+      "F=ma",
+      "作用力與反作用力",
+      "108課綱"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "jh-9-sci-01-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：牛頓三大運動定律總整理",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "牛頓第二運動定律：$$\\text{合力 } F = ma$$\n單位換算：$1\\ \\text{N（牛頓）} = 1\\ \\text{kg} \\cdot \\text{m/s}^2$；在地球表面，$1\\ \\text{kgw} \\approx 9.8\\ \\text{N}$。"
+      },
+      "markdown_content": "牛頓三大定律完整描述了「**力**」與「**物體運動狀態改變**」之間的因果關係：",
+      "tables": [
+        {
+          "caption": "牛頓三大運動定律核心比較表",
+          "headers": [
+            "定律名稱",
+            "核心條件",
+            "物理意義與生活實例"
+          ],
+          "rows": [
+            [
+              "第一定律（慣性定律）",
+              "合力 $= 0$",
+              "物體保持原運動狀態（靜者恆靜、動者恆等速度直線運動）。例：公車煞車人往前傾、拍打棉被除塵。"
+            ],
+            [
+              "第二定律（運動定律）",
+              "合力 $\\neq 0$",
+              "加速度 $a$ 與合力成正比、與質量 $m$ 成反比（$a = \\frac{F}{m}$），且 $a$ 方向與合力方向相同。"
+            ],
+            [
+              "第三定律（作用與反作用）",
+              "兩物體交互作用",
+              "作用力與反作用力大小相等、方向相反、作用在同一直線上，且**分別作用於兩個不同物體上**，**不可抵銷**。例：划船、火箭升空。"
+            ]
+          ]
+        },
+        {
+          "caption": "「兩力平衡」vs.「作用力與反作用力」比較表（會考超高頻考點）",
+          "headers": [
+            "比較項目",
+            "兩力平衡",
+            "作用力與反作用力"
+          ],
+          "rows": [
+            [
+              "受力物體數",
+              "作用在**同一個**物體上",
+              "分別作用在**兩個不同**物體上"
+            ],
+            [
+              "是否能抵銷",
+              "**可以**抵銷（合力為 $0$）",
+              "**不能**抵銷"
+            ],
+            [
+              "力的性質",
+              "可為不同性質的力（如重力與正向力）",
+              "必為**相同性質**的力（如重力配重力、彈力配彈力）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-newton-2nd-law",
+          "kind": "svg",
+          "caption": "圖 1-2-1：水平拉力 F 與摩擦力 f 共同作用下的力圖與 F-a 關係圖",
+          "alt_text": "物體 m 受向右拉力 F 與向左摩擦力 f，右側繪製合力 F 與加速度 a 的正比斜線圖",
+          "code": "<svg viewBox=\"0 0 520 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Ground -->\n  <line x1=\"20\" y1=\"130\" x2=\"260\" y2=\"130\" stroke=\"#555\" stroke-width=\"2.5\"/>\n  <!-- Block m -->\n  <rect x=\"100\" y=\"80\" width=\"70\" height=\"50\" rx=\"4\" fill=\"#d6eaf8\" stroke=\"#2471a3\" stroke-width=\"2\"/>\n  <text x=\"128\" y=\"110\" font-size=\"16\" font-weight=\"bold\" fill=\"#1b4f72\">m</text>\n  <!-- Force F right -->\n  <line x1=\"170\" y1=\"105\" x2=\"240\" y2=\"105\" stroke=\"#c0392b\" stroke-width=\"3\"/>\n  <polygon points=\"240,105 230,99 230,111\" fill=\"#c0392b\"/>\n  <text x=\"190\" y=\"96\" font-size=\"13\" font-weight=\"bold\" fill=\"#c0392b\">拉力 F</text>\n  <!-- Friction f left -->\n  <line x1=\"100\" y1=\"122\" x2=\"50\" y2=\"122\" stroke=\"#d35400\" stroke-width=\"2.5\"/>\n  <polygon points=\"50,122 60,117 60,127\" fill=\"#d35400\"/>\n  <text x=\"45\" y=\"112\" font-size=\"12\" font-weight=\"bold\" fill=\"#d35400\">摩擦力 f</text>\n  <text x=\"75\" y=\"155\" font-size=\"12\" fill=\"#333\">合力 = F - f = m·a</text>\n  <!-- F-a Graph -->\n  <line x1=\"320\" y1=\"150\" x2=\"490\" y2=\"150\" stroke=\"#333\" stroke-width=\"2\"/>\n  <line x1=\"320\" y1=\"150\" x2=\"320\" y2=\"25\" stroke=\"#333\" stroke-width=\"2\"/>\n  <line x1=\"320\" y1=\"150\" x2=\"470\" y2=\"40\" stroke=\"#1e8449\" stroke-width=\"2.5\"/>\n  <text x=\"475\" y=\"165\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">a</text>\n  <text x=\"296\" y=\"32\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">合力</text>\n  <text x=\"334\" y=\"52\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">斜率 = 質量 m</text>\n</svg>"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：含摩擦力的牛頓第二定律計算",
+          "problem_md": "質量 $2\\ \\text{kg}$ 的木塊靜置於水平桌面上，今施以水平向右 $10\\ \\text{N}$ 的拉力，若木塊與桌面間的動摩擦力為 $4\\ \\text{N}$，求木塊獲得的加速度大小。",
+          "solution_md": "1. 計算水平方向合力：$\\text{合力} = F - f = 10 - 4 = 6\\ \\text{N}$（向右）。\n2. 代入 $\\text{合力} = ma$：\n$$6 = 2 \\times a \\implies a = 3\\ \\text{m/s}^2$$"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：F-a 關係圖判讀質量",
+          "problem_md": "甲、乙兩物體在光滑水平面上受不同水平定力作用，若甲質量為 $3\\ \\text{kg}$，施力 $12\\ \\text{N}$；乙質量為 $6\\ \\text{kg}$，施力 $12\\ \\text{N}$，試比較兩者加速度之比。",
+          "solution_md": "依 $a = \\dfrac{F}{m}$：\n1. 甲之加速度 $a_甲 = \\dfrac{12}{3} = 4\\ \\text{m/s}^2$。\n2. 乙之加速度 $a_乙 = \\dfrac{12}{6} = 2\\ \\text{m/s}^2$。\n3. 故 $a_甲 : a_乙 = 4 : 2 = 2 : 1$（受力相同時，加速度與質量成反比）。"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "作用力與反作用力大小相等、方向相反，所以兩力可以互相抵銷。",
+          "correction": "錯！作用力與反作用力分別作用在**兩個不同物體**上，因此絕不能互相抵銷。"
+        },
+        {
+          "myth": "物體必須持續受到外力作用才能維持等速度直線運動。",
+          "correction": "錯！依牛頓第一運動定律，當合力為 $0$ 時，原本運動中的物體會因慣性維持等速度直線運動。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "一本書靜置在水平桌面上，下列哪一對力屬於「作用力與反作用力」？",
+      "options": [
+        "(A) 書壓迫桌面的力 與 桌面支撐書的正向力",
+        "(B) 地球吸引書的重力 與 桌面支撐書的正向力",
+        "(C) 書的重力 與 書的質量",
+        "(D) 桌面承受的重力 與 地球的吸引力"
+      ],
+      "answer": "(A)",
+      "explanation_md": "(B) 兩力皆作用在「書」上，屬於兩力平衡；(A) 分別作用在「桌面」與「書」兩個不同物體上，且同為接觸彈力，屬於作用力與反作用力。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "質量 $5\\ \\text{kg}$ 的物體在光滑水平面上受 $20\\ \\text{N}$ 的水平定力作用，若從靜止開始運動，則 $4$ 秒後的速度為多少 $\\text{m/s}$？",
+      "answer": "16",
+      "explanation_md": "加速度 $a = \\frac{F}{m} = \\frac{20}{5} = 4\\ \\text{m/s}^2$；由 $v = v_0 + at = 0 + 4 \\times 4 = 16\\ \\text{m/s}$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "answer_type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一個生活現象**不是**慣性的應用或表現？",
+      "options": [
+        "(A) 拍打棉被去除灰塵",
+        "(B) 公車突然煞車時乘客向前傾",
+        "(C) 甩乾雨傘上的水珠",
+        "(D) 火箭向後噴出氣體而向前加速升空"
+      ],
+      "answer": "(D)",
+      "explanation_md": "(A)(B)(C) 皆為物體保持原運動狀態的慣性現象；(D) 為牛頓第三運動定律（作用力與反作用力）。"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "answer_type": "calculation",
+      "level": "intermediate",
+      "question_md": "質量 $4\\ \\text{kg}$ 的木塊靜置於粗糙水平面，受 $20\\ \\text{N}$ 水平推力作用後產生 $3\\ \\text{m/s}^2$ 的加速度，求木塊所受的動摩擦力大小（單位：$\\text{N}$）。",
+      "answer": "8",
+      "explanation_md": "合力 $= ma = 4 \\times 3 = 12\\ \\text{N}$。因合力 $= F - f = 20 - f = 12$，解得動摩擦力 $f = 8\\ \\text{N}$。"
+    }
+  ],
+  "extensions": []
+}

@@ -1,0 +1,211 @@
+{
+  "id": "jh-8-math-03-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "3",
+    "unit_title": "第四冊 Ch1–2：數列級數與線型函數",
+    "section_code": "1-2",
+    "section_title": "等比數列與等比中項",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "等比數列",
+      "公比",
+      "等比中項",
+      "108課綱"
+    ],
+    "estimated_minutes": 40
+  },
+  "prerequisites": [
+    "jh-8-math-03-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：等比數列的定義、一般項與等比中項",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "設等比數列首項為 $a_1$（$a_1 \\neq 0$），公比為 $r$（$r \\neq 0$）：\n1. **第 $n$ 項公式**：$$a_n = a_1 \\cdot r^{n-1}$$\n2. **任意兩項關係**：$$a_n = a_m \\cdot r^{n-m}$$\n3. **等比中項**：若 $a, b, c$ 成等比數列，則 $b^2 = ac$（$b = \\pm\\sqrt{ac}$，注意有正負兩解！）。"
+      },
+      "markdown_content": "在一個數列中，從第二項起，**後項除以前項**的比值都等於同一個不為 $0$ 的常數 $r$，稱為**等比數列**（$r$ 稱為**公比**）。\n\n- 當 $r > 0$ 時，數列各項同號；當 $r < 0$ 時，數列呈**正負交替**（擺盪數列）。\n- 細胞分裂（每次 $1$ 分為 $2$）、銀行複利滾存、放射性元素半衰期，皆屬於等比數列的經典應用。",
+      "tables": [
+        {
+          "caption": "等差數列 vs. 等比數列核心比較表",
+          "headers": [
+            "比較項目",
+            "等差數列",
+            "等比數列"
+          ],
+          "rows": [
+            [
+              "相鄰兩項關係",
+              "後項 $-$ 前項 $=$ 公差 $d$",
+              "後項 $\\div$ 前項 $=$ 公比 $r$（$r \\neq 0$）"
+            ],
+            [
+              "第 $n$ 項公式",
+              "$a_n = a_1 + (n-1)d$",
+              "$a_n = a_1 \\cdot r^{n-1}$"
+            ],
+            [
+              "中項性質 ($a, b, c$)",
+              "$2b = a + c$（唯一解）",
+              "$b^2 = ac$（$\\pm\\sqrt{ac}$，兩解）"
+            ],
+            [
+              "對稱項性質 ($m+n=p+q$)",
+              "$a_m + a_n = a_p + a_q$",
+              "$a_m \\cdot a_n = a_p \\cdot a_q$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-geometric-seq",
+          "kind": "svg",
+          "caption": "圖 1-2-1：等比數列（首項 2、公比 2）指數成長示意圖",
+          "alt_text": "繪製項數 n=1,2,3,4 對應數值 2,4,8,16 的長條成長圖",
+          "code": "<svg viewBox=\"0 0 400 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <line x1=\"45\" y1=\"165\" x2=\"365\" y2=\"165\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <line x1=\"45\" y1=\"165\" x2=\"45\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <rect x=\"75\" y=\"150\" width=\"36\" height=\"15\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <rect x=\"145\" y=\"135\" width=\"36\" height=\"30\" fill=\"#60a5fa\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <rect x=\"215\" y=\"105\" width=\"36\" height=\"60\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n  <rect x=\"285\" y=\"45\" width=\"36\" height=\"120\" fill=\"#1d4ed8\" stroke=\"#1e3a8a\" stroke-width=\"1.5\"/>\n  <text x=\"93\" y=\"144\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">a₁=2</text>\n  <text x=\"163\" y=\"129\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">a₂=4</text>\n  <text x=\"233\" y=\"99\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">a₃=8</text>\n  <text x=\"303\" y=\"39\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">a₄=16</text>\n  <text x=\"93\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">n=1</text>\n  <text x=\"163\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">n=2</text>\n  <text x=\"233\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">n=3</text>\n  <text x=\"303\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">n=4</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "已知 $4, x, 9$ 成等比數列，只寫出 $x = 6$。",
+          "correction": "錯！由 $x^2 = 4 \\times 9 = 36$，解得 $x = \\pm 6$（當 $x = -6$ 時，公比 $r = -\\dfrac{3}{2}$ 亦合題意），不可漏掉負根！"
+        },
+        {
+          "myth": "公比 $r$ 可以等於 $0$ 或 $1$，數列 $2, 0, 0, 0, \\dots$ 也是等比數列。",
+          "correction": "錯！等比數列定義要求**各項與公比皆不可為 $0$**（因為 $0$ 不能當分母）；當 $r = 1$ 時為常數等比數列，是可以的。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：已知兩項求公比與指定項",
+          "problem_md": "一等比數列的第 $2$ 項為 $6$，第 $5$ 項為 $48$，求此數列的公比 $r$ 與第 $7$ 項 $a_7$。",
+          "solution_md": "1. 由 $a_5 = a_2 \\cdot r^3$ 得：$48 = 6 \\cdot r^3 \\implies r^3 = 8 \\implies r = 2$。\n2. 第 $7$ 項 $a_7 = a_5 \\cdot r^2 = 48 \\times 2^2 = 192$。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：等比中項與對稱項性質",
+          "problem_md": "已知等比數列 $\\langle a_n \\rangle$ 各項皆為正數，且 $a_3 \\times a_7 = 64$，求 $a_5$ 之值。",
+          "solution_md": "由對稱項性質 $a_3 \\times a_7 = a_5^2$，得 $a_5^2 = 64$；因各項皆正，故 $a_5 = 8$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：等比數列的應用與複利模型",
+      "highlight_box": {
+        "label": "生活應用公式",
+        "content_md": "1. **銀行複利**：本金 $P$、每期利率 $i$，經過 $n$ 期後的本利和為：\n   $$A = P(1 + i)^n$$\n2. **折舊／衰減**：原價 $V_0$、每期折舊率 $d$，經過 $n$ 期後的價值為 $V_n = V_0(1 - d)^n$。"
+      },
+      "markdown_content": "等比數列在國中會考常結合**對摺紙張厚度、彈跳高度、生物繁殖、細菌分裂與複利計算**出題。解題關鍵是先辨認「**首項 $a_1$**」與「**經過幾次變化（次方數）**」。",
+      "tables": [
+        {
+          "caption": "常見等比應用題型與公比對照表",
+          "headers": [
+            "情境類型",
+            "公比 $r$",
+            "第 $n$ 次變化後公式"
+          ],
+          "rows": [
+            [
+              "紙張對摺 $n$ 次厚度",
+              "$2$",
+              "$\\text{原厚} \\times 2^n$"
+            ],
+            [
+              "每期成長 $p\\%$（複利）",
+              "$1 + p\\%$",
+              "$P(1 + p\\%)^n$"
+            ],
+            [
+              "每次彈跳剩原高度的 $\\frac{2}{3}$",
+              "$\\frac{2}{3}$",
+              "$H \\times (\\frac{2}{3})^n$"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "彈跳 $n$ 次後的高度與「第 $n$ 項 $a_n$」次方數搞混，常多算或少算一次乘以公比。",
+          "correction": "務必以「從起始高度算起經過幾次彈跳」來決定次方數：落下前為 $H$，第 1 次反彈為 $Hr^1$，第 $n$ 次反彈為 $Hr^n$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：彈跳球高度計算",
+          "problem_md": "一皮球從 $81$ 公尺高處自由落下，每次著地後反彈的高度均為前一次落下高度的 $\\dfrac{2}{3}$。求第 $3$ 次反彈後的高度。",
+          "solution_md": "第 1 次反彈：$81 \\times \\dfrac{2}{3} = 54$；第 2 次：$54 \\times \\dfrac{2}{3} = 36$；第 3 次：$81 \\times \\left(\\dfrac{2}{3}\\right)^3 = 81 \\times \\dfrac{8}{27} = 24$ 公尺。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "answer_type": "single_choice",
+      "level": "basic",
+      "question_md": "已知等比數列的首項為 $3$，公比為 $-2$，則此數列的第 $5$ 項為何？",
+      "options": [
+        "(A) $48$",
+        "(B) $-48$",
+        "(C) $24$",
+        "(D) $-96$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "$a_5 = a_1 \\cdot r^4 = 3 \\times (-2)^4 = 3 \\times 16 = 48$，選 (A)。"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "answer_type": "single_choice",
+      "level": "intermediate",
+      "question_md": "若 $3, x, 27$ 三數成等比數列，且 $x < 0$，則 $x$ 之值為何？",
+      "options": [
+        "(A) $9$",
+        "(B) $-9$",
+        "(C) $-15$",
+        "(D) $-81$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "由等比中項性質 $x^2 = 3 \\times 27 = 81$，因 $x < 0$，故 $x = -9$，選 (B)。"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "fill_in",
+      "answer_type": "fill_in",
+      "level": "intermediate",
+      "question_md": "某種細菌每經過 $20$ 分鐘數量會分裂為原來的 $2$ 倍。若一開始有 $5$ 個細菌，經過 $2$ 小時後共有多少個細菌？",
+      "answer": "320",
+      "explanation_md": "$2$ 小時 $= 120$ 分鐘，共分裂 $120 \\div 20 = 6$ 次，細菌數為 $5 \\times 2^6 = 5 \\times 64 = 320$ 個。"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "answer_type": "single_choice",
+      "level": "intermediate",
+      "question_md": "一等比數列的首項為 $5$，第 $4$ 項為 $-40$，則此數列的第 $6$ 項為何？",
+      "options": [
+        "(A) $160$",
+        "(B) $-160$",
+        "(C) $320$",
+        "(D) $-320$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "$a_4 = a_1 r^3 \\implies -40 = 5 r^3 \\implies r^3 = -8 \\implies r = -2$。故 $a_6 = a_4 \\cdot r^2 = (-40) \\times (-2)^2 = -160$，選 (B)。"
+    }
+  ],
+  "extensions": []
+}

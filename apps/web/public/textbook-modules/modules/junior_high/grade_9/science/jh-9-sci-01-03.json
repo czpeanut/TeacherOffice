@@ -1,0 +1,295 @@
+{
+  "id": "jh-9-sci-01-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "上",
+    "subject": "science",
+    "subject_name": "自然（理化／地科）",
+    "unit_code": "1",
+    "unit_title": "第五冊（九上）：直線運動、牛頓定律、功與能、基本電學與地科上",
+    "section_code": "1-3",
+    "section_title": "功與功率、動能位能、力學能守恆與槓桿滑輪",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "功與功率",
+      "動能",
+      "重力位能",
+      "力學能守恆",
+      "槓桿原理",
+      "滑輪與斜面",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "jh-9-sci-01-01",
+    "jh-9-sci-01-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：功與功率",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **功（$W$）**：$W = F \\times s$（力 $F$ 與位移 $s$ 必須在**同一方向**上），單位為**焦耳（$\\text{J}$）**，$1\\ \\text{J} = 1\\ \\text{N} \\cdot \\text{m}$。\n2. **功率（$P$）**：$P = \\frac{W}{t} = F \\cdot v$（單位時間內所作的功），單位為**瓦特（$\\text{W}$）**，$1\\ \\text{W} = 1\\ \\text{J/s}$。"
+      },
+      "markdown_content": "在物理學中，「**作功**」是能量傳遞或轉換的量化指標，必須同時滿足**施力 $F \\neq 0$**、**位移 $s \\neq 0$**，且**力與位移不垂直**。\n\n### 1. 作功的三種情況\n- **作正功（$W > 0$）**：施力與位移**同向**（或夾角 $< 90^\\circ$），使物體能量增加（例如：推車加速前進）。\n- **作負功（$W < 0$）**：施力與位移**反向**（或夾角 $> 90^\\circ$），使物體能量減少（例如：摩擦力阻礙滑行、將物體上拋時重力作負功）。\n- **不作功（$W = 0$）**：滿足以下任一條件即不作功：\n  1. 施力 $F = 0$（如物體在光滑平面作等速度滑行）。\n  2. 位移 $s = 0$（如推牆推不動，牆沒有移動）。\n  3. 力與位移**互相垂直**（如手提書包沿水平方向等速行走、單擺擺動時的繩張力、圓周運動的向心力）。\n\n### 2. 功率的意義\n功率代表作功的**快慢**（效率），與施力作功的總量不同。相同質量的兩人爬上同一座樓梯，重力位能增加量相同（作功相等），但**跑得較快的人時間較短，功率較大**。",
+      "tables": [
+        {
+          "caption": "常見施力情境與作功正負判別表",
+          "headers": [
+            "物理情境",
+            "力與位移夾角",
+            "作功正負",
+            "對物體力學能的影響"
+          ],
+          "rows": [
+            [
+              "手提重物鉛直等速上舉",
+              "$0^\\circ$（同向）",
+              "手對重物作**正功**",
+              "重力位能增加"
+            ],
+            [
+              "重物在空中自由落下（重力）",
+              "$0^\\circ$（同向）",
+              "重力作**正功**",
+              "重力位能轉為動能（速率變快）"
+            ],
+            [
+              "手提書包在水平地面等速行走",
+              "$90^\\circ$（垂直）",
+              "手與重力皆**不作功**",
+              "高度與速率皆不變，能量不變"
+            ],
+            [
+              "木塊在粗糙平面滑行停下（摩擦力）",
+              "$180^\\circ$（反向）",
+              "摩擦力作**負功**",
+              "動能轉換為熱能而減少"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-work-cases",
+          "kind": "svg",
+          "caption": "圖 1-3-1：施力方向與位移方向對作功正負及零功的判別",
+          "alt_text": "三個方塊分別顯示推力與位移同向作正功、垂直時不作功、摩擦力與位移反向作負功",
+          "code": "<svg viewBox=\"0 0 540 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Case 1: Positive Work -->\n  <rect x=\"15\" y=\"15\" width=\"160\" height=\"135\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/>\n  <text x=\"95\" y=\"36\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">1. 同向：作正功 (W &gt; 0)</text>\n  <line x1=\"30\" y1=\"105\" x2=\"160\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <rect x=\"55\" y=\"75\" width=\"40\" height=\"30\" rx=\"3\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <line x1=\"95\" y1=\"90\" x2=\"142\" y2=\"90\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <polygon points=\"145,90 136,85 136,95\" fill=\"#dc2626\"/>\n  <text x=\"122\" y=\"82\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">F</text>\n  <line x1=\"55\" y1=\"122\" x2=\"135\" y2=\"122\" stroke=\"#059669\" stroke-width=\"2.5\"/>\n  <polygon points=\"138,122 129,117 129,127\" fill=\"#059669\"/>\n  <text x=\"95\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">位移 s</text>\n  <!-- Case 2: Zero Work -->\n  <rect x=\"190\" y=\"15\" width=\"160\" height=\"135\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"270\" y=\"36\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">2. 垂直：不作功 (W = 0)</text>\n  <line x1=\"205\" y1=\"105\" x2=\"335\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <rect x=\"235\" y=\"75\" width=\"40\" height=\"30\" rx=\"3\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <line x1=\"255\" y1=\"75\" x2=\"255\" y2=\"46\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <polygon points=\"255,43 250,52 260,52\" fill=\"#dc2626\"/>\n  <text x=\"265\" y=\"58\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">F (手提)</text>\n  <line x1=\"235\" y1=\"122\" x2=\"315\" y2=\"122\" stroke=\"#059669\" stroke-width=\"2.5\"/>\n  <polygon points=\"318,122 309,117 309,127\" fill=\"#059669\"/>\n  <text x=\"275\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">位移 s (F⊥s)</text>\n  <!-- Case 3: Negative Work -->\n  <rect x=\"365\" y=\"15\" width=\"160\" height=\"135\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#fca5a5\" stroke-width=\"1.5\"/>\n  <text x=\"445\" y=\"36\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">3. 反向：作負功 (W &lt; 0)</text>\n  <line x1=\"380\" y1=\"105\" x2=\"510\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <rect x=\"435\" y=\"75\" width=\"40\" height=\"30\" rx=\"3\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <line x1=\"435\" y1=\"96\" x2=\"392\" y2=\"96\" stroke=\"#d97706\" stroke-width=\"2.5\"/>\n  <polygon points=\"389,96 398,91 398,101\" fill=\"#d97706\"/>\n  <text x=\"410\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#d97706\">f (摩擦)</text>\n  <line x1=\"415\" y1=\"122\" x2=\"495\" y2=\"122\" stroke=\"#059669\" stroke-width=\"2.5\"/>\n  <polygon points=\"498,122 489,117 489,127\" fill=\"#059669\"/>\n  <text x=\"455\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">位移 s</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「提著 $10\\ \\text{kg}$ 重物水平走了 $20\\ \\text{m}$，非常疲勞，所以作了很多功。」",
+          "correction": "錯！生理上的疲勞不等於物理學上的作功。手提重物向上的力與水平位移方向**垂直**（夾角 $90^\\circ$），故手對重物作功為 $0\\ \\text{J}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：起重機作功與功率計算",
+          "problem_md": "某電動起重機在 $10$ 秒內，將質量 $500\\ \\text{kg}$ 的貨物由地面鉛直等速吊升至 $8\\ \\text{m}$ 高的平台（取重力加速度 $g = 9.8\\ \\text{m/s}^2$）。求起重機至少作了多少功？平均功率為何？",
+          "hint_md": "貨物等速上升時，拉力大小等於物重 $mg$。",
+          "solution_md": "1. 貨物重量 $F = mg = 500 \\times 9.8 = 4900\\ \\text{N}$。\n2. 拉力與上升位移同向，故作功：\n$$W = F \\times h = 4900 \\times 8 = 39200\\ \\text{J}$$\n3. 平均功率：\n$$P = \\frac{W}{t} = \\frac{39200}{10} = 3920\\ \\text{W}$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：動能、位能與力學能守恆",
+      "highlight_box": {
+        "label": "能量與守恆定律",
+        "content_md": "1. **動能**：$E_k = \\frac{1}{2}mv^2$（與質量成正比、與速率平方成正比）。\n2. **重力位能**：$U = mgh$（與質量、高度成正比；$h$ 為相對於參考零位面的高度）。\n3. **力學能守恆**：若過程中**只有重力（或彈力）作功**，無摩擦力或空氣阻力消耗能量，則總力學能維持定值：\n$$E = E_k + U = \\text{定值}\\quad（\\Delta E_k = -\\Delta U）$$"
+      },
+      "markdown_content": "### 1. 功能定理\n合力對物體所作的功，等於物體**動能的變化量**：$W_{\\text{合力}} = \\Delta E_k = \\frac{1}{2}mv^2 - \\frac{1}{2}mv_0^2$。\n\n### 2. 力學能守恆的典型情境\n- **自由落體與鉛直上拋**：忽略空氣阻力時，下落過程高度 $h$ 減少（位能減少），速率 $v$ 增加（動能增加），減少的位能完全轉換為增加的動能。\n- **單擺擺動**：在兩側**最高點**時，速率 $v = 0$（動能為 $0$，位能最大）；擺至**最低點**時，高度最低（位能最小，動能與速率最大）。\n- **光滑軌道滑車**：只要軌道無摩擦，滑車從同一高度由靜止滑下，無論軌道形狀如何（斜坡或曲面），到達同一高度時的**速率必相同**（但所需時間不同）。",
+      "tables": [
+        {
+          "caption": "單擺運動各位置物理量變化比較表（以最低點為位能零點）",
+          "headers": [
+            "擺錘位置",
+            "高度 $h$",
+            "速率 $v$",
+            "重力位能 $U$",
+            "動能 $E_k$",
+            "總力學能 $E_k + U$"
+          ],
+          "rows": [
+            [
+              "左、右最高點（端點）",
+              "最大",
+              "$0$",
+              "最大",
+              "$0$",
+              "不變（等於最大位能）"
+            ],
+            [
+              "由最高點向下擺",
+              "減少",
+              "增加",
+              "減少",
+              "增加",
+              "不變"
+            ],
+            [
+              "最低點（平衡點）",
+              "$0$（最低）",
+              "最大",
+              "$0$（最小）",
+              "最大",
+              "不變（等於最大動能）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-mechanical-energy",
+          "kind": "svg",
+          "caption": "圖 1-3-2：單擺擺動過程的動能與重力位能轉換示意圖",
+          "alt_text": "單擺在左側最高點動能為零、位能最大，在最低點動能最大、位能最小，滿足力學能守恆",
+          "code": "<svg viewBox=\"0 0 540 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Ceiling -->\n  <line x1=\"120\" y1=\"25\" x2=\"420\" y2=\"25\" stroke=\"#334155\" stroke-width=\"4\"/>\n  <circle cx=\"270\" cy=\"25\" r=\"4\" fill=\"#334155\"/>\n  <!-- Arc trajectory -->\n  <path d=\"M 155 118 A 145 145 0 0 0 385 118\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <!-- Left highest position -->\n  <line x1=\"270\" y1=\"25\" x2=\"155\" y2=\"118\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <circle cx=\"155\" cy=\"118\" r=\"13\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n  <text x=\"85\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">最高點 A</text>\n  <text x=\"85\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">v = 0, Ek = 0</text>\n  <text x=\"85\" y=\"134\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">U = mgh (最大)</text>\n  <!-- Lowest position -->\n  <line x1=\"270\" y1=\"25\" x2=\"270\" y2=\"170\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <circle cx=\"270\" cy=\"170\" r=\"13\" fill=\"#34d399\" stroke=\"#047857\" stroke-width=\"2\"/>\n  <text x=\"270\" y=\"200\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#047857\">最低點 B：v 最大、Ek 最大、U = 0</text>\n  <!-- Right highest position -->\n  <line x1=\"270\" y1=\"25\" x2=\"385\" y2=\"118\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"385\" cy=\"118\" r=\"13\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"455\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">最高點 C (同高)</text>\n  <text x=\"455\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">v = 0, Ek = 0</text>\n  <text x=\"455\" y=\"134\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">U = mgh (最大)</text>\n  <!-- Height h indicator -->\n  <line x1=\"155\" y1=\"118\" x2=\"385\" y2=\"118\" stroke=\"#dc2626\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"230\" y1=\"170\" x2=\"310\" y2=\"170\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <line x1=\"205\" y1=\"118\" x2=\"205\" y2=\"170\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"195\" y=\"148\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">h</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「因為力學能守恆，所以只要有摩擦力存在，能量就不會守恆。」",
+          "correction": "錯！當有摩擦力或空氣阻力作負功時，是**力學能**（動能＋位能）不守恆（一部分轉變為熱能），但宇宙的**總能量依然守恆**（能量守恆定律永遠成立）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：光滑曲面滑下的速度計算",
+          "problem_md": "質量 $2\\ \\text{kg}$ 的滑車從高度 $5\\ \\text{m}$ 的光滑曲面頂端由靜止滑下（取 $g = 10\\ \\text{m/s}^2$，不計摩擦與空氣阻力），求滑車到達地面（高度 $0\\ \\text{m}$）時的速率。",
+          "hint_md": "全程只有重力作功，利用力學能守恆：$mgh = \\frac{1}{2}mv^2$。",
+          "solution_md": "1. 頂端總力學能 $E_{\\text{頂}} = 0 + mgh = 2 \\times 10 \\times 5 = 100\\ \\text{J}$。\n2. 地面處位能為 $0$，總力學能 $E_{\\text{底}} = \\frac{1}{2}mv^2 + 0 = \\frac{1}{2} \\times 2 \\times v^2 = v^2$。\n3. 由力學能守恆 $v^2 = 100 \\implies v = 10\\ \\text{m/s}$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：槓桿原理、滑輪與斜面（簡單機械）",
+      "highlight_box": {
+        "label": "簡單機械黃金法則",
+        "content_md": "1. **槓桿平衡條件（合力矩 $= 0$）**：$\\text{施力} \\times \\text{施力臂} = \\text{抗力} \\times \\text{抗力臂}$（$F_1 d_1 = F_2 d_2$）。\n2. **機械作功原則**：任何簡單機械都**不能省功**！理想（無摩擦）時「**省力必費時（或費距離），費力必省時（或省距離）**」。"
+      },
+      "markdown_content": "### 1. 力矩與槓桿分類\n力矩大小 $= \\text{力} \\times \\text{力臂}$（支點到力作用線的**垂直距離**），單位為 $\\text{N}\\cdot\\text{m}$。依支點、施力點與抗力點的相對位置，槓桿分為三類：\n- **省力槓桿**（施力臂 $>$ 抗力臂）：如開瓶器、剪鐵絲的鋼絲鉗、獨輪車。\n- **費力槓桿**（施力臂 $<$ 抗力臂）：如掃把、筷子、鑷子、釣魚竿、麵包夾（換取操作方便或省距離）。\n- **等臂槓桿**（施力臂 $=$ 抗力臂）：如等臂天平、翹翹板。\n\n### 2. 滑輪與斜面\n- **定滑輪**：支點在輪軸中心，屬於**等臂槓桿**，**不省力也不費力**（$F = W$），但可**改變施力方向**。\n- **動滑輪**：支點在繩端與輪的切點，施力臂為抗力臂的 $2$ 倍。不計滑輪重與摩擦時，**可省一半力**（$F = \\frac{W}{2}$），但繩子需拉動**兩倍距離**（$s = 2h$）。\n- **光滑斜面**：物重 $W$ 沿斜長 $L$、斜高 $h$ 的光滑斜面等速推上頂端時，由功守恆 $F \\cdot L = W \\cdot h \\implies F = W \\cdot \\frac{h}{L}$，斜面愈平緩愈省力。",
+      "tables": [
+        {
+          "caption": "國中四大簡單機械特性與省力/作功比較表（理想無摩擦）",
+          "headers": [
+            "簡單機械",
+            "原理對應",
+            "施力 $F$ 與物重 $W$ 關係",
+            "施力位移 $s$ 與物體上升 $h$ 關係",
+            "作功大小 ($W_{\\text{功}} = Fs$)"
+          ],
+          "rows": [
+            [
+              "定滑輪",
+              "等臂槓桿",
+              "$F = W$（不省力，可改方向）",
+              "$s = h$",
+              "$W_{\\text{功}} = Wh$（不省功）"
+            ],
+            [
+              "動滑輪",
+              "省力槓桿（$2:1$）",
+              "$F = \\frac{1}{2}W$（省力一半）",
+              "$s = 2h$（費距離兩倍）",
+              "$W_{\\text{功}} = Wh$（不省功）"
+            ],
+            [
+              "輪軸（施力於輪）",
+              "省力槓桿（$R:r$）",
+              "$F = W \\cdot \\frac{r}{R}$（省力）",
+              "$s = h \\cdot \\frac{R}{r}$（費距離）",
+              "$W_{\\text{功}} = Wh$（不省功）"
+            ],
+            [
+              "光滑斜面",
+              "功守恆",
+              "$F = W \\cdot \\frac{h}{L}$（省力）",
+              "$s = L$（費距離）",
+              "$W_{\\text{功}} = Wh$（不省功）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-pulleys-lever",
+          "kind": "svg",
+          "caption": "圖 1-3-3：定滑輪、動滑輪與槓桿力臂結構對照圖",
+          "alt_text": "左側定滑輪不省力但改變施力方向，中間動滑輪兩條繩分擔重量可省力一半，右側槓桿標示支點與力臂關係",
+          "code": "<svg viewBox=\"0 0 540 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Fixed Pulley -->\n  <text x=\"90\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">定滑輪 (F = W)</text>\n  <line x1=\"40\" y1=\"34\" x2=\"140\" y2=\"34\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <line x1=\"90\" y1=\"34\" x2=\"90\" y2=\"65\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <circle cx=\"90\" cy=\"65\" r=\"20\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <circle cx=\"90\" cy=\"65\" r=\"3\" fill=\"#1e3a8a\"/>\n  <line x1=\"70\" y1=\"65\" x2=\"70\" y2=\"135\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <rect x=\"55\" y=\"135\" width=\"30\" height=\"28\" rx=\"3\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n  <text x=\"70\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">W</text>\n  <line x1=\"110\" y1=\"65\" x2=\"110\" y2=\"125\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <line x1=\"110\" y1=\"110\" x2=\"110\" y2=\"142\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <polygon points=\"110,146 105,137 115,137\" fill=\"#dc2626\"/>\n  <text x=\"125\" y=\"132\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">F</text>\n  <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">拉下 s，重物升 h (s = h)</text>\n  <!-- Middle: Movable Pulley -->\n  <text x=\"265\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#065f46\">動滑輪 (F = W/2)</text>\n  <line x1=\"215\" y1=\"34\" x2=\"315\" y2=\"34\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <line x1=\"245\" y1=\"34\" x2=\"245\" y2=\"100\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <circle cx=\"265\" cy=\"100\" r=\"20\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <circle cx=\"265\" cy=\"100\" r=\"3\" fill=\"#065f46\"/>\n  <line x1=\"265\" y1=\"100\" x2=\"265\" y2=\"135\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <rect x=\"250\" y=\"135\" width=\"30\" height=\"28\" rx=\"3\" fill=\"#6ee7b7\" stroke=\"#047857\" stroke-width=\"1.8\"/>\n  <text x=\"265\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#065f46\">W</text>\n  <line x1=\"285\" y1=\"100\" x2=\"285\" y2=\"52\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <line x1=\"285\" y1=\"68\" x2=\"285\" y2=\"44\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <polygon points=\"285,40 280,49 290,49\" fill=\"#dc2626\"/>\n  <text x=\"300\" y=\"56\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">F</text>\n  <text x=\"265\" y=\"188\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">拉上 s，重物升 h (s = 2h)</text>\n  <!-- Right: Lever -->\n  <text x=\"440\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#9a3412\">省力槓桿 (F₁d₁ = F₂d₂)</text>\n  <line x1=\"365\" y1=\"110\" x2=\"515\" y2=\"110\" stroke=\"#78350f\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <polygon points=\"405,113 395,135 415,135\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n  <text x=\"405\" y=\"150\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">支點</text>\n  <!-- Load F2 -->\n  <line x1=\"375\" y1=\"110\" x2=\"375\" y2=\"145\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <polygon points=\"375,149 370,140 380,140\" fill=\"#2563eb\"/>\n  <text x=\"362\" y=\"142\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">F₂</text>\n  <!-- Effort F1 -->\n  <line x1=\"505\" y1=\"110\" x2=\"505\" y2=\"145\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <polygon points=\"505,149 500,140 510,140\" fill=\"#dc2626\"/>\n  <text x=\"514\" y=\"142\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">F₁</text>\n  <!-- Arm labels -->\n  <line x1=\"375\" y1=\"92\" x2=\"405\" y2=\"92\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <text x=\"390\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">d₂</text>\n  <line x1=\"405\" y1=\"92\" x2=\"505\" y2=\"92\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"455\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">d₁ (較長)</text>\n  <text x=\"440\" y=\"188\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">d₁ &gt; d₂ ⇒ F₁ &lt; F₂ (省力)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "使用動滑輪或斜面比較省力，所以對物體作的功也比較少。",
+          "correction": "錯！機械只能「省力」或「省時」，**絕對不能省功**。在理想無摩擦下，無論用定滑輪、動滑輪還是斜面將重物舉高相同高度 $h$，所需作的最小功皆等於 $mgh$；實際上有摩擦時，使用機械反而還要多作額外的功克服摩擦！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：動滑輪與作功計算（含滑輪重）",
+          "problem_md": "如圖所示，若使用一個質量 $2\\ \\text{kg}$ 的動滑輪，將質量 $18\\ \\text{kg}$ 的貨物等速垂直吊起 $3\\ \\text{m}$（不計繩重與摩擦力，取 $g = 10\\ \\text{m/s}^2$），求：(1) 至少需施向上拉力 $F$ 為多少牛頓？(2) 繩端需向上拉動幾公尺？(3) 施力者共作功多少焦耳？",
+          "hint_md": "動滑輪上升時，動滑輪本身的重量也必須由兩段繩子一起分擔。",
+          "solution_md": "1. 總重 $W_{\\text{總}} = (18 + 2) \\times 10 = 200\\ \\text{N}$，由兩段繩子均勻分擔，故拉力 $F = \\frac{200}{2} = 100\\ \\text{N}$。\n2. 貨物上升 $h = 3\\ \\text{m}$，動滑輪繩端拉動距離 $s = 2h = 6\\ \\text{m}$。\n3. 施力者作功 $W = F \\times s = 100 \\times 6 = 600\\ \\text{J}$（其中 $18 \\times 10 \\times 3 = 540\\ \\text{J}$ 增加貨物位能，另外 $60\\ \\text{J}$ 增加滑輪位能）。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一種日常生活中的現象，施力對物體**有作功**？",
+      "options": [
+        "(A) 小明背著書包在水平操場上等速前進 $50\\ \\text{m}$",
+        "(B) 工人推著推車沿斜坡向上走上貨車",
+        "(C) 人造衛星受地球引力作用，繞地球作等速率圓周運動",
+        "(D) 舉重選手將槓鈴舉在頭頂上方靜止不動維持 $5$ 秒"
+      ],
+      "answer": "(B)",
+      "explanation_md": "(A) 力向上與水平位移垂直，不作功；(D) 位移為 $0$，不作功；(C) 向心力永遠與切線速度方向垂直，不作功；(B) 推力與沿斜坡向上的位移同方向，對推車作正功。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "將一顆質量 $0.5\\ \\text{kg}$ 的球從距離地面 $20\\ \\text{m}$ 高的陽台由靜止自由落下（不計空氣阻力，取 $g = 10\\ \\text{m/s}^2$）。當球落至距離地面 $5\\ \\text{m}$ 高處時，其動能為多少焦耳？",
+      "options": [
+        "(A) $25\\ \\text{J}$",
+        "(B) $50\\ \\text{J}$",
+        "(C) $75\\ \\text{J}$",
+        "(D) $100\\ \\text{J}$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "由力學能守恆定律，減少的重力位能完全轉換為動能。下降高度 $\\Delta h = 20 - 5 = 15\\ \\text{m}$，故動能 $E_k = mg\\Delta h = 0.5 \\times 10 \\times 15 = 75\\ \\text{J}$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "利用長 $5\\ \\text{m}$、高 $2\\ \\text{m}$ 的斜面，以平行於斜面向上、大小為 $120\\ \\text{N}$ 的推力，將重量 $250\\ \\text{N}$ 的木箱等速推上斜面頂端。請問：(1) 推力共作功多少焦耳？(2) 過程中克服摩擦力消耗了多少焦耳的能量？",
+      "answer": "(1) 600 J；(2) 100 J",
+      "explanation_md": "(1) 推力與沿斜面位移同向，作功 $W_{\\text{推}} = F \\times L = 120 \\times 5 = 600\\ \\text{J}$。\n(2) 木箱增加的重力位能 $\\Delta U = W_{\\text{重}} \\times h = 250 \\times 2 = 500\\ \\text{J}$。因等速推動，動能不變，故消耗於克服摩擦力的熱能為 $600 - 500 = 100\\ \\text{J}$。",
+      "answer_type": "calculation",
+      "answer_display": "$(1)\\ 600\\ \\text{J}$；$(2)\\ 100\\ \\text{J}$"
+    }
+  ],
+  "extensions": []
+}

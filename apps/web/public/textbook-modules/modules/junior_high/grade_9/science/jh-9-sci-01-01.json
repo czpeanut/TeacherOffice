@@ -1,0 +1,224 @@
+{
+  "id": "jh-9-sci-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "上",
+    "subject": "science",
+    "subject_name": "自然（理化／地科）",
+    "unit_code": "1",
+    "unit_title": "第五冊（九上）：直線運動、牛頓定律、功與能、基本電學與地科上",
+    "section_code": "1-1",
+    "section_title": "位置、位移、速度與等加速度運動 (x-t / v-t 圖)",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "位置與位移",
+      "速率與速度",
+      "x-t圖",
+      "v-t圖",
+      "等加速度運動",
+      "自由落體",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：位置、位移與速度的物理意義",
+      "highlight_box": {
+        "label": "核心定義與換算",
+        "content_md": "1. **位移** $\\Delta x = x_{\\text{末}} - x_{\\text{初}}$（有方向性）；**路徑長** $L$ 為實際走過的軌跡總長（恆為正或 $0$）。\n2. **平均速度** $\\bar{v} = \\frac{\\Delta x}{\\Delta t}$（有方向）；**平均速率** $= \\frac{L}{\\Delta t}$（無方向）。\n3. **單位換算口訣**：$1\\ \\text{m/s} = 3.6\\ \\text{km/h}$（由 $\\text{m/s}$ 換成 $\\text{km/h}$ 乘以 $3.6$；反之除以 $3.6$）。"
+      },
+      "markdown_content": "描述物體在直線上的運動時，必須先選定**參考點（原點）**、**正方向**與**單位長度**，才能精確標定位置 $x$。\n\n### 1. 位移 vs. 路徑長\n- **位移（$\\Delta x$）**：起點指向終點的直線距離與方向（向量），只與初、末位置有關，與過程無關。若物體回到原出發點，則位移 $\\Delta x = 0$。\n- **路徑長（$L$）**：物體實際運動軌跡的總長度（純量），只要有移動，路徑長必持續增加。\n- 兩者大小關係永遠滿足：**路徑長 $\\ge$ 位移大小**（僅在「單方向直線運動不折返」時，兩者相等）。\n\n### 2. 平均速度 vs. 瞬時速度\n- **平均速度**：一段時間 $\\Delta t$ 內的位移變化，反映整體的快慢與方向。\n- **瞬時速度**：某一時刻（$\\Delta t \\to 0$）的速度，例如汽車儀表板上的時速表顯示的數值即是**瞬時速率**。",
+      "tables": [
+        {
+          "caption": "運動學四大基本物理量比較表",
+          "headers": [
+            "物理量",
+            "定義與公式",
+            "有無方向性",
+            "常用單位",
+            "折返回到原點時"
+          ],
+          "rows": [
+            [
+              "位移（$\\Delta x$）",
+              "$x_{\\text{末}} - x_{\\text{初}}$",
+              "有（向量）",
+              "$\\text{m}$、$\\text{cm}$",
+              "位移 $= 0$"
+            ],
+            [
+              "路徑長（$L$）",
+              "實際軌跡總長",
+              "無（純量）",
+              "$\\text{m}$、$\\text{cm}$",
+              "路徑長 $> 0$"
+            ],
+            [
+              "平均速度（$\\bar{v}$）",
+              "$\\frac{\\text{位移}}{\\text{時間}} = \\frac{\\Delta x}{\\Delta t}$",
+              "有（向量）",
+              "$\\text{m/s}$、$\\text{km/h}$",
+              "平均速度 $= 0$"
+            ],
+            [
+              "平均速率",
+              "$\\frac{\\text{路徑長}}{\\text{時間}} = \\frac{L}{\\Delta t}$",
+              "無（純量）",
+              "$\\text{m/s}$、$\\text{km/h}$",
+              "平均速率 $> 0$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-displacement-distance",
+          "kind": "svg",
+          "caption": "圖 1-1-1：直線折返運動中「位移」與「路徑長」的差異比較",
+          "alt_text": "數線上物體從 x=2 出發向右移動到 x=8，再向左折返到 x=-2，標示路徑長為16與位移為-4",
+          "code": "<svg viewBox=\"0 0 540 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Number line -->\n  <line x1=\"40\" y1=\"140\" x2=\"500\" y2=\"140\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <polygon points=\"500,140 490,134 490,146\" fill=\"#334155\"/>\n  <text x=\"505\" y=\"145\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">x (m)</text>\n  <!-- Ticks: -4 to 10, scale 1 unit = 30px, origin at x=160 -->\n  <line x1=\"100\" y1=\"134\" x2=\"100\" y2=\"146\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"92\" y=\"163\" font-size=\"12\" fill=\"#334155\">-2</text>\n  <line x1=\"160\" y1=\"134\" x2=\"160\" y2=\"146\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"156\" y=\"163\" font-size=\"12\" fill=\"#334155\">0</text>\n  <line x1=\"220\" y1=\"134\" x2=\"220\" y2=\"146\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"216\" y=\"163\" font-size=\"12\" fill=\"#334155\">2</text>\n  <line x1=\"400\" y1=\"134\" x2=\"400\" y2=\"146\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"396\" y=\"163\" font-size=\"12\" fill=\"#334155\">8</text>\n  <!-- Start and End markers -->\n  <circle cx=\"220\" cy=\"140\" r=\"5\" fill=\"#2563eb\"/>\n  <text x=\"208\" y=\"182\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">起點(2)</text>\n  <circle cx=\"100\" cy=\"140\" r=\"5\" fill=\"#dc2626\"/>\n  <text x=\"85\" y=\"182\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">終點(-2)</text>\n  <!-- Path 1: 2 to 8 (y=95) -->\n  <path d=\"M 220 128 L 220 95 L 400 95 L 400 128\" fill=\"none\" stroke=\"#0d9488\" stroke-width=\"2.2\" stroke-dasharray=\"5,3\"/>\n  <polygon points=\"320,95 310,90 310,100\" fill=\"#0d9488\"/>\n  <text x=\"310\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0d9488\">先向右走 6 m</text>\n  <!-- Path 2: 8 to -2 (y=52) -->\n  <path d=\"M 400 95 L 400 52 L 100 52 L 100 128\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.2\" stroke-dasharray=\"5,3\"/>\n  <polygon points=\"240,52 250,47 250,57\" fill=\"#d97706\"/>\n  <text x=\"250\" y=\"40\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#d97706\">再向左折返 10 m（總路徑長 = 16 m）</text>\n  <!-- Displacement arrow: 2 to -2 (y=118) -->\n  <line x1=\"220\" y1=\"118\" x2=\"104\" y2=\"118\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n  <polygon points=\"100,118 110,113 110,123\" fill=\"#dc2626\"/>\n  <text x=\"162\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">位移 Δx = -4 m</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "往返同一段路程時，全程平均速率等於「去程速率與回程速率的算術平均數」。",
+          "correction": "錯！平均速率必須用「總路徑長 $\\div$ 總時間」計算。若去程速率 $v_1$、回程速率 $v_2$ 且距離相同，則平均速率為 $\\frac{2 v_1 v_2}{v_1 + v_2}$（調和平均數），**小於**算術平均數！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：往返運動的平均速度與平均速率",
+          "problem_md": "小華沿筆直跑道慢跑，先以 $4\\ \\text{m/s}$ 的速率向東跑了 $100\\ \\text{m}$，隨即折返以 $2\\ \\text{m/s}$ 的速率向西走回起點。求全程的：(1) 平均速度；(2) 平均速率。",
+          "hint_md": "分別算出「去程時間」與「回程時間」，再代入總位移與總路徑長。",
+          "solution_md": "1. 去程時間 $t_1 = \\frac{100}{4} = 25\\ \\text{s}$；回程時間 $t_2 = \\frac{100}{2} = 50\\ \\text{s}$，總時間 $t = 25 + 50 = 75\\ \\text{s}$。\n2. 因為回到起點，總位移 $\\Delta x = 0\\ \\text{m}$，故**平均速度** $= \\frac{0}{75} = 0\\ \\text{m/s}$。\n3. 總路徑長 $L = 100 + 100 = 200\\ \\text{m}$，故**平均速率** $= \\frac{200}{75} = \\frac{8}{3} \\approx 2.67\\ \\text{m/s}$（注意並非 $\\frac{4+2}{2} = 3\\ \\text{m/s}$）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：x-t 圖、v-t 圖判讀與等加速度運動",
+      "highlight_box": {
+        "label": "圖形解題密技與三大公式",
+        "content_md": "- **$x\\text{-}t$ 圖**：斜率 $=$ **速度 $v$**（水平線代表靜止，斜直線代表等速度運動，曲線代表變速度運動）。\n- **$v\\text{-}t$ 圖**：斜率 $=$ **加速度 $a$**；圖線與時間軸所圍**面積 $=$ 位移 $\\Delta x$**。\n- **等加速度三大公式**：\n  1. $v = v_0 + at$\n  2. $\\Delta x = v_0 t + \\frac{1}{2}at^2 = \\frac{v_0 + v}{2} \\cdot t$\n  3. $v^2 = v_0^2 + 2a\\Delta x$"
+      },
+      "markdown_content": "### 1. 加速度（$a$）與運動狀態判別\n加速度定義為單位時間內的速度變化量：$a = \\frac{\\Delta v}{\\Delta t} = \\frac{v - v_0}{t}$，單位為 $\\text{m/s}^2$。\n- **速度與加速度「同向」**（$v$ 與 $a$ 同正或同負）：物體**愈走愈快**（加速）。\n- **速度與加速度「反向」**（$v$ 與 $a$ 一正一負）：物體**愈走愈慢**（減速），直到 $v = 0$ 時折返。\n\n### 2. 打點計時器與自由落體\n- **打點計時器**：若打點頻率為 $f\\ (\\text{Hz})$，則相鄰兩點的時間間隔 $T = \\frac{1}{f}$。等加速度運動中，相鄰相等時間間隔內的位移差為定值：$\\Delta x_2 - \\Delta x_1 = aT^2$。\n- **自由落體**：不計空氣阻力時，物體由靜止僅受重力下落，屬於初速 $v_0 = 0$、加速度 $a = g \\approx 9.8\\ \\text{m/s}^2$（方向向下）的等加速度運動。不同質量的物體在同一高度同時釋放，會**同時著地**。",
+      "tables": [
+        {
+          "caption": "x-t 圖、v-t 圖與 a-t 圖物理意義對照表",
+          "headers": [
+            "圖形種類",
+            "圖線為水平線",
+            "圖線為斜直線",
+            "斜率意義",
+            "圖線下面積意義"
+          ],
+          "rows": [
+            [
+              "$x\\text{-}t$ 圖",
+              "物體**靜止**（$v = 0$）",
+              "**等速度**運動（$a = 0$）",
+              "速度 $v$",
+              "無物理意義"
+            ],
+            [
+              "$v\\text{-}t$ 圖",
+              "**等速度**運動（$a = 0$）",
+              "**等加速度**運動（$a =$ 定值）",
+              "加速度 $a$",
+              "位移 $\\Delta x$（時間軸上方為正、下方為負）"
+            ],
+            [
+              "$a\\text{-}t$ 圖",
+              "**等加速度**運動",
+              "變加速度運動",
+              "加速度變化率",
+              "速度變化量 $\\Delta v$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-xt-vt-graphs",
+          "kind": "svg",
+          "caption": "圖 1-1-2：x-t 圖斜率與 v-t 圖面積（位移）物理意義示意圖",
+          "alt_text": "左側為x-t圖顯示斜率代表速度，右側為v-t圖顯示斜率代表加速度且梯形面積代表位移",
+          "code": "<svg viewBox=\"0 0 540 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: x-t graph -->\n  <text x=\"130\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">x - t 圖（等速度運動）</text>\n  <line x1=\"55\" y1=\"165\" x2=\"230\" y2=\"165\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"55\" y1=\"165\" x2=\"55\" y2=\"35\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"235\" y=\"169\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">t</text>\n  <text x=\"42\" y=\"42\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">x</text>\n  <!-- Line in x-t -->\n  <line x1=\"55\" y1=\"140\" x2=\"210\" y2=\"55\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n  <!-- Slope triangle -->\n  <line x1=\"110\" y1=\"110\" x2=\"175\" y2=\"110\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"175\" y1=\"110\" x2=\"175\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <text x=\"142\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">Δt</text>\n  <text x=\"190\" y=\"96\" font-size=\"12\" fill=\"#475569\">Δx</text>\n  <text x=\"130\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">斜率 = Δx / Δt = 速度 v</text>\n  <!-- Right: v-t graph -->\n  <text x=\"395\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#065f46\">v - t 圖（等加速度運動）</text>\n  <line x1=\"310\" y1=\"165\" x2=\"495\" y2=\"165\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"310\" y1=\"165\" x2=\"310\" y2=\"35\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"169\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">t</text>\n  <text x=\"296\" y=\"42\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">v</text>\n  <!-- Shaded area -->\n  <polygon points=\"310,165 310,125 460,55 460,165\" fill=\"#a7f3d0\" opacity=\"0.6\"/>\n  <line x1=\"310\" y1=\"125\" x2=\"460\" y2=\"55\" stroke=\"#059669\" stroke-width=\"3\"/>\n  <text x=\"290\" y=\"129\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">v₀</text>\n  <text x=\"385\" y=\"135\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#065f46\">面積 = 位移 Δx</text>\n  <text x=\"370\" y=\"80\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\" transform=\"rotate(-25 370 80)\">斜率 = 加速度 a</text>\n  <text x=\"402\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#065f46\">Δx = ½ (v₀ + v) × t</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「負加速度」就是物體一定在「減速」；只要速度為 $0$，加速度也必為 $0$。",
+          "correction": "錯！(1) 當速度也為負值時，負加速度代表向負方向「加速」；只有速度與加速度**異號（反向）**才是減速。(2) 上拋至最高點時瞬時速度 $v = 0$，但此時仍受重力，加速度仍為 $g = 9.8\\ \\text{m/s}^2$（向下），並不為 $0$！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：利用 v-t 圖求加速度與煞車距離",
+          "problem_md": "汽車以 $72\\ \\text{km/h}$ 的等速度行駛，駕駛發現前方路障後立刻踩煞車，歷時 $4$ 秒均勻減速至完全停止。求：(1) 煞車期間的加速度；(2) 煞車滑行距離。",
+          "hint_md": "先將 $72\\ \\text{km/h}$ 換算為 $\\text{m/s}$，再畫出三角形的 $v\\text{-}t$ 圖求斜率與面積。",
+          "solution_md": "1. 單位換算：初速 $v_0 = \\frac{72}{3.6} = 20\\ \\text{m/s}$，末速 $v = 0\\ \\text{m/s}$。\n2. 加速度 $a = \\frac{v - v_0}{t} = \\frac{0 - 20}{4} = -5\\ \\text{m/s}^2$（負號表示加速度方向與初速相反）。\n3. 利用 $v\\text{-}t$ 圖面積（三角形面積）求位移：\n$$\\Delta x = \\frac{1}{2} \\times 4 \\times 20 = 40\\ \\text{m}$$"
+        },
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：打點計時器紙帶分析",
+          "problem_md": "某打點計時器頻率為 $20\\ \\text{Hz}$，打出的紙帶相鄰兩點距離依序為 $4\\ \\text{cm}$、$7\\ \\text{cm}$、$10\\ \\text{cm}$、$13\\ \\text{cm}$，求物體運動的加速度大小（單位：$\\text{m/s}^2$）。",
+          "hint_md": "先由頻率求出相鄰兩點時間間隔 $T = \\frac{1}{f}$，再利用 $\\Delta x_{\\text{差}} = a T^2$。",
+          "solution_md": "1. 時間間隔 $T = \\frac{1}{20} = 0.05\\ \\text{s}$。\n2. 相鄰間隔的位移差 $\\Delta x_2 - \\Delta x_1 = 7 - 4 = 3\\ \\text{cm} = 0.03\\ \\text{m}$。\n3. 由公式 $\\Delta x_{\\text{差}} = a T^2$：\n$$0.03 = a \\times (0.05)^2 = 0.0025 a \\implies a = 12\\ \\text{m/s}^2$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "某車沿直線公路行駛，若於前 $2$ 秒向東移動 $16\\ \\text{m}$，接下來的 $2$ 秒靜止不動，最後 $4$ 秒向西移動 $32\\ \\text{m}$。請問這 $8$ 秒內汽車的平均速度與平均速率分別為何？",
+      "options": [
+        "(A) 平均速度 $2\\ \\text{m/s}$ 向東；平均速率 $6\\ \\text{m/s}$",
+        "(B) 平均速度 $6\\ \\text{m/s}$ 向西；平均速率 $2\\ \\text{m/s}$",
+        "(C) 平均速度 $2\\ \\text{m/s}$ 向西；平均速率 $6\\ \\text{m/s}$",
+        "(D) 平均速度 $0\\ \\text{m/s}$；平均速率 $6\\ \\text{m/s}$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "設向東為正，總位移 $\\Delta x = +16 + 0 - 32 = -16\\ \\text{m}$（即向西 $16\\ \\text{m}$），總時間 $t = 2 + 2 + 4 = 8\\ \\text{s}$，故平均速度 $= \\frac{-16}{8} = -2\\ \\text{m/s}$（$2\\ \\text{m/s}$ 向西）。總路徑長 $L = 16 + 0 + 32 = 48\\ \\text{m}$，故平均速率 $= \\frac{48}{8} = 6\\ \\text{m/s}$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "在無空氣阻力的情況下，將質量 $1\\ \\text{kg}$ 的鐵球與質量 $100\\ \\text{g}$ 的羽毛從同一高度同時由靜止釋放，下列敘述何者正確？",
+      "options": [
+        "(A) 鐵球受到的重力較大，因此加速度較大、較先著地",
+        "(B) 羽毛質量較小，落下過程中的加速度小於鐵球",
+        "(C) 兩者著地時的速度相同，但鐵球較先著地",
+        "(D) 兩者著地時的速度大小相同，且同時著地"
+      ],
+      "answer": "(D)",
+      "explanation_md": "自由落體的加速度皆為重力加速度 $g \\approx 9.8\\ \\text{m/s}^2$，與物體質量無關。由同一高度由靜止落下，落下時間與著地末速均相同，故同時著地。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "一物體沿直線作等加速度運動，在 $t = 0$ 時的速度為 $+12\\ \\text{m/s}$，加速度為 $-3\\ \\text{m/s}^2$，則從 $t = 0$ 到 $t = 6$ 秒這段期間，物體移動的**路徑長**為多少公尺？",
+      "answer": "30",
+      "explanation_md": "先找出折返時刻（$v = 0$）：$0 = 12 + (-3)t \\implies t = 4\\ \\text{s}$。前 $4$ 秒向正方向移動位移 $\\Delta x_1 = \\frac{1}{2} \\times 4 \\times 12 = +24\\ \\text{m}$；第 $4$ 至 $6$ 秒（共 $2$ 秒）末速為 $v = 12 + (-3)(6) = -6\\ \\text{m/s}$，向負方向折返移動距離 $|\\Delta x_2| = \\frac{1}{2} \\times 2 \\times 6 = 6\\ \\text{m}$。因此總路徑長為 $24 + 6 = 30\\ \\text{m}$。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

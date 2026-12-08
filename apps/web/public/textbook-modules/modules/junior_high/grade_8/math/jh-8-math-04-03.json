@@ -1,0 +1,284 @@
+{
+  "id": "jh-8-math-04-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "4",
+    "unit_title": "第四冊 Ch3–4：平面幾何（三角形與平行）",
+    "section_code": "4-1",
+    "section_title": "平行線判定、平行四邊形與特殊四邊形",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "平行線",
+      "同位角",
+      "內錯角",
+      "同側內角",
+      "平行四邊形",
+      "菱形",
+      "矩形",
+      "梯形",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 60
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：平行線的截角性質與平行線判定",
+      "highlight_box": {
+        "label": "核心定理與口訣",
+        "content_md": "1. **平行線定義**：同一平面上，兩條不相交的直線互相平行（記作 $L_1 // L_2$）；兩平行線間的**垂直距離處處相等**。\n2. **截角三大性質**（若 $L_1 // L_2$ 且被截線 $M$ 所截）：\n   - **同位角相等**（F 字型）\n   - **內錯角相等**（Z 字型）\n   - **同側內角互補**（相加 $= 180^\\circ$，C 字型）\n3. **平行線判定（逆定理）**：只要同位角相等、內錯角相等、或同側內角互補（三者滿足其一），即可判定 **$L_1 // L_2$**。"
+      },
+      "markdown_content": "### 1. 「等底同高」面積不變性質\n因為平行線間處處等距，若兩個三角形共用同一底邊，且第三頂點分別在對面的平行線上，則這兩個三角形**等底同高，面積必相等**！此性質在會考與段考的「面積搬移」問題極為常見。\n\n### 2. 折線型平行線問題（拐角輔助線）\n當兩平行線中間出現折線（如閃電型、M 字型、凸出尖角）時，解題絕招是：**「過每一個轉折點，作平行於兩平行線的輔助線」**，即可利用內錯角相等或同側內角互補逐段求出角度！",
+      "tables": [
+        {
+          "caption": "平行線截角與輔助線模型速查表",
+          "headers": [
+            "圖形模型",
+            "對應性質 / 口訣",
+            "常用角度結論"
+          ],
+          "rows": [
+            [
+              "F 字型（同位角）",
+              "兩平行線同一側、同一方位角",
+              "$\\angle 1 = \\angle 2$"
+            ],
+            [
+              "Z 字型（內錯角）",
+              "兩平行線內側、截線兩側交錯角",
+              "$\\angle 1 = \\angle 2$"
+            ],
+            [
+              "C 字型（同側內角）",
+              "兩平行線內側、截線同一側兩角",
+              "$\\angle 1 + \\angle 2 = 180^\\circ$"
+            ],
+            [
+              "M 字型（閃電折線）",
+              "過折點作平行輔助線拆成兩組內錯角",
+              "尖角（開口朝左）之和 $=$ 開口朝右角之和"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-parallel-angles",
+          "kind": "svg",
+          "caption": "圖 4-1-1：平行線截角關係（L₁ // L₂）與閃電折線輔助線示意圖",
+          "alt_text": "左圖顯示兩平行線 L1 與 L2 被截線所截的同位角、內錯角與同側內角標記；右圖顯示過折點 P 作平行輔助線的 M 字型",
+          "code": "<svg viewBox=\"0 0 500 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: L1 // L2 cut by transversal M -->\n  <line x1=\"30\" y1=\"60\" x2=\"225\" y2=\"60\" stroke=\"#1d6fa5\" stroke-width=\"2.4\"/>\n  <line x1=\"30\" y1=\"145\" x2=\"225\" y2=\"145\" stroke=\"#1d6fa5\" stroke-width=\"2.4\"/>\n  <line x1=\"85\" y1=\"18\" x2=\"175\" y2=\"182\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <text x=\"18\" y=\"65\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d6fa5\">L₁</text>\n  <text x=\"18\" y=\"150\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d6fa5\">L₂</text>\n  <text x=\"176\" y=\"188\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">M</text>\n  <!-- Angles: intersection1=(108.1,60), intersection2=(154.7,145) -->\n  <text x=\"124\" y=\"52\" font-size=\"12\" font-weight=\"bold\" fill=\"#e11d48\">∠1</text>\n  <text x=\"92\" y=\"80\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">∠3</text>\n  <text x=\"126\" y=\"80\" font-size=\"12\" font-weight=\"bold\" fill=\"#d35400\">∠4</text>\n  <text x=\"170\" y=\"138\" font-size=\"12\" font-weight=\"bold\" fill=\"#e11d48\">∠2</text>\n  <text x=\"102\" y=\"196\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">L₁ // L₂ ⇒ ∠1=∠2 (同位), ∠2=∠3 (內錯)</text>\n  <!-- Right: Zigzag M-shape with dashed helper line -->\n  <line x1=\"275\" y1=\"50\" x2=\"470\" y2=\"50\" stroke=\"#1d6fa5\" stroke-width=\"2.4\"/>\n  <line x1=\"275\" y1=\"155\" x2=\"470\" y2=\"155\" stroke=\"#1d6fa5\" stroke-width=\"2.4\"/>\n  <polyline points=\"330,50 405,102.5 340,155\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"2.5\"/>\n  <line x1=\"285\" y1=\"102.5\" x2=\"460\" y2=\"102.5\" stroke=\"#1e8449\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <circle cx=\"405\" cy=\"102.5\" r=\"4\" fill=\"#d35400\"/>\n  <text x=\"325\" y=\"40\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">A</text>\n  <text x=\"414\" y=\"96\" font-size=\"12\" font-weight=\"bold\" fill=\"#d35400\">P</text>\n  <text x=\"335\" y=\"174\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">B</text>\n  <text x=\"352\" y=\"68\" font-size=\"12\" font-weight=\"bold\" fill=\"#e11d48\">α</text>\n  <text x=\"362\" y=\"148\" font-size=\"12\" font-weight=\"bold\" fill=\"#e11d48\">β</text>\n  <text x=\"375\" y=\"196\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">過 P 作平行線 ⇒ ∠APB = α + β</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要看到圖形有兩條線被第三條線切過，就直接寫「同位角相等、內錯角相等」。",
+          "correction": "錯！只有當題目明確給出兩直線**平行（$L_1 // L_2$）**時，同位角、內錯角才會相等！若兩線不平行，截角名稱依然叫同位角或內錯角，但度數並不相等。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：平行線判定與折線角度計算",
+          "problem_md": "已知 $L_1 // L_2$，折線 $A-P-B$ 位於兩平行線之間，其中 $A$ 在 $L_1$ 上、$B$ 在 $L_2$ 上，若 $\\angle A$ 與 $L_1$ 向右夾角為 $38^\\circ$（朝右下），$\\angle B$ 與 $L_2$ 向右夾角為 $47^\\circ$（朝右上），求開口朝左的 $\\angle APB$ 度數。",
+          "hint_md": "過頂點 $P$ 作一條同時平行於 $L_1$ 與 $L_2$ 的直線 $L_3$。",
+          "solution_md": "1. 過 $P$ 作 $L_3 // L_1 // L_2$，將 $\\angle APB$ 分成上角 $\\angle 1$ 與下角 $\\angle 2$。\n2. 由內錯角相等：$\\angle 1 = 38^\\circ$，且 $\\angle 2 = 47^\\circ$。\n3. 故 $\\angle APB = 38^\\circ + 47^\\circ = 85^\\circ$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：平行四邊形的性質與判別",
+      "highlight_box": {
+        "label": "核心性質與五大判別法",
+        "content_md": "1. **定義**：兩雙對邊分別平行的四邊形（$\\overline{AB} // \\overline{CD}$ 且 $\\overline{AD} // \\overline{BC}$）。\n2. **四大性質**：(1) 兩雙對邊等長；(2) 兩雙對角相等、鄰角互補；(3) 兩對角線**互相平分**；(4) 任一對角線將其分成兩個全等三角形，兩條對角線分成**四個面積相等**的三角形。\n3. **五大判別條件**（滿足其一即為平行四邊形）：\n   - 兩雙對邊分別**平行**\n   - 兩雙對邊分別**相等**\n   - 兩雙對角分別**相等**\n   - 兩對角線**互相平分**\n   - **一雙對邊平行且相等**（最常考！）"
+      },
+      "markdown_content": "### 特別注意：不能判定平行四邊形的陷阱\n「**一雙對邊平行，另一雙對邊相等**」**不能**判定為平行四邊形！因為**等腰梯形**就滿足「一雙對邊平行（上下底）且另一雙對邊相等（兩腰）」！\n\n### 面積與坐標應用\n- 若平行四邊形 $ABCD$ 的頂點按順（逆）時針依序排列，兩對角線中點重合，可得坐標中點定理：\n  $$x_A + x_C = x_B + x_D,\\quad y_A + y_C = y_B + y_D$$\n- 若已知平面上三個固定頂點 $A, B, C$，欲找第四點 $D$ 構成平行四邊形（未指定頂點順序），則 $D$ 點共有 **$3$ 種可能位置**。",
+      "tables": [
+        {
+          "caption": "平行四邊形判別條件與常見陷阱對照表",
+          "headers": [
+            "四邊形條件",
+            "是否必為平行四邊形",
+            "反例或說明"
+          ],
+          "rows": [
+            [
+              "兩雙對邊分別相等",
+              "是",
+              "利用對角線與 SSS 全等可證"
+            ],
+            [
+              "一雙對邊平行且相等",
+              "是",
+              "連接對角線可證 SAS 全等，進而得內錯角相等"
+            ],
+            [
+              "一雙對邊平行、另一雙對邊相等",
+              "**否**",
+              "反例：**等腰梯形**"
+            ],
+            [
+              "對角線互相平分",
+              "是",
+              "利用對頂角與 SAS 全等可證"
+            ],
+            [
+              "四個內角皆等於 $90^\\circ$",
+              "是",
+              "長方形（矩形）也是平行四邊形的一種"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "以為平行四邊形的兩條對角線「一樣長」或「互相垂直」。",
+          "correction": "錯！一般平行四邊形的對角線只保證**互相平分**；只有「長方形/正方形」對角線才等長，只有「菱形/正方形/箏形」對角線才互相垂直！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：平行四邊形角度與對角線面積",
+          "problem_md": "在平行四邊形 $ABCD$ 中，已知 $\\angle A = (3x + 15)^\\circ$，$\\angle B = (2x - 10)^\\circ$，且兩對角線 $\\overline{AC}$、$\\overline{BD}$ 交於 $O$ 點。若 $\\triangle AOB$ 的面積為 $12$，求 $\\angle C$ 的度數與平行四邊形 $ABCD$ 的面積。",
+          "hint_md": "平行四邊形鄰角互補（$\\angle A + \\angle B = 180^\\circ$）、對角相等（$\\angle C = \\angle A$），且兩對角線平分出四塊等面積三角形。",
+          "solution_md": "1. 由鄰角互補得：$(3x + 15) + (2x - 10) = 180 \\implies 5x + 5 = 180 \\implies x = 35$。\n2. $\\angle A = 3(35) + 15 = 120^\\circ$，由對角相等得 $\\angle C = \\angle A = 120^\\circ$。\n3. 平行四邊形對角線互相平分，故 $\\triangle AOB、\\triangle BOC、\\triangle COD、\\triangle DOA$ 面積皆相等，總面積 $= 4 \\times 12 = 48$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：特殊四邊形（長方形、菱形、正方形、箏形與梯形）",
+      "highlight_box": {
+        "label": "對角線與面積核心公式",
+        "content_md": "1. **對角線互相垂直的四邊形**（菱形、正方形、箏形）：\n   $$\\text{面積} = \\frac{1}{2} \\times \\text{對角線長}_1 \\times \\text{對角線長}_2$$\n2. **梯形中線性質**（連接兩腰中點的線段）：\n   - **平行於上下底**，且 $\\text{中線長} = \\frac{\\text{上底} + \\text{下底}}{2}$。\n   - **梯形面積** $= \\text{中線長} \\times \\text{高}$。"
+      },
+      "markdown_content": "特殊四邊形可以依據「邊角特徵」與「對角線性質」形成嚴謹的包含關係：\n- **長方形（矩形）**：四個角皆 $90^\\circ$ 的平行四邊形 $\\rightarrow$ 對角線**等長且互相平分**。\n- **菱形**：四條邊等長的平行四邊形 $\\rightarrow$ 對角線**互相垂直平分**，且平分四個內角。\n- **正方形**：同時具備長方形與菱形的所有性質 $\\rightarrow$ 對角線**等長且互相垂直平分**。\n- **箏形（鳶形）**：兩雙鄰邊分別相等（非平行四邊形） $\\rightarrow$ 對角線**互相垂直**，且其中一條對角線平分另一條。\n- **梯形**：**恰有一雙對邊平行**；若兩腰等長則為**等腰梯形**（兩底角相等、兩對角線等長）。",
+      "tables": [
+        {
+          "caption": "國中幾何六大四邊形對角線與對稱性質總比較表",
+          "headers": [
+            "四邊形種類",
+            "對邊關係",
+            "對角線是否互相平分",
+            "對角線是否等長",
+            "對角線是否垂直"
+          ],
+          "rows": [
+            [
+              "平行四邊形",
+              "兩雙對邊平行且等長",
+              "是",
+              "不一定",
+              "不一定"
+            ],
+            [
+              "長方形（矩形）",
+              "兩雙對邊平行且等長，四內角 $90^\\circ$",
+              "是",
+              "**是**",
+              "不一定"
+            ],
+            [
+              "菱形",
+              "四邊等長，兩雙對邊平行",
+              "是",
+              "不一定",
+              "**是**"
+            ],
+            [
+              "正方形",
+              "四邊等長，四內角 $90^\\circ$",
+              "是",
+              "**是**",
+              "**是**"
+            ],
+            [
+              "箏形（鳶形）",
+              "兩雙鄰邊分別相等",
+              "僅一條被平分",
+              "不一定",
+              "**是**"
+            ],
+            [
+              "等腰梯形",
+              "一雙對邊平行，兩腰等長",
+              "否",
+              "**是**",
+              "不一定"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-quadrilateral-hierarchy",
+          "kind": "mermaid",
+          "caption": "圖 4-1-2：特殊四邊形分類與包含關係心智圖",
+          "alt_text": "四邊形依平行對邊數分為平行四邊形與梯形與箏形，平行四邊形再分為矩形與菱形，交集為正方形的心智圖",
+          "code": "flowchart TD\n    Q[\"四邊形\"] --> P[\"平行四邊形 (兩雙對邊平行)\"]\n    Q --> T[\"梯形 (恰一雙對邊平行)\"]\n    Q --> K[\"箏形 (兩雙鄰邊相等)\"]\n    P --> R[\"長方形 / <br/>矩形 (四角 90°)\"]\n    P --> Rh[\"菱形 (四邊等長)\"]\n    R --> S[\"正方形 (四角 <br/>90° 且四邊等長)\"]\n    Rh --> S\n    T --> IT[\"等腰梯形 (兩腰等長、<br/>對角線等長)\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "以為「正方形是長方形，所以所有長方形都是正方形」，或誤認「梯形也有兩雙對邊平行」。",
+          "correction": "集合包含關係是由特殊到一般：**正方形是特殊的長方形，也是特殊的菱形與平行四邊形**，但長方形不一定是正方形。另外，臺灣 108 課綱定義梯形為「**恰有一雙對邊平行**」，因此平行四邊形**不是**梯形！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：菱形面積與等腰梯形高計算",
+          "problem_md": "1. 已知菱形 $ABCD$ 的周長為 $52$，其中一條對角線 $\\overline{AC} = 10$，求菱形面積與另一條對角線 $\\overline{BD}$。\n2. 等腰梯形 $ABCD$ 中，$\\overline{AD} // \\overline{BC}$，$\\overline{AD} = 8$，$\\overline{BC} = 18$，腰長 $\\overline{AB} = \\overline{CD} = 13$，求此梯形的中線長與面積。",
+          "hint_md": "第 1 題菱形四邊等長且對角線互相垂直平分；第 2 題從 $A, D$ 向下底作雙垂線（高），利用對稱性求底邊投影長。",
+          "solution_md": "1. 菱形邊長 $= 52 \\div 4 = 13$。設對角線交於 $O$，則 $\\overline{AO} = 10 \\div 2 = 5$ 且 $\\angle AOB = 90^\\circ$。\n   在直角 $\\triangle AOB$ 中，$\\overline{BO} = \\sqrt{13^2 - 5^2} = 12$，故 $\\overline{BD} = 24$。\n   菱形面積 $= \\frac{1}{2} \\times \\overline{AC} \\times \\overline{BD} = \\frac{1}{2} \\times 10 \\times 24 = 120$。\n2. 中線長 $= \\frac{8 + 18}{2} = 13$。\n   作雙高 $\\overline{AE} \\perp \\overline{BC}$、$\\overline{DF} \\perp \\overline{BC}$，則 $\\overline{BE} = \\overline{CF} = \\frac{18 - 8}{2} = 5$。\n   在直角 $\\triangle ABE$ 中，高 $\\overline{AE} = \\sqrt{13^2 - 5^2} = 12$。\n   梯形面積 $= \\text{中線長} \\times \\text{高} = 13 \\times 12 = 156$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一組性質**同時**存在於「長方形」與「菱形」之中？",
+      "options": [
+        "(A) 對角線等長",
+        "(B) 對角線互相垂直",
+        "(C) 四條邊一樣長",
+        "(D) 對角線互相平分"
+      ],
+      "answer": "(D)",
+      "explanation_md": "長方形與菱形都是平行四邊形，皆具備「對角線互相平分」的性質。(A) 僅長方形必有；(B)(C) 僅菱形必有。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "已知一梯形的面積為 $96$ 平方公分，高為 $8$ 公分，若上底為 $9$ 公分，則下底為多少公分？",
+      "answer": "15",
+      "explanation_md": "中線長 $= \\text{面積} \\div \\text{高} = 96 \\div 8 = 12$ 公分。由 $\\frac{9 + \\text{下底}}{2} = 12$，得下底 $= 24 - 9 = 15$ 公分。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "在平行四邊形 $ABCD$ 中，$\\overline{AB} = 8$，$\\overline{BC} = 13$，作 $\\angle A$ 的角平分線交 $\\overline{BC}$ 於 $E$ 點，求線段 $\\overline{EC}$ 的長度。",
+      "answer": "5",
+      "explanation_md": "1. 因為 $\\overline{AD} // \\overline{BC}$，故 $\\angle DAE = \\angle AEB$（內錯角相等）。\n2. 又 $\\overline{AE}$ 平分 $\\angle BAD$，故 $\\angle BAE = \\angle DAE = \\angle AEB$。\n3. 因此 $\\triangle ABE$ 為等腰三角形，$\\overline{BE} = \\overline{AB} = 8$。\n4. 故 $\\overline{EC} = \\overline{BC} - \\overline{BE} = 13 - 8 = 5$。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

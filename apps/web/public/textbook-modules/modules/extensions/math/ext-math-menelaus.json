@@ -1,0 +1,158 @@
+{
+  "id": "ext-math-menelaus",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "EXT-G",
+    "unit_title": "幾何進階補充",
+    "section_code": "EXT-M1",
+    "section_title": "孟氏定理 (Menelaus's Theorem) 與共線判別",
+    "module_type": "extension",
+    "parent_section_id": "jh-9-math-01-02",
+    "difficulty": 4,
+    "tags": [
+      "孟氏定理",
+      "課外補充",
+      "比例線段",
+      "相似三角形",
+      "資優數學",
+      "科學班"
+    ],
+    "estimated_minutes": 35
+  },
+  "prerequisites": [
+    "jh-9-math-01-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "ext-c-01",
+      "title": "觀念一：孟氏定理（Menelaus's Theorem）內容與記憶口訣",
+      "highlight_box": {
+        "label": "定理公式",
+        "content_md": "一直線 $L$ 分別截 $\\triangle ABC$ 的三邊（或其延長線）於 $D, E, F$ 三點（$D$ 在直線 $BC$ 上、$E$ 在直線 $CA$ 上、$F$ 在直線 $AB$ 上），則：\n$$\\frac{\\overline{AF}}{\\overline{FB}} \\times \\frac{\\overline{BD}}{\\overline{DC}} \\times \\frac{\\overline{CE}}{\\overline{EA}} = 1$$"
+      },
+      "markdown_content": "孟氏定理是處理「**三角形內部交叉線段比例**」的神器！在科學班、資優班與高中向量分點題型中極為常見。\n\n### 記憶口訣：「繞一圈：頂 → 截點 → 頂」\n從三角形的任一頂點（例如 $A$）出發，沿著邊（或延長線）依序經過**截點**再到下一個**頂點**，最後回到原點 $A$：\n$$A \\xrightarrow{\\text{截點 } F} B \\xrightarrow{\\text{截點 } D} C \\xrightarrow{\\text{截點 } E} A$$\n每一段比值都是「**起點到截點**」除以「**截點到終點**」：\n$$\\frac{\\overline{AF}}{\\overline{FB}} \\cdot \\frac{\\overline{BD}}{\\overline{DC}} \\cdot \\frac{\\overline{CE}}{\\overline{EA}} = 1$$\n\n> 💡 **逆定理（三點共線判別）**：若 $D, E, F$ 分別在 $\\triangle ABC$ 的三邊（其中兩點在邊上、一點在延長線上，或三點皆在延長線上）且滿足上述乘積為 $1$，則 $D, E, F$ **三點共線**。",
+      "visuals": [
+        {
+          "visual_id": "vis-menelaus-diagram",
+          "kind": "svg",
+          "caption": "圖 EXT-M1-1：孟氏定理標準幾何圖形（截線 L 交 AB 於 F、AC 於 E、BC 延長線於 D）",
+          "alt_text": "三角形 ABC 與截線 L，交 AB 於 F，交 AC 於 E，交 BC 延長線於 D，並標示輔助平行線 CG",
+          "code": "<svg viewBox=\"0 0 540 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Triangle ABC -->\n  <polygon points=\"180,35 70,200 280,200\" fill=\"#f4f8fb\" stroke=\"#1f4e78\" stroke-width=\"2.5\"/>\n  <!-- Extension of BC to D -->\n  <line x1=\"280\" y1=\"200\" x2=\"475\" y2=\"200\" stroke=\"#1f4e78\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n  <!-- Auxiliary parallel line CG // AB (exact: C(280,200) to G(306.62,160.07)) -->\n  <line x1=\"280\" y1=\"200\" x2=\"320\" y2=\"140\" stroke=\"#2e8b57\" stroke-width=\"1.8\" stroke-dasharray=\"4,4\"/>\n  <!-- Transversal line L through exact F(130.5,109.25), E(245.03,142.3), G(306.62,160.07), D(445,200) -->\n  <line x1=\"99.05\" y1=\"100.18\" x2=\"476.45\" y2=\"209.08\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n  <!-- Points -->\n  <circle cx=\"180\" cy=\"35\" r=\"4\" fill=\"#1f4e78\"/>\n  <circle cx=\"70\" cy=\"200\" r=\"4\" fill=\"#1f4e78\"/>\n  <circle cx=\"280\" cy=\"200\" r=\"4\" fill=\"#1f4e78\"/>\n  <circle cx=\"130.5\" cy=\"109.25\" r=\"4.5\" fill=\"#c0392b\"/>\n  <circle cx=\"245.03\" cy=\"142.3\" r=\"4.5\" fill=\"#c0392b\"/>\n  <circle cx=\"445\" cy=\"200\" r=\"4.5\" fill=\"#c0392b\"/>\n  <circle cx=\"306.62\" cy=\"160.07\" r=\"4\" fill=\"#2e8b57\"/>\n  <!-- Labels -->\n  <text x=\"176\" y=\"24\" font-size=\"15\" font-weight=\"bold\" fill=\"#1f4e78\">A</text>\n  <text x=\"52\" y=\"212\" font-size=\"15\" font-weight=\"bold\" fill=\"#1f4e78\">B</text>\n  <text x=\"276\" y=\"222\" font-size=\"15\" font-weight=\"bold\" fill=\"#1f4e78\">C</text>\n  <text x=\"110\" y=\"100\" font-size=\"15\" font-weight=\"bold\" fill=\"#c0392b\">F</text>\n  <text x=\"252\" y=\"134\" font-size=\"15\" font-weight=\"bold\" fill=\"#c0392b\">E</text>\n  <text x=\"441\" y=\"222\" font-size=\"15\" font-weight=\"bold\" fill=\"#c0392b\">D</text>\n  <text x=\"314\" y=\"156\" font-size=\"14\" font-weight=\"bold\" fill=\"#2e8b57\">G</text>\n  <text x=\"460\" y=\"192\" font-size=\"13\" font-weight=\"bold\" fill=\"#c0392b\">截線 L</text>\n  <text x=\"325\" y=\"135\" font-size=\"12\" fill=\"#2e8b57\">輔助線 CG // AB</text>\n</svg>"
+        }
+      ]
+    },
+    {
+      "concept_id": "ext-c-02",
+      "title": "觀念二：平行線相似法證明（國中九年級即可看懂）",
+      "markdown_content": "如上圖 `圖 EXT-M1-1`，過頂點 $C$ 作直線 $\\overline{CG} // \\overline{AB}$，交截線 $L$ 於 $G$ 點。\n\n1. **利用 X 字型相似（$\\triangle AEF \\sim \\triangle CEG$）**：\n   因為 $\\overline{CG} // \\overline{AF}$，得：\n   $$\\frac{\\overline{CE}}{\\overline{EA}} = \\frac{\\overline{CG}}{\\overline{AF}}$$\n2. **利用 A 字型相似（$\\triangle DFB \\sim \\triangle DGC$）**：\n   因為 $\\overline{CG} // \\overline{BF}$，得：\n   $$\\frac{\\overline{BD}}{\\overline{DC}} = \\frac{\\overline{FB}}{\\overline{CG}}$$\n3. **將兩式連乘**：\n   $$\\frac{\\overline{AF}}{\\overline{FB}} \\times \\frac{\\overline{BD}}{\\overline{DC}} \\times \\frac{\\overline{CE}}{\\overline{EA}} = \\frac{\\overline{AF}}{\\overline{FB}} \\times \\frac{\\overline{FB}}{\\overline{CG}} \\times \\frac{\\overline{CG}}{\\overline{AF}} = 1$$\n   得證！",
+      "tables": [
+        {
+          "caption": "孟氏定理 vs. 西瓦定理比較表（避免混淆）",
+          "headers": [
+            "比較項目",
+            "孟氏定理 (Menelaus)",
+            "西瓦定理 (Ceva)"
+          ],
+          "rows": [
+            [
+              "幾何特徵",
+              "一條直線截過三邊（三點共線）",
+              "過三頂點的直線交於一點（三線共點）"
+            ],
+            [
+              "比例公式",
+              "$\\frac{\\overline{AF}}{\\overline{FB}}\\cdot\\frac{\\overline{BD}}{\\overline{DC}}\\cdot\\frac{\\overline{CE}}{\\overline{EA}}=1$",
+              "$\\frac{\\overline{AF}}{\\overline{FB}}\\cdot\\frac{\\overline{BD}}{\\overline{DC}}\\cdot\\frac{\\overline{CE}}{\\overline{EA}}=1$"
+            ],
+            [
+              "截點位置",
+              "奇數個（1 個或 3 個）在邊的延長線上",
+              "通常 3 個皆在邊上（內部交點）"
+            ],
+            [
+              "主要用途",
+              "求截線交點比例、證明三點共線",
+              "求交點分割比例、證明三線共點"
+            ]
+          ]
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：秒殺三角形內部截線比例",
+          "problem_md": "在 $\\triangle ABC$ 中，$F$ 在 $\\overline{AB}$ 上且 $\\overline{AF} : \\overline{FB} = 2 : 3$；$D$ 在 $\\overline{BC}$ 的延長線上且 $\\overline{BC} : \\overline{CD} = 4 : 1$。若直線 $DF$ 交 $\\overline{AC}$ 於 $E$，求 $\\overline{AE} : \\overline{EC}$。",
+          "visual": {
+            "kind": "svg",
+            "caption": "範例附圖：AF:FB = 2:3，BC:CD = 4:1",
+            "code": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <polygon points=\"160,35 60,200 300,200\" fill=\"#f4f8fb\" stroke=\"#1f4e78\" stroke-width=\"2.2\"/>\n  <line x1=\"300\" y1=\"200\" x2=\"385\" y2=\"200\" stroke=\"#1f4e78\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"96\" y1=\"91.1\" x2=\"384\" y2=\"209.9\" stroke=\"#c0392b\" stroke-width=\"2.2\"/>\n  <circle cx=\"160\" cy=\"35\" r=\"3.8\" fill=\"#1f4e78\"/>\n  <circle cx=\"60\" cy=\"200\" r=\"3.8\" fill=\"#1f4e78\"/>\n  <circle cx=\"300\" cy=\"200\" r=\"3.8\" fill=\"#1f4e78\"/>\n  <circle cx=\"120\" cy=\"101\" r=\"4.2\" fill=\"#c0392b\"/>\n  <circle cx=\"267.69\" cy=\"161.92\" r=\"4.2\" fill=\"#c0392b\"/>\n  <circle cx=\"360\" cy=\"200\" r=\"4.2\" fill=\"#c0392b\"/>\n  <text x=\"155\" y=\"24\" font-size=\"14\" font-weight=\"bold\" fill=\"#1f4e78\">A</text>\n  <text x=\"44\" y=\"212\" font-size=\"14\" font-weight=\"bold\" fill=\"#1f4e78\">B</text>\n  <text x=\"296\" y=\"220\" font-size=\"14\" font-weight=\"bold\" fill=\"#1f4e78\">C</text>\n  <text x=\"96\" y=\"84\" font-size=\"14\" font-weight=\"bold\" fill=\"#c0392b\">F</text>\n  <text x=\"274\" y=\"154\" font-size=\"14\" font-weight=\"bold\" fill=\"#c0392b\">E</text>\n  <text x=\"356\" y=\"220\" font-size=\"14\" font-weight=\"bold\" fill=\"#c0392b\">D</text>\n  <text x=\"118\" y=\"68\" font-size=\"12\" fill=\"#555\">2</text>\n  <text x=\"72\" y=\"152\" font-size=\"12\" fill=\"#555\">3</text>\n  <text x=\"175\" y=\"218\" font-size=\"12\" fill=\"#555\">4</text>\n  <text x=\"326\" y=\"218\" font-size=\"12\" fill=\"#555\">1</text>\n</svg>"
+          },
+          "hint_md": "先畫出圖形，確認 $\\overline{BD} = \\overline{BC} + \\overline{CD} = 5$ 份，再套用孟氏定理。",
+          "solution_md": "1. 由題意知 $\\frac{\\overline{AF}}{\\overline{FB}} = \\frac{2}{3}$，且 $\\frac{\\overline{BD}}{\\overline{DC}} = \\frac{4+1}{1} = \\frac{5}{1}$。\n2. 對 $\\triangle ABC$ 與截線 $F-E-D$ 套用孟氏定理：\n$$\\frac{\\overline{AF}}{\\overline{FB}} \\times \\frac{\\overline{BD}}{\\overline{DC}} \\times \\frac{\\overline{CE}}{\\overline{EA}} = 1$$\n$$\\frac{2}{3} \\times \\frac{5}{1} \\times \\frac{\\overline{CE}}{\\overline{EA}} = 1 \\implies \\frac{\\overline{CE}}{\\overline{EA}} = \\frac{3}{10}$$\n3. 故 $\\overline{AE} : \\overline{EC} = 10 : 3$。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：證明三點共線（逆定理應用）",
+          "problem_md": "在 $\\triangle ABC$ 中，$F$ 在 $\\overline{AB}$ 上且 $\\overline{AF}:\\overline{FB}=1:2$，$E$ 在 $\\overline{AC}$ 上且 $\\overline{AE}:\\overline{EC}=3:4$，$D$ 在 $\\overline{BC}$ 延長線上且 $\\overline{BC}:\\overline{CD}=5:3$。試判斷 $D, E, F$ 是否共線？",
+          "solution_md": "檢驗孟氏乘積：\n$$\\dfrac{\\overline{AF}}{\\overline{FB}} \\times \\dfrac{\\overline{BD}}{\\overline{DC}} \\times \\dfrac{\\overline{CE}}{\\overline{EA}} = \\dfrac{1}{2} \\times \\dfrac{5+3}{3} \\times \\dfrac{4}{3} = \\dfrac{16}{9} \\neq 1$$\n因乘積不等於 $1$，故 $D, E, F$ **不共線**。"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "套用孟氏定理時，可以隨意從邊上某段跳著乘，不需依「頂 → 截點 → 頂」順序。",
+          "correction": "錯！必須固定沿同一方向繞三角形一圈（$A \\to F \\to B \\to D \\to C \\to E \\to A$），分子皆為「起點到截點」、分母皆為「截點到下一個頂點」，否則比例會顛倒。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ext-q-01",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "在 $\\triangle ABC$ 中，$D$ 為 $\\overline{BC}$ 中點，$E$ 在 $\\overline{AC}$ 上且 $\\overline{AE} : \\overline{EC} = 1 : 2$。若直線 $BE$ 與直線 $AD$ 交於 $P$ 點，求 $\\overline{AP} : \\overline{PD}$。",
+      "answer": "1 : 1",
+      "explanation_md": "將 $\\triangle ADC$ 視為目標三角形，直線 $B-P-E$ 為截線。由孟氏定理：$\\frac{\\overline{AP}}{\\overline{PD}} \\times \\frac{\\overline{DB}}{\\overline{BC}} \\times \\frac{\\overline{CE}}{\\overline{EA}} = 1$。代入 $\\frac{\\overline{DB}}{\\overline{BC}} = \\frac{1}{2}$、$\\frac{\\overline{CE}}{\\overline{EA}} = \\frac{2}{1}$，得 $\\frac{\\overline{AP}}{\\overline{PD}} \\times \\frac{1}{2} \\times 2 = 1 \\implies \\overline{AP} : \\overline{PD} = 1 : 1$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "ext-q-02",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "在 $\\triangle ABC$ 中，$F$ 在 $\\overline{AB}$ 上，$E$ 在 $\\overline{AC}$ 上，已知 $\\overline{AF}=1, \\overline{FB}=2, \\overline{AE}=4, \\overline{EC}=3$。延長 $\\overline{FE}$ 交 $\\overline{BC}$ 延長線於 $D$，若 $\\overline{BC}=10$，求 $\\overline{CD}$ 的長度。",
+      "answer": "6",
+      "explanation_md": "由孟氏定理（截線 $F-E-D$）：$\\frac{\\overline{AF}}{\\overline{FB}} \\times \\frac{\\overline{BD}}{\\overline{DC}} \\times \\frac{\\overline{CE}}{\\overline{EA}} = 1$。代入已知數據得 $\\frac{1}{2} \\times \\frac{10 + \\overline{CD}}{\\overline{CD}} \\times \\frac{3}{4} = 1$，整理得 $\\frac{3}{8}(10 + \\overline{CD}) = \\overline{CD} \\implies 30 + 3\\overline{CD} = 8\\overline{CD} \\implies 5\\overline{CD} = 30 \\implies \\overline{CD} = 6$。",
+      "answer_type": "calculation"
+    },
+    {
+      "exercise_id": "ext-q-03",
+      "type": "single_choice",
+      "answer_type": "single_choice",
+      "level": "intermediate",
+      "question_md": "在 $\\triangle ABC$ 中，$D$ 在 $\\overline{BC}$ 延長線上，$E$ 在 $\\overline{AC}$ 上，$F$ 在 $\\overline{AB}$ 上，且 $D, E, F$ 三點共線。若 $\\overline{AF}:\\overline{FB}=3:2$，$\\overline{CE}:\\overline{EA}=1:3$，則 $\\overline{BD}:\\overline{DC}$ 為何？",
+      "options": [
+        "(A) $2 : 1$",
+        "(B) $3 : 2$",
+        "(C) $9 : 2$",
+        "(D) $2 : 9$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "由孟氏定理 $\\dfrac{3}{2} \\times \\dfrac{\\overline{BD}}{\\overline{DC}} \\times \\dfrac{1}{3} = 1 \\implies \\dfrac{1}{2} \\cdot \\dfrac{\\overline{BD}}{\\overline{DC}} = 1 \\implies \\overline{BD}:\\overline{DC} = 2 : 1$。"
+    },
+    {
+      "exercise_id": "ext-q-04",
+      "type": "fill_in",
+      "answer_type": "fill_in",
+      "level": "advanced",
+      "question_md": "在 $\\triangle ABC$ 中，$D$ 為 $\\overline{BC}$ 上一點使 $\\overline{BD}:\\overline{DC}=2:1$，$E$ 為 $\\overline{AC}$ 中點。若直線 $AD$ 與直線 $BE$ 交於 $P$，求 $\\overline{BP}:\\overline{PE}$。",
+      "answer": "4 : 1",
+      "explanation_md": "以 $\\triangle BCE$ 為目標三角形，直線 $A-P-D$ 為截線，繞一圈 $B \\xrightarrow{P} E \\xrightarrow{A} C \\xrightarrow{D} B$：$\\dfrac{\\overline{BP}}{\\overline{PE}} \\times \\dfrac{\\overline{EA}}{\\overline{AC}} \\times \\dfrac{\\overline{CD}}{\\overline{DB}} = 1$。代入 $\\dfrac{\\overline{EA}}{\\overline{AC}} = \\dfrac{1}{2}$ 與 $\\dfrac{\\overline{CD}}{\\overline{DB}} = \\dfrac{1}{2}$，得 $\\dfrac{\\overline{BP}}{\\overline{PE}} \\times \\dfrac{1}{4} = 1 \\implies \\overline{BP}:\\overline{PE} = 4 : 1$。"
+    }
+  ],
+  "extensions": []
+}

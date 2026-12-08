@@ -1,0 +1,216 @@
+{
+  "id": "sh-12-phy-02-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "選修下",
+    "subject": "physics",
+    "subject_name": "物理",
+    "unit_code": "2",
+    "unit_title": "選修物理 IV–V：電磁現象與量子現象",
+    "section_code": "2-2",
+    "section_title": "法拉第電磁感應、交流電與量子論/原子結構",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "法拉第電磁感應",
+      "冷次定律",
+      "動生電動勢",
+      "交流電與變壓器",
+      "光電效應",
+      "物質波",
+      "波耳氫原子模型",
+      "選修物理IV-V",
+      "108課綱"
+    ],
+    "estimated_minutes": 70
+  },
+  "concepts": [
+    {
+      "concept_id": "sh-12-phy-02-02-c-01",
+      "title": "觀念一：法拉第電磁感應、冷次定律與交流電（含變壓器）",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **磁通量**（磁場 $\\vec{B}$ 與面積法向量 $\\hat{n}$ 夾角為 $\\theta$）：\n   $$\\Phi_B = B A \\cos\\theta \\quad (\\text{SI 單位：韋伯 } \\text{Wb} = \\text{T}\\cdot\\text{m}^2)$$\n2. **法拉第電磁感應定律**（$N$ 匝線圈，總電阻 $R$）：\n   $$\\varepsilon = -N\\frac{\\Delta \\Phi_B}{\\Delta t}, \\quad I = \\frac{|\\varepsilon|}{R}, \\quad Q = I\\Delta t = \\frac{N|\\Delta \\Phi_B|}{R}$$\n   （負號代表**冷次定律**方向；感應總電量 $Q$ 僅取決於總磁通量變化，與經歷時間 $\\Delta t$ 無關）。\n3. **動生電動勢**（長 $\\ell$ 導體棒以速率 $v$ 垂直切割均勻磁場 $B$，且 $\\vec{B} \\perp \\vec{v} \\perp \\vec{\\ell}$）：\n   $$\\varepsilon = B\\ell v$$\n4. **正弦交流電與有效值（方均根值）**：\n   - 交流發電機電動勢：$\\varepsilon(t) = N B A \\omega \\sin(\\omega t) = \\varepsilon_{\\max}\\sin(\\omega t)$。\n   - 有效值換算：$V_{\\text{rms}} = \\frac{V_{\\max}}{\\sqrt{2}}$、$I_{\\text{rms}} = \\frac{I_{\\max}}{\\sqrt{2}}$；平均電功率 $P_{\\text{avg}} = I_{\\text{rms}} V_{\\text{rms}} = \\frac{1}{2} I_{\\max} V_{\\max}$。\n5. **理想變壓器**（無漏磁、無能量損耗，僅適用交流電）：\n   $$\\frac{V_1}{V_2} = \\frac{N_1}{N_2}, \\quad P_1 = P_2 \\implies \\frac{I_1}{I_2} = \\frac{N_2}{N_1}$$"
+      },
+      "markdown_content": "1831 年法拉第發現「**變動的磁場可以生電**」，這正是現代發電機、變壓器與電磁爐運作的物理基石。只要通過閉合線圈的**磁通量 $\\Phi_B$ 隨時間改變**（不論是磁場強弱 $B$ 改變、線圈面積 $A$ 改變，或兩者夾角 $\\theta$ 旋轉改變），線圈中便會產生感應電動勢。\n\n### 1. 冷次定律（方向判別的兩大口訣）\n冷次定律本質上是**能量守恆**在電磁感應中的體現：感應電流產生的磁場，總是**反抗引起感應電流的磁通量變化**（注意：反抗的是「變化」，而非原磁場本身）。\n- **磁通量角度（增反減同）**：穿過線圈的原磁通量**增加**時，感應磁場與原磁場**方向相反**；原磁通量**減少**時，感應磁場與原磁場**方向相同**，再以右手定則判別感應電流方向。\n- **力學角度（來拒去留）**：磁鐵靠近線圈時，線圈感應出排斥力阻擋靠近；磁鐵遠離線圈時，線圈感應出吸引力阻擋遠離，因此外力必須作正功來克服阻礙，機械能才得以轉換為電能。\n\n### 2. 動生電動勢與能量守恆\n當長度為 $\\ell$ 的金屬導棒在平行導軌上以速度 $v$ 垂直切割磁場 $\\vec{B}$ 時，導棒內部自由電子受磁力（勞侖茲力）作用而向一端累積，建立相當於「移動電池」的動生電動勢 $\\varepsilon = B\\ell v$。\n- **方向判別（右手開掌定則）**：四指指向磁場 $\\vec{B}$，大拇指指向運動速度 $\\vec{v}$，掌心所指即為**正電荷受力方向（高電位正極）**；對閉迴路而言，亦可直接以「面積變大、磁通量增加」配合冷次定律判別。\n- **力學與電能轉換**：閉迴路產生感應電流 $I = \\frac{B\\ell v}{R}$ 後，載流導棒在磁場中會受到與速度反向的磁力 $F_B = I\\ell B = \\frac{B^2\\ell^2 v}{R}$。若要維持導棒等速運動，外力須施以等大反向的推力 $F_{\\text{外}} = F_B$，且**外力機械功率等於電路焦耳熱功率**：$P_{\\text{外}} = F_{\\text{外}} v = \\frac{B^2\\ell^2 v^2}{R} = I^2 R$。\n\n### 3. 交流電與高壓輸電\n- **有效值意義**：交流電有效值（RMS）的定義為「在相同時間與同一電阻上，產生與該交流電**相同熱量**的直流電電壓／電流數值」。臺灣家用插座標示 $110\\text{ V}$、$60\\text{ Hz}$，即代表 $V_{\\text{rms}} = 110\\text{ V}$（峰值 $V_{\\max} = 110\\sqrt{2} \\approx 156\\text{ V}$）。\n- **高壓輸電節能原理**：發電廠輸出總功率 $P = I V$ 固定時，利用升壓變壓器將輸電電壓提高為 $n$ 倍，輸電電流降為 $\\frac{1}{n}$ 倍，則輸電線上的焦耳熱損耗功率 $P_{\\text{損}} = I^2 R_{\\text{線}}$ 將大幅降至原來的 $\\frac{1}{n^2}$ 倍。",
+      "tables": [
+        {
+          "caption": "電磁感應關鍵物理量與變壓器／交流電核心性質比較表",
+          "headers": [
+            "主題模組",
+            "核心關係式",
+            "成立條件與物理意義",
+            "能量／方向關鍵"
+          ],
+          "rows": [
+            [
+              "法拉第定律（平均電動勢）",
+              "$|\\varepsilon| = N\\left|\\frac{\\Delta \\Phi_B}{\\Delta t}\\right|$",
+              "磁通量有變化即存在電動勢（不一定要閉迴路）",
+              "冷次定律判別方向：增反減同、來拒去留"
+            ],
+            [
+              "總感應電量",
+              "$Q = \\frac{N|\\Delta \\Phi_B|}{R}$",
+              "須形成總電阻為 $R$ 的閉合迴路",
+              "僅與磁通量淨變化量有關，與快慢 $\\Delta t$ 無關"
+            ],
+            [
+              "動生電動勢",
+              "$\\varepsilon = B\\ell v$",
+              "$\\vec{B}, \\vec{\\ell}, \\vec{v}$ 兩兩互相垂直（取垂直分量）",
+              "外力作功功率 $F_{\\text{外}}v$ 轉換為電功率 $I^2 R$"
+            ],
+            [
+              "正弦交流電有效值",
+              "$V_{\\text{rms}} = \\frac{V_{\\max}}{\\sqrt{2}},\\ I_{\\text{rms}} = \\frac{I_{\\max}}{\\sqrt{2}}$",
+              "僅適用於正弦波交流電",
+              "熱效應功率 $P_{\\text{avg}} = I_{\\text{rms}} V_{\\text{rms}} = I_{\\text{rms}}^2 R$"
+            ],
+            [
+              "理想變壓器",
+              "$\\frac{V_1}{V_2} = \\frac{N_1}{N_2} = \\frac{I_2}{I_1}$",
+              "僅適用交流電（直流穩恆電流無法感應）",
+              "輸入功率等於輸出功率（$P_1 = P_2$），頻率不變"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-phy-2-2-faraday-motional",
+          "kind": "svg",
+          "caption": "圖 2-2-1：導棒以速率 v 向右切割垂直穿入紙面的均勻磁場 B —— 面積擴大導致穿入磁通量增加，依冷次定律產生逆時針感應電流 I，導棒受向左之磁力 磁力 F 阻礙運動",
+          "alt_text": "U形金屬導軌左側接電阻 R，右側有一可滑動導棒以速度 v 向右移動，區域內布滿代表磁場垂直穿入紙面的叉號，標示逆時針感應電流 I 與向左的磁力 F_B",
+          "code": "<svg viewBox=\"0 0 460 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Magnetic field region (B into page: crosses) -->\n  <rect x=\"45\" y=\"25\" width=\"330\" height=\"180\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <g fill=\"#64748b\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\">\n    <text x=\"75\" y=\"52\">×</text><text x=\"125\" y=\"52\">×</text><text x=\"175\" y=\"52\">×</text><text x=\"225\" y=\"52\">×</text><text x=\"275\" y=\"52\">×</text><text x=\"325\" y=\"52\">×</text>\n    <text x=\"75\" y=\"95\">×</text><text x=\"125\" y=\"95\">×</text><text x=\"175\" y=\"95\">×</text><text x=\"225\" y=\"95\">×</text><text x=\"275\" y=\"95\">×</text><text x=\"325\" y=\"95\">×</text>\n    <text x=\"75\" y=\"138\">×</text><text x=\"125\" y=\"138\">×</text><text x=\"175\" y=\"138\">×</text><text x=\"225\" y=\"138\">×</text><text x=\"275\" y=\"138\">×</text><text x=\"325\" y=\"138\">×</text>\n    <text x=\"75\" y=\"182\">×</text><text x=\"125\" y=\"182\">×</text><text x=\"175\" y=\"182\">×</text><text x=\"225\" y=\"182\">×</text><text x=\"275\" y=\"182\">×</text><text x=\"325\" y=\"182\">×</text>\n  </g>\n  <text x=\"348\" y=\"45\" font-size=\"12\" font-weight=\"bold\" fill=\"#475569\">B (穿入紙面)</text>\n\n  <!-- U-shaped rail -->\n  <polyline points=\"345,62 90,62 90,94\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n  <polyline points=\"90,136 90,168 345,168\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n\n  <!-- Resistor R on left rail -->\n  <rect x=\"81\" y=\"94\" width=\"18\" height=\"42\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <text x=\"67\" y=\"120\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#b45309\">R</text>\n\n  <!-- Sliding conducting rod at x = 250 -->\n  <rect x=\"246\" y=\"54\" width=\"8\" height=\"122\" rx=\"2\" fill=\"#334155\"/>\n  <text x=\"236\" y=\"118\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">ℓ</text>\n\n  <!-- Velocity v arrow (right) -->\n  <line x1=\"256\" y1=\"115\" x2=\"312\" y2=\"115\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <polygon points=\"312,110 322,115 312,120\" fill=\"#2563eb\"/>\n  <text x=\"292\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">v</text>\n\n  <!-- Magnetic force F<tspan baseline-shift=\"sub\" font-size=\"70%\">B</tspan> arrow (left, opposing v) -->\n  <line x1=\"244\" y1=\"138\" x2=\"194\" y2=\"138\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n  <polygon points=\"194,133 184,138 194,143\" fill=\"#dc2626\"/>\n  <text x=\"212\" y=\"153\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">F<tspan baseline-shift=\"sub\" font-size=\"70%\">B</tspan> = IℓB</text>\n\n  <!-- Induced counterclockwise current I -->\n  <line x1=\"250\" y1=\"96\" x2=\"250\" y2=\"72\" stroke=\"#059669\" stroke-width=\"2.2\"/>\n  <polygon points=\"246,74 250,64 254,74\" fill=\"#059669\"/>\n  <line x1=\"190\" y1=\"62\" x2=\"155\" y2=\"62\" stroke=\"#059669\" stroke-width=\"2.2\"/>\n  <polygon points=\"157,58 147,62 157,66\" fill=\"#059669\"/>\n  <line x1=\"150\" y1=\"168\" x2=\"185\" y2=\"168\" stroke=\"#059669\" stroke-width=\"2.2\"/>\n  <polygon points=\"183,164 193,168 183,172\" fill=\"#059669\"/>\n  <text x=\"170\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">I (逆時針)</text>\n\n  <!-- Summary box on right -->\n  <text x=\"390\" y=\"92\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">ε = Bℓv</text>\n  <text x=\"390\" y=\"114\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">I = Bℓv / R</text>\n  <text x=\"390\" y=\"136\" font-size=\"11\" fill=\"#475569\">P<tspan baseline-shift=\"sub\" font-size=\"70%\">外</tspan> = I²R</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「空間中的磁場 $B$ 非常大（或穿過線圈的磁通量 $\\Phi_B$ 很大），線圈內的感應電動勢就一定很大。」",
+          "correction": "錯！感應電動勢的大小取決於**磁通量的「變化率」$\\left|\\frac{\\Delta \\Phi_B}{\\Delta t}\\right|$**，而非磁通量 $\\Phi_B$ 本身的數值。例如交流發電機線圈轉到「與磁場垂直」的位置時，雖然 $\\Phi_B$ 達到最大值，但瞬間變化率為零，此時感應電動勢反而為 $0$；反而在「與磁場平行」位置時，$\\Phi_B = 0$，變化率最大，感應電動勢達到最大值！"
+        },
+        {
+          "myth": "「將手搖交流發電機或理想變壓器主線圈接上直流電池（穩定直流電），副線圈依然能依匝數比輸出直流電壓。」",
+          "correction": "完全錯誤！變壓器是利用「**原線圈電流變化導致鐵芯磁通量變化**」而在副線圈產生互感電動勢。若接上穩定的直流電源，磁通量不隨時間改變（$\\frac{\\Delta \\Phi_B}{\\Delta t} = 0$），副線圈輸出電壓為 $0$（僅在開關接通或斷開的瞬間會有脈衝感應），且可能因直流電阻過小燒毀原線圈。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "sh-12-phy-02-02-ex-01",
+          "title": "範例 1：U 形導軌上的動生電動勢與能量守恆計算",
+          "problem_md": "如圖 2-2-1 所示，水平放置的光滑 U 形金屬導軌寬度 $\\ell = 0.50\\text{ m}$，左端接有定值電阻 $R = 2.0\\ \\Omega$（導軌與導棒電阻均忽略不計）。整個裝置置於垂直穿入紙面的均勻磁場 $B = 0.80\\text{ T}$ 中。今以外力向右拉動一根跨接於導軌上的金屬棒，使其維持等速度 $v = 4.0\\text{ m/s}$ 向右滑行。試求：\n(1) 金屬棒兩端產生的動生電動勢 $\\varepsilon$ 及電路中的感應電流 $I$（含方向）；\n(2) 維持金屬棒等速滑行所需施加的外力量值 $F_{\\text{外}}$；\n(3) 外力作功的功率與電阻消耗的電功率是否相等？",
+          "hint_md": "先以 $\\varepsilon = B\\ell v$ 求動生電動勢與感應電流，再由等速運動條件「合力為零」得知 $F_{\\text{外}} = F_B = I\\ell B$。",
+          "solution_md": "1. **求動生電動勢與感應電流**：\n   - 動生電動勢量值：$\\varepsilon = B\\ell v = 0.80 \\times 0.50 \\times 4.0 = 1.6\\text{ V}$。\n   - 感應電流大小：$I = \\frac{\\varepsilon}{R} = \\frac{1.6}{2.0} = 0.80\\text{ A}$。\n   - 方向判別：導棒右移使迴路面積擴大，穿入紙面的磁通量增加；依冷次定律，感應磁場須垂直穿出紙面，由右手定則判得感應電流為**逆時針方向**（在導棒中由下向上流）。\n2. **求維持等速所需外力 $F_{\\text{外}}$**：\n   - 導棒通有向上的電流 $I$ 且位於穿入紙面的磁場 $B$ 中，依右手開掌定則（或 $\\vec{F}_B = I\\vec{\\ell} \\times \\vec{B}$），導棒所受磁力方向**向左**（與運動方向相反），量值為：\n     $$F_B = I\\ell B = 0.80 \\times 0.50 \\times 0.80 = 0.32\\text{ N}$$\n   - 因導棒等速運動，水平方向**合力為零**，故向右的外力量值 $F_{\\text{外}} = F_B = 0.32\\text{ N}$。\n3. **驗證功率與能量守恆**：\n   - 外力輸入的機械功率：$P_{\\text{外}} = F_{\\text{外}} v = 0.32 \\times 4.0 = 1.28\\text{ W}$。\n   - 電阻 $R$ 消耗的電功率：$P_{\\text{電}} = I^2 R = (0.80)^2 \\times 2.0 = 1.28\\text{ W}$。\n   - 兩者完全相等（$P_{\\text{外}} = P_{\\text{電}} = 1.28\\text{ W}$），印證機械能經由電磁感應等量轉換為電能與熱能。"
+        }
+      ]
+    },
+    {
+      "concept_id": "sh-12-phy-02-02-c-02",
+      "title": "觀念二：量子論、光電效應、物質波與原子結構",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **普朗克量子論與光子能量**（$h \\approx 6.63 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$，常用換算 $hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$）：\n   $$E = h\\nu = \\frac{hc}{\\lambda}$$\n2. **愛因斯坦光電方程式**（逸出功 $W_0 = h\\nu_0 = \\frac{hc}{\\lambda_0}$，截止電壓 $V_s$）：\n   $$K_{\\max} = h\\nu - W_0 = e V_s$$\n3. **德布羅意物質波波長**（適用於光子與實物粒子）：\n   $$\\lambda = \\frac{h}{p} = \\frac{h}{mv}$$\n   （電子經電壓 $V$ 從靜止加速後之非相對論波長：$\\lambda = \\frac{h}{\\sqrt{2m_e e V}}$）。\n4. **波耳氫原子模型**（$n = 1, 2, 3, \\dots$；基態 $r_1 \\approx 0.053\\text{ nm}$、$E_1 = -13.6\\text{ eV}$）：\n   - 軌道角動量量子化：$L = mvr = n\\frac{h}{2\\pi}$（駐波條件 $2\\pi r = n\\lambda$）。\n   - 第 $n$ 軌域半徑與能階：$$r_n = n^2 r_1, \\quad E_n = -\\frac{13.6}{n^2}\\text{ eV}$$\n   - 躍遷頻率條件：$\\Delta E = |E_i - E_f| = h\\nu = \\frac{hc}{\\lambda}$。"
+      },
+      "markdown_content": "19 世紀末的古典物理在面對「黑體輻射」、「光電效應」與「氫原子明線光譜」時遭遇重大危機，促使 20 世紀初物理學家提出「能量量子化」與「波粒二象性」，開啟了近代量子物理的革命。\n\n### 1. 光電效應的三大實驗特徵（愛因斯坦光子論解釋）\n愛因斯坦假設光由一顆顆能量為 $E = h\\nu$ 的**光子**組成，金屬中的電子一次只能吸收**單一光子**的能量：\n1. **底限頻率 $\\nu_0$**：只有當入射光頻率 $\\nu \\ge \\nu_0$（或波長 $\\lambda \\le \\lambda_0$）時才會產生光電子；低於底限頻率時，無論光線多強、照射多久皆無光電子。\n2. **最大動能與截止電壓**：光電子最大動能 $K_{\\max} = h\\nu - W_0$（即 $e V_s = h\\nu - W_0$）**僅隨入射光頻率線性遞增**，與光強度無關；不同金屬作出的 $K_{\\max}$–$\\nu$ 直線斜率皆相等，均為普朗克常數 $h$。\n3. **飽和光電流與瞬時性**：當 $\\nu \\ge \\nu_0$ 時，光電子幾乎**瞬時**射出（無延遲）；在頻率固定時，**光強度越大，單位時間射出的光子數越多，飽和光電流越大**。\n\n### 2. 波粒二象性與物質波\n- **光的波粒二象性**：光在傳播時展現干涉、繞射等**波動性**；在與物質交換能量時（如光電效應、康普頓散射）展現**粒子性**。\n- **物質波**：1924 年德布羅意提出「實物粒子亦具有波動性」，波長 $\\lambda = \\frac{h}{p}$，並於 1927 年由**戴維森-革末電子繞射實驗**證實。\n\n### 3. 原子結構演進與波耳氫原子能階\n- **拉塞福 $\\alpha$ 粒子散射實驗**：少數 $\\alpha$ 粒子發生大角度偏折甚至反彈，證實原子內部幾乎空無一物，正電荷與幾乎所有質量集中在極小的**原子核**。但依古典電磁學，繞核作加速運動的電子會持續輻射電磁波而墜入原子核，無法解釋原子穩定性與不連續光譜。\n- **波耳定態與躍遷**：電子僅能在滿足角動量量子化（$2\\pi r_n = n\\lambda$，駐波條件）的特定「**定態軌道**」穩定運行而不輻射；唯有在能階間躍遷時，才會吸收或放出能量等於能階差 $\\Delta E = h\\nu$ 的光子。\n  - **氫原子光譜系**：躍遷至 $n=1$（基態）為**萊曼系**（紫外光區）；躍遷至 $n=2$ 為**巴耳末系**（含可見光區）；躍遷至 $n=3$ 為**帕申系**（紅外光區）。處於第 $N$ 激發態的大量氫原子向下躍遷，最多可產生 $C_2^N = \\frac{N(N-1)}{2}$ 條不同頻率的發射譜線。",
+      "tables": [
+        {
+          "caption": "光電效應變因影響整理表（單色光照射特定金屬）",
+          "headers": [
+            "調控變因",
+            "底限頻率 $\\nu_0$ 與逸出功 $W_0$",
+            "光電子最大動能 $K_{\\max}$ 與截止電壓 $V_s$",
+            "飽和光電流 $I_{\\text{sat}}$"
+          ],
+          "rows": [
+            [
+              "增強入射光強度（頻率 $\\nu > \\nu_0$ 不變）",
+              "不變（僅與金屬材質有關）",
+              "不變（單一光子能量 $h\\nu$ 未變）",
+              "**增大**（單位時間光子數增多）"
+            ],
+            [
+              "提高入射光頻率（光子數率不變）",
+              "不變",
+              "**增大**（$K_{\\max} = h\\nu - W_0$ 線性增加）",
+              "不變（單位時間打出光電子數近似不變）"
+            ],
+            [
+              "改換逸出功 $W_0$ 較大的金屬板",
+              "**增大**（需更高頻率才能打出電子）",
+              "**減小**（若 $\\nu < \\nu_0'$ 則無光電子）",
+              "若可射出電子，飽和電流隨量子效率變化"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-phy-2-2-photoelectric-bohr",
+          "kind": "svg",
+          "caption": "圖 2-2-2：(a) 光電效應光電子最大動能 最大動能 K 與入射光頻率 ν 之線性關係圖（斜率皆為普朗克常數 h）；(b) 波耳氫原子能階與常見光譜系躍遷示意圖",
+          "alt_text": "左圖為光電子最大動能 K_max 對頻率 ν 作圖，橫軸截距為底限頻率 ν₀，縱軸延伸截距為負逸出功 -W₀，斜率為 h；右圖為氫原子從 n=1 到無窮大之能階橫線與向下躍遷箭頭",
+          "code": "<svg viewBox=\"0 0 540 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left Panel (a): K<tspan baseline-shift=\"sub\" font-size=\"70%\">max</tspan> vs frequency nu -->\n  <line x1=\"40\" y1=\"145\" x2=\"238\" y2=\"145\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"55\" y1=\"215\" x2=\"55\" y2=\"26\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"238,141 247,145 238,149\" fill=\"#1f2937\"/>\n  <polygon points=\"51,26 55,17 59,26\" fill=\"#1f2937\"/>\n  <text x=\"251\" y=\"149\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">ν</text>\n  <text x=\"63\" y=\"25\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">K<tspan baseline-shift=\"sub\" font-size=\"70%\">max</tspan></text>\n\n  <!-- Dashed extension from (55,195) to (105,145), solid line from (105,145) to (215,35) -->\n  <line x1=\"55\" y1=\"195\" x2=\"105\" y2=\"145\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"105\" y1=\"145\" x2=\"215\" y2=\"35\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <circle cx=\"105\" cy=\"145\" r=\"3.5\" fill=\"#dc2626\"/>\n  <circle cx=\"55\" cy=\"195\" r=\"3.5\" fill=\"#dc2626\"/>\n\n  <text x=\"108\" y=\"161\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">ν₀</text>\n  <text x=\"48\" y=\"199\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">-W₀</text>\n  <text x=\"170\" y=\"68\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">斜率 = h</text>\n  <text x=\"164\" y=\"84\" font-size=\"10\" fill=\"#475569\">K<tspan baseline-shift=\"sub\" font-size=\"70%\">max</tspan> = hν - W₀</text>\n  <text x=\"140\" y=\"233\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">(a) 光電效應 K<tspan baseline-shift=\"sub\" font-size=\"70%\">max</tspan>–ν 關係圖</text>\n\n  <!-- Divider -->\n  <line x1=\"272\" y1=\"16\" x2=\"272\" y2=\"230\" stroke=\"#cbd5e1\" stroke-width=\"1.4\" stroke-dasharray=\"4,4\"/>\n\n  <!-- Right Panel (b): Bohr Hydrogen Energy Levels -->\n  <g stroke=\"#334155\" stroke-width=\"1.8\">\n    <line x1=\"325\" y1=\"36\" x2=\"470\" y2=\"36\" stroke-dasharray=\"4,3\" stroke=\"#64748b\"/>\n    <line x1=\"325\" y1=\"55\" x2=\"470\" y2=\"55\"/>\n    <line x1=\"325\" y1=\"75\" x2=\"470\" y2=\"75\"/>\n    <line x1=\"325\" y1=\"114\" x2=\"470\" y2=\"114\"/>\n    <line x1=\"325\" y1=\"196\" x2=\"470\" y2=\"196\" stroke-width=\"2.4\"/>\n  </g>\n  <!-- Level labels -->\n  <g font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">\n    <text x=\"319\" y=\"39\" text-anchor=\"end\">n=∞</text><text x=\"475\" y=\"39\" fill=\"#475569\">0 eV</text>\n    <text x=\"319\" y=\"58\" text-anchor=\"end\">n=4</text><text x=\"475\" y=\"58\" fill=\"#475569\">-0.85 eV</text>\n    <text x=\"319\" y=\"78\" text-anchor=\"end\">n=3</text><text x=\"475\" y=\"78\" fill=\"#475569\">-1.51 eV</text>\n    <text x=\"319\" y=\"117\" text-anchor=\"end\">n=2</text><text x=\"475\" y=\"117\" fill=\"#475569\">-3.40 eV</text>\n    <text x=\"319\" y=\"199\" text-anchor=\"end\">n=1</text><text x=\"475\" y=\"199\" fill=\"#dc2626\">-13.6 eV</text>\n  </g>\n\n  <!-- Lyman transitions (to n=1): purple -->\n  <line x1=\"350\" y1=\"114\" x2=\"350\" y2=\"188\" stroke=\"#7c3aed\" stroke-width=\"2\"/>\n  <polygon points=\"346,188 350,196 354,188\" fill=\"#7c3aed\"/>\n  <line x1=\"372\" y1=\"75\" x2=\"372\" y2=\"188\" stroke=\"#7c3aed\" stroke-width=\"2\"/>\n  <polygon points=\"368,188 372,196 376,188\" fill=\"#7c3aed\"/>\n  <text x=\"361\" y=\"165\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#6d28d9\">萊曼系</text>\n\n  <!-- Balmer transitions (to n=2): teal -->\n  <line x1=\"420\" y1=\"75\" x2=\"420\" y2=\"106\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n  <polygon points=\"416,106 420,114 424,106\" fill=\"#0f766e\"/>\n  <line x1=\"442\" y1=\"55\" x2=\"442\" y2=\"106\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n  <polygon points=\"438,106 442,114 446,106\" fill=\"#0f766e\"/>\n  <text x=\"431\" y=\"96\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#0f766e\">巴耳末系</text>\n\n  <text x=\"405\" y=\"233\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">(b) 波耳氫原子能階與躍遷</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「在光電效應中，只要用極強的紅光長時間照射金屬板，電子慢慢累積能量後最終一定能逸出表面。」",
+          "correction": "錯！這正是古典波動論無法解釋光電效應的地方。光的能量以光子為最小單元傳遞，一個電子在單次碰撞中只能吸收**一顆光子**的能量 $h\\nu$。若紅光光子能量小於金屬逸出功 $W_0$（即 $\\nu < \\nu_0$），不管光照多強、照多久，都沒有任何電子能越過能障逸出。"
+        },
+        {
+          "myth": "「一個處於 $n = 4$ 激發態的氫原子向低能階躍遷時，一次最多可以輻射出 $C_2^4 = 6$ 種不同頻率的光子。」",
+          "correction": "小心審題「**一個**氫原子」還是「**大量（一群）**氫原子」！「一群」處於 $n = 4$ 的氫原子因有各種不同的躍遷路徑組合，最多可發出 $C_2^4 = 6$ 條譜線；但「單一個」氫原子從 $n = 4$ 逐級往下躍遷至 $n = 1$（例如 $4 \\to 3 \\to 2 \\to 1$），最多只能經過 $4 - 1 = 3$ 步，因此最多只會放出 $3$ 顆不同頻率的光子！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "sh-12-phy-02-02-ex-02",
+          "title": "範例 2：波耳氫原子能階躍遷與光電效應整合",
+          "problem_md": "已知氫原子第 $n$ 能階的能量為 $E_n = -\\frac{13.6}{n^2}\\text{ eV}$。若大量處於 $n = 4$ 激發態的氫原子往低能階躍遷，試求：\n(1) 總共最多可發出幾種不同頻率的光譜線？\n(2) 其中從 $n = 4$ 直接躍遷至 $n = 2$ 所釋放的光子能量為何？此光子屬於哪一個光譜系？\n(3) 若將第 (2) 小題所釋放的光子照射在逸出功 $W_0 = 2.05\\text{ eV}$ 的金屬板上，測得光電子的截止電壓 $V_s$ 為多少伏特？",
+          "hint_md": "(1) 大量原子取組合數 $C_2^N$；(2) 利用 $E_4 = -0.85\\text{ eV}$ 與 $E_2 = -3.40\\text{ eV}$ 求能量差；(3) 代入愛因斯坦光電方程式 $eV_s = h\\nu - W_0$。",
+          "solution_md": "1. **求最多光譜線數目**：\n   大量氫原子從 $n = 4$ 向低能階躍遷時，任意兩個能階間的組合皆可發生，故最多譜線數為：\n   $$C_2^4 = \\frac{4 \\times 3}{2} = 6\\text{ 條}$$\n2. **求 $n = 4 \\to n = 2$ 之光子能量與譜線歸屬**：\n   - 各能階能量：$E_4 = -\\frac{13.6}{4^2} = -0.85\\text{ eV}$，$E_2 = -\\frac{13.6}{2^2} = -3.40\\text{ eV}$。\n   - 釋放光子能量：$\\Delta E = E_4 - E_2 = (-0.85) - (-3.40) = 2.55\\text{ eV}$。\n   - 因終態為 $n = 2$，此光子屬於**巴耳末系**（波長 $\\lambda \\approx \\frac{1240}{2.55} \\approx 486\\text{ nm}$，屬於藍綠色的可見光）。\n3. **求光電子截止電壓 $V_s$**：\n   由愛因斯坦光電方程式 $K_{\\max} = e V_s = h\\nu - W_0$：\n   $$e V_s = 2.55\\text{ eV} - 2.05\\text{ eV} = 0.50\\text{ eV} \\implies V_s = 0.50\\text{ V}$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "sh-12-phy-02-02-q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "某理想變壓器的主線圈匝數 $N_1 = 500$ 匝，副線圈匝數 $N_2 = 100$ 匝。若將主線圈接上有效值為 $110\\text{ V}$、頻率為 $60\\text{ Hz}$ 的交流電源，且副線圈接上一電阻為 $11\\ \\Omega$ 的純電阻電熱器，則主線圈中的有效電流為多少安培？",
+      "options": [
+        "(A) $2.0\\text{ A}$",
+        "(B) $0.40\\text{ A}$",
+        "(C) $10\\text{ A}$",
+        "(D) $0.20\\text{ A}$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "由理想變壓器電壓與匝數關係 $\\frac{V_1}{V_2} = \\frac{N_1}{N_2}$，得副線圈有效電壓 $V_2 = 110 \\times \\frac{100}{500} = 22\\text{ V}$。副線圈輸出電流 $I_2 = \\frac{V_2}{R} = \\frac{22}{11} = 2.0\\text{ A}$。再由理想變壓器能量守恆 $I_1 V_1 = I_2 V_2$，得主線圈有效電流 $I_1 = I_2 \\frac{N_2}{N_1} = 2.0 \\times \\frac{100}{500} = 0.40\\text{ A}$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "sh-12-phy-02-02-q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "以波長為 $310\\text{ nm}$ 的紫外光照射某金屬板時，測得光電子的截止電壓為 $1.80\\text{ V}$。若改以波長為 $400\\text{ nm}$ 的紫光照射同一金屬板，則光電子的最大動能為多少電子伏特（$\\text{eV}$）？（已知 $hc = 1240\\text{ eV}\\cdot\\text{nm}$）",
+      "answer": "0.90",
+      "explanation_md": "波長 $310\\text{ nm}$ 光子能量 $E_1 = \\frac{hc}{\\lambda_1} = \\frac{1240}{310} = 4.00\\text{ eV}$，由光電方程式 $K_{\\max,1} = e V_s = E_1 - W_0$，得金屬逸出功 $W_0 = 4.00 - 1.80 = 2.20\\text{ eV}$。改以 $400\\text{ nm}$ 光子照射時，光子能量 $E_2 = \\frac{1240}{400} = 3.10\\text{ eV}$，故光電子最大動能 $K_{\\max,2} = E_2 - W_0 = 3.10 - 2.20 = 0.90\\text{ eV}$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "sh-12-phy-02-02-q-03",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "一單匝正方形導線框邊長 $L = 0.20\\text{ m}$、總電阻 $R = 0.50\\ \\Omega$，線框平面垂直於均勻磁場 $\\vec{B}$（方向垂直穿入紙面）。若磁場量值 $B$ 隨時間 $t$ 均勻增強，在 $t = 0$ 至 $t = 0.40\\text{ s}$ 期間由 $0.20\\text{ T}$ 線性增至 $1.00\\text{ T}$，試求：\n(1) 此期間線框內的感應電動勢量值；\n(2) 線框內感應電流的大小與方向（順時針或逆時針）；\n(3) 此期間通過線框截面的總感應電量。",
+      "answer": "(1) 0.080 V；(2) 0.16 A，逆時針方向；(3) 0.064 C",
+      "explanation_md": "正方形線框面積 $A = L^2 = (0.20)^2 = 0.040\\text{ m}^2$，磁通量變化量 $\\Delta \\Phi_B = A \\Delta B = 0.040 \\times (1.00 - 0.20) = 0.032\\text{ Wb}$。\n(1) 由法拉第定律，感應電動勢量值 $|\\varepsilon| = N\\frac{|\\Delta \\Phi_B|}{\\Delta t} = 1 \\times \\frac{0.032}{0.40} = 0.080\\text{ V}$。\n(2) 感應電流大小 $I = \\frac{|\\varepsilon|}{R} = \\frac{0.080}{0.50} = 0.16\\text{ A}$；因垂直穿入紙面的磁通量增加，依冷次定律，感應電流產生的磁場須垂直穿出紙面以反抗增加，由右手定則判得感應電流為**逆時針方向**。\n(3) 通過線框截面的總感應電量 $Q = I\\Delta t = 0.16 \\times 0.40 = 0.064\\text{ C}$（亦可由 $Q = \\frac{N|\\Delta \\Phi_B|}{R} = \\frac{0.032}{0.50} = 0.064\\text{ C}$ 驗算）。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

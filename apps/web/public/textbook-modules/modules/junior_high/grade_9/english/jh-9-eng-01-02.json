@@ -1,0 +1,258 @@
+{
+  "id": "jh-9-eng-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "上",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第五冊：現在完成式、被動語態與關係子句",
+    "section_code": "1-2",
+    "section_title": "被動語態與名詞子句 (that / wh-)",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "被動語態",
+      "名詞子句",
+      "間接問句",
+      "使役動詞被動",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 50
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：被動語態的構成、時態變化與特殊被動",
+      "highlight_box": {
+        "label": "核心公式與心法",
+        "content_md": "**被動語態黃金公式**：`S（原受詞） + be + p.p. + (by + 原主詞)`\n- **時態看 `be` 動詞**，主要動作永遠固定使用 **過去分詞 (`p.p.`)**！\n- 若原主動句的執行者不明、不重要或為泛指（如 `people`, `someone`, `they`），則 **`by ...` 常可省略**。"
+      },
+      "markdown_content": "當句子的主詞是動作的**承受者**而非發出者時，必須使用**被動語態（Passive Voice）**。\n\n### 一、主動改被動三步驟\n以 *People speak English in many countries.* 為例：\n1. **受詞變主詞**：`English` 移至句首作新主詞。\n2. **動詞改為 `be + p.p.`**：原動詞 `speak` 為現在簡單式，配合單數主詞 `English` 改為 `is spoken`。\n3. **原主詞加 `by` 置於句尾**（泛指可省）：`English is spoken in many countries.`\n\n### 二、重要特殊被動考點\n1. **情態助動詞的被動**：`can / may / must / should + be + p.p.`（助動詞後方的 `be` 必須保持原形）。\n   - 例：*The rules must be followed by every student.*\n2. **使役動詞與感官動詞的被動（還原 `to`）**：\n   - 主動時：`make / see / watch / hear + O + 原形 V`（不加 `to`）\n   - 被動時：**一定要把不定詞的 `to` 補回來**！→ `be made to V` / `be seen to V`\n   - 例：*Mom made Tom clean his room.* → *Tom was made **to clean** his room by Mom.*\n3. **雙賓動詞的被動**：如 `give`, `buy`, `send`，通常以「人」或「物」當主詞皆可，但「人」放後面時需保留介系詞 `to` 或 `for`（如 *A gift was bought **for** me.*）。\n4. **不用 `by` 的固定被動片語**：部分過去分詞已偏向形容詞用法，搭配特定介系詞，如 `be interested in`（對……感興趣）、`be surprised at`（對……驚訝）、`be filled with`（裝滿……）、`be covered with`（被……覆蓋）、`be known for / as / to`（以……聞名 / 作為……聞名 / 為……所知）。",
+      "tables": [
+        {
+          "caption": "國中必考五大時態與助動詞被動語態總表",
+          "headers": [
+            "時態 / 結構",
+            "主動語態結構",
+            "被動語態結構 (be + p.p.)",
+            "例句（以 clean 為例）"
+          ],
+          "rows": [
+            [
+              "現在簡單式",
+              "V / V-s",
+              "am / is / are + p.p.",
+              "The classroom is cleaned every day."
+            ],
+            [
+              "過去簡單式",
+              "V-ed",
+              "was / were + p.p.",
+              "The classroom was cleaned yesterday."
+            ],
+            [
+              "未來簡單式",
+              "will + V / be going to + V",
+              "will be + p.p. / be going to be + p.p.",
+              "The classroom will be cleaned tomorrow."
+            ],
+            [
+              "現在進行式",
+              "am / is / are + V-ing",
+              "am / is / are + being + p.p.",
+              "The classroom is being cleaned now."
+            ],
+            [
+              "現在完成式",
+              "have / has + p.p.",
+              "have / has + been + p.p.",
+              "The classroom has been cleaned already."
+            ],
+            [
+              "情態助動詞",
+              "can / must / should + V",
+              "can / must / should + be + p.p.",
+              "The classroom must be cleaned before 5:00."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-passive-transform",
+          "kind": "mermaid",
+          "caption": "圖 1-2-1：主動語態改寫被動語態判斷與轉換流程",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[主動句 S + V + O] --> B{動詞是否為及物動詞?}\n  B -->|否 e.g. happen, die| X[無被動語態!]\n  B -->|是| C[1. 原受詞 O 移作新主詞]\n  C --> D[2. 依時態將 <br/>V 改為 be + p.p.]\n  D --> E{原動詞為使役/感官?}\n  E -->|是| F[後方原形 V 須補上 to]\n  E -->|否| G[3. 原主詞依需要改為 <br/>by S]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到「發生 (happen)」、「舉行 (take place)」、「屬於 (belong to)」或「消失 (disappear)」就翻成被動語態，例如 *The accident was happened last night.*",
+          "correction": "錯！這些動詞皆為**不及物動詞**，沒有受詞，因此**絕對沒有被動語態**！正確寫法應為主動式：*The accident happened last night.*"
+        },
+        {
+          "myth": "現在進行式被動漏掉 `being`，誤寫成 *The house is painting now.*",
+          "correction": "錯！`The house is painting` 意思變成「房子正在畫畫」。「正在被粉刷」必須結合進行式 `be + V-ing` 與被動 `be + p.p.`，合併為 `is being painted`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：時態與被動語態綜合判別",
+          "problem_md": "單選題：*Look! A new bridge ______ across the river right now, and it ______ next year.*\n(A) is building; will finish  (B) is being built; will be finished  (C) has built; finishes  (D) was built; is finished",
+          "hint_md": "注意主詞「橋 (`bridge`)」是「被建造 / 被完成」，且前後有時間提示 `right now` 與 `next year`。",
+          "solution_md": "答案：**`(B)`**\n- 解析：橋無法自己建造或完成，兩格皆須用被動語態。第一格 `right now`（此刻）表示正在進行中，用現在進行式被動 `is being built`；第二格 `next year`（明年）用未來式被動 `will be finished`。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：使役動詞被動還原 to",
+          "problem_md": "改寫為被動語態：*The coach made the players run five kilometers every morning.*",
+          "hint_md": "主動句中的使役動詞 `made` 後接原形動詞 `run`，改為被動時須將不定詞 `to` 還原。",
+          "solution_md": "答案：**The players were made to run five kilometers every morning (by the coach).**\n- 解析：原動詞 `made` 為過去式，新主詞 `The players` 為複數，故改為 `were made`，後面原形動詞 `run` 務必補上 `to` 成為 `to run`。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：名詞子句（that 引導 vs. wh- / whether 間接問句）",
+      "highlight_box": {
+        "label": "間接問句鐵則",
+        "content_md": "名詞子句可在句中當作**主詞、受詞或主詞補語**。\n- **`that` 名詞子句**：引導直述事實，`that` 本身無實義，**當受詞時常可省略**；但**當主詞置於句首時不可省略**。\n- **間接問句（`wh-` / `whether` / `if`）**：必須使用**直述句語序** $\\rightarrow$ **`疑問詞 + 主詞 + 動詞`**（絕對不可再保留問句用的 `do / does / did` 或將 `be` 動詞提前）！"
+      },
+      "markdown_content": "### 一、`that` 引導的名詞子句\n1. **當受詞**：接在認知、表達類動詞（`think`, `know`, `believe`, `say`, `hope`, `hear`, `find`）或部分形容詞（`be sure`, `be afraid`, `be glad`）之後。\n   - 例：*I believe (that) you will pass the exam.*\n2. **當主詞**：若將 `that` 子句置於句首當主詞，視為**第三人稱單數**（動詞用單數），但實務上更常以虛主詞 **`It`** 代替，將 `that` 子句移至句尾：\n   - 例：*That he failed the test surprised us.* = *It surprised us that he failed the test.*\n\n### 二、`wh-` 疑問詞引導的名詞子句（間接問句）\n當疑問句被放進另一個句子（如 `I don't know...`, `Tell me...`, `Do you know...?`）中成為受詞或主詞時，稱作**間接問句**，必須遵循以下轉換規則：\n1. **一般情況（疑問詞不為主詞）**：去掉助動詞 `do / does / did` 並將動詞還原時態與單複數；`be` 動詞或情態助動詞（`will / can`）移回主詞後方。\n   - 直接問句：*Where **does** Eric **live**?* → 間接問句：*Do you know **where Eric lives**?*\n   - 直接問句：*When **will** the train **arrive**?* → 間接問句：*Please tell me **when the train will arrive**.*\n2. **例外情況（`who / what / which` 本身就是主詞）**：原問句已符合「主詞＋動詞」順序，直接嵌入即可，**無須變動語序**！\n   - 例：*Who broke the window?* → *Nobody knows **who broke the window**.*\n3. **插入語疑問句（會考進階）**：當主要子句為 `Do you think / believe / guess / suppose` 詢問對方意見時，疑問詞必須移至**全句最前方**：\n   - 例：*Who do you think will win the game?*（不可寫成 *Do you think who will win...?*）\n\n### 三、`whether` / `if`（「是否」）引導的名詞子句\n用於改寫 **Yes/No 疑問句**。須特別留意 `if` 有兩種完全不同的身分：\n- 當「**是否**」引導名詞子句：表達未來事可用 `will`（例：*I wonder if/whether it **will** rain tomorrow.*）；但 `if` **不可放句首當主詞**，也不可直接連寫 `if or not`（`whether... or not` 與 `whether or not...` 皆可）。\n- 當「**如果**」引導條件副詞子句：必須「**以現在式代替未來式**」（例：*If it **rains** tomorrow, we will stay home.*）。",
+      "tables": [
+        {
+          "caption": "三大類名詞子句引導詞用法對照表",
+          "headers": [
+            "引導詞",
+            "對應原句類型",
+            "語序要求",
+            "是否可省略 / 特殊限制"
+          ],
+          "rows": [
+            [
+              "that",
+              "肯定 / 否定直述句",
+              "that + S + V",
+              "當動詞受詞時常可省；放句首當主詞時不可省"
+            ],
+            [
+              "wh- (who, what, where, how...)",
+              "Wh- 疑問句",
+              "wh- + S + V（或 wh- 兼主詞 + V）",
+              "不可省；須去除非否定用的助動詞 do/does/did"
+            ],
+            [
+              "whether / if（是否）",
+              "Yes/No 疑問句",
+              "whether/if + S + V",
+              "不可省；當主詞或接介系詞後、或緊接 or not 時只能用 whether"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-noun-clause-order",
+          "kind": "mermaid",
+          "caption": "圖 1-2-2：間接問句轉換與語序檢核流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  Q[將疑問句放入主要子句] --> YN{原句是 Yes/No 問句?}\n  YN -->|是| W[加上 whether <br/>或 if + S + V]\n  YN -->|否 Wh- 問句| SUB{疑問詞本身是主詞?}\n  SUB -->|是 e.g. Who broke it| KEEP[語序不變 直接嵌入]\n  SUB -->|否| FIX[改成 wh- <br/>+ S + V 並移除 do/does/did]\n  FIX --> INS{主句含 Do you think/guess?}\n  INS -->|是| FRONT[將疑問詞移至全句最前面]\n  INS -->|否| END[依主句句尾決定標點符號]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要看到問號 `?`，後面子句就倒裝，例如 *Do you know where is the MRT station?*",
+          "correction": "錯！句尾有問號是因為前面的 `Do you know` 是疑問句；而 `where ...` 在句中是作 `know` 的受詞（名詞子句），因此必須用直述句語序：`Do you know where the MRT station is?`"
+        },
+        {
+          "myth": "看到 `if` 一律把 `will` 改成現在式，例如 *I don't know if he comes tomorrow.*",
+          "correction": "錯！要先區分 `if` 是「如果（副詞子句）」還是「是否（名詞子句）」。在 `I don't know if...` 中，`if` 當 `know` 的受詞，意為「**是否**」，指明天的事必須用未來式：**I don't know if he will come tomorrow.**"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：間接問句語序與助動詞還原",
+          "problem_md": "單選題：*Could you tell me ______?*\n(A) what time does the movie start  (B) what time the movie starts  (C) when will the movie start  (D) how did you get to the theater",
+          "hint_md": "名詞子句必須符合「疑問詞 + 主詞 + 動詞」，不可保留問句助動詞 `does / did` 或將 `will` 置於主詞前。",
+          "solution_md": "答案：**`(B)`**\n- 解析：(A)、(D) 仍保留疑問句助動詞 `does / did`；(C) 將 `will` 放在主詞 `the movie` 前面，語序錯誤。只有 (B) `what time + the movie (S) + starts (V)` 符合直述句語序。"
+        },
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：雙重 `if` 辨析（是否 vs. 如果）",
+          "problem_md": "單選題：*I am not sure if Jenny ______ to the party tonight. If she ______, I will tell you right away.*\n(A) comes; comes  (B) will come; will come  (C) will come; comes  (D) comes; will come",
+          "hint_md": "第一個 `if` 在 `not sure` 之後，意為「是否」；第二個 `if` 在條件子句，意為「如果」。",
+          "solution_md": "答案：**`(C)`**\n- 解析：第一句 `if` 為名詞子句引導詞（意為「是否」），敘述今晚未來動作須用未來式 `will come`；第二句 `If` 為副詞子句連接詞（意為「如果」），須以現在簡單式代替未來式，故用 `comes`。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "These photos ______ by my uncle when he traveled in Europe ten years ago.",
+      "options": [
+        "(A) took",
+        "(B) were taking",
+        "(C) were taken",
+        "(D) have been taken"
+      ],
+      "answer": "(C)",
+      "explanation_md": "主詞 `These photos`（這些照片）是「被拍攝」，且時間為明確過去時間 `ten years ago`，故使用過去簡單式被動 `were taken`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "Nobody knows ______ happened to the old house last night.",
+      "options": [
+        "(A) that",
+        "(B) what did it",
+        "(C) how",
+        "(D) what"
+      ],
+      "answer": "(D)",
+      "explanation_md": "此處需要「什麼事發生在老房子身上」，疑問詞 `what` 本身即為子句的主詞，後面直接接過去式動詞 `happened`，且 `happen` 為不及物動詞無須加 `it`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "Because of the heavy rain, all the students were made ______ inside the classroom during the break.",
+      "options": [
+        "(A) to stay",
+        "(B) staying",
+        "(C) stay",
+        "(D) stayed"
+      ],
+      "answer": "(A)",
+      "explanation_md": "使役動詞 `make` 在主動語態接原形動詞（`made the students stay`），但改為**被動語態** `be made` 時，必須將不定詞記號 `to` 還原，成為 `were made to stay`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "______ worries the teacher most is ______ some students spend too much time on smartphones.",
+      "options": [
+        "(A) That; what",
+        "(B) What; that",
+        "(C) Whether; which",
+        "(D) Which; if"
+      ],
+      "answer": "(B)",
+      "explanation_md": "第一格在句首作主詞且後方動詞 `worries` 缺少主詞，應使用含先行詞概念的複合關係代名詞 `What`（＝The thing that...，令老師最擔憂的事）；第二格在 `is` 後引導完整事實作為主詞補語，用無詞義的連接詞 `that`。",
+      "answer_type": "single_choice"
+    }
+  ],
+  "extensions": []
+}

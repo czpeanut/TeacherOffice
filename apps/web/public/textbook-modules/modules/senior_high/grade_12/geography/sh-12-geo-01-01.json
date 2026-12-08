@@ -1,0 +1,440 @@
+{
+  "id": "sh-12-geo-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "加深加廣",
+    "subject": "geography",
+    "subject_name": "地理",
+    "unit_code": "1",
+    "unit_title": "空間資訊科技與環境變遷",
+    "section_code": "1-1",
+    "section_title": "遙感探測與全球氣候變遷調適策略",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "遙感探測",
+      "遙測",
+      "電磁波譜",
+      "NDVI",
+      "合成孔徑雷達",
+      "空間解析度",
+      "氣候變遷",
+      "減緩與調適",
+      "以自然為本的解決方案",
+      "空間資訊科技",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "地理資訊系統（GIS）圖層疊合與空間分析基礎",
+    "全球氣候變遷成因、溫室效應與永續發展概念"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：遙感探測（RS）原理、波譜特徵與解析度判讀",
+      "highlight_box": {
+        "label": "核心定義與指標公式",
+        "content_md": "- **遙感探測（Remote Sensing, RS）**：在不直接接觸目標物的情況下，利用感測器接收地表物體**反射或輻射的電磁波**，進而分析地表特徵與變遷的技術。\n- **常態化差異植生指標（NDVI）**：利用健康植物「強烈吸收紅光、高度反射近紅外光」的光譜特性量化植被茂密程度：\n$$\\text{NDVI} = \\frac{\\text{NIR} - \\text{Red}}{\\text{NIR} + \\text{Red}}$$\n其中 $\\text{NIR}$ 為近紅外光反射率、$\\text{Red}$ 為紅光反射率，數值介於 $-1 \\sim +1$；數值越高代表植被越健康茂密，水體或裸地通常趨近於 $0$ 或負值。"
+      },
+      "markdown_content": "面對跨國尺度的環境變遷與極端天氣，傳統地面實測難以兼具廣域性與即時性，**遙感探測（RS）**遂成為環境監測的核心空間資訊科技。\n\n### 1. 遙測系統分類：被動式 vs. 主動式\n依電磁波能量來源，遙測感測器可分為兩大類：\n- **被動式遙測（Passive RS）**：本身不發射能量，而是接收太陽照射地表後的**反射光**（如可見光、近紅外光）或地表自身散發的**熱紅外線輻射**。優點是光譜資訊豐富，易於判別植被、水質與地表溫度；缺點是**受雲霧遮蔽影響大**，光學影像在夜間亦無法取得反射訊號。\n- **主動式遙測（Active RS）**：感測器主動向地表發射電磁波並接收回波訊號，例如**合成孔徑雷達（SAR，使用微波波段）**與**光達（LiDAR，使用雷射脈衝）**。其中 SAR 微波具備**穿透雲霧、不受晝夜限制（全天候作業）**的優勢，且對地表水分與微小形變極為敏感；LiDAR 則能穿透部分樹冠縫隙，精準測繪高解析度數值地形模型（DTM）與森林樹冠高度。\n\n### 2. 地物光譜反射特徵與標準假色影像\n不同地表材質對各波段電磁波的反射率截然不同：\n- **健康植被**：葉綠素進行光合作用會強烈吸收**藍光與紅光**（僅微量反射綠光使人眼見綠色），但葉肉海綿組織細胞壁會高度反射**近紅外光（NIR）**（稱為「紅邊效應 Red Edge」）。在遙測常見的**標準假色影像（Standard False-Color Composite）**中，常將 $\\text{NIR}$ 波段指派為紅色（R）顯示通道、紅光指派為綠色（G）、綠光指派為藍色（B），因此**越健康茂密的森林在標準假色影像上會呈現越鮮豔的紅色**。\n- **水體**：對可見光反射率低，且幾乎完全吸收近紅外光與短波紅外光，因此在標準假色影像中呈深藍或黑色，極易劃分海岸線與淹水界線。\n- **乾燥裸土與不透水人工建物**：在可見光至近紅外光波段反射率呈平緩上升，無明顯紅光吸收谷，在標準假色影像多呈青灰或灰白色。\n\n### 3. 遙測影像的四大解析度與實務取捨\n評估一張衛星影像是否適合特定環境研究，必須檢視四項解析度：\n1. **空間解析度（Spatial Resolution）**：單一像元（Pixel）所代表的地面邊長大小（如福衛五號全色態 $2\\text{ m}$、Sentinel-2 為 $10\\text{ m}$）。像元越小、解析度越高、地物輪廓越清晰。\n2. **光譜解析度（Spectral Resolution）**：感測器能區分的波段數量與波段寬度（多光譜約數個至十數個波段；高光譜可達上百個連續窄波段，能精準辨識作物病蟲害或礦物成分）。\n3. **時間解析度（Temporal Resolution）**：衛星重訪同一地點所需的最短時間週期（如氣象衛星每 $10\\sim 30$ 分鐘觀測一次，中解析度資源衛星如 Sentinel-2 約 $5$ 天）。\n4. **輻射解析度（Radiometric Resolution）**：感測器記錄電磁波能量強弱的靈敏度（以位元數表示，如 $8\\text{ bit}$ 可區分 $2^8 = 256$ 階灰階，$12\\text{ bit}$ 可達 $4{,}096$ 階）。",
+      "tables": [
+        {
+          "caption": "主動式與被動式遙感探測系統比較表",
+          "headers": [
+            "比較項目",
+            "被動式遙測（如光學 / 熱紅外）",
+            "主動式遙測（如 SAR 雷達 / LiDAR 光達）"
+          ],
+          "rows": [
+            [
+              "能量來源",
+              "太陽輻射反射光，或地表自身散發的熱紅外線",
+              "感測器自行發射微波（SAR）或雷射脈衝（LiDAR）"
+            ],
+            [
+              "作業時間與天候",
+              "光學影像限白天且易受雲層遮蔽；熱紅外可夜間觀測但仍受厚雲阻擋",
+              "SAR 微波可穿透雲雨，具備「全天候、日夜皆可」作業能力"
+            ],
+            [
+              "核心應用強項",
+              "土地利用分類、NDVI 植生健康分析、都市熱島地表溫度反演",
+              "颱風豪雨淹水測繪、InSAR 地表沉陷監測、LiDAR 高精度地形建置"
+            ],
+            [
+              "代表衛星 / 載台",
+              "福衛五號（FORMOSAT-5）、Landsat 系列、Sentinel-2、向日葵氣象衛星",
+              "Sentinel-1（SAR）、ALOS-2（SAR）、空載光達（UAV / 飛機）"
+            ]
+          ]
+        },
+        {
+          "caption": "遙感探測四大解析度與應用情境對照表",
+          "headers": [
+            "解析度類型",
+            "衡量指標",
+            "高解析度適用情境",
+            "實務限制與取捨"
+          ],
+          "rows": [
+            [
+              "空間解析度",
+              "單一像元地面邊長（如 $0.5\\text{ m}$ vs. $250\\text{ m}$）",
+              "都市違建查報、精準農林業、崩塌地細部判釋",
+              "像元越小通常掃描幅寬越窄、資料量龐大，且重訪時間較長"
+            ],
+            [
+              "光譜解析度",
+              "波段數量與波長間隔寬窄",
+              "辨識植物病蟲害、海洋葉綠素與藻華、岩礦探勘",
+              "高光譜感測器成本高，資料處理與波譜校正複雜"
+            ],
+            [
+              "時間解析度",
+              "重訪週期（分鐘、天、週）",
+              "颱風動態追蹤、山洪暴發前後比對、物候期（Phenology）變化",
+              "高時間解析度衛星（如氣象衛星）空間解析度通常較粗略"
+            ],
+            [
+              "輻射解析度",
+              "灰階量化位元數（如 $8\\text{ bit}$、$12\\text{ bit}$）",
+              "陰影區細節判讀、水體混濁度微細差異分析",
+              "位元數越高對感測器訊噪比與儲存頻寬要求越高"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-spectral-ndvi-svg",
+          "kind": "svg",
+          "caption": "圖 1-1-1：典型地物光譜反射率曲線與 NDVI 判讀原理示意圖",
+          "alt_text": "座標圖顯示健康植被在紅光波段（0.6至0.7微米）反射率低、在近紅外光波段（0.7至1.1微米）反射率急遽升高的紅邊效應，並對照乾燥裸土與清澈水體的反射率曲線",
+          "code": "<svg viewBox=\"0 0 640 300\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <text x=\"320\" y=\"20\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1e293b\">典型地物光譜反射率曲線與 NDVI 判讀原理</text>\n  <!-- Spectral band shading -->\n  <rect x=\"70\" y=\"42\" width=\"120\" height=\"203\" fill=\"#eff6ff\"/>\n  <rect x=\"190\" y=\"42\" width=\"60\" height=\"203\" fill=\"#fef2f2\"/>\n  <rect x=\"250\" y=\"42\" width=\"240\" height=\"203\" fill=\"#fffbeb\"/>\n  <!-- Band headers -->\n  <text x=\"130\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">藍 / 綠光波段</text>\n  <text x=\"220\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#b91c1c\">紅光</text>\n  <text x=\"220\" y=\"66\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b91c1c\">(Red)</text>\n  <text x=\"370\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b45309\">近紅外光波段 (NIR)</text>\n  <!-- Horizontal grid lines (0% at y=245, 50% at y=70, step=35px per 10%) -->\n  <line x1=\"70\" y1=\"210\" x2=\"490\" y2=\"210\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"70\" y1=\"175\" x2=\"490\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"70\" y1=\"140\" x2=\"490\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"70\" y1=\"105\" x2=\"490\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"70\" y1=\"70\" x2=\"490\" y2=\"70\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <!-- Visible / NIR divider -->\n  <line x1=\"250\" y1=\"42\" x2=\"250\" y2=\"245\" stroke=\"#94a3b8\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/>\n  <!-- Axes -->\n  <line x1=\"70\" y1=\"42\" x2=\"70\" y2=\"245\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <line x1=\"70\" y1=\"245\" x2=\"495\" y2=\"245\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <!-- Y-axis ticks & label -->\n  <text x=\"62\" y=\"249\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#475569\">0%</text>\n  <text x=\"62\" y=\"214\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#475569\">10%</text>\n  <text x=\"62\" y=\"179\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#475569\">20%</text>\n  <text x=\"62\" y=\"144\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#475569\">30%</text>\n  <text x=\"62\" y=\"109\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#475569\">40%</text>\n  <text x=\"62\" y=\"74\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#475569\">50%</text>\n  <text x=\"22\" y=\"145\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#334155\" transform=\"rotate(-90 22 145)\">光譜反射率 (%)</text>\n  <!-- X-axis ticks & label (0.4 to 1.1 um, 60px per 0.1 um) -->\n  <text x=\"70\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">0.4</text>\n  <text x=\"130\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">0.5</text>\n  <text x=\"190\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">0.6</text>\n  <text x=\"250\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">0.7</text>\n  <text x=\"310\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">0.8</text>\n  <text x=\"370\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">0.9</text>\n  <text x=\"430\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">1.0</text>\n  <text x=\"490\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">1.1</text>\n  <text x=\"280\" y=\"284\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#334155\">電磁波波長 (μm)</text>\n  <!-- Annotation box in clean upper-left space -->\n  <rect x=\"78\" y=\"74\" width=\"164\" height=\"56\" rx=\"6\" fill=\"#ffffff\" fill-opacity=\"0.95\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"160\" y=\"91\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#15803d\">NDVI 判讀關鍵（紅邊效應）</text>\n  <text x=\"160\" y=\"107\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">健康植被吸收 Red、高反射 NIR</text>\n  <text x=\"160\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">兩波段差距越大，NDVI 越高</text>\n  <!-- Spectral curves -->\n  <!-- Healthy vegetation -->\n  <path d=\"M 70,231 C 105,226 135,196 160,196 C 185,196 205,224 222,224 C 248,224 262,115 295,88 C 335,78 415,82 490,98\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2.8\"/>\n  <!-- Dry bare soil -->\n  <path d=\"M 70,210 Q 250,165 490,138\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2.4\" stroke-dasharray=\"6,3\"/>\n  <!-- Clear water -->\n  <path d=\"M 70,224 Q 130,218 190,232 Q 250,242 490,242\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.5\"/>\n  <!-- Right-side curve labels (zero overlap) -->\n  <text x=\"500\" y=\"96\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#15803d\">健康植被</text>\n  <text x=\"500\" y=\"110\" font-size=\"14\" fill=\"#166534\">（NDVI 高，近 +1）</text>\n  <text x=\"500\" y=\"136\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#a16207\">乾燥裸土</text>\n  <text x=\"500\" y=\"150\" font-size=\"14\" fill=\"#854d0e\">（NDVI 趨近 0）</text>\n  <text x=\"500\" y=\"236\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0284c7\">清澈水體</text>\n  <text x=\"500\" y=\"250\" font-size=\"14\" fill=\"#0369a1\">（NDVI 常為負值）</text>\n</svg>"
+        },
+        {
+          "visual_id": "vis-rs-workflow-mermaid",
+          "kind": "mermaid",
+          "caption": "圖 1-1-2：遙感探測資料獲取與空間決策標準流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 24, 'padding': 6}}}%%\nflowchart TD\n  A[地表電磁波反射/輻<br/>射] --> B[衛星/無人機感測器<br/>接收]\n  B --> C[輻射校正與幾何糾正]\n  C --> D[波段運算與影像判釋]\n  D --> E[匯入 GIS 圖層<br/>疊合分析]\n  E --> F[環境監測與政策決策]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "進行任何地理或氣候研究時，「空間解析度」越高（像元邊長越小）的衛星影像就一定是最佳選擇。",
+          "correction": "錯！衛星設計常面臨**空間解析度與時間解析度（重訪週期）、掃描幅寬之間的取捨**。例如追蹤快速移動的颱風或分析全球數十年的海溫變化，需要的是**高時間解析度、大觀測幅寬**的氣象或環境衛星（像元可能數百公尺至數公里），而非僅能拍攝小範圍且重訪較慢的高空間解析度商業衛星。"
+        },
+        {
+          "myth": "在遙測標準假色影像中，看到山坡地呈現一片「鮮紅色」，代表該區發生森林大火或植被已經枯死。",
+          "correction": "剛好相反！標準假色影像是把植物高度反射的**近紅外光（NIR）指派給紅色顯示通道**。因此，植被越茂密健康、葉綠素活性越高，NIR 反射越強，影像就越呈**鮮紅色**；若森林遭火燒或砍伐露出裸土，反而會呈現青灰色或灰白色。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：常態化差異植生指標（NDVI）計算與地表變遷判讀",
+          "problem_md": "研究人員取得臺灣中部某山區聚落周邊同一塊坡地於 2020 年與 2024 年同季節之衛星多光譜反射率資料如下：\n- **2020 年**：紅光反射率 $\\text{Red} = 0.08$，近紅外光反射率 $\\text{NIR} = 0.42$\n- **2024 年**：紅光反射率 $\\text{Red} = 0.22$，近紅外光反射率 $\\text{NIR} = 0.26$\n\n請分別計算該坡地於 2020 年與 2024 年的 $\\text{NDVI}$ 數值（四捨五入至小數點後兩位），並推論該地區最可能發生何種土地利用或環境變遷？",
+          "hint_md": "代入公式 $\\text{NDVI} = \\frac{\\text{NIR} - \\text{Red}}{\\text{NIR} + \\text{Red}}$，並觀察紅光反射率上升與近紅外光反射率下降的意義。",
+          "solution_md": "1. **計算 2020 年 $\\text{NDVI}$**：\n$$\\text{NDVI}_{2020} = \\frac{0.42 - 0.08}{0.42 + 0.08} = \\frac{0.34}{0.50} = 0.68$$\n2. **計算 2024 年 $\\text{NDVI}$**：\n$$\\text{NDVI}_{2024} = \\frac{0.26 - 0.22}{0.26 + 0.22} = \\frac{0.04}{0.48} \\approx 0.08$$\n3. **環境變遷推論**：2020 年 $\\text{NDVI} = 0.68$，且呈現低紅光、高近紅外光反射，屬於**茂密健康的森林或農林植被**；至 2024 年時，紅光反射顯著增加、近紅外光大幅下降，導致 $\\text{NDVI}$ 驟降至 $0.08$，顯示植被大幅消失，最可能因**山坡地開墾開發、建物擴張或豪雨引發邊坡崩塌裸露**所致。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：遙感探測於全球氣候變遷與災害監測之空間應用",
+      "highlight_box": {
+        "label": "空間監測實務口訣",
+        "content_md": "**光學高光譜**看植被碳匯與毀林、**熱紅外（TIR）**看海溫與都市熱島（UHI）、**微波（SAR）**穿雲看暴雨淹水、**干涉雷達（DInSAR）**測毫米級地層下陷與邊坡位移。"
+      },
+      "markdown_content": "在聯合國政府間氣候變遷專門委員會（IPCC）評估報告與各國防災決策中，多尺度遙感探測是掌握氣候變遷證據與即時災情的關鍵工具：\n\n### 1. 全球尺度氣候變遷關鍵指標監測\n- **極地冰蓋與海冰退縮**：透過長期光學、雷達測高衛星（如 CryoSat-2、ICESat-2）觀測北極海冰與格陵蘭、南極冰蓋面積與厚度縮減。當高反照率（約 $0.8\\sim0.9$）的白色冰雪融化，暴露出低反照率（約 $0.06$）的深色海洋，使地球吸收更多太陽輻射並加速升溫，形成**「冰—反照率正回饋（Ice-Albedo Positive Feedback）」**。\n- **森林砍伐與碳匯盤點**：利用 Landsat、Sentinel-2 長時間序列追蹤亞馬孫雨林與東南亞熱帶泥炭林的砍伐面積（計算森林碳匯流失）；結合 LiDAR 估算樹高與生物量，協助執行聯合國 REDD+ 減碳計畫。\n- **海平面上升與聖嬰海溫異常**：雷達測高衛星可量測全球海面高度年均上升趨勢；熱紅外與微波輻射計則能持續監測赤道太平洋海表溫度（SST）異常，提早預警聖嬰（El Niño）或反聖嬰事件。\n\n### 2. 區域與都市尺度災害暨環境脆弱度監測\n- **都市熱島效應（UHI）與地表溫度（LST）**：利用衛星（如 Landsat TIRS）之**熱紅外線波段**反演都市地表溫度分布，可精準辨識柏油路面、工業區鐵皮屋頂的高溫熱區，以及公園綠地、河川水體帶來的降溫「冷島效應」。\n- **強降雨洪澇應變（SAR 應用）**：颱風或滯留鋒面豪雨期間，上空通常被厚重雲層覆蓋，光學衛星無法拍攝地表。此時須出動**合成孔徑雷達（SAR）**穿透雲雨，因平靜淹水面會將雷達波鏡面反射至遠方（呈暗黑色訊號），與粗糙建物區形成強烈對比，能於災時快速劃出淹水範圍。\n- **地層下陷與山崩潛勢（DInSAR 應用）**：利用**差分干涉合成孔徑雷達（DInSAR）**比對同一地區不同時間的雷達波相位差，可監測公分甚至毫米級的地表垂直位移，廣泛用於臺灣西南沿海（如雲林、屏東）超抽地下水引發之地層下陷監測，以及山區水庫集水區之緩慢邊坡潛變追蹤。",
+      "tables": [
+        {
+          "caption": "氣候變遷監測議題與對應遙測技術整合對照表",
+          "headers": [
+            "監測議題",
+            "適用遙測波段 / 感測器",
+            "空間判讀關鍵特徵",
+            "代表性案例"
+          ],
+          "rows": [
+            [
+              "極地冰雪消融與反照率變化",
+              "多光譜（可見光/短波紅外）＋雷達測高",
+              "區分積雪、融冰與深色海水面積；量測冰蓋厚度變化",
+              "北極夏季海冰面積縮減、格陵蘭冰蓋消融"
+            ],
+            [
+              "熱帶毀林與濕地藍碳變遷",
+              "中解析度多光譜（Landsat / Sentinel-2）＋ LiDAR",
+              "NDVI 驟降與林冠破碎化；LiDAR 推估森林地上生物量",
+              "亞馬孫盆地魚骨狀毀林追蹤、紅樹林濕地復育"
+            ],
+            [
+              "都市熱島效應（UHI）",
+              "熱紅外線波段（Thermal Infrared, TIR）",
+              "反演地表輻射溫度（LST），對比不透水鋪面與綠地溫差",
+              "臺北盆地與高雄都會區熱區空間分布圖"
+            ],
+            [
+              "颱風豪雨淹水即時測繪",
+              "主動式微波（合成孔徑雷達 SAR）",
+              "微波穿透雲層；水面呈鏡面反射導致低回波（影像呈暗色）",
+              "極端強降雨期間臺灣中南部沿海淹水範圍判釋"
+            ],
+            [
+              "沿海地層下陷與邊坡位移",
+              "差分干涉合成孔徑雷達（DInSAR）",
+              "計算多時期雷達波相位差，偵測毫米級地表沉降或滑動",
+              "臺灣雲林、彰化、屏東沿海地下水超抽沉陷區"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-eo-timeline",
+          "kind": "timeline",
+          "caption": "圖 1-1-3：全球對地觀測與臺灣福衛計畫重要發展里程碑",
+          "events": [
+            {
+              "date": "1972",
+              "title": "Landsat 1 發射",
+              "description": "美國發射全球首顆陸地資源衛星，開啟長達逾半世紀的連續地球環境影像紀錄。"
+            },
+            {
+              "date": "1999",
+              "title": "Terra / MODIS 啟用",
+              "description": "搭載中解析度成像光譜儀，每日高頻率監測全球植被、雲量、野火與海表溫度。"
+            },
+            {
+              "date": "2004",
+              "title": "福衛二號（FORMOSAT-2）升空",
+              "description": "臺灣首顆自主遙測衛星，具備每日再訪特性，在莫拉克風災與國際救災中發揮關鍵作用。"
+            },
+            {
+              "date": "2014–2015",
+              "title": "歐盟 Sentinel-1 / 2 上線",
+              "description": "哥白尼計畫免費開放高品質 SAR 雷達與多光譜影像，大幅普及全球氣候與災害空間分析。"
+            },
+            {
+              "date": "2017",
+              "title": "福衛五號（FORMOSAT-5）發射",
+              "description": "臺灣首枚完全自主研發的高解析度光學遙測衛星，接替福衛二號執行國土監測與防災任務。"
+            },
+            {
+              "date": "2019",
+              "title": "福衛七號（FORMOSAT-7）布署",
+              "description": "利用 GNSS 掩星觀測技術反演大氣溫濕度垂直剖面，大幅提升颱風路徑與極端降雨預報準確度。"
+            }
+          ]
+        },
+        {
+          "visual_id": "vis-3s-climate-mermaid",
+          "kind": "mermaid",
+          "caption": "圖 1-1-4：3S 空間資訊科技整合氣候災害監測架構圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 24, 'padding': 6}}}%%\nflowchart TD\n  RS[RS 遙感探測：<br/>獲取影像與形變] --> GIS[GIS 地理資訊系統：<br/>疊圖與風險計算]\n  GNSS[GNSS 全球導航衛星：<br/>精準定位與掩星觀測] --> GIS\n  GIS --> M1[高溫熱島與旱澇熱點<br/>圖]\n  GIS --> M2[災害預警與疏散路徑<br/>規劃]\n  GIS --> M3[長期環境變遷與調適<br/>成效追蹤]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要衛星的「空間解析度」夠高，颱風登陸豪雨成災時就能馬上用光學衛星看清哪裡淹水。",
+          "correction": "錯！颱風與梅雨季帶來的豪雨常伴隨濃密厚雲，**光學衛星（被動式可見光）無法穿透雲層**，拍到的只會是白茫茫的雲頂。災害即時淹水判釋必須使用能穿透雲雨、日夜皆可作業的**合成孔徑雷達（SAR）**，或搭配雲下低飛之無人機（UAV）勘災。"
+        },
+        {
+          "myth": "熱紅外線衛星測得的「地表溫度（LST）」數值，可以直接當作氣象站百葉箱所公布的「氣溫」。",
+          "correction": "錯！地表溫度（LST）反映的是建物屋頂、柏油路面或樹冠頂部的**輻射表面溫度**，陽光直射下柏油路常高達 $50^\\circ\\text{C}$ 以上，顯著高於距地 $1.5\\text{ m}$ 的空氣溫度（氣溫）。兩者在空間趨勢上呈高度正相關（皆可用於描繪都市熱島），但物理意義與絕對數值並不相同。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：複合型海岸災害監測之遙測感測器選用情境",
+          "problem_md": "某沿海縣市受全球暖化影響，近年面臨「夏季強降雨期間排水不及淹水」與「長年地下水超抽導致地層下陷」雙重威脅。地方政府欲透過遙感探測建置監測機制：\n1. 在颱風豪雨期間雲層極厚的情況下，應優先調閱哪一種感測器影像以快速繪製淹水範圍？\n2. 若欲追蹤該沿海鄉鎮過去 5 年每年數公分的累積地層下陷分布，應採用哪一項空間測量技術最為合適？",
+          "hint_md": "思考「穿透雲層與水面反射特性」及「高精度垂直微變位監測」分別對應哪類主動式微波技術。",
+          "solution_md": "1. **豪雨期間淹水範圍測繪**：應優先選用主動式微波的**合成孔徑雷達（SAR）**（如 Sentinel-1 或 ALOS-2）。因為微波能穿透颱風雲層且不受晝夜限制，積水表面會產生鏡面反射（回波極弱），可明確區分淹水區與陸地建物。\n2. **多年期公分級地層下陷監測**：應採用**差分干涉合成孔徑雷達（DInSAR）**技術（搭配地面 GNSS 連續觀測站校正），透過比對不同時期 SAR 影像的雷達波相位差，即可大範圍繪製毫米至公分級的地表沉降速率圖，比傳統地面水準測量更省時且具全面性。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：全球氣候變遷的「減緩」與「調適」空間策略",
+      "highlight_box": {
+        "label": "氣候治理雙軌架構與風險公式",
+        "content_md": "- **雙軌並重原則**：**減緩（Mitigation）**著重降低溫室氣體排放與強化碳匯（治本）；**調適（Adaptation）**著重降低氣候衝擊損害並提升社會與生態韌性（治標）。\n- **IPCC 氣候風險評估核心式**：\n$$\\text{氣候風險（Risk）} = \\text{危害度（Hazard）} \\times \\text{暴露度（Exposure）} \\times \\text{脆弱度（Vulnerability）}$$\n空間資訊（RS + GIS）正是透過量化這三項圖層的空間疊合，找出最需優先投入調適資源的**「氣候脆弱熱點」**。"
+      },
+      "markdown_content": "由於大氣中已累積的溫室氣體具有「氣候慣性」，即便全球立即達成淨零排放，海平面上升與極端氣候仍將持續數十年。因此，當代氣候政策必須將**減緩（Mitigation）**與**調適（Adaptation）**雙軌並重，並結合空間規劃落實土地利用轉型。\n\n### 1. 空間風險評估：從「危害度」到「脆弱度」\n依據 IPCC 第六次評估報告（AR6）架構，面對相同強度的氣候事件（如 24 小時累積雨量 $500\\text{ mm}$），不同地區產生的災情卻大相徑庭，關鍵在於三要素的交集：\n- **危害度（Hazard）**：極端天氣或緩發性氣候事件發生的機率與強度（可由氣象資料與遙測淹水/熱島歷史圖層推估）。\n- **暴露度（Exposure）**：暴露於危險區域內的人口、房屋、農田、關鍵基礎設施（如醫院、變電所）數量與分布。\n- **脆弱度（Vulnerability）**：受衝擊系統的敏感度與缺乏調適能力的程度（例如**高齡獨居人口比例高、低收入社區、老舊無空調住宅或地層下陷區**，即便面臨相同的熱浪或淹水，災損與死亡風險仍遠高於高韌性社區）。\n\n### 2. 海岸面對海平面上升之三大調適策略\n針對低窪海岸與三角洲聚落，空間規劃通常採取三種漸進或混合策略：\n1. **保護（Protect）**：透過海堤、消波塊等**硬體灰色工程**，或搭配紅樹林復育、沙丘養灘等**軟性生態工程**阻擋海水入侵。適用於高人口密度與高經濟價值的都會港口（如荷蘭鹿特丹、臺北社子島防洪考量）。\n2. **順應（Accommodate）**：承認海水或洪水可能周期性進入，透過改變建築與產業型態降低損失，例如興建**高腳屋／浮動建築**、將一樓改作防洪空間、改種耐鹽耐淹水作物或轉為魚塭濕地調蓄。\n3. **撤退（Retreat）**：當保護與順應成本過高或環境風險不可控時，主動劃設**海岸退縮線**，限制高風險區新開發並輔導聚落與設施有計畫地向內陸高處遷徙（如部分太平洋島國規劃遷村，或臺灣部分嚴重侵蝕與地層下陷海岸之國土計畫管制）。\n\n### 3. 韌性城市與以自然為本的解決方案（NbS）\n傳統都市依賴水泥堤防與下水道「快速排洪」，面對超越設計標準的短延時強降雨時極易癱瘓。現代空間調適強調**以自然為本的解決方案（Nature-based Solutions, NbS）**與**藍綠基礎設施（Blue-Green Infrastructure）**：\n- **海綿城市（Sponge City）**：利用透水鋪面、雨水花園、屋頂綠化、下凹式綠地與滯洪公園，讓都市具備「滲、滯、蓄、淨、用、排」六大水文調節功能。\n- **還地於河（Room for the River）**：效法荷蘭經驗，不再無限加高堤防束縮河道，而是拆除局部阻水設施、開闢行水區與濕地滯洪池，把空間還給河流宣洩洪峰（如臺灣員山子分洪道與大漢溪人工濕地群）。\n- **都市通風廊道（Urban Ventilation Corridor）**：結合遙測地表溫度圖與盛行風向，保留河道、大型綠帶與建築退縮空間作為涼風通道，將郊區或海面涼空氣引入市中心，緩解都市熱島效應。",
+      "tables": [
+        {
+          "caption": "氣候變遷「減緩（Mitigation）」與「調適（Adaptation）」策略比較表",
+          "headers": [
+            "比較維度",
+            "減緩（Mitigation）",
+            "調適（Adaptation）"
+          ],
+          "rows": [
+            [
+              "核心目標",
+              "針對氣候變遷「成因」，減少溫室氣體排放、增加碳匯",
+              "針對氣候變遷「影響」，降低災害脆弱度、提升系統韌性"
+            ],
+            [
+              "成效顯現尺度",
+              "全球尺度共享減碳效益，需數十年才能顯著緩解暖化趨勢",
+              "區域與地方尺度為主，能較快在當地減少生命與財產損失"
+            ],
+            [
+              "代表性空間與產業措施",
+              "離岸風電與太陽能區位選址、大眾運輸導向發展（TOD）、森林碳匯復育、碳邊境調整機制（CBAM）",
+              "海綿城市透水鋪面與滯洪池、海岸還地於河、高溫脆弱社區冷氣補助與預警、耐旱耐鹽品種育成"
+            ],
+            [
+              "臺灣《氣候變遷因應法》定位",
+              "明定 2050 淨零排放目標與碳費徵收機制",
+              "增訂專章要求各地方政府擬定氣候變遷調適執行方案"
+            ]
+          ]
+        },
+        {
+          "caption": "海岸面對海平面上升與暴潮之三大調適策略比較表",
+          "headers": [
+            "策略類型",
+            "具體空間與工程作法",
+            "主要優點",
+            "限制與潛在風險"
+          ],
+          "rows": [
+            [
+              "保護（Protect）",
+              "加高海堤、防潮閘門（灰色工程）；復育紅樹林與沙丘養灘（綠色工程）",
+              "可保障既有高價值都市、港口與人口密集區免於遷移",
+              "硬體堤防造價高且可能誘發「堤防效應」（一旦潰堤災情更慘重），並阻斷泥沙補給"
+            ],
+            [
+              "順應（Accommodate）",
+              "高腳屋與浮動屋、建物防洪閘門、轉作耐鹽作物或濕地滯洪養殖",
+              "允許水體進出並降低淹水經濟損失，維持人水共存彈性",
+              "極端事件超越設計高度時仍須人員撤離，且需配合早期預警系統"
+            ],
+            [
+              "撤退（Retreat）",
+              "劃設海岸保護與退縮帶、禁止高風險區新建開發、聚落有計畫遷離",
+              "從根本消除暴露度（Exposure），長期風險與維護成本最低",
+              "涉及居民土地產權、社區文化情感與遷村補償，社會溝通與政治阻力最大"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-adaptation-sponge-city-svg",
+          "kind": "svg",
+          "caption": "圖 1-1-5：傳統灰色排水與海綿城市（藍綠調適）空間機制對照剖面圖",
+          "alt_text": "左右對照剖面圖：左側顯示傳統都市建築與不透水柏油路面導致強熱島蓄熱、地表逕流暴增與地下排水管超負荷積水；右側顯示綠屋頂、行道樹、透水鋪面、滯洪濕地與雨水下滲補注，達成降溫與緩衝強降雨的調適功能",
+          "code": "<svg viewBox=\"0 0 640 270\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arrowRedUp\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L6,3 z\" fill=\"#dc2626\"/>\n    </marker>\n    <marker id=\"arrowBlueDown\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L6,3 z\" fill=\"#0284c7\"/>\n    </marker>\n    <marker id=\"arrowTealUp\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L6,3 z\" fill=\"#0d9488\"/>\n    </marker>\n  </defs>\n  <!-- Title -->\n  <text x=\"320\" y=\"20\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1e293b\">都市氣候調適對照：傳統灰色基礎設施 vs. 海綿城市藍綠基礎設施</text>\n  <!-- LEFT PANEL: Traditional Impervious City -->\n  <rect x=\"18\" y=\"34\" width=\"292\" height=\"222\" rx=\"8\" fill=\"#fff7ed\" stroke=\"#fdba74\" stroke-width=\"1.4\"/>\n  <rect x=\"28\" y=\"42\" width=\"272\" height=\"24\" rx=\"5\" fill=\"#fee2e2\"/>\n  <text x=\"164\" y=\"58\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#991b1b\">傳統都市：不透水鋪面＋單一管線排水</text>\n  <!-- Building Left -->\n  <rect x=\"32\" y=\"105\" width=\"48\" height=\"75\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <rect x=\"40\" y=\"118\" width=\"12\" height=\"14\" fill=\"#e2e8f0\"/>\n  <rect x=\"60\" y=\"118\" width=\"12\" height=\"14\" fill=\"#e2e8f0\"/>\n  <rect x=\"40\" y=\"142\" width=\"12\" height=\"14\" fill=\"#e2e8f0\"/>\n  <rect x=\"60\" y=\"142\" width=\"12\" height=\"14\" fill=\"#e2e8f0\"/>\n  <!-- Impervious asphalt & soil -->\n  <rect x=\"80\" y=\"170\" width=\"218\" height=\"12\" fill=\"#475569\"/>\n  <rect x=\"32\" y=\"182\" width=\"266\" height=\"52\" fill=\"#d6d3d1\"/>\n  <!-- Overloaded underground pipe -->\n  <rect x=\"95\" y=\"196\" width=\"190\" height=\"14\" rx=\"4\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.2\"/>\n  <!-- Heat island upward arrows -->\n  <line x1=\"145\" y1=\"164\" x2=\"145\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#arrowRedUp)\"/>\n  <line x1=\"185\" y1=\"164\" x2=\"185\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#arrowRedUp)\"/>\n  <text x=\"190\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b91c1c\">柏油高蓄熱 → 都市熱島加劇</text>\n  <!-- Surface runoff arrow -->\n  <line x1=\"105\" y1=\"163\" x2=\"268\" y2=\"163\" stroke=\"#0284c7\" stroke-width=\"2.4\" marker-end=\"url(#arrowBlueDown)\"/>\n  <text x=\"210\" y=\"152\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0369a1\">快速地表逕流</text>\n  <text x=\"190\" y=\"227\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e3a8a\">管線超負荷溢流 → 積水內澇</text>\n  <!-- RIGHT PANEL: Sponge City / NbS -->\n  <rect x=\"330\" y=\"34\" width=\"292\" height=\"222\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#86efac\" stroke-width=\"1.4\"/>\n  <rect x=\"340\" y=\"42\" width=\"272\" height=\"24\" rx=\"5\" fill=\"#dcfce7\"/>\n  <text x=\"476\" y=\"58\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#166534\">海綿城市：透水鋪面＋滯洪綠帶＋通風廊道</text>\n  <!-- Green Building Right -->\n  <rect x=\"344\" y=\"105\" width=\"48\" height=\"75\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <rect x=\"344\" y=\"98\" width=\"48\" height=\"7\" fill=\"#22c55e\"/>\n  <rect x=\"352\" y=\"118\" width=\"12\" height=\"14\" fill=\"#f8fafc\"/>\n  <rect x=\"372\" y=\"118\" width=\"12\" height=\"14\" fill=\"#f8fafc\"/>\n  <rect x=\"352\" y=\"142\" width=\"12\" height=\"14\" fill=\"#f8fafc\"/>\n  <rect x=\"372\" y=\"142\" width=\"12\" height=\"14\" fill=\"#f8fafc\"/>\n  <!-- Street Tree -->\n  <rect x=\"414\" y=\"150\" width=\"7\" height=\"30\" fill=\"#78350f\"/>\n  <circle cx=\"417.5\" cy=\"140\" r=\"16\" fill=\"#16a34a\"/>\n  <!-- Permeable pavement -->\n  <rect x=\"438\" y=\"170\" width=\"82\" height=\"12\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.2\" stroke-dasharray=\"4,2\"/>\n  <!-- Soil & Retention Wetland -->\n  <rect x=\"344\" y=\"182\" width=\"266\" height=\"52\" fill=\"#d6d3d1\"/>\n  <path d=\"M 520,170 L 535,196 L 595,196 L 610,170 Z\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"1.4\"/>\n  <!-- Cooling evapotranspiration arrows -->\n  <line x1=\"418\" y1=\"120\" x2=\"418\" y2=\"95\" stroke=\"#0d9488\" stroke-width=\"2\" marker-end=\"url(#arrowTealUp)\"/>\n  <line x1=\"565\" y1=\"164\" x2=\"565\" y2=\"134\" stroke=\"#0d9488\" stroke-width=\"2\" marker-end=\"url(#arrowTealUp)\"/>\n  <text x=\"505\" y=\"92\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f766e\">綠屋頂與水綠蒸散 → 有效降溫</text>\n  <!-- Infiltration arrows -->\n  <line x1=\"462\" y1=\"184\" x2=\"462\" y2=\"212\" stroke=\"#0284c7\" stroke-width=\"2\" marker-end=\"url(#arrowBlueDown)\"/>\n  <line x1=\"496\" y1=\"184\" x2=\"496\" y2=\"212\" stroke=\"#0284c7\" stroke-width=\"2\" marker-end=\"url(#arrowBlueDown)\"/>\n  <text x=\"460\" y=\"228\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0369a1\">透水下滲補注地下水</text>\n  <text x=\"565\" y=\"118\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0369a1\">滯洪濕地</text>\n  <text x=\"565\" y=\"131\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0369a1\">蓄洪減災</text>\n</svg>"
+        },
+        {
+          "visual_id": "vis-adaptation-planning-mermaid",
+          "kind": "mermaid",
+          "caption": "圖 1-1-6：空間資訊科技輔助氣候調適規劃決策循環圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 24, 'padding': 6}}}%%\nflowchart TD\n  S1[RS 監測熱島與淹<br/>水變遷] --> S2[GIS 疊合危害/暴露/脆弱<br/>度]\n  S2 --> S3[辨識高風險優先調適<br/>熱區]\n  S3 --> S4[選用保護/順應/撤退或 <br/>NbS]\n  S4 --> S5[定期遙測追蹤調適成<br/>效]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要全力推動能源轉型與淨零排放（減緩），就不需要花錢做堤防、滯洪池或熱浪預警（調適）了。",
+          "correction": "錯！溫室氣體在地球大氣與海洋中具有長達數十年至數百年的**滯留與熱慣性**，已經發生的海平面上升與極端降雨趨勢在短期內無法立刻逆轉。因此聯合國與各國皆強調**「減緩與調適並重」**，減緩決定本世紀末暖化的上限，調適則決定當代與未來數十年的災害承受力。"
+        },
+        {
+          "myth": "面對海平面上升或河川暴漲，把堤防蓋得越高越厚永遠是最安全、最永續的調適方式。",
+          "correction": "不盡然！過度依賴高聳水泥堤防可能誘發**「堤防效應（Levee Effect）」**——讓居民誤以為絕對安全而加速在低窪洪泛區開發，一旦遭遇超出設計標準的極端暴雨導致潰堤或溢淹，反而釀成毀滅性災損。因此現代調適強調結合**還地於河、濕地緩衝（順應與 NbS）**，保留空間容納洪水。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：IPCC 氣候風險評估與高脆弱度熱區調適決策",
+          "problem_md": "某沿海縣市進行高溫熱浪與淹水氣候風險評估，運用遙測地表溫度圖、淹水潛勢圖與人口普查資料疊合後，發現甲、乙兩行政區的空間指標如下：\n- **甲區（新興海埔重劃區）**：面臨強降雨淹水危害度「高」，區內有密集高科技廠房與年輕雙薪家庭（資產暴露度高），但建築較新、排水抽水設施完善且居民行動與防災資訊取得能力強（社會脆弱度低）。\n- **乙區（傳統沿海養殖老舊聚落）**：同樣面臨淹水與熱浪危害度「高」，雖總產值低於甲區，但老舊平房比例高、高齡獨居長者佔比超過 $28\\%$，且長期地層下陷使排水困難（脆弱度極高）。\n\n請問依據空間正義與氣候調適原則，政府對乙區應優先配置何種調適策略組合，而非單純只替甲區加高防洪牆？",
+          "hint_md": "回顧氣候風險公式 $\\text{風險} = \\text{危害度} \\times \\text{暴露度} \\times \\text{脆弱度}$，分析高脆弱度社區的社會與空間限制，思考「順應＋NbS＋社福預警」的結合。",
+          "solution_md": "1. **風險結構判讀**：依 IPCC 風險公式，乙區雖在貨幣產值上暴露度較低，但其**環境敏感度（地層下陷、老舊建築）與社會脆弱度（高齡獨居比例高）極高**，一旦發生複合型淹水或極端熱浪，最易發生人員傷亡，符合氣候調適中「優先保護高脆弱族群（公正轉型）」的核心精神。\n2. **乙區優先調適策略組合**：\n   - **空間與生態順應（Accommodate & NbS）**：避免單靠外圍加高堤防造成內水排不出去，應結合周邊低窪魚塭與廢耕地規劃為**滯洪濕地與蓄洪池**，並復育海岸紅樹林緩衝暴潮；鼓勵老舊住宅進行墊高、增設防水閘門與隔熱降溫改造。\n   - **社會韌性與預警系統**：建置針對高齡獨居長者的**即時災防通報網、社區避暑與臨時避難中心**，並搭配 DInSAR 持續監測地層下陷與管制地下水超抽。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "某研究團隊在極端颱風暴雨侵襲臺灣東部期間，希望在「濃厚雲層覆蓋且可能為夜間」的條件下，第一時間掌握河川下游平原的實際淹水範圍。下列哪一種遙感探測工具最適合用於此項即時判釋任務？",
+      "options": [
+        "(A) 搭載可見光彩色相機的高空間解析度光學衛星",
+        "(B) 搭載熱紅外線感測器的氣象衛星",
+        "(C) 主動發射微波的合成孔徑雷達（SAR）衛星",
+        "(D) 用於計算常態化差異植生指標（NDVI）的近紅外光攝影機"
+      ],
+      "answer": "(C)",
+      "explanation_md": "光學衛星（包含可見光、近紅外光與熱紅外線）皆屬於被動式遙測，遇到颱風期間濃厚雲雨層時會被完全遮蔽而無法觀測地表。只有主動式微波感測器——**合成孔徑雷達（SAR）**具備穿透雲霧、不受晝夜限制的全天候作業能力，且積水表面對微波呈鏡面反射，最能精準區分淹水與陸地。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "在遙感探測常用的「標準假色影像」（將近紅外光 NIR 波段對應紅色通道、紅光對應綠色通道、綠光對應藍色通道）中，某山區於災後多時期影像比對時，部分原本呈現「鮮紅色」的林地轉變為「灰白色」。此影像變化最可能代表該區發生了什麼現象？",
+      "options": [
+        "(A) 該區森林因雨季來臨而生長得更加茂密健康",
+        "(B) 該區土壤含水量大幅升高且布滿青苔",
+        "(C) 該區積水成潭，轉變為深度極深的蓄水庫",
+        "(D) 該區原本的森林植被遭到砍伐或發生邊坡崩塌裸露"
+      ],
+      "answer": "(D)",
+      "explanation_md": "健康植被會高度反射近紅外光（NIR），因此在標準假色影像中呈現**鮮紅色**；當林地遭到砍伐或因豪雨崩塌露出乾燥裸土岩石時，NIR 反射下降而各波段反射趨近平均，便會轉呈**灰白色或青灰色**。(C) 深水體因吸收幾乎所有紅外光，在標準假色影像中應呈現黑色或深藍色。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "某農林研究員取得一塊農地於乾旱前、後的衛星影像光譜反射率資料：乾旱前紅光（$\\text{Red}$）反射率為 $0.10$、近紅外光（$\\text{NIR}$）反射率為 $0.50$；乾旱後紅光反射率升為 $0.25$、近紅外光反射率降為 $0.35$。關於該農地乾旱前後 $\\text{NDVI}$ 變化之敘述，何者**正確**？",
+      "options": [
+        "(A) 乾旱前 $\\text{NDVI} \\approx 0.67$，乾旱後降至約 $0.17$，顯示作物葉綠素活性與覆蓋度嚴重衰退",
+        "(B) 乾旱前 $\\text{NDVI} = 0.40$，乾旱後降至 $0.10$，代表農地已完全被海水淹沒",
+        "(C) 乾旱後因近紅外光反射率仍高於紅光，故作物比乾旱前更健康",
+        "(D) 因兩時期的總反射率（$\\text{NIR} + \\text{Red}$）皆為 $0.60$，故 $\\text{NDVI}$ 數值並無改變"
+      ],
+      "answer": "(A)",
+      "explanation_md": "依公式 $\\text{NDVI} = \\frac{\\text{NIR} - \\text{Red}}{\\text{NIR} + \\text{Red}}$：\n- 乾旱前：$\\frac{0.50 - 0.10}{0.50 + 0.10} = \\frac{0.40}{0.60} \\approx 0.67$\n- 乾旱後：$\\frac{0.35 - 0.25}{0.35 + 0.25} = \\frac{0.10}{0.60} \\approx 0.17$\n數值由 $0.67$ 大幅降至 $0.17$，正確反映缺水造成作物枯萎、紅光吸收減弱與近紅外光反射降低，故選 (A)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "面對全球海平面上升與極端強降雨加劇，某都市規劃團隊決議放棄傳統「單純加高河川水泥堤防」的做法，轉而推動拆除部分阻水設施、闢建河川行水區人工濕地，並在市區擴大透水鋪面與綠帶通風廊道。下列關於此規劃轉向的分析，何者**最正確**？",
+      "options": [
+        "(A) 此作法屬於氣候變遷「減緩」策略中的能源轉型，目的是完全取代太陽能與風電",
+        "(B) 此作法結合「順應」與「以自然為本的解決方案（NbS）」，能減少堤防效應風險並緩解都市熱島",
+        "(C) 此作法屬於海岸「撤退」策略，要求全體市民立刻遷往海拔 1,000 公尺以上山區",
+        "(D) 擴大透水鋪面會阻礙雨水下滲，使地下水位加速下降並加劇地層下陷"
+      ],
+      "answer": "(B)",
+      "explanation_md": "「還地於河」、闢建人工濕地、海綿城市透水鋪面與都市通風廊道，皆屬於運用生態與空間彈性來降低氣候災害損害的**調適（Adaptation）**與**以自然為本的解決方案（NbS）**，能同時發揮滯洪蓄水、補注地下水與蒸散降溫效益，避免單靠高堤防造成的「堤防效應」風險。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-05",
+      "type": "short_answer",
+      "level": "intermediate",
+      "question_md": "某直轄市環保局與都發局欲共同制定「夏季高溫熱浪調適計畫」，計畫運用空間資訊科技找出最需要優先設置遮陽綠帶、噴霧降溫設施與社區避暑中心的高風險鄰里。請說明該團隊應如何整合「遙感探測（RS）」與「地理資訊系統（GIS）」兩項技術，並依據 IPCC 氣候風險三要素（危害度、暴露度、脆弱度）簡述圖層疊合的分析邏輯（約 60–100 字）。",
+      "answer": "先以熱紅外線衛星影像反演地表溫度（LST）作為「高溫危害度」圖層，並以多光譜 NDVI 辨識綠地分布；再匯入 GIS 與人口密度（暴露度）及高齡獨居比例、老舊建物、低收入戶空間分布（脆弱度）進行空間疊合分析，即可篩選出高溫危害與社會脆弱度同時偏高的「熱浪風險熱區」，作為優先配置降溫設施與社福避暑資源的空間依據。",
+      "explanation_md": "本題評量 RS 與 GIS 整合應用及 IPCC 風險框架的遷移能力：\n1. **RS 遙測端**：提供熱紅外線地表溫度（LST，對應危害度）與 NDVI 植生分布（判別缺乏綠地降溫的街區）。\n2. **GIS 疊圖端**：將危害度圖層與人口分布（暴露度）、高齡／社經弱勢統計（脆弱度）進行空間加權疊合，體現「氣候正義」與精準空間調適決策。",
+      "answer_type": "short_answer"
+    }
+  ],
+  "extensions": []
+}

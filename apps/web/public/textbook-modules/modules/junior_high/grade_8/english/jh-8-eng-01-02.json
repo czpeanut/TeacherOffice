@@ -1,0 +1,285 @@
+{
+  "id": "jh-8-eng-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "上",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第三冊：過去進行式、不定詞/動名詞與未來式",
+    "section_code": "1-2",
+    "section_title": "不定詞 (to V) 與動名詞 (V-ing) 用法比較",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "不定詞",
+      "動名詞",
+      "虛主詞It",
+      "特殊動詞分類",
+      "stop/remember/forget",
+      "108課綱"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "現在簡單式",
+    "動詞基本變化"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：不定詞 (to V) 與動名詞 (V-ing) 的名詞功能與虛主詞句型",
+      "highlight_box": {
+        "label": "核心原則",
+        "content_md": "英文一個簡單句只能有**一個主要動詞**。當第二個動作需要當作「主詞、受詞或補語」使用時，必須將它名詞化：\n- **不定詞**：`to + V原形`（多偏重「未來、目的、未發生」的事）\n- **動名詞**：`V-ing`（多偏重「正在進行、習慣、經驗、已發生」的事）\n- 兩者作主詞時，動詞一律視為**第三人稱單數**！"
+      },
+      "markdown_content": "當動詞片語放在句首當主詞，或放在 `be` 動詞後當主詞補語時，可以使用不定詞 `to V` 或動名詞 `V-ing`。\n\n### 1. 兩者作主詞與虛主詞 `It` 句型\n- **動名詞作主詞（最自然常見）**：\n  `Swimming` in the sea **is** fun for me.\n- **不定詞作主詞（常改寫為虛主詞 `It` 句型以避免頭重腳輕）**：\n  `To swim` in the sea **is** fun for me.\n  $\\rightarrow$ **`It`** **is** fun for me **`to swim`** in the sea.\n\n### 2. 虛主詞介系詞 `for` vs. `of` 的判斷（段考必考）\n- `It is + 事物性質形容詞 + for + 人 + to V`（如 `easy, hard, important, dangerous, fun`）\n  例：It is important **for** students **to get** enough sleep.\n- `It is + 人的個性品格形容詞 + of + 人 + to V`（如 `nice, kind, smart, foolish, brave`）\n  例：It is very kind **of** you **to help** me.\n\n### 3. 兩件獨立主詞的單複數\n- `Reading and writing` **are** important skills.（兩件不同的事用 `and` 連接 $\\rightarrow$ **複數動詞**）\n- `Going to bed early and getting up early` **is** a good habit.（視為同一套整體習慣 $\\rightarrow$ **單數動詞**）",
+      "tables": [
+        {
+          "caption": "不定詞 (to V) 與動名詞 (V-ing) 句法位置比較表",
+          "headers": [
+            "文法位置",
+            "不定詞 (to V)",
+            "動名詞 (V-ing)",
+            "注意重點"
+          ],
+          "rows": [
+            [
+              "當主詞",
+              "To learn English well takes time.",
+              "Learning English well takes time.",
+              "一律搭配單數動詞；不定詞主詞常改寫為 It is ... to V"
+            ],
+            [
+              "當 be 動詞後補語",
+              "My dream is to be a doctor.",
+              "My hobby is collecting stamps.",
+              "補語與主詞須對等（夢想常配未來感 to V，興趣配 V-ing）"
+            ],
+            [
+              "當及物動詞受詞",
+              "I want to buy a new bike.",
+              "I enjoy riding a bike.",
+              "取決於前方主要動詞的搭配屬性"
+            ],
+            [
+              "當介系詞受詞",
+              "（不可用！）",
+              "Thank you for helping me.",
+              "介系詞（in, on, at, for, about, of 等）後方一律只能接 V-ing"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到主詞裡面有複數名詞，動詞就用複數：`Playing video games are exciting.`",
+          "correction": "錯！這句話真正的主詞是動名詞片語 `Playing video games`（打電動這件事），不是 `games`，因此動詞必須用單數 **`is`**！"
+        },
+        {
+          "myth": "只要前面有 `to`，後面一定接原形動詞：`I look forward to see you.`",
+          "correction": "大陷阱！`look forward to`（期待）與 `be used to`（習慣於）中的 `to` 是**介系詞**而非不定詞記號，後面必須接動名詞：`I look forward to seeing you.`"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：虛主詞 It 句型與介系詞辨析",
+          "problem_md": "1. Drinking enough water every day ______ (be) good for your health.\n2. It is very thoughtful ______ you to bring an umbrella for me.\n   (A) to  (B) for  (C) of  (D) with",
+          "hint_md": "第 1 題找出真正的主詞是單一件事；第 2 題判斷形容詞 `thoughtful`（體貼的）是形容事情還是人的品格。",
+          "solution_md": "1. 主詞為動名詞片語 `Drinking enough water every day`（每天喝足夠的水這件事），視為第三人稱單數，故填 **is**。\n2. 答案為 **(C) of**。`thoughtful`（體貼的、設想周到的）用來讚美人的品格特質（you are thoughtful），因此介系詞用 `of`。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：必背！只能接 to V 與只能接 V-ing 的動詞分類",
+      "highlight_box": {
+        "label": "高頻必考動詞口訣",
+        "content_md": "- **只接 `to V`（有未來希望／計畫感）**：`want, hope, wish, plan, decide, need, learn, try, agree, promise, ask, tell`\n- **只接 `V-ing`（享受／練習／完成／放棄／介意）**：`enjoy, practice, finish, keep, mind, quit, give up, avoid, spend (時間/金錢)`\n- **特殊慣用語（只接 `V-ing`）**：`have fun / have a good time / have trouble / be busy + V-ing`、`feel like + V-ing`（想要）、`How about + V-ing?`"
+      },
+      "markdown_content": "英文中許多動詞後面必須固定搭配不定詞或動名詞，這是國中八年級段考與會考文法題的核心考點。\n\n### 1. 常見「動詞 + to V」清單\n這類動詞多半帶有「還沒做、打算做、希望去做」的語意：\n- `want to V`（想要）、`would like to V`（想要）\n- `plan to V`（計畫）、`decide to V`（決定）\n- `hope to V`（希望）、`wish to V`（祝願／希望）\n- `need to V`（需要）、`learn to V`（學習）\n- `promise to V`（承諾）、`agree to V`（同意）\n- **否定不定詞寫法**：將 `not` 放在 `to` 的前面 $\\rightarrow$ `not to V`\n  例：Mom told me **`not to play`** outside too late.（媽媽告訴我不要在外面玩太晚。）\n\n### 2. 常見「動詞 + V-ing」清單\n這類動詞多半描述一個持續的過程、習慣或感受：\n- `enjoy + V-ing`（享受）、`practice + V-ing`（練習）\n- `finish + V-ing`（完成）、`keep + V-ing`（持續）\n- `mind + V-ing`（介意）、`avoid + V-ing`（避免）\n- `give up + V-ing`（放棄）、`quit + V-ing`（戒掉／放棄）\n- **否定動名詞寫法**：將 `not` 放在 `V-ing` 前面 $\\rightarrow$ `not V-ing`\n  例：Would you mind **`not smoking`** here?（你介意不要在這裡抽菸嗎？）",
+      "tables": [
+        {
+          "caption": "國中必考動詞後接受詞型態歸納表",
+          "headers": [
+            "分類",
+            "核心動詞 / 片語",
+            "正確例句"
+          ],
+          "rows": [
+            [
+              "只能接 to V",
+              "want, need, plan, decide, hope, learn, agree, promise",
+              "They decided to go camping this weekend."
+            ],
+            [
+              "只能接 V-ing",
+              "enjoy, practice, finish, keep, mind, give up, quit, avoid",
+              "Kevin practices speaking English every morning."
+            ],
+            [
+              "介系詞片語 + V-ing",
+              "be good at, be interested in, think about, without, thank ... for",
+              "She left the room without saying goodbye."
+            ],
+            [
+              "特殊慣用語 + V-ing",
+              "have fun, be busy, feel like, go + 戶外活動 (go hiking/shopping)",
+              "We had a lot of fun flying kites yesterday."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-tov-ving-decision",
+          "kind": "mermaid",
+          "caption": "圖 1-2-1：動詞後方接 to V 或 V-ing 快速判斷樹",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[動詞或片語後再接動作] --> B{前方是否為介系詞?}\n  B -->|是: in/on/at/for/about/without| C[必用 V-ing]\n  B -->|否| D{主要動詞屬性為何?}\n  D -->|計畫與意願: want/plan/decide/need/hope| E[使用 to V]\n  D -->|過程與感受: enjoy/practice/finish/mind/keep| F[使用 V-ing]\n  D -->|意涵切換動詞: stop/remember/forget/try| G[依句意是已做或未做決定]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "將 `enjoy` 或 `practice` 接成不定詞：`I enjoy to listen to music.`",
+          "correction": "錯！`enjoy`（享受）、`practice`（練習）、`finish`（完成）、`mind`（介意）後面一律只能接動名詞 `V-ing`，正確應為 `I enjoy listening to music.`。"
+        },
+        {
+          "myth": "否定不定詞把 `not` 放在 `to` 後面：`He asked me to not open the door.`",
+          "correction": "在國中標準文法考試中，不定詞否定應將 `not` 置於 `to` 之前：`He asked me not to open the door.`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：必背動詞搭配與特殊片語應用",
+          "problem_md": "1. After ______ (finish) his homework, Leo went out to play.\n2. Do you mind my ______ (open) the window? It's a little hot here.\n3. My dad decided ______ (not buy) that expensive car.",
+          "hint_md": "注意介系詞 `after`、動詞 `mind`，以及不定詞的否定位置。",
+          "solution_md": "1. `After` 在此作介系詞（後方無主詞），故接動名詞：**finishing**。\n2. `mind` 後面只接動名詞，所有格 `my` 可作為動名詞的邏輯主詞，故填：**opening**。\n3. `decide` 後接不定詞 `to V`，否定將 `not` 放 `to` 前面，故填：**not to buy**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：接 to V 與 V-ing 意義「相同」vs.「不同」的動詞",
+      "highlight_box": {
+        "label": "高階辨析口訣",
+        "content_md": "**remember / forget / stop + to V vs. V-ing**：\n- **`to V`** $\\rightarrow$ **還沒做**，要去做某件事（停下來「去做」某事／記得或忘記「要去」做）\n- **`V-ing`** $\\rightarrow$ **已經做／正在做**（停止「正在做」的事／記得或忘記「曾經做過」）"
+      },
+      "markdown_content": "部分動詞後方同時可以接 `to V` 與 `V-ing`，但其中有一組關鍵動詞在接不同形式時，**語意完全不同**，是會考閱讀測驗與克漏字最愛考的細節。\n\n### 1. 意義「幾乎相同」的動詞\n表示喜好或開始／繼續的動詞，接 `to V` 或 `V-ing` 意思大致相同：\n- 喜好：`like`, `love`, `hate`\n  例：I like `to read` / `reading` before going to bed.\n- 開始：`start`, `begin`\n  例：It started `to rain` / `raining` an hour ago.\n  （註：若這類動詞本身已為進行式 `starting / beginning`，後方改用 `to V` 以避免連續兩個 `-ing`。）\n\n### 2. 意義「完全不同」的四大動詞\n- **`stop`**：\n  - `stop + V-ing`：停止正在做的事（放棄／中斷原動作）\n  - `stop + to V`：停下（手邊的事）**去做**另一件事\n- **`remember` / `forget`**：\n  - `remember / forget + to V`：記得／忘記**要去做的事**（動作還沒發生）\n  - `remember / forget + V-ing`：記得／忘記**曾經做過的事**（動作已發生）\n- **`try`**：\n  - `try + to V`：努力、設法完成（可能很困難）\n  - `try + V-ing`：試試看某種方法（看效果如何）",
+      "tables": [
+        {
+          "caption": "stop / remember / forget / try 接 to V 與 V-ing 語意對照表",
+          "headers": [
+            "動詞",
+            "接 to V 的意思與例句",
+            "接 V-ing 的意思與例句"
+          ],
+          "rows": [
+            [
+              "stop",
+              "停下來去做另一件事：He stopped to talk to me.（他停下腳步來和我說話。）",
+              "停止原本正在做的事：Stop talking in class!（別在課堂上講話！）"
+            ],
+            [
+              "remember",
+              "記得要去做（未做）：Remember to lock the door.（記得去鎖門。）",
+              "記得曾經做過（已做）：I remember locking the door.（我記得鎖過門了。）"
+            ],
+            [
+              "forget",
+              "忘記要去做（未做）：Don't forget to bring your key.（別忘了帶鑰匙。）",
+              "忘記曾經做過（已做）：I'll never forget meeting you.（我永不會忘記遇見你。）"
+            ],
+            [
+              "try",
+              "努力設法做到：Try to finish it before noon.（設法在中午前完成它。）",
+              "嘗試看看某方法：Try adding some salt.（試著加點鹽看看。）"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到 `stop` 就一律接 `V-ing`，選成 `On the way home, Dad stopped buying some milk.`",
+          "correction": "錯！若寫 `stopped buying`，意思是爸爸「戒掉／停止買牛奶」了！語意若是「在回家路上停下來去買牛奶」，必須用 `stopped to buy`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：情境推論判斷 to V 或 V-ing",
+          "problem_md": "1. The baby was crying loudly, so Mom stopped ______ (work) and went to hold him.\n2. Please remember ______ (turn) off the lights when you leave the classroom.",
+          "hint_md": "第 1 題媽媽是停止手邊的工作；第 2 題離開教室時關燈是「還沒做的動作」。",
+          "solution_md": "1. 媽媽停止「原本正在做的工作」，去抱寶寶，故填 **working**。\n2. 提醒對方等一下離開教室時要記得去關燈（尚未發生），故填 **to turn**。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "______ English novels ______ one of my favorite ways to relax on weekends.",
+      "options": [
+        "(A) Read; is",
+        "(B) Reading; are",
+        "(C) Read; are",
+        "(D) Reading; is"
+      ],
+      "answer": "(D)",
+      "explanation_md": "動詞片語放在句首當主詞時，需使用動名詞 `Reading`（或不定詞 `To read`）；「閱讀英文小說這件事」為單數概念，故後面搭配單數動詞 `is`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "My sister is busy ______ for the final exam, so she cannot go to the movies with us.",
+      "options": [
+        "(A) studying",
+        "(B) to study",
+        "(C) studied",
+        "(D) study"
+      ],
+      "answer": "(A)",
+      "explanation_md": "固定慣用語 `be busy (in) + V-ing` 表示「忙於做某事」，故選 `studying`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "Jack walked for two hours and felt very thirsty. He stopped ______ a bottle of water at a convenience store.",
+      "options": [
+        "(A) buying",
+        "(B) to buy",
+        "(C) bought",
+        "(D) buy"
+      ],
+      "answer": "(B)",
+      "explanation_md": "Jack 走了兩小時覺得很渴，因此「停下腳步去買一瓶水」，表停下來去做另一件還沒做的事，應選 `stopped to buy`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "It was very brave ______ the firefighter ______ the little boy out of the burning house.",
+      "options": [
+        "(A) for; to save",
+        "(B) of; saving",
+        "(C) of; to save",
+        "(D) for; saving"
+      ],
+      "answer": "(C)",
+      "explanation_md": "虛主詞 `It` 句型中，`brave`（勇敢的）用來描述人物 `the firefighter` 的品格特質，因此介系詞用 `of`；後方真主詞用不定詞 `to save`。",
+      "answer_type": "single_choice"
+    }
+  ],
+  "extensions": []
+}

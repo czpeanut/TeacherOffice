@@ -1,0 +1,309 @@
+{
+  "id": "jh-8-sci-02-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "下",
+    "subject": "science",
+    "subject_name": "自然（理化／地科）",
+    "unit_code": "2",
+    "unit_title": "第四冊：化學反應、酸鹼鹽、有機物與力與壓力",
+    "section_code": "2-2",
+    "section_title": "氧化還原、電解質、pH值與酸鹼中和",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "氧化還原",
+      "活性序列",
+      "電解質",
+      "酸鹼鹽",
+      "pH值",
+      "酸鹼中和",
+      "108課綱"
+    ],
+    "estimated_minutes": 55
+  },
+  "prerequisites": [
+    "jh-8-sci-02-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：氧化還原反應與金屬活性序列",
+      "highlight_box": {
+        "label": "核心口訣",
+        "content_md": "1. **狹義定義**：物質**得到氧**稱為**氧化**；物質**失去氧**稱為**還原**；**氧化與還原必同時發生**。\n2. **劑的口訣（剛好相反）**：奪取他人氧使自己氧化者，稱為**還原劑**；供給他人氧使自己還原者，稱為**氧化劑**。\n3. **常見元素對氧活性順序**（由大到小）：\n   **鉀 $>$ 鈉 $>$ 鈣 $>$ 鎂 $>$ 鋁 $>$ 【碳】 $>$ 鋅 $>$ 鐵 $>$ 錫 $>$ 鉛 $>$ （氫） $>$ 銅 $>$ 汞 $>$ 銀 $>$ 鉑 $>$ 金**"
+      },
+      "markdown_content": "在氧化還原反應中，**對氧活性大的元素**會將活性較小的金屬氧化物中的氧搶走。利用此性質可進行金屬冶煉，例如工業高爐煉鐵使用價格低廉的**焦煤（碳 $\\text{C}$）**與**一氧化碳（$\\text{CO}$）**作為**還原劑**，將氧化鐵還原出鐵：\n$$\\text{Fe}_2\\text{O}_3 + 3\\text{CO} \\xrightarrow{\\Delta} 2\\text{Fe} + 3\\text{CO}_2$$\n而活性比碳還大的鋁（$\\text{Al}$），則無法用碳還原，必須透過**電解熔融氧化鋁**製得。\n\n- **金屬氧化物溶於水的性質**：\n  - 活性大的金屬氧化物（如 $\\text{Na}_2\\text{O}$、$\\text{CaO}$）溶於水形成**鹼性**溶液；非金屬氧化物（如 $\\text{CO}_2$、$\\text{SO}_2$）溶於水多呈**酸性**（酸雨主因）。\n  - **防鏽機制**：鋁（$\\text{Al}$）表面會形成緻密的氧化鋁薄膜阻止內部繼續氧化；鐵（$\\text{Fe}$）的氧化鐵疏鬆易剝落，須靠塗漆、電鍍或鍍鋅（白鐵皮，利用鋅活性大於鐵優先氧化）來防鏽。",
+      "tables": [
+        {
+          "caption": "金屬元素活性與其氧化物安定性比較表",
+          "headers": [
+            "比較項目",
+            "活性大的金屬（如 $\\text{K}, \\text{Na}, \\text{Mg}$）",
+            "活性小的金屬（如 $\\text{Cu}, \\text{Ag}, \\text{Au}$）"
+          ],
+          "rows": [
+            [
+              "對氧結合力（搶氧能力）",
+              "**極強**（易在空氣中氧化燃燒）",
+              "**極弱**（金、鉑在空氣中不易氧化）"
+            ],
+            [
+              "金屬元素作為「還原劑」能力",
+              "**強**",
+              "**弱**"
+            ],
+            [
+              "其「氧化物」的安定性",
+              "**極安定**（不易被還原成金屬）",
+              "**不安定**（易被活性大者搶走氧）"
+            ],
+            [
+              "氧化物溶於水酸鹼性",
+              "多呈**鹼性**（如 $\\text{CaO} + \\text{H}_2\\text{O} \\rightarrow \\text{Ca(OH)}_2$）",
+              "多難溶於水"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-redox-reaction",
+          "kind": "mermaid",
+          "caption": "圖 2-2-1：碳粉還原氧化銅的氧化還原關係圖（2CuO + C → 2Cu + CO₂）",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  CuO[氧化銅 CuO] -->|失去氧 → 還原反應| Cu[銅 Cu]\n  CuO -->|使對方氧化| OA[CuO 是 氧化劑]\n  C[碳 C] -->|得到氧 → 氧化反應| CO2[二氧化碳 CO₂]\n  C -->|使對方還原| RA[C 是 還原劑]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "氧化鎂（$\\text{MgO}$）中因為鎂活性很大，所以氧化鎂很容易與碳粉反應產生鎂金屬。",
+          "correction": "錯！正因為鎂對氧的活性**大於碳**，所以氧與鎂緊緊結合，$\\text{MgO}$ 極為安定；碳搶不走鎂的氧，因此兩者混合加熱**不會發生反應**。"
+        },
+        {
+          "myth": "「氧化劑」就是在反應中被氧化的物質。",
+          "correction": "錯！名詞剛好相反：**氧化劑**的功能是「氧化別人」，自己反而失去氧被**還原**；**還原劑**則是「還原別人」，自己得到氧被**氧化**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：由置換反應推論金屬與氧化物活性順序",
+          "problem_md": "現有甲、乙、丙三種金屬及其氧化物甲O、乙O、丙O。已知：(1) 甲 $+$ 乙O $\\rightarrow$ 甲O $+$ 乙；(2) 丙 $+$ 甲O $\\rightarrow$ 無反應；(3) 丙 $+$ 乙O $\\rightarrow$ 丙O $+$ 乙。請問三種金屬對氧的活性大小為何？何者為最強的還原劑？",
+          "solution_md": "1. 由 (1) 甲能搶走乙O的氧 $\\implies$ 活性：**甲 $>$ 乙**。\n2. 由 (2) 丙搶不走甲O的氧 $\\implies$ 活性：**甲 $>$ 丙**。\n3. 由 (3) 丙能搶走乙O的氧 $\\implies$ 活性：**丙 $>$ 乙**。\n4. 綜合比較活性大小：**甲 $>$ 丙 $>$ 乙**。活性越大的金屬越容易搶氧氧化，故最強還原劑為**甲**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：電解質與水溶液電中性",
+      "highlight_box": {
+        "label": "核心觀念",
+        "content_md": "1. **電解質定義**：凡是溶於水後能**解離出自由移動的陰、陽離子**而使水溶液導電的**化合物**，稱為電解質（包括**酸、鹼、鹽**）。\n2. **電中性原理**：水溶液中，**所有陽離子所帶正電總量 $=$ 所有陰離子所帶負電總量**（注意：是「**總電量相等**」，不是「離子個數相等」）。"
+      },
+      "markdown_content": "瑞典科學家**阿瑞尼斯**提出**電離說（解離說）**：電解質溶於水時會自動拆開成帶正電的**陽離子**與帶負電的**陰離子**。通電時，**陽離子向負極（陰極）移動**、**陰離子向正極（陽極）移動**，藉由離子的定向移動形成電流（而金屬導電靠自由電子）。\n\n- **強電解質 vs. 弱電解質**：在水中幾乎 $100\\%$ 解離者稱為**強電解質**（如鹽酸 $\\text{HCl}$、氫氧化鈉 $\\text{NaOH}$、食鹽 $\\text{NaCl}$）；僅部分解離者稱為**弱電解質**（如醋酸 $\\text{CH}_3\\text{COOH}$、氨水 $\\text{NH}_3\\text{(aq)}$）。\n- **非電解質**：溶於水以**分子**狀態分散，不解離也不導電的化合物，如**蔗糖、葡萄糖、酒精（乙醇）**。",
+      "tables": [
+        {
+          "caption": "電解質、非電解質與金屬導體比較表",
+          "headers": [
+            "分類",
+            "物質範例",
+            "水溶液能否導電",
+            "導電微粒"
+          ],
+          "rows": [
+            [
+              "強電解質（化合物）",
+              "$\\text{NaCl}$、$\\text{HCl}$、$\\text{NaOH}$、$\\text{CaCl}_2$",
+              "能（燈泡很亮）",
+              "大量自由移動的陰、陽離子"
+            ],
+            [
+              "弱電解質（化合物）",
+              "醋酸 $\\text{CH}_3\\text{COOH}$、氨水",
+              "能（燈泡較暗）",
+              "少量陰、陽離子"
+            ],
+            [
+              "非電解質（化合物）",
+              "蔗糖 $\\text{C}_{12}\\text{H}_{22}\\text{O}_{11}$、酒精 $\\text{C}_2\\text{H}_5\\text{OH}$",
+              "**不能**",
+              "無自由離子（僅中性分子）"
+            ],
+            [
+              "金屬與石墨（元素）",
+              "銅線、鐵、石墨棒",
+              "本身固態即導電（不討論溶於水）",
+              "自由電子（**不屬於電解質**）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-electrolyte-cacl2",
+          "kind": "svg",
+          "caption": "圖 2-2-2：氯化鈣（CaCl₂）水溶液解離與通電後離子移動方向示意圖",
+          "alt_text": "燒杯內左右兩側插有負極與正極碳棒，帶正電的鈣離子 Ca2+ 移向負極，兩倍數量的氯離子 Cl- 移向正極",
+          "code": "<svg viewBox=\"0 0 480 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Beaker -->\n  <rect x=\"100\" y=\"55\" width=\"280\" height=\"125\" rx=\"6\" fill=\"#ebf5fb\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/>\n  <line x1=\"101\" y1=\"82\" x2=\"379\" y2=\"82\" stroke=\"#3498db\" stroke-width=\"1.5\"/>\n  <!-- Battery top -->\n  <line x1=\"150\" y1=\"24\" x2=\"222\" y2=\"24\" stroke=\"#333\" stroke-width=\"2\"/>\n  <line x1=\"258\" y1=\"24\" x2=\"330\" y2=\"24\" stroke=\"#333\" stroke-width=\"2\"/>\n  <line x1=\"222\" y1=\"14\" x2=\"222\" y2=\"34\" stroke=\"#333\" stroke-width=\"2\"/>\n  <line x1=\"236\" y1=\"19\" x2=\"236\" y2=\"29\" stroke=\"#333\" stroke-width=\"3.5\"/>\n  <line x1=\"246\" y1=\"14\" x2=\"246\" y2=\"34\" stroke=\"#333\" stroke-width=\"2\"/>\n  <line x1=\"258\" y1=\"19\" x2=\"258\" y2=\"29\" stroke=\"#333\" stroke-width=\"3.5\"/>\n  <!-- Negative Electrode (left connected to short thick bar? wait: right is short thick (-), left is long thin (+). Let's swap labels clearly!) -->\n  <text x=\"208\" y=\"14\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">+</text>\n  <text x=\"264\" y=\"14\" font-size=\"12\" font-weight=\"bold\" fill=\"#2471a3\">-</text>\n  <!-- Left Electrode (+) -->\n  <rect x=\"142\" y=\"24\" width=\"16\" height=\"132\" fill=\"#5d6d7e\" stroke=\"#2c3e50\" stroke-width=\"1.5\"/>\n  <text x=\"114\" y=\"46\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">正極 (+)</text>\n  <!-- Right Electrode (-) -->\n  <rect x=\"322\" y=\"24\" width=\"16\" height=\"132\" fill=\"#5d6d7e\" stroke=\"#2c3e50\" stroke-width=\"1.5\"/>\n  <text x=\"330\" y=\"46\" font-size=\"12\" font-weight=\"bold\" fill=\"#2471a3\">負極 (-)</text>\n  <!-- Ca2+ moving right to (-) -->\n  <circle cx=\"235\" cy=\"112\" r=\"16\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n  <text x=\"221\" y=\"117\" font-size=\"11\" font-weight=\"bold\" fill=\"#922b21\">Ca²⁺</text>\n  <line x1=\"255\" y1=\"112\" x2=\"292\" y2=\"112\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n  <polygon points=\"292,112 283,107 283,117\" fill=\"#c0392b\"/>\n  <!-- Two Cl- moving left to (+) -->\n  <circle cx=\"245\" cy=\"150\" r=\"13\" fill=\"#d6eaf8\" stroke=\"#2471a3\" stroke-width=\"2\"/>\n  <text x=\"236\" y=\"154\" font-size=\"11\" font-weight=\"bold\" fill=\"#1b4f72\">Cl⁻</text>\n  <circle cx=\"282\" cy=\"150\" r=\"13\" fill=\"#d6eaf8\" stroke=\"#2471a3\" stroke-width=\"2\"/>\n  <text x=\"273\" y=\"154\" font-size=\"11\" font-weight=\"bold\" fill=\"#1b4f72\">Cl⁻</text>\n  <line x1=\"227\" y1=\"150\" x2=\"190\" y2=\"150\" stroke=\"#2471a3\" stroke-width=\"2\"/>\n  <polygon points=\"190,150 199,145 199,155\" fill=\"#2471a3\"/>\n  <text x=\"128\" y=\"195\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">電中性：1 個 Ca²⁺ (+2) 平衡 2 個 Cl⁻ (-1×2)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "固體的食鹽（$\\text{NaCl}$）不能導電，所以食鹽不是電解質。",
+          "correction": "錯！食鹽固體時離子被結晶束縛無法移動；但**只要溶於水（或熔融態）**能解離出自由離子導電，即符合電解質定義。同理，純液態硫酸不能導電，但溶於水可導電，仍是電解質。"
+        },
+        {
+          "myth": "任何電解質水溶液中，陽離子數目一定等於陰離子數目。",
+          "correction": "錯！是「**正電荷總數 $=$ 負電荷總數**」。例如 $\\text{CaCl}_2 \\rightarrow \\text{Ca}^{2+} + 2\\text{Cl}^-$，陰離子（$\\text{Cl}^-$）數目是陽離子（$\\text{Ca}^{2+}$）的 $2$ 倍，但總電量仍維持電中性。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：氯化鈣水溶液的解離離子數與電量計算",
+          "problem_md": "將 $0.2\\ \\text{mol}$ 的氯化鈣（$\\text{CaCl}_2$）完全溶於水中配成溶液，試求水溶液中：(1) 鈣離子（$\\text{Ca}^{2+}$）與氯離子（$\\text{Cl}^-$）各有多少莫耳？(2) 兩者所帶總電量之比為何？",
+          "solution_md": "1. 解離方程式：$\\text{CaCl}_2 \\rightarrow \\text{Ca}^{2+} + 2\\text{Cl}^-$。\n2. 離子莫耳數：$0.2\\ \\text{mol}\\ \\text{CaCl}_2$ 解離後產生 **$0.2\\ \\text{mol}\\ \\text{Ca}^{2+}$** 與 $0.2 \\times 2 = \\mathbf{0.4\\ \\text{mol}\\ \\text{Cl}^-}$。\n3. 總電量比較：$\\text{Ca}^{2+}$ 總正電 $= 0.2 \\times (+2) = +0.4\\ \\text{mol}$ 基本電荷；$\\text{Cl}^-$ 總負電 $= 0.4 \\times (-1) = -0.4\\ \\text{mol}$ 基本電荷，電量大小比為 **$1:1$**（維持電中性）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：酸鹼性質、pH 值與酸鹼中和反應",
+      "highlight_box": {
+        "label": "核心公式與通式",
+        "content_md": "1. **pH 值與氫離子濃度**（$25{}^\\circ\\text{C}$ 水溶液）：\n   - $[\\text{H}^+] = 10^{-a}\\ \\text{M} \\iff \\text{pH} = a$，且 $[\\text{H}^+] \\cdot [\\text{OH}^-] = 10^{-14}$。\n   - $\\text{pH} < 7$ 為**酸性**；$\\text{pH} = 7$ 為**中性**；$\\text{pH} > 7$ 為**鹼性**。\n2. **酸鹼中和反應**：$$\\text{酸} + \\text{鹼} \\rightarrow \\text{鹽} + \\text{水} + \\text{熱量（必為放熱反應）}$$\n   離子反應本質：$\\text{H}^+ + \\text{OH}^- \\rightarrow \\text{H}_2\\text{O}$。"
+      },
+      "markdown_content": "依阿瑞尼斯酸鹼定義，溶於水能解離出氫離子（$\\text{H}^+$）者為**酸**；溶於水能解離出氫氧根離子（$\\text{OH}^-$）者為**鹼**。\n\n- **酸與鹼的代表性化學性質**：\n  - **酸的通性**：具酸味、使藍色石蕊試紙變**紅**；與活潑金屬（如 $\\text{Mg}, \\text{Zn}$）反應產生**氫氣（$\\text{H}_2$）**；與碳酸鹽（如大理石 $\\text{CaCO}_3$）反應產生**二氧化碳（$\\text{CO}_2$）**；濃硫酸具強烈**脫水性**與吸水放熱。\n  - **鹼的通性**：具澀味與滑膩感（能溶解油脂）、使紅色石蕊試紙變**藍**、使無色酚酞變**紅**；氫氧化鈉（$\\text{NaOH}$）易潮解且能吸收空氣中 $\\text{CO}_2$。\n- **酸溶液稀釋與 $\\text{pH}$ 變化**：$25{}^\\circ\\text{C}$ 時，將酸性溶液加水稀釋為原本體積的 $10$ 倍，若為強酸則 $\\text{pH}$ 值增加 $1$（例如 $\\text{pH}=2$ 稀釋 $100$ 倍變成 $\\text{pH}=4$）；但**無論加入多少純水，酸的 $\\text{pH}$ 值只會趨近於 $7$，絕不會超過 $7$ 變成鹼性**。",
+      "tables": [
+        {
+          "caption": "常用酸鹼指示劑變色範圍與酸鹼反應對照表",
+          "headers": [
+            "指示劑名稱",
+            "酸性溶液顏色",
+            "中性溶液顏色",
+            "鹼性溶液顏色"
+          ],
+          "rows": [
+            [
+              "石蕊試紙",
+              "**紅色**",
+              "紫色（不變色）",
+              "**藍色**"
+            ],
+            [
+              "酚酞指示劑",
+              "無色",
+              "無色",
+              "**粉紅色／紅色**（$\\text{pH} > 8.2$）"
+            ],
+            [
+              "溴瑞香草藍（BTB）",
+              "黃色",
+              "綠色",
+              "藍色"
+            ],
+            [
+              "廣用試紙（全範圍）",
+              "紅、橙、黃（強酸到弱酸）",
+              "**綠色**（$\\text{pH}=7$）",
+              "藍、靛、紫（弱鹼到強鹼）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-ph-scale",
+          "kind": "svg",
+          "caption": "圖 2-2-3：25 °C 下 pH 值標尺、廣用試紙顏色變化與常見物質酸鹼性對照圖",
+          "alt_text": "從 pH 0 到 pH 14 的彩色水平標尺，左側為胃酸與檸檬等酸性，中央 pH 7 為純水中性，右側為小蘇打與氫氧化鈉等鹼性",
+          "code": "<svg viewBox=\"0 0 540 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <linearGradient id=\"phGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n      <stop offset=\"0%\" stop-color=\"#e74c3c\"/>\n      <stop offset=\"25%\" stop-color=\"#f39c12\"/>\n      <stop offset=\"50%\" stop-color=\"#27ae60\"/>\n      <stop offset=\"75%\" stop-color=\"#2980b9\"/>\n      <stop offset=\"100%\" stop-color=\"#8e44ad\"/>\n    </linearGradient>\n  </defs>\n  <text x=\"30\" y=\"25\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">酸性增強 ← [H⁺] &gt; [OH⁻]</text>\n  <text x=\"246\" y=\"25\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">中性</text>\n  <text x=\"355\" y=\"25\" font-size=\"12\" font-weight=\"bold\" fill=\"#6c3483\">[OH⁻] &gt; [H⁺] → 鹼性增強</text>\n  <!-- Scale bar -->\n  <rect x=\"30\" y=\"40\" width=\"480\" height=\"26\" rx=\"4\" fill=\"url(#phGrad)\" stroke=\"#2c3e50\" stroke-width=\"1.5\"/>\n  <!-- Labels 0, 2, 4, 7, 9, 11, 14 -->\n  <text x=\"27\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">0</text>\n  <text x=\"94\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">2</text>\n  <text x=\"162\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">4</text>\n  <text x=\"266\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">7</text>\n  <text x=\"334\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">9</text>\n  <text x=\"400\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">11</text>\n  <text x=\"500\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">14</text>\n  <!-- Substance markers -->\n  <line x1=\"32\" y1=\"88\" x2=\"32\" y2=\"108\" stroke=\"#555\" stroke-width=\"1.2\"/><text x=\"16\" y=\"122\" font-size=\"11\" fill=\"#555\">強鹽酸</text>\n  <line x1=\"98\" y1=\"88\" x2=\"98\" y2=\"108\" stroke=\"#555\" stroke-width=\"1.2\"/><text x=\"80\" y=\"122\" font-size=\"11\" fill=\"#555\">胃液/檸檬</text>\n  <line x1=\"166\" y1=\"88\" x2=\"166\" y2=\"108\" stroke=\"#555\" stroke-width=\"1.2\"/><text x=\"150\" y=\"122\" font-size=\"11\" fill=\"#555\">汽水/黑咖啡</text>\n  <line x1=\"270\" y1=\"88\" x2=\"270\" y2=\"108\" stroke=\"#1e8449\" stroke-width=\"1.5\"/><text x=\"256\" y=\"122\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e8449\">純水</text>\n  <line x1=\"338\" y1=\"88\" x2=\"338\" y2=\"108\" stroke=\"#555\" stroke-width=\"1.2\"/><text x=\"316\" y=\"122\" font-size=\"11\" fill=\"#555\">小蘇打水</text>\n  <line x1=\"406\" y1=\"88\" x2=\"406\" y2=\"108\" stroke=\"#555\" stroke-width=\"1.2\"/><text x=\"392\" y=\"122\" font-size=\"11\" fill=\"#555\">氨水</text>\n  <line x1=\"506\" y1=\"88\" x2=\"506\" y2=\"108\" stroke=\"#555\" stroke-width=\"1.2\"/><text x=\"475\" y=\"122\" font-size=\"11\" fill=\"#555\">氫氧化鈉</text>\n  <text x=\"120\" y=\"150\" font-size=\"11\" fill=\"#555\">pH 值每增加 1，代表 [H⁺] 濃度變為原來的 1/10 倍</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "將 $\\text{pH} = 5$ 的醋酸水溶液稀釋 $1000$ 倍，就會變成 $\\text{pH} = 8$ 的鹼性溶液。",
+          "correction": "錯！純水本身即含有 $10^{-7}\\ \\text{M}$ 的 $\\text{H}^+$，酸液無論怎麼加水稀釋都不會變成鹼性，其 $\\text{pH}$ 值只會無限逼近但永遠**小於 $7$**。"
+        },
+        {
+          "myth": "凡是「鹽類」水溶液，其 $\\text{pH}$ 值一定等於 $7$（中性）。",
+          "correction": "錯！食鹽（$\\text{NaCl}$）水溶液為中性，但**碳酸鈉（$\\text{Na}_2\\text{CO}_3$）**與**碳酸氫鈉（小蘇打 $\\text{NaHCO}_3$）**雖是鹽類，溶於水卻呈**鹼性**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：酸鹼濃度換算與中和計量",
+          "problem_md": "在 $25{}^\\circ\\text{C}$ 時，將 $10\\ \\text{mL}$、$\\text{pH} = 1$ 的鹽酸（$\\text{HCl}$）溶液加水稀釋至 $1000\\ \\text{mL}$。試問：(1) 稀釋後的鹽酸溶液 $\\text{pH}$ 值為多少？(2) 若要將這 $1000\\ \\text{mL}$ 稀釋後的鹽酸完全中和成中性，需要加入多少莫耳的氫氧化鈉（$\\text{NaOH}$）？",
+          "solution_md": "1. 體積由 $10\\ \\text{mL}$ 稀釋至 $1000\\ \\text{mL}$，體積變為原來的 $100$ 倍（$10^2$ 倍），故強酸 $[\\text{H}^+]$ 降為原來的 $\\frac{1}{100}$，$\\text{pH}$ 值增加 $2$：\n$$\\text{pH} = 1 + 2 = 3$$\n2. 原鹽酸莫耳濃度 $[\\text{H}^+] = 10^{-1} = 0.1\\ \\text{M}$，體積 $10\\ \\text{mL} = 0.01\\ \\text{L}$，含 $\\text{H}^+$ 總莫耳數為：\n$$n_{\\text{H}^+} = 0.1 \\times 0.01 = 0.001\\ \\text{mol}$$\n（稀釋不改變溶質莫耳數，因此完全中和需要 **$0.001\\ \\text{mol}$ 的 $\\text{NaOH}$**。）"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "有關化學反應 $2\\text{Mg} + \\text{CO}_2 \\xrightarrow{\\Delta} 2\\text{MgO} + \\text{C}$ 的敘述，下列何者**正確**？",
+      "options": [
+        "(A) 由本反應可知，鎂對氧的活性大於碳",
+        "(B) 二氧化碳在反應中充當還原劑",
+        "(C) 鎂在反應中失去氧，發生還原反應",
+        "(D) 碳粉是此反應的氧化劑"
+      ],
+      "answer": "(A)",
+      "explanation_md": "鎂奪取二氧化碳中的氧變成氧化鎂，故鎂被氧化（為**還原劑**）；二氧化碳失去氧變成碳，故 $\\text{CO}_2$ 被還原（為**氧化劑**），由此證明鎂對氧活性大於碳（因此鎂火災不可用二氧化碳滅火器）。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列四種物質分別溶於純水後，哪一杯水溶液**無法使燈泡發亮**（非電解質）？",
+      "options": [
+        "(A) 氯化鈉（食鹽）",
+        "(B) 葡萄糖",
+        "(C) 醋酸（食醋）",
+        "(D) 氫氧化鈣（石灰水）"
+      ],
+      "answer": "(B)",
+      "explanation_md": "食鹽（鹽類）、醋酸（酸）、氫氧化鈣（鹼）皆為電解質；葡萄糖屬於有機化合物中的非電解質，溶於水不解離，無法導電。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "在燒杯中裝有 $50\\ \\text{mL}$ 的氫氧化鈉（$\\text{NaOH}$）溶液與數滴酚酞指示劑，隨後用滴管逐滴加入稀鹽酸（$\\text{HCl}$）直到溶液剛好變色。關於此過程的敘述，下列何者**正確**？",
+      "options": [
+        "(A) 溶液顏色由無色變成粉紅色",
+        "(B) 燒杯內溶液的 $\\text{pH}$ 值逐漸升高",
+        "(C) 燒杯內的溫度計讀數會上升，代表中和為放熱反應",
+        "(D) 滴定過程中鈉離子（$\\text{Na}^+$）數目逐漸減少"
+      ],
+      "answer": "(C)",
+      "explanation_md": "(A) 原為鹼性，酚酞呈粉紅色，加入鹽酸中和後變為無色；(B) 鹼加酸使 $\\text{pH}$ 值逐漸下降；(C) 酸鹼中和必放熱使水溫上升；(D) $\\text{Na}^+$ 不參與中和沉澱，其總數不變。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "在 $25{}^\\circ\\text{C}$ 下，有甲、乙兩杯鹽酸水溶液，甲杯的 $\\text{pH} = 2$，乙杯的 $\\text{pH} = 4$。請問甲杯中的氫離子濃度 $[\\text{H}^+]$ 是乙杯的幾倍？",
+      "options": [
+        "(A) $0.5$ 倍",
+        "(B) $2$ 倍",
+        "(C) $20$ 倍",
+        "(D) $100$ 倍"
+      ],
+      "answer": "(D)",
+      "explanation_md": "甲杯 $[\\text{H}^+] = 10^{-2}\\ \\text{M}$，乙杯 $[\\text{H}^+] = 10^{-4}\\ \\text{M}$，兩者比值為 $\\frac{10^{-2}}{10^{-4}} = 10^2 = 100$ 倍。",
+      "answer_type": "single_choice"
+    }
+  ],
+  "extensions": []
+}

@@ -1,0 +1,214 @@
+{
+  "id": "jh-7-math-06-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "6",
+    "unit_title": "第二冊 Ch6：比例、不等式與統計圖表",
+    "section_code": "6-2",
+    "section_title": "一元一次不等式的意義、解法與應用",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "一元一次不等式",
+      "數線圖示",
+      "乘除負數變號",
+      "不等式應用",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "jh-7-math-03-02",
+    "jh-7-math-01-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：一元一次不等式的意義、列式與數線圖示",
+      "highlight_box": {
+        "label": "核心符號與圖示口訣",
+        "content_md": "1. **常見不等號**：$<$（小於）、$>$（大於）、$\\le$（小於或等於）、$\\ge$（大於或等於）、$\\neq$（不等於）。\n2. **數線畫圖規則**：\n   - **有等號（$\\le, \\ge$）**：畫**實心點（$\\bullet$）**，表示包含端點。\n   - **無等號（$<, >$）**：畫**空心圈（$\\circ$）**，表示不包含端點。\n   - 「大於」往**右**畫箭頭；「小於」往**左**畫箭頭。"
+      },
+      "markdown_content": "在生活中有許多限制條件並非「剛好等於」，而是「至少」、「至多」、「超過」、「未滿」，此時就需要用**一元一次不等式**來描述。\n\n### 中文關鍵詞精準翻譯\n請務必分清楚哪些詞彙**包含等號**，哪些**不包含等號**：\n- **含等號（實心）**：以上、以下、至少、不少於、至多、不超過、不大於、不小於。\n- **不含等號（空心）**：超過、大於、高於、未滿、小於、不足、低於。",
+      "tables": [
+        {
+          "caption": "生活常見不等號中文敘述與數線畫法對照表",
+          "headers": [
+            "中文敘述範例",
+            "不等式表示",
+            "是否含端點",
+            "數線圖示特徵"
+          ],
+          "rows": [
+            [
+              "超過 $5$ / 大於 $5$",
+              "$x > 5$",
+              "不含 $5$",
+              "$5$ 處畫空心圈 $\\circ$，向右延伸"
+            ],
+            [
+              "未滿 $18$ / 不足 $18$",
+              "$x < 18$",
+              "不含 $18$",
+              "$18$ 處畫空心圈 $\\circ$，向左延伸"
+            ],
+            [
+              "至少 $60$ / $60$ 以上 / 不小於 $60$",
+              "$x \\ge 60$",
+              "**包含** $60$",
+              "$60$ 處畫實心點 $\\bullet$，向右延伸"
+            ],
+            [
+              "至多 $100$ / $100$ 以下 / 不超過 $100$",
+              "$x \\le 100$",
+              "**包含** $100$",
+              "$100$ 處畫實心點 $\\bullet$，向左延伸"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-inequality-line",
+          "kind": "svg",
+          "caption": "圖 6-2-1：不等式 x > -1（空心向右）與 x ≤ 2（實心向左）的數線圖示",
+          "alt_text": "上數線標示 x > -1 在 -1 畫空心圈向右，下數線標示 x <= 2 在 2 畫實心點向左",
+          "code": "<svg viewBox=\"0 0 520 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr-in\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n    <marker id=\"arr-in-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2563eb\"/>\n    </marker>\n    <marker id=\"arr-in-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <line x1=\"45\" y1=\"55\" x2=\"475\" y2=\"55\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arr-in)\"/><line x1=\"68\" y1=\"50\" x2=\"68\" y2=\"60\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"68\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">-4</text><line x1=\"116\" y1=\"50\" x2=\"116\" y2=\"60\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"116\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">-3</text><line x1=\"164\" y1=\"50\" x2=\"164\" y2=\"60\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"164\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">-2</text><line x1=\"212\" y1=\"50\" x2=\"212\" y2=\"60\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"212\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">-1</text><line x1=\"260\" y1=\"50\" x2=\"260\" y2=\"60\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"260\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">0</text><line x1=\"308\" y1=\"50\" x2=\"308\" y2=\"60\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"308\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">1</text><line x1=\"356\" y1=\"50\" x2=\"356\" y2=\"60\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"356\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">2</text><line x1=\"404\" y1=\"50\" x2=\"404\" y2=\"60\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"404\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">3</text><line x1=\"452\" y1=\"50\" x2=\"452\" y2=\"60\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"452\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">4</text><text x=\"485\" y=\"37\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">x > -1（不含 -1，畫空心圓向右）</text>\n  <line x1=\"212\" y1=\"39\" x2=\"465\" y2=\"39\" stroke=\"#2563eb\" stroke-width=\"3\" marker-end=\"url(#arr-in-b)\"/>\n  <line x1=\"212\" y1=\"55\" x2=\"212\" y2=\"39\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <circle cx=\"212\" cy=\"55\" r=\"5.5\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n\n  <line x1=\"45\" y1=\"135\" x2=\"475\" y2=\"135\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arr-in)\"/><line x1=\"68\" y1=\"130\" x2=\"68\" y2=\"140\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"68\" y=\"155\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">-4</text><line x1=\"116\" y1=\"130\" x2=\"116\" y2=\"140\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"116\" y=\"155\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">-3</text><line x1=\"164\" y1=\"130\" x2=\"164\" y2=\"140\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"164\" y=\"155\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">-2</text><line x1=\"212\" y1=\"130\" x2=\"212\" y2=\"140\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"212\" y=\"155\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">-1</text><line x1=\"260\" y1=\"130\" x2=\"260\" y2=\"140\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"260\" y=\"155\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">0</text><line x1=\"308\" y1=\"130\" x2=\"308\" y2=\"140\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"308\" y=\"155\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">1</text><line x1=\"356\" y1=\"130\" x2=\"356\" y2=\"140\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"356\" y=\"155\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">2</text><line x1=\"404\" y1=\"130\" x2=\"404\" y2=\"140\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"404\" y=\"155\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">3</text><line x1=\"452\" y1=\"130\" x2=\"452\" y2=\"140\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"452\" y=\"155\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">4</text><text x=\"485\" y=\"117\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">x ≤ 2（含 2，畫實心點向左）</text>\n  <line x1=\"356\" y1=\"119\" x2=\"55\" y2=\"119\" stroke=\"#dc2626\" stroke-width=\"3\" marker-end=\"url(#arr-in-r)\"/>\n  <line x1=\"356\" y1=\"135\" x2=\"356\" y2=\"119\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <circle cx=\"356\" cy=\"135\" r=\"5.5\" fill=\"#dc2626\"/>\n\n  <text x=\"260\" y=\"174\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4b5563\">口訣：有等號「≤, ≥」用實心點 ●；沒有等號「&lt;, &gt;」用空心圈 ○</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「身高未滿 $120$ 公分免費」寫成 $x \\le 120$；或「及格為 $60$ 分以上」寫成 $x > 60$。",
+          "correction": "兩個都錯！在數學與臺灣法規定義中，**「未滿」不含本數**（$x < 120$），而**「以上／以下」包含本數**（$x \\ge 60$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：不等式列式與檢驗解",
+          "problem_md": "某遊樂設施規定：「身高須滿 $110$ 公分（含）以上，且未滿 $190$ 公分才能搭乘」。\n(1) 設身高為 $x$ 公分，請用不等式表示可搭乘的範圍。\n(2) 身高 $110$ 公分與 $190$ 公分的人是否都能搭乘？",
+          "solution_md": "(1) 「$110$ 公分（含）以上」為 $x \\ge 110$；「未滿 $190$ 公分」為 $x < 190$，合併記為 **$110 \\le x < 190$**。\n(2) $110$ 公分符合（可搭）；$190$ 公分不符合（因未滿不含 $190$，不可搭）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：一元一次不等式的解法與應用",
+      "highlight_box": {
+        "label": "最高警戒法則",
+        "content_md": "解一元一次不等式的移項與加減法與方程式完全相同，**唯一且最重要的差別**在於乘除運算：\n- 兩邊同乘或同除以**正數**：不等號方向**不變**。\n- 兩邊同乘或同除以**負數**：不等號方向**必須轉向**（$>$ 變 $<$、$\\ge$ 變 $\\le$）！"
+      },
+      "markdown_content": "為什麼同乘或同除以負數時，不等號要轉向？舉個最簡單的例子：$3 > 2$，若兩邊同時乘以 $(-1)$，左邊變成 $-3$、右邊變成 $-2$，因為 $-3 < -2$，所以符號必須翻轉方向！\n\n### 不等式應用問題的解題要領\n1. **設未知數並依「至少／至多／超過／不足」列出不等式**。\n2. **求出範圍後，依題意找整數解**（例如人數、張數、件數必須是正整數，需特別小心端點是否含等號）。",
+      "tables": [
+        {
+          "caption": "不等式四則運算性質：方向變與不變總整理（設 a > b）",
+          "headers": [
+            "兩邊同時操作",
+            "不等號方向",
+            "結論式",
+            "數字實例（由 $6 > 2$ 出發）"
+          ],
+          "rows": [
+            [
+              "同加或同減一數 $c$",
+              "**不變**",
+              "$a + c > b + c$",
+              "$6 - 10 > 2 - 10 \\implies -4 > -8$"
+            ],
+            [
+              "同乘或同除**正數** $c$（$c>0$）",
+              "**不變**",
+              "$ac > bc$，$\\frac{a}{c} > \\frac{b}{c}$",
+              "$6 \\div 2 > 2 \\div 2 \\implies 3 > 1$"
+            ],
+            [
+              "同乘或同除**負數** $c$（$c<0$）",
+              "**必須轉向**",
+              "$ac < bc$，$\\frac{a}{c} < \\frac{b}{c}$",
+              "$6 \\div (-2) < 2 \\div (-2) \\implies -3 < -1$"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "解 $-3x + 5 \\le 17$ 時，移項得 $-3x \\le 12$，然後兩邊同除以 $-3$ 卻忘記轉向，誤寫成 $x \\le -4$。",
+          "correction": "大錯！兩邊同除以負數 $(-3)$ 時，不等號必須立刻翻轉！正確答案為 **$x \\ge -4$**（代入 $x = 0$ 驗算：$-3(0)+5=5 \\le 17$ 成立！）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：去分母與負係數變號求解",
+          "problem_md": "解不等式 $\\frac{x - 1}{2} - \\frac{2x + 3}{3} \\ge 1$。",
+          "hint_md": "先兩邊同乘正數 $6$ 去分母（方向不變），最後除以負係數時才轉向！",
+          "solution_md": "1. 兩邊同乘 $6$（正數，方向不變）：\n$$3(x - 1) - 2(2x + 3) \\ge 6$$\n2. 去括號並合併：\n$$3x - 3 - 4x - 6 \\ge 6 \\implies -x - 9 \\ge 6 \\implies -x \\ge 15$$\n3. 兩邊同除以 $-1$（**負數，不等號轉向**）：\n$$x \\le -15$$"
+        },
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：生活購物優惠比較應用題",
+          "problem_md": "某風景區門票每人 $150$ 元，若一次購買 $20$ 人（含）以上的團體票，全部門票可打八折。請問至少要多少人（少於 $20$ 人時）去買團體票，才會比買個人票更便宜？",
+          "solution_md": "1. 設共有 $x$ 人（$x < 20$）。\n   - 買個人票總價：$150x$ 元。\n   - 改買 $20$ 張團體票打八折總價：$150 \\times 20 \\times 0.8 = 2400$ 元。\n2. 題意要求「買團體票**更便宜**」（即團體票總價 $<$ 個人票總價）：\n$$2400 < 150x \\implies 150x > 2400 \\implies x > 16$$\n3. 因為 $x$ 必須是正整數且大於 $16$（不含 $16$，因 $16$ 人買個人票剛好也是 $2400$ 元），所以最少需 **$17$ 人**。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "解一元一次不等式 $-4x + 7 > 19$，其解為何？",
+      "options": [
+        "(A) $x > -3$",
+        "(B) $x < 3$",
+        "(C) $x > 3$",
+        "(D) $x < -3$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "移項得 $-4x > 12$，兩邊同除以 $-4$（負數要轉向）得 $x < -3$。選 (D)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "不等式 $5x - 3 \\le 2x + 11$ 的最大整數解為何？",
+      "answer": "4",
+      "explanation_md": "移項得 $3x \\le 14 \\implies x \\le \\frac{14}{3} = 4\\frac{2}{3}$，故最大的整數解為 $4$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "小銘前三次數學小考成績分別為 $78, 84, 82$ 分。若他希望四次小考的平均分數**至少**達到 $85$ 分，則第四次小考最少要考幾分？",
+      "options": [
+        "(A) $96$ 分",
+        "(B) $95$ 分",
+        "(C) $94$ 分",
+        "(D) $98$ 分"
+      ],
+      "answer": "(A)",
+      "explanation_md": "設第四次考 $x$ 分，依題意 $\\frac{78 + 84 + 82 + x}{4} \\ge 85 \\implies 244 + x \\ge 340 \\implies x \\ge 96$（分）。選 (A)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "滿足不等式 $2(x - 3) < 5x + 3$ 的**最小負整數**為何？",
+      "answer": "-2",
+      "explanation_md": "展開得 $2x - 6 < 5x + 3 \\implies -3x < 9 \\implies x > -3$（除以負數要轉向）。在所有大於 $-3$ 的負整數（$-2, -1$）中，最小的是 $-2$。",
+      "answer_type": "calculation",
+      "answer_display": "$-2$"
+    }
+  ],
+  "extensions": []
+}

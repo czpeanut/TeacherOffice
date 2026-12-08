@@ -1,0 +1,288 @@
+{
+  "id": "jh-8-sci-01-04",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "上",
+    "subject": "science",
+    "subject_name": "自然（理化／地科）",
+    "unit_code": "1",
+    "unit_title": "第三冊：基本測量、物質世界、波動光學與熱學",
+    "section_code": "1-4",
+    "section_title": "溫度、比熱、熱量計算與熱傳播方式",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "溫標換算",
+      "比熱",
+      "熱平衡",
+      "三態變化",
+      "熱傳導對流輻射",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "jh-8-sci-01-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：溫度計原理與溫標換算",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **攝氏與華氏換算**：$${}^\\circ\\text{F} = \\frac{9}{5}{}^\\circ\\text{C} + 32 \\iff \\frac{C - 0}{100 - 0} = \\frac{F - 32}{212 - 32}$$\n2. **溫差換算**：$\\Delta 1{}^\\circ\\text{C} = \\Delta 1.8{}^\\circ\\text{F}$（溫度變化量直接乘 $\\frac{9}{5}$，**不加 $32$**）。\n3. **任意線性溫標通用比例法**：$$\\frac{X - X_{\\text{冰點}}}{X_{\\text{沸點}} - X_{\\text{冰點}}} = \\frac{C - 0}{100 - 0}$$"
+      },
+      "markdown_content": "**溫度**是表示物體冷熱程度的物理量，常見液體溫度計（水銀、酒精溫度計）是利用**液體熱脹冷縮**程度遠大於玻璃管（固體）的原理製成。當溫度計浸入熱水瞬間，玻璃泡先受熱膨脹，液柱會**先略微下降再迅速上升**，達熱平衡後停在準確刻度。\n\n- **標準溫標定點（一大氣壓下純水）**：\n  - **攝氏溫標（$^\\circ\\text{C}$）**：冰點定為 $0{}^\\circ\\text{C}$，沸點定為 $100{}^\\circ\\text{C}$，共分 $100$ 格。\n  - **華氏溫標（$^\\circ\\text{F}$）**：冰點定為 $32{}^\\circ\\text{F}$，沸點定為 $212{}^\\circ\\text{F}$，共分 $180$ 格。",
+      "tables": [
+        {
+          "caption": "常見溫度計與溫標特性比較表",
+          "headers": [
+            "溫度計類型",
+            "測溫原理",
+            "適用範圍與特點"
+          ],
+          "rows": [
+            [
+              "水銀溫度計",
+              "液體熱脹冷縮",
+              "沸點高（$357{}^\\circ\\text{C}$）、導熱快、不沾附管壁；凝固點 $-39{}^\\circ\\text{C}$，極寒地區不適用"
+            ],
+            [
+              "酒精溫度計",
+              "液體熱脹冷縮",
+              "凝固點低（$-114{}^\\circ\\text{C}$）適合極地測量，但沸點僅 $78{}^\\circ\\text{C}$，不可測沸水"
+            ],
+            [
+              "紅外線耳溫槍",
+              "偵測熱輻射（紅外線）",
+              "非接觸快速測溫，不需與耳膜長時間接觸達熱平衡"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-thermometer-scale",
+          "kind": "svg",
+          "caption": "圖 1-4-1：攝氏溫標與自訂線性溫標的等比例換算示意圖",
+          "alt_text": "左側為攝氏 0 至 100 度溫標，右側為華氏 32 至 212 度或自訂溫標，兩者線段長度比恆相等",
+          "code": "<svg viewBox=\"0 0 480 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Alignment dashed lines -->\n  <line x1=\"140\" y1=\"45\" x2=\"320\" y2=\"45\" stroke=\"#c0392b\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"140\" y1=\"95\" x2=\"320\" y2=\"95\" stroke=\"#1e8449\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"140\" y1=\"145\" x2=\"320\" y2=\"145\" stroke=\"#2471a3\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/>\n  <!-- Left thermometer (Celsius) -->\n  <rect x=\"126\" y=\"25\" width=\"14\" height=\"140\" rx=\"7\" fill=\"#f4f6f7\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n  <circle cx=\"133\" cy=\"172\" r=\"11\" fill=\"#e74c3c\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n  <rect x=\"130\" y=\"95\" width=\"6\" height=\"72\" fill=\"#e74c3c\"/>\n  <text x=\"68\" y=\"49\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">100 °C</text>\n  <text x=\"82\" y=\"99\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">C °C</text>\n  <text x=\"80\" y=\"149\" font-size=\"12\" font-weight=\"bold\" fill=\"#2471a3\">0 °C</text>\n  <text x=\"108\" y=\"18\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">攝氏溫標</text>\n  <!-- Right thermometer (Fahrenheit / Custom) -->\n  <rect x=\"320\" y=\"25\" width=\"14\" height=\"140\" rx=\"7\" fill=\"#f4f6f7\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n  <circle cx=\"327\" cy=\"172\" r=\"11\" fill=\"#e74c3c\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n  <rect x=\"324\" y=\"95\" width=\"6\" height=\"72\" fill=\"#e74c3c\"/>\n  <text x=\"344\" y=\"49\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">212 °F (X沸)</text>\n  <text x=\"344\" y=\"99\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">F °F (X)</text>\n  <text x=\"344\" y=\"149\" font-size=\"12\" font-weight=\"bold\" fill=\"#2471a3\">32 °F (X冰)</text>\n  <text x=\"296\" y=\"18\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">華氏 / 自訂溫標</text>\n  <!-- Ratio text -->\n  <text x=\"166\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">(C - 0) / 100 = (F - 32) / 180</text>\n  <text x=\"185\" y=\"178\" font-size=\"11\" fill=\"#555\">兩溫標對應線段長度成正比</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "今天氣溫比昨天上升了 $10{}^\\circ\\text{C}$，換算成華氏溫度就是上升了 $\\frac{9}{5} \\times 10 + 32 = 50{}^\\circ\\text{F}$。",
+          "correction": "錯！計算「溫度變化量（溫差）」時，只需換算刻度間隔比例：$\\Delta F = \\frac{9}{5} \\Delta C = \\frac{9}{5} \\times 10 = 18{}^\\circ\\text{F}$，**不可以再加 $32$**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：不準確溫度計的線性比例換算",
+          "problem_md": "一支刻度均勻但不準確的溫度計，在一大氣壓下放入冰水混合物中顯示 $4{}^\\circ\\text{X}$，放入沸水中顯示 $84{}^\\circ\\text{X}$。若將它放入某杯溫水中顯示 $44{}^\\circ\\text{X}$，請問這杯水的真實攝氏溫度為多少 $^\\circ\\text{C}$？",
+          "solution_md": "1. 利用線性比例法列出等式：\n$$\\frac{C - 0}{100 - 0} = \\frac{44 - 4}{84 - 4}$$\n2. 化簡計算：\n$$\\frac{C}{100} = \\frac{40}{80} = \\frac{1}{2} \\implies C = 50{}^\\circ\\text{C}$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：熱量計算、比熱與三態變化加熱曲線",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **熱量公式**（無狀態變化時）：$$H = m \\cdot s \\cdot \\Delta T$$\n   - $H$：吸收或放出的熱量（卡 $\\text{cal}$ 或大卡 $\\text{kcal}$）；$m$：質量（$\\text{g}$）；$s$：比熱（$\\text{cal}/(\\text{g}\\cdot{}^\\circ\\text{C})$）；$\\Delta T$：溫度變化量。\n2. **水的比熱最大**：$s_{\\text{水}} = 1\\ \\text{cal}/(\\text{g}\\cdot{}^\\circ\\text{C})$（故使 $1\\ \\text{g}$ 水升溫 $1{}^\\circ\\text{C}$ 需 $1\\ \\text{cal}$ 熱量）。\n3. **熱平衡方程式**（假設無熱量散失）：$$H_{\\text{高溫物放出}} = H_{\\text{低溫物吸收}}$$"
+      },
+      "markdown_content": "**比熱（Specific Heat, $s$）**是純物質的特性之一，代表使 $1\\ \\text{g}$ 的該物質升高（或降低）$1{}^\\circ\\text{C}$ 所需吸收（或放出）的熱量。**比熱越大的物質，溫度越難升也越難降**（例如水比熱 $1.0$ 遠大於砂石約 $0.2$，因此形成**海陸風**：白天陸地升溫快吹海風，夜晚陸地降溫快吹陸風）。\n\n- **同一穩定熱源加熱的推論**：若兩物體在同一穩定熱源加熱相同時間，代表兩者吸收的**總熱量 $H$ 相等**；此時溫度變化量與「質量 $\\times$ 比熱」成反比（$m_1 s_1 \\Delta T_1 = m_2 s_2 \\Delta T_2$）。\n- **物質三態變化與吸放熱**：\n  - **吸熱過程**：熔化（固 $\\rightarrow$ 液）、汽化（液 $\\rightarrow$ 氣）、昇華（固 $\\rightarrow$ 氣）。\n  - **放熱過程**：凝固（液 $\\rightarrow$ 固）、凝結（氣 $\\rightarrow$ 液）、凝華（氣 $\\rightarrow$ 固）。\n  - **重要特性**：純物質在熔點或沸點進行**相變（狀態改變）期間，持續吸熱或放熱但溫度保持不變**（圖形呈水平線段），所吸收的熱量全部用來克服分子間束縛。",
+      "tables": [
+        {
+          "caption": "常見物質比熱比較與海陸風成因對照表",
+          "headers": [
+            "物質",
+            "比熱 ($\\text{cal}/(\\text{g}\\cdot{}^\\circ\\text{C})$)",
+            "熱學特性與現象"
+          ],
+          "rows": [
+            [
+              "水（液態）",
+              "$1.00$",
+              "比熱大，升溫降溫皆慢，調節地球與人體體溫"
+            ],
+            [
+              "冰（固態）",
+              "$0.55$",
+              "同一物質在不同狀態下，比熱**不相同**（冰 $\\neq$ 水）"
+            ],
+            [
+              "鋁 / 鐵 / 銅",
+              "$0.22 / 0.11 / 0.09$",
+              "金屬比熱普遍小，導熱快且溫度易劇烈變化"
+            ],
+            [
+              "砂石（土壤）",
+              "約 $0.20$",
+              "白天日照升溫快（吹海風），夜晚散熱降溫快（吹陸風）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-heating-curve",
+          "kind": "svg",
+          "caption": "圖 1-4-2：純物質以穩定熱源加熱的溫度-時間曲線（水平段表狀態改變中，溫度不變）",
+          "alt_text": "溫度對時間的階梯狀加熱曲線，依序呈現固態升溫斜線、固液共存熔點水平線、液態升溫斜線、液氣共存沸點水平線及氣態升溫斜線",
+          "code": "<svg viewBox=\"0 0 520 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Axes -->\n  <line x1=\"55\" y1=\"175\" x2=\"490\" y2=\"175\" stroke=\"#333\" stroke-width=\"2\"/>\n  <line x1=\"55\" y1=\"175\" x2=\"55\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/>\n  <text x=\"425\" y=\"194\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">加熱時間 t</text>\n  <text x=\"18\" y=\"32\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">溫度 T</text>\n  <!-- Dashed point markers -->\n  <line x1=\"55\" y1=\"120\" x2=\"125\" y2=\"120\" stroke=\"#95a5a6\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <text x=\"22\" y=\"124\" font-size=\"11\" font-weight=\"bold\" fill=\"#2471a3\">熔點</text>\n  <line x1=\"55\" y1=\"60\" x2=\"315\" y2=\"60\" stroke=\"#95a5a6\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <text x=\"22\" y=\"64\" font-size=\"11\" font-weight=\"bold\" fill=\"#c0392b\">沸點</text>\n  <!-- Heating curve -->\n  <polyline points=\"55,162 125,120 225,120 315,60 425,60 468,26\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"3\"/>\n  <!-- Segment dots -->\n  <circle cx=\"125\" cy=\"120\" r=\"3.5\" fill=\"#2471a3\"/>\n  <circle cx=\"225\" cy=\"120\" r=\"3.5\" fill=\"#2471a3\"/>\n  <circle cx=\"315\" cy=\"60\" r=\"3.5\" fill=\"#c0392b\"/>\n  <circle cx=\"425\" cy=\"60\" r=\"3.5\" fill=\"#c0392b\"/>\n  <!-- Labels cleanly positioned away from curve -->\n  <text x=\"74\" y=\"158\" font-size=\"11\" font-weight=\"bold\" fill=\"#555\">固態</text>\n  <text x=\"142\" y=\"112\" font-size=\"11\" font-weight=\"bold\" fill=\"#2471a3\">固液共存 (熔化)</text>\n  <text x=\"276\" y=\"100\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e8449\">液態</text>\n  <text x=\"330\" y=\"52\" font-size=\"11\" font-weight=\"bold\" fill=\"#c0392b\">液氣共存 (沸騰)</text>\n  <text x=\"434\" y=\"42\" font-size=\"11\" font-weight=\"bold\" fill=\"#8e44ad\">氣態</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "將兩杯等質量的水與油放在同一穩定熱源上加熱相同時間，升溫較快的油吸收了較多熱量。",
+          "correction": "錯！在同一穩定熱源下加熱**相同時間**，代表兩者吸收的**熱量 $H$ 相等**。油升溫較快是因為它的**比熱較小**，而非吸熱較多。"
+        },
+        {
+          "myth": "在溫度對加熱時間圖中，斜線越陡峭（斜率越大）的液體，其比熱越大。",
+          "correction": "錯！斜率代表單位時間上升的溫度，斜線越陡表示越容易升溫，因此其**比熱反而越小**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：同一熱源加熱兩液體的比熱計算",
+          "problem_md": "使用同一穩定熱源分別加熱質量為 $100\\ \\text{g}$ 的水與質量為 $200\\ \\text{g}$ 的某未知液體，加熱 $5$ 分鐘後，水溫上升了 $20{}^\\circ\\text{C}$，而未知液體溫度上升了 $25{}^\\circ\\text{C}$。若無熱量散失且皆未沸騰，求未知液體的比熱（已知水比熱為 $1.0\\ \\text{cal}/(\\text{g}\\cdot{}^\\circ\\text{C})$）。",
+          "solution_md": "1. 同一熱源加熱相同時間（$5$ 分鐘），代表兩者吸收熱量相等：\n$$H_{\\text{水}} = H_{\\text{液}}$$\n2. 代入公式 $H = m \\cdot s \\cdot \\Delta T$：\n$$100 \\times 1.0 \\times 20 = 200 \\times s_{\\text{液}} \\times 25$$\n$$2000 = 5000 \\cdot s_{\\text{液}} \\implies s_{\\text{液}} = 0.4\\ \\text{cal}/(\\text{g}\\cdot{}^\\circ\\text{C})$$"
+        },
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：冷熱水混合的熱平衡計算（含部分熱量散失）",
+          "problem_md": "將 $200\\ \\text{g}$、$80{}^\\circ\\text{C}$ 的熱水與 $300\\ \\text{g}$、$20{}^\\circ\\text{C}$ 的冷水混合。若熱水放出的熱量有 $20\\%$ 散失至周圍空氣中（僅 $80\\%$ 被冷水吸收），則最後混合達熱平衡時的末溫為多少 $^\\circ\\text{C}$？",
+          "solution_md": "1. 設最終平衡溫度為 $T{}^\\circ\\text{C}$（必介於 $20$ 與 $80$ 之間）。\n2. 熱水放出熱量為 $H_{\\text{放}} = 200 \\times 1 \\times (80 - T)$；冷水吸收熱量為 $H_{\\text{吸}} = 300 \\times 1 \\times (T - 20)$。\n3. 依題意，冷水僅吸收到熱水放出熱量的 $80\\%$：\n$$0.8 \\times 200 \\times (80 - T) = 300 \\times (T - 20)$$\n$$160(80 - T) = 300(T - 20)$$\n$$12800 - 160T = 300T - 6000 \\implies 460T = 18800 \\implies T \\approx 40.9{}^\\circ\\text{C}$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：熱傳播方式與保溫原理",
+      "highlight_box": {
+        "label": "核心整理",
+        "content_md": "熱量必定自發由**高溫處傳向低溫處**，直到溫度相等（達**熱平衡**）。三種熱傳播途徑：\n1. **傳導**：主要發生於**固體**（金屬最佳，非金屬與液氣體較差），藉粒子碰撞傳遞。\n2. **對流**：發生於**流體（液體與氣體）**，熱流體密度小上升、冷流體密度大下降。\n3. **輻射**：**不需任何介質**，以電磁波（主要為紅外線）形式在真空中光速傳遞（太陽熱能傳至地球）。"
+      },
+      "markdown_content": "生活中的熱現象往往同時包含多種熱傳播方式，而隔熱與保溫設計的核心正是「**同時阻斷傳導、對流與輻射**」：\n- **深色、粗糙表面**吸收與放出熱輻射的能力皆較強；**淺色、平滑光亮表面**（如銀色鏡面）則容易反射熱輻射，吸熱與散熱皆慢。\n- **保溫瓶（燜燒鍋）防散熱三大構造**：\n  1. **雙層玻璃瓶壁間抽成真空**：主要阻斷**傳導**與**對流**。\n  2. **玻璃夾層內壁鍍銀**：利用鏡面反射阻斷**熱輻射**。\n  3. **瓶口採用塑膠或軟木塞緊密加蓋**：導熱極慢阻斷**傳導**，並防止水蒸氣與熱空氣逸散（阻斷**對流**與蒸發吸熱）。",
+      "tables": [
+        {
+          "caption": "熱傳導、熱對流與熱輻射綜合比較表",
+          "headers": [
+            "傳播方式",
+            "是否需介質",
+            "主要發生對象",
+            "生活實例與應用"
+          ],
+          "rows": [
+            [
+              "傳導",
+              "需要",
+              "**固體**（金屬最快，木頭、空氣極慢）",
+              "鐵湯匙泡熱湯握柄變燙；鍋把用電木隔熱；羽絨衣留住靜止空氣"
+            ],
+            [
+              "對流",
+              "需要",
+              "**流體（液體、氣體）**",
+              "冷氣裝高處、電暖爐放低處；燒開水時水底部加熱產生循環"
+            ],
+            [
+              "輻射",
+              "**不需要**",
+              "任意空間（含**真空**）",
+              "太陽熱量傳至地球；炭火旁感到烘熱；消防員穿銀色隔熱服"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-thermos-design",
+          "kind": "mermaid",
+          "caption": "圖 1-4-3：真空保溫瓶對應阻斷三種熱傳播途徑的心智圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  T[保溫瓶隔熱設計] --> V[雙層夾層抽真空]\n  T --> S[內壁鍍銀呈鏡面]\n  T --> C[塑膠/軟木塞瓶蓋]\n  V --> V1[阻斷 傳導 與 對流]\n  S --> S1[反射並阻斷 輻射]\n  C --> C1[減少瓶口 傳導 與 對流散熱]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "因為太陽熱量透過「輻射」傳到地球，所以地球上沒有空氣就不會發生傳導與對流。",
+          "correction": "前半正確但觀念需釐清：太陽穿過太空真空抵達地球靠的是**輻射**；進入大氣層與海洋後，風的形成與洋流則主要依靠**對流**。"
+        },
+        {
+          "myth": "黑色物體吸熱快，但放到陰涼處散熱一定比較慢。",
+          "correction": "錯！依據輻射特性，**好的吸收體同時也是好的發射體**。黑色粗糙物體在陽光下吸熱最快，但在高溫冷卻時放出熱輻射也最快。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：熱對流與輻射實驗判讀",
+          "problem_md": "取兩個完全相同的玻璃瓶，甲瓶外壁塗黑、乙瓶外壁貼滿亮銀色鋁箔紙，兩瓶同時裝入等量的 $80{}^\\circ\\text{C}$ 熱水並蓋上瓶蓋，置於室內陰涼處靜置 $30$ 分鐘。請問哪一瓶的水溫降得比較快？原因為何？",
+          "solution_md": "**甲瓶（塗黑）降溫較快**。\n原因：兩瓶溫度皆高於室溫，會不斷向周圍放出熱輻射；黑色粗糙表面輻射放熱能力強，而乙瓶光亮銀色表面會將熱輻射反射回瓶內且輻射效率低，因此甲瓶散熱更快、水溫下降較多。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "某日臺北氣象預報最高氣溫為 $35{}^\\circ\\text{C}$，若換算成華氏溫標（$^\\circ\\text{F}$），應為多少 $^\\circ\\text{F}$？",
+      "options": [
+        "(A) $63{}^\\circ\\text{F}$",
+        "(B) $85{}^\\circ\\text{F}$",
+        "(C) $95{}^\\circ\\text{F}$",
+        "(D) $105{}^\\circ\\text{F}$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "代入公式 $F = \\frac{9}{5} C + 32 = \\frac{9}{5} \\times 35 + 32 = 63 + 32 = 95{}^\\circ\\text{F}$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "夏天室內安裝冷氣機時通常裝在牆壁高處，而冬天使用電暖爐時通常放在地面上，這主要是利用熱的哪一種傳播方式？",
+      "options": [
+        "(A) 熱傳導",
+        "(B) 熱平衡",
+        "(C) 熱輻射",
+        "(D) 熱對流"
+      ],
+      "answer": "(D)",
+      "explanation_md": "冷空氣密度大易下沉，冷氣裝高處可使冷空氣往下沉降並將室內暖空氣往上推；暖空氣密度小易上升，電暖爐放低處可讓熱空氣上升形成對流循環。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "已知銅的比熱為 $0.09\\ \\text{cal}/(\\text{g}\\cdot{}^\\circ\\text{C})$。現將一塊質量 $200\\ \\text{g}$、溫度 $120{}^\\circ\\text{C}$ 的熱銅塊投入裝有 $72\\ \\text{g}$、$20{}^\\circ\\text{C}$ 冷水的絕熱容器中，假設無熱量散失，則達熱平衡時的最終溫度為多少 $^\\circ\\text{C}$？",
+      "answer": "40",
+      "explanation_md": "設末溫為 $T{}^\\circ\\text{C}$。由熱平衡公式「銅塊放熱 $=$ 冷水吸熱」列式：$200 \\times 0.09 \\times (120 - T) = 72 \\times 1.0 \\times (T - 20)$。化簡得 $18(120 - T) = 72(T - 20)$，兩邊同除以 $18$：$120 - T = 4(T - 20) = 4T - 80 \\implies 5T = 200 \\implies T = 40{}^\\circ\\text{C}$。",
+      "answer_type": "calculation"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "關於物質發生三態變化時的敘述，下列何者**正確**？",
+      "options": [
+        "(A) 水蒸氣凝結成小水滴的過程會放出熱量",
+        "(B) 水沸騰產生水蒸氣的過程中，溫度維持 $100{}^\\circ\\text{C}$ 不變且不需再吸熱",
+        "(C) 冰塊熔化成水的過程中，溫度不斷上升且持續吸熱",
+        "(D) 同一物質在固態與液態時的比熱必然相同"
+      ],
+      "answer": "(A)",
+      "explanation_md": "(C) 熔化過程溫度維持在熔點不變；(B) 沸騰時溫度不變但仍須**持續吸熱**才能汽化；(A) 氣態變液態為凝結放熱；(D) 如冰（$0.55$）與水（$1.0$）比熱不同。",
+      "answer_type": "single_choice"
+    }
+  ],
+  "extensions": []
+}

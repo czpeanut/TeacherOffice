@@ -1,0 +1,211 @@
+{
+  "id": "jh-7-math-05-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "5",
+    "unit_title": "第二冊 Ch2：直角坐標平面與二元一次方程式的圖形",
+    "section_code": "2-2",
+    "section_title": "二元一次方程式的圖形",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "二元一次方程式圖形",
+      "直線方程式",
+      "水平線與鉛垂線",
+      "兩直線交點",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "jh-7-math-04-02",
+    "jh-7-math-05-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：二元一次方程式的直線圖形與求直線方程式",
+      "highlight_box": {
+        "label": "核心觀念",
+        "content_md": "1. 二元一次方程式 $ax + by = c$（$a, b$ 不全為 $0$）在坐標平面上的所有解描點連線後，圖形必為**一條直線**。\n2. **兩點決定一直線**：畫直線時，通常取「令 $x = 0$ 求 $y$」與「令 $y = 0$ 求 $x$」兩點（即與兩坐標軸的交點）連線即可（若通過原點，再另找一點）。\n3. **特殊直線**：\n   - **$x = h$**：垂直 $x$ 軸（$// y$ 軸）的**鉛垂線**。\n   - **$y = k$**：垂直 $y$ 軸（$// x$ 軸）的**水平線**。"
+      },
+      "markdown_content": "點在直線上 $\\iff$ 該點的坐標代入直線方程式會使等號成立。\n\n### 求通過已知兩點的直線方程式（108 課綱標準解法）\n若題目給定兩點坐標 $A(x_1, y_1)$ 與 $B(x_2, y_2)$（當 $x_1 \\neq x_2$）：\n1. 先假設直線方程式為 **$y = ax + b$**（若兩點 $x$ 坐標相同，直接寫成 $x = x_1$）。\n2. 將 $A, B$ 兩點分別代入得到關於 $a, b$ 的二元一次聯立方程式。\n3. 解出 $a, b$ 後寫回 $y = ax + b$ 即為所求！",
+      "tables": [
+        {
+          "caption": "常見直線方程式特徵分類表",
+          "headers": [
+            "方程式形式",
+            "圖形特徵",
+            "通過的特殊點 / 平行關係"
+          ],
+          "rows": [
+            [
+              "$ax + by = c$（$a,b,c \\neq 0$）",
+              "不通過原點的斜直線",
+              "與 $x$ 軸交於 $(\\frac{c}{a}, 0)$，與 $y$ 軸交於 $(0, \\frac{c}{b})$"
+            ],
+            [
+              "$ax + by = 0$（$a,b \\neq 0$）",
+              "通過原點的斜直線",
+              "必通過原點 $(0, 0)$"
+            ],
+            [
+              "$y = k$（$b \\neq 0, a = 0$）",
+              "水平線",
+              "平行 $x$ 軸（寫作 $// x$ 軸），與 $y$ 軸交於 $(0, k)$"
+            ],
+            [
+              "$x = h$（$a \\neq 0, b = 0$）",
+              "鉛垂線",
+              "平行 $y$ 軸（寫作 $// y$ 軸），與 $x$ 軸交於 $(h, 0)$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-linear-graphs",
+          "kind": "svg",
+          "caption": "圖 2-2-1：斜直線 2x + y = 4（含與兩軸圍成面積）、鉛垂線 x = -2 與水平線 y = -1",
+          "alt_text": "坐標平面繪有直線 2x+y=4 交於 (2,0) 與 (0,4)、鉛垂線 x=-2 與水平線 y=-1",
+          "code": "<svg viewBox=\"0 0 460 280\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr-lg\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <line x1=\"108\" y1=\"25\" x2=\"108\" y2=\"249\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"108\" y=\"178\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">-4</text><line x1=\"136\" y1=\"25\" x2=\"136\" y2=\"249\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"136\" y=\"178\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">-3</text><line x1=\"164\" y1=\"25\" x2=\"164\" y2=\"249\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"164\" y=\"178\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">-2</text><line x1=\"192\" y1=\"25\" x2=\"192\" y2=\"249\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"192\" y=\"178\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">-1</text><line x1=\"220\" y1=\"25\" x2=\"220\" y2=\"249\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"248\" y1=\"25\" x2=\"248\" y2=\"249\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"248\" y=\"178\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">1</text><line x1=\"276\" y1=\"25\" x2=\"276\" y2=\"249\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"276\" y=\"178\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">2</text><line x1=\"304\" y1=\"25\" x2=\"304\" y2=\"249\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"304\" y=\"178\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">3</text><line x1=\"332\" y1=\"25\" x2=\"332\" y2=\"249\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"332\" y=\"178\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">4</text><line x1=\"108\" y1=\"249\" x2=\"332\" y2=\"249\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"212\" y=\"253\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">-3</text><line x1=\"108\" y1=\"221\" x2=\"332\" y2=\"221\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"212\" y=\"225\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">-2</text><line x1=\"108\" y1=\"193\" x2=\"332\" y2=\"193\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"212\" y=\"197\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">-1</text><line x1=\"108\" y1=\"165\" x2=\"332\" y2=\"165\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"108\" y1=\"137\" x2=\"332\" y2=\"137\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"212\" y=\"141\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">1</text><line x1=\"108\" y1=\"109\" x2=\"332\" y2=\"109\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"212\" y=\"113\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">2</text><line x1=\"108\" y1=\"81\" x2=\"332\" y2=\"81\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"212\" y=\"85\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">3</text><line x1=\"108\" y1=\"53\" x2=\"332\" y2=\"53\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"212\" y=\"57\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">4</text><line x1=\"108\" y1=\"25\" x2=\"332\" y2=\"25\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"212\" y=\"29\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">5</text>\n  <line x1=\"96\" y1=\"165\" x2=\"350\" y2=\"165\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr-lg)\"/>\n  <line x1=\"220\" y1=\"261\" x2=\"220\" y2=\"11\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr-lg)\"/>\n  <text x=\"356\" y=\"169\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">x</text>\n  <text x=\"228\" y=\"15\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">y</text>\n\n  <!-- Shaded area for 2x + y = 4 with axes -->\n  <polygon points=\"220,165 276,165 220,53\" fill=\"#dbeafe\" opacity=\"0.55\"/>\n  <!-- 2x + y = 4 -->\n  <line x1=\"206.0\" y1=\"25\" x2=\"318.0\" y2=\"249\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <circle cx=\"276\" cy=\"165\" r=\"4.5\" fill=\"#2563eb\"/>\n  <text x=\"284\" y=\"159\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">(2, 0)</text>\n  <circle cx=\"220\" cy=\"53\" r=\"4.5\" fill=\"#2563eb\"/>\n  <text x=\"228\" y=\"57\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">(0, 4)</text>\n  <text x=\"292.8\" y=\"97.8\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">2x + y = 4</text>\n\n  <!-- x = -2 -->\n  <line x1=\"164\" y1=\"25\" x2=\"164\" y2=\"249\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-dasharray=\"6,3\"/>\n  <text x=\"156\" y=\"58.60000000000001\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">x = -2</text>\n\n  <!-- y = -1 -->\n  <line x1=\"108\" y1=\"193\" x2=\"332\" y2=\"193\" stroke=\"#059669\" stroke-width=\"2.2\" stroke-dasharray=\"6,3\"/>\n  <text x=\"338\" y=\"197\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">y = -1</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到 $x = 3$ 含有 $x$，就以為它的圖形是平行 $x$ 軸的水平線。",
+          "correction": "剛好相反！$x = 3$ 表示線上每個點的橫坐標都是 $3$（如 $(3, 0), (3, 1), (3, -2)$），連起來是垂直於 $x$ 軸、**$// y$ 軸的鉛垂線**！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：求通過兩點的直線方程式與軸圍面積",
+          "problem_md": "已知一直線 $L$ 通過 $A(1, 5)$ 與 $B(-2, -1)$ 兩點。\n(1) 求直線 $L$ 的方程式。\n(2) 求直線 $L$ 與兩坐標軸所圍成的三角形面積。",
+          "solution_md": "(1) 設直線 $L$ 為 $y = ax + b$，分別代入 $A(1, 5)$ 與 $B(-2, -1)$：\n$$\\begin{cases} 5 = a + b \\\\ -1 = -2a + b \\end{cases}$$\n兩式相減得 $6 = 3a \\implies a = 2$，代回得 $b = 3$。故直線方程式為 **$y = 2x + 3$**。\n(2) 求與兩軸交點：\n- 令 $x = 0 \\implies y = 3$，交 $y$ 軸於 $(0, 3)$\n- 令 $y = 0 \\implies 2x + 3 = 0 \\implies x = -\\frac{3}{2}$，交 $x$ 軸於 $(-\\frac{3}{2}, 0)$\n面積 $= \\frac{1}{2} \\times \\left|-\\frac{3}{2}\\right| \\times |3| = \\frac{1}{2} \\times \\frac{3}{2} \\times 3 = \\frac{9}{4}$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：二元一次聯立方程式的幾何意義",
+      "highlight_box": {
+        "label": "核心結論",
+        "content_md": "在坐標平面上畫出兩條直線 $L_1$ 與 $L_2$：\n- **兩直線交點的坐標**，恰好就是這兩條直線所組成**聯立方程式的解**。\n- 交於一點 $\\iff$ 恰有一組解；兩直線平行（$L_1 // L_2$）$\\iff$ 無解；兩直線重合 $\\iff$ 無限多組解。"
+      },
+      "markdown_content": "把「代數解聯立方程式」與「幾何畫兩條直線」連結起來，是國中代數與幾何交會的重要里程碑！\n\n- 當題目問「直線 $L_1$ 與直線 $L_2$ 的交點坐標為何？」時，只要將兩直線方程式聯立求解即可。\n- 反之，若題目說「三條直線交於同一點」，我們可以先拿已知係數完整的兩條直線解出交點，再將交點代入第三條直線求未知數！",
+      "tables": [
+        {
+          "caption": "兩直線幾何位置關係與聯立方程式解之對應表",
+          "headers": [
+            "幾何圖形關係",
+            "交點個數",
+            "聯立方程式解的狀況",
+            "範例"
+          ],
+          "rows": [
+            [
+              "相交於一點",
+              "$1$ 個交點",
+              "恰有一組解",
+              "$x+y=4$ 與 $x-y=2$ 交於 $(3, 1)$"
+            ],
+            [
+              "兩直線平行（$L_1 // L_2$）",
+              "$0$ 個交點",
+              "無解",
+              "$x+y=4$ 與 $x+y=1$"
+            ],
+            [
+              "兩直線重合（同一條線）",
+              "無限多個交點",
+              "無限多組解",
+              "$x+y=4$ 與 $2x+2y=8$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-two-lines-intersect",
+          "kind": "svg",
+          "caption": "圖 2-2-2：直線 x + y = 4 與 x - y = 2 交於 P(3, 1) 的幾何意義",
+          "alt_text": "坐標平面繪有 x+y=4 與 x-y=2 兩條直線，明確相交於點 P(3, 1)",
+          "code": "<svg viewBox=\"0 0 460 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr-tl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <line x1=\"128\" y1=\"25\" x2=\"128\" y2=\"207\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"128\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">-2</text><line x1=\"154\" y1=\"25\" x2=\"154\" y2=\"207\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"154\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">-1</text><line x1=\"180\" y1=\"25\" x2=\"180\" y2=\"207\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"206\" y1=\"25\" x2=\"206\" y2=\"207\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"206\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">1</text><line x1=\"232\" y1=\"25\" x2=\"232\" y2=\"207\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"232\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">2</text><line x1=\"258\" y1=\"25\" x2=\"258\" y2=\"207\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"258\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">3</text><line x1=\"284\" y1=\"25\" x2=\"284\" y2=\"207\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"284\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">4</text><line x1=\"310\" y1=\"25\" x2=\"310\" y2=\"207\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"310\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">5</text><line x1=\"336\" y1=\"25\" x2=\"336\" y2=\"207\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"336\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">6</text><line x1=\"128\" y1=\"207\" x2=\"336\" y2=\"207\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"172\" y=\"211\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">-2</text><line x1=\"128\" y1=\"181\" x2=\"336\" y2=\"181\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"172\" y=\"185\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">-1</text><line x1=\"128\" y1=\"155\" x2=\"336\" y2=\"155\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"128\" y1=\"129\" x2=\"336\" y2=\"129\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"172\" y=\"133\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">1</text><line x1=\"128\" y1=\"103\" x2=\"336\" y2=\"103\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"172\" y=\"107\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">2</text><line x1=\"128\" y1=\"77\" x2=\"336\" y2=\"77\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"172\" y=\"81\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">3</text><line x1=\"128\" y1=\"51\" x2=\"336\" y2=\"51\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"172\" y=\"55\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">4</text><line x1=\"128\" y1=\"25\" x2=\"336\" y2=\"25\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"172\" y=\"29\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">5</text>\n  <line x1=\"118\" y1=\"155\" x2=\"352\" y2=\"155\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr-tl)\"/>\n  <line x1=\"180\" y1=\"217\" x2=\"180\" y2=\"11\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr-tl)\"/>\n  <text x=\"358\" y=\"159\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">x</text>\n  <text x=\"188\" y=\"15\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">y</text>\n  <line x1=\"154\" y1=\"25\" x2=\"336\" y2=\"207\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <text x=\"185.2\" y=\"43.2\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">x + y = 4</text>\n  <line x1=\"180\" y1=\"207\" x2=\"336\" y2=\"51\" stroke=\"#059669\" stroke-width=\"2.4\"/>\n  <text x=\"289.2\" y=\"64.0\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">x - y = 2</text>\n  <!-- Intersection -->\n  <line x1=\"258\" y1=\"129\" x2=\"258\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"258\" y1=\"129\" x2=\"180\" y2=\"129\" stroke=\"#dc2626\" stroke-width=\"1.4\" stroke-dasharray=\"3,3\"/>\n  <circle cx=\"258\" cy=\"129\" r=\"5.5\" fill=\"#dc2626\"/>\n  <text x=\"268\" y=\"133\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">交點 P(3, 1)</text>\n  <text x=\"230\" y=\"232\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4b5563\">兩直線交點 P(3, 1) 的坐標，恰好就是聯立方程式 x+y=4, x-y=2 的共同解！</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "若兩直線 $2x - y = 5$ 與 $ax + 3y = 10$ 平行（沒有交點），誤以為一定要寫出常數比例也相同。",
+          "correction": "錯！兩直線**平行（無解）**時，$x, y$ 係數成比例，但**常數項比例不能相等**！此題 $-1 : 3 = 2 : a \\implies a = -6$，且常數 $5 : 10 \\neq -1 : 3$，確定平行無交點。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：求兩直線交點與三線共點問題",
+          "problem_md": "已知三條直線 $L_1: x + 2y = 7$、$L_2: 3x - y = 7$ 與 $L_3: kx + y = 11$ 相交於同一點，求 $k$ 的值。",
+          "solution_md": "1. 先解 $L_1$ 與 $L_2$ 的交點：\n$$\\begin{cases} x + 2y = 7 \\\\ 3x - y = 7 \\end{cases}$$\n第二式 $\\times 2$ 得 $6x - 2y = 14$，與第一式相加得 $7x = 21 \\implies x = 3$，代回得 $y = 2$，交點為 $(3, 2)$。\n2. 因 $L_3$ 也通過 $(3, 2)$，代入 $L_3$：\n$$k(3) + 2 = 11 \\implies 3k = 9 \\implies k = 3$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一點**在**二元一次方程式 $3x - 2y = 8$ 的圖形上？",
+      "options": [
+        "(A) $(2, 1)$",
+        "(B) $(-2, 1)$",
+        "(C) $(0, 4)$",
+        "(D) $(2, -1)$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "將點代入檢驗：(D) $3(2) - 2(-1) = 6 + 2 = 8$ 成立。故選 (D)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "直線 $3x + 4y = 12$ 與 $x$ 軸、$y$ 軸所圍成的三角形面積為多少平方單位？",
+      "answer": "6",
+      "explanation_md": "令 $x=0$ 得 $y=3$；令 $y=0$ 得 $x=4$。圍成直角三角形面積為 $\\frac{1}{2} \\times 4 \\times 3 = 6$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "關於直線 $x = -4$ 的敘述，下列何者**正確**？",
+      "options": [
+        "(A) 圖形平行 $y$ 軸",
+        "(B) 圖形平行 $x$ 軸",
+        "(C) 圖形通過原點",
+        "(D) 圖形通過第二、四象限但不通過第三象限"
+      ],
+      "answer": "(A)",
+      "explanation_md": "$x = -4$ 是通過 $(-4, 0)$ 且平行 $y$ 軸（$// y$ 軸）的鉛垂線，會通過第二與第三象限。故選 (A)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "求通過 $(0, -2)$ 與 $(3, 4)$ 兩點的直線方程式。",
+      "answer": "y = 2x - 2",
+      "explanation_md": "設直線方程式為 $y = ax + b$，代入 $(0, -2)$ 得 $b = -2$；再代入 $(3, 4)$ 得 $3a - 2 = 4 \\implies a = 2$。故直線方程式為 $y = 2x - 2$。",
+      "answer_type": "calculation",
+      "answer_display": "$y = 2x - 2$"
+    }
+  ],
+  "extensions": []
+}

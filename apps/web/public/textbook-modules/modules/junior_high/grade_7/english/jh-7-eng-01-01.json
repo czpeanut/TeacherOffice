@@ -1,0 +1,357 @@
+{
+  "id": "jh-7-eng-01-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "上",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第一冊：基礎句型與現在簡單式",
+    "section_code": "1-1",
+    "section_title": "Be動詞、人稱代名詞與疑問句",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 1,
+    "tags": [
+      "Be動詞",
+      "人稱代名詞",
+      "所有格",
+      "疑問句",
+      "Wh問句",
+      "108課綱"
+    ],
+    "estimated_minutes": 40
+  },
+  "prerequisites": [],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：人稱代名詞（主格與所有格）及 Be 動詞搭配",
+      "highlight_box": {
+        "label": "核心口訣",
+        "content_md": "Be 動詞在現在式中有 **am / is / are** 三種變化，負責表達「是、在、處於某狀態」。\n- **口訣**：「我用 **am**，你用 **are**，**is** 連著他她它；單數名詞用 **is**，複數名詞全用 **are**。」\n- **所有格（我的、你的……）不可單獨存在**，後面一定要接名詞（例如：`my book`、`his name`）。"
+      },
+      "markdown_content": "英文句子中，主詞決定了動詞的形式。人稱代名詞分為「第一人稱（說話者）」、「第二人稱（聽話者）」與「第三人稱（被談論的人事物）」，並有**單數**與**複數**之分。\n\n在介紹姓名、身分、年齡、情緒或位置時，若句中沒有其他動作動詞，就必須使用 **Be 動詞（am / is / are）** 作為句子的心臟。\n\n### 常見縮寫規則\n1. **主格代名詞 + Be 動詞**：`I'm`, `you're`, `he's`, `she's`, `it's`, `we're`, `they're`。\n2. **單數專有名詞 + is**：`Amy's a student.`（Amy 是學生）、`Tom's in Taipei.`（Tom 在台北）。\n3. **注意**：主詞若為複數名詞或兩個名字連接，通常**不縮寫**（不寫 `Amy and Tom're`）。",
+      "tables": [
+        {
+          "caption": "人稱代名詞主格、所有格與 Be 動詞搭配總表",
+          "headers": [
+            "人稱與數",
+            "主格（當主詞）",
+            "中文意義",
+            "搭配 Be 動詞",
+            "肯定縮寫",
+            "所有格（+ 名詞）",
+            "所有格中文"
+          ],
+          "rows": [
+            [
+              "第一人稱單數",
+              "I",
+              "我",
+              "am",
+              "I'm",
+              "my",
+              "我的"
+            ],
+            [
+              "第二人稱單數",
+              "you",
+              "你",
+              "are",
+              "you're",
+              "your",
+              "你的"
+            ],
+            [
+              "第三人稱單數（男）",
+              "he",
+              "他",
+              "is",
+              "he's",
+              "his",
+              "他的"
+            ],
+            [
+              "第三人稱單數（女）",
+              "she",
+              "她",
+              "is",
+              "she's",
+              "her",
+              "她的"
+            ],
+            [
+              "第三人稱單數（物/動物）",
+              "it",
+              "牠／它",
+              "is",
+              "it's",
+              "its",
+              "牠的／它的"
+            ],
+            [
+              "第一人稱複數",
+              "we",
+              "我們",
+              "are",
+              "we're",
+              "our",
+              "我們的"
+            ],
+            [
+              "第二人稱複數",
+              "you",
+              "你們",
+              "are",
+              "you're",
+              "your",
+              "你們的"
+            ],
+            [
+              "第三人稱複數",
+              "they",
+              "他們／她們／它們",
+              "are",
+              "they're",
+              "their",
+              "他們的"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-be-verb-choice",
+          "kind": "mermaid",
+          "caption": "圖 1-1-1：主詞判斷 Be 動詞（am / is / are）流程圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[檢查句子的主詞] --> Q1{主詞是 I 嗎?}\n  Q1 -->|是| A1[使用 am]\n  Q1 -->|否| Q2{主詞是 you 或 複數嗎?}\n  Q2 -->|是| A2[使用 are]\n  Q2 -->|否: 第三人稱單數 he/she/it/單數名詞| A3[使用 is]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「It's」和「Its」讀音相同，意思也一樣，可以混用。",
+          "correction": "錯！**It's** 是 `It is` 的縮寫（它是），例如：`It's a cute dog.`；**Its** 則是所有格（牠的／它的），後面要接名詞，例如：`Its name is Lucky.`。"
+        },
+        {
+          "myth": "「My father and mother is teachers.」只看後面的 mother 用 is。",
+          "correction": "錯！`My father and mother` 是兩個人（複數主詞，相當於 `they`），因此 Be 動詞必須用 **are**：`My father and mother are teachers.`。"
+        },
+        {
+          "myth": "「My is a student.」或「He name is Kevin.」。",
+          "correction": "錯！當主詞必須用**主格**（**I** am a student.）；名詞前表「他的」必須用**所有格**（**His** name is Kevin.）。另外，「人名＋'s」才表某人的所有格，如 `Kevin's book`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：人稱代名詞與 Be 動詞填空",
+          "problem_md": "請填入正確的代名詞或 Be 動詞：\n1. Look at the boy. ____ name is Eric. ____ is my classmate.\n2. Amy and I ____ in Class 702. ____ teacher is Miss Lin.",
+          "hint_md": "先判斷空格後面是否有「名詞」（有名詞通常填所有格），再判斷主詞是單數還是複數（`Amy and I` 代表「我們」）。",
+          "solution_md": "1. 第一格後方有 `name`（名詞），需填所有格 **His**；第二格當主詞指代 `the boy`，填主格 **He**。\n2. `Amy and I` 為第一人稱複數（等於 `we`），故 Be 動詞用 **are**；第二句後方有 `teacher`，表「我們的老師」，填所有格 **Our**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：Be 動詞的否定句與 Yes/No 疑問句",
+      "highlight_box": {
+        "label": "句型轉換公式",
+        "content_md": "- **否定句**：`主詞 + Be動詞 + not + ...`\n- **Yes/No 疑問句**：`Be動詞 + 主詞 + ... ?`\n- **簡答鐵則**：肯定簡答**絕對不可縮寫**（`Yes, I am.` / `Yes, he is.`）；否定簡答則可以縮寫（`No, I'm not.` / `No, he isn't.`）。"
+      },
+      "markdown_content": "含有 Be 動詞的句子，在變換為**否定句**或 **Yes/No 疑問句**時，不需要借用其他助動詞，直接由 Be 動詞自己完成：\n\n1. **否定句**：直接在 Be 動詞後方加上 **not**。\n   - `am not` **沒有** `amn't` 的縮寫，只能寫成 `I'm not`。\n   - `is not` 可縮寫為 `isn't`（或主詞縮寫 `'s not`）。\n   - `are not` 可縮寫為 `aren't`（或主詞縮寫 `'re not`）。\n2. **Yes/No 疑問句與回答**：\n   - 將 Be 動詞移至句首並大寫，句尾改為問號。\n   - 問句中的第一、二人稱（`I / you / we`）在回答時要互相對調：`Are you...?` $\\rightarrow$ `Yes, I am.` 或 `Yes, we are.`。",
+      "tables": [
+        {
+          "caption": "Be 動詞肯定、否定、疑問句與簡答對照表",
+          "headers": [
+            "句型",
+            "第一人稱範例",
+            "第三人稱單數範例",
+            "複數範例"
+          ],
+          "rows": [
+            [
+              "肯定句",
+              "I am a student.",
+              "She is happy.",
+              "They are nurses."
+            ],
+            [
+              "否定句",
+              "I am not (I'm not) a student.",
+              "She is not (isn't) happy.",
+              "They are not (aren't) nurses."
+            ],
+            [
+              "Yes/No 疑問句",
+              "Am I late? / Are you a student?",
+              "Is she happy?",
+              "Are they nurses?"
+            ],
+            [
+              "肯定簡答",
+              "Yes, you are. / Yes, I am.",
+              "Yes, she is.",
+              "Yes, they are."
+            ],
+            [
+              "否定簡答",
+              "No, you aren't. / No, I'm not.",
+              "No, she isn't.",
+              "No, they aren't."
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "回答 `Is he your brother?` 時，簡答寫成 `Yes, he's.`。",
+          "correction": "錯！**肯定簡答不可縮寫**，因為縮寫後語氣太弱且不完整，必須寫成 **Yes, he is.**；詳答才可以縮寫：`Yes, he's my brother.`。"
+        },
+        {
+          "myth": "問句 `Are you and Jack classmates?` 用 `Yes, I am.` 回答。",
+          "correction": "錯！`you and Jack` 是「你們」（複數），回答時主詞應為「我們（**we**）」，故正確回答為 `Yes, we are.`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：Be 動詞句型改寫",
+          "problem_md": "依提示改寫句子：\n1. `Mr. Wang is a math teacher.`（改為否定句，用縮寫）\n2. `Are you from Taiwan?`（肯定簡答後再詳答）",
+          "hint_md": "第 1 題在 `is` 後加 `not` 並縮寫；第 2 題注意肯定簡答不可縮寫。",
+          "solution_md": "1. **Mr. Wang isn't a math teacher.**\n2. **Yes, I am. I'm from Taiwan.**（或 `Yes, I am. I am from Taiwan.`）"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：Wh- 疑問詞問句（Who / What / How / Where）",
+      "highlight_box": {
+        "label": "Wh- 疑問句結構",
+        "content_md": "`Wh- 疑問詞 + Be動詞 + 主詞 + ... ?`\n- 問人名／身分：**Who**（誰）\n- 問事物／職業／名字：**What**（什麼）\n- 問身體狀況／年紀：**How**（如何）／ **How old**（幾歲）\n- 問地點／來自何處：**Where**（哪裡）\n- **重要原則**：Wh- 問句**不能**用 Yes 或 No 回答，必須直接回答詢問的資訊！"
+      },
+      "markdown_content": "Wh- 疑問詞是用來詢問特定資訊的疑問詞，句首放疑問詞，後面緊接 Be 動詞與主詞。\n\n### 常考細節提醒\n1. **詢問姓名**：`What is your name?` $\\rightarrow$ 回答 `My name is ...` 或 `I am ...`（不可用 `He is...` 回答 `your name`）。\n2. **詢問年齡**：`How old are you?` $\\rightarrow$ `I'm thirteen (years old).`（注意 `years old` 可一起省略，不能只留 `years`）。\n3. **詢問職業或關係**：`Who is that tall man?`（那位高個子男人是誰？）$\\rightarrow$ `He is my uncle.`（回答「誰」或關係）；`What is your father?`（你爸爸是做什麼的？）$\\rightarrow$ `He is a doctor.`（回答職業）。\n4. **詢問地點**：`Where are the students?` $\\rightarrow$ `They are in the classroom.`（注意地點介系詞如 `in`、`on`、`at` 不可漏掉）。",
+      "tables": [
+        {
+          "caption": "七上核心 Wh- 疑問詞搭配 Be 動詞速查表",
+          "headers": [
+            "疑問詞",
+            "詢問重點",
+            "常見例句",
+            "標準回答範例"
+          ],
+          "rows": [
+            [
+              "Who",
+              "人的身分、姓名或關係",
+              "Who is she?",
+              "She is my sister, Bella."
+            ],
+            [
+              "What",
+              "事物、名字、電話號碼、職業",
+              "What is your phone number?",
+              "It is 0912-345-678."
+            ],
+            [
+              "How",
+              "近況、心情、健康狀況",
+              "How is your grandpa today?",
+              "He is fine, thank you."
+            ],
+            [
+              "How old",
+              "年齡",
+              "How old is your dog?",
+              "It is three (years old)."
+            ],
+            [
+              "Where",
+              "所在位置、來自哪裡",
+              "Where is Mom?",
+              "She is in the kitchen."
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到 `What's your name?` 回答 `Yes, my name is Tom.`。",
+          "correction": "錯！只有 `Am/Is/Are` 開頭的問句才用 `Yes/No` 回答；Wh- 問句（`What / Who / How / Where`）必須直接給出答案：`My name is Tom.`。"
+        },
+        {
+          "myth": "寫 `I'm 13 year old.` 或 `I'm 13 years.`。",
+          "correction": "錯！超過一歲時 `year` 要加 `s`（`years old`）；若要省略，必須將 `years old` **兩個字一起省略**（`I'm 13.` 或 `I'm 13 years old.`）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：依畫線部分造原問句",
+          "problem_md": "請針對畫線部分造出正確的疑問句：\n1. My English teacher is **in the library**.\n2. Kevin is **twelve years old**.",
+          "hint_md": "先判斷畫線部分是「地點」還是「年齡」，選出對應的疑問詞，再將 Be 動詞移到主詞前面。",
+          "solution_md": "1. 畫線部分為地點，用 `Where` 提問：**Where is your English teacher?**（問句時 `My` 要改為 `your`）\n2. 畫線部分為年齡，用 `How old` 提問：**How old is Kevin?**"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "A: Is that cute girl your cousin?\nB: Yes, ____. ____ name is Cindy.",
+      "options": [
+        "(A) she's ; Her",
+        "(B) it is ; Its",
+        "(C) she is ; She's",
+        "(D) she is ; Her"
+      ],
+      "answer": "(D)",
+      "explanation_md": "第一格為肯定簡答，Be 動詞不可縮寫，因此只能填 `she is`；第二格後方有名詞 `name`，需填入女性所有格 `Her`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "A: ____ are your sisters?\nB: They are 10 and 15.",
+      "options": [
+        "(A) How old",
+        "(B) What",
+        "(C) Where",
+        "(D) Who"
+      ],
+      "answer": "(A)",
+      "explanation_md": "答句回答年齡「10 歲和 15 歲」，因此問句必須使用詢問年齡的疑問詞組 `How old`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "下列哪一個英文句子完全正確？",
+      "options": [
+        "(A) My brother and I am in the same school.",
+        "(B) Who's the boy over there? Is he your brother?",
+        "(C) Look at the cat. It's tail is very long.",
+        "(D) How are you? I'm thirteen years old."
+      ],
+      "answer": "(B)",
+      "explanation_md": "(A) `My brother and I` 為複數主詞（我們），Be 動詞應用 `are`；(C) `tail` 前應使用所有格 `Its`，而非 `It's`（It is）；(D) `How are you?` 是問候近況（你好嗎），並非問年齡 `How old are you?`；(B) 文法與語意完全正確。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "short_answer",
+      "level": "intermediate",
+      "question_md": "依提示改寫句子：`Jack and Leo are good friends.`（改為 Yes/No 疑問句並做**否定簡答**）",
+      "answer": "Are Jack and Leo good friends? No, they aren't.",
+      "explanation_md": "將 Be 動詞 `are` 移至句首變疑問句；答句時，`Jack and Leo` 須改以第三人稱複數代名詞 `they` 代替，否定簡答為 `No, they aren't.`（或 `No, they are not.`）。",
+      "answer_type": "short_answer"
+    }
+  ],
+  "extensions": []
+}

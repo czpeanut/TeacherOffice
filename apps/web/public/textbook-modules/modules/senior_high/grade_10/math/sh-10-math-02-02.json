@@ -1,0 +1,199 @@
+{
+  "id": "sh-10-math-02-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第一冊 Ch2–3：直線與圓、多項式函數",
+    "section_code": "2-2",
+    "section_title": "圓的方程式與圓切線",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "圓方程式",
+      "標準式與一般式",
+      "圓與直線關係",
+      "弦長",
+      "圓切線",
+      "108課綱"
+    ],
+    "estimated_minutes": 55
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：圓的標準式、一般式與點圓位置關係",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **圓的標準式**：圓心 $(h, k)$、半徑 $r > 0$ 的圓方程式為\n   $$(x - h)^2 + (y - k)^2 = r^2$$\n2. **圓的直徑式**：以相異兩點 $A(x_1, y_1)$、$B(x_2, y_2)$ 為直徑兩端點的圓方程式為\n   $$(x - x_1)(x - x_2) + (y - y_1)(y - y_2) = 0$$\n3. **圓的一般式**：$x^2 + y^2 + dx + ey + f = 0$ 經配方可得\n   $$\\left(x + \\frac{d}{2}\\right)^2 + \\left(y + \\frac{e}{2}\\right)^2 = \\frac{d^2 + e^2 - 4f}{4}$$\n   令判別值 $\\Delta = d^2 + e^2 - 4f$：當 $\\Delta > 0$ 時代表一圓，圓心 $\\left(-\\frac{d}{2}, -\\frac{e}{2}\\right)$、半徑 $r = \\frac{1}{2}\\sqrt{\\Delta}$。"
+      },
+      "markdown_content": "圓的幾何定義是「平面上與定點（圓心）等距離（半徑）的所有點所成的圖形」。由兩點距離公式即可直接推出標準式；若已知圓上直徑兩端點 $A, B$，對圓上任意點 $P(x, y)$ 而言，$\\angle APB = 90^\\circ$（半圓上圓周角為直角），利用斜率垂直或向量內積為 $0$ 即可寫出**直徑式**。\n\n### 1. 點與圓的位置關係\n設圓 $C: (x - h)^2 + (y - k)^2 = r^2$，將點 $P(x_0, y_0)$ 代入左側得距離平方 $\\overline{PC}^2 = (x_0 - h)^2 + (y_0 - k)^2$：\n- $\\overline{PC}^2 < r^2 \\iff P$ 在**圓內**。\n- $\\overline{PC}^2 = r^2 \\iff P$ 在**圓上**。\n- $\\overline{PC}^2 > r^2 \\iff P$ 在**圓外**。\n\n### 2. 不共線三點求圓\n給定不共線三點求外接圓時，可透過**任意兩邊的中垂線交點**求圓心，再求半徑；也可設圓的一般式 $x^2 + y^2 + dx + ey + f = 0$ 代入三點解三元一次聯立方程式。",
+      "tables": [
+        {
+          "caption": "圓的一般式 x² + y² + dx + ey + f = 0 圖形判別與點圓位置對照表",
+          "headers": [
+            "判別條件",
+            "圖形意義 / 點與圓位置",
+            "補充說明"
+          ],
+          "rows": [
+            [
+              "$d^2 + e^2 - 4f > 0$",
+              "代表一個圓",
+              "圓心 $\\left(-\\frac{d}{2}, -\\frac{e}{2}\\right)$，半徑 $r = \\frac{\\sqrt{d^2+e^2-4f}}{2}$"
+            ],
+            [
+              "$d^2 + e^2 - 4f = 0$",
+              "代表一點（點圓）",
+              "僅唯一點 $\\left(-\\frac{d}{2}, -\\frac{e}{2}\\right)$ 滿足方程式"
+            ],
+            [
+              "$d^2 + e^2 - 4f < 0$",
+              "無圖形（空集合）",
+              "實數範圍內無任何點 $(x, y)$ 滿足方程式"
+            ],
+            [
+              "點 $P(x_0, y_0)$ 代入一般式左邊",
+              "$< 0$ 圓內、$= 0$ 圓上、$> 0$ 圓外",
+              "須先確保 $x^2, y^2$ 係數皆為 $+1$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-circle-standard-diameter",
+          "kind": "svg",
+          "caption": "圖 2-2-1：圓的標準式（圓心 C、半徑 r）與直徑式（∠APB = 90°）幾何圖解",
+          "alt_text": "圓心為 C(h,k)，直徑 AB 兩端點連向圓周上一點 P 形成直角三角形",
+          "code": "<svg viewBox=\"0 0 380 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Circle centered at C(190,115), radius R=82 -->\n  <circle cx=\"190\" cy=\"115\" r=\"82\" fill=\"#f0f9ff\" stroke=\"#0369a1\" stroke-width=\"2.2\"/>\n  <!-- Diameter A(108,115) to B(272,115) -->\n  <line x1=\"108\" y1=\"115\" x2=\"272\" y2=\"115\" stroke=\"#475569\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <!-- Point P on circle: angle 125 deg -> cos=-0.5736, sin=-0.8192 -> P(143, 48) -->\n  <!-- Check exact circle point: dx=-48, dy=-sqrt(82^2-48^2)=-66.5 -> P(142, 48.5) -->\n  <line x1=\"108\" y1=\"115\" x2=\"142\" y2=\"48.5\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <line x1=\"272\" y1=\"115\" x2=\"142\" y2=\"48.5\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <!-- Radius CP -->\n  <line x1=\"190\" y1=\"115\" x2=\"248\" y2=\"57\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n  <!-- Right angle mark at P(142,48.5): PA dir (34,-66.5) unit=(-0.455,0.89), PB dir=(130,66.5) unit=(0.89,0.455) -->\n  <polyline points=\"137.4,57.4 146.3,62.0 150.9,53.1\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n  <!-- Points -->\n  <circle cx=\"190\" cy=\"115\" r=\"3.8\" fill=\"#0369a1\"/>\n  <circle cx=\"108\" cy=\"115\" r=\"3.5\" fill=\"#334155\"/>\n  <circle cx=\"272\" cy=\"115\" r=\"3.5\" fill=\"#334155\"/>\n  <circle cx=\"142\" cy=\"48.5\" r=\"3.8\" fill=\"#dc2626\"/>\n  <!-- Labels -->\n  <text x=\"190\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">C(h, k)</text>\n  <text x=\"92\" y=\"119\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#334155\">A(x₁, y₁)</text>\n  <text x=\"280\" y=\"119\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#334155\">B(x₂, y₂)</text>\n  <text x=\"136\" y=\"36\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">P(x, y)</text>\n  <text x=\"226\" y=\"92\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f766e\">r</text>\n  <text x=\"190\" y=\"218\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#1e293b\">∠APB = 90° ⟹ (x-x₁)(x-x₂) + (y-y₁)(y-y₂) = 0</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「看到方程式 $x^2 + y^2 + dx + ey + f = 0$，就以為它一定代表一個圓。」",
+          "correction": "必須檢查配方後的常數項！只有當 $d^2 + e^2 - 4f > 0$ 時才是圓；若等於 $0$ 則只是一個點，小於 $0$ 則無實數解（沒有圖形）。"
+        },
+        {
+          "myth": "「遇到 $2x^2 + 2y^2 - 4x + 8y - 10 = 0$，直接套用圓心 $(-\\frac{d}{2}, -\\frac{e}{2})$ 得到圓心 $(2, -4)$。」",
+          "correction": "套用一般式公式前，務必先把 $x^2$ 與 $y^2$ 的係數化為 $1$！原式同除以 $2$ 得 $x^2 + y^2 - 2x + 4y - 5 = 0$，真正的圓心是 $(1, -2)$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：圓的一般式配方與參數條件",
+          "problem_md": "設方程式 $x^2 + y^2 - 4x + 6y + k = 0$ 的圖形為一圓。\n(1) 求實數 $k$ 的範圍。\n(2) 若此圓的半徑為 $4$，求 $k$ 值與圓心坐標。",
+          "hint_md": "將 $x$ 項與 $y$ 項分別配成完全平方，讓右側常數代表 $r^2$。",
+          "solution_md": "1. **配方整理**：\n   $$(x^2 - 4x + 4) + (y^2 + 6y + 9) = -k + 4 + 9$$\n   $$(x - 2)^2 + (y + 3)^2 = 13 - k$$\n2. **求 $k$ 的範圍**：\n   圖形為一圓時，半徑平方必須大於 $0$，即 $13 - k > 0 \\implies k < 13$。\n3. **半徑為 $4$ 時**：\n   令 $r^2 = 13 - k = 4^2 = 16$，解得 $k = -3$，此時圓心坐標為 $(2, -3)$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：圓與直線的關係及圓切線方程式",
+      "highlight_box": {
+        "label": "核心定理與步驟",
+        "content_md": "1. **幾何判別法**（設圓心 $C$ 到直線 $L$ 的距離為 $d$，圓半徑為 $r$）：\n   - **$d < r$**：交於相異兩點（割線），弦長 $\\overline{AB} = 2\\sqrt{r^2 - d^2}$。\n   - **$d = r$**：恰交於一點（**切線**），且切點半徑垂直切線。\n   - **$d > r$**：不相交（外離）。\n2. **求圓切線的兩大策略**：\n   - **過圓上一點 $P(x_0, y_0)$**：切線僅 $1$ 條，以 $\\overrightarrow{CP}$ 為法向量，即 $(x_0 - h)(x - h) + (y_0 - k)(y - k) = r^2$。\n   - **過圓外一點 $P(x_0, y_0)$ 或已知斜率 $m$**：必先設直線方程式，再利用「**圓心到直線距離 $d = r$**」求解；若求過圓外一點的 $m$ 只解出 $1$ 個值，另一條切線必為**鉛直線 $x = x_0$**。"
+      },
+      "markdown_content": "判斷圓與直線的關係時，108 課綱首推**幾何判別法**：直接計算圓心 $C(h, k)$ 到直線 $L$ 的距離 $d(C, L)$，與半徑 $r$ 比較大小，計算量遠低於聯立求二次方程式的判別式。\n\n### 1. 切線段長公式\n從圓外一點 $P(x_0, y_0)$ 向圓 $C$ 作兩條切線，切點為 $T_1, T_2$，在直角 $\\triangle CT_1P$ 中（$\\angle CT_1P = 90^\\circ$），由畢氏定理得**切線段長**：\n$$\\overline{PT_1} = \\overline{PT_2} = \\sqrt{\\overline{PC}^2 - r^2}$$\n若以一般式 $f(x, y) = x^2 + y^2 + dx + ey + f = 0$ 表示，則切線段長亦可直接寫為 $\\sqrt{f(x_0, y_0)}$。\n\n### 2. 圓上一點與圓上動點的最值\n設圓心 $C$ 到圓外直線 $L$ 的距離為 $d$（$d > r$），則圓上動點 $Q$ 到直線 $L$ 的最近距離為 $d - r$，最遠距離為 $d + r$。",
+      "tables": [
+        {
+          "caption": "圓切線三大題型與標準解題策略",
+          "headers": [
+            "切線已知條件",
+            "切線條數",
+            "標準解法"
+          ],
+          "rows": [
+            [
+              "已知切點 $P(x_0, y_0)$ 在圓上",
+              "恰 $1$ 條",
+              "利用切線 $\\perp \\overline{CP}$，直接寫出 $(x_0-h)(x-h)+(y_0-k)(y-k)=r^2$"
+            ],
+            [
+              "已知切線斜率 $m$",
+              "恰 $2$ 條（互相平行）",
+              "設直線為 $mx - y + k = 0$，利用 $d(C, L) = r$ 解出兩個 $k$ 值"
+            ],
+            [
+              "已知過圓外一點 $P(x_0, y_0)$",
+              "恰 $2$ 條",
+              "設點斜式 $y - y_0 = m(x - x_0)$，利用 $d(C, L) = r$ 解 $m$；若少一解則補上 $x = x_0$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-circle-line-tangent",
+          "kind": "svg",
+          "caption": "圖 2-2-2：圓的弦長公式（d < r）與過圓外一點 P 之雙切線幾何性質（d = r）",
+          "alt_text": "圓心 C 到割線 AB 距離為 d 與半徑 r 構成直角三角形，另展示圓外一點 P 向圓作切線 CT 垂直 PT",
+          "code": "<svg viewBox=\"0 0 420 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Circle center C(130,115), r=75 -->\n  <circle cx=\"130\" cy=\"115\" r=\"75\" fill=\"#f8fafc\" stroke=\"#0369a1\" stroke-width=\"2.2\"/>\n  <!-- Chord AB horizontal at y=70: dx = sqrt(75^2-45^2)=60 -> A(70,70), B(190,70), M(130,70) -->\n  <line x1=\"45\" y1=\"70\" x2=\"215\" y2=\"70\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n  <line x1=\"130\" y1=\"115\" x2=\"130\" y2=\"70\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"130\" y1=\"115\" x2=\"70\" y2=\"70\" stroke=\"#0369a1\" stroke-width=\"1.8\"/>\n  <polyline points=\"130,80 140,80 140,70\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.5\"/>\n  <!-- External point P(345,115). Distance PC=215, r=75. sin(theta)=75/215=0.3488, cos=0.9372 -->\n  <!-- Tangent point T1: x = 130 + 75*0.3488 = 156.2, y = 115 - 75*0.9372 = 44.7 -> check: 26.2^2 + 70.3^2 = 686+4942=5628 ≈ 75^2 -->\n  <!-- Exact: 130 + 75*(75/215)=156.16, 115 - 75*(sqrt(215^2-75^2)/215)=115 - 70.29=44.71 -->\n  <line x1=\"345\" y1=\"115\" x2=\"130\" y2=\"115\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"345\" y1=\"115\" x2=\"156.2\" y2=\"44.7\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <line x1=\"345\" y1=\"115\" x2=\"156.2\" y2=\"185.3\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <line x1=\"130\" y1=\"115\" x2=\"156.2\" y2=\"44.7\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <!-- Right angle at T1 -->\n  <polyline points=\"152.7,54.1 162.1,57.6 165.6,48.2\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <!-- Points -->\n  <circle cx=\"130\" cy=\"115\" r=\"3.5\" fill=\"#0369a1\"/>\n  <circle cx=\"70\" cy=\"70\" r=\"3.5\" fill=\"#0f766e\"/>\n  <circle cx=\"190\" cy=\"70\" r=\"3.5\" fill=\"#0f766e\"/>\n  <circle cx=\"156.2\" cy=\"44.7\" r=\"3.8\" fill=\"#dc2626\"/>\n  <circle cx=\"156.2\" cy=\"185.3\" r=\"3.8\" fill=\"#dc2626\"/>\n  <circle cx=\"345\" cy=\"115\" r=\"4\" fill=\"#dc2626\"/>\n  <!-- Labels -->\n  <text x=\"122\" y=\"130\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">C</text>\n  <text x=\"60\" y=\"63\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">A</text>\n  <text x=\"192\" y=\"63\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">B</text>\n  <text x=\"134\" y=\"97\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">d</text>\n  <text x=\"94\" y=\"100\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">r</text>\n  <text x=\"156\" y=\"33\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#dc2626\">T₁</text>\n  <text x=\"156\" y=\"203\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#dc2626\">T₂</text>\n  <text x=\"354\" y=\"119\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">P (圓外)</text>\n  <text x=\"255\" y=\"72\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">切線長 √(PC²-r²)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「過圓外一點 $P(x_0, y_0)$ 設點斜式求切線，解一元二次方程式後若只有一個 $m$ 值，就代表這題只有一條切線。」",
+          "correction": "過圓外一點**必有兩條切線**！點斜式無法表示鉛直線，當 $m^2$ 項恰好相消、只解出一個 $m$ 時，代表另一條切線正是**斜率不存在的鉛直線 $x = x_0$**，切記檢查！"
+        },
+        {
+          "myth": "「過圓外一點 $(x_0, y_0)$ 也能直接套用 $(x_0-h)(x-h)+(y_0-k)(y-k)=r^2$ 求切線。」",
+          "correction": "此公式只適用於點在**圓上**（即切點）的情況！若點在圓外，代入該式得到的直線其實是「兩切點連線（極線）」，而非切線。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：弦長計算與過圓外一點求切線（含鉛直線）",
+          "problem_md": "已知圓 $C: (x - 1)^2 + (y + 2)^2 = 25$。\n(1) 求直線 $L: 3x + 4y - 10 = 0$ 與圓 $C$ 所截出的弦長。\n(2) 求過點 $P(6, 3)$ 且與圓 $C$ 相切的切線方程式。",
+          "hint_md": "第 (1) 題先算圓心到 $L$ 距離 $d$，再代 $2\\sqrt{r^2 - d^2}$；第 (2) 題設點斜式解 $m$ 後，若只剩一個解務必檢查鉛直線 $x = 6$。",
+          "solution_md": "1. **求弦長**：\n   圓 $C$ 圓心為 $(1, -2)$，半徑 $r = 5$。圓心到直線 $L$ 的距離為\n   $$d = \\frac{|3(1) + 4(-2) - 10|}{\\sqrt{3^2 + 4^2}} = \\frac{|-15|}{5} = 3 < 5$$\n   故弦長為 $2\\sqrt{r^2 - d^2} = 2\\sqrt{5^2 - 3^2} = 2 \\times 4 = 8$。\n2. **求過 $P(6, 3)$ 的切線**：\n   - 檢驗位置：$(6 - 1)^2 + (3 + 2)^2 = 50 > 25$，點 $P$ 在圓外，故必有**兩條**切線。\n   - 設切線斜率為 $m$，點斜式為 $y - 3 = m(x - 6) \\implies mx - y + (3 - 6m) = 0$。\n   - 由 $d(C, L) = r$ 得\n     $$\\frac{|m(1) - (-2) + 3 - 6m|}{\\sqrt{m^2 + 1}} = 5 \\implies \\frac{|5 - 5m|}{\\sqrt{m^2 + 1}} = 5 \\implies |1 - m| = \\sqrt{m^2 + 1}$$\n   - 兩邊平方得 $1 - 2m + m^2 = m^2 + 1 \\implies -2m = 0 \\implies m = 0$（得切線 $y = 3$）。\n   - 因為 $m^2$ 相消僅得一解，檢查鉛直線 $x = 6$：其到圓心 $(1, -2)$ 距離為 $|6 - 1| = 5 = r$，確實相切！\n   - 故兩條切線為 $y = 3$ 與 $x = 6$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "在坐標平面上，已知兩點 $A(-1, 4)$、$B(5, -4)$，則以線段 $\\overline{AB}$ 為直徑的圓方程式為何？",
+      "options": [
+        "(A) $(x - 3)^2 + (y + 4)^2 = 25$",
+        "(B) $(x - 2)^2 + y^2 = 5$",
+        "(C) $(x + 2)^2 + y^2 = 25$",
+        "(D) $(x - 2)^2 + y^2 = 25$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "圓心為 $\\overline{AB}$ 中點 $\\left(\\frac{-1+5}{2}, \\frac{4+(-4)}{2}\\right) = (2, 0)$；半徑 $r = \\sqrt{(5 - 2)^2 + (-4 - 0)^2} = \\sqrt{9 + 16} = 5$。故圓方程式為 $(x - 2)^2 + y^2 = 25$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "已知圓 $C: x^2 + y^2 - 6x + 4y + 4 = 0$，從圓外一點 $P(7, 1)$ 向圓 $C$ 作切線，求此切線段長。",
+      "answer": "4",
+      "explanation_md": "先將圓配方為 $(x - 3)^2 + (y + 2)^2 = 9$，得圓心 $C(3, -2)$、半徑 $r = 3$。計算 $\\overline{PC}^2 = (7 - 3)^2 + (1 - (-2))^2 = 16 + 9 = 25$，故切線段長為 $\\sqrt{\\overline{PC}^2 - r^2} = \\sqrt{25 - 9} = 4$（亦可直接將 $(7, 1)$ 代入圓一般式左側開根號得 $\\sqrt{49 + 1 - 42 + 4 + 4} = \\sqrt{16} = 4$）。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "已知圓 $C: x^2 + y^2 - 2x - 4y - 4 = 0$，求斜率為 $\\frac{3}{4}$ 且與圓 $C$ 相切的直線方程式。",
+      "answer": "3x - 4y + 20 = 0 或 3x - 4y - 10 = 0",
+      "explanation_md": "1. 將圓配方：$(x - 1)^2 + (y - 2)^2 = 9$，圓心 $C(1, 2)$，半徑 $r = 3$。\n2. 設斜率為 $\\frac{3}{4}$ 的切線為 $3x - 4y + k = 0$。\n3. 由圓心到直線距離等於半徑：\n   $$\\frac{|3(1) - 4(2) + k|}{\\sqrt{3^2 + (-4)^2}} = 3 \\implies \\frac{|k - 5|}{5} = 3 \\implies |k - 5| = 15$$\n4. 解得 $k = 20$ 或 $k = -10$，故切線方程式為 $3x - 4y + 20 = 0$ 與 $3x - 4y - 10 = 0$。",
+      "answer_type": "calculation",
+      "answer_display": "$3x - 4y + 20 = 0$ 或 $3x - 4y - 10 = 0$"
+    }
+  ],
+  "extensions": []
+}

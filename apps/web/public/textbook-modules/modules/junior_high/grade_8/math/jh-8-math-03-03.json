@@ -1,0 +1,227 @@
+{
+  "id": "jh-8-math-03-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "3",
+    "unit_title": "第四冊 Ch1–2：數列級數與線型函數",
+    "section_code": "2-1",
+    "section_title": "線型函數與其圖形",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "函數",
+      "一次函數",
+      "常數函數",
+      "線型函數",
+      "108課綱"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "jh-7-math-05-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：函數的意義與線型函數分類",
+      "highlight_box": {
+        "label": "核心定義",
+        "content_md": "1. **函數定義**：對於每一個輸入值 $x$，都**恰有一個**輸出值 $y$ 與之對應（可「多對一」或「一對一」，**不可「一對多」或「一對無」**），記作 $y = f(x)$。\n2. **線型函數**：形如 $f(x) = ax + b$ 的函數（圖形為坐標平面上的一條直線）：\n   - **一次函數**：$a \\neq 0$（斜直線）\n   - **常數函數**：$a = 0$，即 $f(x) = b$（平行 $x$ 軸的水平線）"
+      },
+      "markdown_content": "判斷一個關係或圖形是否為 $y$ 是 $x$ 的函數，最直覺的方法是**「鉛垂線檢驗法」**：在圖形上任畫一條鉛垂線，若每條鉛垂線與圖形**最多只有一個交點**，則 $y$ 是 $x$ 的函數。\n\n- **正比函數**：$f(x) = ax$（$a \\neq 0, b = 0$），圖形必通過原點 $(0, 0)$。\n- **鉛垂線 $x = c$**：一個 $x$ 對應無限多個 $y$，**不是**函數！",
+      "tables": [
+        {
+          "caption": "線型函數圖形與係數關係總整理",
+          "headers": [
+            "函數類型",
+            "代數形式",
+            "圖形特徵",
+            "斜率／升降趨勢"
+          ],
+          "rows": [
+            [
+              "一次函數（$a > 0$）",
+              "$f(x) = ax + b$",
+              "斜直線",
+              "由左往右**上升**（$x$ 愈大 $y$ 愈大）"
+            ],
+            [
+              "一次函數（$a < 0$）",
+              "$f(x) = ax + b$",
+              "斜直線",
+              "由左往右**下降**（$x$ 愈大 $y$ 愈小）"
+            ],
+            [
+              "常數函數（$a = 0$）",
+              "$f(x) = b$",
+              "水平線",
+              "平行 $x$ 軸，函數值恆為 $b$"
+            ],
+            [
+              "鉛垂線（非函數）",
+              "$x = c$",
+              "鉛垂線",
+              "一個 $x$ 對應無限多個 $y$，**不是函數**"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-linear-functions",
+          "kind": "svg",
+          "caption": "圖 2-1-1：一次函數 f(x) = 2x - 2（斜直線）與常數函數 g(x) = 3（水平線）",
+          "alt_text": "坐標平面繪有斜直線 f(x)=2x-2 與水平線 g(x)=3 交於 (2.5, 3)",
+          "code": "<svg viewBox=\"0 0 380 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs><marker id=\"arr83\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/></marker></defs>\n  <line x1=\"40\" y1=\"140\" x2=\"340\" y2=\"140\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr83)\"/>\n  <line x1=\"150\" y1=\"215\" x2=\"150\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr83)\"/>\n  <text x=\"346\" y=\"144\" font-size=\"12\" font-weight=\"bold\">x</text>\n  <text x=\"156\" y=\"24\" font-size=\"12\" font-weight=\"bold\">y</text>\n  <text x=\"136\" y=\"156\" font-size=\"11\" fill=\"#475569\">O</text>\n  <!-- g(x) = 3 at y = 140 - 3*24 = 68 -->\n  <line x1=\"55\" y1=\"68\" x2=\"320\" y2=\"68\" stroke=\"#059669\" stroke-width=\"2.4\"/>\n  <text x=\"60\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">常數函數 g(x) = 3</text>\n  <!-- f(x) = 2x - 2: (0,-2)->(150,188), (1,0)->(180,140), (3,4)->(240,44) -->\n  <line x1=\"135\" y1=\"212\" x2=\"255\" y2=\"20\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <circle cx=\"180\" cy=\"140\" r=\"4\" fill=\"#2563eb\"/><text x=\"186\" y=\"154\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">(1, 0)</text>\n  <circle cx=\"150\" cy=\"188\" r=\"4\" fill=\"#2563eb\"/><text x=\"158\" y=\"192\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">(0, -2)</text>\n  <text x=\"258\" y=\"34\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">f(x) = 2x - 2</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到 $y = 5$ 是水平線，以為它不是線型函數。",
+          "correction": "錯！線型函數包含「一次函數」與「常數函數」，$f(x) = 5$ 屬於常數函數，圖形為直線，也是線型函數。"
+        },
+        {
+          "myth": "兩條線型函數平行，代表它們的常數項 $b$ 相同。",
+          "correction": "錯！兩直線平行代表傾斜程度相同，即 **$x$ 的係數 $a$ 相同**（且 $b$ 不同）；$b$ 相同代表兩直線交於 $y$ 軸同一點 $(0, b)$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：由兩點求線型函數解析式",
+          "problem_md": "已知線型函數 $f(x) = ax + b$ 的圖形通過 $(1, 5)$ 與 $(-2, -4)$ 兩點，求 $f(x)$ 與 $f(3)$。",
+          "solution_md": "1. 代入兩點得聯立方程式：$a + b = 5$ 與 $-2a + b = -4$。\n2. 兩式相減得 $3a = 9 \\implies a = 3$，代回得 $b = 2$。\n3. 故 $f(x) = 3x + 2$，$f(3) = 3(3) + 2 = 11$。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：彈簧伸長量線型函數模型",
+          "problem_md": "一彈簧原長 $10\\ \\text{cm}$，在彈性限度內掛 $4\\ \\text{kg}$ 重物時全長為 $18\\ \\text{cm}$。寫出全長 $y$ 與掛重 $x$ 的線型函數關係，並求掛 $7\\ \\text{kg}$ 時的全長。",
+          "solution_md": "每 $1\\ \\text{kg}$ 伸長 $\\dfrac{18 - 10}{4} = 2\\ \\text{cm}$，故 $y = 2x + 10$；當 $x = 7$ 時，$y = 2(7) + 10 = 24\\ \\text{cm}$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：線型函數圖形與象限、面積應用",
+      "highlight_box": {
+        "label": "圖形判別關鍵",
+        "content_md": "對於一次函數 $y = ax + b$（$a \\neq 0$）：\n- **$a$ 決定傾斜方向**：$a > 0$ 右上斜；$a < 0$ 右下斜。\n- **$b$ 決定與 $y$ 軸交點 $(0, b)$**：$b > 0$ 交於 $y$ 軸正向；$b < 0$ 交於 $y$ 軸負向；$b = 0$ 過原點。"
+      },
+      "markdown_content": "在生活應用題（如計程車車資、手機費率、彈簧伸長量、水庫水位變化）中，若兩變量呈線性關係，可設為 $f(x) = ax + b$，其中 **$a$ 代表單位變化率（每增加 1 單位 $x$，$y$ 增加多少）**，**$b$ 代表起始值（$x = 0$ 時的基礎值）**。",
+      "tables": [
+        {
+          "caption": "一次函數 y = ax + b 圖形通過象限速查表",
+          "headers": [
+            "係數正負條件",
+            "與兩軸交點位置",
+            "通過象限",
+            "不通過象限"
+          ],
+          "rows": [
+            [
+              "$a > 0,\\ b > 0$",
+              "$(0, +),\\ (-, 0)$",
+              "一、二、三象限",
+              "第四象限"
+            ],
+            [
+              "$a > 0,\\ b < 0$",
+              "$(0, -),\\ (+, 0)$",
+              "一、三、四象限",
+              "第二象限"
+            ],
+            [
+              "$a < 0,\\ b > 0$",
+              "$(0, +),\\ (+, 0)$",
+              "一、二、四象限",
+              "第三象限"
+            ],
+            [
+              "$a < 0,\\ b < 0$",
+              "$(0, -),\\ (-, 0)$",
+              "二、三、四象限",
+              "第一象限"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到線型函數在應用題中算出來是 $f(x) = 15x + 70$，以為圖形是一條無限延伸的直線。",
+          "correction": "在應用題中，自變數 $x$ 通常有實際範圍限制（例如 $x \\ge 0$），因此圖形應為**射線或線段**，不可任意畫到負半軸。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：線型函數與兩軸圍成三角形面積",
+          "problem_md": "求一次函數 $f(x) = -2x + 6$ 的圖形與 $x$ 軸、$y$ 軸所圍成的三角形面積。",
+          "solution_md": "1. 令 $x = 0 \\implies y = 6$，交 $y$ 軸於 $(0, 6)$。\n2. 令 $y = 0 \\implies -2x + 6 = 0 \\implies x = 3$，交 $x$ 軸於 $(3, 0)$。\n3. 所圍三角形面積 $= \\dfrac{1}{2} \\times 3 \\times 6 = 9$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "answer_type": "single_choice",
+      "level": "basic",
+      "question_md": "已知函數 $f(x) = -2x + 7$，則 $f(3) - f(1)$ 之值為何？",
+      "options": [
+        "(A) $-4$",
+        "(B) $4$",
+        "(C) $6$",
+        "(D) $-6$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "$f(3) = -6 + 7 = 1$，$f(1) = -2 + 7 = 5$，故 $f(3) - f(1) = 1 - 5 = -4$，選 (A)。"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "answer_type": "single_choice",
+      "level": "intermediate",
+      "question_md": "若常數函數 $g(x) = k$ 滿足 $g(2025) + g(-100) = 16$，則 $g(0)$ 之值為何？",
+      "options": [
+        "(A) $0$",
+        "(B) $8$",
+        "(C) $16$",
+        "(D) $4$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "常數函數對任何 $x$ 輸出值皆為 $k$，故 $k + k = 16 \\implies k = 8$，因此 $g(0) = 8$，選 (B)。"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "fill_in",
+      "answer_type": "fill_in",
+      "level": "intermediate",
+      "question_md": "已知線型函數 $f(x) = ax + b$ 的圖形平行於 $y = 4x - 1$，且通過點 $(2, 11)$，求 $b$ 之值。",
+      "answer": "3",
+      "explanation_md": "圖形平行於 $y = 4x - 1$ 表示 $a = 4$；代入 $(2, 11)$ 得 $4(2) + b = 11 \\implies b = 3$。"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "answer_type": "single_choice",
+      "level": "intermediate",
+      "question_md": "若一次函數 $f(x) = ax + b$ 的圖形不通過第二象限，則下列何者正確？",
+      "options": [
+        "(A) $a > 0,\\ b > 0$",
+        "(B) $a > 0,\\ b < 0$",
+        "(C) $a < 0,\\ b > 0$",
+        "(D) $a < 0,\\ b < 0$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "不通過第二象限代表圖形通過一、三、四象限，即斜率 $a > 0$ 且 $y$ 截距 $b < 0$，選 (B)。"
+    }
+  ],
+  "extensions": []
+}

@@ -1,0 +1,157 @@
+{
+  "id": "sh-10-math-04-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "4",
+    "unit_title": "第二冊 Ch4：三角比",
+    "section_code": "4-1",
+    "section_title": "銳角三角比（直角三角形邊角關係）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": ["銳角三角比", "正弦", "餘弦", "正切", "特別角", "平方關係", "108課綱"],
+    "estimated_minutes": 45
+  },
+  "prerequisites": ["jh-9-math-01-02"],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：銳角三角比的定義與特別角數值",
+      "highlight_box": {
+        "label": "核心定義",
+        "content_md": "在直角 $\\triangle ABC$ 中，$\\angle C = 90{}^\\circ$，設銳角 $\\angle A = \\theta$（$0{}^\\circ < \\theta < 90{}^\\circ$），其對邊為 $a$、鄰邊為 $b$、斜邊為 $c$，定義三種基本三角比：\n$$\\sin\\theta = \\dfrac{\\text{對邊}}{\\text{斜邊}} = \\dfrac{a}{c},\\quad \\cos\\theta = \\dfrac{\\text{鄰邊}}{\\text{斜邊}} = \\dfrac{b}{c},\\quad \\tan\\theta = \\dfrac{\\text{對邊}}{\\text{鄰邊}} = \\dfrac{a}{b}$$"
+      },
+      "markdown_content": "依相似三角形性質，只要銳角 $\\theta$ 固定，直角三角形的三邊比值就固定不變，與三角形大小無關。\n\n### 高一必背三組特別角與常用直角邊比\n- **$30{}^\\circ - 60{}^\\circ - 90{}^\\circ$**：邊長比為 **$1 : \\sqrt{3} : 2$**\n- **$45{}^\\circ - 45{}^\\circ - 90{}^\\circ$**：邊長比為 **$1 : 1 : \\sqrt{2}$**\n- **$15{}^\\circ - 75{}^\\circ - 90{}^\\circ$**：邊長比為 **$\\sqrt{6}-\\sqrt{2} : \\sqrt{6}+\\sqrt{2} : 4$**（常用於測量題）",
+      "tables": [
+        {
+          "caption": "銳角特別角（30°、45°、60°）三角比速查表",
+          "headers": ["角度 $\\theta$", "$30{}^\\circ$", "$45{}^\\circ$", "$60{}^\\circ$"],
+          "rows": [
+            ["$\\sin\\theta$", "$\\dfrac{1}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{3}}{2}$"],
+            ["$\\cos\\theta$", "$\\dfrac{\\sqrt{3}}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{1}{2}$"],
+            ["$\\tan\\theta$", "$\\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$", "$1$", "$\\sqrt{3}$"]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-acute-trig-def",
+          "kind": "svg",
+          "caption": "圖 4-1-1：直角三角形對邊 a、鄰邊 b 與斜邊 c 的對應關係",
+          "alt_text": "直角三角形 ABC，直角在 C，角 A 為 θ，標出對邊 a、鄰邊 b、斜邊 c",
+          "code": "<svg viewBox=\"0 0 360 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <polygon points=\"60,165 270,165 270,45\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/>\n  <rect x=\"256\" y=\"151\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n  <path d=\"M 105 165 A 45 45 0 0 0 99 143\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <text x=\"112\" y=\"154\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">θ</text>\n  <text x=\"44\" y=\"174\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">A</text>\n  <text x=\"278\" y=\"174\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">C</text>\n  <text x=\"276\" y=\"42\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">B</text>\n  <text x=\"165\" y=\"184\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#059669\">鄰邊 b</text>\n  <text x=\"286\" y=\"108\" font-size=\"13\" font-weight=\"bold\" fill=\"#d97706\">對邊 a</text>\n  <text x=\"148\" y=\"96\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">斜邊 c</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "不管看哪一個銳角，永遠把「底邊」當作鄰邊、「高」當作對邊。",
+          "correction": "錯！**對邊與鄰邊是相對於所求銳角 $\\theta$ 而言**。若改求頂角 $\\angle B$ 的三角比，原本的對邊 $a$ 會變成 $\\angle B$ 的鄰邊！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：已知一邊與三角比求其餘兩邊",
+          "problem_md": "在直角 $\\triangle ABC$ 中，$\\angle C = 90{}^\\circ$，已知 $\\sin A = \\dfrac{5}{13}$ 且 $\\overline{AB} = 26$，求 $\\overline{BC}$ 與 $\\cos A$、$\\tan A$。",
+          "solution_md": "1. 由 $\\sin A = \\dfrac{\\overline{BC}}{\\overline{AB}} = \\dfrac{5}{13}$，得 $\\overline{BC} = 26 \\times \\dfrac{5}{13} = 10$。\n2. 由畢氏定理：$\\overline{AC} = \\sqrt{26^2 - 10^2} = 24$。\n3. 故 $\\cos A = \\dfrac{24}{26} = \\dfrac{12}{13}$，$\\tan A = \\dfrac{10}{24} = \\dfrac{5}{12}$。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：仰角測量應用問題",
+          "problem_md": "小宇在平地上測得某大樓頂端的仰角為 $30{}^\\circ$，朝大樓前進 $40$ 公尺後，再測得頂端仰角為 $60{}^\\circ$。若忽略測量者身高，求此大樓的高度。",
+          "solution_md": "設大樓高為 $h$，前進後與大樓的水平距離為 $x$：\n1. 在 $60{}^\\circ$ 直角三角形中，$\\tan 60{}^\\circ = \\dfrac{h}{x} = \\sqrt{3} \\implies x = \\dfrac{h}{\\sqrt{3}}$。\n2. 在 $30{}^\\circ$ 直角三角形中，$\\tan 30{}^\\circ = \\dfrac{h}{40 + x} = \\dfrac{1}{\\sqrt{3}} \\implies \\sqrt{3}h = 40 + \\dfrac{h}{\\sqrt{3}}$。\n3. 整理得 $\\dfrac{2h}{\\sqrt{3}} = 40 \\implies h = 20\\sqrt{3}$ 公尺。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：銳角三角比的三大恆等關係與遞增減性",
+      "highlight_box": {
+        "label": "三大恆等關係",
+        "content_md": "1. **平方關係**：$$\\sin^2\\theta + \\cos^2\\theta = 1$$\n2. **商數關係**：$$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$$\n3. **餘角關係**：$$\\sin(90{}^\\circ - \\theta) = \\cos\\theta,\\quad \\cos(90{}^\\circ - \\theta) = \\sin\\theta$$"
+      },
+      "markdown_content": "利用平方關係 $\\sin^2\\theta + \\cos^2\\theta = 1$ 與完全平方公式，常考 $\\sin\\theta + \\cos\\theta$ 與 $\\sin\\theta\\cos\\theta$ 的互換：\n$$(\\sin\\theta \\pm \\cos\\theta)^2 = 1 \\pm 2\\sin\\theta\\cos\\theta$$\n\n### 銳角範圍內的單調性與大小比較（$0{}^\\circ < \\theta < 90{}^\\circ$）\n- $\\sin\\theta$ 與 $\\tan\\theta$ 隨角度 $\\theta$ 增大而**嚴格遞增**；$\\cos\\theta$ 則隨角度增大而**嚴格遞減**。\n- 在 $0{}^\\circ < \\theta < 45{}^\\circ$ 時，$\\cos\\theta > \\sin\\theta$；在 $45{}^\\circ < \\theta < 90{}^\\circ$ 時，$\\sin\\theta > \\cos\\theta$（且 $\\tan\\theta > 1$）。",
+      "tables": [
+        {
+          "caption": "銳角三角比變化趨勢與大小比較表",
+          "headers": ["函數", "$0{}^\\circ < \\theta < 45{}^\\circ$", "$\\theta = 45{}^\\circ$", "$45{}^\\circ < \\theta < 90{}^\\circ$", "單調性"],
+          "rows": [
+            ["$\\sin\\theta$", "$0 < \\sin\\theta < \\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{2}}{2} < \\sin\\theta < 1$", "嚴格遞增"],
+            ["$\\cos\\theta$", "$\\dfrac{\\sqrt{2}}{2} < \\cos\\theta < 1$", "$\\dfrac{\\sqrt{2}}{2}$", "$0 < \\cos\\theta < \\dfrac{\\sqrt{2}}{2}$", "嚴格遞減"],
+            ["$\\tan\\theta$", "$0 < \\tan\\theta < 1$", "$1$", "$\\tan\\theta > 1$", "嚴格遞增"]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-trig-monotone",
+          "kind": "svg",
+          "caption": "圖 4-1-2：0° 至 90° 間 sin θ、cos θ 與 tan θ 大小變化示意圖",
+          "alt_text": "0度到90度區間內 sin 遞增、cos 遞減並於45度交會，tan 遞增且大於 sin",
+          "code": "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <line x1=\"45\" y1=\"165\" x2=\"345\" y2=\"165\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <line x1=\"45\" y1=\"165\" x2=\"45\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <!-- y=1 dashed line at y=75 (height 90) -->\n  <line x1=\"45\" y1=\"75\" x2=\"335\" y2=\"75\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <text x=\"36\" y=\"79\" text-anchor=\"end\" font-size=\"11\" fill=\"#475569\">1</text>\n  <text x=\"36\" y=\"169\" text-anchor=\"end\" font-size=\"11\" fill=\"#475569\">0</text>\n  <!-- 45 deg at x=180, 90 deg at x=315 -->\n  <line x1=\"180\" y1=\"165\" x2=\"180\" y2=\"25\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <text x=\"180\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">45°</text>\n  <text x=\"315\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">90°</text>\n  <!-- sin curve (45,165) -> (180,101.4) -> (315,75) -->\n  <path d=\"M 45,165 Q 160,92 315,75\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <!-- cos curve (45,75) -> (180,101.4) -> (315,165) -->\n  <path d=\"M 45,75 Q 200,92 315,165\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.4\"/>\n  <!-- tan curve (45,165) -> (180,75) -> (245,25) -->\n  <path d=\"M 45,165 Q 130,138 180,75 T 242,24\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n  <text x=\"250\" y=\"34\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">tan θ</text>\n  <text x=\"320\" y=\"72\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">sin θ</text>\n  <text x=\"320\" y=\"158\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">cos θ</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "已知 $\\sin\\theta + \\cos\\theta = \\dfrac{7}{5}$，直接開平方算出 $\\sin\\theta - \\cos\\theta = \\dfrac{1}{5}$。",
+          "correction": "錯！必須先確認 $\\theta$ 的範圍：$0{}^\\circ < \\theta < 45{}^\\circ$ 時 $\\sin\\theta - \\cos\\theta < 0$（取負根 $-\\dfrac{1}{5}$）；$45{}^\\circ < \\theta < 90{}^\\circ$ 時才取正根。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：利用平方關係與完全平方求值",
+          "problem_md": "設 $\\theta$ 為銳角，且 $\\sin\\theta + \\cos\\theta = \\dfrac{7}{5}$，求 $\\sin\\theta \\cos\\theta$ 與 $\\tan\\theta + \\dfrac{1}{\\tan\\theta}$ 之值。",
+          "solution_md": "1. 將等式兩邊平方：$\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\dfrac{49}{25}$。\n2. 代入 $\\sin^2\\theta + \\cos^2\\theta = 1$，得 $1 + 2\\sin\\theta\\cos\\theta = \\dfrac{49}{25} \\implies \\sin\\theta\\cos\\theta = \\dfrac{12}{25}$。\n3. 由商數關係：$\\tan\\theta + \\dfrac{1}{\\tan\\theta} = \\dfrac{\\sin\\theta}{\\cos\\theta} + \\dfrac{\\cos\\theta}{\\sin\\theta} = \\dfrac{\\sin^2\\theta + \\cos^2\\theta}{\\sin\\theta\\cos\\theta} = \\dfrac{1}{12/25} = \\dfrac{25}{12}$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "answer_type": "single_choice",
+      "level": "basic",
+      "question_md": "計算 $\\sin 30{}^\\circ \\cos 60{}^\\circ + \\tan 45{}^\\circ \\sin^2 45{}^\\circ$ 之值為何？",
+      "options": ["(A) $\\dfrac{3}{4}$", "(B) $1$", "(C) $\\dfrac{1}{2}$", "(D) $\\dfrac{5}{4}$"],
+      "answer": "(A)",
+      "explanation_md": "原式 $= \\dfrac{1}{2} \\times \\dfrac{1}{2} + 1 \\times \\left(\\dfrac{\\sqrt{2}}{2}\\right)^2 = \\dfrac{1}{4} + \\dfrac{1}{2} = \\dfrac{3}{4}$，選 (A)。"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "answer_type": "single_choice",
+      "level": "intermediate",
+      "question_md": "比較 $a = \\sin 50{}^\\circ$、$b = \\cos 50{}^\\circ$、$c = \\tan 50{}^\\circ$ 三數的大小關係為何？",
+      "options": ["(A) $a > b > c$", "(B) $c > b > a$", "(C) $c > a > b$", "(D) $b > a > c$"],
+      "answer": "(C)",
+      "explanation_md": "$\\tan 50{}^\\circ > \\tan 45{}^\\circ = 1$；在 $45{}^\\circ < \\theta < 90{}^\\circ$ 時 $\\sin\\theta > \\cos\\theta$，故 $c > a > b$，選 (C)。"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "answer_type": "single_choice",
+      "level": "intermediate",
+      "question_md": "若 $\\theta$ 為銳角且 $\\tan\\theta = \\dfrac{3}{4}$，則 $\\dfrac{2\\sin\\theta - \\cos\\theta}{\\sin\\theta + 2\\cos\\theta}$ 之值為何？",
+      "options": ["(A) $\\dfrac{1}{5}$", "(B) $\\dfrac{2}{11}$", "(C) $\\dfrac{3}{10}$", "(D) $\\dfrac{5}{11}$"],
+      "answer": "(B)",
+      "explanation_md": "分子分母同除以 $\\cos\\theta$ 得 $\\dfrac{2\\tan\\theta - 1}{\\tan\\theta + 2} = \\dfrac{2(\\frac{3}{4}) - 1}{\\frac{3}{4} + 2} = \\dfrac{1/2}{11/4} = \\dfrac{2}{11}$，選 (B)。"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "fill_in",
+      "answer_type": "fill_in",
+      "level": "basic",
+      "question_md": "計算 $\\sin^2 18{}^\\circ + \\sin^2 72{}^\\circ + \\tan 25{}^\\circ \\tan 65{}^\\circ$ 之值。",
+      "answer": "2",
+      "explanation_md": "由餘角關係：$\\sin 72{}^\\circ = \\cos 18{}^\\circ$，故 $\\sin^2 18{}^\\circ + \\cos^2 18{}^\\circ = 1$；又 $\\tan 65{}^\\circ = \\dfrac{1}{\\tan 25{}^\\circ}$，乘積為 $1$，總和 $= 1 + 1 = 2$。"
+    }
+  ],
+  "extensions": []
+}

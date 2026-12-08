@@ -1,0 +1,211 @@
+{
+  "id": "jh-8-math-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "1",
+    "unit_title": "第三冊 Ch1–2：乘法公式、多項式、平方根與畢氏定理",
+    "section_code": "1-2",
+    "section_title": "多項式的加減乘除運算",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 2,
+    "tags": [
+      "多項式",
+      "同類項",
+      "升降冪排列",
+      "長除法",
+      "除法原理",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：多項式的定義、次數與加減運算",
+      "highlight_box": {
+        "label": "核心定義與判別",
+        "content_md": "- **多項式**：由數字與文字（如 $x$）經過**加法、減法、乘法**有限次組合而成的式子。\n- **禁止出現**：未知數 $x$ 不可在**分母**（如 $\\frac{1}{x}$）、**根號內**（如 $\\sqrt{x}$）、**絕對值內**（如 $|x|$）或**次方為負數**。\n- **多項式加減關鍵**：去括號後，將**同類項**（文字與次數皆完全相同）的係數合併。"
+      },
+      "markdown_content": "對於一元多項式 $a_n x^n + \\dots + a_1 x + a_0$（其中 $a_n \\neq 0$）：\n1. **次數（Degree）**：以係數不為 $0$ 的最高次項指數 $n$ 稱為此多項式的次數（記為 $n$ 次多項式）。\n2. **常數多項式**：\n   - 非零常數（如 $5$）：稱為**零次多項式**。\n   - 數字 $0$：稱為**零多項式**，**不討論次數**。\n3. **排列方式**：習慣以**降冪排列**（次數由高到低）或**升冪排列**（次數由低到高）整理，缺項時補 $0$ 方便直式運算。",
+      "tables": [
+        {
+          "caption": "常見代數式是否為多項式判別表",
+          "headers": [
+            "代數式",
+            "是否為 $x$ 的多項式",
+            "判斷原因與次數說明"
+          ],
+          "rows": [
+            [
+              "$3x^2 - \\frac{1}{2}x + 7$",
+              "是",
+              "二次多項式；係數可以是分數或無理數"
+            ],
+            [
+              "$-5$",
+              "是",
+              "零次多項式（常數多項式）"
+            ],
+            [
+              "$0$",
+              "是",
+              "零多項式（無次數定義）"
+            ],
+            [
+              "$\\frac{5}{x} + 2$",
+              "否",
+              "未知數 $x$ 位於分母"
+            ],
+            [
+              "$2\\sqrt{x} - 1$",
+              "否",
+              "未知數 $x$ 位於根號內"
+            ],
+            [
+              "$|x - 3| + 4$",
+              "否",
+              "未知數 $x$ 位於絕對值內"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-poly-anatomy",
+          "kind": "mermaid",
+          "caption": "圖 1-2-1：多項式分類與次數樹狀結構圖",
+          "alt_text": "多項式分為常數多項式與非常數多項式的分類樹狀圖",
+          "code": "flowchart TD\n    P[\"多項式 (x <br/>不在分母/根號/絕對值)\"] --> C[\"常數多項式\"]\n    P --> N[\"非常數多項式 (n ≥ 1)\"]\n    C --> C1[\"零次多項式 <br/>(如 7, -3)\"]\n    C --> C2[\"零多項式 <br/>(即 0, 不定義次數)\"]\n    N --> N1[\"一次多項式 (如 2x+1)\"]\n    N --> N2[\"二次多項式 <br/>(如 x²-3x+5)\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到式子裡有分數或根號，例如 $\\frac{x^2}{3} + \\sqrt{2}x$，就認為不是多項式。",
+          "correction": "錯！只要未知數 $x$ **不在**分母或根號內即可，係數本身為分數或根號依然是標準多項式。"
+        },
+        {
+          "myth": "進行直式加減時忘記「缺項補 $0$」，導致不同次方的項對齊錯誤。",
+          "correction": "直式計算前務必先按降冪排列，並將缺項寫成 $+0x^k$ 對齊同類項。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：多項式加減與係數比較",
+          "problem_md": "已知 $A = 3x^2 - 5x + 2$，$B = -x^2 + 4x - 7$，求 $2A - 3B$。",
+          "hint_md": "先分別乘上倍數並注意去括號變號，再合併同類項。",
+          "solution_md": "$2A - 3B = 2(3x^2 - 5x + 2) - 3(-x^2 + 4x - 7)$\n$= (6x^2 - 10x + 4) + (3x^2 - 12x + 21)$\n$= (6+3)x^2 + (-10-12)x + (4+21) = 9x^2 - 22x + 25$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：多項式的乘法、除法與除法原理",
+      "highlight_box": {
+        "label": "除法原理核心",
+        "content_md": "設被除式為 $A$、除式為 $B$（$B \\neq 0$）、商式為 $Q$、餘式為 $R$，則恆有：\n$$A = B \\times Q + R$$\n> **餘式次數限制**：餘式 $R = 0$，或 **$R$ 的次數嚴格小於除式 $B$ 的次數**（$\\deg R < \\deg B$）。"
+      },
+      "markdown_content": "### 1. 多項式乘法\n利用**指數律** $x^m \\cdot x^n = x^{m+n}$ 與**分配律**，將每一項相乘後合併同類項。若兩個多項式次數分別為 $m$ 與 $n$，乘積次數必為 $m + n$。\n\n### 2. 多項式除法（長除法與分離係數法）\n進行長除法時，務必遵守兩項鐵則：\n1. 被除式與除式皆須先按**降冪排列**。\n2. **缺項一定要補 $0$**（使用分離係數法時若漏補 $0$ 會導致全盤錯位）。\n3. 每次消去最高次項，直到剩餘式子的次數**小於**除式次數即停止，該式即為餘式 $R$。",
+      "tables": [
+        {
+          "caption": "多項式四則運算次數變化總整理",
+          "headers": [
+            "運算類型",
+            "設 $\\deg A = m,\\ \\deg B = n$（$m \\ge n$）",
+            "結果次數特徵"
+          ],
+          "rows": [
+            [
+              "加法 / 減法",
+              "$A \\pm B$",
+              "次數 $\\le m$（若最高次項係數抵消，次數會降低）"
+            ],
+            [
+              "乘法",
+              "$A \\times B$",
+              "次數必為 $m + n$（$A, B$ 皆非零多項式）"
+            ],
+            [
+              "除法商式",
+              "$A \\div B$ 的商式 $Q$",
+              "次數為 $m - n$"
+            ],
+            [
+              "除法餘式",
+              "$A \\div B$ 的餘式 $R$",
+              "$R = 0$ 或 $\\deg R < n$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-poly-long-div",
+          "kind": "svg",
+          "caption": "圖 1-2-2：分離係數法長除法示範 $(2x^2 + 3x - 5) \\div (x - 1)$",
+          "alt_text": "使用分離係數法計算 (2x^2 + 3x - 5) 除以 (x - 1) 得商式 2x+5 餘式 0 的直式步驟",
+          "code": "<svg viewBox=\"0 0 420 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:monospace,sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"400\" height=\"185\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <!-- Quotient -->\n  <text x=\"215\" y=\"42\" font-size=\"16\" font-weight=\"bold\" fill=\"#1e8449\">2   + 5</text>\n  <text x=\"310\" y=\"42\" font-size=\"12\" fill=\"#64748b\">← 商式：2x + 5</text>\n  <!-- Division bracket -->\n  <path d=\"M 155 52 L 295 52\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <path d=\"M 155 52 Q 145 72 155 92\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <!-- Divisor & Dividend -->\n  <text x=\"80\" y=\"80\" font-size=\"16\" font-weight=\"bold\" fill=\"#1d6fa5\">1  - 1</text>\n  <text x=\"175\" y=\"80\" font-size=\"16\" font-weight=\"bold\" fill=\"#1e293b\">2  + 3  - 5</text>\n  <!-- Step 1 -->\n  <text x=\"175\" y=\"110\" font-size=\"16\" fill=\"#d35400\">2  - 2</text>\n  <line x1=\"165\" y1=\"120\" x2=\"295\" y2=\"120\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <!-- Step 2 -->\n  <text x=\"215\" y=\"146\" font-size=\"16\" fill=\"#1e293b\">5  - 5</text>\n  <text x=\"215\" y=\"172\" font-size=\"16\" fill=\"#d35400\">5  - 5</text>\n  <line x1=\"205\" y1=\"180\" x2=\"295\" y2=\"180\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text x=\"310\" y=\"178\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">餘式 = 0</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "用分離係數法計算 $(x^3 - 8) \\div (x - 2)$ 時，直接寫被除式係數為 `1 -8`。",
+          "correction": "嚴重錯誤！$x^3 - 8$ 缺了 $x^2$ 與 $x$ 兩項，必須補 $0$ 寫成 `1 +0 +0 -8`，才能正確算出商式 $x^2 + 2x + 4$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：利用除法原理反推除式或被除式",
+          "problem_md": "已知多項式 $A$ 除以 $(2x + 1)$ 得商式為 $(x - 3)$，餘式為 $5$，求多項式 $A$；若改將 $A$ 除以 $(x + 2)$，則商式與餘式分別為何？",
+          "hint_md": "先利用 $A = B \\times Q + R$ 還原出 $A$，再進行一次長除法。",
+          "solution_md": "1. 由除法原理：\n$$A = (2x + 1)(x - 3) + 5 = (2x^2 - 6x + x - 3) + 5 = 2x^2 - 5x + 2$$\n2. 將 $2x^2 - 5x + 2$ 除以 $(x + 2)$：\n   - 第一步商 $2x$，相減得 $(-5x - 4x) + 2 = -9x + 2$\n   - 第二步商 $-9$，相減得 $2 - (-18) = 20$\n   - 故商式為 $2x - 9$，餘式為 $20$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "關於多項式 $-4x^3 + 7x - 9$ 的敘述，下列何者**正確**？",
+      "options": [
+        "(A) 此為四次多項式",
+        "(B) $x^2$ 項的係數為 $7$",
+        "(C) 各項係數總和為 $-6$",
+        "(D) 常數項為 $9$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "最高次為 $x^3$，故為三次多項式；$x^2$ 項係數為 $0$；常數項為 $-9$；各項係數和 $= -4 + 0 + 7 + (-9) = -6$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "計算 $(2x^2 - 5x + 4) - (x^2 - 3x - 2)$ 的結果為何？",
+      "answer": "x^2 - 2x + 6",
+      "explanation_md": "去括號合併同類項：$(2-1)x^2 + (-5+3)x + (4+2) = x^2 - 2x + 6$。",
+      "answer_type": "fill_in",
+      "answer_display": "$x^{2} - 2x + 6$"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "多項式 $2x^3 - 3x^2 + ax + 6$ 能被 $(x - 2)$ 整除，求 $a$ 的值以及商式。",
+      "answer": "a = -5；商式為 2x^2 + x - 3",
+      "explanation_md": "依降冪做長除法除以 $(x - 2)$：\n- $2x^3 - 3x^2$ 除以 $x - 2$，商 $2x^2$，餘 $x^2 + ax + 6$\n- 商 $+x$，餘 $(a+2)x + 6$\n- 因整除且常數項為 $6$，最後一項商必為 $-3$（因 $(-3)(-2) = +6$），故 $a + 2 = -3 \\implies a = -5$，商式為 $2x^2 + x - 3$。",
+      "answer_type": "calculation",
+      "answer_display": "$a = -5$；商式為 $2x^2 + x - 3$"
+    }
+  ],
+  "extensions": []
+}

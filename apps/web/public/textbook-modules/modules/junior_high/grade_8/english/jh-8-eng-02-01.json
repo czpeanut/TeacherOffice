@@ -1,0 +1,296 @@
+{
+  "id": "jh-8-eng-02-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "下",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "2",
+    "unit_title": "第四冊：比較級最高級、感官與使役動詞",
+    "section_code": "2-1",
+    "section_title": "形容詞與副詞的比較級與最高級",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "比較級",
+      "最高級",
+      "原級比較",
+      "形容詞",
+      "情狀副詞",
+      "不規則變化",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "形容詞基本用法",
+    "情狀副詞"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：形容詞與副詞比較級、最高級的字尾與不規則變化",
+      "highlight_box": {
+        "label": "變化規則總訣",
+        "content_md": "- **兩者比較**用「比較級」（`-er` / `more ...`）；**三者（含）以上**比較用「最高級」（`-est` / `most ...`）。\n- **短字加字尾**（單音節與部分雙音節字）：`-er / -est`\n- **長字放前面**（多音節與 `-ly` 結尾副詞）：`more / most + 原級`\n- **切記**：不可重複使用！✕ `more taller` / ✕ `most happiest`"
+      },
+      "markdown_content": "在進行人物、物品或動作程度比較時，必須依據形容詞或副詞的音節長短與字尾結構來決定變化方式。\n\n### 1. 規則變化五大類\n1. **一般單音節字**：直接加 `-er` / `-est`（例：`tall` $\\rightarrow$ `taller` $\\rightarrow$ `tallest`；`fast` $\\rightarrow$ `faster` $\\rightarrow$ `fastest`）。\n2. **字尾為不發音 `e`**：加 `-r` / `-st`（例：`large` $\\rightarrow$ `larger` $\\rightarrow$ `largest`；`nice` $\\rightarrow$ `nicer` $\\rightarrow$ `nicest`）。\n3. **「短母音 + 單子音」結尾**：重複字尾再加 `-er` / `-est`（例：`big` $\\rightarrow$ `bigger` $\\rightarrow$ `biggest`；`hot` $\\rightarrow$ `hotter` $\\rightarrow$ `hottest`；`thin` $\\rightarrow$ `thinner` $\\rightarrow$ `thinnest`）。\n4. **「子音 + y」結尾**：去 `y` 改 `i` 再加 `-ier` / `-iest`（例：`happy` $\\rightarrow$ `happier` $\\rightarrow$ `happiest`；`early` $\\rightarrow$ `earlier` $\\rightarrow$ `earliest`）。\n5. **雙音節以上或 `-ly` 結尾情狀副詞**：前面加 `more` / `most`（例：`popular` $\\rightarrow$ `more popular` $\\rightarrow$ `most popular`；`carefully` $\\rightarrow$ `more carefully` $\\rightarrow$ `most carefully`）。\n\n### 2. 常見副詞變化辨析\n- **同形副詞**（不加 `-ly`）：`fast`、`hard`、`early`、`late`、`high`，其比較級／最高級直接加 `-er / -est`（如 `work harder`、`get up earlier`）。\n- **連綴動詞 vs. 一般動詞**：`feel / look / sound / taste / smell` 等連綴動詞後接**形容詞**；一般動作動詞後接**情狀副詞**。",
+      "tables": [
+        {
+          "caption": "必背！形容詞與副詞不規則比較級與最高級一覽表",
+          "headers": [
+            "原級",
+            "比較級",
+            "最高級",
+            "特別注意事項"
+          ],
+          "rows": [
+            [
+              "good (adj.) / well (adv.)",
+              "better",
+              "best",
+              "well 當形容詞指「身體健康的」"
+            ],
+            [
+              "bad (adj.) / badly (adv.)",
+              "worse",
+              "worst",
+              "常考：feel worse / do worse than"
+            ],
+            [
+              "many / much",
+              "more",
+              "most",
+              "many 修飾可數名詞；much 修飾不可數名詞"
+            ],
+            [
+              "little",
+              "less",
+              "least",
+              "修飾不可數名詞（表「較少／最少」）"
+            ],
+            [
+              "far",
+              "farther / further",
+              "farthest / furthest",
+              "farther 指距離較遠；further 亦可指程度「進一步」"
+            ],
+            [
+              "old",
+              "older / elder",
+              "oldest / eldest",
+              "older 指年齡或物品較舊；elder 僅用於家族長幼排行（不接 than）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-comp-rules",
+          "kind": "mermaid",
+          "caption": "圖 2-1-1：形容詞與副詞比較級／最高級變化判斷流程",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[需要變化比較級或最高級] --> B{是否為不規則變化?}\n  B -->|good/bad/many/much/little/far| C[套用不規則表:<br/> better/worse/more/less]\n  B -->|否| D{是否為 -ly 副詞或多音節詞?}\n  D -->|是: carefully/delicious| E[前加 more / most]\n  D -->|否: 單音節或字尾 -y| F{字尾結構為何?}\n  F -->|子音+y| G[去y加 -ier <br/>/ -iest]\n  F -->|短母音+單子音| H[重複字尾加 <br/>-er / -est]\n  F -->|字尾 e| I[加 -r / -st]\n  F -->|其餘一般單字| J[直接加 -er / -est]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到 `-ly` 結尾的字就一律加 `more`，寫成 `more early` 或 `more friendly`。",
+          "correction": "小心！`early` 本身字尾雖是 `-ly`，但它是單純雙音節字（非形容詞加 `-ly` 構成的副詞），比較級為 **`earlier`**；而 `friendly` 兩者皆常見（`friendlier` 或 `more friendly`）。記住主要是「形容詞 + `-ly`」變來的副詞（如 `slowly, happily, carefully`）才一定用 `more / most`！"
+        },
+        {
+          "myth": "`good` 的比較級用 `more good`，或同時寫出 `more better`。",
+          "correction": "錯！`good` 與 `well` 的比較級是不規則的 **`better`**，絕不可加 `more`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：形容詞與副詞詞性及比較級綜合填空",
+          "problem_md": "1. Jason plays basketball ______ (good) than anyone else in his class.\n2. Of all the students, Tina wrote the report ______ (careful).",
+          "hint_md": "先判斷空格要修飾的是「動詞（用副詞）」還是「名詞（用形容詞）」，再看比較範圍是兩者還是三者以上。",
+          "solution_md": "1. 修飾動詞 `plays`，原級為副詞 `well`，遇到 `than` 用比較級：**better**。\n2. 修飾動詞 `wrote`，原級為情狀副詞 `carefully`；範圍為 `Of all the students`（三者以上），故用最高級：**the most carefully**（副詞最高級的 `the` 可省略，寫 `most carefully` 亦可）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：原級、比較級與最高級三大經典句型",
+      "highlight_box": {
+        "label": "三大句型骨架",
+        "content_md": "1. **原級比較（一樣……）**：`S1 + V + as + 原級 + as + S2`（否定：`not as/so + 原級 + as`）\n2. **兩者比較（比……更……）**：`S1 + V + 比較級 + than + S2`\n3. **三者以上（最……）**：`S + V + the + 最高級 + of + 複數群體 / in + 單數範圍`"
+      },
+      "markdown_content": "掌握詞彙變化後，必須熟記與之搭配的介系詞、修飾副詞與進階句型結構。\n\n### 1. 修飾比較級的「程度副詞」\n想表達「好得多、更……」時，比較級前面只能放 **`much`、`even`、`a lot`、`far`、`a little`**，**絕對不可**放 `very`、`so`、`too`！\n- ○ This smartphone is **much** lighter than that one.\n- ✕ This smartphone is **very** lighter than that one.\n\n### 2. 常見進階比較句型\n- **二選一問句**：`Which / Who + V + 比較級, A or B?`（注意：二選一雖然沒看到 `than`，仍然要用比較級！）\n  例：Who is **taller**, Sam or Alex?\n- **越來越……**：`比較級 + and + 比較級` / `more and more + 原級`\n  例：The weather is getting **colder and colder**. / The city is becoming **more and more crowded**.\n- **越……就越……**：`The + 比較級 (+ S + V), the + 比較級 (+ S + V).`\n  例：**The harder** you study, **the better** grades you will get.\n\n### 3. 最高級搭配要點\n- 形容詞最高級前通常加 **`the`**（若前面已有所有格如 `my best friend`，則不可再加 `the`）。\n- **最……之一**：`one of the + 最高級 + 複數名詞`（例：Taipei 101 is one of the **tallest buildings** in Taiwan.）。\n- **範圍介系詞**：`in + 單數場所／團體`（如 `in my class`、`in the world`）；`of + 複數名詞／all`（如 `of the three`、`of all the movies`）。",
+      "tables": [
+        {
+          "caption": "原級、比較級與最高級句型與修飾語對照表",
+          "headers": [
+            "等級",
+            "標準句型",
+            "可搭配修飾語",
+            "常見錯誤提醒"
+          ],
+          "rows": [
+            [
+              "原級",
+              "as + 原級 + as / not as(so) + 原級 + as",
+              "almost, just, half, twice",
+              "as ... as 中間只能放原級，不可放比較級"
+            ],
+            [
+              "比較級",
+              "比較級 + than ...",
+              "much, even, a lot, far, a little",
+              "不可用 very / too 修飾比較級"
+            ],
+            [
+              "最高級",
+              "the + 最高級 + in/of ...",
+              "by far, much the, one of the + 最高級 + 複數N",
+              "one of 後方名詞必須用複數；所有格後不可加 the"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「最……之一」後面忘記把名詞變成複數：`Kaohsiung is one of the biggest city in Taiwan.`",
+          "correction": "錯！`one of ...` 意思是「許多……當中的一個」，後面的名詞必須是**複數名詞**：`one of the biggest cities in Taiwan`。"
+        },
+        {
+          "myth": "看到「非常更便宜」就直譯成 `very cheaper`。",
+          "correction": "錯！`very` 只能修飾原級（`very cheap`）；修飾比較級必須改用 `much / even / a lot`（`much cheaper`）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：程度副詞與最高級範圍搭配",
+          "problem_md": "1. Taking the high-speed rail is ______ faster than taking a bus.\n   (A) very  (B) much  (C) too  (D) more\n2. Which is ______ (heavy), an elephant or a hippo?",
+          "hint_md": "第 1 題找能修飾比較級 `faster` 的程度副詞；第 2 題為「兩者擇一」的比較問句。",
+          "solution_md": "1. 答案為 **(B) much**。`very` 和 `too` 不能修飾比較級，`faster` 不可再加 `more`。\n2. 兩者比較使用比較級，故填：**heavier**（或 `the heavier`，二選一問句口語常省略 `the`）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：比較級代替最高級與比較對象的代名詞一致",
+      "highlight_box": {
+        "label": "高分壓軸句型",
+        "content_md": "- **單數名詞搭配 `any other`**：`比較級 + than any other + 單數名詞`\n- **複數名詞搭配 `all the other`**：`比較級 + than all the other + 複數名詞`\n- **代名詞比較對等**：比較兩物性質時，單數／不可數名詞用 **`that`** 代替，複數名詞用 **`those`** 代替！"
+      },
+      "markdown_content": "會考與各校段考壓軸題最常考「同義句轉換（最高級 $\\leftrightarrow$ 比較級）」與「比較對象必須同類對等」兩大觀念。\n\n### 1. 用比較級表達「最高級」的涵義\n「小美是班上最高的女生」，可以有三種等價說法：\n- **最高級**：May is `the tallest girl` in her class.\n- **比較級（單數）**：May is `taller than any other girl` in her class.（比班上**任何其他一個**女生都高 $\\rightarrow$ 不可漏掉 `other`！否則變成自己比自己高）\n- **比較級（複數）**：May is `taller than all the other girls` in her class.（比班上**所有其他**女生都高）\n\n### 2. 比較對象必須同類（`that` / `those` 的使用）\n比較時，主詞與 `than` 後方的對象性質必須相同，為避免名詞重複，單數／不可數名詞用 `that`，複數名詞用 `those`：\n- ✕ The weather in Taipei is cooler than **Kaohsiung**.（把「台北的天氣」跟「高雄這個城市」比較，對象不對等！）\n- ○ The weather in Taipei is cooler than **that** in Kaohsiung.（`that` = the weather）\n- ○ The streets in Tokyo are cleaner than **those** in that town.（`those` = the streets）",
+      "tables": [
+        {
+          "caption": "最高級 vs. 比較級代最高級轉換與代名詞對等表",
+          "headers": [
+            "表達目標",
+            "句型寫法",
+            "關鍵細節"
+          ],
+          "rows": [
+            [
+              "三者以上最高級",
+              "Mount Jade is the highest mountain in Taiwan.",
+              "最高級 + in + 單數地點"
+            ],
+            [
+              "比較級＋單數",
+              "Mount Jade is higher than any other mountain in Taiwan.",
+              "同一範圍內比較必須有 other，後方接單數名詞"
+            ],
+            [
+              "比較級＋複數",
+              "Mount Jade is higher than all the other mountains in Taiwan.",
+              "all the other 後方接複數名詞"
+            ],
+            [
+              "跨範圍比較（無須 other）",
+              "Mount Jade is higher than any mountain in Japan.",
+              "玉山不在日本境內，屬於不同範圍，可不加 other"
+            ],
+            [
+              "比較對象代名詞",
+              "The price of A is higher than that of B.",
+              "單數/不可數名詞用 that；複數名詞用 those"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「他是我們班跑最快的男生」寫成 `He runs faster than any boy in our class.`",
+          "correction": "錯！因為他自己也是「我們班的男生」，如果沒加 `other`，邏輯上會變成「他比自己跑得還快」。在同一比較範圍內，務必加上 **`other`**：`He runs faster than any other boy in our class.`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：同義句轉換與比較對象對等",
+          "problem_md": "1. Taipei is the biggest city in Taiwan.（用比較級改寫，保留原意）\n   Taipei is ______ than ______ ______ ______ in Taiwan.\n2. The ears of a rabbit are much longer than ______ of a cat.\n   (A) it  (B) that  (C) one  (D) those",
+          "hint_md": "第 1 題注意 `city` 為單數；第 2 題比較的是複數名詞 `The ears`。",
+          "solution_md": "1. **bigger**；**any other city**（單數名詞搭配 `any other`）。\n2. 答案為 **(D) those**。句中比較的是「兔子的耳朵（複數 `The ears`）」與「貓的耳朵」，故用複數代名詞 `those` 代替 `the ears`。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "My sister gets up ______ than I do on weekdays because her school is farther from home.",
+      "options": [
+        "(A) early",
+        "(B) more early",
+        "(C) earlier",
+        "(D) earliest"
+      ],
+      "answer": "(C)",
+      "explanation_md": "句中有比較級關鍵字 `than`，且 `early` 屬於「子音 + y」結尾的雙音節副詞，變化時去 `y` 加 `-ier`，故選 `(C) earlier`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "The ______ you practice speaking English, the ______ you will be at it.",
+      "options": [
+        "(A) more; best",
+        "(B) much; good",
+        "(C) most; best",
+        "(D) more; better"
+      ],
+      "answer": "(D)",
+      "explanation_md": "「越……就越……」句型為 `The + 比較級 ..., the + 比較級 ...`。`much` 的比較級為 `more`，`good` 的比較級為 `better`，故選 `(D)`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "The population (人口) of India is much larger than ______ of Japan.",
+      "options": [
+        "(A) that",
+        "(B) this",
+        "(C) it",
+        "(D) those"
+      ],
+      "answer": "(A)",
+      "explanation_md": "比較對象必須同類，此處比較「印度的人口（`The population`，單數不可數概念）」與「日本的人口」，為避免重複單數名詞，應使用代名詞 `that`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "依提示改寫句子，保持原意：\nHarry Potter is more famous than all the other books in this library.\n$\\rightarrow$ Harry Potter is ______ ______ ______ book in this library.",
+      "answer": "the most famous",
+      "explanation_md": "原句為「比較級 + than all the other + 複數名詞」，等價於最高級句型。`famous` 為雙音節長字，最高級為 `the most famous`。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

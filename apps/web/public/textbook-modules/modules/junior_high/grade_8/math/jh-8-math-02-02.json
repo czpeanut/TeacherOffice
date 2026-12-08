@@ -1,0 +1,192 @@
+{
+  "id": "jh-8-math-02-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第三冊 Ch3–4：因式分解與一元二次方程式",
+    "section_code": "3-2",
+    "section_title": "十字交乘法因式分解",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "十字交乘法",
+      "二次三項式",
+      "因式分解",
+      "整體代換",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 50
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：首項係數為 1 的十字交乘法（$x^2 + px + q$）",
+      "highlight_box": {
+        "label": "核心口訣與原理",
+        "content_md": "對於 $x^2 + px + q$，尋找兩個整數 $a$ 與 $b$ 使得：\n- **尾數相乘**：$a \\times b = q$（常數項）\n- **交叉相加**：$a + b = p$（一次項係數）\n\n則可分解為：$$x^2 + px + q = (x + a)(x + b)$$\n> 口訣：**「頭拆頭、尾拆尾，交叉相乘湊中間，橫寫就是答案！」**"
+      },
+      "markdown_content": "由乘法分配律展開 $(x+a)(x+b) = x^2 + (a+b)x + ab$ 可知，因式分解就是逆向尋找「**積為常數項 $q$、和為一次項係數 $p$**」的兩數 $a, b$。\n\n### 正負號快速判斷口訣（秒殺配對！）\n1. **常數項 $q > 0$（尾項為正）**：兩數必**同號**！\n   - 若 $p > 0$：兩數皆為**正**（如 $+a, +b$）。\n   - 若 $p < 0$：兩數皆為**負**（如 $-a, -b$）。\n2. **常數項 $q < 0$（尾項為負）**：兩數必**一正一負**！\n   - 兩數「絕對值相減」等於 $|p|$，且**絕對值較大者與中間項 $p$ 同號**。",
+      "tables": [
+        {
+          "caption": "首項係數為 1 時的符號配對速查表",
+          "headers": [
+            "二次式符號模式",
+            "兩數 $a, b$ 正負特性",
+            "範例拆解"
+          ],
+          "rows": [
+            [
+              "$x^2 + px + q$（$p>0, q>0$）",
+              "同為正數（兩數相加 $= p$）",
+              "$x^2 + 7x + 12$：找 $3\\times 4=12, 3+4=7 \\implies (x+3)(x+4)$"
+            ],
+            [
+              "$x^2 - px + q$（$p>0, q>0$）",
+              "同為負數（兩負數相加 $= -p$）",
+              "$x^2 - 8x + 15$：找 $(-3)(-5)=15, -3-5=-8 \\implies (x-3)(x-5)$"
+            ],
+            [
+              "$x^2 + px - q$（$p>0, q>0$）",
+              "一正一負，正數絕對值較大",
+              "$x^2 + 2x - 24$：找 $+6, -4 \\implies (x+6)(x-4)$"
+            ],
+            [
+              "$x^2 - px - q$（$p>0, q>0$）",
+              "一正一負，負數絕對值較大",
+              "$x^2 - 5x - 14$：找 $-7, +2 \\implies (x-7)(x+2)$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-cross-method",
+          "kind": "svg",
+          "caption": "圖 3-2-1：十字交乘法結構圖示（以 $2x^2 + 5x - 3$ 為例）",
+          "alt_text": "展示頭項拆成 2x 與 x，尾項拆成 -1 與 +3，交叉相乘為 6x 與 -x 相加得 +5x 的十字交乘圖解",
+          "code": "<svg viewBox=\"0 0 460 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"440\" height=\"180\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"230\" y=\"36\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e293b\">分解 2x² + 5x - 3</text>\n  <!-- Left column (x^2 terms) -->\n  <text x=\"85\" y=\"82\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1d6fa5\">2x</text>\n  <text x=\"85\" y=\"138\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1d6fa5\">x</text>\n  <!-- Right column (constant terms) -->\n  <text x=\"195\" y=\"82\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#d35400\">-1</text>\n  <text x=\"195\" y=\"138\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#d35400\">+3</text>\n  <!-- Cross lines -->\n  <line x1=\"105\" y1=\"78\" x2=\"175\" y2=\"132\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <line x1=\"105\" y1=\"132\" x2=\"175\" y2=\"78\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <!-- Horizontal parentheses hint -->\n  <text x=\"245\" y=\"82\" font-size=\"13\" fill=\"#64748b\">→ (-1)·x = -x</text>\n  <text x=\"245\" y=\"138\" font-size=\"13\" fill=\"#64748b\">→ (2x)·(+3) = +6x</text>\n  <!-- Sum verification -->\n  <line x1=\"245\" y1=\"150\" x2=\"415\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <text x=\"245\" y=\"172\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e8449\">合計：+6x - x = +5x (符合!)</text>\n  <!-- Final answer on bottom left -->\n  <text x=\"140\" y=\"172\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d6fa5\">橫寫：(2x - 1)(x + 3)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "交叉相乘湊對後，**斜著**把因式寫成答案。",
+          "correction": "大錯特錯！口訣是「**交叉相乘驗中間，橫著寫成因式**」。因為上排配對的是同一個括號內的首尾兩項，下排是另一個括號。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：首項係數為 1 與含雙變數的十字交乘",
+          "problem_md": "因式分解下列各式：\n1. $x^2 - 11x + 28$\n2. $x^2 + 3xy - 10y^2$",
+          "hint_md": "第 2 題把 $y$ 視為數字的一部分，找兩數乘積為 $-10$ 且和為 $+3$。",
+          "solution_md": "1. 常數項 $+28 > 0$，一次項 $-11 < 0$，故兩數皆負：$(-4) \\times (-7) = 28$ 且 $(-4)+(-7) = -11$。\n   原式 $= (x - 4)(x - 7)$\n2. 常數係數 $-10 < 0$，找 $+5$ 與 $-2$（因 $5 + (-2) = +3$）。\n   原式 $= (x + 5y)(x - 2y)$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：首項係數不為 1 的十字交乘與綜合技巧",
+      "highlight_box": {
+        "label": "進階處理原則",
+        "content_md": "遇到 $ax^2 + bx + c$（$a \\neq 1$）時，遵守**「一提、二正、三交乘」**：\n1. **先提公因式**：若三項係數有公因數，先提出來可大幅縮小數字。\n2. **首項化正**：若 $a < 0$，先提出負號 $-1$。\n3. **整數拆解技巧**：若左右拆解的公因數在同一個橫列（如 $2x + 4$），代表原式尚有公因數 $2$，或該組試誤必失敗，可直接跳過！"
+      },
+      "markdown_content": "對於 $ax^2 + bx + c = (mx + p)(nx + q)$，其中 $mn = a$、$pq = c$ 且 $mq + np = b$。\n\n### 加速試誤的「互質刪去法」\n如果 $ax^2 + bx + c$ 的係數已經互質（先提過公因式了），那麼十字交乘的**同一橫列兩數絕對不能有大於 1 的公因數**！\n- 例如分解 $6x^2 + 11x - 10$ 時，若把 $-10$ 拆成 $2$ 和 $-5$，那麼 $2$ 絕對不能和 $6x$ 或 $2x$ 放在同一橫列（否則表示 $(2x+2)$ 可提出 $2$，與原式無公因數 $2$ 矛盾），直接能省下一半以上的試錯時間！\n\n### 整體代換型十字交乘\n若題目出現 $(x+1)^2 - 5(x+1) + 6$，可令 $A = x+1$，先分解 $A^2 - 5A + 6 = (A-2)(A-3)$，再代回整理得 $(x-1)(x-2)$。",
+      "tables": [
+        {
+          "caption": "首項係數不為 1 時的實戰拆解步驟示範（以 $6x^2 - 7x - 20$ 為例）",
+          "headers": [
+            "步驟",
+            "操作內容",
+            "對應結果"
+          ],
+          "rows": [
+            [
+              "1. 檢查公因式與正負",
+              "係數 $6, -7, -20$ 互質，首項 $6 > 0$",
+              "直接拆解 $6x^2$ 與 $-20$"
+            ],
+            [
+              "2. 拆頭與拆尾",
+              "$6x^2$ 嘗試拆成 $2x$ 與 $3x$；$-20$ 拆成 $\\pm 4, \\mp 5$（避開 $2x$ 同列放偶數）",
+              "試 $(2x, -5)$ 與 $(3x, +4)$"
+            ],
+            [
+              "3. 交叉相乘驗中間",
+              "$(2x)(+4) + (3x)(-5) = 8x - 15x = -7x$",
+              "符合一次項 $-7x$！"
+            ],
+            [
+              "4. 橫向寫出答案",
+              "第一列 $(2x - 5)$，第二列 $(3x + 4)$",
+              "$(2x - 5)(3x + 4)$"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "直接十字交乘 $-2x^2 + 5x + 3$ 時正負號混亂，算成 $(-2x+1)(x+3)$。",
+          "correction": "展開驗算 $(-2x+1)(x+3) = -2x^2 - 5x + 3$（錯了！）。務必**先提出負號**寫成 $-(2x^2 - 5x - 3) = -(2x + 1)(x - 3)$。"
+        },
+        {
+          "myth": "忘記先提公因式，將 $6x^2 - 12x - 18$ 寫成 $(2x - 6)(3x + 3)$。",
+          "correction": "雖乘積相等，但 $(2x-6)$ 與 $(3x+3)$ 都還能再提出公因數！未分解完全在考試會被扣分，正確應為 $6(x-3)(x+1)$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：先提負號與整體代換的十字交乘法",
+          "problem_md": "因式分解下列各式：\n1. $-12x^2 + 16x + 3$\n2. $2(x - 3)^2 - 5(x - 3) - 3$",
+          "hint_md": "第 1 題先提出 $-1$ 讓首項為正；第 2 題將 $(x - 3)$ 視為一個整體 $A$。",
+          "solution_md": "1. 先提負號：$-(12x^2 - 16x - 3)$\n   拆頭 $6x, 2x$，拆尾 $+1, -3$（避開偶數同列），交叉得 $(6x)(-3) + (2x)(+1) = -18x + 2x = -16x$（符合！）。\n   故原式 $= -(6x + 1)(2x - 3)$。\n2. 令 $A = x - 3$，原式 $= 2A^2 - 5A - 3 = (2A + 1)(A - 3)$。\n   代回 $A = x - 3$：\n   $[2(x - 3) + 1][(x - 3) - 3] = (2x - 5)(x - 6)$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "因式分解 $x^2 - 3x - 28$ 的結果為下列何者？",
+      "options": [
+        "(A) $(x + 7)(x - 4)$",
+        "(B) $(x - 7)(x + 4)$",
+        "(C) $(x - 14)(x + 2)$",
+        "(D) $(x - 7)(x - 4)$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "常數項為 $-28$，找一正一負且相加為 $-3$ 的兩數：$-7$ 與 $+4$，故為 $(x - 7)(x + 4)$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "因式分解 $3x^2 - 10x - 8 =$ ？",
+      "answer": "(3x + 2)(x - 4)",
+      "explanation_md": "頭拆 $3x, x$，尾拆 $+2, -4$，交叉相乘得 $3x(-4) + x(+2) = -12x + 2x = -10x$，橫寫即 $(3x + 2)(x - 4)$。",
+      "answer_type": "fill_in",
+      "answer_display": "$(3x + 2)(x - 4)$"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "若多項式 $4x^2 + ax - 15$ 可因式分解為 $(2x + 5)(2x + b)$，求 $a$ 與 $b$ 的值。",
+      "answer": "a = 4, b = -3",
+      "explanation_md": "比較常數項：$5 \\times b = -15 \\implies b = -3$。\n展開驗證一次項：$(2x + 5)(2x - 3) = 4x^2 + (-6 + 10)x - 15 = 4x^2 + 4x - 15$，故 $a = 4$。",
+      "answer_type": "calculation",
+      "answer_display": "$a = 4, b = -3$"
+    }
+  ],
+  "extensions": []
+}

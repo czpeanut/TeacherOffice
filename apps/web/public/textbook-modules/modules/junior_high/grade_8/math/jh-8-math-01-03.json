@@ -1,0 +1,193 @@
+{
+  "id": "jh-8-math-01-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "1",
+    "unit_title": "第三冊 Ch1–2：乘法公式、多項式、平方根與畢氏定理",
+    "section_code": "2-1",
+    "section_title": "平方根、根式四則運算與畢氏定理（勾股定理）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "平方根",
+      "最簡根式",
+      "分母有理化",
+      "畢氏定理",
+      "勾股數",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 60
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：平方根的意義與根式四則運算",
+      "highlight_box": {
+        "label": "核心定義與化簡規則",
+        "content_md": "1. **平方根定義**：若 $x^2 = a$（$a \\ge 0$），則 $x = \\pm\\sqrt{a}$ 稱為 $a$ 的平方根。\n   - 正數有**兩個**互為相反數的平方根；$0$ 的平方根只有 $0$；負數在實數範圍內**沒有**平方根。\n2. **重要性質**：$\\sqrt{a^2} = |a|$（永遠取非負值！）。\n3. **最簡根式三條件**：(1) 根號內無平方因數；(2) 根號內無分母（或小數）；(3) 分母不含根號（須**有理化**）。"
+      },
+      "markdown_content": "### 1. 平方根與「根號」的區別\n- **「$9$ 的平方根」**是 $+3$ 與 $-3$（寫作 $\\pm 3$）。\n- **「$\\sqrt{9}$」**只代表 $9$ 的**正平方根**，因此 $\\sqrt{9} = 3$（不可寫成 $\\pm 3$）。\n\n### 2. 根式的四則運算\n設 $a > 0, b > 0$：\n- **乘除法**：$\\sqrt{a} \\times \\sqrt{b} = \\sqrt{a \\times b}$，且 $\\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}}$。\n- **加減法**：先將所有根式化簡為**最簡根式**，再合併**同類方根**（根號內的數完全相同者）。\n- **分母有理化**：\n  - 單項分母：$\\frac{1}{\\sqrt{a}} = \\frac{\\sqrt{a}}{a}$。\n  - 兩項分母（利用平方差公式）：$\\frac{1}{\\sqrt{a}+\\sqrt{b}} = \\frac{\\sqrt{a}-\\sqrt{b}}{a-b}$。",
+      "tables": [
+        {
+          "caption": "常見根式性質與運算規則速查表",
+          "headers": [
+            "項目",
+            "正確運算",
+            "常見陷阱提醒"
+          ],
+          "rows": [
+            [
+              "平方再開方",
+              "$\\sqrt{(-5)^2} = |-5| = 5$",
+              "不可寫成 $-5$"
+            ],
+            [
+              "同類方根合併",
+              "$3\\sqrt{2} + 5\\sqrt{2} = 8\\sqrt{2}$",
+              "$\\sqrt{2} + \\sqrt{3} \\neq \\sqrt{5}$"
+            ],
+            [
+              "根式乘法",
+              "$\\sqrt{12} \\times \\sqrt{3} = \\sqrt{36} = 6$",
+              "先質因數分解更好算：$2\\sqrt{3} \\times \\sqrt{3} = 6$"
+            ],
+            [
+              "平方差有理化",
+              "$\\frac{2}{\\sqrt{5}-\\sqrt{3}} = \\frac{2(\\sqrt{5}+\\sqrt{3})}{5-3} = \\sqrt{5}+\\sqrt{3}$",
+              "分母是 $(\\sqrt{5})^2 - (\\sqrt{3})^2 = 5 - 3$"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "認為 $\\sqrt{16} = \\pm 4$，或看到 $\\sqrt{a} + \\sqrt{b}$ 直接寫成 $\\sqrt{a+b}$。",
+          "correction": "$\\sqrt{16}$ 是算術平方根，恆為正數 $4$；只有在問「$16$ 的平方根為何」時才答 $\\pm 4$。此外根號內**不能直接相加**，例如 $\\sqrt{9}+\\sqrt{16}=3+4=7$，但 $\\sqrt{9+16}=\\sqrt{25}=5$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：最簡根式加減與有理化混合運算",
+          "problem_md": "化簡下列各式：\n1. $\\sqrt{48} - \\sqrt{27} + \\sqrt{12}$\n2. $\\frac{4}{\\sqrt{6}-\\sqrt{2}} - \\sqrt{24}$",
+          "hint_md": "先將每個根式分解成「平方數 × 質數」，分母有兩項根式時上下同乘共軛根式。",
+          "solution_md": "1. 原式 $= 4\\sqrt{3} - 3\\sqrt{3} + 2\\sqrt{3} = (4 - 3 + 2)\\sqrt{3} = 3\\sqrt{3}$\n2. 先有理化分母：\n$$\\frac{4(\\sqrt{6}+\\sqrt{2})}{6 - 2} - 2\\sqrt{6} = (\\sqrt{6}+\\sqrt{2}) - 2\\sqrt{6} = \\sqrt{2} - \\sqrt{6}$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：畢氏定理（勾股定理）與直角坐標距離",
+      "highlight_box": {
+        "label": "核心定理與常用畢氏數",
+        "content_md": "在任意直角三角形中，兩股長分別為 $a、b$，斜邊長為 $c$，則：\n$$a^2 + b^2 = c^2$$\n- **斜邊長**：$c = \\sqrt{a^2 + b^2}$；**股長**：$a = \\sqrt{c^2 - b^2}$\n- **必背直角三角形三邊整數比（畢氏數）**：\n  $(3, 4, 5)$、$(5, 12, 13)$、$(8, 15, 17)$、$(7, 24, 25)$ 及其正整數倍。"
+      },
+      "markdown_content": "### 1. 畢氏定理的幾何意義\n以直角三角形的兩股與斜邊分別向外作正方形，**兩股上正方形的面積和等於斜邊上正方形的面積**（$a^2 + b^2 = c^2$）。\n\n### 2. 常見延伸應用\n1. **直角三角形斜邊上的高 $h$**：\n   利用面積等式 $\\frac{1}{2}ab = \\frac{1}{2}ch$，可得經典公式：\n   $$h = \\frac{a \\times b}{c}$$\n2. **平面直角坐標系兩點距離公式**：\n   設 $A(x_1, y_1)$ 與 $B(x_2, y_2)$，水平距為 $|x_2 - x_1|$、鉛直距為 $|y_2 - y_1|$，則：\n   $$\\overline{AB} = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$",
+      "tables": [
+        {
+          "caption": "常考特殊直角三角形邊長比例與面積高公式",
+          "headers": [
+            "三角形類型 / 條件",
+            "三邊長比例（股 : 股 : 斜邊）",
+            "常見應用場景"
+          ],
+          "rows": [
+            [
+              "基本畢氏數 1",
+              "$3 : 4 : 5$（如 $6, 8, 10$；$9, 12, 15$）",
+              "梯子靠牆滑動、長方形對角線"
+            ],
+            [
+              "基本畢氏數 2",
+              "$5 : 12 : 13$（如 $10, 24, 26$）",
+              "旗桿折斷問題、坐標距離"
+            ],
+            [
+              "基本畢氏數 3",
+              "$8 : 15 : 17$、$7 : 24 : 25$",
+              "會考快速心算題"
+            ],
+            [
+              "等腰直角三角形",
+              "$1 : 1 : \\sqrt{2}$",
+              "正方形對角線、摺紙問題"
+            ],
+            [
+              "$30^\\circ - 60^\\circ - 90^\\circ$ 三角形",
+              "$1 : \\sqrt{3} : 2$",
+              "正三角形的高與面積（$\\frac{\\sqrt{3}}{4}a^2$）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-pythagorean-theorem",
+          "kind": "svg",
+          "caption": "圖 2-1-1：畢氏定理面積關係圖與斜邊上的高示意圖",
+          "alt_text": "直角三角形兩股 a, b 與斜邊 c，向外作正方形表示 a^2 + b^2 = c^2，以及斜邊上的高 h",
+          "code": "<svg viewBox=\"0 0 480 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left diagram: Right triangle with squares concept -->\n  <rect x=\"30\" y=\"65\" width=\"60\" height=\"60\" fill=\"#e8f4fd\" stroke=\"#1d6fa5\" stroke-width=\"1.8\"/>\n  <text x=\"60\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d6fa5\">a²</text>\n  <rect x=\"90\" y=\"125\" width=\"80\" height=\"80\" fill=\"#eafaf1\" stroke=\"#1e8449\" stroke-width=\"1.8\"/>\n  <text x=\"130\" y=\"170\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e8449\">b²</text>\n  <polygon points=\"90,65 90,125 170,125\" fill=\"#fef5e7\" stroke=\"#d35400\" stroke-width=\"2.2\"/>\n  <rect x=\"90\" y=\"115\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"1.5\"/>\n  <text x=\"102\" y=\"98\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d6fa5\">a</text>\n  <text x=\"130\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">b</text>\n  <text x=\"136\" y=\"88\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">c</text>\n  <text x=\"100\" y=\"35\" font-size=\"14\" font-weight=\"bold\" fill=\"#1f2937\">a² + b² = c²</text>\n  <!-- Right diagram: Altitude to hypotenuse (exact right angle at C) -->\n  <polygon points=\"270,175 430,175 327.6,98.2\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <line x1=\"327.6\" y1=\"98.2\" x2=\"327.6\" y2=\"175\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <rect x=\"327.6\" y=\"165\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"1.5\"/>\n  <text x=\"255\" y=\"182\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">B</text>\n  <text x=\"435\" y=\"182\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">A</text>\n  <text x=\"324\" y=\"88\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">C</text>\n  <text x=\"324\" y=\"193\" font-size=\"13\" font-weight=\"bold\" fill=\"#e11d48\">D</text>\n  <text x=\"284\" y=\"132\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d6fa5\">a</text>\n  <text x=\"385\" y=\"132\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">b</text>\n  <text x=\"375\" y=\"193\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">c</text>\n  <text x=\"335\" y=\"145\" font-size=\"13\" font-weight=\"bold\" fill=\"#e11d48\">h</text>\n  <text x=\"350\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1f2937\">斜邊上的高 h = (a × b) / c</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "題目給直角三角形兩邊長為 $3$ 與 $4$，未看清哪邊是斜邊就直接算第三邊為 $5$。",
+          "correction": "錯！若 $4$ 是**斜邊**、$3$ 是一股，則另一股應為 $\\sqrt{4^2 - 3^2} = \\sqrt{7}$。解題時務必先確認兩數是否皆為「股」，否則可能有兩種答案。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：直角三角形斜邊上的高與坐標距離",
+          "problem_md": "1. 在直角 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$，兩股 $\\overline{AC} = 5$、$\\overline{BC} = 12$，求斜邊 $\\overline{AB}$ 與斜邊上的高 $h$。\n2. 在坐標平面上，求 $P(-2, 5)$ 與 $Q(4, -3)$ 兩點的距離。",
+          "hint_md": "第 1 題用 $(5, 12, 13)$ 畢氏數與面積相等求高；第 2 題代入距離公式。",
+          "solution_md": "1. 斜邊 $\\overline{AB} = \\sqrt{5^2 + 12^2} = \\sqrt{169} = 13$。\n   由面積 $\\frac{1}{2} \\times 5 \\times 12 = \\frac{1}{2} \\times 13 \\times h$，得 $h = \\frac{60}{13}$。\n2. $\\overline{PQ} = \\sqrt{(4 - (-2))^2 + (-3 - 5)^2} = \\sqrt{6^2 + (-8)^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一個敘述是**正確**的？",
+      "options": [
+        "(A) $25$ 的平方根是 $5$",
+        "(B) $\\sqrt{25} = \\pm 5$",
+        "(C) $\\sqrt{(-7)^2} = -7$",
+        "(D) $0$ 的平方根只有 $0$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "$25$ 的平方根是 $\\pm 5$；$\\sqrt{25} = 5$；$\\sqrt{(-7)^2} = |-7| = 7$；只有 (D) 正確。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "化簡 $\\sqrt{75} - \\sqrt{12} + \\frac{6}{\\sqrt{3}} =$ ？",
+      "answer": "5√3",
+      "explanation_md": "$\\sqrt{75} = 5\\sqrt{3}$，$\\sqrt{12} = 2\\sqrt{3}$，$\\frac{6}{\\sqrt{3}} = \\frac{6\\sqrt{3}}{3} = 2\\sqrt{3}$。原式 $= 5\\sqrt{3} - 2\\sqrt{3} + 2\\sqrt{3} = 5\\sqrt{3}$。",
+      "answer_type": "fill_in",
+      "answer_display": "$5\\sqrt{3}$"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "有一架長 $2.5$ 公尺的梯子斜靠在垂直牆壁上，梯腳距離牆角 $0.7$ 公尺。若梯頂向下滑落 $0.4$ 公尺，請問梯腳會向外滑出多少公尺？",
+      "answer": "0.8 公尺",
+      "explanation_md": "1. 原梯頂高度 $= \\sqrt{2.5^2 - 0.7^2} = \\sqrt{6.25 - 0.49} = \\sqrt{5.76} = 2.4$ 公尺（亦可用 $7:24:25$ 縮放 $0.1$ 倍）。\n2. 梯頂下滑 $0.4$ 公尺後，新高度 $= 2.4 - 0.4 = 2.0$ 公尺。\n3. 梯長不變仍為 $2.5$ 公尺，新梯腳距牆角 $= \\sqrt{2.5^2 - 2.0^2} = 1.5$ 公尺（$3:4:5$ 縮放 $0.5$ 倍）。\n4. 梯腳向外滑出 $= 1.5 - 0.7 = 0.8$ 公尺。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

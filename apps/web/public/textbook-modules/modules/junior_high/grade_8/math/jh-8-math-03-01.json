@@ -1,0 +1,187 @@
+{
+  "id": "jh-8-math-03-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "3",
+    "unit_title": "第四冊 Ch1–2：數列級數與線型函數",
+    "section_code": "1-1",
+    "section_title": "等差數列與等差級數",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "等差數列",
+      "公差",
+      "等差中項",
+      "等差級數",
+      "前n項和",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 55
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：等差數列的定義、一般項與等差中項",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "設等差數列首項為 $a_1$、公差為 $d$：\n1. **公差定義**：$d = a_2 - a_1 = a_{n} - a_{n-1}$（後項減前項）。\n2. **第 $n$ 項一般式**：$$a_n = a_1 + (n - 1)d$$\n3. **任意兩項關係式**：$$a_m - a_n = (m - n)d$$（不用每次都先回頭求 $a_1$！）\n4. **等差中項**：若 $a, b, c$ 成等差數列，則 $b = \\frac{a + c}{2}$（即 $2b = a + c$）。"
+      },
+      "markdown_content": "若一個數列從第二項起，每一項減去它的前一項都等於同一個常數 $d$，就稱此數列為**等差數列**，$d$ 稱為**公差**。\n- 若 $d > 0$，數列遞增（越來越大）。\n- 若 $d < 0$，數列遞減（越來越小）。\n- 若 $d = 0$，所有項都相等（常數數列也是等差數列）。\n\n### 實戰對稱設法技巧\n- 若**三個數**成等差數列，常設為 **$a - d, a, a + d$**（三數和 $= 3a$，直接消去 $d$）。\n- 若**四個數**成等差數列，可設為 **$a - 3k, a - k, a + k, a + 3k$**（公差為 $2k$，四數和 $= 4a$）。",
+      "tables": [
+        {
+          "caption": "等差數列基本符號與常見計算目標速查表",
+          "headers": [
+            "已知條件",
+            "欲求目標",
+            "最佳解題策略"
+          ],
+          "rows": [
+            [
+              "首項 $a_1$、公差 $d$",
+              "第 $n$ 項 $a_n$",
+              "直接代入 $a_n = a_1 + (n-1)d$"
+            ],
+            [
+              "第 $m$ 項 $a_m$ 與第 $k$ 項 $a_k$",
+              "公差 $d$",
+              "直接用 $d = \\frac{a_m - a_k}{m - k}$"
+            ],
+            [
+              "等差數列前幾項、求第幾項開始為正/負",
+              "臨界項序數 $n$",
+              "列出不等式 $a_1 + (n-1)d > 0$（或 $< 0$）解整數 $n$"
+            ],
+            [
+              "相距對稱兩項（如 $a_3 + a_7$）",
+              "中間項（如 $a_5$）",
+              "利用下標和相等性質：$a_3 + a_7 = 2a_5$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-arithmetic-seq",
+          "kind": "svg",
+          "caption": "圖 1-1-1：等差數列相鄰項公差間隔數示意圖（從 a₁ 到 aₙ 共經過 n-1 個公差 d）",
+          "alt_text": "數線上標示 a1 到 a5 之間等距間隔 d，顯示第 n 項等於首項加 n 減 1 個公差",
+          "code": "<svg viewBox=\"0 0 500 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <line x1=\"35\" y1=\"95\" x2=\"465\" y2=\"95\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <!-- Points a1 to a5 at x=60, 145, 230, 315, 400 (step=85) -->\n  <circle cx=\"60\" cy=\"95\" r=\"5\" fill=\"#1d6fa5\"/>\n  <circle cx=\"145\" cy=\"95\" r=\"5\" fill=\"#1d6fa5\"/>\n  <circle cx=\"230\" cy=\"95\" r=\"5\" fill=\"#1d6fa5\"/>\n  <circle cx=\"315\" cy=\"95\" r=\"5\" fill=\"#1d6fa5\"/>\n  <circle cx=\"400\" cy=\"95\" r=\"5\" fill=\"#e11d48\"/>\n  <!-- Labels below line -->\n  <text x=\"60\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d6fa5\">a₁</text>\n  <text x=\"145\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d6fa5\">a₂</text>\n  <text x=\"230\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d6fa5\">a₃</text>\n  <text x=\"315\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d6fa5\">a₄</text>\n  <text x=\"400\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#e11d48\">aₙ (n=5)</text>\n  <!-- Arcs for +d -->\n  <path d=\"M 60 88 Q 102.5 52 145 88\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"1.8\"/>\n  <text x=\"102.5\" y=\"60\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">+d</text>\n  <path d=\"M 145 88 Q 187.5 52 230 88\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"1.8\"/>\n  <text x=\"187.5\" y=\"60\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">+d</text>\n  <path d=\"M 230 88 Q 272.5 52 315 88\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"1.8\"/>\n  <text x=\"272.5\" y=\"60\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">+d</text>\n  <path d=\"M 315 88 Q 357.5 52 400 88\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"1.8\"/>\n  <text x=\"357.5\" y=\"60\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#d35400\">+d</text>\n  <!-- Summary -->\n  <text x=\"250\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1f2937\">n 個點之間共有 (n - 1) 個間隔：aₙ = a₁ + (n - 1)d</text>\n  <text x=\"250\" y=\"150\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">圖示為 n = 5 時，a₅ = a₁ + 4d</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算「遞減等差數列」如 $10, 7, 4, 1, \\dots$ 的公差時，誤寫成 $d = 3$。",
+          "correction": "公差定義為「後項減前項」：$7 - 10 = -3$，公差是負數 $-3$，不是兩數相差的距離 $3$！"
+        },
+        {
+          "myth": "把第 $n$ 項公式記成 $a_n = a_1 + nd$。",
+          "correction": "錯！從第 $1$ 項到第 $n$ 項只有 **$(n - 1)$** 個間隔，所以必須乘以 $(n - 1)$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：兩項求公差與特定項",
+          "problem_md": "已知一個等差數列的第 $5$ 項為 $17$，第 $12$ 項為 $-4$，求公差 $d$ 與第 $20$ 項 $a_{20}$。",
+          "hint_md": "直接利用 $a_{12} - a_5 = (12 - 5)d$ 求出公差。",
+          "solution_md": "1. $a_{12} - a_5 = 7d \\implies -4 - 17 = 7d \\implies -21 = 7d \\implies d = -3$。\n2. $a_{20} = a_{12} + (20 - 12)d = -4 + 8 \\times (-3) = -4 - 24 = -28$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：等差級數與前 $n$ 項和公式",
+      "highlight_box": {
+        "label": "核心公式（高斯梯形法）",
+        "content_md": "將等差數列前 $n$ 項相加稱為等差級數，其和記為 $S_n = a_1 + a_2 + \\dots + a_n$：\n1. **已知首項與末項（梯形公式）**：$$S_n = \\frac{n(a_1 + a_n)}{2}$$\n2. **已知首項、公差與項數**：$$S_n = \\frac{n[2a_1 + (n - 1)d]}{2}$$\n3. **奇數項速算（中項 × 項數）**：若項數 $n$ 為奇數，則 $S_n = n \\times a_{\\text{中}}$。"
+      },
+      "markdown_content": "### 1. 公式選用指南\n- 題目給「首項 $a_1$、末項 $a_n$、項數 $n$」$\\rightarrow$ 用 $\\frac{n(a_1 + a_n)}{2}$（類比梯形面積：$\\frac{(\\text{上底}+\\text{下底}) \\times \\text{高}}{2}$）。\n- 題目給「首項 $a_1$、公差 $d$、項數 $n$」$\\rightarrow$ 用 $\\frac{n[2a_1 + (n-1)d]}{2}$。\n- 若題目要求**前 $n$ 項和 $S_n$ 的最大值或最小值**：\n  - 當 $a_1 > 0, d < 0$（由正變負）時，加到**最後一個正數（或 $0$）**時 $S_n$ 最大。\n  - 當 $a_1 < 0, d > 0$（由負變正）時，加到**最後一個負數（或 $0$）**時 $S_n$ 最小。\n\n### 2. 由 $S_n$ 反推 $a_n$ 的重要關係\n- $a_1 = S_1$\n- 當 $n \\ge 2$ 時，**$a_n = S_n - S_{n-1}$**。",
+      "tables": [
+        {
+          "caption": "等差級數兩大求合公式與中項速算法比較",
+          "headers": [
+            "公式形式",
+            "適用條件",
+            "會考速算範例"
+          ],
+          "rows": [
+            [
+              "$S_n = \\frac{n(a_1+a_n)}{2}$",
+              "已知頭尾兩項與項數",
+              "$1 + 3 + 5 + \\dots + 19$（共 $10$ 項）：$\\frac{10(1+19)}{2} = 100$"
+            ],
+            [
+              "$S_n = \\frac{n[2a_1+(n-1)d]}{2}$",
+              "未知末項，已知 $a_1, d, n$",
+              "首項 $3$、公差 $4$，前 $10$ 項和 $= \\frac{10[6 + 9 \\times 4]}{2} = 210$"
+            ],
+            [
+              "$S_n = n \\times a_{\\frac{n+1}{2}}$",
+              "已知奇數項之正中間項",
+              "等差級數共 $11$ 項且 $a_6 = 15$，則 $S_{11} = 11 \\times 15 = 165$"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算如 $7 + 11 + 15 + \\dots + 43$ 的總和時，直接把末項 $43$ 當成項數 $n$ 代入公式。",
+          "correction": "錯！務必先算出**項數 $n$**！由 $a_n = a_1 + (n-1)d$ 得 $43 = 7 + (n-1)\\times 4 \\implies n - 1 = 9 \\implies n = 10$（或用口訣「$\\frac{\\text{末項}-\\text{首項}}{\\text{公差}} + 1$」）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：求項數、級數和與級數極值",
+          "problem_md": "已知等差數列 $25, 21, 17, \\dots$：\n1. 求前 $10$ 項的和 $S_{10}$。\n2. 問前幾項的和最大？最大值為何？",
+          "hint_md": "先求出首項 $a_1$ 與公差 $d$，第 2 題找出最後一個正數是第幾項。",
+          "solution_md": "1. $a_1 = 25$，$d = 21 - 25 = -4$。\n   $$S_{10} = \\frac{10[2(25) + (10 - 1)(-4)]}{2} = 5 \\times (50 - 36) = 70$$\n2. 令第 $n$ 項 $a_n = 25 + (n - 1)(-4) > 0 \\implies 29 - 4n > 0 \\implies n < 7.25$。\n   故 $a_7 = 25 + 6(-4) = 1 > 0$，$a_8 = -3 < 0$。\n   加到第 $7$ 項時和最大，最大值 $S_7 = \\frac{7(25 + 1)}{2} = 91$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "若 $5, x, 19$ 三數成等差數列，則 $x$ 的值為何？",
+      "options": [
+        "(A) $10$",
+        "(B) $24$",
+        "(C) $14$",
+        "(D) $12$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "利用等差中項性質：$x = \\frac{5 + 19}{2} = 12$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "已知等差數列 $3, 7, 11, \\dots, 79$，請問此數列共有幾項？",
+      "answer": "20",
+      "explanation_md": "$a_1 = 3, d = 4, a_n = 79$。由 $79 = 3 + (n-1)\\times 4 \\implies 76 = 4(n-1) \\implies n-1 = 19 \\implies n = 20$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "一個等差級數共有 $15$ 項，已知其總和 $S_{15} = 270$，且公差 $d = 3$，請求出此級數的首項 $a_1$ 與末項 $a_{15}$。",
+      "answer": "a_1 = -3, a_15 = 39",
+      "explanation_md": "因為項數 $15$ 為奇數，利用中項速算法：$S_{15} = 15 \\times a_8 = 270 \\implies a_8 = 18$。\n故首項 $a_1 = a_8 - 7d = 18 - 7 \\times 3 = -3$；\n末項 $a_{15} = a_8 + 7d = 18 + 7 \\times 3 = 39$。",
+      "answer_type": "calculation",
+      "answer_display": "$a_{1} = -3, a_{15} = 39$"
+    }
+  ],
+  "extensions": []
+}

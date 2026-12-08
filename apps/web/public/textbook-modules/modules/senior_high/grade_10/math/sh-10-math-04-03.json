@@ -1,0 +1,227 @@
+{
+  "id": "sh-10-math-04-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "4",
+    "unit_title": "第二冊 Ch4：三角比",
+    "section_code": "4-3",
+    "section_title": "正弦定理與餘弦定理",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "正弦定理",
+      "餘弦定理",
+      "外接圓半徑",
+      "三角形面積",
+      "海龍公式",
+      "三角測量",
+      "108課綱"
+    ],
+    "estimated_minutes": 60
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：正弦定理、外接圓半徑與三角形面積公式",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "在 $\\triangle ABC$ 中，三內角 $A, B, C$ 的對邊長分別為 $a, b, c$，外接圓半徑為 $R$：\n1. **正弦定理**：\n   $$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$$\n   （推論：**邊長比等於對角正弦比** $a : b : c = \\sin A : \\sin B : \\sin C$；邊角轉換 $a = 2R\\sin A$）。\n2. **三角形面積公式**：\n   $$\\triangle ABC = \\frac{1}{2}bc\\sin A = \\frac{1}{2}ca\\sin B = \\frac{1}{2}ab\\sin C = \\frac{abc}{4R} = r s$$\n   （其中 $r$ 為內切圓半徑，$s = \\frac{a+b+c}{2}$ 為半周長）。"
+      },
+      "markdown_content": "正弦定理將三角形的**三邊長、三內角的正弦值與外接圓直徑 $2R$** 緊密連結在一起。當題目出現「兩角一邊（AAS / ASA）」、求「外接圓半徑 $R$」，或給定「邊長比例與角度關係」時，正弦定理是最直接的解題利器。\n\n### 1. 圓周角與直徑證明正弦定理\n作 $\\triangle ABC$ 的外接圓（圓心 $O$、半徑 $R$），並連接 $BO$ 延長交圓於 $D$，使 $\\overline{BD} = 2R$ 為外接圓直徑。因為半圓所對圓周角為直角（$\\angle BCD = 90^\\circ$），且同弧 $\\widehat{BC}$ 所對的圓周角 $\\angle D = \\angle A$（當 $A$ 為銳角時），因此在直角 $\\triangle BCD$ 中立刻得出 $\\sin A = \\sin D = \\frac{a}{2R}$，即 $\\frac{a}{\\sin A} = 2R$（鈍角與直角情形亦可由圓內接四邊形對角互補 $\\sin(180^\\circ - A) = \\sin A$ 推廣成立）。\n\n### 2. 兩邊一對角（SSA）的「兩解」判別\n已知 $a, b$ 與 $\\angle A$ 求 $\\angle B$ 時，由 $\\sin B = \\frac{b\\sin A}{a}$ 算出 $\\sin B$ 後：\n- 若 $\\sin B > 1$，無解（無法構成三角形）。\n- 若 $0 < \\sin B < 1$ 且 $A$ 為銳角、$a < b$，則 $\\angle B$ 同時可能有**銳角**與**鈍角**兩個互補解，須檢驗 $A + B < 180^\\circ$ 是否均滿足；若 $a \\ge b$（大邊對大角），則 $B$ 必為銳角，只有唯一解。",
+      "tables": [
+        {
+          "caption": "三角形面積五大常用公式與適用條件對照表",
+          "headers": [
+            "面積公式",
+            "所需已知條件",
+            "常見搭配題型"
+          ],
+          "rows": [
+            [
+              "$\\triangle = \\frac{1}{2} a h_a$",
+              "底邊 $a$ 與對應高 $h_a$",
+              "基本幾何與直角高計算"
+            ],
+            [
+              "$\\triangle = \\frac{1}{2} bc \\sin A$",
+              "兩鄰邊 $b, c$ 與其夾角 $A$",
+              "SAS 面積、內角平分線分割面積比"
+            ],
+            [
+              "$\\triangle = \\frac{abc}{4R}$",
+              "三邊長 $a,b,c$ 與外接圓半徑 $R$",
+              "先由海龍求面積，再反求外接圓半徑 $R$"
+            ],
+            [
+              "$\\triangle = r \\cdot s$",
+              "內切圓半徑 $r$ 與半周長 $s=\\frac{a+b+c}{2}$",
+              "已知三邊長反求內切圓半徑 $r = \\frac{\\triangle}{s}$"
+            ],
+            [
+              "$\\triangle = \\sqrt{s(s-a)(s-b)(s-c)}$",
+              "三邊長 $a, b, c$（海龍公式）",
+              "三邊長為整數或易化簡根式時直接求面積"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-law-of-sines",
+          "kind": "svg",
+          "caption": "圖 4-3-1：利用外接圓直徑 BD = 2R 與圓周角性質證明正弦定理 a / sinA = 2R",
+          "alt_text": "圓內接三角形 ABC 與直徑 BD 構成直角三角形 BCD，標示角 A 等於角 D 及直角角 BCD，說明 sinA = sinD = a / 2R",
+          "code": "<svg viewBox=\"0 0 360 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"8\" width=\"340\" height=\"190\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <!-- Circumcircle center (130, 102), radius 70 -->\n  <circle cx=\"130\" cy=\"102\" r=\"70\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <circle cx=\"130\" cy=\"102\" r=\"3\" fill=\"#0f172a\"/>\n  <text x=\"122\" y=\"96\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">O</text>\n  <!-- Points: B(88, 158), D(172, 46), C(186, 144), A(74, 60) -->\n  <polygon points=\"74,60 88,158 186,144\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n  <!-- Diameter BD and segment CD -->\n  <line x1=\"88\" y1=\"158\" x2=\"172\" y2=\"46\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <line x1=\"186\" y1=\"144\" x2=\"172\" y2=\"46\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n  <!-- Right angle mark at C(186,144): CB=(-98,14), CD=(-14,-98) unit*10 => (-9.9,1.4) & (-1.4,-9.9) -->\n  <polyline points=\"176.1,145.4 174.7,135.5 184.6,134.1\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.6\"/>\n  <!-- Vertices -->\n  <circle cx=\"74\" cy=\"60\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"88\" cy=\"158\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"186\" cy=\"144\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"172\" cy=\"46\" r=\"3.5\" fill=\"#dc2626\"/>\n  <text x=\"62\" y=\"56\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n  <text x=\"76\" y=\"172\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n  <text x=\"193\" y=\"152\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">C</text>\n  <text x=\"177\" y=\"42\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">D</text>\n  <text x=\"142\" y=\"166\" font-size=\"13\" font-weight=\"bold\" fill=\"#0284c7\">a</text>\n  <text x=\"134\" y=\"114\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#dc2626\">2R</text>\n  <!-- Annotation -->\n  <text x=\"222\" y=\"74\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">∠A = ∠D（同弧BC）</text>\n  <text x=\"222\" y=\"98\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">∠BCD = 90°（直徑所對）</text>\n  <text x=\"222\" y=\"124\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#1d4ed8\">⇒ sin A = sin D = a / 2R</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「在 $\\triangle ABC$ 中，若 $\\angle A : \\angle B : \\angle C = 1 : 2 : 3$，則三邊長比 $a : b : c = 1 : 2 : 3$。」",
+          "correction": "錯！三邊長比等於**對角正弦值的比**，而非角度比！當內角為 $30^\\circ, 60^\\circ, 90^\\circ$ 時，邊長比應為 $\\sin 30^\\circ : \\sin 60^\\circ : \\sin 90^\\circ = \\frac{1}{2} : \\frac{\\sqrt{3}}{2} : 1 = 1 : \\sqrt{3} : 2$。"
+        },
+        {
+          "myth": "「在 $\\triangle ABC$ 中已知 $a=2\\sqrt{2},\\ b=2\\sqrt{3},\\ \\angle A = 45^\\circ$，算出 $\\sin B = \\frac{\\sqrt{3}}{2}$ 後，直接認定 $\\angle B = 60^\\circ$。」",
+          "correction": "錯！這是典型的 **SSA 兩解情形**！因為 $b > a$ 且 $\\angle A = 45^\\circ$ 為銳角，滿足 $\\sin B = \\frac{\\sqrt{3}}{2}$ 的內角除了 $60^\\circ$ 之外，$120^\\circ$ 亦滿足 $45^\\circ + 120^\\circ = 165^\\circ < 180^\\circ$，故此題共有**兩組解**（$\\angle B = 60^\\circ$ 或 $120^\\circ$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：正弦定理與外接圓半徑應用",
+          "problem_md": "在 $\\triangle ABC$ 中，已知 $\\angle B = 45^\\circ$、$\\angle C = 75^\\circ$ 且 $b = \\overline{AC} = 4\\sqrt{2}$。試求：\n(1) $\\triangle ABC$ 的外接圓半徑 $R$。\n(2) 邊長 $a = \\overline{BC}$。",
+          "hint_md": "先利用三角形內角和 $180^\\circ$ 求出 $\\angle A$，再套用正弦定理 $\\frac{b}{\\sin B} = \\frac{a}{\\sin A} = 2R$。",
+          "solution_md": "1. **求第三角**：\n   $$\\angle A = 180^\\circ - 45^\\circ - 75^\\circ = 60^\\circ$$\n2. **求外接圓半徑 $R$**：\n   由正弦定理 $\\frac{b}{\\sin B} = 2R$，代入 $b = 4\\sqrt{2}$ 與 $\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$：\n   $$2R = \\frac{4\\sqrt{2}}{\\frac{\\sqrt{2}}{2}} = 8 \\implies R = 4$$\n3. **求邊長 $a$**：\n   $$a = 2R\\sin A = 8 \\times \\sin 60^\\circ = 8 \\times \\frac{\\sqrt{3}}{2} = 4\\sqrt{3}$$"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：角平分線與面積分割法",
+          "problem_md": "在 $\\triangle ABC$ 中，已知 $\\overline{AB} = 6$、$\\overline{AC} = 4$ 且 $\\angle BAC = 120^\\circ$。若 $\\angle BAC$ 的內角平分線交 $\\overline{BC}$ 於 $D$ 點，求線段 $\\overline{AD}$ 的長度。",
+          "hint_md": "利用「大三角形面積 $= \\triangle ABD$ 面積 $+ \\triangle ACD$ 面積」列式即可直接求出 $\\overline{AD}$。",
+          "solution_md": "1. 令 $\\overline{AD} = x$，因 $\\overline{AD}$ 平分 $\\angle BAC = 120^\\circ$，故 $\\angle BAD = \\angle CAD = 60^\\circ$。\n2. 由 $\\triangle ABC = \\triangle ABD + \\triangle ACD$ 及兩邊夾角面積公式：\n   $$\\frac{1}{2}(6)(4)\\sin 120^\\circ = \\frac{1}{2}(6)(x)\\sin 60^\\circ + \\frac{1}{2}(4)(x)\\sin 60^\\circ$$\n3. 因 $\\sin 120^\\circ = \\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$，兩邊約去 $\\frac{1}{2}\\sin 60^\\circ$ 得：\n   $$24 = 6x + 4x = 10x \\implies x = \\frac{24}{10} = \\frac{12}{5}$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：餘弦定理、銳鈍角判別與海龍公式",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "在 $\\triangle ABC$ 中，三邊長為 $a, b, c$：\n1. **餘弦定理（邊長式，SAS 求第三邊）**：\n   $$a^2 = b^2 + c^2 - 2bc\\cos A$$\n   $$b^2 = c^2 + a^2 - 2ca\\cos B,\\qquad c^2 = a^2 + b^2 - 2ab\\cos C$$\n2. **餘弦定理（角度式，SSS 求內角餘弦）**：\n   $$\\cos A = \\frac{b^2 + c^2 - a^2}{2bc}$$\n3. **三角形形狀判別**（設 $c$ 為最大邊）：\n   - $a^2 + b^2 > c^2 \\iff \\angle C < 90^\\circ \\iff$ **銳角三角形**。\n   - $a^2 + b^2 = c^2 \\iff \\angle C = 90^\\circ \\iff$ **直角三角形**。\n   - $a^2 + b^2 < c^2 \\iff \\angle C > 90^\\circ \\iff$ **鈍角三角形**。\n4. **海龍公式（Heron's Formula）**：令半周長 $s = \\frac{a+b+c}{2}$，則面積為\n   $$\\triangle ABC = \\sqrt{s(s-a)(s-b)(s-c)}$$"
+      },
+      "markdown_content": "餘弦定理可視為**廣義的畢氏定理**：當夾角 $A = 90^\\circ$ 時，$\\cos 90^\\circ = 0$，公式即退化為熟悉的 $a^2 = b^2 + c^2$。若夾角為銳角，減去修正項 $2bc\\cos A > 0$；若夾角為鈍角，因 $\\cos A < 0$，對邊平方反而比 $b^2+c^2$ 更大。\n\n### 1. 解三角形的四大策略與測量應用\n面對解三角形或立體／平面三角測量題（仰角、俯角、方位角），應先畫出示意圖並依已知條件選擇定理：\n- 已知 **SAS**（兩邊一夾角）或 **SSS**（三邊）：優先使用**餘弦定理**。\n- 已知 **ASA / AAS**（兩角一邊）或牽涉**外接圓半徑 $R$**：優先使用**正弦定理**。\n- 遇到**圓內接四邊形**：利用「對角互補（$A + C = 180^\\circ \\implies \\cos C = -\\cos A$）」，對公共對角線兩次使用餘弦定理即可解出對角線長與內角！\n\n### 2. 海龍公式推導與使用時機\n海龍公式是由 $\\triangle = \\frac{1}{2}ab\\sin C = \\frac{1}{2}ab\\sqrt{1 - \\cos^2 C}$ 結合餘弦定理因式分解推導而來。當三邊長為整數或半周長 $s$ 為整數時，直接套海龍公式最迅速；若三邊長帶有根號（如 $\\sqrt{5}, \\sqrt{10}, \\sqrt{13}$），改用「餘弦定理先求 $\\cos C$，再求 $\\sin C$ 代入 $\\frac{1}{2}ab\\sin C$」會比海龍公式好算得多！",
+      "tables": [
+        {
+          "caption": "解三角形已知條件與最佳切入定理速查表",
+          "headers": [
+            "已知條件類型",
+            "解的唯一性",
+            "建議優先採用定理與流程"
+          ],
+          "rows": [
+            [
+              "SSS（三邊長）",
+              "唯一解（須滿足任兩邊和 $>$ 第三邊）",
+              "餘弦定理求最大角，或海龍公式求面積"
+            ],
+            [
+              "SAS（兩邊與夾角）",
+              "唯一解",
+              "餘弦定理求對邊，面積直接用 $\\frac{1}{2}bc\\sin A$"
+            ],
+            [
+              "ASA / AAS（兩角與一邊）",
+              "唯一解（兩角和 $< 180^\\circ$）",
+              "內角和求第三角，再用正弦定理求另兩邊"
+            ],
+            [
+              "SSA（兩邊與對角）",
+              "可能無解、一解或兩解",
+              "正弦定理求對角（留意互補鈍角），或列餘弦定理一元二次方程式求第三邊"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-law-of-cosines",
+          "kind": "svg",
+          "caption": "圖 4-3-2：作底邊高 AH 推導餘弦定理 c² = a² + b² - 2ab cosC",
+          "alt_text": "三角形 ABC 底邊為 BC = a，從頂點 A 作垂線高 h = b sinC 交 BC 於 H，標示 HC = b cosC 與 BH = a - b cosC",
+          "code": "<svg viewBox=\"0 0 380 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"8\" width=\"360\" height=\"170\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <!-- Triangle A(240, 38), B(55, 138), C(315, 138), H(240, 138) -->\n  <polygon points=\"240,38 55,138 315,138\" fill=\"#ecfdf5\" fill-opacity=\"0.55\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n  <!-- Altitude AH -->\n  <line x1=\"240\" y1=\"38\" x2=\"240\" y2=\"138\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <polyline points=\"230,138 230,128 240,128\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <!-- Points -->\n  <circle cx=\"240\" cy=\"38\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"55\" cy=\"138\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"315\" cy=\"138\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"240\" cy=\"138\" r=\"3.5\" fill=\"#dc2626\"/>\n  <!-- Labels -->\n  <text x=\"240\" y=\"27\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n  <text x=\"42\" y=\"144\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n  <text x=\"323\" y=\"144\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">C</text>\n  <text x=\"240\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">H</text>\n  <text x=\"138\" y=\"80\" font-size=\"13\" font-weight=\"bold\" fill=\"#0284c7\">c</text>\n  <text x=\"288\" y=\"82\" font-size=\"13\" font-weight=\"bold\" fill=\"#0284c7\">b</text>\n  <text x=\"246\" y=\"94\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">b sinC</text>\n  <text x=\"148\" y=\"154\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f766e\">a - b cosC</text>\n  <text x=\"280\" y=\"154\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f766e\">b cosC</text>\n  <text x=\"185\" y=\"171\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">由 △ABH 畢氏定理：c² = (b sinC)² + (a - b cosC)² = a² + b² - 2ab cosC</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「三邊長為 $4, 5, 6$ 的三角形，因為 $4^2 + 6^2 > 5^2$，所以它是銳角三角形（檢驗其中一組邊平方和即可）。」",
+          "correction": "不能隨便挑兩邊！必須檢查「**最大邊的平方**」與另外兩邊平方和的大小關係！例如邊長 $2, 3, 4$，雖然 $2^2 + 4^2 > 3^2$，但最大邊是 $4$，且 $2^2 + 3^2 = 13 < 4^2 = 16$，所以它其實是**鈍角三角形**。"
+        },
+        {
+          "myth": "「邊長為 $\\sqrt{5}, \\sqrt{10}, \\sqrt{13}$ 的三角形求面積時，硬背海龍公式一定最快。」",
+          "correction": "當邊長為帶根號的無理數時，半周長 $s$ 與 $s-a$ 非常難化簡！此時改用餘弦定理算出 $\\cos C = \\frac{5 + 10 - 13}{2\\sqrt{50}} = \\frac{1}{5\\sqrt{2}}$，進而得 $\\sin C = \\frac{7}{5\\sqrt{2}}$，再代入 $\\triangle = \\frac{1}{2}\\sqrt{5}\\cdot\\sqrt{10}\\cdot\\frac{7}{5\\sqrt{2}} = \\frac{7}{2}$，遠比海龍公式快速且不易算錯。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：餘弦定理與最大角求解",
+          "problem_md": "已知 $\\triangle ABC$ 的三邊長分別為 $a = 3,\\ b = 5,\\ c = 7$，試求：\n(1) $\\triangle ABC$ 的最大內角度數。\n(2) $\\triangle ABC$ 的面積與外接圓半徑 $R$。",
+          "hint_md": "大邊對大角，最大邊 $c=7$ 所對的 $\\angle C$ 即為最大內角。",
+          "solution_md": "1. **求最大內角 $\\angle C$**：\n   由餘弦定理角度式：\n   $$\\cos C = \\frac{a^2 + b^2 - c^2}{2ab} = \\frac{3^2 + 5^2 - 7^2}{2(3)(5)} = \\frac{9 + 25 - 49}{30} = \\frac{-15}{30} = -\\frac{1}{2}$$\n   因 $0^\\circ < C < 180^\\circ$，故 $\\angle C = 120^\\circ$。\n2. **求面積與外接圓半徑**：\n   - 面積 $\\triangle ABC = \\frac{1}{2}ab\\sin C = \\frac{1}{2}(3)(5)\\sin 120^\\circ = \\frac{15}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{15\\sqrt{3}}{4}$。\n   - 由正弦定理 $2R = \\frac{c}{\\sin C} = \\frac{7}{\\frac{\\sqrt{3}}{2}} = \\frac{14}{\\sqrt{3}}$，故 $R = \\frac{7}{\\sqrt{3}} = \\frac{7\\sqrt{3}}{3}$。"
+        },
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：圓內接四邊形的餘弦定理連用",
+          "problem_md": "圓內接四邊形 $ABCD$ 中，已知 $\\overline{AB} = 2$、$\\overline{BC} = 3$、$\\overline{CD} = 4$、$\\overline{DA} = 5$，試求對角線 $\\overline{AC}$ 的長度與 $\\cos B$。",
+          "hint_md": "在 $\\triangle ABC$ 與 $\\triangle ADC$ 中分別對 $\\overline{AC}^2$ 列餘弦定理，並利用圓內接四邊形對角互補 $\\cos D = -\\cos B$。",
+          "solution_md": "1. 因 $ABCD$ 為圓內接四邊形，故 $\\angle B + \\angle D = 180^\\circ$，即 $\\cos D = -\\cos B$。\n2. 分別在 $\\triangle ABC$ 與 $\\triangle ADC$ 中使用餘弦定理表示 $\\overline{AC}^2$：\n   - $\\overline{AC}^2 = 2^2 + 3^2 - 2(2)(3)\\cos B = 13 - 12\\cos B$\n   - $\\overline{AC}^2 = 4^2 + 5^2 - 2(4)(5)\\cos D = 41 + 40\\cos B$\n3. 令兩式相等解 $\\cos B$：\n   $$13 - 12\\cos B = 41 + 40\\cos B \\implies 52\\cos B = -28 \\implies \\cos B = -\\frac{7}{13}$$\n4. 代回求 $\\overline{AC}$：\n   $$\\overline{AC}^2 = 13 - 12\\left(-\\frac{7}{13}\\right) = \\frac{169 + 84}{13} = \\frac{253}{13} \\implies \\overline{AC} = \\sqrt{\\frac{253}{13}} = \\frac{\\sqrt{3289}}{13}$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "在 $\\triangle ABC$ 中，已知三邊長滿足 $\\sin A : \\sin B : \\sin C = 3 : 5 : 7$，則 $\\cos C$ 的值為何？",
+      "options": [
+        "(A) $-\\frac{11}{14}$",
+        "(B) $\\frac{1}{2}$",
+        "(C) $-\\frac{1}{2}$",
+        "(D) $\\frac{13}{14}$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "由正弦定理，三邊長比 $a : b : c = \\sin A : \\sin B : \\sin C = 3 : 5 : 7$。設 $a = 3k,\\ b = 5k,\\ c = 7k$（$k > 0$），代入餘弦定理得 $\\cos C = \\frac{(3k)^2 + (5k)^2 - (7k)^2}{2(3k)(5k)} = \\frac{9 + 25 - 49}{30} = -\\frac{15}{30} = -\\frac{1}{2}$（即 $\\angle C = 120^\\circ$）。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "已知 $\\triangle ABC$ 的三邊長分別為 $5, 6, 7$，則其內切圓半徑 $r$ 為 ______。（以最簡根式作答）",
+      "answer": "2√6 / 3",
+      "explanation_md": "先算半周長 $s = \\frac{5 + 6 + 7}{2} = 9$。由海龍公式得面積 $\\triangle = \\sqrt{9(9-5)(9-6)(9-7)} = \\sqrt{9 \\times 4 \\times 3 \\times 2} = 6\\sqrt{6}$。再由面積公式 $\\triangle = r \\cdot s$，得 $6\\sqrt{6} = 9r \\implies r = \\frac{6\\sqrt{6}}{9} = \\frac{2\\sqrt{6}}{3}$。",
+      "answer_type": "fill_in",
+      "answer_display": "$\\dfrac{2\\sqrt{6}}{3}$"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "海岸線上東西向相距 $100$ 公尺的兩觀測站 $A, B$ 同時測得海面上一艘船 $P$。觀測站 $A$ 測得船在北偏東 $30^\\circ$ 方向，觀測站 $B$（在 $A$ 的正東方）測得船在北偏西 $15^\\circ$ 方向。\n(1) 求 $\\triangle ABP$ 中 $\\angle P$ 的度數。\n(2) 求觀測站 $B$ 與船 $P$ 的距離 $\\overline{BP}$。",
+      "answer": "(1) 45°；(2) 50√6 公尺",
+      "explanation_md": "1. **畫出方位角並求各內角**：\n   $B$ 在 $A$ 正東方，故 $\\overline{AB}$ 為東西向。\n   - $A$ 測得 $P$ 在北偏東 $30^\\circ$，故 $\\angle PAB = 90^\\circ - 30^\\circ = 60^\\circ$。\n   - $B$ 測得 $P$ 在北偏西 $15^\\circ$，故 $\\angle PBA = 90^\\circ - 15^\\circ = 75^\\circ$。\n   - 因此 $\\angle P = 180^\\circ - 60^\\circ - 75^\\circ = 45^\\circ$。\n2. **求距離 $\\overline{BP}$**：\n   由正弦定理 $\\frac{\\overline{BP}}{\\sin \\angle PAB} = \\frac{\\overline{AB}}{\\sin \\angle P}$，代入數值：\n   $$\\frac{\\overline{BP}}{\\sin 60^\\circ} = \\frac{100}{\\sin 45^\\circ} \\implies \\overline{BP} = 100 \\times \\frac{\\frac{\\sqrt{3}}{2}}{\\frac{\\sqrt{2}}{2}} = \\frac{100\\sqrt{3}}{\\sqrt{2}} = 50\\sqrt{6}\\text{ 公尺}$$",
+      "answer_type": "calculation",
+      "answer_display": "$(1)\\ 45{}^\\circ$；$(2)\\ 50\\sqrt{6}$ 公尺"
+    }
+  ],
+  "extensions": [
+    "ext-math-stewart"
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "id": "jh-7-math-04-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "4",
+    "unit_title": "第二冊 Ch1：二元一次聯立方程式",
+    "section_code": "1-1",
+    "section_title": "二元一次方程式",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 2,
+    "tags": [
+      "二元一次式",
+      "二元一次方程式",
+      "方程式的解",
+      "整數解",
+      "108課綱"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "jh-7-math-03-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：二元一次式與二元一次方程式的意義",
+      "highlight_box": {
+        "label": "核心定義",
+        "content_md": "1. **二元一次式**：含有**兩種未知數**（通常設為 $x, y$），且每個未知數的最高次數都是 **$1$** 的代數式（不可出現 $xy$ 乘積項，也不可讓未知數在分母）。\n2. **二元一次方程式**：含有兩種未知數且最高次數為 $1$ 的**等式**，一般可整理為 $ax + by = c$（其中 $a \\neq 0$ 且 $b \\neq 0$）。"
+      },
+      "markdown_content": "當生活中有兩個互相關聯的未知數量時，分別設為 $x$ 與 $y$ 會比只設一個 $x$ 更直觀好列式。\n\n### 二元一次式的化簡原則\n與一元一次式相同，**只能合併同類項**：\n- $x$ 項與 $x$ 項合併（例如 $3x - 5x = -2x$）\n- $y$ 項與 $y$ 項合併（例如 $2y + 4y = 6y$）\n- 常數項與常數項合併\n- **重要**：$x$ 項與 $y$ 項**不是同類項**，不能再合併！",
+      "visuals": [
+        {
+          "visual_id": "vis-linear-eq-solutions",
+          "kind": "svg",
+          "caption": "圖 1-1-1：二元一次方程式 2x + y = 6 的解在坐標平面上形成一條直線",
+          "alt_text": "坐標平面上繪有直線 2x + y = 6，標出整數解 (0,6)、(1,4)、(2,2)、(3,0)",
+          "code": "<svg viewBox=\"0 0 360 240\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs><marker id=\"arr74\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/></marker></defs>\n  <line x1=\"40\" y1=\"190\" x2=\"310\" y2=\"190\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr74)\"/>\n  <line x1=\"100\" y1=\"225\" x2=\"100\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr74)\"/>\n  <text x=\"316\" y=\"194\" font-size=\"12\" font-weight=\"bold\">x</text>\n  <text x=\"106\" y=\"24\" font-size=\"12\" font-weight=\"bold\">y</text>\n  <text x=\"86\" y=\"206\" font-size=\"11\" fill=\"#475569\">O</text>\n  <!-- scale: 1 unit = 40px on x, 22px on y; origin (100,190) -->\n  <!-- Line 2x+y=6: (-0.5, 7)->(80,36) to (3.8, -1.6)->(252,225.2) -->\n  <line x1=\"80\" y1=\"36\" x2=\"252\" y2=\"225.2\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <circle cx=\"100\" cy=\"58\" r=\"4.2\" fill=\"#dc2626\"/><text x=\"108\" y=\"56\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">(0, 6)</text>\n  <circle cx=\"140\" cy=\"102\" r=\"4.2\" fill=\"#dc2626\"/><text x=\"148\" y=\"100\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">(1, 4)</text>\n  <circle cx=\"180\" cy=\"146\" r=\"4.2\" fill=\"#dc2626\"/><text x=\"188\" y=\"144\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">(2, 2)</text>\n  <circle cx=\"220\" cy=\"190\" r=\"4.2\" fill=\"#dc2626\"/><text x=\"224\" y=\"182\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">(3, 0)</text>\n  <text x=\"245\" y=\"90\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">2x + y = 6</text>\n</svg>"
+        }
+      ],
+      "tables": [
+        {
+          "caption": "式子分類辨識表（判斷是否為二元一次方程式）",
+          "headers": [
+            "數學式子",
+            "是否為二元一次方程式",
+            "判別原因"
+          ],
+          "rows": [
+            [
+              "$2x - 3y = 7$",
+              "**是**",
+              "含 $x, y$ 兩種未知數，次數皆為 $1$ 且有等號"
+            ],
+            [
+              "$4x + 5y - 9$",
+              "**否**（為二元一次式）",
+              "沒有等號「$=$」"
+            ],
+            [
+              "$3x + 2xy = 6$",
+              "**否**",
+              "$xy$ 項是兩個一次相乘，次數為 $2$ 次"
+            ],
+            [
+              "$\\frac{1}{x} + y = 4$",
+              "**否**",
+              "未知數 $x$ 在分母（非整式）"
+            ],
+            [
+              "$x + 2y = x - 3$",
+              "**否**",
+              "化簡後 $x$ 抵消變成 $2y = -3$，只剩一元"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "化簡 $3x + 2y$ 時，以為可以合併成 $5xy$。",
+          "correction": "大錯！$3x$ 與 $2y$ 是不同種類的未知數，就像「$3$ 顆蘋果加 $2$ 根香蕉」不能合併成「$5$ 根蘋果香蕉」一樣，維持 $3x + 2y$ 即可。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：二元一次式的化簡與代入求值",
+          "problem_md": "先化簡 $2(3x - y + 1) - 3(x - 2y + 4)$，再求當 $x = 2,\\ y = -1$ 時的值。",
+          "solution_md": "1. 去括號並合併同類項：\n$$\\text{原式} = 6x - 2y + 2 - 3x + 6y - 12 = (6-3)x + (-2+6)y + (2-12) = 3x + 4y - 10$$\n2. 代入 $x = 2,\\ y = -1$：\n$$3(2) + 4(-1) - 10 = 6 - 4 - 10 = -8$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：二元一次方程式的解與整數解討論",
+      "highlight_box": {
+        "label": "核心觀念",
+        "content_md": "1. 能使二元一次方程式等號左、右兩邊相等的 $x, y$ 數值配對（記為 $x = p,\\ y = q$ 或數對 $(p, q)$），稱為該方程式的**一組解**。\n2. 在沒有其他限制條件下，一個二元一次方程式共有**無限多組解**。\n3. 若題目限定 $x, y$ 為**正整數**（或非負整數），通常只有**有限組解**，可用「列表法」從係數較大的未知數開始代入測試。"
+      },
+      "markdown_content": "為什麼單獨一條二元一次方程式會有無限多組解？因為只要我們任選一個 $x$ 的數值代入，方程式就會退化成一元一次方程式，進而算出對應的 $y$。\n\n### 找正整數解的省時技巧\n遇到像 $3x + 5y = 32$ 要求正整數解（$x, y$ 皆為 $\\ge 1$ 的整數）時：\n- **優先從係數較大的未知數（$y$，係數 $5$）開始代入** $y = 1, 2, 3, \\dots$，因為要試的次數最少，最不容易漏掉！",
+      "tables": [
+        {
+          "caption": "以列表法找 $3x + 5y = 32$ 的正整數解（從係數較大的 $y$ 開始試）",
+          "headers": [
+            "代入 $y$ 值",
+            "算得 $3x = 32 - 5y$",
+            "$x$ 是否為正整數",
+            "是否為正整數解"
+          ],
+          "rows": [
+            [
+              "$y = 1$",
+              "$3x = 27$",
+              "$x = 9$（是）",
+              "**$(9, 1)$ 符合**"
+            ],
+            [
+              "$y = 2$",
+              "$3x = 22$",
+              "$x = \\frac{22}{3}$（否）",
+              "不符合"
+            ],
+            [
+              "$y = 3$",
+              "$3x = 17$",
+              "$x = \\frac{17}{3}$（否）",
+              "不符合"
+            ],
+            [
+              "$y = 4$",
+              "$3x = 12$",
+              "$x = 4$（是）",
+              "**$(4, 4)$ 符合**"
+            ],
+            [
+              "$y = 5$",
+              "$3x = 7$",
+              "$x = \\frac{7}{3}$（否）",
+              "不符合"
+            ],
+            [
+              "$y = 6$",
+              "$3x = 2$",
+              "$x = \\frac{2}{3}$（否）",
+              "不符合（$y \\ge 7$ 則 $x < 0$）"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "題目問「$2x + y = 6$ 共有幾組**正整數解**？」時，把 $(0, 6)$ 與 $(3, 0)$ 也算進去。",
+          "correction": "錯！**$0$ 不是正整數**！正整數是指 $1, 2, 3, \\dots$。所以 $2x+y=6$ 的正整數解只有 $(1, 4)$ 與 $(2, 2)$ 共 $2$ 組（若題目問「非負整數解」才包含 $0$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：情境列式與正整數解個數",
+          "problem_md": "小琪想買單價 $15$ 元的原子筆 $x$ 枝與單價 $25$ 元的螢光筆 $y$ 枝，總共花了 $190$ 元（兩種筆至少都要買 $1$ 枝）。\n(1) 請依題意列出二元一次方程式。\n(2) 請問共有幾種不同的購買組合？",
+          "hint_md": "「兩種筆至少都要買 $1$ 枝」代表 $x, y$ 必須是正整數，先將方程式同除以 $5$ 化簡再列表！",
+          "solution_md": "(1) 依總金額列式：$15x + 25y = 190$（兩邊同除以 $5$ 可簡化為 $3x + 5y = 38$）。\n(2) 從係數較大的 $y$ 開始代入正整數測試：\n- $y = 1 \\implies 3x = 33 \\implies x = 11$（合）\n- $y = 2 \\implies 3x = 28$（不整除）\n- $y = 3 \\implies 3x = 23$（不整除）\n- $y = 4 \\implies 3x = 18 \\implies x = 6$（合）\n- $y = 5 \\implies 3x = 13$（不整除）\n- $y = 6 \\implies 3x = 8$（不整除）\n- $y = 7 \\implies 3x = 3 \\implies x = 1$（合）\n- $y \\ge 8 \\implies 3x < 0$（不合）\n答：共有 **$3$ 種**組合，分別為 $(11, 1)$、$(6, 4)$、$(1, 7)$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一組數是二元一次方程式 $3x - 2y = 12$ 的解？",
+      "options": [
+        "(A) $x = 2,\\ y = 3$",
+        "(B) $x = 6,\\ y = -3$",
+        "(C) $x = -2,\\ y = 3$",
+        "(D) $x = 2,\\ y = -3$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "代入檢驗：(A) $6-6=0 \\neq 12$；(D) $3(2) - 2(-3) = 6 + 6 = 12$（符合）；(C) $-6-6=-12$；(B) $18+6=24$。選 (D)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "已知 $x = 3,\\ y = -2$ 是方程式 $ax + 5y = 11$ 的一組解，則 $a = $ ____。",
+      "answer": "7",
+      "explanation_md": "代入得 $3a + 5(-2) = 11 \\implies 3a - 10 = 11 \\implies 3a = 21 \\implies a = 7$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "已知 $x, y$ 皆為**正整數**，則二元一次方程式 $2x + 3y = 20$ 共有幾組解？",
+      "options": [
+        "(A) $3$ 組",
+        "(B) $2$ 組",
+        "(C) $4$ 組",
+        "(D) $5$ 組"
+      ],
+      "answer": "(A)",
+      "explanation_md": "從 $y$ 開始代入正整數：$y=2 \\implies x=7$；$y=4 \\implies x=4$；$y=6 \\implies x=1$；$y=1,3,5$ 皆不整除，$y \\ge 7$ 則 $x < 0$。故共有 $3$ 組解。選 (A)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "小琪用 $200$ 元買每枝 $15$ 元的原子筆 $x$ 枝與每枝 $25$ 元的螢光筆 $y$ 枝，恰好把錢花完。若 $x, y$ 皆為正整數，試列出二元一次方程式並求出所有可能的 $(x, y)$ 組合。",
+      "answer": "15x + 25y = 200；(10, 2) 或 (5, 5)",
+      "explanation_md": "依題意列式：$15x + 25y = 200$，兩邊同除以 $5$ 化簡為 $3x + 5y = 40$。代入正整數 $y$ 測試：$y=2 \\implies x=10$；$y=5 \\implies x=5$（其餘 $y=1,3,4,6,7$ 均不整除，$y \\ge 8$ 則 $x \\le 0$）。故共有 $(10, 2)$ 與 $(5, 5)$ 兩組解。",
+      "answer_type": "calculation",
+      "answer_display": "$15x + 25y = 200$；$(10, 2)$ 或 $(5, 5)$"
+    }
+  ],
+  "extensions": []
+}

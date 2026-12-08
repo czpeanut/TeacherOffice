@@ -1,0 +1,338 @@
+{
+  "id": "jh-8-sci-02-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "下",
+    "subject": "science",
+    "subject_name": "自然（理化／地科）",
+    "unit_code": "2",
+    "unit_title": "第四冊：化學反應、酸鹼鹽、有機物與力與壓力",
+    "section_code": "2-1",
+    "section_title": "原子與分子、元素週期表、莫耳數與質量守恆",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "原子結構",
+      "元素週期表",
+      "原子量與分子量",
+      "莫耳數",
+      "質量守恆",
+      "化學方程式",
+      "108課綱"
+    ],
+    "estimated_minutes": 55
+  },
+  "prerequisites": [
+    "jh-8-sci-01-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：原子結構、元素週期表與化學式",
+      "highlight_box": {
+        "label": "核心觀念",
+        "content_md": "1. **原子構造**：原子由中心帶正電的**原子核**（含**質子** $p^+$ 與**中子** $n^0$）及核外繞行的帶負電**電子**（$e^-$）組成；體積主要由電子運動範圍決定，質量幾乎集中於原子核。\n2. **數字關係**：\n   - **原子序 $=$ 質子數**（決定元素種類）；電中性原子中，**質子數 $=$ 電子數**。\n   - **質量數 $=$ 質子數 $+$ 中子數**。"
+      },
+      "markdown_content": "物質由**元素**組成，保持元素化學性質的最小粒子為**原子**，而呈現純物質特性的最小粒子為**分子**（如 $\\text{O}_2$ 為雙原子分子、$\\text{He}$ 為單原子分子、$\\text{H}_2\\text{O}$ 為三原子分子）。\n\n- **元素週期表規律**：\n  - 現代週期表依**原子序**由小到大排列，共有 $7$ 個橫列（**週期**）與 $18$ 個縱行（**族**）。\n  - **同一族（縱行）**元素具有**相似的化學性質**：\n    - **第 1 族（鹼金屬，不含氫）**：$\\text{Li}, \\text{Na}, \\text{K}$，質軟、密度小、活性大，與水劇烈反應產生**氫氣**並呈鹼性（常儲存在**礦物油／石油**中）。\n    - **第 2 族（鹼土金屬）**：$\\text{Be}, \\text{Mg}, \\text{Ca}, \\text{Ba}$，碳酸鹽（如 $\\text{CaCO}_3$）難溶於水，與水反應較鹼金屬緩和。\n    - **第 17 族（鹵素）**：$\\text{F}, \\text{Cl}, \\text{Br}, \\text{I}$，雙原子分子，具強烈刺激性與氧化性（$\\text{Cl}_2$ 黃綠色氣體、$\\text{Br}_2$ 暗紅色液體、$\\text{I}_2$ 紫黑色固體）。\n    - **第 18 族（惰性氣體／鈍氣）**：$\\text{He}, \\text{Ne}, \\text{Ar}$，單原子存在，化學性質極安定。",
+      "tables": [
+        {
+          "caption": "組成原子的三種基本粒子比較表",
+          "headers": [
+            "粒子名稱",
+            "位置",
+            "電性與相對電量",
+            "相對質量",
+            "備註"
+          ],
+          "rows": [
+            [
+              "質子 ($p^+$)",
+              "原子核內",
+              "帶正電 ($+1$)",
+              "約 $1$（$1.67 \\times 10^{-24}\\ \\text{g}$）",
+              "決定原子序與元素種類"
+            ],
+            [
+              "中子 ($n^0$)",
+              "原子核內",
+              "不帶電 ($0$)",
+              "約 $1$（略大於質子）",
+              "質子數同但中子數不同稱為**同位素**"
+            ],
+            [
+              "電子 ($e^-$)",
+              "原子核外",
+              "帶負電 ($-1$)",
+              "極小（約質子的 $\\frac{1}{1836}$）",
+              "決定化學反應與離子帶電量"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-carbon-atom",
+          "kind": "svg",
+          "caption": "圖 2-1-1：碳原子（¹²₆C）結構示意圖（質子數 6、中子數 6、電子數 6）",
+          "alt_text": "碳原子中心原子核包含 6 個質子與 6 個中子，外圍電子軌道共分布 6 個負電電子",
+          "code": "<svg viewBox=\"0 0 460 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Electron shells -->\n  <circle cx=\"170\" cy=\"100\" r=\"46\" fill=\"none\" stroke=\"#7f8c8d\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"170\" cy=\"100\" r=\"76\" fill=\"none\" stroke=\"#7f8c8d\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <!-- Nucleus -->\n  <circle cx=\"170\" cy=\"100\" r=\"20\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/>\n  <circle cx=\"164\" cy=\"94\" r=\"5\" fill=\"#c0392b\"/>\n  <circle cx=\"176\" cy=\"95\" r=\"5\" fill=\"#5d6d7e\"/>\n  <circle cx=\"165\" cy=\"106\" r=\"5\" fill=\"#5d6d7e\"/>\n  <circle cx=\"176\" cy=\"105\" r=\"5\" fill=\"#c0392b\"/>\n  <text x=\"162\" y=\"104\" font-size=\"9\" font-weight=\"bold\" fill=\"#fff\">6p,6n</text>\n  <!-- Inner electrons (2) -->\n  <circle cx=\"170\" cy=\"54\" r=\"5\" fill=\"#2471a3\"/>\n  <circle cx=\"170\" cy=\"146\" r=\"5\" fill=\"#2471a3\"/>\n  <!-- Outer electrons (4) -->\n  <circle cx=\"94\" cy=\"100\" r=\"5\" fill=\"#2471a3\"/>\n  <circle cx=\"246\" cy=\"100\" r=\"5\" fill=\"#2471a3\"/>\n  <circle cx=\"170\" cy=\"24\" r=\"5\" fill=\"#2471a3\"/>\n  <circle cx=\"170\" cy=\"176\" r=\"5\" fill=\"#2471a3\"/>\n  <!-- Legend & annotations -->\n  <circle cx=\"295\" cy=\"50\" r=\"6\" fill=\"#c0392b\"/><text x=\"308\" y=\"54\" font-size=\"12\" fill=\"#333\">質子 (p⁺)：6 個（原子序 = 6）</text>\n  <circle cx=\"295\" cy=\"80\" r=\"6\" fill=\"#5d6d7e\"/><text x=\"308\" y=\"84\" font-size=\"12\" fill=\"#333\">中子 (n⁰)：6 個（質量數 = 12）</text>\n  <circle cx=\"295\" cy=\"110\" r=\"6\" fill=\"#2471a3\"/><text x=\"308\" y=\"114\" font-size=\"12\" fill=\"#333\">電子 (e⁻)：6 個（電中性）</text>\n  <text x=\"288\" y=\"150\" font-size=\"12\" font-weight=\"bold\" fill=\"#1b4f72\">碳原子符號：¹²₆C</text>\n</svg>"
+        },
+        {
+          "visual_id": "vis-atom-timeline",
+          "kind": "timeline",
+          "caption": "圖 2-1-2：原子模型與元素週期表發展歷程時間軸",
+          "events": [
+            {
+              "date": "1803",
+              "title": "道耳頓提出原子說",
+              "description": "認為原子是不可分割的實心球體，同種元素原子性質相同。"
+            },
+            {
+              "date": "1869",
+              "title": "門得列夫發表週期表",
+              "description": "依原子量大小與化學性質週期性排列元素，並成功預留空格預測未知元素。"
+            },
+            {
+              "date": "1897",
+              "title": "湯姆森發現電子",
+              "description": "透過陰極射線實驗發現帶負電的電子，打破原子不可分割的觀念。"
+            },
+            {
+              "date": "1911",
+              "title": "拉塞福發現原子核",
+              "description": "經 α 粒子散射實驗提出原子內部極空曠，正電荷與質量集中於微小原子核。"
+            },
+            {
+              "date": "1913",
+              "title": "莫斯利確立原子序",
+              "description": "發現元素週期律應依「原子序（質子數）」排列，修正門得列夫週期表。"
+            },
+            {
+              "date": "1932",
+              "title": "查兌克發現中子",
+              "description": "確認原子核內還存在不帶電、質量與質子相近的中子。"
+            }
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "鈉原子（$\\text{Na}$）失去一個電子變成鈉離子（$\\text{Na}^+$）後，它的質子數與原子序也會減少 $1$。",
+          "correction": "錯！化學反應中只有核外的**電子**會得失或轉移，原子核內的**質子數與中子數完全不變**，因此原子序與元素種類不會改變。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：原子與離子的粒子數換算",
+          "problem_md": "已知某離子符號為 ${}^{27}_{13}\\text{Al}^{3+}$，則該離子內含有幾個質子、幾個中子與幾個電子？",
+          "solution_md": "1. 左下角數字為原子序（質子數）$= 13$。\n2. 左上角數字為質量數 $= 27$，故中子數 $= 27 - 13 = 14$。\n3. 右上角「$3+$」表示帶 $3$ 個單位正電荷（即失去 $3$ 個電子），故電子數 $= 13 - 3 = 10$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：原子量、分子量與莫耳數計算",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **亞佛加厥數**：$1\\ \\text{mol} = 6 \\times 10^{23}$ 個粒子（國中計算常用近似值）。\n2. **莫耳數（$n$）三大換算公式**：\n$$n\\ (\\text{mol}) = \\frac{\\text{物質質量}\\ (\\text{g})}{\\text{原子量或分子量}} = \\frac{\\text{粒子總個數}}{6 \\times 10^{23}}$$\n3. **莫耳質量**：$1\\ \\text{mol}$ 原子的克數剛好等於其**原子量**；$1\\ \\text{mol}$ 分子的克數剛好等於其**分子量**。"
+      },
+      "markdown_content": "原子的真實質量極小，科學上以碳-$12$（${}^{12}_{6}\\text{C}$）原子的相對質量定為 **$12.00$** 作為比較基準，由此得出各元素的**原子量**（無單位的比值）。將分子內所有組成原子的原子量相加，即得該物質的**分子量**（例如 $\\text{H}_2\\text{O}$ 的分子量 $= 1 \\times 2 + 16 = 18$）。\n\n- **莫耳（mol）**是化學計數的集合單位，如同「$1$ 打 $= 12$ 個」，「$1$ 莫耳 $= 6 \\times 10^{23}$ 個」。\n- **計算分子與原子個數的區別**：先求出分子莫耳數後，若題目問「**原子總莫耳數**」，務必乘上「每個分子所含的原子個數」。例如 $1\\ \\text{mol}$ 二氧化碳（$\\text{CO}_2$）含有 $1\\ \\text{mol}$ 碳原子與 $2\\ \\text{mol}$ 氧原子，合計共 $3\\ \\text{mol}$ 原子。",
+      "tables": [
+        {
+          "caption": "國中理化常見原子量與分子量速查表",
+          "headers": [
+            "常見元素",
+            "原子量",
+            "常見物質",
+            "化學式",
+            "分子量／式量"
+          ],
+          "rows": [
+            [
+              "氫 ($\\text{H}$)",
+              "$1$",
+              "水",
+              "$\\text{H}_2\\text{O}$",
+              "$1 \\times 2 + 16 = 18$"
+            ],
+            [
+              "碳 ($\\text{C}$)",
+              "$12$",
+              "二氧化碳",
+              "$\\text{CO}_2$",
+              "$12 + 16 \\times 2 = 44$"
+            ],
+            [
+              "氮 ($\\text{N}$)",
+              "$14$",
+              "碳酸鈣",
+              "$\\text{CaCO}_3$",
+              "$40 + 12 + 16 \\times 3 = 100$"
+            ],
+            [
+              "氧 ($\\text{O}$)",
+              "$16$",
+              "硫酸",
+              "$\\text{H}_2\\text{SO}_4$",
+              "$1 \\times 2 + 32 + 16 \\times 4 = 98$"
+            ],
+            [
+              "硫 ($\\text{S}$) / 鈣 ($\\text{Ca}$)",
+              "$32$ / $40$",
+              "葡萄糖",
+              "$\\text{C}_6\\text{H}_{12}\\text{O}_6$",
+              "$12 \\times 6 + 1 \\times 12 + 16 \\times 6 = 180$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-mole-bridge",
+          "kind": "mermaid",
+          "caption": "圖 2-1-3：質量、莫耳數與粒子個數換算橋樑（莫耳為核心）",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  M[物質質量 g] -->|除以 原子量或分子量| N[莫耳數 mol]\n  N -->|乘以 原子量或分子量| M\n  N -->|乘以 6×10²³| P[分子數 個]\n  P -->|除以 6×10²³| N\n  P -->|乘以 分子內原子數| A[原子總數 個]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "氧氣（$\\text{O}_2$）與臭氧（$\\text{O}_3$）同為氧元素構成，所以相同質量的氧氣與臭氧，所含的分子數也相同。",
+          "correction": "錯！相同質量時，「**原子總數**」相同（都是氧原子），但因 $\\text{O}_2$ 分子量為 $32$、$\\text{O}_3$ 分子量為 $48$，分子莫耳數不同（$\\frac{m}{32} \\neq \\frac{m}{48}$），故**分子數不同**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：莫耳數、分子數與原子數綜合計算",
+          "problem_md": "現有 $88\\ \\text{g}$ 的二氧化碳（$\\text{CO}_2$，原子量：$\\text{C}=12, \\text{O}=16$）。試求：(1) 含有多少莫耳 $\\text{CO}_2$ 分子？(2) 共有多少個原子？",
+          "solution_md": "1. $\\text{CO}_2$ 分子量 $= 12 + 16 \\times 2 = 44$。\n2. 分子莫耳數 $n = \\frac{88}{44} = 2\\ \\text{mol}$。\n3. 每個 $\\text{CO}_2$ 分子由 $1$ 個碳原子與 $2$ 個氧原子（共 $3$ 個原子）組成，故原子總莫耳數 $= 2 \\times 3 = 6\\ \\text{mol}$。\n4. 原子總個數 $= 6 \\times (6 \\times 10^{23}) = 3.6 \\times 10^{24}$ 個。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：質量守恆定律與化學反應方程式",
+      "highlight_box": {
+        "label": "核心定律",
+        "content_md": "1. **質量守恆定律**（拉瓦節）：在任何化學反應中，**反應前所有物質的總質量等於反應後所有物質的總質量**（密閉系統必成立）。\n2. **微觀本質**（道耳頓）：化學反應只是原子的**重新排列組合**，因此**原子種類、原子數目、總質量必不變**；**分子種類必改變**；分子總數則可能改變也可能不變。\n3. **均衡方程式係數意義**：$$\\text{係數比} = \\text{參與反應的分子數比} = \\text{莫耳數比} \\neq \\text{質量比}$$"
+      },
+      "markdown_content": "當反應中有氣體產生或消耗時，若在**敞口容器**進行實驗，電子天平讀數會看似增加或減少；必須在**密閉容器**中連同氣體一起測量，才會呈現總質量完全相等。\n\n- **化學反應方程式平衡步驟**：\n  1. 寫出正確的反應物與生成物化學式（**不可更改下標數字**）。\n  2. 挑選原子種類出現最少、或組成最複雜的物質作為基準（常先平衡碳、氫，最後平衡單質如 $\\text{O}_2$）。\n  3. 使箭號兩側**每一種原子的總個數相等**，並將係數化為最簡整數比，標明反應條件或沉澱（$\\downarrow$）、氣體（$\\uparrow$）。",
+      "tables": [
+        {
+          "caption": "化學反應前後微觀與巨觀變化總整理",
+          "headers": [
+            "物理或化學量",
+            "化學反應前後變化",
+            "備註說明"
+          ],
+          "rows": [
+            [
+              "原子的種類與總數",
+              "**絕對不變**",
+              "質量守恆的根本微觀原因"
+            ],
+            [
+              "密閉系統總質量",
+              "**絕對不變**",
+              "包含未反應完的剩餘物與所有生成物"
+            ],
+            [
+              "分子的種類",
+              "**一定改變**",
+              "產生新物質即代表新分子形成"
+            ],
+            [
+              "分子的總數（總莫耳數）",
+              "**不一定改變**",
+              "例：$\\text{H}_2 + \\text{Cl}_2 \\rightarrow 2\\text{HCl}$（不變）；$2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$（減少）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-mass-conservation",
+          "kind": "svg",
+          "caption": "圖 2-1-4：碳酸鈣與稀鹽酸反應的密閉與敞口系統質量對比圖",
+          "alt_text": "左側為密封錐形瓶反應後二氧化碳未逸散故電子天平讀數不變，右側為敞口燒杯二氧化碳逸出使天平讀數減輕",
+          "code": "<svg viewBox=\"0 0 520 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Sealed system -->\n  <rect x=\"45\" y=\"145\" width=\"170\" height=\"26\" rx=\"4\" fill=\"#d5dbdb\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n  <rect x=\"88\" y=\"150\" width=\"84\" height=\"16\" fill=\"#2c3e50\"/>\n  <text x=\"101\" y=\"162\" font-size=\"11\" font-weight=\"bold\" fill=\"#2ecc71\">100.0 g</text>\n  <!-- Conical flask left -->\n  <polygon points=\"116,42 144,42 175,142 85,142\" fill=\"#ebf5fb\" stroke=\"#2471a3\" stroke-width=\"2\"/>\n  <!-- Rubber stopper -->\n  <polygon points=\"114,30 146,30 143,43 117,43\" fill=\"#e67e22\" stroke=\"#a04000\" stroke-width=\"1.5\"/>\n  <!-- Liquid & bubbles -->\n  <polygon points=\"96,110 164,110 174,141 86,141\" fill=\"#aed6f1\"/>\n  <circle cx=\"120\" cy=\"125\" r=\"3\" fill=\"#fff\"/><circle cx=\"138\" cy=\"118\" r=\"3\" fill=\"#fff\"/>\n  <text x=\"110\" y=\"85\" font-size=\"11\" fill=\"#1b4f72\">CO₂ 留瓶內</text>\n  <text x=\"65\" y=\"188\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">(a) 密閉系統：讀數不變</text>\n  <!-- Right: Open system -->\n  <rect x=\"305\" y=\"145\" width=\"170\" height=\"26\" rx=\"4\" fill=\"#d5dbdb\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n  <rect x=\"348\" y=\"150\" width=\"84\" height=\"16\" fill=\"#2c3e50\"/>\n  <text x=\"364\" y=\"162\" font-size=\"11\" font-weight=\"bold\" fill=\"#f39c12\">97.8 g</text>\n  <!-- Conical flask right (no stopper) -->\n  <polygon points=\"376,42 404,42 435,142 345,142\" fill=\"#ebf5fb\" stroke=\"#2471a3\" stroke-width=\"2\"/>\n  <polygon points=\"356,110 424,110 434,141 346,141\" fill=\"#aed6f1\"/>\n  <!-- Gas escaping arrows -->\n  <path d=\"M 382,36 Q 378,22 385,12\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n  <path d=\"M 398,36 Q 402,22 395,12\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n  <text x=\"412\" y=\"28\" font-size=\"11\" font-weight=\"bold\" fill=\"#c0392b\">CO₂ 逸散</text>\n  <text x=\"316\" y=\"188\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">(b) 敞口系統：讀數變輕</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "在平衡化學反應方程式 $\\text{H}_2 + \\text{O}_2 \\rightarrow \\text{H}_2\\text{O}$ 時，只要把生成物改成 $\\text{H}_2\\text{O}_2$ 就平衡了。",
+          "correction": "錯！$\\text{H}_2\\text{O}$ 是水，而 $\\text{H}_2\\text{O}_2$ 是雙氧水，更改下標數字就變成完全不同的物質了。平衡時只能調整化學式**前面的係數**：$2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：化學計量與限量試劑反應計算",
+          "problem_md": "甲烷燃燒的反應式為：$\\text{CH}_4 + a\\text{O}_2 \\rightarrow b\\text{CO}_2 + c\\text{H}_2\\text{O}$。請平衡係數 $a, b, c$；若將 $32\\ \\text{g}$ 甲烷與 $96\\ \\text{g}$ 氧氣點燃完全反應，最多可產生多少克二氧化碳？（原子量：$\\text{C}=12, \\text{H}=1, \\text{O}=16$）",
+          "solution_md": "1. **平衡方程式**：左側 $1$ 碳、$4$ 氫，故 $b=1$、$c=2$；右側共 $2 + 2 = 4$ 個氧原子，故 $a = 2$。均衡反應式為：\n$$\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$$\n2. **換算反應物莫耳數**（$\\text{CH}_4$ 分子量 $=16$；$\\text{O}_2$ 分子量 $=32$）：\n   - $n_{\\text{CH}_4} = \\frac{32}{16} = 2\\ \\text{mol}$\n   - $n_{\\text{O}_2} = \\frac{96}{32} = 3\\ \\text{mol}$\n3. **判斷限量試劑**：由係數比 $1:2$ 知，$2\\ \\text{mol}\\ \\text{CH}_4$ 需 $4\\ \\text{mol}\\ \\text{O}_2$，但 $\\text{O}_2$ 只有 $3\\ \\text{mol}$ 不足，故**$\\text{O}_2$ 完全耗盡（限量試劑）**，僅有 $1.5\\ \\text{mol}\\ \\text{CH}_4$ 參與反應。\n4. 產生 $\\text{CO}_2$ 莫耳數 $= 1.5\\ \\text{mol}$，質量 $= 1.5 \\times 44 = 66\\ \\text{g}$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "有關元素週期表的敘述，下列何者**正確**？",
+      "options": [
+        "(A) 週期表是依照元素的原子量由小到大排列而成",
+        "(B) 鈉與鉀同屬第 1 族（鹼金屬），皆容易與水反應且儲存在礦物油中",
+        "(C) 同一橫列（同週期）的元素具有相似的化學性質",
+        "(D) 第 18 族惰性氣體在常溫下皆以雙原子分子存在"
+      ],
+      "answer": "(B)",
+      "explanation_md": "(A) 現代週期表依「原子序」排列；(C) 同一縱行（同族）元素化學性質相似；(D) 惰性氣體以「單原子」形式存在。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "某元素甲與氧氣完全燃燒後的反應式為：$2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}$。若將 $24\\ \\text{g}$ 的鎂完全燃燒，生成氧化鎂的總質量為 $40\\ \\text{g}$，則反應消耗了多少克的氧氣？",
+      "options": [
+        "(A) $12\\ \\text{g}$",
+        "(B) $32\\ \\text{g}$",
+        "(C) $16\\ \\text{g}$",
+        "(D) $64\\ \\text{g}$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "依據質量守恆定律：鎂的質量 $+$ 消耗氧氣質量 $=$ 氧化鎂質量，即 $24 + M_{\\text{O}_2} = 40 \\implies M_{\\text{O}_2} = 16\\ \\text{g}$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "下列哪一物質所含的「**總原子數**」最多？（原子量：$\\text{H}=1, \\text{C}=12, \\text{N}=14, \\text{O}=16$）",
+      "options": [
+        "(A) $16\\ \\text{g}$ 甲烷（$\\text{CH}_4$）",
+        "(B) $44\\ \\text{g}$ 二氧化碳（$\\text{CO}_2$）",
+        "(C) $36\\ \\text{g}$ 水（$\\text{H}_2\\text{O}$）",
+        "(D) $34\\ \\text{g}$ 氨氣（$\\text{NH}_3$）"
+      ],
+      "answer": "(D)",
+      "explanation_md": "分別計算總原子莫耳數：(A) $\\frac{16}{16} \\times 5 = 5\\ \\text{mol}$；(D) $\\frac{34}{17} \\times 4 = 8\\ \\text{mol}$；(C) $\\frac{36}{18} \\times 3 = 6\\ \\text{mol}$；(B) $\\frac{44}{44} \\times 3 = 3\\ \\text{mol}$。故 (D) 最多。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "某化合物的化學式為 $\\text{X}_2\\text{O}_3$，已知 $0.5\\ \\text{mol}$ 的 $\\text{X}_2\\text{O}_3$ 質量為 $80\\ \\text{g}$。若氧原子量為 $16$，則元素 $\\text{X}$ 的原子量為何？",
+      "answer": "56",
+      "explanation_md": "$0.5\\ \\text{mol}$ 重 $80\\ \\text{g}$，故 $1\\ \\text{mol}$ 重 $\\frac{80}{0.5} = 160\\ \\text{g}$（式量 $= 160$）。由 $2X + 16 \\times 3 = 160 \\implies 2X = 112 \\implies X = 56$（即鐵 $\\text{Fe}$）。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

@@ -1,0 +1,388 @@
+{
+  "id": "sh-10-phy-01-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "全",
+    "subject": "physics",
+    "subject_name": "物理",
+    "unit_code": "1",
+    "unit_title": "必修物理 Ch1–6",
+    "section_code": "1-3",
+    "section_title": "電與磁的統一、波動光學、能量與量子現象入門",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "108課綱",
+      "電與磁的統一",
+      "電磁感應",
+      "波動光學",
+      "都卜勒效應",
+      "能量守恆",
+      "質能互換",
+      "量子現象",
+      "光電效應"
+    ],
+    "estimated_minutes": 65
+  },
+  "concepts": [
+    {
+      "concept_id": "sh-10-phy-01-03-c-01",
+      "title": "觀念一：電與磁的統一、電磁感應與波動光學",
+      "highlight_box": {
+        "label": "核心整理（電磁統一與波動公式）",
+        "content_md": "- **電生磁（奧斯特／安培）**：電流周圍會產生磁場（安培右手定則）。\n- **磁生電（法拉第電磁感應）**：封閉線圈內的**磁通量發生變化**（$\\Delta \\Phi_B \\ne 0$）才會產生感應電動勢與感應電流；感應電流方向遵守**冷次定律**（永遠反抗原有磁通量的變化）。\n- **波動基本式**：$v = f \\lambda$（波速 $=$ 頻率 $\\times$ 波長；真空中電磁波波速 $c \\approx 3.0 \\times 10^8\\text{ m/s}$）。\n- **雙狹縫干涉條紋判別**：兩狹縫到屏幕某點波程差 $\\Delta L$：\n  - 亮紋（建設性干涉）：$\\Delta L = n\\lambda$（$n = 0, 1, 2, \\dots$）\n  - 暗紋（破壞性干涉）：$\\Delta L = \\left(n + \\frac{1}{2}\\right)\\lambda$"
+      },
+      "markdown_content": "### 1. 從電磁現象到電磁學大統一\n18 世紀以前，人們認為電與磁是兩種毫無關聯的自然現象。直到 1820 年**奧斯特**發現通電導線使磁針偏轉（電生磁），以及 1831 年**法拉第**發現變動磁場能使封閉線圈產生電流（磁生電／電磁感應），才揭開兩者交互轉換的序幕。1864 年，**馬克士威**提出完整的電磁場方程式，預言**變動的電場會產生磁場、變動的磁場會產生電場**，兩者交替前進形成**電磁波**，且算出波速恰等於光速 $c \\approx 3.0 \\times 10^8\\text{ m/s}$，證實**光本身就是一種電磁波**，完成物理史上偉大的「電、磁、光大統一」！\n\n### 2. 波動性質、干涉繞射與都卜勒效應\n- **波動跨介質特性**：波從一種介質進入另一種介質時，**頻率 $f$ 由波源決定，維持不變**；**波速 $v$ 與波長 $\\lambda$ 成正比改變**（$v = f\\lambda$）。\n- **干涉與繞射**：繞射（波遇狹縫或障礙物發生彎曲傳播）與干涉（兩列同調波疊加產生強弱相間分布）是**波動獨有的特徵**。1801 年湯瑪斯・楊格利用**雙狹縫干涉實驗**觀察到明暗相間條紋，為光的波動說立下決定性證據。\n- **都卜勒效應（Doppler Effect）**：當波源與觀察者有相對接近的趨勢時，單位時間內接收到的波前變密集，觀察者測得的**頻率變高（光譜藍移）**；當兩者相對遠離時，測得的**頻率變低（光譜紅移）**。天文學家觀測遙遠星系普遍存在紅移，證實宇宙正在膨脹！",
+      "tables": [
+        {
+          "caption": "電磁波譜由長波長到短波長（低能量到高能量）分類表",
+          "headers": [
+            "波段名稱",
+            "典型波長範圍",
+            "主要特性與生活／科技應用"
+          ],
+          "rows": [
+            [
+              "無線電波",
+              "$> 0.1\\text{ m}$",
+              "繞射能力強，用於廣播、無線通訊、行動電話"
+            ],
+            [
+              "微波",
+              "$10^{-3} \\sim 10^{-1}\\text{ m}$",
+              "加熱水分子（微波爐）、雷達測速、衛星通訊"
+            ],
+            [
+              "紅外線",
+              "$7 \\times 10^{-7} \\sim 10^{-3}\\text{ m}$",
+              "熱效應顯著，用於遙控器、紅外線熱像儀、夜視鏡"
+            ],
+            [
+              "可見光",
+              "$400 \\sim 700\\text{ nm}$",
+              "人眼可感應波段（紅光波長最長、紫光頻率最高）"
+            ],
+            [
+              "紫外線",
+              "$10^{-8} \\sim 4 \\times 10^{-7}\\text{ m}$",
+              "能量較高，可殺菌消毒、驗鈔、促進皮膚合成維生素 D"
+            ],
+            [
+              "X 射線",
+              "$10^{-11} \\sim 10^{-8}\\text{ m}$",
+              "穿透力強，用於醫療 X 光攝影、晶體結構繞射分析"
+            ],
+            [
+              "$\\gamma$（加馬）射線",
+              "$< 10^{-11}\\text{ m}$",
+              "核衰變產生、能量與穿透力極強，用於癌症放射治療"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-phy-01-03-em-timeline",
+          "kind": "timeline",
+          "caption": "圖 1-3-1：電、磁、光大統一的科學史里程碑",
+          "events": [
+            {
+              "date": "1785 年",
+              "title": "庫侖定律建立",
+              "description": "庫侖以扭秤實驗測得靜電力滿足平方反比定律，定量開啟靜電學研究。"
+            },
+            {
+              "date": "1820 年",
+              "title": "奧斯特發現電生磁",
+              "description": "發現載流導線會使鄰近指南針偏轉，首次證實電與磁之間存在直接關聯。"
+            },
+            {
+              "date": "1831 年",
+              "title": "法拉第發現電磁感應",
+              "description": "發現磁通量變化可產生感應電流，提出「力線（場）」概念並促成發電機發明。"
+            },
+            {
+              "date": "1864 年",
+              "title": "馬克士威統整電磁方程式",
+              "description": "提出「位移電流」補全電磁對稱性，預言電磁波存在且光即為電磁波。"
+            },
+            {
+              "date": "1887 年",
+              "title": "赫茲實驗證實電磁波",
+              "description": "在實驗室成功發射並接收無線電波，測得其波速等於光速且具反射、干涉等波動性。"
+            }
+          ]
+        },
+        {
+          "visual_id": "vis-phy-01-03-interference",
+          "kind": "svg",
+          "caption": "圖 1-3-2：雙狹縫干涉實驗幾何與波程差 ΔL = |S₁P - S₂P| 示意圖",
+          "alt_text": "左側單色光通過雙狹縫 S1 與 S2 後在右側屏幕 P 點相遇，標示路徑差 ΔL 與中央亮紋位置",
+          "code": "<svg viewBox=\"0 0 540 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"520\" height=\"210\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <!-- Incident waves -->\n  <line x1=\"42\" y1=\"60\" x2=\"42\" y2=\"170\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <line x1=\"62\" y1=\"60\" x2=\"62\" y2=\"170\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <line x1=\"82\" y1=\"60\" x2=\"82\" y2=\"170\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <text x=\"62\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">平行入射光</text>\n  <!-- Double-slit barrier at x=125 -->\n  <line x1=\"125\" y1=\"30\" x2=\"125\" y2=\"78\" stroke=\"#1e293b\" stroke-width=\"5\"/>\n  <line x1=\"125\" y1=\"92\" x2=\"125\" y2=\"138\" stroke=\"#1e293b\" stroke-width=\"5\"/>\n  <line x1=\"125\" y1=\"152\" x2=\"125\" y2=\"200\" stroke=\"#1e293b\" stroke-width=\"5\"/>\n  <text x=\"108\" y=\"88\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">S₁</text>\n  <text x=\"108\" y=\"149\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">S₂</text>\n  <!-- Rays to point P(420, 62) -->\n  <line x1=\"125\" y1=\"85\" x2=\"420\" y2=\"62\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <line x1=\"125\" y1=\"145\" x2=\"420\" y2=\"62\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <!-- Center line to O(420, 115) -->\n  <line x1=\"125\" y1=\"115\" x2=\"420\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1.4\" stroke-dasharray=\"4,4\"/>\n  <!-- Path difference mark near S2 -->\n  <line x1=\"125\" y1=\"85\" x2=\"141\" y2=\"140\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-dasharray=\"3,2\"/>\n  <text x=\"185\" y=\"158\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">波程差 ΔL = |r₂ - r₁|</text>\n  <!-- Screen at x=420 -->\n  <line x1=\"420\" y1=\"25\" x2=\"420\" y2=\"205\" stroke=\"#1e293b\" stroke-width=\"4\"/>\n  <circle cx=\"420\" cy=\"62\" r=\"4\" fill=\"#dc2626\"/>\n  <circle cx=\"420\" cy=\"115\" r=\"4\" fill=\"#f59e0b\"/>\n  <!-- Fringe intensity visual bar -->\n  <rect x=\"435\" y=\"48\" width=\"12\" height=\"28\" rx=\"3\" fill=\"#fca5a5\" stroke=\"#dc2626\" stroke-width=\"1\"/>\n  <rect x=\"435\" y=\"101\" width=\"12\" height=\"28\" rx=\"3\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"1\"/>\n  <rect x=\"435\" y=\"154\" width=\"12\" height=\"28\" rx=\"3\" fill=\"#fca5a5\" stroke=\"#dc2626\" stroke-width=\"1\"/>\n  <!-- Labels -->\n  <text x=\"455\" y=\"66\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">P (亮紋 ΔL = nλ)</text>\n  <text x=\"455\" y=\"119\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">O (中央亮紋 ΔL = 0)</text>\n  <text x=\"455\" y=\"172\" font-size=\"11\" fill=\"#64748b\">對稱亮暗相間條紋</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「只要將封閉線圈放進很強的磁場裡，線圈上就會一直有感應電流。」",
+          "correction": "錯！法拉第定律指出感應電動勢取決於磁通量對時間的**變化率**。就算磁場再強，只要線圈靜止不動且磁場大小方向不變（$\\Delta \\Phi_B = 0$），就**完全不會**產生感應電流！"
+        },
+        {
+          "myth": "「光線從空氣斜射進入水中時，速率、波長與頻率都會變小。」",
+          "correction": "錯！波跨介質折射時，**頻率 $f$ 永遠維持不變**（由光源決定）；只有**波速 $v$ 與波長 $\\lambda$** 會同時變小（因為水中折射率較大，光速變慢）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "sh-10-phy-01-03-ex-01",
+          "title": "範例 1：冷次定律與電磁感應判斷",
+          "problem_md": "如圖所示概念：一水平放置的封閉圓形銅線圈固定不動，今有一條形磁鐵的 **N 極朝下**，由線圈正上方鉛直向下**迅速靠近**線圈。請問：\n(1) 從線圈正上方往下看（俯視），線圈內產生的感應電流為順時針還是逆時針方向？\n(2) 磁鐵向下靠近線圈的過程中，線圈與磁鐵之間的作用力是吸引力還是排斥力？",
+          "hint_md": "依冷次定律，線圈會產生感應電流來「反抗」向下增加的磁通量（產生向上的感應磁場）。",
+          "solution_md": "1. **磁通量變化**：N 極朝下靠近線圈，使穿過線圈**向下的磁通量增加**。\n2. **冷次定律反抗變化**：線圈感應磁場須**向上**以抵銷增加的向下磁通量。利用安培右手定則（大拇指指向上方），四指環繞方向為**逆時針**（俯視），故感應電流為**逆時針方向**。\n3. **作用力性質**：線圈上端等效為 N 極，與磁鐵下端的 N 極同極相斥，故兩者間為**排斥力**（正符合「來拒去留」口訣與能量守恆）。"
+        },
+        {
+          "example_id": "sh-10-phy-01-03-ex-02",
+          "title": "範例 2：雙狹縫干涉波程差與亮暗紋判別",
+          "problem_md": "在楊格雙狹縫干涉實驗中，使用波長 $\\lambda = 600\\text{ nm}$ 的單色紅光垂直照射雙狹縫。在光屏上某處 $P$ 點距離兩狹縫 $S_1$、$S_2$ 的距離分別為 $r_1 = 2.0000\\text{ m}$ 與 $r_2 = 2.0009\\text{ m}$ 嗎？請注意單位換算：若兩狹縫到 $P$ 點的波程差 $|r_2 - r_1| = 1.5 \\times 10^{-6}\\text{ m}$，請問 $P$ 點處會出現第幾亮紋或第幾暗紋？",
+          "hint_md": "計算波程差 $\\Delta L$ 是波長 $\\lambda = 6.0 \\times 10^{-7}\\text{ m}$ 的幾倍。",
+          "solution_md": "1. **統一單位**：$\\lambda = 600\\text{ nm} = 600 \\times 10^{-9}\\text{ m} = 6.0 \\times 10^{-7}\\text{ m}$；波程差 $\\Delta L = 1.5 \\times 10^{-6}\\text{ m} = 15 \\times 10^{-7}\\text{ m}$。\n2. **求波程差與波長比值**：\n   $$\\frac{\\Delta L}{\\lambda} = \\frac{15 \\times 10^{-7}}{6.0 \\times 10^{-7}} = 2.5 = 2 + \\frac{1}{2}$$\n3. **判別亮暗紋**：因波程差為半波長的奇數倍（$\\Delta L = (2 + \\frac{1}{2})\\lambda$），兩列光波在 $P$ 點反相抵銷（破壞性干涉），屬於**暗紋**（對應 $n = 2$，即自中央亮紋算起的**第三暗紋**）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "sh-10-phy-01-03-c-02",
+      "title": "觀念二：功、能量轉換、力學能守恆與質能互換",
+      "highlight_box": {
+        "label": "能量核心公式總整理",
+        "content_md": "- **作功**：$W = F d \\cos\\theta$（$F$ 與位移垂直時 $W = 0$）；**功率**：$P = \\frac{W}{t}$。\n- **動能與位能**：$K = \\frac{1}{2}mv^2$；重力位能 $U_g = mgh$；彈性位能 $U_s = \\frac{1}{2}kx^2$。\n- **力學能守恆定律**（只有保守力作功，或非保守力不作功時）：\n  $$E = K_1 + U_1 = K_2 + U_2$$\n- **功能定理**：$W_{\\text{合力}} = \\Delta K$；若有摩擦力作負功：$K_1 + U_1 + W_{\\text{非保守力}} = K_2 + U_2$。\n- **愛因斯坦質能互換**：$\\Delta E = \\Delta m\\,c^2$（$c = 3.0 \\times 10^8\\text{ m/s}$）。"
+      },
+      "markdown_content": "### 1. 物理學中「作功」的嚴格定義\n日常用語的「工作」不等於物理上的「作功（Work）」。只有當力量在**位移方向上有分量**時才算作功：$W = F d \\cos\\theta$。若力量方向與位移方向垂直（$\\theta = 90^\\circ$），如**人造衛星圓軌道向心力**或**手提書包水平等速走動時手臂的向上拉力**，作功皆為 $0$！\n\n### 2. 力學能守恆與熱功當量\n物體的**動能**與**位能**（重力位能、彈性位能）合稱為**力學能**。在光滑軌道滑行或單擺擺動（忽略空氣阻力）時，動能與位能彼此轉換，總和維持定值。\n當有摩擦力或阻力參與時，力學能看似減少，實則是轉化為**熱能（內能）**。19 世紀**焦耳（Joule）**透過攪拌器實驗精確測得**熱功當量**：$1\\text{ cal} \\approx 4.186\\text{ J}$，確立了熱也是一種能量，正式奠定「**能量守恆定律**」。\n\n### 3. 核能與愛因斯坦質能互換\n核反應（太陽內部的**核融合**、核電廠的**核分裂**）之所以能釋放出比化學燃燒高出數百萬倍的能量，原因在於反應前後總質量會發生微小的**質量虧損（$\\Delta m$）**，這些虧損的質量依狹義相對論關係式 $\\Delta E = \\Delta m\\,c^2$ 轉換為龐大能量！",
+      "tables": [
+        {
+          "caption": "常見能量形式、計算公式與守恆轉換比較表",
+          "headers": [
+            "能量形式",
+            "計算公式",
+            "決定因素",
+            "常見轉換與守恆實例"
+          ],
+          "rows": [
+            [
+              "動能（$K$）",
+              "$\\frac{1}{2}mv^2$",
+              "質量 $m$、速率平方 $v^2$",
+              "運動物體具備；煞車時轉化為煞車片熱能"
+            ],
+            [
+              "重力位能（$U_g$）",
+              "$mgh$",
+              "質量 $m$、相對基準面高度 $h$",
+              "水力發電儲水庫；下落時轉為動能"
+            ],
+            [
+              "彈性位能（$U_s$）",
+              "$\\frac{1}{2}kx^2$",
+              "力常數 $k$、形變量平方 $x^2$",
+              "拉開的弓箭、壓縮彈簧釋放轉為動能"
+            ],
+            [
+              "熱能（$Q$）",
+              "$ms\\Delta T$（$1\\text{ cal} \\approx 4.186\\text{ J}$）",
+              "比熱、質量、溫度變化",
+              "焦耳熱功當量實驗；摩擦力作負功產生"
+            ],
+            [
+              "核能（$\\Delta E$）",
+              "$\\Delta m\\,c^2$",
+              "質量虧損 $\\Delta m$、光速平方 $c^2$",
+              "太陽核融合（氫變氦）、核電廠鈾-235 核分裂"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-phy-01-03-energy-bar",
+          "kind": "svg",
+          "caption": "圖 1-3-3：光滑曲面滑下過程中的動能 K、位能 U 與總力學能 E 守恆對照圖",
+          "alt_text": "左側為球在光滑曲面高點 A、中點 B、低點 C 的位置圖，右側顯示 A、B、C 三點各自的動能與位能長條圖相加恆等於總力學能 E",
+          "code": "<svg viewBox=\"0 0 560 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"540\" height=\"200\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <!-- Left: Smooth Curved Track -->\n  <line x1=\"30\" y1=\"175\" x2=\"260\" y2=\"175\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <path d=\"M 45,55 C 85,55 110,175 185,175 L 245,175\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n  <!-- Points A (h=H), B (h=H/2), C (h=0) -->\n  <circle cx=\"45\" cy=\"47\" r=\"8\" fill=\"#2563eb\"/>\n  <text x=\"45\" y=\"33\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">A (v=0, h=H)</text>\n  <circle cx=\"103\" cy=\"112\" r=\"8\" fill=\"#2563eb\"/>\n  <text x=\"152\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">B (h=H/2)</text>\n  <circle cx=\"210\" cy=\"167\" r=\"8\" fill=\"#2563eb\"/>\n  <text x=\"210\" y=\"193\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">C (h=0, 最快)</text>\n  <!-- Divider -->\n  <line x1=\"278\" y1=\"25\" x2=\"278\" y2=\"195\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <!-- Right: Energy Bar Chart -->\n  <text x=\"410\" y=\"34\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">能量柱狀圖（E = K + U = 定值）</text>\n  <line x1=\"300\" y1=\"175\" x2=\"525\" y2=\"175\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <!-- Reference max energy line -->\n  <line x1=\"300\" y1=\"55\" x2=\"525\" y2=\"55\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <text x=\"295\" y=\"59\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">E</text>\n  <!-- A bar: 100% U -->\n  <rect x=\"325\" y=\"55\" width=\"38\" height=\"120\" fill=\"#3b82f6\" rx=\"2\"/>\n  <text x=\"344\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">U=E</text>\n  <text x=\"344\" y=\"193\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">A點</text>\n  <!-- B bar: 50% U + 50% K -->\n  <rect x=\"395\" y=\"115\" width=\"38\" height=\"60\" fill=\"#3b82f6\"/>\n  <rect x=\"395\" y=\"55\" width=\"38\" height=\"60\" fill=\"#f59e0b\"/>\n  <text x=\"414\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">U=½E</text>\n  <text x=\"414\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">K=½E</text>\n  <text x=\"414\" y=\"193\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">B點</text>\n  <!-- C bar: 100% K -->\n  <rect x=\"465\" y=\"55\" width=\"38\" height=\"120\" fill=\"#f59e0b\" rx=\"2\"/>\n  <text x=\"484\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">K=E</text>\n  <text x=\"484\" y=\"193\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">C點</text>\n</svg>"
+        },
+        {
+          "visual_id": "vis-phy-01-03-energy-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-3-4：自然界與人類生活中的能量轉換鏈",
+          "alt_text": "太陽核融合的核能轉為電磁波輻射，驅動植物光合作用成為化學能，以及推動大氣水循環成風能與水力位能，最終皆可轉為電能與熱能",
+          "code": "flowchart TD\n  NUC[太陽核融合 核能] -->|輻射| RAD[太陽光能 電磁波]\n  RAD -->|光合作用| CHEM[生質與化石 化學能]\n  RAD -->|加熱大氣水氣| WIND[風能與水力 位能/動能]\n  CHEM -->|發電| ELEC[電能]\n  WIND -->|渦輪發電| ELEC\n  ELEC -->|電器作功| HEAT[動能、光能與最終熱能]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「人造衛星受到地球龐大的萬有引力，因此在繞地球作圓周運動的過程中，萬有引力對衛星作了正功。」",
+          "correction": "錯！圓周運動中，萬有引力（向心力）永遠指向圓心，而衛星的瞬時位移方向沿切線方向，兩者夾角恒為 $90^\\circ$（$\\cos 90^\\circ = 0$），因此萬有引力對圓軌道衛星的**作功恒為零**（所以衛星速率才會維持不變）！"
+        },
+        {
+          "myth": "「核反應中質量虧損了，代表物質消滅了，總能量也變少了嗎？」",
+          "correction": "正好相反！質量本身就是一種高度濃縮的能量。核反應減少的靜止質量 $\\Delta m$ 並沒有無故消失，而是依照 $\\Delta E = \\Delta m\\,c^2$ 完全轉換成產物的**動能與輻射光能**，全系統的**總質能依然守恆**！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "sh-10-phy-01-03-ex-03",
+          "title": "範例 3：含摩擦力損耗的能量轉換計算",
+          "problem_md": "一質量 $m = 2.0\\text{ kg}$ 的滑塊從高 $h = 5.0\\text{ m}$ 的光滑曲面頂端由靜止滑下，到達底端後進入一段粗糙水平地面，滑行 $d = 8.0\\text{ m}$ 後停下（取重力加速度 $g = 10\\text{ m/s}^2$）。求：\n(1) 滑塊剛到達光滑曲面底端時的速率為何？\n(2) 滑塊在粗糙水平地面滑行期間，摩擦力共作了多少功？轉換成多少焦耳的熱能？",
+          "hint_md": "在光滑曲面上力學能守恆（$mgh = \\frac{1}{2}mv^2$）；進入粗糙平面後，全部動能皆被摩擦力作負功消耗轉為熱能。",
+          "solution_md": "1. **曲面底端速率**：光滑曲面無摩擦，力學能守恆：\n   $$mgh = \\frac{1}{2}mv^2 \\implies v = \\sqrt{2gh} = \\sqrt{2 \\times 10 \\times 5.0} = 10\\text{ m/s}$$\n2. **摩擦力作功與熱能**：\n   滑塊在水平面從 $K_1 = mgh = 2.0 \\times 10 \\times 5.0 = 100\\text{ J}$ 減速至靜止（$K_2 = 0$），故摩擦力作功：\n   $$W_f = \\Delta K = 0 - 100 = -100\\text{ J}$$\n   所減少的 $100\\text{ J}$ 力學能即轉換成 **$100\\text{ J}$ 的熱能**。"
+        },
+        {
+          "example_id": "sh-10-phy-01-03-ex-04",
+          "title": "範例 4：太陽輻射與質能互換估算",
+          "problem_md": "太陽每秒鐘向宇宙輻射約 $3.6 \\times 10^{26}\\text{ J}$ 的能量。已知光速 $c = 3.0 \\times 10^8\\text{ m/s}$，試估算太陽內部透過核融合反應，**每秒鐘**大約損失多少公斤的質量？",
+          "hint_md": "直接套用愛因斯坦質能互換公式 $\\Delta E = \\Delta m\\,c^2$ 反解 $\\Delta m$。",
+          "solution_md": "由質能互換公式 $\\Delta E = \\Delta m\\,c^2$：\n$$\\Delta m = \\frac{\\Delta E}{c^2} = \\frac{3.6 \\times 10^{26}}{(3.0 \\times 10^8)^2} = \\frac{3.6 \\times 10^{26}}{9.0 \\times 10^{16}} = 4.0 \\times 10^9\\text{ kg}$$\n亦即太陽每秒約把 $400$ 萬公噸的質量轉換為光與熱輻射出來！"
+        }
+      ]
+    },
+    {
+      "concept_id": "sh-10-phy-01-03-c-03",
+      "title": "觀念三：量子現象入門——黑體輻射、光電效應、原子光譜與波粒二象性",
+      "highlight_box": {
+        "label": "近代物理量子核心公式",
+        "content_md": "- **光量子能量**：$E = hf = \\frac{hc}{\\lambda}$（$h = 6.626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$）；常用速算（$\\text{eV}$ 與 $\\text{nm}$）：\n  $$E(\\text{eV}) \\approx \\frac{1240}{\\lambda(\\text{nm})}\\quad (1\\text{ eV} = 1.6 \\times 10^{-19}\\text{ J})$$\n- **愛因斯坦光電效應方程式**：\n  $$K_{\\max} = hf - W_0 = hf - hf_0$$\n  （$K_{\\max}$ 為光電子最大動能、$W_0$ 為金屬功函數、$f_0$ 為截止／底限頻率）\n- **波耳原子能階躍遷**：$\\Delta E = |E_m - E_n| = hf$。\n- **德布羅意物質波波長**：$\\lambda = \\frac{h}{p} = \\frac{h}{mv}$。"
+      },
+      "markdown_content": "### 1. 量子論的誕生與光電效應\n1900 年**普朗克**為了解決「黑體輻射」高頻紫外災變難題，大膽假設原子振盪的能量是不連續的、一份一份的（**能量量子化** $E = nhf$）。\n1905 年**愛因斯坦**進一步把量子化概念推廣到光本身，提出**光量子說（光子）**：光是一顆顆能量為 $E = hf$ 的粒子流，成功解釋了古典波動論完全束手無策的**光電效應**：\n- **為何有底限頻率 $f_0$？** 電子要脫離金屬表面至少需要克服束縛能量（稱為**功函數 $W_0$**）。單顆光子能量 $hf$ 若小於 $W_0$（即 $f < f_0$），即使照射再多光子（光強度再強）也無法把電子打出來！\n- **為何能瞬時發射？** 因為是一顆光子對一顆電子的單對單碰撞吸收，無須像水波那樣累積能量。\n- **光強度與光頻率各自控制什麼？** **頻率 $f$** 決定單顆光子能量與打出的光電子**最大動能 $K_{\\max}$**；**光強度**（固定頻率下）則代表單位時間的光子數目，決定**飽和光電流大小**（每秒打出的光電子數目）。\n\n### 2. 原子光譜與物質波（波粒二象性）\n- **原子不連續明線光譜**：稀薄氣體放電時只發出幾條特定波長的亮線（就像每種元素的指紋）。**波耳**提出原子能階模型：電子只能在特定允許的穩定軌道上運動（能量量子化），唯有在不同能階之間躍遷時，才會吸收或放出能量等於能階差 $\\Delta E = hf$ 的光子！\n- **波粒二象性**：既然電磁波（光）具有粒子性（光子），1924 年**德布羅意**反過來推論實物粒子（電子、質子等）也具有波動性，其**物質波波長**為 $\\lambda = \\frac{h}{mv}$，後來由戴維森-革末的**電子繞射實驗**完美證實！",
+      "tables": [
+        {
+          "caption": "光電效應實驗變因影響對照表（假設入射光頻率皆大於底限頻率 f₀）",
+          "headers": [
+            "實驗控制變因改變",
+            "單顆光子能量 $hf$",
+            "每秒入射光子數",
+            "光電子最大動能 $K_{\\max}$",
+            "飽和光電流（光電子數）"
+          ],
+          "rows": [
+            [
+              "頻率不變，**提高光強度**",
+              "不變",
+              "增加",
+              "**不變**",
+              "**增加**"
+            ],
+            [
+              "光子數不變，**提高光頻率**",
+              "增加",
+              "不變",
+              "**增加**",
+              "不變"
+            ],
+            [
+              "總功率不變，**提高光頻率**",
+              "增加",
+              "減少（因 $P = N\\cdot hf$）",
+              "**增加**",
+              "**減少**"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-phy-01-03-photoelectric",
+          "kind": "svg",
+          "caption": "圖 1-3-5：不同金屬 A 與 B 之光電子最大動能 最大動能 K 與入射光頻率 f 關係圖（兩直線 // 且斜率皆為 h）",
+          "alt_text": "橫軸為入射光頻率 f，縱軸為光電子最大動能 K_max，兩條斜率相同、互相平行的斜直線分別代表金屬 A 與金屬 B，標出各自的截止頻率 f0A、f0B 與功函數",
+          "code": "<svg viewBox=\"0 0 460 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"440\" height=\"225\" rx=\"8\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1.2\"/>\n  <!-- Axes: Origin at (75, 130) -->\n  <line x1=\"55\" y1=\"130\" x2=\"415\" y2=\"130\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <line x1=\"75\" y1=\"215\" x2=\"75\" y2=\"30\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <polygon points=\"415,126 424,130 415,134\" fill=\"#1e293b\"/>\n  <polygon points=\"71,30 75,21 79,30\" fill=\"#1e293b\"/>\n  <!-- Metal A: intercept f0A at x=165 (y=130), y-intercept at (75, 175) -> slope = -0.5 in screen coords => at x=345, y=40 -->\n  <line x1=\"75\" y1=\"175\" x2=\"165\" y2=\"130\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"165\" y1=\"130\" x2=\"345\" y2=\"40\" stroke=\"#2563eb\" stroke-width=\"2.8\"/>\n  <circle cx=\"165\" cy=\"130\" r=\"4\" fill=\"#2563eb\"/>\n  <!-- Metal B (parallel): intercept f0B at x=235 (y=130), y-intercept at (75, 210) -> at x=405, y=45 -->\n  <line x1=\"75\" y1=\"210\" x2=\"235\" y2=\"130\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"235\" y1=\"130\" x2=\"405\" y2=\"45\" stroke=\"#dc2626\" stroke-width=\"2.8\"/>\n  <circle cx=\"235\" cy=\"130\" r=\"4\" fill=\"#dc2626\"/>\n  <!-- Labels -->\n  <text x=\"428\" y=\"134\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">f</text>\n  <text x=\"83\" y=\"28\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">K<tspan baseline-shift=\"sub\" font-size=\"70%\">max</tspan></text>\n  <text x=\"165\" y=\"147\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">f₀A</text>\n  <text x=\"235\" y=\"147\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">f₀B</text>\n  <text x=\"68\" y=\"179\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">-W₀A</text>\n  <text x=\"68\" y=\"214\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">-W₀B</text>\n  <text x=\"290\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">金屬 A</text>\n  <text x=\"398\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">金屬 B</text>\n  <text x=\"315\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">兩直線 // ，斜率皆等於普朗克常數 h</text>\n</svg>"
+        },
+        {
+          "visual_id": "vis-phy-01-03-energy-levels",
+          "kind": "svg",
+          "caption": "圖 1-3-6：氫原子能階與電子躍遷發出特定頻率光子示意圖",
+          "alt_text": "四條水平能階線 n=1 到 n=4，標示能量由低至高，並以向下的箭頭表示電子從高能階躍遷至低能階時釋放光子 hf",
+          "code": "<svg viewBox=\"0 0 460 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"440\" height=\"200\" rx=\"8\" fill=\"#0f172a\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <text x=\"230\" y=\"34\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#f8fafc\">氫原子能階與躍遷輻射（ΔE = E<tspan baseline-shift=\"sub\" font-size=\"70%\">高</tspan> - E<tspan baseline-shift=\"sub\" font-size=\"70%\">低</tspan> = hf）</text>\n  <!-- Energy Levels -->\n  <line x1=\"90\" y1=\"55\" x2=\"340\" y2=\"55\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <text x=\"80\" y=\"59\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#cbd5e1\">n = 4</text>\n  <text x=\"350\" y=\"59\" font-size=\"11\" fill=\"#94a3b8\">-0.85 eV</text>\n  <line x1=\"90\" y1=\"80\" x2=\"340\" y2=\"80\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <text x=\"80\" y=\"84\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#cbd5e1\">n = 3</text>\n  <text x=\"350\" y=\"84\" font-size=\"11\" fill=\"#94a3b8\">-1.51 eV</text>\n  <line x1=\"90\" y1=\"120\" x2=\"340\" y2=\"120\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/>\n  <text x=\"80\" y=\"124\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#38bdf8\">n = 2</text>\n  <text x=\"350\" y=\"124\" font-size=\"11\" fill=\"#38bdf8\">-3.40 eV</text>\n  <line x1=\"90\" y1=\"185\" x2=\"340\" y2=\"185\" stroke=\"#fbbf24\" stroke-width=\"2.6\"/>\n  <text x=\"80\" y=\"189\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#fbbf24\">n = 1 (基態)</text>\n  <text x=\"350\" y=\"189\" font-size=\"11\" fill=\"#fbbf24\">-13.6 eV</text>\n  <!-- Transition arrows -->\n  <line x1=\"150\" y1=\"80\" x2=\"150\" y2=\"112\" stroke=\"#ef4444\" stroke-width=\"2.5\"/>\n  <polygon points=\"146,112 150,120 154,112\" fill=\"#ef4444\"/>\n  <text x=\"150\" y=\"142\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#fca5a5\">紅光 (1.89 eV)</text>\n  <line x1=\"240\" y1=\"120\" x2=\"240\" y2=\"177\" stroke=\"#a855f7\" stroke-width=\"2.5\"/>\n  <polygon points=\"236,177 240,185 244,177\" fill=\"#a855f7\"/>\n  <text x=\"285\" y=\"158\" font-size=\"11\" font-weight=\"bold\" fill=\"#d8b4fe\">紫外線 (10.2 eV)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「用微弱的紅光照射某金屬無法產生光電子時，只要把紅光調得很亮（增加光強度）或照射久一點，就能累積能量打出光電子。」",
+          "correction": "錯！光電效應是單顆光子與單顆電子的瞬時作用。若紅光頻率低於底限頻率 $f_0$，每顆紅光子的能量 $hf < W_0$，就算照一萬年或光強大一萬倍，依然**一顆電子也打不出來**！必須改用**頻率更高**（波長更短，如紫光或紫外光）的光線。"
+        },
+        {
+          "myth": "「因為日常生活中的棒球或汽車看不到繞射現象，所以巨觀物體不具有物質波。」",
+          "correction": "錯！所有運動物體皆具有物質波 $\\lambda = \\frac{h}{mv}$。棒球之所以觀察不到波動繞射，是因為它的質量與動量太大，導致物質波波長約僅 $10^{-34}\\text{ m}$，遠小於任何狹縫或原子尺寸，波動性完全無法顯現而已。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "sh-10-phy-01-03-ex-05",
+          "title": "範例 5：光電效應最大動能與功函數計算",
+          "problem_md": "某金屬的功函數為 $W_0 = 2.1\\text{ eV}$。今分別以波長為 $\\lambda_1 = 620\\text{ nm}$ 的橘紅光與 $\\lambda_2 = 310\\text{ nm}$ 的紫外光照射該金屬表面（取 $hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$）。請問：\n(1) 這兩種光是否都能打出光電子？\n(2) 若能打出光電子，其最大動能為多少電子伏特（$\\text{eV}$）？",
+          "hint_md": "先用速算公式 $E(\\text{eV}) \\approx \\frac{1240}{\\lambda(\\text{nm})}$ 算出兩者光子能量，再與功函數 $W_0$ 比較。",
+          "solution_md": "1. **計算兩種光子能量**：\n   - $\\lambda_1 = 620\\text{ nm}$：$E_1 = \\frac{1240}{620} = 2.0\\text{ eV}$\n   - $\\lambda_2 = 310\\text{ nm}$：$E_2 = \\frac{1240}{310} = 4.0\\text{ eV}$\n2. **比較功函數 $W_0 = 2.1\\text{ eV}$**：\n   - 橘紅光 $E_1 = 2.0\\text{ eV} < W_0$，能量不足以克服金屬束縛，**無法**打出光電子！\n   - 紫外光 $E_2 = 4.0\\text{ eV} > W_0$，**可以**打出光電子。\n3. **求光電子最大動能**：\n   $$K_{\\max} = E_2 - W_0 = 4.0 - 2.1 = 1.9\\text{ eV}$$"
+        },
+        {
+          "example_id": "sh-10-phy-01-03-ex-06",
+          "title": "範例 6：氫原子能階躍遷與光譜線計算",
+          "problem_md": "已知氫原子的電子在各主量子數 $n$ 的能階能量為 $E_n = -\\frac{13.6}{n^2}\\text{ eV}$。現有一群處於 $n = 3$ 激發態的氫原子，當它們向低能階躍遷回到基態（$n = 1$）的過程中：\n(1) 最多能發出幾種不同頻率的光子？\n(2) 所發出能量最小的光子，其能量與波長大約各為何？（取 $hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$）",
+          "hint_md": "從 $n = 3$ 往下躍遷共有 $C^3_2 = 3$ 種組合；能量最小的光子對應能階差最小的那一次躍遷（$n=3 \\to n=2$）。",
+          "solution_md": "1. **發出的光子種類數**：\n   可能躍遷路徑為 $3 \\to 2$、$2 \\to 1$ 與 $3 \\to 1$，共 $C^3_2 = 3$ 種不同頻率的光子。\n2. **能量最小的光子**（對應 $n = 3 \\to n = 2$）：\n   - $E_3 = -\\frac{13.6}{3^2} \\approx -1.51\\text{ eV}$，$E_2 = -\\frac{13.6}{2^2} = -3.40\\text{ eV}$\n   - 光子能量：$\\Delta E = E_3 - E_2 = -1.51 - (-3.40) = 1.89\\text{ eV}$\n   - 光子波長：$\\lambda \\approx \\frac{1240}{1.89} \\approx 656\\text{ nm}$（屬於可見光波段的紅光）。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "sh-10-phy-01-03-q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪位科學家首度建立完整的電磁場方程式，將電、磁與光學統一起來，並在理論上預言了電磁波的存在？",
+      "options": [
+        "(A) 奧斯特（H. C. Ørsted）",
+        "(B) 馬克士威（J. C. Maxwell）",
+        "(C) 法拉第（M. Faraday）",
+        "(D) 赫茲（H. Hertz）"
+      ],
+      "answer": "(B)",
+      "explanation_md": "(A) 奧斯特發現電生磁；(C) 法拉第發現電磁感應（磁生電）；(B) 馬克士威統整電磁方程式並理論預言電磁波就是光；(D) 赫茲在實驗室首度證實電磁波的存在。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "sh-10-phy-01-03-q-02",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "在光電效應實驗中，若使用頻率高於金屬底限頻率 $f_0$ 的單色紫光照射金屬板並已成功產生光電流。在其他條件不變下，下列敘述哪些正確？（應選兩項）",
+      "options": [
+        "(A) 若增加該單色紫光的照射強度，打出的光電子最大動能會變大",
+        "(B) 若增加該單色紫光的照射強度，每秒打出的光電子數目（飽和光電流）會變大",
+        "(C) 若改用頻率更高的紫外光照射，光電子的最大動能會變大",
+        "(D) 若改用波長更長的紅光照射且調高光強度，一定仍能打出光電子",
+        "(E) 該金屬板產生的光電子最大動能與金屬種類（功函數）無關"
+      ],
+      "answer": "(B)(C)",
+      "explanation_md": "由 $K_{\\max} = hf - W_0$：光電子最大動能只取決於**入射光頻率 $f$** 與**金屬功函數 $W_0$**，與光強度無關，故 (A)(E) 錯、(C) 對；光強度增加代表單位時間內入射光子數變多，故飽和光電流變大，(B) 對；紅光頻率可能低於 $f_0$，再強也打不出光電子，(D) 錯。",
+      "answer_type": "multi_choice"
+    },
+    {
+      "exercise_id": "sh-10-phy-01-03-q-03",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "一電子與一質子以相同的「速率 $v$」運動，已知質子質量約為電子質量的 $1836$ 倍，則電子的德布羅意物質波波長 $\\lambda_e$ 與質子的物質波波長 $\\lambda_p$ 之比值 $\\lambda_e : \\lambda_p$ 約為多少？",
+      "answer": "1836 : 1（或 1836）",
+      "explanation_md": "由德布羅意物質波公式 $\\lambda = \\frac{h}{mv}$，當兩者速率 $v$ 相同時，物質波波長與質量成反比，故 $\\frac{\\lambda_e}{\\lambda_p} = \\frac{m_p}{m_e} = 1836$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "sh-10-phy-01-03-q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "一質量 $m = 4.0\\text{ kg}$ 的物體靜置於光滑水平面上，今對物體施以一個方向不變的水平定力 $F = 12\\text{ N}$，使其沿直線移動 $d = 6.0\\text{ m}$。求：\n(1) 該定力對物體所作的功 $W$。\n(2) 物體移動 $6.0\\text{ m}$ 後的瞬時速率 $v$。\n(3) 若此過程耗時 $t = 2.0\\text{ s}$，則定力在此期間的平均功率 $P$ 為何？",
+      "answer": "W = 72 J；v = 6.0 m/s；P = 36 W",
+      "explanation_md": "1. **作功**：因力量與位移同向（$\\theta = 0^\\circ$），\n   $$W = F \\cdot d = 12 \\times 6.0 = 72\\text{ J}$$\n2. **末速率**：由功能定理 $W = \\Delta K = \\frac{1}{2}mv^2 - 0$：\n   $$72 = \\frac{1}{2}(4.0)v^2 \\implies v^2 = 36 \\implies v = 6.0\\text{ m/s}$$\n3. **平均功率**：\n   $$P = \\frac{W}{t} = \\frac{72}{2.0} = 36\\text{ W}$$",
+      "answer_type": "calculation",
+      "answer_display": "$W = 72\\ \\text{J}$；$v = 6.0\\ \\text{m/s}$；$P = 36\\ \\text{W}$"
+    }
+  ],
+  "extensions": []
+}

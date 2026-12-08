@@ -1,0 +1,280 @@
+{
+  "id": "jh-8-eng-01-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "上",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第三冊：過去進行式、不定詞/動名詞與未來式",
+    "section_code": "1-3",
+    "section_title": "未來式 (will / be going to) 與授與動詞",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "未來式",
+      "will",
+      "be going to",
+      "條件句",
+      "授與動詞",
+      "花費動詞",
+      "108課綱"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "現在簡單式",
+    "人稱代名詞受格"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：未來式兩大句型 (will vs. be going to) 與替代用法",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "- **結構一**：`主詞 + will + V原形`（否定：`won't + V原形`）\n- **結構二**：`主詞 + am / is / are + going to + V原形`\n- **核心口訣**：**臨時起意／單純預測**用 `will`；**事前計畫／眼前徵兆**用 `be going to`。\n- **必考大魔王**：`If / When / Before / After` 引導的條件／時間副詞子句，**以現在簡單式代替未來式**！"
+      },
+      "markdown_content": "未來式用來表示尚未發生、將來會發生的動作或狀態，常見時間副詞有 `tomorrow`、`next week`、`in two days`（兩天後）、`soon` 等。\n\n### 1. `will` 與 `be going to` 的語意比較\n- **`will + V原形`**：\n  1. 說話當下的**臨時決定**：Oh, the phone is ringing. I `will` answer it.\n  2. 客觀預測或個人意願：I think it `will` rain tomorrow.\n- **`be going to + V原形`**：\n  1. 早就規劃好的**計畫**：We `are going to` visit Tainan next month.\n  2. 根據眼前明顯**徵兆**的推斷：Look at those dark clouds! It `is going to` rain.\n\n### 2. `There will be` 與「來去動詞」表未來\n- **某地將有……**：`There will be + N` 或 `There is / are going to be + N`（絕不可寫成 `There will have`！）。\n- **來去動詞（`go, come, leave, arrive, start`）**：可用**現在進行式**表示即將發生的確定行程，例如：The train `is leaving` in ten minutes.\n\n### 3. 條件與時間副詞子句的時態鐵則\n在表示「如果／當……時候」的副詞子句中，即使中文是「明天／下週」，副詞子句內**不可用 `will`**，必須用**現在簡單式**；主要子句則維持**未來式**：\n- `If` it `rains` tomorrow, we `will stay` at home.（如果明天下雨，我們就待在家。）\n- `When` Amy `comes` back, I `will tell` her the news.（當 Amy 回來時，我會告訴她這個消息。）",
+      "tables": [
+        {
+          "caption": "will 與 be going to 完整對照與必考變形表",
+          "headers": [
+            "比較項目",
+            "will + V原形",
+            "be going to + V原形"
+          ],
+          "rows": [
+            [
+              "否定句",
+              "S + will not (won't) + V原形",
+              "S + am/is/are + not + going to + V原形"
+            ],
+            [
+              "疑問句",
+              "Will + S + V原形 ...?",
+              "Am/Is/Are + S + going to + V原形 ...?"
+            ],
+            [
+              "語意重心",
+              "臨時決定、意願承諾、主觀預測",
+              "事先計畫、眼前跡象的推斷"
+            ],
+            [
+              "There be 句型",
+              "There will be + N",
+              "There is/are going to be + N"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「明天將會有一場籃球賽」寫成 `There will have a basketball game tomorrow.`",
+          "correction": "大錯！表達「某處有……」是 `There be` 句型，改成未來式必須接原型 `be` 動詞，正確為：`There will be a basketball game tomorrow.` 或 `There is going to be a basketball game tomorrow.`。"
+        },
+        {
+          "myth": "看到 `tomorrow` 就把整句全部改成未來式：`If it will rain tomorrow, I won't go out.`",
+          "correction": "錯！`If` 引導條件副詞子句時，要用**現在簡單式**代替未來式，正確應為 `If it rains tomorrow, I won't go out.`。（註：只有當 `if` 翻譯成「是否」引導名詞子句時才可用 `will`，如 `I don't know if he will come.`）"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：未來式與條件子句時態綜合判別",
+          "problem_md": "1. There ______ (be) a big night market near our school next month.\n2. If Jenny ______ (have) enough time next weekend, she ______ (join) our trip.",
+          "hint_md": "第 1 題為 `There be` 未來式；第 2 題為 `If` 條件子句搭配主要子句。",
+          "solution_md": "1. `There be` 未來式須用 `will be` 或 `is going to be`（主詞 `a big night market` 為單數），故填 **will be**（或 **is going to be**）。\n2. `If` 副詞子句用現在簡單式（主詞 `Jenny` 為三單），主要子句用未來式，故填：**has**；**will join**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：授與動詞的雙賓句型與介系詞轉換",
+      "highlight_box": {
+        "label": "核心句型轉換公式",
+        "content_md": "**授與動詞（Dative Verbs）**後面需要兩個受詞：間接受詞（人）與直接受詞（物）。\n- **句型一**：`S + V + 人 + 物`\n- **句型二**：`S + V + 物 + 介系詞 (to / for / of) + 人`\n- **記憶口訣**：**給 (`to`)、幫做買 (`for`)、問 (`of`)**。"
+      },
+      "markdown_content": "當動詞表達「把某物給某人」或「為某人做／買某物」時，就會用到授與動詞。將「人」與「物」調換位置時，必須在「人」前面加上正確的介系詞。\n\n### 1. 搭配介系詞 `to`（強調「方向性、傳遞給對方」）\n常見動詞：`give`（給）、`send`（寄／送）、`show`（展示）、`tell`（告訴）、`teach`（教）、`lend`（借出）、`write`（寫）、`bring`（帶來）、`pass`（遞給）\n- 例：Tom `gave` **me** **a card**. = Tom `gave` **a card** **to** **me**.\n- 例：Please `show` **us** **your photos**. = Please `show` **your photos** **to** **us**.\n\n### 2. 搭配介系詞 `for`（強調「替某人準備或購買」）\n常見動詞：`buy`（買）、`make`（製作）、`cook`（煮）、`get`（取得／買）、`prepare`（準備）、`pick`（挑選）、`sing`（唱）\n- 例：Dad `bought` **my sister** **a watch**. = Dad `bought` **a watch** **for** **my sister**.\n- 例：Mom `made` **us** **some cookies**. = Mom `made` **some cookies** **for** **us**.\n\n### 3. 搭配介系詞 `of`（僅少數要求／詢問類）\n常見動詞：`ask`（問／要求）\n- 例：May I `ask` **you** **a question**? = May I `ask` **a question** **of** **you**?",
+      "tables": [
+        {
+          "caption": "授與動詞介系詞分類總整理表",
+          "headers": [
+            "介系詞",
+            "核心意義",
+            "常見動詞群",
+            "轉換例句"
+          ],
+          "rows": [
+            [
+              "to",
+              "動作方向傳遞給對方",
+              "give, send, show, tell, teach, lend, write, bring, pass",
+              "He lent me his bike. = He lent his bike to me."
+            ],
+            [
+              "for",
+              "替對方買、做、準備",
+              "buy, make, cook, get, prepare, sing, order",
+              "She cooked us dinner. = She cooked dinner for us."
+            ],
+            [
+              "of",
+              "向對方詢問或請求",
+              "ask",
+              "He asked me a favor. = He asked a favor of me."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-dative-verbs",
+          "kind": "mermaid",
+          "caption": "圖 1-3-1：授與動詞句型轉換與介系詞選擇決策圖",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[授與動詞 V + 人 + 物] --> B{直接受詞 物 是代名詞 it / them 嗎?}\n  B -->|是| C[必須寫成 <br/>V + it/them + 介系詞 + 人]\n  B -->|否| D[可寫 V <br/>+ 人 + 物 或 V + 物 + 介系詞 + 人]\n  C --> E{選擇正確介系詞}\n  D --> E\n  E -->|give/send/show/teach/lend| F[使用 to]\n  E -->|buy/make/cook/get/prepare| G[使用 for]\n  E -->|ask| H[使用 of]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "把 `buy` 與 `lend` 的介系詞搞混，寫成 `I bought a gift to my mom.` 或 `He lent his pen for me.`",
+          "correction": "錯！買給誰、做給誰（`buy / make / cook`）帶有「為對方付出」的意思，要用 **`for`**；借給、送給、寄給（`lend / give / send`）帶有「交到對方手上」的方向性，要用 **`to`**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：授與動詞句型改寫",
+          "problem_md": "請將下列句子改寫（調換「人」與「物」的位置）：\n1. Uncle John sent me a postcard from Japan.\n2. Tina made a birthday cake for her best friend.",
+          "hint_md": "確認 `send` 搭配 `to`，`make` 搭配 `for`。",
+          "solution_md": "1. Uncle John sent **a postcard to me** from Japan.\n2. Tina made **her best friend a birthday cake**."
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：代名詞作受詞的鐵則與四大「花費」動詞比較",
+      "highlight_box": {
+        "label": "段考魔王提醒",
+        "content_md": "1. **代名詞鐵則**：當「物」為代名詞 **`it`** 或 **`them`** 時，**絕對不可**放在「人」的後面！\n   - ✕ `Give me it.` / ✕ `Buy her them.`\n   - ○ `Give it to me.` / ○ `Buy them for her.`\n2. **四大花費動詞**：人主詞用 `spend / pay`；事物主詞用 `cost`；虛主詞 `It` 常用 `take`。"
+      },
+      "markdown_content": "除了授與動詞的代名詞位置限制之外，國二上常同步比較同樣具有雙受詞概念或介系詞搭配的「花費動詞（`spend, cost, take, pay`）」。\n\n### 1. 代名詞受詞位置規則\n當直接受詞（物）已經變成代名詞 `it`（單數）或 `them`（複數）時，**只能使用有介系詞的句型**：\n- A: Where did you get that cool comic book?\n- B: My cousin gave **`it to me`**.（不可寫 `gave me it`）\n\n### 2. 四大「花費」動詞句型比較\n- **`spend`（人花時間或金錢）**：`人 + spend + 時間/金錢 + (in) V-ing / on + N`\n- **`pay`（人付錢）**：`人 + pay + 金錢 + for + 物品`\n- **`cost`（物品花費多少錢）**：`事物 + cost + (人) + 金錢`\n- **`take`（事情花費多少時間）**：`It + takes + (人) + 時間 + to V`",
+      "tables": [
+        {
+          "caption": "四大花費動詞 (spend / pay / cost / take) 必考對照表",
+          "headers": [
+            "動詞",
+            "主詞類型",
+            "花費對象",
+            "後方搭配結構",
+            "例句"
+          ],
+          "rows": [
+            [
+              "spend",
+              "人",
+              "時間 / 金錢",
+              "on + N / (in) V-ing",
+              "I spent two hours (in) doing my homework."
+            ],
+            [
+              "pay",
+              "人",
+              "金錢",
+              "for + 物品",
+              "He paid NT$500 for the jacket."
+            ],
+            [
+              "cost",
+              "事物 / 動名詞",
+              "金錢",
+              "無特殊介系詞 (cost + 人 + 錢)",
+              "The jacket cost him NT$500."
+            ],
+            [
+              "take",
+              "It / 事物 / 動名詞",
+              "時間",
+              "to V（若用 It 當虛主詞）",
+              "It took me two hours to do my homework."
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "物品當主詞時誤用 `spend`：`The new shoes spent me three thousand dollars.`",
+          "correction": "錯！主詞是「物品」且花的是「金錢」時，必須用 **`cost`**（過去式仍為 `cost`）：`The new shoes cost me three thousand dollars.`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：代名詞位置與花費動詞同義改寫",
+          "problem_md": "1. A: Those apples look fresh. Who bought ______?\n   B: Grandma did.\n   (A) you them  (B) them to you  (C) them for you  (D) you for them\n2. Helen spent three hours cleaning her room yesterday.（請用 `It took ...` 改寫）",
+          "hint_md": "第 1 題注意 `buy` 的介系詞與 `them` 的位置；第 2 題 `It took + 人 + 時間 + to V`。",
+          "solution_md": "1. 答案為 **(C) them for you**。`them` 為複數代名詞指 `those apples`，必須放在 `buy` 後方並搭配介系詞 `for + 人`。\n2. **It took Helen three hours to clean her room yesterday.**"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "Look at the dark clouds in the sky. I think it ______ soon.",
+      "options": [
+        "(A) rained",
+        "(B) was raining",
+        "(C) rains",
+        "(D) is going to rain"
+      ],
+      "answer": "(D)",
+      "explanation_md": "題幹指出「看天空中的烏雲」，是根據眼前明顯的徵兆推斷即將發生的事，最適合使用 `be going to + V原形`，故選 `(D) is going to rain`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "My uncle works in Taipei, and he ______ a nice birthday present ______ me yesterday.",
+      "options": [
+        "(A) sent; to",
+        "(B) bought; to",
+        "(C) made; to",
+        "(D) gave; for"
+      ],
+      "answer": "(A)",
+      "explanation_md": "授與動詞 `send`（寄送）調換「物」與「人」時，介系詞搭配 `to`；而 `buy` 與 `make` 應搭配 `for`，`give` 應搭配 `to`，故只有 `(A)` 正確。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "If the weather ______ fine this Sunday, our family ______ a picnic by the lake.",
+      "options": [
+        "(A) will be; will have",
+        "(B) is; will have",
+        "(C) is; has",
+        "(D) will be; has"
+      ],
+      "answer": "(B)",
+      "explanation_md": "`If` 引導條件副詞子句，必須使用現在簡單式代替未來式（`is`）；主要子句描述未來的計畫，使用未來式 `will have`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "依提示改寫句子（請將畫線名詞改為適當的**代名詞**，並調整語序）：\nPlease pass **the salt** to Mr. Chen. $\\rightarrow$ Please pass ______ ______ Mr. Chen.",
+      "answer": "it to",
+      "explanation_md": "`salt` 為不可數名詞，代名詞用單數受格 `it`；代名詞作直接受詞時只能放在動詞後，再加介系詞 `to + 人`，故填入 `it to`。",
+      "answer_type": "fill_in"
+    }
+  ],
+  "extensions": []
+}

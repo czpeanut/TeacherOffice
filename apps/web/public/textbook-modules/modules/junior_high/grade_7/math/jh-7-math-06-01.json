@@ -1,0 +1,207 @@
+{
+  "id": "jh-7-math-06-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 7,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "6",
+    "unit_title": "第二冊 Ch6：比例、不等式與統計圖表",
+    "section_code": "6-1",
+    "section_title": "比例與比值、正比與反比",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "比與比值",
+      "比例式",
+      "正比",
+      "反比",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "prerequisites": [
+    "jh-7-math-04-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：比、比值與比例式",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **比與比值**：$a : b$（$b \\neq 0$）中，$a$ 為前項、$b$ 為後項；其**比值**為 $\\frac{a}{b}$。\n2. **最簡整數比**：前後項同乘或同除非零數不改變比值，化為互質的正整數比。\n3. **比例式性質（內項積 $=$ 外項積）**：\n   $$a : b = c : d \\iff ad = bc\\quad (b, d \\neq 0)$$\n4. **參數設法**：若 $a : b = m : n$，可設 **$a = mk,\\ b = nk$**（$k \\neq 0$）代入求值。"
+      },
+      "markdown_content": "「比」是用冒號表示兩數的倍數關係（如 $3 : 2$）；「比值」則是前項除以後項所得到的數值（如 $\\frac{3}{2}$ 或 $1.5$）。兩組比如果**比值相等**，用等號連接起來就成為**比例式**。\n\n### 比例式解題必備技巧\n遇到像 $3x = 5y$（$x, y \\neq 0$）要寫成比例時，**不是** $x : y = 3 : 5$！利用內項積等於外項積反推：$x \\times 3 = y \\times 5 \\implies x : y = 5 : 3$（可口訣記憶「**交叉對調**」）。",
+      "tables": [
+        {
+          "caption": "比、比值與比例式常用轉換表",
+          "headers": [
+            "題型 / 式子",
+            "正確結果",
+            "注意事項"
+          ],
+          "rows": [
+            [
+              "求 $1.2 : \\frac{3}{4}$ 的最簡整數比",
+              "$\\frac{6}{5} : \\frac{3}{4} = 24 : 15 = 8 : 5$",
+              "分數或小數比先同乘分母公倍數化整再約分"
+            ],
+            [
+              "求 $8 : 5$ 的比值",
+              "$\\frac{8}{5}$（或 $1.6$）",
+              "比值是一個「數」，不是「比」"
+            ],
+            [
+              "已知 $4x = 7y$（$x, y \\neq 0$）",
+              "$x : y = 7 : 4$",
+              "設 $x = 7k,\\ y = 4k$（$k \\neq 0$）"
+            ],
+            [
+              "解比例式 $(x+1) : 3 = 4 : 6$",
+              "$6(x+1) = 12 \\implies x = 1$",
+              "外項乘積 $=$ 內項乘積"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "已知 $2x = 5y$（$x, y \\neq 0$），誤寫成 $x : y = 2 : 5$。",
+          "correction": "錯！如果 $x=2, y=5$，代入得 $2(2)=4 \\neq 5(5)=25$！正確應把係數交換：**$x : y = 5 : 2$**（此時 $2(5) = 5(2) = 10$ 才成立）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：設參數 $k$ 求代數式比值",
+          "problem_md": "已知 $x : y = 3 : 4$（$x, y \\neq 0$），求 $(2x + y) : (3x - y)$ 的比值。",
+          "hint_md": "設 $x = 3k,\\ y = 4k$（$k \\neq 0$），直接代入化簡，最後 $k$ 會自動約掉！",
+          "solution_md": "設 $x = 3k,\\ y = 4k$（$k \\neq 0$），代入：\n- $2x + y = 2(3k) + 4k = 10k$\n- $3x - y = 3(3k) - 4k = 5k$\n因此 $(2x + y) : (3x - y) = 10k : 5k = 2 : 1$，比值為 **$2$**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：正比與反比的意義、關係式與判斷",
+      "highlight_box": {
+        "label": "核心定義（108 課綱重點）",
+        "content_md": "設 $x, y$ 為兩個變數，且 $k$ 為**非零常數**（$k \\neq 0$）：\n1. **正比**：若 $y$ 與 $x$ 的比值固定為常數，即 **$\\frac{y}{x} = k$（或寫作 $y = kx$）**，稱 $y$ 與 $x$ 成**正比**。\n2. **反比**：若 $x$ 與 $y$ 的乘積固定為常數，即 **$xy = k$（或寫作 $y = \\frac{k}{x}$）**，稱 $y$ 與 $x$ 成**反比**。"
+      },
+      "markdown_content": "判斷兩個量是否成正比或反比，**不能只看「誰變大、另一個變大或變小」**，必須嚴格檢查是否符合數學關係式 $y = kx$ 或 $xy = k$！\n\n### 常見「偽正反比」陷阱\n- **$y = x + 3$**（例如年齡差、計程車起跳價）：雖然 $x$ 增加 $y$ 也增加，但 $\\frac{y}{x}$ 並非定值（圖形不過原點），**不是正比**！\n- **$x + y = 10$**（例如一週上學與放假天數）：雖然 $x$ 增加 $y$ 減少，但 $xy$ 並非定值，**不是反比**！\n- **圓半徑 $r$ 與面積 $\\pi r^2$**：成正比的是「面積與 $r^2$」，而非「面積與 $r$」！",
+      "tables": [
+        {
+          "caption": "正比 vs 反比 vs 非正反比 完整對照表",
+          "headers": [
+            "比較項目",
+            "正比",
+            "反比",
+            "常見偽正反比（皆否）"
+          ],
+          "rows": [
+            [
+              "關係式（$k \\neq 0$）",
+              "$y = kx$（即 $\\frac{y}{x} = k$）",
+              "$xy = k$（即 $y = \\frac{k}{x}$）",
+              "$y = kx + b\\ (b \\neq 0)$ 或 $x+y=c$"
+            ],
+            [
+              "倍數變化規律",
+              "$x$ 變為 $m$ 倍，$y$ 也變為 $m$ 倍",
+              "$x$ 變為 $m$ 倍，$y$ 變為 $\\frac{1}{m}$ 倍",
+              "無固定倍數關係"
+            ],
+            [
+              "直角坐標圖形",
+              "通過原點（但不含原點）的直線",
+              "平滑雙曲線（不與兩軸相交）",
+              "不過原點的直線等"
+            ],
+            [
+              "生活實例",
+              "單價固定時：總價與購買數量",
+              "面積固定時：長方形的長與寬",
+              "身高與年齡、邊長與正方形面積"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-direct-inverse",
+          "kind": "svg",
+          "caption": "圖 6-1-1：正比 (y = 2x) 與反比 (xy = 6) 圖形特徵比較",
+          "alt_text": "左圖為過原點斜直線 y=2x，右圖為第一象限平滑雙曲線 xy=6",
+          "code": "<svg viewBox=\"0 0 520 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr-di\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <!-- Left: Direct proportion y = 2x -->\n  <text x=\"130\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">正比關係：y = 2x</text>\n  <line x1=\"50\" y1=\"175\" x2=\"215\" y2=\"175\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arr-di)\"/>\n  <line x1=\"70\" y1=\"195\" x2=\"70\" y2=\"40\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arr-di)\"/>\n  <text x=\"220\" y=\"179\" font-size=\"11\" font-weight=\"bold\">x</text>\n  <text x=\"76\" y=\"43\" font-size=\"11\" font-weight=\"bold\">y</text>\n  <line x1=\"70\" y1=\"175\" x2=\"132.4\" y2=\"50.2\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <circle cx=\"70\" cy=\"175\" r=\"4\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <circle cx=\"96\" cy=\"123\" r=\"4\" fill=\"#2563eb\"/>\n  <text x=\"104\" y=\"127\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">(1, 2)</text>\n  <circle cx=\"122\" cy=\"71\" r=\"4\" fill=\"#2563eb\"/>\n  <text x=\"130\" y=\"75\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">(2, 4)</text>\n  <text x=\"130\" y=\"208\" text-anchor=\"middle\" font-size=\"11\" fill=\"#4b5563\">過原點的斜直線（y/x = 2 為定值）</text>\n\n  <!-- Right: Inverse proportion xy = 6 -->\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#059669\">反比關係：xy = 6</text>\n  <line x1=\"285\" y1=\"175\" x2=\"470\" y2=\"175\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arr-di)\"/>\n  <line x1=\"305\" y1=\"195\" x2=\"305\" y2=\"40\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arr-di)\"/>\n  <text x=\"475\" y=\"179\" font-size=\"11\" font-weight=\"bold\">x</text>\n  <text x=\"311\" y=\"43\" font-size=\"11\" font-weight=\"bold\">y</text>\n  <polyline points=\"329.0,31.0 336.2,64.2 343.4,85.0 350.6,99.2 357.8,109.5 365.0,117.4 372.2,123.6 379.4,128.5 386.6,132.6 393.8,136.1 401.0,139.0 408.2,141.5 415.4,143.7 422.6,145.6 429.8,147.3 437.0,148.8\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\"/>\n  <circle cx=\"329\" cy=\"46\" r=\"0\" fill=\"none\"/>\n  <circle cx=\"341.0\" cy=\"79\" r=\"4\" fill=\"#059669\"/>\n  <text x=\"349.0\" y=\"79\" font-size=\"11\" font-weight=\"bold\" fill=\"#047857\">(1.5, 4)</text>\n  <circle cx=\"353\" cy=\"103\" r=\"4\" fill=\"#059669\"/>\n  <text x=\"361\" y=\"103\" font-size=\"11\" font-weight=\"bold\" fill=\"#047857\">(2, 3)</text>\n  <circle cx=\"377\" cy=\"127\" r=\"4\" fill=\"#059669\"/>\n  <text x=\"385\" y=\"127\" font-size=\"11\" font-weight=\"bold\" fill=\"#047857\">(3, 2)</text>\n  <text x=\"380\" y=\"208\" text-anchor=\"middle\" font-size=\"11\" fill=\"#4b5563\">平滑曲線（不與坐標軸相交，xy = 6）</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「某人從甲地到乙地，已走的路程與剩下的路程，一個變多另一個就變少，所以兩者成反比。」",
+          "correction": "大錯！已走路程 $+$ 剩下路程 $=$ 總距離（和固定），並不是乘積固定！因此兩者**既不成正比也不成反比**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：利用正比與反比關係式求解",
+          "problem_md": "(1) 已知 $y$ 與 $x$ 成正比，且當 $x = 4$ 時，$y = -12$。求 $x = -5$ 時 $y$ 的值。\n(2) 已知 $y$ 與 $(x + 1)$ 成反比，且當 $x = 3$ 時，$y = 6$。求當 $y = 8$ 時 $x$ 的值。",
+          "solution_md": "(1) 設 $y = kx$（$k \\neq 0$），代入 $(4, -12)$ 得 $-12 = 4k \\implies k = -3$，關係式為 $y = -3x$。當 $x = -5$ 時，$y = (-3)(-5) = 15$。\n(2) 設 $(x + 1)y = k$（$k \\neq 0$），代入 $x=3, y=6$ 得 $(3+1) \\times 6 = 24 = k$。當 $y = 8$ 時，$(x + 1) \\times 8 = 24 \\implies x + 1 = 3 \\implies x = 2$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "若比例式 $(2x - 1) : 5 = (x + 2) : 3$，則 $x$ 的值為何？",
+      "options": [
+        "(A) $11$",
+        "(B) $13$",
+        "(C) $-13$",
+        "(D) $7$"
+      ],
+      "answer": "(B)",
+      "explanation_md": "內項積 $=$ 外項積：$3(2x - 1) = 5(x + 2) \\implies 6x - 3 = 5x + 10 \\implies x = 13$。選 (B)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "設 $a, b$ 皆不為 $0$，且 $3a = 5b$，則 $(a + b) : (a - b)$ 的最簡整數比為何？",
+      "answer": "4 : 1",
+      "explanation_md": "由 $3a = 5b$ 得 $a : b = 5 : 3$，設 $a = 5k,\\ b = 3k$，則 $(5k+3k) : (5k-3k) = 8k : 2k = 4 : 1$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "下列各組數量關係中，哪一組中的 $y$ 與 $x$ 成**反比**？",
+      "options": [
+        "(A) 一本 $200$ 頁的書，已讀頁數 $x$ 與未讀頁數 $y$",
+        "(B) 邊長為 $x$ 的正方形，其周長 $y$",
+        "(C) 面積為 $24$ 的三角形，底邊長 $x$ 與高 $y$",
+        "(D) 速率為每小時 $60$ 公里，行駛時間 $x$ 小時與距離 $y$ 公里"
+      ],
+      "answer": "(C)",
+      "explanation_md": "(C) 三角形面積 $\\frac{1}{2}xy = 24 \\implies xy = 48$（定值），故成反比；(B)(D) 為正比；(A) $x+y=200$ 非正反比。選 (C)。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "已知彈簧在彈性限度內，伸長量與所掛砝碼重量成正比。一彈簧原長 $12$ 公分，掛上 $20$ 克砝碼時全長變為 $16$ 公分；若改掛 $35$ 克砝碼，則彈簧全長會變為幾公分？",
+      "answer": "19 公分",
+      "explanation_md": "伸長量才與重量成正比！掛 $20$ 克時伸長量為 $16 - 12 = 4$ 公分。設掛 $35$ 克伸長 $y$ 公分，則 $4 : 20 = y : 35 \\implies y = 7$ 公分。故全長 $= 12 + 7 = 19$（公分）。",
+      "answer_type": "calculation"
+    }
+  ],
+  "extensions": []
+}

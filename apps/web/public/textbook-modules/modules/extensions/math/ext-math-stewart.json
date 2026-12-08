@@ -1,0 +1,172 @@
+{
+  "id": "ext-math-stewart",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "EXT-G",
+    "unit_title": "幾何進階補充",
+    "section_code": "EXT-M5",
+    "section_title": "史都華定理 (Stewart's Theorem) 與中線長公式",
+    "module_type": "extension",
+    "parent_section_id": "sh-10-math-04-03",
+    "difficulty": 4,
+    "tags": [
+      "史都華定理",
+      "中線長公式",
+      "內角平分線長",
+      "餘弦定理",
+      "課外補充",
+      "解三角形"
+    ],
+    "estimated_minutes": 40
+  },
+  "prerequisites": [
+    "sh-10-math-04-03"
+  ],
+  "concepts": [
+    {
+      "concept_id": "ext-stewart-c-01",
+      "title": "觀念一：史都華定理的推導與「man + dad = bmb + cnc」記憶法",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "在 $\\triangle ABC$ 中，三邊長為 $a=\\overline{BC},\\ b=\\overline{CA},\\ c=\\overline{AB}$。若 $D$ 為底邊 $\\overline{BC}$ 上一點，將 $a$ 分成 $m=\\overline{BD}$ 與 $n=\\overline{DC}$（即 $m+n=a$），且令塞瓦線 $\\overline{AD} = d$，則：\n$$b^2 m + c^2 n = a(d^2 + mn)$$\n亦常寫作（展開助記式）：\n$$man + dad = bmb + cnc$$"
+      },
+      "markdown_content": "蘇格蘭數學家馬修・史都華（Matthew Stewart）於 1746 年提出這條公式。在高一學完「**餘弦定理**」後，只需 3 行代數運算就能推導完成，是求解任意分點線段（中線、角平分線、三等分點連線）的萬用公式！\n\n### 餘弦定理推導過程\n設 $\\angle ADB = \\theta$，則 $\\angle ADC = 180^\\circ - \\theta$，利用互補角餘弦性質 $\\cos(180^\\circ - \\theta) = -\\cos\\theta$：\n1. 在 $\\triangle ABD$ 中由餘弦定理：\n   $$c^2 = d^2 + m^2 - 2dm\\cos\\theta \\implies \\cos\\theta = \\frac{d^2 + m^2 - c^2}{2dm}$$\n2. 在 $\\triangle ACD$ 中由餘弦定理：\n   $$b^2 = d^2 + n^2 - 2dn\\cos(180^\\circ - \\theta) = d^2 + n^2 + 2dn\\cos\\theta \\implies \\cos\\theta = \\frac{b^2 - d^2 - n^2}{2dn}$$\n3. 令兩式相等並交叉消去 $2d$：\n   $$n(d^2 + m^2 - c^2) = m(b^2 - d^2 - n^2)$$\n   $$b^2 m + c^2 n = (m+n)d^2 + mn(m+n) = a(d^2 + mn)$$\n   整理展開即得：$man + dad = bmb + cnc$（其中 $a = m+n$）。\n\n### 口訣記憶：「男 (man) 人 + 爸 (dad) 爸 = bmb + cnc」\n把 $a(d^2+mn) = man + dad$ 記成英文單字 **man + dad**，右側則是兩側邊平方分別乘上「**對側**」的分段（$b$ 乘對面的 $m$、$c$ 乘對面的 $n$）！",
+      "visuals": [
+        {
+          "visual_id": "vis-stewart-diagram",
+          "kind": "svg",
+          "caption": "圖 EXT-M5-1：史都華定理標準符號與角度示意圖（m + n = a，∠ADB 與 ∠ADC 互補）",
+          "alt_text": "三角形 ABC 底邊 BC 上有一點 D，標示邊長 a、b、c、塞瓦線 d、底邊分段 m 與 n 以及互補角 θ 與 180°-θ",
+          "code": "<svg viewBox=\"0 0 430 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <polygon points=\"190,35 60,195 360,195\" fill=\"#f4f8fb\" stroke=\"#1f4e78\" stroke-width=\"2.4\"/>\n  <!-- Cevian AD: A(190,35) to D(170,195) -->\n  <line x1=\"190\" y1=\"35\" x2=\"170\" y2=\"195\" stroke=\"#c0392b\" stroke-width=\"2.3\"/>\n  <!-- Angle arcs at D(170,195): arc1 from (148,195) to (172.73,173.17), arc2 from (173.47,167.22) to (198,195) -->\n  <path d=\"M 148,195 A 22,22 0 0,1 172.73,173.17\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"1.8\"/>\n  <path d=\"M 173.47,167.22 A 28,28 0 0,1 198,195\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"1.8\"/>\n  <!-- Points -->\n  <circle cx=\"190\" cy=\"35\" r=\"3.8\" fill=\"#1f4e78\"/>\n  <circle cx=\"60\" cy=\"195\" r=\"3.8\" fill=\"#1f4e78\"/>\n  <circle cx=\"360\" cy=\"195\" r=\"3.8\" fill=\"#1f4e78\"/>\n  <circle cx=\"170\" cy=\"195\" r=\"4\" fill=\"#c0392b\"/>\n  <!-- Labels -->\n  <text x=\"190\" y=\"23\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1f4e78\">A</text>\n  <text x=\"44\" y=\"205\" font-size=\"14\" font-weight=\"bold\" fill=\"#1f4e78\">B</text>\n  <text x=\"368\" y=\"205\" font-size=\"14\" font-weight=\"bold\" fill=\"#1f4e78\">C</text>\n  <text x=\"170\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#c0392b\">D</text>\n  <text x=\"112\" y=\"106\" font-size=\"15\" font-weight=\"bold\" fill=\"#1f4e78\">c</text>\n  <text x=\"284\" y=\"106\" font-size=\"15\" font-weight=\"bold\" fill=\"#1f4e78\">b</text>\n  <text x=\"186\" y=\"118\" font-size=\"15\" font-weight=\"bold\" fill=\"#c0392b\">d</text>\n  <text x=\"115\" y=\"213\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e8449\">m</text>\n  <text x=\"265\" y=\"213\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#d35400\">n</text>\n  <text x=\"210\" y=\"234\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#555\">a = m + n</text>\n  <text x=\"140\" y=\"178\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">θ</text>\n  <text x=\"198\" y=\"174\" font-size=\"11\" font-weight=\"bold\" fill=\"#d35400\">180°-θ</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「套公式時寫成 $b^2 n + c^2 m = a(d^2 + mn)$。」",
+          "correction": "千萬別弄反配對！**交叉相乘**才是對的：$b$ 在右側（$\\overline{AC}$），必須配對左側的分段 $m$（$\\overline{BD}$）；$c$ 在左側（$\\overline{AB}$），必須配對右側的分段 $n$（$\\overline{DC}$）。若不小心背反，算出的長度會完全錯誤！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ext-stewart-ex-01",
+          "title": "範例 1：史都華定理直接求一般分點連線長",
+          "problem_md": "在 $\\triangle ABC$ 中，已知 $\\overline{AB} = 7, \\overline{AC} = 9, \\overline{BC} = 8$。點 $D$ 在 $\\overline{BC}$ 上且 $\\overline{BD} = 2, \\overline{DC} = 6$，求 $\\overline{AD}$ 的長度。",
+          "hint_md": "依序確認 $a=8, b=9, c=7, m=2, n=6$，小心交叉配對 $b^2 m + c^2 n = a(d^2 + mn)$。",
+          "solution_md": "1. 確認各數值：$a = 8,\\ b = 9,\\ c = 7,\\ m = 2,\\ n = 6$，令 $d = \\overline{AD}$。\n2. 代入史都華定理 $b^2 m + c^2 n = a(d^2 + mn)$：\n   $$9^2 \\cdot 2 + 7^2 \\cdot 6 = 8(d^2 + 2 \\cdot 6)$$\n   $$162 + 294 = 8d^2 + 96$$\n   $$456 - 96 = 8d^2 \\implies 8d^2 = 360 \\implies d^2 = 45$$\n3. 因長度為正，得 $\\overline{AD} = \\sqrt{45} = 3\\sqrt{5}$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "ext-stewart-c-02",
+      "title": "觀念二：兩大特例——中線長公式（Apollonius）與內角平分線長公式",
+      "highlight_box": {
+        "label": "兩大秒殺公式",
+        "content_md": "1. **中線長公式（當 $m = n = \\frac{a}{2}$）**：\n   $$b^2 + c^2 = 2\\left(m_a^2 + \\left(\\frac{a}{2}\\right)^2\\right) \\iff m_a = \\frac{1}{2}\\sqrt{2b^2 + 2c^2 - a^2}$$\n2. **內角平分線長公式（當 $m:n = c:b$）**：\n   $$l_a^2 = bc - mn$$\n   （其中 $m = \\frac{ac}{b+c},\\ n = \\frac{ab}{b+c}$，亦可寫成 $l_a = \\frac{2bc\\cos\\frac{A}{2}}{b+c}$）"
+      },
+      "markdown_content": "史都華定理最強大的地方，在於它能一舉推導出高中最常考的兩條特殊線段公式：\n\n### 1. 推導中線長定理（帕普斯／阿波羅尼奧斯中線定理）\n當 $D$ 為 $\\overline{BC}$ 中點時，$m = n = \\frac{a}{2}$，令中線長 $d = m_a$，代入史都華定理：\n$$b^2\\left(\\frac{a}{2}\\right) + c^2\\left(\\frac{a}{2}\\right) = a\\left(m_a^2 + \\frac{a^2}{4}\\right)$$\n兩邊消去 $a$ 並同乘以 $2$：\n$$b^2 + c^2 = 2m_a^2 + \\frac{a^2}{2} \\implies m_a = \\frac{1}{2}\\sqrt{2b^2 + 2c^2 - a^2}$$\n> 💡 **幾何直覺**：這也等同於**平行四邊形定理**——「平行四邊形兩對角線平方和等於四邊平方和」（$d_1^2 + d_2^2 = 2b^2 + 2c^2$，其中 $d_1 = a,\\ d_2 = 2m_a$）！\n\n### 2. 推導內角平分線長公式\n若 $\\overline{AD}$ 為 $\\angle A$ 的內角平分線，由內分比性質得 $\\frac{m}{n} = \\frac{c}{b} \\implies bm = cn$。\n將 $bm = cn$ 代入史都華定理左側：\n$$b^2 m + c^2 n = b(bm) + c(cn) = b(cn) + c(bm) = bc(m+n) = abc$$\n故 $abc = a(l_a^2 + mn)$，兩邊消去 $a$ 即得超精簡的公式：\n$$l_a^2 = bc - mn$$",
+      "tables": [
+        {
+          "caption": "三角形常見塞瓦線長度公式總整理（已知三邊長 a, b, c）",
+          "headers": [
+            "線段類型",
+            "分點條件",
+            "公式",
+            "適用時機"
+          ],
+          "rows": [
+            [
+              "一般分點線段 $d$",
+              "$m+n=a$",
+              "$b^2 m + c^2 n = a(d^2 + mn)$",
+              "給定底邊分割比例或分段長"
+            ],
+            [
+              "中線 $m_a$",
+              "$m = n = \\frac{a}{2}$",
+              "$m_a = \\frac{1}{2}\\sqrt{2b^2 + 2c^2 - a^2}$",
+              "求重心到頂點距離、平行四邊形對角線"
+            ],
+            [
+              "內角平分線 $l_a$",
+              "$m:n = c:b$",
+              "$l_a = \\sqrt{bc - mn}$",
+              "先依 $c:b$ 求出 $m, n$ 後直接相減開根號"
+            ],
+            [
+              "高線 $h_a$",
+              "垂足分兩段",
+              "$h_a = \\frac{2\\sqrt{s(s-a)(s-b)(s-c)}}{a}$",
+              "搭配海龍公式由面積反求高（$s=\\frac{a+b+c}{2}$）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-stewart-flow",
+          "kind": "mermaid",
+          "caption": "圖 EXT-M5-2：從餘弦定理出發的三角形線段公式推導脈絡",
+          "alt_text": "由餘弦定理推導史都華定理，再特化出中線長公式與內角平分線長公式",
+          "code": "flowchart TD\n  A[餘弦定理] -->|互補角 cos(180°-θ) = -cosθ| B[史都華定理：<br/>b²m + c²n = a(d² + mn)]\n  B -->|特例 m = n = a/2| C[中線長公式：<br/>m_a = ½√(2b²+2c²-a²)]\n  B -->|特例 m:n = c:b| D[內角平分線公式：<br/>l_a = √(bc - mn)]\n  C -->|平行四邊形對角線| E[d₁² + <br/>d₂² = 2(b² + c²)]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「中線長公式是 $m_a = \\frac{1}{2}\\sqrt{2a^2 + 2b^2 - c^2}$，三個邊長隨便擺都一樣。」",
+          "correction": "要小心減號的位置！**減掉的是「中線所落向的那條對邊 $a$」的平方**，兩個夾邊 $b, c$ 才是乘以 $2$ 再相加。如果是求 $c$ 邊上的中線 $m_c$，則必須減 $c^2$！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ext-stewart-ex-02",
+          "title": "範例 2：中線長公式與內角平分線長公式應用",
+          "problem_md": "設 $\\triangle ABC$ 的三邊長為 $a=\\overline{BC}=7,\\ b=\\overline{CA}=6,\\ c=\\overline{AB}=8$，求：\n(1) $\\overline{BC}$ 邊上的中線長 $m_a$（可用根號表示）。\n(2) $\\angle A$ 的內角平分線長 $l_a$。",
+          "hint_md": "第 (1) 題代中線長公式；第 (2) 題先用內分比性質將 $a=7$ 依 $c:b = 8:6$ 拆成 $m, n$，再代 $l_a^2 = bc - mn$。",
+          "solution_md": "1. **求中線長 $m_a$**：\n   $$m_a = \\frac{1}{2}\\sqrt{2b^2 + 2c^2 - a^2} = \\frac{1}{2}\\sqrt{2(6^2) + 2(8^2) - 7^2} = \\frac{1}{2}\\sqrt{72 + 128 - 49} = \\frac{\\sqrt{151}}{2}$$\n2. **求內角平分線長 $l_a$**：\n   設內角平分線交 $\\overline{BC}$ 於 $D$，由內分比性質：\n   $$\\overline{BD} : \\overline{DC} = c : b = 8 : 6 = 4 : 3$$\n   因為 $\\overline{BD} + \\overline{DC} = 7$，故 $m = \\overline{BD} = 4,\\ n = \\overline{DC} = 3$。\n   代入內角平分線長公式：\n   $$l_a^2 = bc - mn = 6 \\times 8 - 4 \\times 3 = 48 - 12 = 36 \\implies l_a = 6$$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ext-stewart-q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "已知 $\\triangle ABC$ 的三邊長分別為 $4, 6, 8$，則長度為 $8$ 的邊上之中線長為何？",
+      "options": [
+        "(A) $5$",
+        "(B) $2\\sqrt{10}$",
+        "(C) $\\sqrt{13}$",
+        "(D) $\\sqrt{10}$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "設 $a=8, b=4, c=6$，代中線長公式：$m_a = \\frac{1}{2}\\sqrt{2(4^2) + 2(6^2) - 8^2} = \\frac{1}{2}\\sqrt{32 + 72 - 64} = \\frac{1}{2}\\sqrt{40} = \\sqrt{10}$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "ext-stewart-q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "在 $\\triangle ABC$ 中，$\\overline{AB} = 5, \\overline{AC} = 7, \\overline{BC} = 6$。點 $D$ 在 $\\overline{BC}$ 上且 $\\overline{BD} : \\overline{DC} = 1 : 2$，求 $\\overline{AD}$ 的長度。",
+      "answer": "5",
+      "explanation_md": "由 $\\overline{BC}=6$ 且 $\\overline{BD}:\\overline{DC}=1:2$，得 $m=\\overline{BD}=2, n=\\overline{DC}=4$。代入史都華定理（$a=6, b=7, c=5$）：$7^2 \\cdot 2 + 5^2 \\cdot 4 = 6(d^2 + 2 \\cdot 4) \\implies 98 + 100 = 6d^2 + 48 \\implies 6d^2 = 150 \\implies d^2 = 25 \\implies \\overline{AD} = 5$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "ext-stewart-q-03",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "在 $\\triangle ABC$ 中，$\\overline{AB} = 9, \\overline{AC} = 12, \\overline{BC} = 14$。若 $\\angle A$ 的內角平分線交 $\\overline{BC}$ 於 $D$ 點，求 $\\overline{AD}$ 的長度。",
+      "answer": "2√15",
+      "explanation_md": "由內角平分線內分比性質：$\\overline{BD}:\\overline{DC} = \\overline{AB}:\\overline{AC} = 9:12 = 3:4$。因 $\\overline{BC}=14$，得 $m = \\overline{BD} = 6,\\ n = \\overline{DC} = 8$。代入內角平分線長公式：$l_a^2 = bc - mn = 9 \\times 12 - 6 \\times 8 = 108 - 48 = 60$，故 $\\overline{AD} = \\sqrt{60} = 2\\sqrt{15}$。",
+      "answer_type": "calculation",
+      "answer_display": "$2\\sqrt{15}$"
+    }
+  ],
+  "extensions": []
+}

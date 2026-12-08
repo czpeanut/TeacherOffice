@@ -1,0 +1,271 @@
+{
+  "id": "jh-9-eng-01-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 9,
+    "semester": "上",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第五冊：現在完成式、被動語態與關係子句",
+    "section_code": "1-3",
+    "section_title": "關係代名詞 (who/which/that) 與關係副詞",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "關係代名詞",
+      "形容詞子句",
+      "後位修飾",
+      "關係副詞",
+      "108課綱",
+      "會考核心"
+    ],
+    "estimated_minutes": 50
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：關係代名詞 (who / which / that / whose) 與形容詞子句",
+      "highlight_box": {
+        "label": "解題三步驟口訣",
+        "content_md": "關係子句（形容詞子句）緊跟在**先行詞（名詞）**後方進行修飾。\n1. **看先行詞**：人 $\\rightarrow$ `who / that`；物 $\\rightarrow$ `which / that`；人＋物 $\\rightarrow$ `that`。\n2. **判格位與省略**：缺主詞用**主格（不可省）**；缺受詞用**受格（可省）**；表「……的」用**所有格 `whose + 名詞`**。\n3. **對動詞單複數**：主格關代後方的動詞單複數，完全取決於**先行詞**的單複數！"
+      },
+      "markdown_content": "**關係代名詞（Relative Pronouns）** 同時具備「**連接詞**（連接兩句）」與「**代名詞**（代替先行詞）」雙重功能，引導形容詞子句修飾前方的名詞（稱作**先行詞**）。\n\n### 一、關係代名詞的格位\n1. **主格（當關係子句的主詞，不可省略）**：\n   - 先行詞為人：`who / that` — *The girl **who/that sits next to me** is very kind.*\n   - 先行詞為物：`which / that` — *I want to buy a watch **which/that is waterproof**.*\n   - **單複數一致原則**：*The boys **who are** playing soccer are my classmates.*（`boys` 為複數，故動詞用 `are`）\n2. **受格（當關係子句的動詞或介系詞受詞，限定用法時可省略）**：\n   - 先行詞為人：`who / whom / that`（介系詞置於關代前時，**只能用 `whom`** 且**不可省略**）\n   - 先行詞為物：`which / that`（介系詞置於關代前時，**只能用 `which`** 且**不可省略**）\n   - 例：*The book **(which/that) I borrowed yesterday** is interesting.*（省略 `which/that` 後為 *The book I borrowed yesterday...*）\n   - 例：*The man **to whom** you spoke is our principal.*（＝ *The man **(who/whom/that)** you spoke **to** is our principal.*）\n3. **所有格（`whose + 名詞`，人與物皆可用，不可省略）**：\n   - 例：*I know a girl **whose father** is a famous doctor.*（女孩的父親）\n   - 例：*This is the house **whose roof** is red.*（房子的屋頂）\n\n### 二、`that` 的特殊限制（會考必考）\n- **只能用 `that`（不可用 `who / which`）的四大時機**：\n  1. 先行詞包含「**人＋物／動物**」（*The boy and his dog **that** are running...*）。\n  2. 先行詞前有**最高級形容詞**、**序數**（`the first`, `the last`）、`the only`, `the very`, `all`, `no`, `every`, `any` 等限定詞。\n  3. 先行詞本身為不定代名詞（`everything`, `anything`, `nothing`, `something`）。\n  4. 疑問詞 `Who` 或 `Which` 開頭的問句（為避免重複，如 *Who is the girl **that** is singing?*）。\n- **絕對不可用 `that` 的兩大時機**：\n  1. **逗點 `,` 之後**（非限定／補述用法，如 *Taipei 101, **which** is in Taipei, is famous.*）。\n  2. **介系詞之後**（如 `in which`, `for whom`，不可寫成 `in that`, `for that`）。",
+      "tables": [
+        {
+          "caption": "關係代名詞先行詞與格位總整理表",
+          "headers": [
+            "先行詞類型",
+            "主格（不可省）",
+            "受格（無介系詞在前時可省）",
+            "所有格（後必接名詞，不可省）"
+          ],
+          "rows": [
+            [
+              "人",
+              "who / that",
+              "who / whom / that",
+              "whose (+ N)"
+            ],
+            [
+              "事物 / 動物",
+              "which / that",
+              "which / that",
+              "whose (+ N)"
+            ],
+            [
+              "人 + 物 / 最高級 / 序數 / all / everything",
+              "that",
+              "that",
+              "whose (+ N)"
+            ]
+          ]
+        },
+        {
+          "caption": "關係代名詞 `that` 必用與禁用情境一覽",
+          "headers": [
+            "使用規則",
+            "觸發條件",
+            "標準例句"
+          ],
+          "rows": [
+            [
+              "必用 that",
+              "人＋物並存、最高級、序數、the only、all、everything",
+              "This is the best movie **that** I have ever seen."
+            ],
+            [
+              "禁用 that（逗點後）",
+              "專有名詞或唯一對象加逗點補述（非限定用法）",
+              "My mom, **who** loves cooking, made dinner."
+            ],
+            [
+              "禁用 that（介系詞後）",
+              "介系詞移至關代前方",
+              "The chair **on which** you are sitting is broken."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-rel-pronoun-flow",
+          "kind": "mermaid",
+          "caption": "圖 1-3-1：關係代名詞快速選填與省略判斷流程",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[鎖定先行詞] --> B{有逗點或介系詞在前?}\n  B -->|是| NO[禁用 that! <br/>人用 who/whom 物用 which]\n  B -->|否| C{含人+物 / 最高級 / 序數 / all?}\n  C -->|是| T[優先選用 that]\n  C -->|否| D{關係子句缺什麼成分?}\n  D -->|缺主詞| SUB[用主格 who/which/<br/>that 不可省]\n  D -->|缺受詞| OBJ[用受格 who/whom/w<br/>hich/that 可省略]\n  D -->|表所屬且後接名詞| POS[用所有格 whose]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "在關係子句中保留原本重複的代名詞，例如 *The bike that I bought **it** yesterday was stolen.*",
+          "correction": "錯！關係代名詞 `that` 本身就已經代表先行詞 `the bike`（當 `bought` 的受詞），**絕對不可**在子句中再寫一次 `it` 或 `them`！"
+        },
+        {
+          "myth": "忘記先行詞與主格動詞的單複數一致，例如 *He is one of the students who **is** from Japan.*",
+          "correction": "注意語意邏輯！此句先行詞是複數名詞 `the students`（「來自日本的那些學生之一」），故關代後動詞要用複數 **`are`**（*who **are** from Japan*）；但若前面是 `the only one of the students`，焦點在唯一的那一人，才用單數 `is`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：先行詞限制與動詞單複數判斷",
+          "problem_md": "單選題：*Look at the old man and his dog ______ walking slowly along the river.*\n(A) who is  (B) which are  (C) that is  (D) that are",
+          "hint_md": "先行詞為 `the old man and his dog`（人＋動物＝複數概念）。",
+          "solution_md": "答案：**`(D)`**\n- 解析：先行詞包含「人（`the old man`）＋動物（`his dog`）」，關係代名詞必須使用 **`that`**（排除 `who` 與 `which`）；且兩人為複數概念，動詞應搭配複數 `are`，故選 `(D)`。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：逗點非限定用法與介系詞後關代",
+          "problem_md": "單選題：*Mr. Wang, ______ son won the math contest, bought a house in ______ there is a big garden.*\n(A) whose; which  (B) who; that  (C) whose; that  (D) that; which",
+          "hint_md": "第一格後方緊接名詞 `son`（Mr. Wang 的兒子）；第二格在介系詞 `in` 之後（禁用 `that`）。",
+          "solution_md": "答案：**`(A)`**\n- 解析：第一格表示「王先生的兒子」，接名詞須用所有格 `whose`；第二格前面有介系詞 `in`，且先行詞為物（`a house`），介系詞後不可用 `that`，故必須用 `which`（`in which` ＝ `where`）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：介系詞片語後位修飾與關係副詞 (where / when / why)",
+      "highlight_box": {
+        "label": "會考高階辨析",
+        "content_md": "1. **介系詞片語後位修飾**：可用 `in / with / on / about / from + 名詞` 簡潔修飾前方名詞，相當於省略了 `who/which + be` 的關係子句（例：`the girl **in red**` ＝ `the girl **who is in red**`）。\n2. **關係代名詞 (`which`) vs. 關係副詞 (`where / when`)**：**不要只看先行詞是地方或時間！** 要看**關係子句裡面缺不缺主詞或受詞**：\n   - 子句**缺主詞或受詞** $\\rightarrow$ 用關係代名詞 **`which / that`**\n   - 子句**主詞與受詞都完整**（只缺地點或時間副詞） $\\rightarrow$ 用關係副詞 **`where` (= 介系詞 + which) / `when` (= 介系詞 + which)**"
+      },
+      "markdown_content": "### 一、名詞的後位修飾：介系詞片語 vs. 關係子句\n中文習慣把修飾語放在名詞前面（「戴眼鏡的男孩」），英文則常把長修飾語放在名詞**後面**（後位修飾）：\n- **介系詞片語**：\n  - `with + 特徵／攜帶物`：*the boy **with big eyes** / **with a blue bag***\n  - `in + 穿著顏色／衣物`：*the woman **in a white coat** / **in black***\n  - `on / at / near + 地點`：*the book **on the desk***\n- **轉換成關係子句**：只需補上「關代 + be 動詞（或一般動詞）」即可互相改寫：\n  - *The girl **with long hair** is my sister.* ＝ *The girl **who has long hair** is my sister.*\n  - *The man **in the black jacket** is our coach.* ＝ *The man **who is wearing the black jacket** is our coach.*\n\n### 二、關係副詞 (`where`, `when`, `why`) 入門與 `which` 辨析\n在國中九年級進階閱讀與高一銜接中，常見**關係副詞**取代「介系詞 + which」：\n1. **`where`**（修飾地點，＝ `in / at / on + which`）：\n   - 對比一：*This is the park **where** I met Amy.*（`I met Amy` 完整不缺受詞，只缺「在公園」這個地點副詞 ＝ `in which`）\n   - 對比二：*This is the park **(which/that)** I visited yesterday.*（`visited` 是及物動詞，後面缺少受詞「公園」，必須用關代 `which/that`，不能用 `where`！）\n2. **`when`**（修飾時間，＝ `in / on / at + which`）：\n   - 對比一：*I will never forget the day **when** we first met.*（`we first met` 結構完整 ＝ `on which`）\n   - 對比二：*I will never forget the day **(which/that)** we spent together.*（`spent` 缺少受詞「那一天」，須用關代 `which/that`）\n3. **`why`**（修飾原因 `the reason`，＝ `for which`）：\n   - 例：*Tell me the reason **why** you were late.*（＝ *the reason **for which** you were late*）",
+      "tables": [
+        {
+          "caption": "關係代名詞 (which/that) 與關係副詞 (where/when/why) 實戰對照",
+          "headers": [
+            "引導詞",
+            "在子句中扮演角色",
+            "後方子句結構是否完整",
+            "例句示範"
+          ],
+          "rows": [
+            [
+              "which / that",
+              "主詞或受詞（代名詞）",
+              "**不完整**（缺主詞或受詞）",
+              "The museum **which** we visited is huge.（visit 缺受詞）"
+            ],
+            [
+              "where (= 介系詞 + which)",
+              "地點副詞",
+              "**完整**（不缺主/受詞）",
+              "The museum **where** we took photos is huge.（take photos 受詞已足）"
+            ],
+            [
+              "when (= 介系詞 + which)",
+              "時間副詞",
+              "**完整**（不缺主/受詞）",
+              "Sunday is the day **when** I usually rest.（rest 為不及物，子句完整）"
+            ],
+            [
+              "why (= for which)",
+              "原因副詞（先行詞為 the reason）",
+              "**完整**（不缺主/受詞）",
+              "That is the reason **why** she cried."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-which-vs-where",
+          "kind": "mermaid",
+          "caption": "圖 1-3-2：先行詞為地點或時間時，`which` 與 `where / when` 判斷樹",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[先行詞為地點或時間名詞] --> CHECK{檢查空格後方的關係子句}\n  CHECK -->|缺主詞或及物動詞缺受詞| REL[用關係代名詞 <br/>which / that]\n  CHECK -->|主詞與受詞都完整 不缺名詞成分| ADV[用關係副詞 <br/>where / when 或 介系詞 + which]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要看到先行詞是 `the city`, `the restaurant`, `the school` 等地方名詞，就無條件填 `where`。",
+          "correction": "錯！一定要檢查後方動詞需不需要受詞！例如 *The restaurant ______ serves great beef noodles is on Zhongshan Road.* 中，`serves` 缺少主詞，只能填 **`which / that`**，絕對不能填 `where`！"
+        },
+        {
+          "myth": "在簡單句中直接把動詞片語當後位修飾，例如 *The boy **wears glasses** is my cousin.*",
+          "correction": "錯！一個句子裡只能有一組主要主詞與主要動詞（`is`）。若要寫「戴眼鏡的男孩」，必須用介系詞片語 `*The boy **with glasses**...*` 或加上關代 `*The boy **who wears glasses**...*`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：`which` 與 `where` 陷阱辨析",
+          "problem_md": "單選題：\n1. *Taipei is the city ______ I was born and raised.*\n2. *Taipei is the city ______ attracts millions of visitors every year.*\n(A) where; where  (B) which; which  (C) where; which  (D) which; where",
+          "hint_md": "分別檢查兩題空格後方的子句：`I was born and raised` 缺不缺受詞？`attracts millions of visitors` 缺不缺主詞？",
+          "solution_md": "答案：**`(C)`**\n- 解析：第 1 題 `I was born and raised` 為被動語態且主詞受詞概念已完整（只缺「在這個城市」的地點副詞），故填 `where`（＝ `in which`）。第 2 題動詞 `attracts` 前方缺少主詞，必須用主格關係代名詞 `which`（或 `that`）。"
+        },
+        {
+          "example_id": "ex-04",
+          "title": "範例 4：介系詞片語與關係子句轉換",
+          "problem_md": "單選題：*Who is the woman ______ a red dress talking to Mr. Chen?*\n(A) wears  (B) with  (C) in  (D) puts on",
+          "hint_md": "句尾已有 `is` 作為主要動詞，此處需用介系詞表「穿著某件衣服或顏色」。",
+          "solution_md": "答案：**`(C)`**\n- 解析：本句主要動詞為 `is`，若要使用動詞 `wears` 或 `puts on`，前方必須有關係代名詞 `who`，因此排除 (A)、(D)；表達「穿著某顏色或衣物」要用介系詞 **`in`**（`with` 多接配件如眼鏡、帽子、長髮），故選 `(C)`。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "The wallet ______ I found on the bus yesterday belongs to my English teacher.",
+      "options": [
+        "(A) who",
+        "(B) whom",
+        "(C) which",
+        "(D) whose"
+      ],
+      "answer": "(C)",
+      "explanation_md": "先行詞 `The wallet`（皮夾）為事物，且關係子句中 `found` 缺少受詞，應選用關係代名詞 `which`（或 `that`，此題亦屬受格可省略）。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "The girl ______ curly hair is standing next to the boy ______ a blue backpack.",
+      "options": [
+        "(A) in; with",
+        "(B) with; in",
+        "(C) has; carries",
+        "(D) with; with"
+      ],
+      "answer": "(D)",
+      "explanation_md": "本句主要動詞為 `is standing`，不可再填入動詞 `has / carries`（無關代連接）。「有著捲髮」與「揹著藍色背包」皆屬於身體特徵或隨身攜帶物品，兩格皆使用介系詞 `with`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "The café ______ we had lunch yesterday is famous for its cheesecake, ______ my sister loves very much.",
+      "options": [
+        "(A) where; which",
+        "(B) where; that",
+        "(C) which; that",
+        "(D) that; where"
+      ],
+      "answer": "(A)",
+      "explanation_md": "第一格後方 `we had lunch yesterday` 主詞 (`we`) 與受詞 (`lunch`) 皆完整，只缺地點副詞「在咖啡廳」，故填關係副詞 `where`（＝ `at/in which`）；第二格在逗點後方（非限定用法）補充說明前面的 `cheesecake`，逗點後**禁用 `that`**，故選 `which`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "Ms. Lin is the only one of the teachers in our school who ______ been to Antarctica (南極洲).",
+      "options": [
+        "(A) have",
+        "(B) has",
+        "(C) is",
+        "(D) are"
+      ],
+      "answer": "(B)",
+      "explanation_md": "因為前面有 `the only one`（唯一的一位），代表所有老師中只有「那一位」去過南極洲，焦點為單數的 `the only one`，故關係子句中的完成式助動詞使用單數 `has`。",
+      "answer_type": "single_choice"
+    }
+  ],
+  "extensions": []
+}

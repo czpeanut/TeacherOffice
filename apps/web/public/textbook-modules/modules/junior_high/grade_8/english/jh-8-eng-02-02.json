@@ -1,0 +1,301 @@
+{
+  "id": "jh-8-eng-02-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "junior_high",
+    "grade": 8,
+    "semester": "下",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "2",
+    "unit_title": "第四冊：比較級最高級、感官與使役動詞",
+    "section_code": "2-2",
+    "section_title": "感官動詞與使役動詞句型",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "感官動詞",
+      "使役動詞",
+      "受詞補語",
+      "原形動詞",
+      "現在分詞",
+      "被動語態還原to",
+      "108課綱"
+    ],
+    "estimated_minutes": 45
+  },
+  "prerequisites": [
+    "不定詞 (to V)",
+    "現在分詞與過去分詞基礎概念"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：感官動詞句型與受詞補語 (V原形 / V-ing / V-p.p.)",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "**常見感官動詞**：`see, watch, look at`（看）；`hear, listen to`（聽）；`feel`（感覺）；`notice`（注意到）\n- **主動句型**：`S + 感官動詞 + 受詞 (O) + V原形 / V-ing`\n  - **`V原形`**：強調看見或聽見動作的**全程／事實**\n  - **`V-ing`**：強調看見或聽見動作**當下正在進行**\n- **被動涵義**：`S + 感官動詞 + 受詞 (O) + V-p.p.`（表示受詞「被……」，如看到車被偷）\n- **大禁忌**：主動語態的感官動詞後面**絕不可加 `to V`**！"
+      },
+      "markdown_content": "感官動詞表達人類透過視覺、聽覺或觸覺所感受到的他人動作，屬於「不完全及物動詞」，後面除了受詞 `O` 之外，還必須加上**受詞補語（OC）**來補充說明受詞的動作或狀態。\n\n### 1. `V原形` vs. `V-ing` 的語意細微差別\n- **接 `V原形`**：表示從頭到尾完整目擊或聽完一個動作，或陳述客觀事實。\n  例：I `saw` Kevin **`cross`** the street.（我看見 Kevin 過了馬路——從這邊走到對面。）\n- **接 `V-ing`**：表示剛好在某個瞬間看到／聽到對方**正在進行**該動作的片段。\n  例：When I walked past the music room, I `heard` Amy **`singing`**.（經過音樂教室時，我聽到 Amy 正在唱歌。）\n\n### 2. 受詞與補語為「被動關係」時\n當受詞是動作的接受者（被動作），受詞補語要使用**過去分詞（`V-p.p.`）**：\n- 例：We `heard` our names **`called`** by the teacher.（我們聽到我們的名字被老師叫到。）\n- 例：Tom `felt` his shoulder **`touched`** by someone.（Tom 感覺到他的肩膀被某人碰了一下。）\n\n### 3. 感官動詞 vs. 連綴動詞辨析\n注意！`look / sound / taste / smell / feel` 單純接「形容詞」時是**連綴動詞**（看起來、聽起來……），後方沒有受詞；而 `see / watch / look at / hear / listen to / feel / notice + 受詞 + 動作` 才是**感官動詞**！",
+      "tables": [
+        {
+          "caption": "感官動詞受詞補語型態總整理表",
+          "headers": [
+            "受詞補語型態",
+            "主被動關係",
+            "語意重點",
+            "例句示範"
+          ],
+          "rows": [
+            [
+              "V原形",
+              "主動",
+              "強調看到/聽到動作的全程或事實",
+              "I saw him enter the house."
+            ],
+            [
+              "V-ing（現在分詞）",
+              "主動",
+              "強調動作當下正在進行中",
+              "I saw him running away."
+            ],
+            [
+              "V-p.p.（過去分詞）",
+              "被動",
+              "強調受詞「被……」",
+              "I saw the window broken by the ball."
+            ],
+            [
+              "to V（不定詞）",
+              "（錯誤！）",
+              "主動句中感官動詞後不可直接接 to V",
+              "✕ I saw him to cry. → ○ I saw him cry / crying."
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要看到第二個動詞就習慣性加 `to`：`Look! Did you see a man to jump over the wall?`",
+          "correction": "錯！感官動詞 `see` 後面表主動動作時，只能接**原形動詞 `jump`** 或 **現在分詞 `jumping`**，不可加 `to`！"
+        },
+        {
+          "myth": "分不清主動與被動關係：`I heard my favorite song singing on the radio.`",
+          "correction": "錯！歌曲（`my favorite song`）不會自己唱歌，而是「被唱、被播放」，因此受詞補語必須使用過去分詞 **`sung`**（或 `played`）：`I heard my favorite song sung on the radio.`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：感官動詞之主動與被動補語判斷",
+          "problem_md": "1. Listen! Can you hear someone ______ (knock) at the door?\n2. When Mia arrived home, she noticed the front door ______ (leave) open.\n3. I watched the kids ______ (fly) kites in the park all afternoon.",
+          "hint_md": "第 1 題 `Listen!` 提示動作正在進行；第 2 題門是「被留著」開著；第 3 題 `all afternoon` 強調全程看孩子放風箏。",
+          "solution_md": "1. 有 `Listen!` 提示當下正在發生的聲音，故填 **knocking**（寫 `knock` 語法上亦可，但進行感以 `knocking` 最佳）。\n2. `the front door`（前門）是「被留著」呈現開啟狀態（被動），故填過去分詞：**left**。\n3. `all afternoon` 強調觀看動作的整個過程，故填原形動詞：**fly**（若強調正在放的畫面用 `flying` 亦可）。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：使役動詞句型 (make / have / let) 與準使役動詞 (get / help)",
+      "highlight_box": {
+        "label": "使役動詞核心公式",
+        "content_md": "**三大正牌使役動詞**：`make`（迫使／使成為）、`have`（叫／請／讓）、`let`（允許／讓）\n- **主動句型**：`S + make / have / let + 受詞 (O) + V原形`\n  （強制程度：`make > have > let`；**不可加 `to`**，且一般國中段考不接 `V-ing`）\n- **特殊補充**：`make + O + 形容詞 / 名詞`（使某人感到……／使某人成為……）\n- **準使役動詞（常考陷阱！）**：`get + O + to V`（必須有 `to`）；`help + O + (to) V`（`to` 可加可不加）"
+      },
+      "markdown_content": "使役動詞表示「主詞使喚、要求、讓受詞去做某件事」。與感官動詞一樣，三大使役動詞在主動句中後面都直接搭配**原形動詞**。\n\n### 1. 三大使役動詞的語氣與用法\n- **`make`（強迫、使……不得不／使……產生狀態變化）**：\n  - `make + O + V原形`：The teacher `made` us **`clean`** the classroom.（老師要我們打掃教室。）\n  - `make + O + 形容詞`：The good news `made` everyone **`happy`**.（這好消息使每個人都很開心。）\n  - `make + O + 名詞`：They `made` Leo **`captain`** of the team.（他們讓 Leo 擔任隊長。）\n- **`have`（請、要求、安排某人做某事，語氣較客氣或上下級交代）**：\n  - `have + O + V原形`：Mom `had` me **`buy`** some eggs on my way home.（媽媽叫我回家路上順便買蛋。）\n  - **`have / make + 事物 + V-p.p.`（被動！請人修理／被完成）**：\n    例：Dad `had` his car **`washed`** yesterday.（爸爸昨天讓人把車洗好了。）\n    例：Speak louder to `make` yourself **`heard`**.（說大聲一點讓別人聽見你的聲音。）\n- **`let`（允許、讓……，不勉強對方）**：\n  - `let + O + V原形`：My parents don't `let` me **`stay`** out late.（我爸媽不准我在外面待太晚。）\n  - 祈使句常見 `Let's + V原形`（Let us 的縮寫，一起……吧！）\n\n### 2. 「假使役／準使役」與一般要求動詞（必考比較）\n許多中文也翻成「叫／要／使」的動詞，**並不是**使役動詞，受詞後面**必須加 `to V`**！\n- **`get + O + to V`**（說服／讓某人去做）：I `got` my brother **`to help`** me with the box.\n- **`ask / tell / want / order / invite + O + to V`**：She `asked` me **`to close`** the window.\n- **`help + O + (to) V`**：Can you `help` me **`(to) carry`** these bags?（`to` 可有可無）",
+      "tables": [
+        {
+          "caption": "使役動詞、感官動詞與一般要求動詞受詞補語總整理",
+          "headers": [
+            "動詞類別",
+            "代表動詞",
+            "主動受詞補語",
+            "被動受詞補語 (O 為物/被動作)",
+            "常見易錯點"
+          ],
+          "rows": [
+            [
+              "使役動詞",
+              "make, have, let",
+              "V原形（不可加 to）",
+              "V-p.p.（let 多寫 be + p.p.）",
+              "make 還可接形容詞/名詞"
+            ],
+            [
+              "感官動詞",
+              "see, watch, hear, feel, notice",
+              "V原形 / V-ing",
+              "V-p.p.",
+              "不可在主動句加 to V"
+            ],
+            [
+              "半使役 help",
+              "help",
+              "V原形 或 to V",
+              "（少見）",
+              "兩種寫法皆正確"
+            ],
+            [
+              "一般動詞（非使役）",
+              "get, ask, tell, want, need",
+              "必須用 to V",
+              "to be + V-p.p. / V-p.p. (get)",
+              "不可受中文「叫/讓」誤導而漏掉 to"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-causative-sensory-tree",
+          "kind": "mermaid",
+          "caption": "圖 2-2-1：受詞補語型態快速判定流程圖（感官 / 使役 / 一般動詞）",
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[句型: S <br/>+ V + O + OC] --> B{受詞 O 對補語動作為主動或被動?}\n  B -->|被動: O 是承受動作者| C[使用過去分詞 V-p.p.]\n  B -->|主動: O 是執行動作者| D{判斷主要動詞類別}\n  D -->|使役: make / have / let| E[只能用 V原形]\n  D -->|感官: see / hear / watch / feel| F[用 V原形 或 V-ing]\n  D -->|半使役: help| G[V原形 或 to V 皆可]\n  D -->|要求/說服: ask / tell / want / get| H[必須使用 to V]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到「叫／讓」就把 `ask`、`tell`、`want`、`get` 當成使役動詞，漏掉 `to`：`Mom told me clean my room.`",
+          "correction": "錯！只有 **`make, have, let`** 三大動詞主動後面省略 `to`；`tell, ask, want, get` 後方一律要加上 **`to`**：`Mom told me to clean my room.`。"
+        },
+        {
+          "myth": "`make` 後面錯用副詞：`The sad movie made her sadly.`",
+          "correction": "錯！`make + 受詞 + 受詞補語` 用來修飾受詞 `her` 的狀態，必須用**形容詞 `sad`**，不可用副詞 `sadly`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：使役動詞與一般動詞混合判別",
+          "problem_md": "1. The funny story made all the students ______ (laugh) loudly.\n2. Mr. Wang had his computer ______ (fix) this morning because it didn't work.\n3. Please ask Tim ______ (turn) down the music; I am studying.",
+          "hint_md": "先看動詞是 `made / had / ask`，再判斷受詞是主動還是被動。",
+          "solution_md": "1. `make` 為使役動詞，受詞 `all the students` 主動發出「笑」的動作，故填原形動詞：**laugh**。\n2. `had` 為使役動詞，但受詞 `his computer` 是「被修理」（被動關係），故填過去分詞：**fixed**。\n3. `ask` 並非使役動詞，受詞後接不定詞，故填：**to turn**。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-03",
+      "title": "觀念三：感官與使役動詞「改寫為被動語態」的還原 to 規則",
+      "highlight_box": {
+        "label": "進階必殺口訣",
+        "content_md": "**「主動省 `to`，被動還原 `to`！」**\n當感官動詞（`see, hear, watch...`）或使役動詞 `make` 由主動改為**被動語態**（`be + V-p.p.`）時：\n- 原本的 `V原形` 必須**還原 `to`**，變成 `be seen / heard / made + to V`！\n- 若原本感官動詞後為 `V-ing`，改成被動時**維持 `V-ing`**（`be seen / heard + V-ing`）。"
+      },
+      "markdown_content": "主動句中感官動詞與使役動詞省略了不定詞記號 `to`，但是一旦整句改為被動語態（原本的受詞變成主詞），為了避免句子中兩個動詞緊連造成語意不清，**必須把 `to` 放回來**！\n\n### 1. 主動改被動句型對照\n- **使役動詞 `make`**：\n  - 主動：The boss `made` the workers **`work`** 12 hours a day.\n  - 被動：The workers `were made` **`to work`** 12 hours a day (by the boss).\n- **感官動詞 `see / hear`（接原形動詞時）**：\n  - 主動：Someone `saw` Tim **`leave`** the office at midnight.\n  - 被動：Tim `was seen` **`to leave`** the office at midnight.\n- **感官動詞 `see / hear`（接 `V-ing` 時）**：\n  - 主動：We `heard` Tina **`crying`** in her room.\n  - 被動：Tina `was heard` **`crying`** in her room.（維持 `V-ing`，不加 `to`）\n\n### 2. 注意 `let` 與 `have` 的被動語態\n在現代英文測驗中，`make` 的被動 `be made to V` 最為常見；`let` 較少直接寫 `be let to V`，多半會改用 `be allowed to V`（被允許去做……）來替換。",
+      "tables": [
+        {
+          "caption": "主動語態 vs. 被動語態「還原 to」對照表",
+          "headers": [
+            "類別",
+            "主動句型",
+            "被動句型",
+            "變化關鍵"
+          ],
+          "rows": [
+            [
+              "使役動詞 make",
+              "S + made + O + V原形",
+              "O + was/were made + to V",
+              "必須還原 to"
+            ],
+            [
+              "感官動詞 (全程)",
+              "S + saw/heard + O + V原形",
+              "O + was/were seen/heard + to V",
+              "必須還原 to"
+            ],
+            [
+              "感官動詞 (進行)",
+              "S + saw/heard + O + V-ing",
+              "O + was/were seen/heard + V-ing",
+              "維持 V-ing（不加 to）"
+            ],
+            [
+              "allow (替換 let)",
+              "S + let + O + V原形",
+              "O + be allowed + to V",
+              "let 被動多改用 allowed to V"
+            ]
+          ]
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "把主動省略 `to` 的習慣直接套進被動句：`The boy was made apologize to his classmate.`",
+          "correction": "大錯！`was made` 是被動語態，後面必須把不定詞的 **`to`** 還原回來：`The boy was made to apologize to his classmate.`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：被動語態中的「還原 to」實戰",
+          "problem_md": "1. The little girl was heard ______ (sing) happily in the bathroom just now.\n2. We were made ______ (stay) in the classroom until we finished the test.\n   (A) stay  (B) stayed  (C) to stay  (D) staying",
+          "hint_md": "注意兩題的主要動詞皆為 `was heard` 與 `were made`（被動語態）。",
+          "solution_md": "1. 句中有 `happily` 與 `just now` 情境，被動感官動詞 `was heard` 後接進行中的分詞 **singing**，或還原不定詞 **to sing** 皆符合文法（視是否強調正在唱而定）。\n2. 答案為 **(C) to stay**。使役動詞 `make` 改為被動 `were made` 時，後方動詞必須還原 `to`，構成 `be made to V`。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "My parents never let me ______ video games for more than one hour on school days.",
+      "options": [
+        "(A) to play",
+        "(B) play",
+        "(C) playing",
+        "(D) played"
+      ],
+      "answer": "(B)",
+      "explanation_md": "`let` 為使役動詞，主動句型為 `let + 受詞 + V原形`，不可加 `to` 也不可用 `V-ing`，故選 `(B) play`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "When I walked into the living room, I saw my cat ______ on the sofa.",
+      "options": [
+        "(A) to sleep",
+        "(B) slept",
+        "(C) sleeping",
+        "(D) sleeps"
+      ],
+      "answer": "(C)",
+      "explanation_md": "`see` 為感官動詞，句意為「走進客廳時，看見貓咪正在沙發上睡覺」，強調當下正在進行的動作，故選現在分詞 `(C) sleeping`（主動句不可接 `to sleep`）。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "Eric couldn't open the door, so he had a locksmith (鎖匠) ______ it for him, and then he got his broken bike ______ later.",
+      "options": [
+        "(A) open; fix",
+        "(B) to open; fixed",
+        "(C) opening; to fix",
+        "(D) open; fixed"
+      ],
+      "answer": "(D)",
+      "explanation_md": "前半句 `had a locksmith open` 中，`locksmith`（鎖匠）主動執行開鎖，使役動詞 `have` 後接原形 `open`；後半句 `got his broken bike fixed` 中，`bike`（腳踏車）是被修理的對象（被動），故用過去分詞 `fixed`。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-04",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "Because of the heavy rain, all the students were made ______ inside the gym during the break.",
+      "options": [
+        "(A) to wait",
+        "(B) wait",
+        "(C) waiting",
+        "(D) waited"
+      ],
+      "answer": "(A)",
+      "explanation_md": "本句為使役動詞 `make` 的被動語態（`were made`），必須遵守「主動省 `to`，被動還原 `to`」的規則，故選 `(A) to wait`。",
+      "answer_type": "single_choice"
+    }
+  ],
+  "extensions": []
+}

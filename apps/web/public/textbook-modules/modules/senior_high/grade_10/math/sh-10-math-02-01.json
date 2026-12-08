@@ -1,0 +1,209 @@
+{
+  "id": "sh-10-math-02-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "上",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第一冊 Ch2–3：直線與圓、多項式函數",
+    "section_code": "2-1",
+    "section_title": "直線方程式、斜率與點到直線距離",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "直線方程式",
+      "斜率",
+      "平行與垂直",
+      "點到直線距離",
+      "對稱點",
+      "108課綱"
+    ],
+    "estimated_minutes": 50
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：斜率、直線方程式與平行垂直關係",
+      "highlight_box": {
+        "label": "核心公式與口訣",
+        "content_md": "1. **斜率定義**：過相異兩點 $A(x_1, y_1)$、$B(x_2, y_2)$ 的直線斜率（$x_1 \\neq x_2$）：\n   $$m = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{\\Delta y}{\\Delta x}$$\n   - 水平線斜率 $m = 0$；鉛直線（$x = k$）**斜率不存在**。\n2. **平行與垂直**（設 $L_1, L_2$ 斜率分別為 $m_1, m_2$）：\n   - $L_1 // L_2 \\iff m_1 = m_2$（且不重合，含兩者皆為鉛直線之特例）。\n   - $L_1 \\perp L_2 \\iff m_1 \\cdot m_2 = -1$（或一為水平線、另一為鉛直線）。\n3. **一般式快速假設**：與 $ax + by + c = 0$ 平行的直線可設為 $ax + by + k = 0$；垂直的直線可設為 $bx - ay + k = 0$。"
+      },
+      "markdown_content": "斜率是用來衡量直線「傾斜方向與陡峭程度」的數量指標：由左向右看，上升為正斜率（$m > 0$）、下降為負斜率（$m < 0$），且 $|m|$ 越大代表直線越陡峭。\n\n### 1. 三點共線判別\n相異三點 $A, B, C$ 共線 $\\iff$ 任兩段斜率相等（$m_{AB} = m_{BC}$），或三點在同條鉛直線 $x = k$ 上。\n\n### 2. 兩直線的相交與聯立方程組\n聯立兩條直線方程式 $\\begin{cases} a_1x + b_1y = c_1 \\\\ a_2x + b_2y = c_2 \\end{cases}$ 的幾何意義：\n- **恰有一解** $\\iff \\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2}$（兩直線交於一點）。\n- **無解** $\\iff \\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$（兩直線平行不重合）。\n- **無限多解** $\\iff \\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}$（兩直線重合）。",
+      "tables": [
+        {
+          "caption": "直線方程式四大表示法與適用時機比較表",
+          "headers": [
+            "方程式名稱",
+            "標準形式",
+            "已知條件",
+            "使用限制或注意事項"
+          ],
+          "rows": [
+            [
+              "點斜式",
+              "$y - y_0 = m(x - x_0)$",
+              "過一點 $(x_0, y_0)$ 與斜率 $m$",
+              "不適用於鉛直線 $x = x_0$"
+            ],
+            [
+              "斜截式",
+              "$y = mx + b$",
+              "斜率 $m$ 與 $y$ 截距 $b$",
+              "不適用於鉛直線；$b$ 為直線與 $y$ 軸交點 $(0,b)$ 的 $y$ 坐標"
+            ],
+            [
+              "截距式",
+              "$\\frac{x}{a} + \\frac{y}{b} = 1$",
+              "$x$ 截距 $a$ 與 $y$ 截距 $b$",
+              "須 $a \\neq 0$ 且 $b \\neq 0$（過原點或平行坐標軸者不適用）"
+            ],
+            [
+              "一般式",
+              "$ax + by + c = 0$",
+              "任意直線（$a, b$ 不全為 $0$）",
+              "涵蓋所有直線；當 $b \\neq 0$ 時，斜率 $m = -\\frac{a}{b}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-slope-parallel-perp",
+          "kind": "svg",
+          "caption": "圖 2-1-1：直線斜率 Δy/Δx、平行線（L₁ // L₂）與垂直線（L₁ ⊥ L₃）示意圖",
+          "alt_text": "坐標平面上顯示直線 L1 及其水平位移 Δx 與鉛直位移 Δy，平行線 L2 斜率相同，垂直線 L3 斜率相乘為負一",
+          "code": "<svg viewBox=\"0 0 420 240\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <line x1=\"30\" y1=\"145\" x2=\"390\" y2=\"145\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n  <polygon points=\"390,141 400,145 390,149\" fill=\"#475569\"/>\n  <line x1=\"160\" y1=\"225\" x2=\"160\" y2=\"18\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n  <polygon points=\"156,18 160,8 164,18\" fill=\"#475569\"/>\n  <text x=\"403\" y=\"149\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">x</text>\n  <text x=\"166\" y=\"19\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">y</text>\n  <!-- L1: slope 0.5 (in screen coords -0.5), through (200,145) -->\n  <line x1=\"70\" y1=\"210\" x2=\"350\" y2=\"70\" stroke=\"#0369a1\" stroke-width=\"2.4\"/>\n  <!-- L2 parallel to L1, shifted up -->\n  <line x1=\"60\" y1=\"165\" x2=\"330\" y2=\"30\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n  <!-- L3 perpendicular to L1: slope -2 (screen +2), through (200,145) -->\n  <line x1=\"150\" y1=\"45\" x2=\"240\" y2=\"225\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <!-- Right angle mark at intersection (200,145) -->\n  <polyline points=\"210.7,139.6 216.1,150.4 205.4,155.7\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n  <!-- Rise/run triangle on L1 from (240,125) to (310,90) -->\n  <line x1=\"240\" y1=\"125\" x2=\"310\" y2=\"125\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"310\" y1=\"125\" x2=\"310\" y2=\"90\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-dasharray=\"3,3\"/>\n  <circle cx=\"240\" cy=\"125\" r=\"3.5\" fill=\"#0369a1\"/>\n  <circle cx=\"310\" cy=\"90\" r=\"3.5\" fill=\"#0369a1\"/>\n  <text x=\"275\" y=\"139\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">Δx</text>\n  <text x=\"318\" y=\"112\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">Δy</text>\n  <text x=\"354\" y=\"68\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">L₁ (m₁)</text>\n  <text x=\"334\" y=\"32\" font-size=\"13\" font-weight=\"bold\" fill=\"#0284c7\">L₂ // L₁ (m₂ = m₁)</text>\n  <text x=\"244\" y=\"218\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">L₃ ⊥ L₁ (m₁m₃ = -1)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「兩條直線互相垂直，它們的斜率乘積一定等於 $-1$。」",
+          "correction": "漏掉坐標軸平行線的特例！若 $L_1$ 為水平線（$m_1 = 0$），與它垂直的 $L_2$ 是鉛直線（斜率不存在），此時無法套用 $m_1 m_2 = -1$。"
+        },
+        {
+          "myth": "「求兩坐標軸截距相等的直線時，直接設截距式 $\\frac{x}{a} + \\frac{y}{a} = 1$ 就全部找到了。」",
+          "correction": "截距式要求 $a \\neq 0$！當直線**通過原點 $(0, 0)$** 時，其 $x$ 截距與 $y$ 截距皆為 $0$（也符合「截距相等」），因此必須額外討論 $y = mx$ 的情況。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：垂直線求法與截距問題",
+          "problem_md": "已知直線 $L_1: 2x - 3y + 6 = 0$。\n(1) 求過點 $A(3, -1)$ 且與 $L_1$ 垂直的直線 $L_2$ 方程式。\n(2) 求過點 $P(2, 4)$ 且在兩坐標軸上截距相等的直線方程式。",
+          "hint_md": "第 (1) 題利用「垂直係數互換變號」設 $3x + 2y + k = 0$；第 (2) 題分「截距為 $0$（過原點）」與「截距不為 $0$」兩類討論。",
+          "solution_md": "1. **求垂直線 $L_2$**：\n   與 $2x - 3y + 6 = 0$ 垂直的直線可設為 $3x + 2y + k = 0$。\n   將 $A(3, -1)$ 代入得 $3(3) + 2(-1) + k = 0 \\implies k = -7$。\n   故 $L_2$ 方程式為 $3x + 2y - 7 = 0$。\n2. **求截距相等的直線**：\n   - **情況一：兩截距皆為 $0$（過原點）**\n     設直線為 $y = mx$，代入 $P(2, 4)$ 得 $4 = 2m \\implies m = 2$，得直線 $2x - y = 0$。\n   - **情況二：兩截距皆為 $a \\neq 0$**\n     設截距式為 $\\frac{x}{a} + \\frac{y}{a} = 1$，代入 $P(2, 4)$ 得 $\\frac{2}{a} + \\frac{4}{a} = 1 \\implies a = 6$，得直線 $x + y - 6 = 0$。\n   - 綜合以上，所求直線為 $2x - y = 0$ 或 $x + y - 6 = 0$。"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：點到直線距離、兩平行線距離與對稱點",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **點到直線距離**：點 $P(x_0, y_0)$ 到直線 $L: ax + by + c = 0$ 的距離為\n   $$d(P, L) = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$$\n2. **兩平行線距離**：兩平行線 $L_1: ax + by + c_1 = 0$ 與 $L_2: ax + by + c_2 = 0$（$x, y$ 係數須先化為相同）的距離為\n   $$d(L_1, L_2) = \\frac{|c_1 - c_2|}{\\sqrt{a^2 + b^2}}$$\n3. **同側與異側判別**：令 $f(x, y) = ax + by + c$，若兩點 $P, Q$ 不在 $L$ 上：\n   - $f(P) \\cdot f(Q) > 0 \\iff P, Q$ 在 $L$ 的**同側**。\n   - $f(P) \\cdot f(Q) < 0 \\iff P, Q$ 在 $L$ 的**異側**（線段 $\\overline{PQ}$ 與 $L$ 相交）。"
+      },
+      "markdown_content": "距離公式是直線單元與圓單元（判別圓與直線是否相切、求弦長）最重要的工具。\n\n### 1. 投影點（垂足）與對稱點標準求法\n已知點 $P(x_0, y_0)$ 與直線 $L: ax + by + c = 0$：\n1. **作垂線**：過 $P$ 且垂直於 $L$ 的直線 $L'$ 可設為 $bx - ay + k = 0$，代入 $P$ 點解出 $k$。\n2. **求投影點 $H$**：聯立 $L$ 與 $L'$ 解出交點，即為垂足（投影點）$H$。\n3. **求對稱點 $P'$**：因為 $H$ 為 $\\overline{PP'}$ 中點，故 $P' = 2H - P$（即 $x_{P'} = 2x_H - x_P,\\ y_{P'} = 2y_H - y_P$）。\n\n### 2. 最短折線距離（光線反射原理）\n若兩點 $A, B$ 在直線 $L$ 的**同側**，欲在 $L$ 上找一點 $P$ 使 $\\overline{PA} + \\overline{PB}$ 最小，先求 $A$ 關於 $L$ 的對稱點 $A'$，則 $\\overline{PA} + \\overline{PB} = \\overline{PA'} + \\overline{PB} \\ge \\overline{A'B}$，最小值即為線段長 $\\overline{A'B}$，此時 $P$ 為直線 $A'B$ 與 $L$ 的交點。",
+      "tables": [
+        {
+          "caption": "直線幾何距離與對稱問題解題策略表",
+          "headers": [
+            "幾何目標",
+            "核心方法",
+            "計算關鍵"
+          ],
+          "rows": [
+            [
+              "點 $P(x_0,y_0)$ 到 $L$ 的距離",
+              "直接代入距離公式",
+              "$\\frac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}$"
+            ],
+            [
+              "兩平行線 $L_1, L_2$ 的距離",
+              "係數統一後套公式",
+              "先通分讓 $a, b$ 完全相同，再算 $\\frac{|c_1-c_2|}{\\sqrt{a^2+b^2}}$"
+            ],
+            [
+              "點 $P$ 對 $L$ 的投影點 $H$ 與對稱點 $P'$",
+              "垂線聯立 + 中點公式",
+              "先求 $L \\perp L'$ 交點 $H$，再算 $P' = 2H - P$"
+            ],
+            [
+              "同側兩點 $A, B$ 到 $L$ 上一點 $P$ 之和最小",
+              "對稱化折為直",
+              "做 $A$ 之對稱點 $A'$，連線 $\\overline{A'B}$ 即為最小值"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-point-to-line-dist",
+          "kind": "svg",
+          "caption": "圖 2-1-2：點 P 到直線 L 的距離、投影點 H 與對稱點 P' 幾何關係",
+          "alt_text": "直線 L 上有垂足 H，點 P 與對稱點 P' 位於直線 L 兩側且 PH 垂直 L，PH 等於 P'H",
+          "code": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Line L from (40,170) to (360,70) -->\n  <line x1=\"40\" y1=\"170\" x2=\"360\" y2=\"70\" stroke=\"#0369a1\" stroke-width=\"2.4\"/>\n  <!-- Perpendicular segment P(170,40) through H(194,122) to P'(218,204) -->\n  <!-- Vector L = (320, -100) = (16, -5). Perp dir = (5, 16). Scale k=5 -> (25,80) -->\n  <!-- Let H=(195,121.56): 40+0.484*320=195, 170-48.4=121.56 -->\n  <!-- P=(170,41.6), P'=(220,201.6) -->\n  <line x1=\"170\" y1=\"42\" x2=\"220\" y2=\"202\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <!-- Right angle mark at H(195,122) -->\n  <polyline points=\"206,118.5 202.5,107.5 191.5,111\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n  <!-- Equal tick marks on PH and HP' -->\n  <line x1=\"176\" y1=\"84\" x2=\"188\" y2=\"80\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <line x1=\"202\" y1=\"164\" x2=\"214\" y2=\"160\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <!-- Points -->\n  <circle cx=\"170\" cy=\"42\" r=\"4\" fill=\"#dc2626\"/>\n  <circle cx=\"195\" cy=\"122\" r=\"4\" fill=\"#0369a1\"/>\n  <circle cx=\"220\" cy=\"202\" r=\"4\" fill=\"#15803d\"/>\n  <!-- Labels -->\n  <text x=\"364\" y=\"72\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">L: ax+by+c=0</text>\n  <text x=\"170\" y=\"30\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">P(x₀, y₀)</text>\n  <text x=\"174\" y=\"142\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">H (投影點)</text>\n  <text x=\"230\" y=\"207\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\">P' (對稱點)</text>\n  <text x=\"148\" y=\"85\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">d(P, L)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「計算 $3x - 4y + 5 = 0$ 與 $6x - 8y - 15 = 0$ 的距離時，直接代入 $\\frac{|5 - (-15)|}{\\sqrt{3^2+(-4)^2}}$。」",
+          "correction": "忘記統一 $x, y$ 的係數！必須先將第一式同乘 $2$ 化為 $6x - 8y + 10 = 0$（或第二式同除以 $2$ 化為 $3x - 4y - \\frac{15}{2} = 0$），讓兩式的 $a, b$ 完全相同後才能代入公式。"
+        },
+        {
+          "myth": "「若點 $P, Q$ 在直線 $L$ 的兩側，則 $f(P) \\cdot f(Q) \\ge 0$。」",
+          "correction": "正負號搞反了！**同側**才是同號（乘積 $> 0$），**異側**必為一正一負（乘積 $< 0$）。若題目問「線段 $\\overline{PQ}$ 與直線 $L$ 相交」，則端點也可能在線上，條件為 $f(P) \\cdot f(Q) \\le 0$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：兩平行線距離與投影點、對稱點求法",
+          "problem_md": "(1) 求兩平行線 $L_1: 3x - 4y + 5 = 0$ 與 $L_2: 6x - 8y - 15 = 0$ 的距離。\n(2) 求點 $P(2, 5)$ 關於直線 $L: x - 2y + 3 = 0$ 的投影點 $H$ 與對稱點 $P'$ 坐標。",
+          "hint_md": "第 (1) 題先將 $L_1$ 係數乘以 $2$ 與 $L_2$ 對齊；第 (2) 題先設垂直 $L$ 的直線 $2x + y + k = 0$ 過 $P$，求交點 $H$ 後再由中點公式求 $P'$。",
+          "solution_md": "1. **兩平行線距離**：\n   將 $L_1$ 同乘 $2$ 得 $6x - 8y + 10 = 0$，與 $L_2: 6x - 8y - 15 = 0$ 對齊：\n   $$d(L_1, L_2) = \\frac{|10 - (-15)|}{\\sqrt{6^2 + (-8)^2}} = \\frac{25}{10} = \\frac{5}{2}$$\n2. **求投影點與對稱點**：\n   - 過 $P(2, 5)$ 且垂直 $L$ 的直線可設為 $2x + y + k = 0$，代入 $(2, 5)$ 得 $4 + 5 + k = 0 \\implies k = -9$，即 $L': 2x + y - 9 = 0$。\n   - 聯立 $\\begin{cases} x - 2y + 3 = 0 \\\\ 2x + y - 9 = 0 \\end{cases}$，解得 $x = 3,\\ y = 3$，故投影點為 $H(3, 3)$。\n   - 由中點公式 $H = \\frac{P + P'}{2}$，得 $P' = 2H - P = (2 \\times 3 - 2,\\ 2 \\times 3 - 5) = (4, 1)$。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "在坐標平面上，已知三點 $A(1, 2)$、$B(3, 6)$、$C(k, 10)$ 共線，則實數 $k$ 的值為何？",
+      "options": [
+        "(A) $4$",
+        "(B) $6$",
+        "(C) $5$",
+        "(D) $7$"
+      ],
+      "answer": "(C)",
+      "explanation_md": "因為三點共線，故直線 $AB$ 與直線 $BC$ 的斜率相等：$m_{AB} = \\frac{6 - 2}{3 - 1} = 2$，$m_{BC} = \\frac{10 - 6}{k - 3} = \\frac{4}{k - 3}$。令 $\\frac{4}{k - 3} = 2$，解得 $k - 3 = 2 \\implies k = 5$。",
+      "answer_type": "single_choice"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "已知直線 $L$ 通過點 $P(3, 4)$，且與 $x$ 軸正向、$y$ 軸正向分別交於 $A(a, 0)$、$B(0, b)$ 兩點（$a > 0, b > 0$），求 $\\triangle OAB$（$O$ 為原點）面積的最小值。",
+      "answer": "24",
+      "explanation_md": "由截距式設直線 $L$ 為 $\\frac{x}{a} + \\frac{y}{b} = 1$，因通過 $P(3, 4)$，故 $\\frac{3}{a} + \\frac{4}{b} = 1$。由算幾不等式：$\\frac{3}{a} + \\frac{4}{b} \\ge 2\\sqrt{\\frac{12}{ab}} \\implies 1 \\ge \\frac{48}{ab} \\implies ab \\ge 48$（等號成立於 $\\frac{3}{a} = \\frac{4}{b} = \\frac{1}{2}$，即 $a = 6, b = 8$）。因此 $\\triangle OAB$ 面積 $= \\frac{1}{2}ab \\ge 24$，最小值為 $24$。",
+      "answer_type": "fill_in"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "calculation",
+      "level": "intermediate",
+      "question_md": "在坐標平面上，已知兩點 $A(-1, 2)$、$B(1, 4)$ 與直線 $L: x - y - 1 = 0$。若點 $P$ 為直線 $L$ 上一動點，求 $\\overline{PA} + \\overline{PB}$ 的最小值，並求此時 $P$ 點的坐標。",
+      "answer": "最小值為 2√10，此時 P(2, 1)",
+      "explanation_md": "1. **判斷同側與否**：將 $A(-1, 2)$ 與 $B(1, 4)$ 代入 $x - y - 1$，分別得 $-1 - 2 - 1 = -4 < 0$ 與 $1 - 4 - 1 = -4 < 0$，兩者同號，表示 $A, B$ 在直線 $L$ 的**同側**。\n2. **求 $A$ 對 $L$ 的對稱點 $A'$**：過 $A(-1, 2)$ 垂直 $L$ 的直線為 $x + y - 1 = 0$，與 $L: x - y - 1 = 0$ 聯立得垂足 $H(1, 0)$，故對稱點 $A' = 2H - A = (3, -2)$。\n3. **求最小值與 $P$ 點**：\n   $$\\overline{PA} + \\overline{PB} = \\overline{PA'} + \\overline{PB} \\ge \\overline{A'B} = \\sqrt{(1 - 3)^2 + (4 - (-2))^2} = \\sqrt{4 + 36} = 2\\sqrt{10}$$\n   當 $P$ 落在線段 $\\overline{A'B}$ 與 $L$ 的交點時等號成立。直線 $A'B$ 過 $(3, -2)$ 與 $(1, 4)$，其中點 $(2, 1)$ 恰好滿足 $2 - 1 - 1 = 0$，故此時 $P$ 點坐標為 $(2, 1)$。",
+      "answer_type": "calculation",
+      "answer_display": "最小值為 $2\\sqrt{10}$，此時 $P(2, 1)$"
+    }
+  ],
+  "extensions": []
+}

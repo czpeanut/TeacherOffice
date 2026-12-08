@@ -1,0 +1,225 @@
+{
+  "id": "sh-11-math-02-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "下",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第四冊（數A 理工 / 數B 商管分流）",
+    "section_code": "2-2",
+    "section_title": "空間平面與直線（數A） / 圓錐曲線（數B）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "高二下數學",
+      "數A",
+      "數B",
+      "空間平面方程式",
+      "空間直線參數式",
+      "歪斜線距離",
+      "圓錐曲線",
+      "拋物線橢圓雙曲線"
+    ],
+    "estimated_minutes": 70
+  },
+  "concepts": [
+    {
+      "concept_id": "c-01",
+      "title": "觀念一：空間平面、直線方程式與點線面距離（數A專屬核心）",
+      "highlight_box": {
+        "label": "空間平面與直線必背公式（數A）",
+        "content_md": "1. **平面點法式**：過點 $P_0(x_0, y_0, z_0)$ 且法向量為 $\\vec{n} = (a, b, c)$ 的平面 $E$：\n   $$a(x - x_0) + b(y - y_0) + c(z - z_0) = 0 \\iff ax + by + cz = d$$\n2. **點到平面距離**（與投影點、對稱點）：點 $P(x_0, y_0, z_0)$ 到平面 $E: ax + by + cz = d$ 之距離為：\n   $$d(P, E) = \\frac{|ax_0 + by_0 + cz_0 - d|}{\\sqrt{a^2 + b^2 + c^2}}$$\n   - 兩平行平面 $ax+by+cz=d_1$ 與 $ax+by+cz=d_2$ 距離為 $\\frac{|d_1 - d_2|}{\\sqrt{a^2+b^2+c^2}}$（須先將 $x, y, z$ 係數化相同！）。\n3. **空間直線參數式與比例式**：過點 $A(x_0, y_0, z_0)$、方向向量 $\\vec{v} = (l, m, n)$ 之直線 $L$：\n   $$\\begin{cases} x = x_0 + lt \\\\ y = y_0 + mt \\\\ z = z_0 + nt \\end{cases} (t \\in \\mathbb{R}) \\iff \\frac{x - x_0}{l} = \\frac{y - y_0}{m} = \\frac{z - z_0}{n}\\ (lmn \\neq 0)$$\n4. **兩歪斜線距離**：設 $L_1$ 過 $P_1$ 方向 $\\vec{v}_1$、$L_2$ 過 $P_2$ 方向 $\\vec{v}_2$，公垂向量 $\\vec{n} = \\vec{v}_1 \\times \\vec{v}_2$，則：\n   $$d(L_1, L_2) = \\frac{|\\overrightarrow{P_1 P_2} \\cdot \\vec{n}|}{|\\vec{n}|}$$"
+      },
+      "markdown_content": "在 108 課綱高二下**數A**中，我們將「空間向量與外積」全面應用於建立平面與直線方程式，並解決空間距離與投影問題。\n\n### 1. 空間平面方程式與夾角\n- **求法向量的兩大途徑**：(1) 已知平面上不共線三點 $A, B, C$，則法向量 $\\vec{n} = \\overrightarrow{AB} \\times \\overrightarrow{AC}$；(2) 若平面同時平行兩不平行向量 $\\vec{u}, \\vec{v}$（或包含一直線與線外一點），同樣以外積取得 $\\vec{n}$。\n- **兩平面夾角**：法向量 $\\vec{n}_1, \\vec{n}_2$ 的夾角即為兩平面的兩面角（有互補的銳角與鈍角兩組），滿足 $\\cos\\theta = \\pm\\frac{\\vec{n}_1 \\cdot \\vec{n}_2}{|\\vec{n}_1||\\vec{n}_2|}$；若兩平面垂直則 $\\vec{n}_1 \\cdot \\vec{n}_2 = 0$，若平行（$//$）則 $\\vec{n}_1 // \\vec{n}_2$。\n\n### 2. 空間直線的三種表示與線面關係\n1. **參數式**（最萬用）：求「線與面交點」、「點到直線投影點」或「公垂線垂足」時，直接設動點為 $(x_0+lt, y_0+mt, z_0+nt)$ 最不容易出錯。\n2. **對稱比例式**：當方向向量任一分量為 $0$ 時（例如 $\\vec{v}=(2,0,-1)$），該分量改寫為 $y=y_0$ 並單獨列出，切勿將 $0$ 放進分母。\n3. **兩面式**：兩不平行平面的交線（$\\begin{cases} a_1x+b_1y+c_1z=d_1 \\\\ a_2x+b_2y+c_2z=d_2 \\end{cases}$），方向向量為 $\\vec{v} = \\vec{n}_1 \\times \\vec{n}_2$。\n\n### 3. 點、線、面的投影與距離SOP\n- **點 $P$ 對平面 $E$ 的投影點 $H$**：過 $P$ 作方向向量為 $\\vec{n}$ 的直線參數式，代入 $E$ 解出 $t$ 即得 $H$；對稱點 $P' = 2H - P$。\n- **點 $P$ 到直線 $L$ 的距離**：設 $L$ 上動點 $Q(t)$，利用 $\\overrightarrow{PQ} \\perp \\vec{v} \\implies \\overrightarrow{PQ} \\cdot \\vec{v} = 0$ 解出 $t$ 得垂足 $Q$；或用外積 $d(P, L) = \\frac{|\\overrightarrow{PA} \\times \\vec{v}|}{|\\vec{v}|}$（其中 $A$ 為 $L$ 上任一點）。",
+      "tables": [
+        {
+          "caption": "空間幾何常見距離與投影問題解法速查表（數A）",
+          "headers": [
+            "幾何問題類型",
+            "核心工具與列式方法",
+            "關鍵注意事項"
+          ],
+          "rows": [
+            [
+              "點 $P$ 到平面 $E$ 的距離與投影點",
+              "距離公式 $\\frac{|ax_0+by_0+cz_0-d|}{\\sqrt{a^2+b^2+c^2}}$；設垂線參數式 $P + t\\vec{n}$ 代入 $E$ 求 $H$",
+              "對稱點公式 $P' = 2H - P$"
+            ],
+            [
+              "直線 $L$ 與平面 $E$ 的關係",
+              "將 $L$ 參數式代入 $E$ 解 $t$：唯一解（交一點）、無解（$L // E$）、無限多解（$L$ 在 $E$ 上）",
+              "亦可用 $\\vec{v} \\cdot \\vec{n} = 0$ 先判別平行或包含"
+            ],
+            [
+              "點 $P$ 到直線 $L$ 的距離",
+              "設 $Q(t)\\in L$，解 $\\overrightarrow{PQ}\\cdot\\vec{v}=0$；或算面積除以底 $\\frac{|\\overrightarrow{PA}\\times\\vec{v}|}{|\\vec{v}|}$",
+              "若需垂足座標，設參數式解垂直內積為零最快"
+            ],
+            [
+              "兩歪斜線 $L_1, L_2$ 的距離",
+              "求公垂向量 $\\vec{n}=\\vec{v}_1\\times\\vec{v}_2$，距離為 $\\overrightarrow{P_1P_2}$ 在 $\\vec{n}$ 上正射影長 $\\frac{|\\overrightarrow{P_1P_2}\\cdot\\vec{n}|}{|\\vec{n}|}$",
+              "亦可聯立 $\\overrightarrow{Q_1Q_2}\\cdot\\vec{v}_1=0$ 與 $\\overrightarrow{Q_1Q_2}\\cdot\\vec{v}_2=0$ 同時求兩垂足"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-point-plane-projection",
+          "kind": "svg",
+          "caption": "圖 2-2-1：點 P 對平面 E 的正射影點 H、對稱點 P' 與平面法向量關係",
+          "alt_text": "平面 E 上標出法向量 n 與垂足 H，點 P 位於平面上方，對稱點 P' 位於平面下方且 PH 等於 HP'，PH 平行法向量 n",
+          "code": "<svg viewBox=\"0 0 420 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"4\" y=\"4\" width=\"412\" height=\"222\" rx=\"8\" fill=\"#fafafa\" stroke=\"#e2e8f0\"/>\n  <!-- Plane E -->\n  <polygon points=\"30,145 290,145 385,85 125,85\" fill=\"#e0f2fe\" fill-opacity=\"0.85\" stroke=\"#0284c7\" stroke-width=\"1.8\"/>\n  <text x=\"46\" y=\"136\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">平面 E : ax + by + cz = d</text>\n  <!-- Normal Vector n at left of plane -->\n  <line x1=\"320\" y1=\"112\" x2=\"320\" y2=\"52\" stroke=\"#16a34a\" stroke-width=\"2.4\"/>\n  <polygon points=\"320,44 315,54 325,54\" fill=\"#16a34a\"/>\n  <text x=\"329\" y=\"62\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#15803d\">法向量 n = (a, b, c)</text>\n  <!-- Perpendicular line P to H to P' -->\n  <line x1=\"195\" y1=\"34\" x2=\"195\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n  <line x1=\"195\" y1=\"116\" x2=\"195\" y2=\"198\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <!-- Right angle symbol at H -->\n  <polyline points=\"195,104 207,104 207,116\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n  <!-- Equal tick marks on PH and HP' -->\n  <line x1=\"190\" y1=\"75\" x2=\"200\" y2=\"75\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <line x1=\"190\" y1=\"158\" x2=\"200\" y2=\"158\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <!-- Points -->\n  <circle cx=\"195\" cy=\"34\" r=\"4\" fill=\"#dc2626\"/>\n  <circle cx=\"195\" cy=\"116\" r=\"4\" fill=\"#0f172a\"/>\n  <circle cx=\"195\" cy=\"198\" r=\"4\" fill=\"#dc2626\"/>\n  <text x=\"205\" y=\"36\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">P (x₀, y₀, z₀)</text>\n  <text x=\"211\" y=\"122\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">投影點 H = P + t n</text>\n  <text x=\"205\" y=\"203\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">對稱點 P' = 2H - P</text>\n  <text x=\"184\" y=\"78\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">d(P, E)</text>\n  <text x=\"320\" y=\"212\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">PH // n 且 H 為 PP' 中點</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "在空間直角坐標系中，像 $2x - y + 3z = 5$ 這樣的一次方程式代表「一條空間直線」。",
+          "correction": "錯！在三維空間中，單一個線性方程式 $ax + by + cz = d$ 代表的是**一張平面**（少 $2$ 個自由度）；空間直線只有 $1$ 個自由度，必須由**參數式**、**比例式**或**兩個不平行平面的聯立方程式（兩面式）**才能唯一決定。"
+        },
+        {
+          "myth": "求兩平行平面 $x + 2y - 2z = 3$ 與 $2x + 4y - 4z = 12$ 的距離時，直接把常數項相減代公式得 $\\frac{|3 - 12|}{\\sqrt{1^2+2^2+(-2)^2}} = 3$。",
+          "correction": "錯！套用兩平行平面距離公式 $\\frac{|d_1 - d_2|}{\\sqrt{a^2+b^2+c^2}}$ 前，**必須先將兩式法向量係數化為完全相同**！將第二式除以 $2$ 得 $x + 2y - 2z = 6$，正確距離應為 $\\frac{|3 - 6|}{\\sqrt{1^2+2^2+(-2)^2}} = \\frac{3}{3} = 1$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-01",
+          "title": "範例 1：點到平面的距離、投影點與對稱點（數A）",
+          "problem_md": "已知空間中一點 $P(5, -2, 3)$ 與平面 $E: 2x - y + 2z = 0$，試求：\n(1) 點 $P$ 到平面 $E$ 的距離。\n(2) 點 $P$ 在平面 $E$ 上的正射影點 $H$，以及關於平面 $E$ 的對稱點 $P'$。",
+          "hint_md": "過 $P$ 且垂直平面 $E$ 的直線方向向量即為法向量 $\\vec{n} = (2, -1, 2)$，列出參數式代入平面 $E$。",
+          "solution_md": "1. **(1) 點到平面距離**：\n   $$d(P, E) = \\frac{|2(5) - (-2) + 2(3) - 0|}{\\sqrt{2^2 + (-1)^2 + 2^2}} = \\frac{|10 + 2 + 6|}{\\sqrt{9}} = \\frac{18}{3} = 6$$\n2. **(2) 求投影點 $H$**：\n   平面 $E$ 的法向量為 $\\vec{n} = (2, -1, 2)$，故過 $P(5, -2, 3)$ 且垂直 $E$ 的直線參數式為：\n   $$\\begin{cases} x = 5 + 2t \\\\ y = -2 - t \\\\ z = 3 + 2t \\end{cases} \\quad (t \\in \\mathbb{R})$$\n   代入平面 $E$ 方程式：\n   $$2(5 + 2t) - (-2 - t) + 2(3 + 2t) = 0 \\implies 18 + 9t = 0 \\implies t = -2$$\n   將 $t = -2$ 代回參數式得投影點 **$H(1, 0, -1)$**。\n3. **求對稱點 $P'$**：\n   因 $H$ 為 $\\overline{PP'}$ 中點，故 $P' = 2H - P = (2(1)-5,\\ 2(0)-(-2),\\ 2(-1)-3) =$ **$(-3, 2, -5)$**。"
+        },
+        {
+          "example_id": "ex-02",
+          "title": "範例 2：空間兩歪斜線之距離計算（數A）",
+          "problem_md": "設空間中兩歪斜線 $L_1: \\begin{cases} x = 1 + t \\\\ y = 2 + t \\\\ z = 1 \\end{cases}$ ($t \\in \\mathbb{R}$) 與 $L_2: \\begin{cases} x = 2 + s \\\\ y = -2 + 2s \\\\ z = 3 + 2s \\end{cases}$ ($s \\in \\mathbb{R}$)，試求 $L_1$ 與 $L_2$ 之間的距離。",
+          "hint_md": "先用外積 $\\vec{n} = \\vec{v}_1 \\times \\vec{v}_2$ 求出公垂方向向量，再求 $\\overrightarrow{P_1 P_2}$ 在 $\\vec{n}$ 方向上的正射影長。",
+          "solution_md": "1. 由參數式讀取定點與方向向量：\n   - $L_1$ 過 $P_1(1, 2, 1)$，方向向量 $\\vec{v}_1 = (1, 1, 0)$。\n   - $L_2$ 過 $P_2(2, -2, 3)$，方向向量 $\\vec{v}_2 = (1, 2, 2)$。\n2. 計算公垂向量 $\\vec{n} = \\vec{v}_1 \\times \\vec{v}_2$：\n   $$\\vec{n} = (1\\cdot 2 - 0\\cdot 2,\\ 0\\cdot 1 - 1\\cdot 2,\\ 1\\cdot 2 - 1\\cdot 1) = (2, -2, 1)$$\n   其長度 $|\\vec{n}| = \\sqrt{2^2 + (-2)^2 + 1^2} = 3$。\n3. 取連接向量 $\\overrightarrow{P_1 P_2} = (2-1,\\ -2-2,\\ 3-1) = (1, -4, 2)$，代兩歪斜線距離公式：\n   $$d(L_1, L_2) = \\frac{|\\overrightarrow{P_1 P_2} \\cdot \\vec{n}|}{|\\vec{n}|} = \\frac{|1(2) + (-4)(-2) + 2(1)|}{3} = \\frac{|2 + 8 + 2|}{3} = \\frac{12}{3} = 4$$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c-02",
+      "title": "觀念二：圓錐截痕與拋物線、橢圓、雙曲線幾何性質（數B專屬核心）",
+      "highlight_box": {
+        "label": "圓錐曲線定義與焦點關係（數B必背）",
+        "content_md": "1. **拋物線**：平面上到定點 $F$（焦點）與定直線 $L$（準線）等距離的點集合（$PF = d(P, L)$）。\n   - 頂點在原點、焦距 $|c|$ 的標準式：$y^2 = 4cx$（左右開口）或 $x^2 = 4cy$（上下開口），正焦弦長為 $4|c|$。\n2. **橢圓**：平面上到兩焦點 $F_1, F_2$ 的**距離和為定值 $2a$**（且 $2a > F_1 F_2 = 2c$）的點集合。\n   - 長軸長 $2a$、短軸長 $2b$、焦距 $2c$，滿足 **$a^2 = b^2 + c^2$**（$a$ 最大！）。\n3. **雙曲線**：平面上到兩焦點 $F_1, F_2$ 的**距離差之絕對值為定值 $2a$**（且 $0 < 2a < F_1 F_2 = 2c$）的點集合。\n   - 貫軸長 $2a$、共軛軸長 $2b$、焦距 $2c$，滿足 **$c^2 = a^2 + b^2$**（$c$ 最大！）；若離心率與形狀對稱，漸近線斜率為 $\\pm\\frac{b}{a}$（左右開口）或 $\\pm\\frac{a}{b}$（上下開口）。"
+      },
+      "markdown_content": "108 課綱**數B**強調圓錐曲線的**截痕成因、幾何定義、光學反射與生活應用**（取代繁瑣的一般式配方與坐標旋轉）。\n\n### 1. 直圓錐面的平面截痕判定\n設一直圓錐面的母線與中心軸所夾的半頂角為 $\\alpha$（$0^\\circ < \\alpha < 90^\\circ$），用一個不通過頂點的平面以與中心軸夾角 $\\beta$（$0^\\circ \\le \\beta \\le 90^\\circ$）截該直圓錐：\n- **$\\beta = 90^\\circ$**（垂直中心軸）：截痕為**圓**。\n- **$\\alpha < \\beta < 90^\\circ$**（傾斜但未平行母線）：僅截出單一封閉曲線，為**橢圓**。\n- **$\\beta = \\alpha$**（截平面平行一條母線，即截平面 $//$ 母線）：截痕為開放的單支曲線，為**拋物線**。\n- **$0^\\circ \\le \\beta < \\alpha$**（截平面同時貫穿上下兩半圓錐）：截痕為兩支對稱曲線，為**雙曲線**。\n\n### 2. 三大圓錐曲線的光學性質與科技應用\n- **拋物線（Parabola）**：平行主軸的入射光（或電磁波）經拋物面反射後，**必全數匯聚於焦點 $F$**；反之置於焦點的光源經反射後會平行主軸射出。應用於**衛星碟型天線、太陽能集熱爐、探照燈與汽車遠光燈**。\n- **橢圓（Ellipse）**：從其中一個焦點 $F_1$ 發出的光線或聲波，經橢圓壁反射後**必通過另一焦點 $F_2$**（且總路徑長皆等於 $2a$）。應用於**醫療體外震波碎石機**（震波源在 $F_1$、腎結石對準 $F_2$）與**圓頂回音廊**。\n- **雙曲線（Hyperbola）**：兩無線電基地台 $F_1, F_2$ 同時發射訊號，船隻測得接收兩訊號的時間差 $\\Delta t$，乘上波速即得距離差 $|PF_1 - PF_2| = 2a$，可將船隻定位於特定雙曲線的一支上（**雙曲線導航定位系統**，至少兩組不同基線即可交會出精確位置）。",
+      "tables": [
+        {
+          "caption": "拋物線、橢圓、雙曲線幾何定義與光學／生活應用比較表（數B）",
+          "headers": [
+            "曲線類型",
+            "直圓錐截角關係",
+            "動點 $P$ 幾何定義",
+            "$a, b, c$ 核心關係",
+            "光學反射與生活應用"
+          ],
+          "rows": [
+            [
+              "拋物線",
+              "$\\beta = \\alpha$（截平面 $//$ 母線）",
+              "$PF = d(P, L)$",
+              "焦距 $|c|$，正焦弦長 $4|c|$",
+              "平行光反射過焦點；衛星天線、車燈、投籃軌跡"
+            ],
+            [
+              "橢圓",
+              "$\\alpha < \\beta < 90^\\circ$",
+              "$PF_1 + PF_2 = 2a$（$2a > 2c$）",
+              "$a^2 = b^2 + c^2$（$a$ 最大）",
+              "一焦點反射過另一焦點；碎石機、行星軌道、回音廊"
+            ],
+            [
+              "雙曲線",
+              "$0^\\circ \\le \\beta < \\alpha$",
+              "$|PF_1 - PF_2| = 2a$（$0 < 2a < 2c$）",
+              "$c^2 = a^2 + b^2$（$c$ 最大）",
+              "導航定位系統（時間差定位）、冷卻塔雙曲面結構"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "vis-conic-definitions",
+          "kind": "svg",
+          "caption": "圖 2-2-2：橢圓（左，距離和 PF₁+PF₂=2a）與拋物線（右，衛星碟聚焦性質）幾何示意圖",
+          "alt_text": "左側繪出橢圓及兩焦點 F1、F2 與點 P，顯示光線從 F1 反射至 F2；右側繪出拋物線開口向右，平行主軸的入射線反射後皆匯聚於焦點 F",
+          "code": "<svg viewBox=\"0 0 560 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left Panel: Ellipse -->\n  <rect x=\"8\" y=\"8\" width=\"270\" height=\"204\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"143\" y=\"28\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0f172a\">橢圓：PF₁ + PF₂ = 2a (a² = b² + c²)</text>\n  <line x1=\"25\" y1=\"116\" x2=\"260\" y2=\"116\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"143\" y1=\"48\" x2=\"143\" y2=\"184\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <!-- Ellipse a=95, b=55, c=sqrt(9025-3025)=77.5 -->\n  <ellipse cx=\"143\" cy=\"116\" rx=\"95\" ry=\"55\" fill=\"#dbeafe\" fill-opacity=\"0.45\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <!-- Foci F1=(65.5,116), F2=(220.5,116), Point P=(180, 65.5) -->\n  <line x1=\"66\" y1=\"116\" x2=\"180\" y2=\"66\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <line x1=\"180\" y1=\"66\" x2=\"220\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"116\" r=\"4\" fill=\"#dc2626\"/>\n  <circle cx=\"220\" cy=\"116\" r=\"4\" fill=\"#dc2626\"/>\n  <circle cx=\"180\" cy=\"66\" r=\"4\" fill=\"#1e3a8a\"/>\n  <text x=\"66\" y=\"134\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">F₁(-c,0)</text>\n  <text x=\"220\" y=\"134\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">F₂(c,0)</text>\n  <text x=\"186\" y=\"58\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">P</text>\n  <text x=\"143\" y=\"196\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">長軸 2a、短軸 2b；F₁ 聲光經反射必過 F₂</text>\n\n  <!-- Right Panel: Parabola Optical Focus -->\n  <rect x=\"288\" y=\"8\" width=\"264\" height=\"204\" rx=\"8\" fill=\"#fff7ed\" stroke=\"#fdba74\"/>\n  <text x=\"420\" y=\"28\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#9a3412\">拋物線：平行軸線入射必反射過焦點 F</text>\n  <!-- Axis & Directrix -->\n  <line x1=\"305\" y1=\"116\" x2=\"535\" y2=\"116\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"320\" y1=\"48\" x2=\"320\" y2=\"184\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n  <text x=\"316\" y=\"196\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">準線 L</text>\n  <!-- Parabola vertex=(350,116), c=30, x-350 = y^2 / 120 -->\n  <path d=\"M 458 50 Q 242 116 458 182\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.6\"/>\n  <!-- Focus F=(380,116), Vertex V=(350,116) -->\n  <!-- Parallel rays at y=74 (x=350 + 42^2/120 = 364.7 -> let's use exact points on path: Q(242,116) gives vertex at t=0.5: x=0.25*458+0.5*242+0.25*458=350! At t=0.2, x=402, y=73.5) -->\n  <line x1=\"520\" y1=\"74\" x2=\"402\" y2=\"74\" stroke=\"#0284c7\" stroke-width=\"1.8\"/>\n  <polygon points=\"435,74 443,70 443,78\" fill=\"#0284c7\"/>\n  <line x1=\"402\" y1=\"74\" x2=\"380\" y2=\"116\" stroke=\"#0284c7\" stroke-width=\"1.8\"/>\n  <line x1=\"520\" y1=\"158\" x2=\"402\" y2=\"158\" stroke=\"#0284c7\" stroke-width=\"1.8\"/>\n  <polygon points=\"435,158 443,154 443,162\" fill=\"#0284c7\"/>\n  <line x1=\"402\" y1=\"158\" x2=\"380\" y2=\"116\" stroke=\"#0284c7\" stroke-width=\"1.8\"/>\n  <circle cx=\"350\" cy=\"116\" r=\"3.5\" fill=\"#475569\"/>\n  <circle cx=\"380\" cy=\"116\" r=\"4.5\" fill=\"#dc2626\"/>\n  <text x=\"342\" y=\"110\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#334155\">頂點</text>\n  <text x=\"388\" y=\"112\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#dc2626\">F</text>\n  <text x=\"435\" y=\"196\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#9a3412\">衛星天線／太陽能集熱器原理</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "橢圓與雙曲線的標準參數公式一樣，都是「$c^2 = a^2 + b^2$」。",
+          "correction": "極易混淆！在橢圓中，長軸半長 **$a$ 最大**，滿足 **$a^2 = b^2 + c^2$**；而在雙曲線中，兩焦點距離較遠、中心到焦點距離 **$c$ 最大**，滿足 **$c^2 = a^2 + b^2$**。"
+        },
+        {
+          "myth": "平面上只要滿足 $PF_1 + PF_2 = k$ 的動點 $P$，圖形就一定是橢圓。",
+          "correction": "錯！必須先檢查定值 $k$ 與兩焦點距 $F_1F_2$ 的大小關係：僅當 **$k > F_1F_2$** 時才是橢圓；若 **$k = F_1F_2$** 則退化為**線段 $\\overline{F_1F_2}$**；若 **$k < F_1F_2$** 則無圖形（空集合）！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "ex-03",
+          "title": "範例 3：橢圓反射與雙曲線導航定位計算（數B）",
+          "problem_md": "(1) 某大型橢圓形廣場長軸長為 $26\\text{ m}$、短軸長為 $10\\text{ m}$，若將甲、乙兩人分別安排站在橢圓的兩個焦點 $F_1, F_2$ 上對話，請問兩人之間的直線距離為何？若甲說話的聲波經廣場邊緣 $P$ 點反射傳給乙，聲波總路徑長為何？\n(2) 海上兩座導航發射站 $A, B$ 相距 $10\\text{ km}$，同時發出無線電訊號（速率 $3 \\times 10^5\\text{ km/s}$）。某船隻測得收到 $A$ 站訊號的時間比 $B$ 站早 $2 \\times 10^{-5}\\text{ s}$，請問此船隻所在的軌跡為何種曲線的一支？且該曲線的貫軸長 $2a$ 與共軛軸長 $2b$ 各為何？",
+          "hint_md": "橢圓滿足 $a^2 = b^2 + c^2$ 且反射總路徑為 $2a$；雙曲線滿足 $|PA - PB| = 2a$ 且 $c^2 = a^2 + b^2$。",
+          "solution_md": "1. **(1) 橢圓廣場計算**：\n   長軸 $2a = 26 \\implies a = 13$；短軸 $2b = 10 \\implies b = 5$。\n   由 $a^2 = b^2 + c^2$ 得 $c = \\sqrt{13^2 - 5^2} = \\sqrt{169 - 25} = 12\\text{ m}$。\n   故兩焦點距離 $\\overline{F_1F_2} = 2c = \\mathbf{24\\text{ m}}$；由橢圓定義與反射性質，聲波總路徑長 $PF_1 + PF_2 = 2a = \\mathbf{26\\text{ m}}$。\n2. **(2) 雙曲線導航定位**：\n   由時間差換算船隻到兩站距離差：\n   $$PB - PA = (3 \\times 10^5\\text{ km/s}) \\times (2 \\times 10^{-5}\\text{ s}) = 6\\text{ km}$$\n   因 $0 < 6 < 10$（兩焦點距 $AB = 10\\text{ km}$）且 $PA < PB$，故船隻必位於以 $A, B$ 為焦點的**雙曲線靠近 $A$ 站的那一支**上。\n   其中貫軸長 **$2a = 6\\text{ km}$**（$a = 3$），焦距 $2c = 10\\text{ km}$（$c = 5$），由 $c^2 = a^2 + b^2$ 得 $b = \\sqrt{5^2 - 3^2} = 4$，故共軛軸長 **$2b = 8\\text{ km}$**。"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "q-01",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "（數A）在空間坐標系中，通過點 $A(1, 2, -1)$ 且與向量 $\\vec{n} = (3, -2, 1)$ 垂直的平面方程式為何？",
+      "options": [
+        "(A) $3x - 2y + z = 2$",
+        "(B) $3x + 2y + z = 6$",
+        "(C) $x + 2y - z = -2$",
+        "(D) $3x - 2y + z = -2$"
+      ],
+      "answer": "(D)",
+      "explanation_md": "利用點法式：$3(x - 1) - 2(y - 2) + 1(z + 1) = 0 \\implies 3x - 2y + z + 2 = 0$，即 $3x - 2y + z = -2$。",
+      "answer_type": "single_choice",
+      "track": "數A"
+    },
+    {
+      "exercise_id": "q-02",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "（數A）設空間直線 $L: \\begin{cases} x = 1 + 2t \\\\ y = -2 + t \\\\ z = 3 - t \\end{cases}$ ($t \\in \\mathbb{R}$) 與平面 $E: 2x + 3y + z = 11$ 相交於一點 $Q(x_0, y_0, z_0)$，則 $x_0 + y_0 + z_0$ 之值為何？",
+      "answer": "6",
+      "explanation_md": "將 $L$ 的參數式代入平面 $E$：$2(1 + 2t) + 3(-2 + t) + (3 - t) = 11 \\implies -1 + 6t = 11 \\implies 6t = 12 \\implies t = 2$。代回得交點 $Q(5, 0, 1)$，因此 $x_0 + y_0 + z_0 = 5 + 0 + 1 = 6$。",
+      "answer_type": "fill_in",
+      "track": "數A"
+    },
+    {
+      "exercise_id": "q-03",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "（數B）某拋物面衛星接收碟的縱剖面為一拋物線，若盤面開口寬度（直徑）為 $12\\text{ cm}$，從頂點到底部中心的深度為 $3\\text{ cm}$。為了讓平行主軸入射的衛星訊號經反射後全部精準匯聚，訊號接收器應安裝在距離拋物面頂點多少公分處？",
+      "options": [
+        "(A) $3\\text{ cm}$",
+        "(B) $1.5\\text{ cm}$",
+        "(C) $6\\text{ cm}$",
+        "(D) $12\\text{ cm}$"
+      ],
+      "answer": "(A)",
+      "explanation_md": "設拋物線頂點在原點且向右開口，標準式為 $y^2 = 4cx$（$c > 0$）。開口寬度 $12\\text{ cm}$、深度 $3\\text{ cm}$ 表示拋物線通過點 $(3, 6)$ 與 $(3, -6)$。代入得 $6^2 = 4c(3) \\implies 36 = 12c \\implies c = 3\\text{ cm}$。因平行光反射後匯聚於焦點，故接收器應置於距頂點 $3\\text{ cm}$ 處。",
+      "answer_type": "single_choice",
+      "track": "數B"
+    }
+  ],
+  "extensions": []
+}
