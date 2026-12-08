@@ -23,6 +23,7 @@ import {
   fetchTextbookModule,
   generateSlidesFromChapter,
   importWordFileToChapterDoc,
+  inspectChapterSlideStats,
   modularTextbookToChapterContent,
   PROJECT_TEMPLATES,
   QuestionBankStore,
@@ -86,6 +87,11 @@ export function WorkspaceView({
   const [printOpen, setPrintOpen] = useState(false);
   const [printEdition, setPrintEdition] = useState<PrintEdition>('student');
   const [printHtml, setPrintHtml] = useState('');
+
+  // One-click slide generation options modal state
+  const [slideGenOpen, setSlideGenOpen] = useState(false);
+  const [includeConceptContent, setIncludeConceptContent] = useState(false);
+  const [includeExercises, setIncludeExercises] = useState(false);
 
   // Curriculum concept selector state
   const [conceptStage, setConceptStage] = useState<'all' | SchoolStage>('all');
@@ -260,19 +266,28 @@ export function WorkspaceView({
     setChapter(merged);
   };
 
-  const handleGenerateSlides = async () => {
+  const handleGenerateSlides = () => {
     if (!chapter) return;
-    const generated = generateSlidesFromChapter(chapter);
+    setSlideGenOpen(true);
+  };
+
+  const handleConfirmGenerateSlides = async () => {
+    if (!chapter) return;
+    const generated = generateSlidesFromChapter(chapter, {
+      includeConceptContent,
+      includeExercises,
+    });
     await storage.saveBoard(project.id, generated);
-    const exists = project.boards.some((b) => b.id === generated.id);
-    if (!exists) {
-      const updatedMeta = await storage.saveProjectMeta({
-        ...project,
-        boards: [...project.boards, { id: generated.id, title: generated.title }],
-      });
-      setProject(updatedMeta);
-    }
+    const updatedMeta = await storage.saveProjectMeta({
+      ...project,
+      boards: [
+        { id: generated.id, title: generated.title },
+        ...project.boards.filter((b) => b.id !== generated.id),
+      ],
+    });
+    setProject(updatedMeta);
     setBoard(generated);
+    setSlideGenOpen(false);
     setActiveTab('board');
   };
 
@@ -1138,6 +1153,95 @@ export function WorkspaceView({
           </div>
         </div>
       )}
+
+      {/* One-Click Slide Generation Options Modal */}
+      {slideGenOpen && chapter && (() => {
+        const stats = inspectChapterSlideStats(chapter);
+        const estimatedSlides =
+          1 +
+          stats.conceptCount +
+          stats.exampleCount +
+          (includeExercises ? stats.exerciseCount : 0);
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4 lectern-enter">
+            <div className="w-full max-w-md border-2 border-slate-900 bg-white shadow-[10px_10px_0px_#0f172a]">
+              <div className="h-1.5 w-full lectern-gradient-bar" />
+              <div className="flex items-center justify-between border-b border-slate-300 px-4 py-3">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-indigo-700" />
+                  <h2 className="text-sm font-extrabold text-slate-950">一鍵轉簡報（依講義元件自動轉換）</h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSlideGenOpen(false)}
+                  className="border border-slate-300 p-1 text-slate-500 hover:border-slate-900 hover:text-slate-900 cursor-pointer"
+                  aria-label="關閉"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="space-y-3.5 p-4 text-sm">
+                <div className="border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700 space-y-1">
+                  <div className="font-bold text-slate-900">偵測到目前講義元件：</div>
+                  <div className="flex flex-wrap gap-3 pt-0.5">
+                    <span>觀念標題：<strong>{stats.conceptCount}</strong> 個</span>
+                    <span>例題：<strong>{stats.exampleCount}</strong> 題</span>
+                    <span className="text-slate-500">練習題：{stats.exerciseCount} 題</span>
+                  </div>
+                  <div className="text-[11px] text-indigo-700 font-semibold pt-1">
+                    預設僅將「觀念標題」與「例題」轉成簡報（共約 {estimatedSlides} 頁，含封面；例題詳解自動放入講師備忘錄）。
+                  </div>
+                </div>
+
+                <label className="flex items-start gap-2.5 border border-slate-300 bg-white p-3 hover:border-indigo-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={includeConceptContent}
+                    onChange={(e) => setIncludeConceptContent(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 accent-indigo-700"
+                  />
+                  <div>
+                    <div className="text-xs font-extrabold text-slate-900">
+                      將「觀念內容」一併放入簡報
+                    </div>
+                    <div className="text-[11px] text-slate-500">
+                      未勾選時僅保留觀念大標與空白板書區供上課講解；勾選則將觀念框內文一併帶入投影片。
+                    </div>
+                  </div>
+                </label>
+
+                <label className="flex items-start gap-2.5 border border-slate-300 bg-white p-3 hover:border-indigo-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={includeExercises}
+                    onChange={(e) => setIncludeExercises(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 accent-indigo-700"
+                  />
+                  <div>
+                    <div className="text-xs font-extrabold text-slate-900">
+                      一併納入隨堂練習題（共 {stats.exerciseCount} 題）
+                    </div>
+                    <div className="text-[11px] text-slate-500">
+                      預設僅轉換例題，若需於白板帶練隨堂練習可勾選此項。
+                    </div>
+                  </div>
+                </label>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 border-t border-slate-200 bg-slate-50 px-4 py-3">
+                <Button type="button" variant="secondary" size="sm" onClick={() => setSlideGenOpen(false)}>
+                  取消
+                </Button>
+                <Button type="button" size="sm" onClick={handleConfirmGenerateSlides}>
+                  <Sparkles className="h-3.5 w-3.5" />
+                  開始轉換簡報 →
+                </Button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

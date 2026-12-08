@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import type { ChapterDoc } from '@lectern/model';
 import { generateSlidesFromChapter } from './interop.js';
 import { htmlToTipTapContent } from './docxImport.js';
 import { drawRandomQuestions, oleqsQuestionToTipTapNode } from './oleqsClient.js';
 
 describe('@lectern/packs', () => {
-  it('generates presentation slides from a chapter doc', () => {
-    const board = generateSlidesFromChapter({
+  it('generates presentation slides with concept titles and examples by default, and optional concept content', () => {
+    const sampleChapter: ChapterDoc = {
       schemaVersion: 1,
       id: 'ch-1',
       title: '第一課：背影',
@@ -21,12 +22,26 @@ describe('@lectern/packs', () => {
           attrs: { id: 'ex-1' },
           content: [{ type: 'paragraph', content: [{ type: 'text', text: '分析寫作手法' }] }],
         },
+        {
+          type: 'exercise',
+          attrs: { id: 'q-1' },
+          content: [{ type: 'paragraph', content: [{ type: 'text', text: '課後練習題' }] }],
+        },
       ],
-    });
+    };
 
-    expect(board.pages).toHaveLength(3);
-    expect(board.pages[0].layout).toBe('title');
-    expect(board.pages[1].notes).toContain('描寫父愛');
+    const titleOnlyBoard = generateSlidesFromChapter(sampleChapter);
+    expect(titleOnlyBoard.pages).toHaveLength(3);
+    expect(titleOnlyBoard.pages[0].layout).toBe('title');
+    expect(titleOnlyBoard.pages[1].objects).toHaveLength(1);
+    expect(titleOnlyBoard.pages[1].notes).toContain('描寫父愛');
+
+    const withContentBoard = generateSlidesFromChapter(sampleChapter, {
+      includeConceptContent: true,
+    });
+    expect(withContentBoard.pages).toHaveLength(3);
+    expect(withContentBoard.pages[1].objects).toHaveLength(2);
+    expect((withContentBoard.pages[1].objects[1].data as { text: string }).text).toContain('描寫父愛');
   });
 
   it('converts rich Word HTML into TipTap blocks preserving headings, formatting, and tables', () => {
