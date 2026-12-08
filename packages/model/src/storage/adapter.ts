@@ -1,12 +1,22 @@
 import type { Board } from '../schema/board.js';
 import type { ChapterDoc } from '../schema/chapter.js';
-import type { LayoutPreset, ProjectMeta, Subject, SubjectPack } from '../schema/project.js';
+import type {
+  DocumentStyleTheme,
+  LayoutPreset,
+  ProjectMeta,
+  Subject,
+  SubjectPack,
+} from '../schema/project.js';
 
 export interface CreateProjectInput {
   name: string;
   subject?: Subject;
   enabledPacks?: SubjectPack[];
   layout?: LayoutPreset;
+  styleTheme?: DocumentStyleTheme;
+  selectedSectionIds?: string[];
+  grade?: number;
+  stage?: 'junior_high' | 'senior_high';
   authorCredit?: string;
 }
 

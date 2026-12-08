@@ -198,6 +198,14 @@ function WysiwygMathField({ value, onChange, onDone, displayMode }: WysiwygMathF
   );
 }
 
+const MATH_STOP_EVENT_OPTIONS = {
+  stopEvent: ({ event }: { event: Event }) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return false;
+    return Boolean(target.closest('input, textarea, select, button, math-field'));
+  },
+};
+
 function MathInlineView({ node, updateAttributes, selected, editor }: NodeViewProps) {
   const latex = (node.attrs.latex as string) ?? '';
   const chemistry = Boolean(node.attrs.chemistry);
@@ -303,7 +311,7 @@ export const MathInlineExtension = Node.create({
   },
 
   addNodeView() {
-    return ReactNodeViewRenderer(MathInlineView);
+    return ReactNodeViewRenderer(MathInlineView, MATH_STOP_EVENT_OPTIONS);
   },
 
   addInputRules() {
@@ -405,7 +413,7 @@ export const MathBlockExtension = Node.create({
   },
 
   addNodeView() {
-    return ReactNodeViewRenderer(MathBlockView);
+    return ReactNodeViewRenderer(MathBlockView, MATH_STOP_EVENT_OPTIONS);
   },
 
   addKeyboardShortcuts() {

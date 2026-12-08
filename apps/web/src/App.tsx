@@ -6,13 +6,14 @@ import {
   type ProjectMeta,
   type StorageAdapter,
 } from '@lectern/model';
+import { DOCUMENT_STYLE_THEMES } from '@lectern/editor';
 import {
-  buildConceptHandoutContent,
-  CURRICULUM_CONCEPTS,
+  buildExamFromModulesContent,
+  buildMultiModuleChapterContent,
+  fetchTextbookModule,
   importWordFileToChapterDoc,
-  PROJECT_TEMPLATES,
 } from '@lectern/packs';
-import { Badge, Button, Card } from '@lectern/ui';
+import { Badge, Button, Card, RollingTriangleLoader } from '@lectern/ui';
 import {
   Download,
   FileArchive,
@@ -25,7 +26,7 @@ import {
 } from 'lucide-react';
 import {
   CreateProjectModal,
-  type CreateProjectWithTemplateInput,
+  type CreateHandoutSubmitPayload,
 } from './components/CreateProjectModal.js';
 import { WorkspaceView } from './components/WorkspaceView.js';
 import { LAYOUT_LABELS, PACK_LABELS, SUBJECT_LABELS } from './labels.js';
@@ -46,6 +47,7 @@ export function App() {
   const [projects, setProjects] = useState<ProjectMeta[]>([]);
   const [currentProject, setCurrentProject] = useState<ProjectMeta | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [layoutLoading, setLayoutLoading] = useState<string | null>(null);
   const [online, setOnline] = useState(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true,
   );
@@ -75,36 +77,92 @@ export function App() {
     };
   }, []);
 
-  const handleCreateProject = async (input: CreateProjectWithTemplateInput) => {
+  const handleCreateProject = async (payload: CreateHandoutSubmitPayload) => {
     setErrorMsg(null);
-    const created = await idbStorage.createProject(input);
-    const concept = input.conceptId
-      ? CURRICULUM_CONCEPTS.find((c) => c.id === input.conceptId)
-      : undefined;
-    const tpl = PROJECT_TEMPLATES.find((t) => t.id === input.templateId);
-    if (concept) {
+    setModalOpen(false);
+    setLayoutLoading('正在依所選版型鋪排模組化觀念與例題…');
+    try {
+      const [modules] = await Promise.all([
+        payload.selectedModulePaths.length > 0
+          ? Promise.all(payload.selectedModulePaths.map((p) => fetchTextbookModule(p)))
+          : Promise.resolve([]),
+        new Promise<void>((resolve) => setTimeout(resolve, 550)),
+      ]);
+
+      const created = await idbStorage.createProject({
+        name: payload.name,
+        subject: payload.subject,
+        enabledPacks: payload.enabledPacks,
+        layout: payload.layout,
+        styleTheme: payload.styleTheme,
+        selectedSectionIds: payload.selectedSectionIds,
+        grade: payload.grade,
+        stage: payload.stage,
+        authorCredit: payload.authorCredit,
+      });
+
+      const content =
+        modules.length > 0
+          ? payload.docMode === 'exam'
+            ? buildExamFromModulesContent(modules, payload.name)
+            : buildMultiModuleChapterContent(modules)
+          : [
+              {
+                type: 'titleBar',
+                attrs: {
+                  unitLabel: '單元 1',
+                  title: payload.name,
+                  subtitle: SUBJECT_LABELS[payload.subject],
+                },
+              },
+              {
+                type: 'callout',
+                attrs: { variant: 'concept', title: '核心觀念（可直接修改內容）' },
+                content: [
+                  {
+                    type: 'paragraph',
+                    content: [{ type: 'text', text: '點此輸入或修改核心觀念重點…' }],
+                  },
+                ],
+              },
+              {
+                type: 'example',
+                attrs: { id: 'ex-starter-1', title: '隨堂例題' },
+                content: [
+                  {
+                    type: 'paragraph',
+                    content: [{ type: 'text', text: '（請輸入例題題目內容）' }],
+                  },
+                  {
+                    type: 'solution',
+                    attrs: { teacherOnly: true, shortAnswer: '' },
+                    content: [
+                      { type: 'paragraph', content: [{ type: 'text', text: '（請輸入教師詳解）' }] },
+                    ],
+                  },
+                ],
+              },
+            ];
+
       await idbStorage.saveChapter(created.id, {
         schemaVersion: 1,
         id: 'ch-1',
-        title: `${concept.gradeLabel}｜${concept.conceptTitle}`,
+        title: payload.name,
         type: 'doc',
-        content: buildConceptHandoutContent(concept),
+        content: content as Parameters<typeof idbStorage.saveChapter>[1]['content'],
       });
-    } else if (tpl) {
-      await idbStorage.saveChapter(created.id, {
-        schemaVersion: 1,
-        id: 'ch-1',
-        title: input.scope || created.name,
-        type: 'doc',
-        content: tpl.buildChapterContent(input.scope),
-      });
+      await refreshProjects();
+      setActiveStorage(idbStorage);
+      setCurrentProject(created);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : '建立講義失敗');
+    } finally {
+      setLayoutLoading(null);
     }
-    await refreshProjects();
-    setActiveStorage(idbStorage);
-    setCurrentProject(created);
   };
 
-  const handleDeleteProject = async (projectId: string) => {
+  const handleDeleteProject = async (projectId: string, name: string) => {
+    if (!window.confirm(`確定要刪除講義「${name}」嗎？`)) return;
     await idbStorage.deleteProject(projectId);
     await refreshProjects();
   };
@@ -168,7 +226,7 @@ export function App() {
         setActiveStorage(fsAdapter);
         setCurrentProject(existing);
       } else {
-        const created = await fsAdapter.createProject({ name: '本機資料夾專案' });
+        const created = await fsAdapter.createProject({ name: '本機資料夾講義' });
         setActiveStorage(fsAdapter);
         setCurrentProject(created);
       }
@@ -195,14 +253,14 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
+      <header className="border-b border-slate-300 bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <img src="./icon.svg" alt="Lectern" className="h-10 w-10 rounded-xl shadow-xs" />
+            <img src="./icon.svg" alt="Lectern" className="h-10 w-10 border border-slate-300" />
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-slate-900">講台 Lectern</h1>
+              <h1 className="text-xl font-extrabold tracking-tight text-slate-950">講台 Lectern</h1>
               <p className="text-xs text-slate-500">
-                各科目教師專用教材編輯（Word 替代）＋ 教學簡報白板（PowerPoint 替代）
+                各科目教師講義編製、模組化觀念排版與教學白板系統
               </p>
             </div>
           </div>
@@ -219,20 +277,21 @@ export function App() {
             )}
           </Badge>
         </div>
+        <div className="h-1 w-full lectern-gradient-bar" />
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 lectern-enter">
         {errorMsg && (
-          <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+          <div className="border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-700">
             {errorMsg}
           </div>
         )}
 
         <section className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">專案管理</h2>
+            <h2 className="text-lg font-extrabold text-slate-950">我的講義與試卷</h2>
             <p className="text-sm text-slate-500">
-              所有資料儲存於本機，支援離線備課與上課。
+              勾選課綱章節自動鋪排模組化觀念與例題，隨時抽題擴充、一鍵輸出學生版與教師版 PDF。
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -262,7 +321,7 @@ export function App() {
               onClick={() => fileInputRef.current?.click()}
             >
               <FileArchive className="h-4 w-4" />
-              匯入 .lectern 檔
+              匯入講義檔 (.lectern)
             </Button>
             {fsSupported && (
               <Button variant="secondary" onClick={handleOpenLocalFolder}>
@@ -272,7 +331,7 @@ export function App() {
             )}
             <Button onClick={() => setModalOpen(true)}>
               <Plus className="h-4 w-4" />
-              新建專案
+              編製新講義／試卷
             </Button>
           </div>
         </section>
@@ -280,78 +339,86 @@ export function App() {
         <section>
           <div className="mb-3 flex items-center gap-2 text-sm font-medium text-slate-600">
             <HardDrive className="h-4 w-4" />
-            最近使用（瀏覽器本機 IndexedDB）
+            最近編修（儲存於本機瀏覽器 IndexedDB）
           </div>
 
           {projects.length === 0 ? (
             <Card className="flex flex-col items-center justify-center border-dashed p-12 text-center">
-              <p className="mb-2 text-base font-medium text-slate-700">尚無教材專案</p>
+              <p className="mb-2 text-base font-bold text-slate-800">尚無講義或試卷</p>
               <p className="mb-5 max-w-md text-sm text-slate-500">
-                點選「新建專案」開始製作講義、考卷與備課簡報，或匯入現有的 `.lectern` 專案檔。
+                點選「編製新講義／試卷」勾選章節與美編版型，系統將自動為您鋪排模組化觀念、例題與基礎練習題。
               </p>
               <Button onClick={() => setModalOpen(true)}>
                 <Plus className="h-4 w-4" />
-                建立第一個專案
+                編製第一份講義
               </Button>
             </Card>
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {projects.map((proj) => (
-                <Card
-                  key={proj.id}
-                  className="flex flex-col justify-between p-5 transition-shadow hover:shadow-md"
-                >
-                  <div>
-                    <div className="mb-2 flex items-start justify-between gap-2">
-                      <h3 className="text-base font-bold text-slate-900">{proj.name}</h3>
-                      <Badge tone="indigo">{SUBJECT_LABELS[proj.subject]}</Badge>
+              {projects.map((proj) => {
+                const themePreset = DOCUMENT_STYLE_THEMES[proj.styleTheme ?? 'buxiban'];
+                const sectionCount = proj.selectedSectionIds?.length ?? 0;
+                return (
+                  <Card
+                    key={proj.id}
+                    className="flex flex-col justify-between p-5 hover:border-slate-900 hover:shadow-[4px_4px_0px_#0f172a]"
+                  >
+                    <div>
+                      <div className="mb-2 flex items-start justify-between gap-2">
+                        <h3 className="text-base font-extrabold text-slate-950">{proj.name}</h3>
+                        <Badge tone="indigo">{SUBJECT_LABELS[proj.subject]}</Badge>
+                      </div>
+                      <div className="mb-3 flex flex-wrap gap-1.5">
+                        <Badge tone="slate">{LAYOUT_LABELS[proj.layout]}</Badge>
+                        {themePreset && <Badge tone="slate">{themePreset.shortName}</Badge>}
+                        {sectionCount > 0 && (
+                          <Badge tone="amber">已選 {sectionCount} 節範圍</Badge>
+                        )}
+                        {proj.enabledPacks.map((pack) => (
+                          <Badge key={pack} tone="emerald">
+                            {PACK_LABELS[pack].name}
+                          </Badge>
+                        ))}
+                      </div>
+                      <p className="text-xs text-slate-500">
+                        {proj.chapters.length} 單元 · {proj.boards.length} 份白板 · 更新於{' '}
+                        {new Date(proj.updatedAt).toLocaleString('zh-TW')}
+                      </p>
                     </div>
-                    <div className="mb-3 flex flex-wrap gap-1.5">
-                      <Badge tone="slate">{LAYOUT_LABELS[proj.layout]}</Badge>
-                      {proj.enabledPacks.map((pack) => (
-                        <Badge key={pack} tone="emerald">
-                          {PACK_LABELS[pack].name}
-                        </Badge>
-                      ))}
-                    </div>
-                    <p className="text-xs text-slate-500">
-                      {proj.chapters.length} 章 · {proj.boards.length} 份白板 · 更新於{' '}
-                      {new Date(proj.updatedAt).toLocaleString('zh-TW')}
-                    </p>
-                  </div>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                    <Button
-                      size="sm"
-                      onClick={() => {
-                        setActiveStorage(idbStorage);
-                        setCurrentProject(proj);
-                      }}
-                    >
-                      開啟專案
-                    </Button>
-                    <div className="flex items-center gap-1">
+                    <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3">
                       <Button
-                        variant="ghost"
                         size="sm"
-                        onClick={() => handleExportZip(proj)}
-                        title="匯出 .lectern"
+                        onClick={() => {
+                          setActiveStorage(idbStorage);
+                          setCurrentProject(proj);
+                        }}
                       >
-                        <Download className="h-4 w-4" />
+                        進入編修 →
                       </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleDeleteProject(proj.id)}
-                        title="刪除專案"
-                        className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleExportZip(proj)}
+                          title="匯出 .lectern"
+                        >
+                          <Download className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleDeleteProject(proj.id, proj.name)}
+                          title="刪除講義"
+                          className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </div>
-                  </div>
-                </Card>
-              ))}
+                  </Card>
+                );
+              })}
             </div>
           )}
         </section>
@@ -362,6 +429,14 @@ export function App() {
         onClose={() => setModalOpen(false)}
         onCreate={handleCreateProject}
       />
+
+      {layoutLoading && (
+        <RollingTriangleLoader
+          fullScreen
+          label={layoutLoading}
+          sublabel="自動載入觀念框、視覺圖表、例題詳解與基礎練習題"
+        />
+      )}
     </div>
   );
 }

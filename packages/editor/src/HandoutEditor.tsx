@@ -24,6 +24,7 @@ import {
   AArrowDown,
   AArrowUp,
   Bold,
+  BookPlus,
   Columns2,
   Eraser,
   Eye,
@@ -37,6 +38,7 @@ import {
   List,
   ListOrdered,
   Minus,
+  Plus,
   Printer,
   Redo2,
   Ruler,
@@ -52,7 +54,11 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { EditorContext, type EditionMode } from './EditorContext.js';
+import {
+  EditorContext,
+  type EditionMode,
+  type QuestionPickerOpenRequest,
+} from './EditorContext.js';
 import { DOCUMENT_STYLE_THEME_LIST, DOCUMENT_STYLE_THEMES, resolveStyleTheme } from './themePresets.js';
 import { FontSizeExtension } from './extensions/FontSize.js';
 import { IndentExtension, LineHeightExtension } from './extensions/WordParagraph.js';
@@ -89,7 +95,10 @@ export interface HandoutEditorProps {
   onImportWordClick?: () => void;
   onPrintClick?: () => void;
   onEditorReady?: (editor: Editor) => void;
+  onOpenQuestionPicker?: (req?: QuestionPickerOpenRequest) => void;
+  questionPickerOpen?: boolean;
   leftSidebar?: ReactNode;
+  rightDrawer?: ReactNode;
 }
 
 type RibbonTab = 'home' | 'insert' | 'layout' | 'view';
@@ -335,7 +344,10 @@ export function HandoutEditor({
   onImportWordClick,
   onPrintClick,
   onEditorReady,
+  onOpenQuestionPicker,
+  questionPickerOpen = false,
   leftSidebar,
+  rightDrawer,
 }: HandoutEditorProps) {
   const [ribbonTab, setRibbonTab] = useState<RibbonTab>('home');
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -512,7 +524,14 @@ export function HandoutEditor({
 
   return (
     <EditorContext.Provider
-      value={{ edition, choiceStyle, styleTheme: activeTheme, onSendToBoard, onSaveToBank }}
+      value={{
+        edition,
+        choiceStyle,
+        styleTheme: activeTheme,
+        onSendToBoard,
+        onSaveToBank,
+        onOpenQuestionPicker,
+      }}
     >
       <div className="flex flex-1 min-h-0 flex-col overflow-hidden bg-white">
         {/* Word-style Grouped Ribbon (Fixed, never scrolls away) */}
@@ -532,9 +551,9 @@ export function HandoutEditor({
                   key={t.id}
                   type="button"
                   onClick={() => setRibbonTab(t.id)}
-                  className={`border-b-2 px-4 py-2 text-sm font-semibold cursor-pointer ${
+                  className={`border-b-2 px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                     ribbonTab === t.id
-                      ? 'border-indigo-600 bg-slate-100 text-indigo-700 rounded-t-md'
+                      ? 'border-indigo-700 bg-slate-100 text-indigo-800'
                       : 'border-transparent text-slate-700 hover:bg-slate-50'
                   }`}
                 >
@@ -546,10 +565,10 @@ export function HandoutEditor({
             <div className="mb-1.5 flex flex-wrap items-center gap-2">
               {onStyleThemeChange && (
                 <div
-                  className="flex items-center gap-1 rounded-md border border-slate-300 bg-slate-50 px-1.5 py-0.5"
+                  className="flex items-center gap-1 border border-slate-300 bg-slate-50 px-1.5 py-0.5"
                   title="切換講義版型風格（5 種）"
                 >
-                  <span className="px-1 text-[11px] font-semibold text-slate-500">風格：</span>
+                  <span className="px-1 text-[11px] font-semibold text-slate-500">版型：</span>
                   {DOCUMENT_STYLE_THEME_LIST.map((preset) => {
                     const active = activeTheme === preset.id;
                     return (
@@ -558,14 +577,14 @@ export function HandoutEditor({
                         type="button"
                         onClick={() => onStyleThemeChange(preset.id)}
                         title={preset.desc}
-                        className={`inline-flex h-7 items-center gap-1 rounded px-2 text-xs font-medium transition-colors cursor-pointer ${
+                        className={`inline-flex h-7 items-center gap-1 px-2 text-xs font-medium transition-colors cursor-pointer ${
                           active
                             ? 'bg-slate-900 text-white'
                             : 'text-slate-700 hover:bg-slate-200/70'
                         }`}
                       >
                         <span
-                          className="h-2.5 w-2.5 rounded-full border"
+                          className="h-2.5 w-2.5 border"
                           style={{
                             backgroundColor: preset.swatchBg,
                             borderColor: preset.swatchAccent,
@@ -578,11 +597,26 @@ export function HandoutEditor({
                 </div>
               )}
 
-              <div className="flex items-center rounded-md border border-slate-300 bg-slate-100 p-0.5">
+              {onOpenQuestionPicker && (
+                <button
+                  type="button"
+                  onClick={() => onOpenQuestionPicker({ defaultAs: 'exercise' })}
+                  className={`inline-flex h-8 items-center gap-1.5 border px-3 text-xs font-bold transition-all cursor-pointer ${
+                    questionPickerOpen
+                      ? 'border-indigo-900 bg-indigo-700 text-white'
+                      : 'lectern-gradient-btn border-slate-900 text-white'
+                  }`}
+                >
+                  <BookPlus className="h-3.5 w-3.5" />
+                  插入自選題
+                </button>
+              )}
+
+              <div className="flex items-center border border-slate-300 bg-slate-100 p-0.5">
                 <button
                   type="button"
                   onClick={() => onEditionChange('student')}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded px-3 text-sm font-medium cursor-pointer ${
+                  className={`inline-flex h-8 items-center gap-1.5 px-3 text-sm font-medium transition-colors cursor-pointer ${
                     edition === 'student' ? 'bg-slate-900 text-white' : 'text-slate-700'
                   }`}
                 >
@@ -591,8 +625,8 @@ export function HandoutEditor({
                 <button
                   type="button"
                   onClick={() => onEditionChange('teacher')}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded px-3 text-sm font-medium cursor-pointer ${
-                    edition === 'teacher' ? 'bg-amber-500 text-white' : 'text-slate-700'
+                  className={`inline-flex h-8 items-center gap-1.5 px-3 text-sm font-medium transition-colors cursor-pointer ${
+                    edition === 'teacher' ? 'bg-amber-600 text-white' : 'text-slate-700'
                   }`}
                 >
                   <Eye className="h-4 w-4" /> 教師版
@@ -1199,7 +1233,7 @@ export function HandoutEditor({
         {/* Main Workspace: Collapsible Left Sidebar + Centered Paper Desk */}
         <div className="flex flex-1 min-h-0 overflow-hidden">
           {leftSidebar && sidebarOpen && (
-            <aside className="w-64 shrink-0 overflow-y-auto border-r border-slate-300 bg-white p-3 space-y-4">
+            <aside className="w-60 shrink-0 overflow-y-auto border-r border-slate-300 bg-white p-3 space-y-4">
               {leftSidebar}
             </aside>
           )}
@@ -1232,7 +1266,7 @@ export function HandoutEditor({
             )}
 
             {/* Word-style Centered Paper Desk */}
-            <div className="flex-1 overflow-auto p-4 sm:p-8 flex justify-center items-start">
+            <div className="flex-1 overflow-auto p-3 sm:p-5 flex justify-center items-start">
               <div
                 className={`relative origin-top border border-slate-300 transition-all shrink-0 ${activeThemePreset.paperClass}`}
                 style={{
@@ -1260,12 +1294,104 @@ export function HandoutEditor({
                 <div className={twoColumns ? 'columns-2 gap-8 [column-rule:1px_solid_#e2e8f0]' : ''}>
                   <EditorContent
                     editor={editor}
-                    className="prose prose-slate max-w-none focus:outline-none [&_.ProseMirror]:min-h-[780px] [&_.ProseMirror]:outline-none [&_.ProseMirror_table]:border-collapse [&_.ProseMirror_table]:w-full [&_.ProseMirror_td]:border [&_.ProseMirror_td]:border-slate-400 [&_.ProseMirror_td]:p-2 [&_.ProseMirror_th]:border [&_.ProseMirror_th]:border-slate-400 [&_.ProseMirror_th]:bg-slate-100 [&_.ProseMirror_th]:p-2 [&_.ProseMirror_img]:max-w-full [&_.ProseMirror_img]:rounded"
+                    className="prose prose-slate max-w-none focus:outline-none [&_.ProseMirror]:min-h-[780px] [&_.ProseMirror]:outline-none [&_.ProseMirror_table]:border-collapse [&_.ProseMirror_table]:w-full [&_.ProseMirror_td]:border [&_.ProseMirror_td]:border-slate-400 [&_.ProseMirror_td]:p-2 [&_.ProseMirror_th]:border [&_.ProseMirror_th]:border-slate-400 [&_.ProseMirror_th]:bg-slate-100 [&_.ProseMirror_th]:p-2 [&_.ProseMirror_img]:max-w-full"
                   />
+                </div>
+
+                {/* Persistent footer after basic exercises for adding custom questions */}
+                <div className="mt-8 border-2 border-dashed border-slate-300 bg-slate-50/90 p-3.5 transition-colors hover:border-indigo-600 print:hidden">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div className="text-xs font-extrabold text-slate-900">
+                        基礎題目後擴充區（自選題／進階例題）
+                      </div>
+                      <div className="text-[11px] text-slate-500">
+                        可在下方直接新增空白題目，或開啟右側範圍題庫依難度與知識點挑選插入。
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          editor
+                            .chain()
+                            .focus()
+                            .insertContentAt(editor.state.doc.content.size, {
+                              type: 'example',
+                              attrs: { id: `ex-${Math.random().toString(36).slice(2, 8)}`, title: '隨堂例題' },
+                              content: [
+                                {
+                                  type: 'paragraph',
+                                  content: [{ type: 'text', text: '（請輸入例題題目內容）' }],
+                                },
+                                {
+                                  type: 'solution',
+                                  attrs: { teacherOnly: true, shortAnswer: '' },
+                                  content: [
+                                    {
+                                      type: 'paragraph',
+                                      content: [{ type: 'text', text: '（請輸入教師詳解）' }],
+                                    },
+                                  ],
+                                },
+                              ],
+                            })
+                            .run()
+                        }
+                        className="inline-flex h-8 items-center gap-1 border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-800 hover:border-slate-900 cursor-pointer"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                        新增空白例題
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          editor
+                            .chain()
+                            .focus()
+                            .insertContentAt(editor.state.doc.content.size, {
+                              type: 'exercise',
+                              attrs: { id: `q-${Math.random().toString(36).slice(2, 8)}`, points: 5 },
+                              content: [
+                                {
+                                  type: 'paragraph',
+                                  content: [{ type: 'text', text: '（請輸入練習題題幹）' }],
+                                },
+                                { type: 'answerSpace', attrs: { mode: 'lines', amount: 3 } },
+                                {
+                                  type: 'solution',
+                                  attrs: { teacherOnly: true, shortAnswer: '' },
+                                  content: [
+                                    { type: 'paragraph', content: [{ type: 'text', text: '參考答案：' }] },
+                                  ],
+                                },
+                              ],
+                            })
+                            .run()
+                        }
+                        className="inline-flex h-8 items-center gap-1 border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-800 hover:border-slate-900 cursor-pointer"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                        新增空白練習題
+                      </button>
+                      {onOpenQuestionPicker && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenQuestionPicker({ defaultAs: 'exercise' })}
+                          className="lectern-gradient-btn inline-flex h-8 items-center gap-1.5 border border-slate-900 px-3 text-xs font-bold text-white cursor-pointer"
+                        >
+                          <BookPlus className="h-3.5 w-3.5" />
+                          插入自選題（開啟右側題庫）
+                        </button>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+
+          {rightDrawer}
         </div>
 
         {/* Word-style Bottom Status Bar */}

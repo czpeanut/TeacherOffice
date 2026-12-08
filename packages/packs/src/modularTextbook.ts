@@ -138,9 +138,31 @@ export async function fetchTextbookModule(
 }
 
 function parseRichInline(text: string): Array<Record<string, unknown>> {
-  // Strip simple markdown bold markers while keeping inline math $...$
-  const cleaned = text.replace(/\*\*([^*]+)\*\*/g, '$1');
-  return parseStemWithInlineMath(cleaned);
+  const tokens = text.split(/(\*\*[^*]+\*\*)/g);
+  const nodes: Array<Record<string, unknown>> = [];
+
+  for (const token of tokens) {
+    if (!token) continue;
+    if (token.startsWith('**') && token.endsWith('**') && token.length > 4) {
+      const inner = token.slice(2, -2);
+      const parsed = parseStemWithInlineMath(inner);
+      for (const n of parsed) {
+        if (n.type === 'text') {
+          const existingMarks = Array.isArray(n.marks) ? (n.marks as Array<Record<string, unknown>>) : [];
+          nodes.push({
+            ...n,
+            marks: [...existingMarks, { type: 'bold' }],
+          });
+        } else {
+          nodes.push(n);
+        }
+      }
+    } else {
+      nodes.push(...parseStemWithInlineMath(token));
+    }
+  }
+
+  return nodes.length > 0 ? nodes : [{ type: 'text', text: '' }];
 }
 
 function markdownToParagraphNodes(md: string): Array<Record<string, unknown>> {
@@ -158,7 +180,7 @@ function markdownToParagraphNodes(md: string): Array<Record<string, unknown>> {
         attrs: { latex: trimmed.slice(2, -2).trim(), chemistry: false, numbered: false },
       });
     } else {
-      const cleanLine = trimmed.replace(/^>\s*/, '');
+      const cleanLine = trimmed.replace(/^>\s*/, '').replace(/^#{1,4}\s+/, '');
       nodes.push({
         type: 'paragraph',
         content: parseRichInline(cleanLine),
@@ -248,10 +270,122 @@ function visualToNodes(
   return [];
 }
 
-export function modularTextbookToChapterContent(
+function textbookExerciseToTipTapExercise(
+  modId: string,
+  ex: TextbookExercise,
+  extraTags?: string[],
+): Record<string, unknown> {
+  const exContent: Array<Record<string, unknown>> = [
+    ...markdownToParagraphNodes(ex.question_md),
+  ];
+
+  if (
+    (ex.type === 'single_choice' || ex.type === 'multi_choice') &&
+    Array.isArray(ex.options) &&
+    ex.options.length > 0
+  ) {
+    const answerUpper = (ex.answer ?? '').toUpperCase();
+    exContent.push({
+      type: 'choices',
+      attrs: {
+        multiple: ex.type === 'multi_choice',
+        columns: ex.options.every((o) => o.length <= 16) ? 4 : 2,
+        items: ex.options.map((opt, idx) => {
+          const letter = String.fromCharCode(65 + idx);
+          const cleanText = opt.replace(/^\([A-Za-z0-9]+\)\s*/, '');
+          return {
+            id: letter.toLowerCase(),
+            text: cleanText,
+            isCorrect: answerUpper.includes(letter),
+          };
+        }),
+      },
+    });
+  } else {
+    exContent.push({
+      type: 'answerSpace',
+      attrs: { mode: 'lines', amount: 3 },
+    });
+  }
+
+  exContent.push({
+    type: 'solution',
+    attrs: {
+      teacherOnly: true,
+      shortAnswer: ex.answer,
+    },
+    content: markdownToParagraphNodes(ex.explanation_md || `參考答案：${ex.answer}`),
+  });
+
+  return {
+    type: 'exercise',
+    attrs: {
+      id: `${modId}-${ex.exercise_id}`,
+      points: 5,
+      difficulty: ex.level === 'basic' ? 'easy' : ex.level === 'advanced' ? 'hard' : 'medium',
+      tags: extraTags ?? [],
+    },
+    content: exContent,
+  };
+}
+
+function textbookExerciseToTipTapExample(
+  modId: string,
+  ex: TextbookExercise,
+  title: string,
+): Record<string, unknown> {
+  const content: Array<Record<string, unknown>> = [...markdownToParagraphNodes(ex.question_md)];
+  if (
+    (ex.type === 'single_choice' || ex.type === 'multi_choice') &&
+    Array.isArray(ex.options) &&
+    ex.options.length > 0
+  ) {
+    const answerUpper = (ex.answer ?? '').toUpperCase();
+    content.push({
+      type: 'choices',
+      attrs: {
+        multiple: ex.type === 'multi_choice',
+        columns: ex.options.every((o) => o.length <= 16) ? 4 : 2,
+        items: ex.options.map((opt, idx) => {
+          const letter = String.fromCharCode(65 + idx);
+          const cleanText = opt.replace(/^\([A-Za-z0-9]+\)\s*/, '');
+          return {
+            id: letter.toLowerCase(),
+            text: cleanText,
+            isCorrect: answerUpper.includes(letter),
+          };
+        }),
+      },
+    });
+  } else {
+    content.push({
+      type: 'answerSpace',
+      attrs: { mode: 'lines', amount: 3 },
+    });
+  }
+  content.push({
+    type: 'solution',
+    attrs: {
+      teacherOnly: true,
+      shortAnswer: ex.answer,
+    },
+    content: markdownToParagraphNodes(ex.explanation_md || `參考答案：${ex.answer}`),
+  });
+
+  return {
+    type: 'example',
+    attrs: {
+      id: `${modId}-ex-${ex.exercise_id}`,
+      title,
+    },
+    content,
+  };
+}
+
+function moduleConceptsAndExamplesToBlocks(
   mod: TextbookModule,
-  baseUrl = './textbook-modules',
-): ChapterDoc['content'] {
+  baseUrl: string,
+): Array<Record<string, unknown>> {
   const stageText = mod.meta.stage === 'junior_high' ? '國中' : '高中';
   const subjectText = mod.meta.subject_name || mod.meta.subject;
   const blocks: Array<Record<string, unknown>> = [
@@ -275,20 +409,12 @@ export function modularTextbookToChapterContent(
       },
     });
 
-    const boxParagraphs: Array<Record<string, unknown>> = [];
+    const boxContent: Array<Record<string, unknown>> = [];
     if (concept.highlight_box?.content_md) {
-      boxParagraphs.push(
-        ...markdownToParagraphNodes(concept.highlight_box.content_md).filter(
-          (n) => n.type === 'paragraph',
-        ),
-      );
+      boxContent.push(...markdownToParagraphNodes(concept.highlight_box.content_md));
     }
     if (concept.markdown_content) {
-      boxParagraphs.push(
-        ...markdownToParagraphNodes(concept.markdown_content).filter(
-          (n) => n.type === 'paragraph',
-        ),
-      );
+      boxContent.push(...markdownToParagraphNodes(concept.markdown_content));
     }
 
     blocks.push({
@@ -298,8 +424,8 @@ export function modularTextbookToChapterContent(
         title: concept.highlight_box?.label ?? concept.title,
       },
       content:
-        boxParagraphs.length > 0
-          ? boxParagraphs
+        boxContent.length > 0
+          ? boxContent
           : [{ type: 'paragraph', content: [{ type: 'text', text: concept.title }] }],
     });
 
@@ -355,69 +481,324 @@ export function modularTextbookToChapterContent(
     }
   });
 
-  if (mod.exercises.length > 0) {
+  return blocks;
+}
+
+export function modularTextbookToChapterContent(
+  mod: TextbookModule,
+  baseUrl = './textbook-modules',
+  options?: { basicExercisesOnly?: boolean },
+): ChapterDoc['content'] {
+  const blocks = moduleConceptsAndExamplesToBlocks(mod, baseUrl);
+  const chosenExercises = options?.basicExercisesOnly
+    ? (() => {
+        const basics = mod.exercises.filter((e) => e.level === 'basic');
+        return basics.length > 0 ? basics : mod.exercises.slice(0, 3);
+      })()
+    : mod.exercises;
+
+  if (chosenExercises.length > 0) {
     blocks.push({
       type: 'subtitleBar',
       attrs: {
         tag: '練',
-        title: '精選基礎與進階習題',
-        note: `共 ${mod.exercises.length} 題`,
+        title: '精選基礎練習題',
+        note: `共 ${chosenExercises.length} 題 · 下方可插入範圍自選題`,
       },
     });
 
-    for (const ex of mod.exercises) {
-      const exContent: Array<Record<string, unknown>> = [
-        ...markdownToParagraphNodes(ex.question_md),
-      ];
-
-      if (
-        (ex.type === 'single_choice' || ex.type === 'multi_choice') &&
-        Array.isArray(ex.options) &&
-        ex.options.length > 0
-      ) {
-        const answerUpper = (ex.answer ?? '').toUpperCase();
-        exContent.push({
-          type: 'choices',
-          attrs: {
-            multiple: ex.type === 'multi_choice',
-            columns: ex.options.every((o) => o.length <= 16) ? 4 : 2,
-            items: ex.options.map((opt, idx) => {
-              const letter = String.fromCharCode(65 + idx);
-              const cleanText = opt.replace(/^\([A-Za-z0-9]+\)\s*/, '');
-              return {
-                id: letter.toLowerCase(),
-                text: cleanText,
-                isCorrect: answerUpper.includes(letter),
-              };
-            }),
-          },
-        });
-      } else {
-        exContent.push({
-          type: 'answerSpace',
-          attrs: { mode: 'lines', amount: 3 },
-        });
-      }
-
-      exContent.push({
-        type: 'solution',
-        attrs: {
-          teacherOnly: true,
-          shortAnswer: ex.answer,
-        },
-        content: markdownToParagraphNodes(ex.explanation_md || `參考答案：${ex.answer}`),
-      });
-
-      blocks.push({
-        type: 'exercise',
-        attrs: {
-          id: `${mod.id}-${ex.exercise_id}`,
-          points: 5,
-        },
-        content: exContent,
-      });
+    for (const ex of chosenExercises) {
+      blocks.push(
+        textbookExerciseToTipTapExercise(mod.id, ex, [mod.meta.section_title]),
+      );
     }
   }
 
   return blocks as unknown as ChapterDoc['content'];
+}
+
+export function buildMultiModuleChapterContent(
+  modules: TextbookModule[],
+  baseUrl = './textbook-modules',
+): ChapterDoc['content'] {
+  if (modules.length === 0) {
+    return [
+      {
+        type: 'paragraph',
+        content: [{ type: 'text', text: '' }],
+      },
+    ] as unknown as ChapterDoc['content'];
+  }
+  if (modules.length === 1) {
+    return modularTextbookToChapterContent(modules[0], baseUrl, {
+      basicExercisesOnly: true,
+    });
+  }
+
+  const blocks: Array<Record<string, unknown>> = [];
+  const basicExercises: Array<{ mod: TextbookModule; ex: TextbookExercise }> = [];
+
+  for (const mod of modules) {
+    blocks.push(...moduleConceptsAndExamplesToBlocks(mod, baseUrl));
+    const basics = mod.exercises.filter((e) => e.level === 'basic');
+    const picked = basics.length > 0 ? basics : mod.exercises.slice(0, 2);
+    for (const ex of picked) {
+      basicExercises.push({ mod, ex });
+    }
+  }
+
+  if (basicExercises.length > 0) {
+    blocks.push({
+      type: 'subtitleBar',
+      attrs: {
+        tag: '練',
+        title: '基礎練習題（單元範圍）',
+        note: `共 ${basicExercises.length} 題 · 可於下方點擊插入自選題`,
+      },
+    });
+    for (const item of basicExercises) {
+      blocks.push(
+        textbookExerciseToTipTapExercise(item.mod.id, item.ex, [item.mod.meta.section_title]),
+      );
+    }
+  }
+
+  return blocks as unknown as ChapterDoc['content'];
+}
+
+export function buildExamFromModulesContent(
+  modules: TextbookModule[],
+  examTitle = '段考／隨堂評量卷',
+): ChapterDoc['content'] {
+  const firstMod = modules[0];
+  const subjectLabel = firstMod?.meta.subject_name || firstMod?.meta.subject || '各科';
+  const blocks: Array<Record<string, unknown>> = [
+    {
+      type: 'examHeader',
+      attrs: {
+        schoolName: '精選評量試卷',
+        examTitle,
+        subjectLabel,
+        showStudentFields: true,
+        showScoreBox: true,
+        bindingLine: false,
+      },
+    },
+    {
+      type: 'subtitleBar',
+      attrs: {
+        tag: '壹',
+        title: '基礎與核心試題',
+        note: modules.map((m) => m.meta.section_code || m.meta.section_title).join('、'),
+      },
+    },
+  ];
+
+  for (const mod of modules) {
+    const basics = mod.exercises.filter((e) => e.level === 'basic');
+    const picked = basics.length > 0 ? basics : mod.exercises.slice(0, 3);
+    for (const ex of picked) {
+      blocks.push(
+        textbookExerciseToTipTapExercise(mod.id, ex, [mod.meta.section_title]),
+      );
+    }
+  }
+
+  return blocks as unknown as ChapterDoc['content'];
+}
+
+export type QuestionDifficultyLevel = 'basic' | 'intermediate' | 'advanced';
+
+export interface ScopedPickerQuestion {
+  id: string;
+  source: 'module-exercise' | 'module-example' | 'oleqs' | 'local';
+  sourceLabel: string;
+  sectionId: string;
+  sectionLabel: string;
+  difficulty: QuestionDifficultyLevel;
+  knowledgePoints: string[];
+  questionTypeLabel: string;
+  stemMarkdown: string;
+  options?: string[];
+  answerLabel?: string;
+  exerciseNode: Record<string, unknown>;
+  exampleNode: Record<string, unknown>;
+}
+
+const GENERIC_TAGS = new Set(['108課綱', '會考核心', '學測核心', '國中', '高中', '核心', '基礎']);
+
+const EXERCISE_TYPE_LABELS: Record<string, string> = {
+  single_choice: '單選題',
+  multi_choice: '多選題',
+  fill_in: '填充題',
+  calculation: '計算題',
+  short_answer: '問答／非選題',
+};
+
+function stripConceptPrefix(title: string): string {
+  return title.replace(/^觀念\s*[\d一二三四五六七八九十百]+[：:]\s*/, '').trim();
+}
+
+function inferKnowledgePoints(
+  text: string,
+  concepts: TextbookConcept[],
+  specificTags: string[],
+  fallbackTitle: string,
+  fallbackIndex: number,
+): string[] {
+  const matched = new Set<string>();
+  const lower = text.toLowerCase();
+
+  for (const c of concepts) {
+    const cleanTitle = stripConceptPrefix(c.title);
+    const keywords = cleanTitle
+      .split(/[\s、與及／/()（）:：]+/)
+      .filter((w) => w.length >= 2);
+    if (keywords.some((kw) => lower.includes(kw.toLowerCase()))) {
+      matched.add(cleanTitle);
+    }
+  }
+
+  for (const tag of specificTags) {
+    if (lower.includes(tag.toLowerCase())) {
+      matched.add(tag);
+    }
+  }
+
+  if (matched.size === 0) {
+    const conceptFallback =
+      concepts[fallbackIndex % Math.max(1, concepts.length)]?.title ?? fallbackTitle;
+    if (conceptFallback) matched.add(stripConceptPrefix(conceptFallback));
+    if (specificTags[0]) matched.add(specificTags[0]);
+  }
+
+  return Array.from(matched);
+}
+
+export function extractScopedPickerQuestions(
+  modules: TextbookModule[],
+  baseUrl = './textbook-modules',
+): ScopedPickerQuestion[] {
+  const out: ScopedPickerQuestion[] = [];
+
+  for (const mod of modules) {
+    const sectionLabel = `${mod.meta.section_code ? `${mod.meta.section_code} ` : ''}${mod.meta.section_title}`;
+    const specificTags = (mod.meta.tags ?? []).filter((t) => !GENERIC_TAGS.has(t));
+    const hasExplicitAdvanced = mod.exercises.some((e) => e.level === 'advanced');
+    let promotedAdvIdx = -1;
+    if (!hasExplicitAdvanced && mod.exercises.length > 0) {
+      for (let i = mod.exercises.length - 1; i >= 0; i--) {
+        const ex = mod.exercises[i];
+        if (ex.type === 'calculation' || ex.type === 'short_answer' || ex.level !== 'basic') {
+          promotedAdvIdx = i;
+          break;
+        }
+      }
+      if (promotedAdvIdx === -1 && mod.exercises.length >= 3) {
+        promotedAdvIdx = mod.exercises.length - 1;
+      }
+    }
+
+    mod.exercises.forEach((ex, idx) => {
+      const kps = inferKnowledgePoints(
+        `${ex.question_md} ${ex.explanation_md}`,
+        mod.concepts,
+        specificTags,
+        mod.meta.section_title,
+        idx,
+      );
+
+      let level: QuestionDifficultyLevel =
+        ex.level === 'basic' || ex.level === 'intermediate' || ex.level === 'advanced'
+          ? ex.level
+          : 'basic';
+      if (idx === promotedAdvIdx) {
+        level = 'advanced';
+      }
+
+      out.push({
+        id: `${mod.id}:${ex.exercise_id}`,
+        source: 'module-exercise',
+        sourceLabel: '模組題庫',
+        sectionId: mod.id,
+        sectionLabel,
+        difficulty: level,
+        knowledgePoints: kps,
+        questionTypeLabel: EXERCISE_TYPE_LABELS[ex.type] ?? '練習題',
+        stemMarkdown: ex.question_md,
+        options: ex.options,
+        answerLabel: ex.answer,
+        exerciseNode: textbookExerciseToTipTapExercise(mod.id, ex, kps),
+        exampleNode: textbookExerciseToTipTapExample(mod.id, ex, `${sectionLabel}｜經典演練`),
+      });
+    });
+
+    mod.concepts.forEach((concept, cIdx) => {
+      const kpName = stripConceptPrefix(concept.title) || mod.meta.section_title;
+      const kps = Array.from(new Set([kpName, ...specificTags.slice(0, 1)].filter(Boolean)));
+      for (const wex of concept.worked_examples ?? []) {
+        const exampleContent: Array<Record<string, unknown>> = [
+          ...markdownToParagraphNodes(wex.problem_md),
+        ];
+        if (wex.visual) {
+          exampleContent.push(...visualToNodes(wex.visual, baseUrl));
+        }
+        exampleContent.push({
+          type: 'solution',
+          attrs: {
+            teacherOnly: true,
+            shortAnswer: wex.hint_md ? wex.hint_md.slice(0, 40) : '',
+          },
+          content: markdownToParagraphNodes(wex.solution_md),
+        });
+
+        out.push({
+          id: `${mod.id}:wex:${wex.example_id}`,
+          source: 'module-example',
+          sourceLabel: '課本例題',
+          sectionId: mod.id,
+          sectionLabel,
+          difficulty: cIdx === 0 ? 'basic' : 'intermediate',
+          knowledgePoints: kps,
+          questionTypeLabel: '講解例題',
+          stemMarkdown: wex.problem_md,
+          answerLabel: wex.hint_md ? `提示：${wex.hint_md.slice(0, 30)}` : undefined,
+          exerciseNode: {
+            type: 'exercise',
+            attrs: {
+              id: `${mod.id}-wex-${wex.example_id}`,
+              points: 5,
+              tags: kps,
+            },
+            content: [
+              ...markdownToParagraphNodes(wex.problem_md),
+              ...(wex.visual ? visualToNodes(wex.visual, baseUrl) : []),
+              {
+                type: 'answerSpace',
+                attrs: { mode: 'lines', amount: 3 },
+              },
+              {
+                type: 'solution',
+                attrs: {
+                  teacherOnly: true,
+                  shortAnswer: wex.hint_md ? wex.hint_md.slice(0, 40) : '',
+                },
+                content: markdownToParagraphNodes(wex.solution_md),
+              },
+            ],
+          },
+          exampleNode: {
+            type: 'example',
+            attrs: {
+              id: `${mod.id}-example-${wex.example_id}`,
+              title: wex.title,
+            },
+            content: exampleContent,
+          },
+        });
+      }
+    });
+  }
+
+  return out;
 }

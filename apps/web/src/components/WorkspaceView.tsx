@@ -6,7 +6,12 @@ import type {
   ProjectMeta,
   StorageAdapter,
 } from '@lectern/model';
-import { HandoutEditor, type EditionMode, type Editor } from '@lectern/editor';
+import {
+  HandoutEditor,
+  type EditionMode,
+  type Editor,
+  type QuestionPickerOpenRequest,
+} from '@lectern/editor';
 import { BoardWorkspace } from '@lectern/board';
 import { SolidStudio } from '@lectern/solid';
 import { renderProjectToPrintHtml, type PrintEdition } from '@lectern/print';
@@ -25,7 +30,7 @@ import {
   type SchoolStage,
   type TextbookIndex,
 } from '@lectern/packs';
-import { Badge, Button, Card } from '@lectern/ui';
+import { Badge, Button, Card, RollingTriangleLoader } from '@lectern/ui';
 import {
   ArrowDown,
   ArrowLeft,
@@ -44,6 +49,7 @@ import {
 } from 'lucide-react';
 import { SUBJECT_LABELS } from '../labels.js';
 import { QuestionBankPanel } from './QuestionBankPanel.js';
+import { ScopedQuestionPickerDrawer } from './ScopedQuestionPickerDrawer.js';
 
 interface WorkspaceViewProps {
   project: ProjectMeta;
@@ -69,6 +75,12 @@ export function WorkspaceView({
   const [board, setBoard] = useState<Board | null>(null);
   const [edition, setEdition] = useState<EditionMode>('teacher');
   const [saveStatus, setSaveStatus] = useState<'saved' | 'saving'>('saved');
+
+  // Right-side scoped question picker state
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [pickerReq, setPickerReq] = useState<QuestionPickerOpenRequest>({
+    defaultAs: 'exercise',
+  });
 
   // Print preview modal state
   const [printOpen, setPrintOpen] = useState(false);
@@ -492,9 +504,18 @@ export function WorkspaceView({
       setLoadingModule(true);
       try {
         const mod = await fetchTextbookModule(modItem.modulePath);
-        const nextContent = modularTextbookToChapterContent(mod);
+        const nextContent = modularTextbookToChapterContent(mod, undefined, {
+          basicExercisesOnly: true,
+        });
         if (mode === 'insert' && editorRef.current) {
           editorRef.current.chain().focus().insertContent(nextContent).run();
+          if (!project.selectedSectionIds?.includes(conceptId)) {
+            const updatedMeta = await storage.saveProjectMeta({
+              ...project,
+              selectedSectionIds: [...(project.selectedSectionIds ?? []), conceptId],
+            });
+            setProject(updatedMeta);
+          }
           return;
         }
         const nextChapter: ChapterDoc = {
@@ -503,6 +524,13 @@ export function WorkspaceView({
           content: nextContent,
         };
         await storage.saveChapter(project.id, nextChapter);
+        const updatedMeta = await storage.saveProjectMeta({
+          ...project,
+          selectedSectionIds: [conceptId],
+          grade: mod.meta.grade,
+          stage: mod.meta.stage,
+        });
+        setProject(updatedMeta);
         setChapter(nextChapter);
         if (editorRef.current) {
           editorRef.current.commands.setContent({ type: 'doc', content: nextContent }, false);
@@ -744,7 +772,7 @@ export function WorkspaceView({
               key={snip.id}
               type="button"
               onClick={() => editorRef.current?.chain().focus().insertContent(snip.node).run()}
-              className="w-full rounded-md border border-slate-300 bg-white p-2.5 text-left hover:border-indigo-500 hover:bg-indigo-50 cursor-pointer"
+              className="w-full border border-slate-300 bg-white p-2.5 text-left hover:border-indigo-600 hover:bg-indigo-50 cursor-pointer"
             >
               <div className="text-sm font-semibold text-slate-800">{snip.label}</div>
               <div className="text-xs text-slate-500">{snip.desc}</div>
@@ -755,95 +783,157 @@ export function WorkspaceView({
     </>
   );
 
+  const existingNodeIds = useMemo(() => {
+    const ids = new Set<string>();
+    for (const block of chapter?.content ?? []) {
+      const id = (block as { attrs?: { id?: string } }).attrs?.id;
+      if (id) ids.add(id);
+    }
+    return ids;
+  }, [chapter]);
+
+  const handleInsertScopedNodes = useCallback(
+    (nodes: Array<Record<string, unknown>>) => {
+      if (nodes.length === 0) return;
+      const ed = editorRef.current;
+      if (ed) {
+        let insertPos = ed.state.doc.content.size;
+        if (pickerReq.afterBlockId) {
+          ed.state.doc.forEach((child, offset) => {
+            if (child.attrs?.id === pickerReq.afterBlockId) {
+              insertPos = offset + child.nodeSize;
+            }
+          });
+        } else if (typeof pickerReq.afterPos === 'number') {
+          insertPos = Math.max(0, Math.min(pickerReq.afterPos, ed.state.doc.content.size));
+        }
+
+        ed.chain().focus().insertContentAt(insertPos, nodes).run();
+        const lastNode = nodes[nodes.length - 1];
+        const lastId = (lastNode?.attrs as { id?: string } | undefined)?.id;
+        setPickerReq((prev) => ({
+          defaultAs: prev.defaultAs ?? 'exercise',
+          afterBlockId: lastId || prev.afterBlockId,
+          afterPos: undefined,
+        }));
+        return;
+      }
+
+      if (chapter) {
+        const nextChapter: ChapterDoc = {
+          ...chapter,
+          content: [...chapter.content, ...(nodes as ChapterDoc['content'])],
+        };
+        setChapter(nextChapter);
+        void storage.saveChapter(project.id, nextChapter);
+      }
+    },
+    [pickerReq, chapter, project.id, storage],
+  );
+
+  const handleUpdateSelectedSections = useCallback(
+    async (sectionIds: string[]) => {
+      const updated = await storage.saveProjectMeta({
+        ...project,
+        selectedSectionIds: sectionIds,
+      });
+      setProject(updated);
+    },
+    [project, storage],
+  );
+
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-slate-100">
       {/* Full-width Flat App Title Bar (Fixed at top) */}
-      <header className="shrink-0 flex flex-wrap items-center justify-between gap-3 bg-slate-900 px-4 py-2 text-white">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-slate-800 px-3 text-sm font-medium text-slate-100 hover:bg-slate-700 cursor-pointer"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            專案列表
-          </button>
-          <div className="flex items-center gap-2">
-            <h1 className="text-base font-bold text-white">{project.name}</h1>
-            <Badge tone="indigo">{SUBJECT_LABELS[project.subject]}</Badge>
-            <span className="text-xs text-slate-400">
-              {saveStatus === 'saving' ? '儲存中…' : '已儲存'}
-            </span>
+      <header className="shrink-0 bg-slate-900 text-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onBack}
+              className="inline-flex h-9 items-center gap-1.5 border border-slate-700 bg-slate-800 px-3 text-sm font-medium text-slate-100 hover:bg-slate-700 cursor-pointer"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              返回講義列表
+            </button>
+            <div className="flex items-center gap-2">
+              <h1 className="text-base font-bold text-white">{project.name}</h1>
+              <Badge tone="indigo">{SUBJECT_LABELS[project.subject]}</Badge>
+              <span className="text-xs text-slate-400">
+                {saveStatus === 'saving' ? '儲存中…' : '已儲存'}
+              </span>
+            </div>
+          </div>
+
+          {/* 4 Main Mode Tabs */}
+          <div className="flex flex-wrap items-center gap-1 border border-slate-700 bg-slate-800 p-1">
+            <button
+              type="button"
+              onClick={() => setActiveTab('editor')}
+              className={`flex h-9 items-center gap-1.5 px-4 text-sm font-semibold transition-colors cursor-pointer ${
+                activeTab === 'editor' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <BookOpen className="h-4 w-4" /> 講義編排
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('board')}
+              className={`flex h-9 items-center gap-1.5 px-4 text-sm font-semibold transition-colors cursor-pointer ${
+                activeTab === 'board' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <Presentation className="h-4 w-4" /> 白板簡報
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('solid')}
+              className={`flex h-9 items-center gap-1.5 px-4 text-sm font-semibold transition-colors cursor-pointer ${
+                activeTab === 'solid' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <Box className="h-4 w-4" /> 3D 立體
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('bank')}
+              className={`flex h-9 items-center gap-1.5 px-4 text-sm font-semibold transition-colors cursor-pointer ${
+                activeTab === 'bank' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <Bookmark className="h-4 w-4" /> 題庫抽題 (OLE-QS)
+            </button>
+          </div>
+
+          {/* Right Actions */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleGenerateSlides}
+              className="inline-flex h-9 items-center gap-1.5 border border-slate-700 bg-slate-800 px-3 text-sm font-medium text-slate-100 hover:bg-slate-700 cursor-pointer"
+            >
+              <Sparkles className="h-4 w-4 text-amber-400" />
+              一鍵轉簡報
+            </button>
+            <button
+              type="button"
+              onClick={() => openPrintPreview('student')}
+              className="inline-flex h-9 items-center gap-1.5 border border-slate-700 bg-slate-800 px-3 text-sm font-medium text-slate-100 hover:bg-slate-700 cursor-pointer"
+            >
+              <Printer className="h-4 w-4" />
+              列印／PDF
+            </button>
+            <button
+              type="button"
+              onClick={() => onExportZip(project)}
+              className="inline-flex h-9 items-center gap-1.5 border border-slate-700 bg-slate-800 px-3 text-sm font-medium text-slate-100 hover:bg-slate-700 cursor-pointer"
+            >
+              <Download className="h-4 w-4" />
+              匯出 .lectern
+            </button>
           </div>
         </div>
-
-        {/* 4 Main Mode Tabs */}
-        <div className="flex flex-wrap items-center gap-1 rounded-md bg-slate-800 p-1">
-          <button
-            type="button"
-            onClick={() => setActiveTab('editor')}
-            className={`flex h-9 items-center gap-1.5 rounded px-4 text-sm font-semibold cursor-pointer ${
-              activeTab === 'editor' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <BookOpen className="h-4 w-4" /> 教材編輯
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('board')}
-            className={`flex h-9 items-center gap-1.5 rounded px-4 text-sm font-semibold cursor-pointer ${
-              activeTab === 'board' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <Presentation className="h-4 w-4" /> 白板簡報
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('solid')}
-            className={`flex h-9 items-center gap-1.5 rounded px-4 text-sm font-semibold cursor-pointer ${
-              activeTab === 'solid' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <Box className="h-4 w-4" /> 3D 立體
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('bank')}
-            className={`flex h-9 items-center gap-1.5 rounded px-4 text-sm font-semibold cursor-pointer ${
-              activeTab === 'bank' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <Bookmark className="h-4 w-4" /> 題庫抽題 (OLE-QS)
-          </button>
-        </div>
-
-        {/* Right Actions */}
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleGenerateSlides}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-slate-800 px-3 text-sm font-medium text-slate-100 hover:bg-slate-700 cursor-pointer"
-          >
-            <Sparkles className="h-4 w-4 text-amber-400" />
-            一鍵轉簡報
-          </button>
-          <button
-            type="button"
-            onClick={() => openPrintPreview('student')}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-slate-800 px-3 text-sm font-medium text-slate-100 hover:bg-slate-700 cursor-pointer"
-          >
-            <Printer className="h-4 w-4" />
-            列印／PDF
-          </button>
-          <button
-            type="button"
-            onClick={() => onExportZip(project)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-slate-800 px-3 text-sm font-medium text-slate-100 hover:bg-slate-700 cursor-pointer"
-          >
-            <Download className="h-4 w-4" />
-            匯出 .lectern
-          </button>
-        </div>
+        <div className="h-0.5 w-full lectern-gradient-bar" />
       </header>
 
       {/* Main Content */}
@@ -867,14 +957,33 @@ export function WorkspaceView({
               onEditorReady={(ed) => {
                 editorRef.current = ed;
               }}
+              onOpenQuestionPicker={(req) => {
+                if (req) setPickerReq(req);
+                setPickerOpen(true);
+              }}
+              questionPickerOpen={pickerOpen}
               leftSidebar={editorLeftSidebar}
+              rightDrawer={
+                pickerOpen ? (
+                  <ScopedQuestionPickerDrawer
+                    project={project}
+                    defaultAs={pickerReq.defaultAs ?? 'exercise'}
+                    existingNodeIds={existingNodeIds}
+                    onInsertNodes={handleInsertScopedNodes}
+                    onUpdateSelectedSections={handleUpdateSelectedSections}
+                    onClose={() => setPickerOpen(false)}
+                  />
+                ) : undefined
+              }
             />
           ) : (
-            <div className="p-8 text-center text-sm text-slate-500">載入章節中…</div>
+            <div className="flex flex-1 items-center justify-center bg-white">
+              <RollingTriangleLoader label="載入講義章節中…" />
+            </div>
           ))}
 
         {activeTab === 'board' && (
-          <div className="flex-1 overflow-y-auto p-4">
+          <div className="flex-1 overflow-y-auto p-4 lectern-enter">
             {board ? (
               <BoardWorkspace
                 board={board}
@@ -893,13 +1002,15 @@ export function WorkspaceView({
                 }}
               />
             ) : (
-              <Card className="p-8 text-center text-sm text-slate-400">載入白板中…</Card>
+              <Card className="p-8 text-center">
+                <RollingTriangleLoader compact label="載入教學白板中…" />
+              </Card>
             )}
           </div>
         )}
 
         {activeTab === 'solid' && (
-          <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6 lectern-enter">
             <div className="mx-auto w-full max-w-6xl">
               <SolidStudio onInsertSvgToHandout={handleInsertSolidSvg} />
             </div>
@@ -907,33 +1018,41 @@ export function WorkspaceView({
         )}
 
         {activeTab === 'bank' && (
-          <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6 lectern-enter">
             <div className="mx-auto w-full max-w-7xl">
-            <QuestionBankPanel
-              onInsertNodesToEditor={async (nodes) => {
-                if (!chapter) return;
-                const nextChapter: ChapterDoc = {
-                  ...chapter,
-                  content: [
-                    ...chapter.content,
-                    ...(nodes as ChapterDoc['content']),
-                  ],
-                };
-                await storage.saveChapter(project.id, nextChapter);
-                setChapter(nextChapter);
-                setActiveTab('editor');
-              }}
-            />
+              <QuestionBankPanel
+                onInsertNodesToEditor={async (nodes) => {
+                  if (!chapter) return;
+                  const nextChapter: ChapterDoc = {
+                    ...chapter,
+                    content: [
+                      ...chapter.content,
+                      ...(nodes as ChapterDoc['content']),
+                    ],
+                  };
+                  await storage.saveChapter(project.id, nextChapter);
+                  setChapter(nextChapter);
+                  setActiveTab('editor');
+                }}
+              />
             </div>
           </div>
         )}
       </main>
 
+      {loadingModule && (
+        <RollingTriangleLoader
+          fullScreen
+          label="正在載入並鋪排章節模組…"
+          sublabel="自動排版觀念框、視覺圖表與例題詳解"
+        />
+      )}
+
       {/* Print Preview Modal */}
       {printOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="flex h-[88vh] w-full max-w-5xl flex-col rounded-2xl bg-white shadow-2xl">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 lectern-enter">
+          <div className="flex h-[88vh] w-full max-w-5xl flex-col border-2 border-slate-900 bg-white shadow-[10px_10px_0px_#0f172a]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 px-4 py-3">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-bold text-slate-900">列印與 PDF 預覽</span>
                 {(['student', 'teacher', 'answer-sheet'] as PrintEdition[]).map((ed) => (
@@ -941,10 +1060,10 @@ export function WorkspaceView({
                     key={ed}
                     type="button"
                     onClick={() => openPrintPreview(ed)}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer ${
+                    className={`border px-2.5 py-1 text-xs font-medium cursor-pointer ${
                       printEdition === ed
-                        ? 'bg-indigo-600 text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        ? 'border-indigo-700 bg-indigo-700 text-white'
+                        : 'border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-200'
                     }`}
                   >
                     {ed === 'student' ? '學生版' : ed === 'teacher' ? '教師版' : '獨立簡答表'}
@@ -972,7 +1091,7 @@ export function WorkspaceView({
                 <button
                   type="button"
                   onClick={() => setPrintOpen(false)}
-                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 cursor-pointer"
+                  className="border border-slate-300 p-1.5 text-slate-500 hover:border-slate-900 hover:text-slate-900 cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -981,7 +1100,7 @@ export function WorkspaceView({
             <iframe
               title="Print Preview"
               srcDoc={printHtml}
-              className="flex-1 w-full rounded-b-2xl bg-white"
+              className="flex-1 w-full bg-white"
             />
           </div>
         </div>

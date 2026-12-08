@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const TextMarkSchema = z.object({
-  type: z.enum(['bold', 'italic', 'underline', 'strike', 'code', 'highlight', 'zhuyin']),
+  type: z.string(),
   attrs: z.record(z.unknown()).optional(),
 });
 
@@ -37,15 +37,22 @@ export const ZhuyinNodeSchema = z.object({
   }),
 });
 
+export const HardBreakNodeSchema = z.object({
+  type: z.literal('hardBreak'),
+  attrs: z.record(z.unknown()).optional(),
+});
+
 export const InlineNodeSchema = z.union([
   TextNodeSchema,
   MathInlineNodeSchema,
   ClozeNodeSchema,
   ZhuyinNodeSchema,
+  HardBreakNodeSchema,
 ]);
 
 export const ParagraphNodeSchema = z.object({
   type: z.literal('paragraph'),
+  attrs: z.record(z.unknown()).optional(),
   content: z.array(InlineNodeSchema).optional(),
 });
 
@@ -56,6 +63,7 @@ export const SectionHeadingNodeSchema = z.object({
       level: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(2),
       numbered: z.boolean().default(true),
     })
+    .passthrough()
     .default({}),
   content: z.array(InlineNodeSchema).optional(),
 });
@@ -134,6 +142,34 @@ export const TableNodeSchema = z.object({
   content: z.array(z.record(z.unknown())).default([]),
 });
 
+export const BulletListNodeSchema = z.object({
+  type: z.literal('bulletList'),
+  attrs: z.record(z.unknown()).optional(),
+  content: z.array(z.record(z.unknown())).default([]),
+});
+
+export const OrderedListNodeSchema = z.object({
+  type: z.literal('orderedList'),
+  attrs: z.record(z.unknown()).optional(),
+  content: z.array(z.record(z.unknown())).default([]),
+});
+
+export const BlockquoteNodeSchema = z.object({
+  type: z.literal('blockquote'),
+  attrs: z.record(z.unknown()).optional(),
+  content: z.array(z.record(z.unknown())).default([]),
+});
+
+export const HorizontalRuleNodeSchema = z.object({
+  type: z.literal('horizontalRule'),
+  attrs: z.record(z.unknown()).optional(),
+});
+
+export const ImageBlockNodeSchema = z.object({
+  type: z.literal('image'),
+  attrs: z.record(z.unknown()).optional(),
+});
+
 export const ChoicesNodeSchema = z.object({
   type: z.literal('choices'),
   attrs: z.object({
@@ -150,13 +186,25 @@ export const ChoicesNodeSchema = z.object({
   }),
 });
 
+export const CalloutInnerBlockSchema = z.discriminatedUnion('type', [
+  ParagraphNodeSchema,
+  BulletListNodeSchema,
+  OrderedListNodeSchema,
+  BlockquoteNodeSchema,
+  HorizontalRuleNodeSchema,
+  MathBlockNodeSchema,
+  TableNodeSchema,
+  FigureNodeSchema,
+  ImageBlockNodeSchema,
+]);
+
 export const CalloutNodeSchema = z.object({
   type: z.literal('callout'),
   attrs: z.object({
     variant: z.enum(['concept', 'keypoint', 'formula', 'warning', 'classical-note']).default('concept'),
     title: z.string().optional(),
   }),
-  content: z.array(ParagraphNodeSchema).default([]),
+  content: z.array(CalloutInnerBlockSchema).default([]),
 });
 
 export const PageBreakNodeSchema = z.object({
@@ -170,20 +218,40 @@ export interface BlockNode {
   content?: unknown[];
 }
 
+export const SolutionInnerBlockSchema = z.discriminatedUnion('type', [
+  ParagraphNodeSchema,
+  BulletListNodeSchema,
+  OrderedListNodeSchema,
+  BlockquoteNodeSchema,
+  HorizontalRuleNodeSchema,
+  MathBlockNodeSchema,
+  TableNodeSchema,
+  FigureNodeSchema,
+  ImageBlockNodeSchema,
+  CalloutNodeSchema,
+]);
+
 export const SolutionNodeSchema = z.object({
   type: z.literal('solution'),
   attrs: z.object({
     teacherOnly: z.literal(true).default(true),
     shortAnswer: z.string().optional(),
   }),
-  content: z.array(z.union([ParagraphNodeSchema, MathBlockNodeSchema, FigureNodeSchema])).default([]),
+  content: z.array(SolutionInnerBlockSchema).default([]),
 });
 
 export const QuestionInnerBlockSchema = z.union([
   ParagraphNodeSchema,
+  BulletListNodeSchema,
+  OrderedListNodeSchema,
+  BlockquoteNodeSchema,
+  HorizontalRuleNodeSchema,
   MathBlockNodeSchema,
+  TableNodeSchema,
   ChoicesNodeSchema,
   FigureNodeSchema,
+  ImageBlockNodeSchema,
+  CalloutNodeSchema,
   AnswerSpaceNodeSchema,
   SolutionNodeSchema,
 ]);
@@ -226,12 +294,17 @@ export const TopLevelBlockSchema = z.union([
   SubtitleBarNodeSchema,
   SectionHeadingNodeSchema,
   ParagraphNodeSchema,
+  BulletListNodeSchema,
+  OrderedListNodeSchema,
+  BlockquoteNodeSchema,
+  HorizontalRuleNodeSchema,
   MathBlockNodeSchema,
   ExampleNodeSchema,
   ExerciseNodeSchema,
   QuestionGroupNodeSchema,
   CalloutNodeSchema,
   FigureNodeSchema,
+  ImageBlockNodeSchema,
   TableNodeSchema,
   AnswerSpaceNodeSchema,
   PageBreakNodeSchema,

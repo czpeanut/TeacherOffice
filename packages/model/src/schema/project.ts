@@ -65,6 +65,9 @@ export const ProjectMetaSchema = z.object({
   enabledPacks: z.array(SubjectPackSchema).default([]),
   layout: LayoutPresetSchema.default('handout'),
   styleTheme: DocumentStyleThemeSchema.default('buxiban'),
+  selectedSectionIds: z.array(z.string()).default([]),
+  grade: z.number().int().min(7).max(12).optional(),
+  stage: z.enum(['junior_high', 'senior_high']).optional(),
   authorCredit: z.string().default(''),
   choiceStyle: ChoiceStyleSchema.default('alpha'),
   numbering: z

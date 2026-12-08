@@ -1,0 +1,798 @@
+import { useEffect, useMemo, useState } from 'react';
+import type { ProjectMeta } from '@lectern/model';
+import { renderMathToHtml } from '@lectern/math';
+import {
+  extractScopedPickerQuestions,
+  fetchOleqsBankDocument,
+  fetchTextbookIndex,
+  fetchTextbookModule,
+  listOleqsBankFiles,
+  oleqsQuestionToTipTapNode,
+  parseStemWithInlineMath,
+  QuestionBankStore,
+  type QuestionDifficultyLevel,
+  type ScopedPickerQuestion,
+  type TextbookIndex,
+  type TextbookModule,
+} from '@lectern/packs';
+import { Button, RollingTriangleLoader } from '@lectern/ui';
+import { BookPlus, Check, ChevronDown, ChevronUp, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
+import { SUBJECT_LABELS } from '../labels.js';
+
+export interface ScopedQuestionPickerDrawerProps {
+  project: ProjectMeta;
+  defaultAs: 'exercise' | 'example';
+  existingNodeIds: Set<string>;
+  onInsertNodes: (nodes: Array<Record<string, unknown>>) => void;
+  onUpdateSelectedSections?: (sectionIds: string[]) => void;
+  onClose: () => void;
+}
+
+const DIFFICULTY_META: Array<{ id: 'all' | QuestionDifficultyLevel; label: string }> = [
+  { id: 'all', label: '全部難度' },
+  { id: 'basic', label: '基礎' },
+  { id: 'intermediate', label: '進階' },
+  { id: 'advanced', label: '挑戰' },
+];
+
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function renderRichStemToHtml(raw: string): string {
+  const normalized = raw.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex: string) => {
+    return renderMathToHtml(tex.trim(), { displayMode: false });
+  });
+  const boldTokens = normalized.split(/(\*\*[^*]+\*\*)/g);
+  return boldTokens
+    .map((tok) => {
+      if (!tok) return '';
+      const isBold = tok.startsWith('**') && tok.endsWith('**') && tok.length > 4;
+      const body = isBold ? tok.slice(2, -2) : tok;
+      const inlineNodes = parseStemWithInlineMath(body);
+      const html = inlineNodes
+        .map((n) => {
+          if (n.type === 'mathInline') {
+            const latex = String((n.attrs as { latex?: string } | undefined)?.latex ?? '');
+            return renderMathToHtml(latex, { displayMode: false });
+          }
+          return escapeHtml(String(n.text ?? ''));
+        })
+        .join('');
+      return isBold ? `<strong class="font-bold text-slate-950">${html}</strong>` : html;
+    })
+    .join('');
+}
+
+function matchesProjectSubject(moduleSubject: string, projectSubject: ProjectMeta['subject']): boolean {
+  if (projectSubject === 'general') return true;
+  if (projectSubject === 'math' || projectSubject === 'chinese' || projectSubject === 'english') {
+    return moduleSubject === projectSubject;
+  }
+  if (projectSubject === 'science') {
+    return ['science', 'biology', 'physics', 'chemistry', 'earth_science'].includes(moduleSubject);
+  }
+  if (projectSubject === 'social') {
+    return ['social', 'history', 'geography', 'civics'].includes(moduleSubject);
+  }
+  return false;
+}
+
+function cloneNodeWithFreshId(node: Record<string, unknown>, suffixPrefix: string): Record<string, unknown> {
+  const cloned = JSON.parse(JSON.stringify(node)) as Record<string, unknown>;
+  const attrs = (cloned.attrs as Record<string, unknown> | undefined) ?? {};
+  const oldId = typeof attrs.id === 'string' && attrs.id ? attrs.id : suffixPrefix;
+  cloned.attrs = {
+    ...attrs,
+    id: `${oldId}-${Math.random().toString(36).slice(2, 6)}`,
+  };
+  return cloned;
+}
+
+export function ScopedQuestionPickerDrawer({
+  project,
+  defaultAs,
+  existingNodeIds,
+  onInsertNodes,
+  onUpdateSelectedSections,
+  onClose,
+}: ScopedQuestionPickerDrawerProps) {
+  const [insertMode, setInsertMode] = useState<'exercise' | 'example'>(defaultAs);
+  useEffect(() => {
+    setInsertMode(defaultAs);
+  }, [defaultAs]);
+
+  const [textbookIndex, setTextbookIndex] = useState<TextbookIndex | null>(null);
+  const [activeSectionIds, setActiveSectionIds] = useState<string[]>(project.selectedSectionIds ?? []);
+  const [scopeEditorOpen, setScopeEditorOpen] = useState(false);
+
+  const [loading, setLoading] = useState(true);
+  const [loadingOleqs, setLoadingOleqs] = useState(false);
+  const [moduleQuestions, setModuleQuestions] = useState<ScopedPickerQuestion[]>([]);
+  const [extraBankQuestions, setExtraBankQuestions] = useState<ScopedPickerQuestion[]>([]);
+
+  const [difficultyFilter, setDifficultyFilter] = useState<'all' | QuestionDifficultyLevel>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [kpMenuOpen, setKpMenuOpen] = useState(true);
+  const [uncheckedKps, setUncheckedKps] = useState<Set<string>>(() => new Set());
+
+  const [checkedIds, setCheckedIds] = useState<Set<string>>(new Set());
+  const [recentlyInsertedIds, setRecentlyInsertedIds] = useState<Set<string>>(new Set());
+
+  // Sync incoming project.selectedSectionIds if updated externally
+  useEffect(() => {
+    if (Array.isArray(project.selectedSectionIds) && project.selectedSectionIds.length > 0) {
+      setActiveSectionIds(project.selectedSectionIds);
+    }
+  }, [project.selectedSectionIds]);
+
+  // 1. Load curriculum index once and resolve default fallback sections if project had none
+  useEffect(() => {
+    let cancelled = false;
+    fetchTextbookIndex()
+      .then((idx) => {
+        if (cancelled) return;
+        setTextbookIndex(idx);
+        if ((project.selectedSectionIds?.length ?? 0) === 0) {
+          const targetGrade = project.grade ?? (project.stage === 'senior_high' ? 10 : 8);
+          const preferredGrades = [
+            ...idx.grades.filter((g) => g.grade === targetGrade),
+            ...idx.grades.filter((g) => g.grade !== targetGrade),
+          ];
+          const fallbackIds: string[] = [];
+          for (const g of preferredGrades) {
+            const matchedSub = g.subjects.find((s) => matchesProjectSubject(s.subject, project.subject));
+            if (matchedSub && matchedSub.units[0]?.sections.length) {
+              for (const sec of matchedSub.units[0].sections.slice(0, 2)) {
+                fallbackIds.push(sec.id);
+              }
+              break;
+            }
+          }
+          if (fallbackIds.length > 0) {
+            setActiveSectionIds((prev) => (prev.length > 0 ? prev : fallbackIds));
+          }
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [project.grade, project.stage, project.subject, project.selectedSectionIds]);
+
+  const sectionIndexMap = useMemo(() => {
+    const map = new Map<
+      string,
+      { id: string; code: string; title: string; unitTitle: string; subjectName: string; gradeLabel: string; modulePath: string }
+    >();
+    if (!textbookIndex) return map;
+    for (const g of textbookIndex.grades) {
+      const gradeLabel =
+        g.grade <= 9
+          ? `國${g.grade === 7 ? '七' : g.grade === 8 ? '八' : '九'}`
+          : `高${g.grade === 10 ? '一' : g.grade === 11 ? '二' : '三'}`;
+      for (const sub of g.subjects) {
+        for (const unit of sub.units) {
+          for (const sec of unit.sections) {
+            map.set(sec.id, {
+              id: sec.id,
+              code: sec.section_code,
+              title: sec.section_title,
+              unitTitle: unit.unit_title,
+              subjectName: sub.subject_name,
+              gradeLabel,
+              modulePath: sec.module_path,
+            });
+          }
+        }
+      }
+    }
+    return map;
+  }, [textbookIndex]);
+
+  // 2. Load checked modular sections whenever activeSectionIds changes
+  useEffect(() => {
+    if (!textbookIndex) return;
+    let cancelled = false;
+    setLoading(true);
+    setUncheckedKps(new Set());
+    setCheckedIds(new Set());
+
+    const paths = activeSectionIds
+      .map((id) => sectionIndexMap.get(id)?.modulePath)
+      .filter((p): p is string => Boolean(p));
+
+    if (paths.length === 0) {
+      setModuleQuestions([]);
+      setLoading(false);
+      return;
+    }
+
+    Promise.all([
+      Promise.all(paths.map((p) => fetchTextbookModule(p))),
+      new Promise<void>((r) => setTimeout(r, 260)),
+    ])
+      .then(([modules]: [TextbookModule[], void]) => {
+        if (cancelled) return;
+        setModuleQuestions(extractScopedPickerQuestions(modules));
+      })
+      .catch(() => {
+        if (!cancelled) setModuleQuestions([]);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [textbookIndex, activeSectionIds, sectionIndexMap]);
+
+  // 3. Load matching local QuestionBank items + best-effort matching OLE-QS exam questions
+  useEffect(() => {
+    let cancelled = false;
+    const bankStore = new QuestionBankStore();
+    const subjectName = SUBJECT_LABELS[project.subject] ?? '數學';
+
+    async function loadSupplement() {
+      const merged: ScopedPickerQuestion[] = [];
+      try {
+        const localItems = await bankStore.listItems();
+        const filteredLocal = localItems.filter(
+          (item) => project.subject === 'general' || item.subject === project.subject,
+        );
+        for (const item of filteredLocal.slice(0, 12)) {
+          const exNode = item.nodeJson;
+          merged.push({
+            id: `local:${item.id}`,
+            source: 'local',
+            sourceLabel: '個人題庫',
+            sectionId: 'local',
+            sectionLabel: '個人收藏',
+            difficulty: 'intermediate',
+            knowledgePoints:
+              item.tags.length > 0 ? item.tags : [`${subjectName}收藏題`],
+            questionTypeLabel: '個人收藏題',
+            stemMarkdown: item.title,
+            exerciseNode: {
+              ...exNode,
+              type: 'exercise',
+            },
+            exampleNode: {
+              type: 'example',
+              attrs: { id: `ex-${item.id}`, title: item.title.slice(0, 24) },
+              content: Array.isArray(exNode.content)
+                ? exNode.content
+                : [{ type: 'paragraph', content: [{ type: 'text', text: item.title }] }],
+            },
+          });
+        }
+      } catch {
+        // ignore IndexedDB error
+      }
+
+      if (!cancelled) setExtraBankQuestions([...merged]);
+
+      // Background OLE-QS match (graceful offline fallback)
+      setLoadingOleqs(true);
+      try {
+        const files = await listOleqsBankFiles('czpeanut/OLE-QS');
+        const targetGradeStr = String(project.grade ?? 8);
+        const subjectKeywords =
+          project.subject === 'math'
+            ? ['數學']
+            : project.subject === 'english'
+              ? ['英文', '英語']
+              : project.subject === 'chinese'
+                ? ['國文']
+                : project.subject === 'science'
+                  ? ['自然', '理化', '生物']
+                  : project.subject === 'social'
+                    ? ['社會', '地理', '歷史', '公民']
+                    : ['數學'];
+
+        const matchingFiles = files
+          .filter((f) => subjectKeywords.some((kw) => f.subject.includes(kw)))
+          .sort((a, b) => {
+            const aGradeMatch = a.grade === targetGradeStr ? 0 : 1;
+            const bGradeMatch = b.grade === targetGradeStr ? 0 : 1;
+            return aGradeMatch - bGradeMatch;
+          })
+          .slice(0, 1);
+
+        for (const f of matchingFiles) {
+          const doc = await fetchOleqsBankDocument('czpeanut/OLE-QS', f.path);
+          for (const q of doc.questions.slice(0, 15)) {
+            const exNode = oleqsQuestionToTipTapNode(q);
+            const kp =
+              q.tags?.chapter?.title ||
+              q.tags?.chapter?.chapter ||
+              `${f.subject}段考精選`;
+            const inferredDiff: QuestionDifficultyLevel =
+              (q.number ?? 1) <= 8 ? 'basic' : (q.number ?? 1) <= 18 ? 'intermediate' : 'advanced';
+            merged.push({
+              id: `oleqs:${q.id}`,
+              source: 'oleqs',
+              sourceLabel: `段考題庫 ${f.school}`,
+              sectionId: `oleqs-${f.grade}`,
+              sectionLabel: `${f.yearRoc || ''} ${f.school}`.trim(),
+              difficulty: inferredDiff,
+              knowledgePoints: [kp],
+              questionTypeLabel: q.options?.length ? '歷屆單選' : '歷屆非選',
+              stemMarkdown: q.stem,
+              options: q.options?.map((o) => `(${o.label}) ${o.content}`),
+              answerLabel: q.answer?.join(', '),
+              exerciseNode: exNode,
+              exampleNode: {
+                type: 'example',
+                attrs: { id: `ex-${q.id}`, title: `${f.school} 精選例題` },
+                content: Array.isArray(exNode.content) ? exNode.content : [],
+              },
+            });
+          }
+        }
+      } catch {
+        // Offline or network restricted — modular 218 textbook pool works natively
+      } finally {
+        if (!cancelled) {
+          setExtraBankQuestions(merged);
+          setLoadingOleqs(false);
+        }
+      }
+    }
+
+    loadSupplement();
+    return () => {
+      cancelled = true;
+    };
+  }, [project.subject, project.grade]);
+
+  const allQuestions = useMemo(
+    () => [...moduleQuestions, ...extraBankQuestions],
+    [moduleQuestions, extraBankQuestions],
+  );
+
+  // Knowledge point stats across scoped questions
+  const knowledgePointStats = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const q of allQuestions) {
+      for (const kp of q.knowledgePoints) {
+        counts.set(kp, (counts.get(kp) ?? 0) + 1);
+      }
+    }
+    return Array.from(counts.entries()).map(([name, count]) => ({ name, count }));
+  }, [allQuestions]);
+
+  const difficultyCounts = useMemo(() => {
+    const counts = { all: allQuestions.length, basic: 0, intermediate: 0, advanced: 0 };
+    for (const q of allQuestions) {
+      counts[q.difficulty] += 1;
+    }
+    return counts;
+  }, [allQuestions]);
+
+  const activeKpCount = useMemo(
+    () => knowledgePointStats.filter((k) => !uncheckedKps.has(k.name)).length,
+    [knowledgePointStats, uncheckedKps],
+  );
+
+  const filteredQuestions = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    return allQuestions.filter((q) => {
+      if (difficultyFilter !== 'all' && q.difficulty !== difficultyFilter) return false;
+      if (knowledgePointStats.length > 0) {
+        if (activeKpCount === 0) return false;
+        if (!q.knowledgePoints.some((kp) => !uncheckedKps.has(kp))) return false;
+      }
+      if (query) {
+        const hay = `${q.stemMarkdown} ${q.sectionLabel} ${q.knowledgePoints.join(' ')}`.toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+  }, [allQuestions, difficultyFilter, uncheckedKps, knowledgePointStats.length, activeKpCount, searchQuery]);
+
+  const toggleKnowledgePoint = (kp: string) => {
+    setUncheckedKps((prev) => {
+      const next = new Set(prev);
+      if (next.has(kp)) next.delete(kp);
+      else next.add(kp);
+      return next;
+    });
+  };
+
+  const selectAllKps = () => {
+    setUncheckedKps(new Set());
+  };
+
+  const clearAllKps = () => {
+    setUncheckedKps(new Set(knowledgePointStats.map((k) => k.name)));
+  };
+
+  const handleToggleSectionScope = (sectionId: string) => {
+    const next = activeSectionIds.includes(sectionId)
+      ? activeSectionIds.filter((id) => id !== sectionId)
+      : [...activeSectionIds, sectionId];
+    setActiveSectionIds(next);
+    onUpdateSelectedSections?.(next);
+  };
+
+  const insertSingle = (q: ScopedPickerQuestion, asKind: 'exercise' | 'example') => {
+    const rawNode = asKind === 'example' ? q.exampleNode : q.exerciseNode;
+    const fresh = cloneNodeWithFreshId(rawNode, asKind === 'example' ? 'ex' : 'q');
+    onInsertNodes([fresh]);
+    setRecentlyInsertedIds((prev) => new Set(prev).add(q.id));
+  };
+
+  const handleBatchInsert = () => {
+    const chosen = filteredQuestions.filter((q) => checkedIds.has(q.id));
+    if (chosen.length === 0) return;
+    const nodes = chosen.map((q) =>
+      cloneNodeWithFreshId(
+        insertMode === 'example' ? q.exampleNode : q.exerciseNode,
+        insertMode === 'example' ? 'ex' : 'q',
+      ),
+    );
+    onInsertNodes(nodes);
+    setRecentlyInsertedIds((prev) => {
+      const next = new Set(prev);
+      chosen.forEach((q) => next.add(q.id));
+      return next;
+    });
+    setCheckedIds(new Set());
+  };
+
+  const scopeSubjectsForGrade = useMemo(() => {
+    if (!textbookIndex) return [];
+    const targetGrade = project.grade ?? (project.stage === 'senior_high' ? 10 : 8);
+    const gradeObj =
+      textbookIndex.grades.find((g) => g.grade === targetGrade) ?? textbookIndex.grades[0];
+    if (!gradeObj) return [];
+    const matched = gradeObj.subjects.filter((s) => matchesProjectSubject(s.subject, project.subject));
+    return matched.length > 0 ? matched : gradeObj.subjects;
+  }, [textbookIndex, project.grade, project.stage, project.subject]);
+
+  return (
+    <aside className="flex h-full w-full sm:w-[390px] shrink-0 flex-col border-l-2 border-slate-900 bg-white overflow-hidden lectern-drawer-right print:hidden">
+      <div className="h-1 w-full lectern-gradient-bar shrink-0" />
+
+      {/* Header */}
+      <div className="shrink-0 border-b border-slate-300 bg-slate-50 px-3 py-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <BookPlus className="h-4 w-4 text-indigo-700" />
+            <h2 className="text-sm font-extrabold text-slate-950">插入自選題／範圍題庫</h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="border border-slate-300 bg-white p-1 text-slate-500 hover:border-slate-900 hover:text-slate-950 cursor-pointer"
+            title="收合右側題庫工具列"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center border border-slate-300 bg-white p-0.5 text-xs">
+            <button
+              type="button"
+              onClick={() => setInsertMode('exercise')}
+              className={`px-2 py-0.5 font-semibold cursor-pointer ${
+                insertMode === 'exercise' ? 'bg-slate-900 text-white' : 'text-slate-600'
+              }`}
+            >
+              插入為自選題
+            </button>
+            <button
+              type="button"
+              onClick={() => setInsertMode('example')}
+              className={`px-2 py-0.5 font-semibold cursor-pointer ${
+                insertMode === 'example' ? 'bg-indigo-700 text-white' : 'text-slate-600'
+              }`}
+            >
+              插入為例題
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setScopeEditorOpen((v) => !v)}
+            className="inline-flex items-center gap-1 border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-700 hover:border-slate-900 cursor-pointer"
+          >
+            <SlidersHorizontal className="h-3 w-3" />
+            章節範圍（{activeSectionIds.length} 節）
+            {scopeEditorOpen ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+          </button>
+        </div>
+
+        {/* Collapsible Scope Adjuster */}
+        {scopeEditorOpen && (
+          <div className="mt-2 max-h-36 overflow-y-auto border border-slate-300 bg-white p-2 space-y-1.5 text-xs">
+            <div className="font-bold text-slate-700">勾選要納入的章節範圍：</div>
+            {scopeSubjectsForGrade.map((sub) =>
+              sub.units.map((u) => (
+                <div key={u.unit_code} className="space-y-0.5">
+                  <div className="text-[11px] font-semibold text-slate-500">
+                    {sub.subject_name}・{u.unit_title}
+                  </div>
+                  <div className="grid grid-cols-1 gap-0.5 pl-1">
+                    {u.sections.map((sec) => {
+                      const checked = activeSectionIds.includes(sec.id);
+                      return (
+                        <label
+                          key={sec.id}
+                          className="flex items-center gap-1.5 px-1 py-0.5 hover:bg-slate-100 cursor-pointer"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => handleToggleSectionScope(sec.id)}
+                          />
+                          <span className="font-mono text-[11px] text-slate-500">{sec.section_code}</span>
+                          <span className="truncate text-slate-800">{sec.section_title}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              )),
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Filters: Difficulty + Knowledge Points (Default All Selected) + Search */}
+      <div className="shrink-0 border-b border-slate-300 bg-white p-2.5 space-y-2">
+        {/* Difficulty Filter Options */}
+        <div>
+          <div className="mb-1 flex items-center justify-between text-[11px] font-bold text-slate-600">
+            <span>難度篩選</span>
+            {loadingOleqs && <span className="text-indigo-600">同步歷屆段考題中…</span>}
+          </div>
+          <div className="grid grid-cols-4 border border-slate-300 bg-slate-50">
+            {DIFFICULTY_META.map((opt) => {
+              const count = difficultyCounts[opt.id];
+              const active = difficultyFilter === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setDifficultyFilter(opt.id)}
+                  className={`border-r last:border-r-0 border-slate-300 py-1 text-center text-xs font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-slate-900 text-white'
+                      : 'text-slate-700 hover:bg-slate-200/70'
+                  }`}
+                >
+                  {opt.label} ({count})
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Knowledge Point Menu (Default ALL Selected) */}
+        <div className="border border-slate-300 bg-slate-50">
+          <div className="flex items-center justify-between px-2.5 py-1 text-xs">
+            <button
+              type="button"
+              onClick={() => setKpMenuOpen((v) => !v)}
+              className="flex items-center gap-1 font-bold text-slate-800 cursor-pointer"
+            >
+              <span>
+                知識點選單（已選 {activeKpCount} / {knowledgePointStats.length}）
+              </span>
+              {kpMenuOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+            </button>
+            <div className="flex items-center gap-1.5 text-[11px]">
+              <button
+                type="button"
+                onClick={selectAllKps}
+                className="border border-slate-300 bg-white px-1.5 py-0.5 font-medium text-slate-700 hover:border-slate-900 cursor-pointer"
+              >
+                全選
+              </button>
+              <button
+                type="button"
+                onClick={clearAllKps}
+                className="border border-slate-300 bg-white px-1.5 py-0.5 font-medium text-slate-600 hover:border-slate-900 cursor-pointer"
+              >
+                取消全選
+              </button>
+            </div>
+          </div>
+
+          {kpMenuOpen && (
+            <div className="max-h-24 overflow-y-auto border-t border-slate-200 bg-white p-1.5 flex flex-wrap gap-1">
+              {knowledgePointStats.length === 0 ? (
+                <span className="text-xs text-slate-400">尚無知識點標籤</span>
+              ) : (
+                knowledgePointStats.map((kp) => {
+                  const isChecked = !uncheckedKps.has(kp.name);
+                  return (
+                    <label
+                      key={kp.name}
+                      className={`inline-flex items-center gap-1 border px-1.5 py-0.5 text-[11px] transition-colors cursor-pointer ${
+                        isChecked
+                          ? 'border-indigo-600 bg-indigo-50 font-medium text-indigo-900'
+                          : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() => toggleKnowledgePoint(kp.name)}
+                        className="accent-indigo-700"
+                      />
+                      <span>{kp.name}</span>
+                      <span className="text-[10px] text-slate-400">({kp.count})</span>
+                    </label>
+                  );
+                })
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Keyword search */}
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="搜尋題目關鍵字、知識點…"
+            className="h-8 w-full border border-slate-300 bg-white pl-8 pr-2.5 text-xs focus:border-slate-900 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      {/* Question List */}
+      <div className="flex-1 overflow-y-auto bg-slate-50 p-3 space-y-2.5">
+        {loading ? (
+          <RollingTriangleLoader compact label="載入範圍題庫與知識點…" />
+        ) : filteredQuestions.length === 0 ? (
+          <div className="border border-dashed border-slate-300 bg-white p-6 text-center text-xs text-slate-500 space-y-2">
+            <div>
+              {activeKpCount === 0 && knowledgePointStats.length > 0
+                ? '目前未勾選任何知識點。'
+                : '此篩選條件下沒有符合的題目。'}
+            </div>
+            {activeKpCount === 0 && knowledgePointStats.length > 0 && (
+              <button
+                type="button"
+                onClick={selectAllKps}
+                className="border border-slate-900 bg-slate-900 px-3 py-1 text-xs font-semibold text-white cursor-pointer"
+              >
+                重新全選知識點
+              </button>
+            )}
+          </div>
+        ) : (
+          filteredQuestions.map((q) => {
+            const isChecked = checkedIds.has(q.id);
+            const nodeId = String((q.exerciseNode.attrs as { id?: string } | undefined)?.id ?? '');
+            const alreadyInDoc =
+              recentlyInsertedIds.has(q.id) || (nodeId !== '' && existingNodeIds.has(nodeId));
+            const diffBadgeClass =
+              q.difficulty === 'basic'
+                ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
+                : q.difficulty === 'intermediate'
+                  ? 'border-amber-400 bg-amber-50 text-amber-800'
+                  : 'border-rose-400 bg-rose-50 text-rose-800';
+            const diffLabel =
+              q.difficulty === 'basic' ? '基礎' : q.difficulty === 'intermediate' ? '進階' : '挑戰';
+
+            return (
+              <div
+                key={q.id}
+                className={`border bg-white p-3 transition-colors ${
+                  isChecked ? 'border-indigo-700 bg-indigo-50/20' : 'border-slate-300 hover:border-slate-500'
+                }`}
+              >
+                <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1.5">
+                  <label className="flex items-center gap-1.5 text-xs cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={isChecked}
+                      onChange={() => {
+                        setCheckedIds((prev) => {
+                          const next = new Set(prev);
+                          if (next.has(q.id)) next.delete(q.id);
+                          else next.add(q.id);
+                          return next;
+                        });
+                      }}
+                    />
+                    <span className={`border px-1.5 py-0.5 text-[10px] font-bold ${diffBadgeClass}`}>
+                      {diffLabel}
+                    </span>
+                    <span className="border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700">
+                      {q.questionTypeLabel}
+                    </span>
+                    <span className="text-[11px] font-medium text-slate-500">{q.sectionLabel}</span>
+                  </label>
+                  {alreadyInDoc && (
+                    <span className="inline-flex items-center gap-0.5 bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">
+                      <Check className="h-3 w-3" /> 已在講義
+                    </span>
+                  )}
+                </div>
+
+                <div className="mb-1.5 flex flex-wrap gap-1">
+                  {q.knowledgePoints.map((kp) => (
+                    <span
+                      key={kp}
+                      className="bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-700"
+                    >
+                      #{kp}
+                    </span>
+                  ))}
+                  <span className="text-[10px] text-slate-400">· {q.sourceLabel}</span>
+                </div>
+
+                <div
+                  className="text-xs leading-relaxed text-slate-900 [&_.katex]:text-[1em]"
+                  dangerouslySetInnerHTML={{ __html: renderRichStemToHtml(q.stemMarkdown) }}
+                />
+
+                {Array.isArray(q.options) && q.options.length > 0 && (
+                  <div className="mt-1.5 grid grid-cols-2 gap-1 border-t border-slate-100 pt-1 text-[11px] text-slate-600">
+                    {q.options.slice(0, 4).map((opt, idx) => (
+                      <div
+                        key={idx}
+                        className="truncate"
+                        dangerouslySetInnerHTML={{ __html: renderRichStemToHtml(opt) }}
+                      />
+                    ))}
+                  </div>
+                )}
+
+                <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-slate-200 pt-2">
+                  <span className="truncate text-[11px] font-medium text-slate-500">
+                    {q.answerLabel ? `參考答案：${q.answerLabel}` : '附教師詳解'}
+                  </span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => insertSingle(q, 'example')}
+                      className="inline-flex items-center gap-1 border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:border-slate-900 cursor-pointer"
+                    >
+                      <Plus className="h-3 w-3" /> 設為例題
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => insertSingle(q, 'exercise')}
+                      className="inline-flex items-center gap-1 border border-indigo-700 bg-indigo-700 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-indigo-800 cursor-pointer"
+                    >
+                      <Plus className="h-3 w-3" /> 插入自選題
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Batch Insert Sticky Bar */}
+      {checkedIds.size > 0 && (
+        <div className="shrink-0 border-t-2 border-slate-900 bg-white px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span className="text-xs font-bold text-slate-800">
+            已勾選 {checkedIds.size} 題（{insertMode === 'example' ? '以例題格式' : '以自選題格式'}）
+          </span>
+          <Button size="sm" onClick={handleBatchInsert}>
+            <Plus className="h-3.5 w-3.5" /> 批次插入
+          </Button>
+        </div>
+      )}
+    </aside>
+  );
+}

@@ -42,6 +42,21 @@ export function migrateProjectMeta(rawInput: unknown): ProjectMeta {
     version = typeof current.schemaVersion === 'number' ? current.schemaVersion : version + 1;
   }
 
+  const LEGACY_THEME_MAP: Record<string, string> = {
+    'classic-bw': 'buxiban',
+    'academic-blue': 'textbook',
+    'warm-editorial': 'magazine',
+    'coral-note': 'notebook',
+    'minimal-clean': 'academic',
+  };
+  const VALID_THEMES = new Set(['buxiban', 'magazine', 'notebook', 'textbook', 'academic']);
+  if (typeof current.styleTheme === 'string' && !VALID_THEMES.has(current.styleTheme)) {
+    current.styleTheme = LEGACY_THEME_MAP[current.styleTheme] ?? 'buxiban';
+  }
+  if (!Array.isArray(current.selectedSectionIds)) {
+    current.selectedSectionIds = [];
+  }
+
   return ProjectMetaSchema.parse(current);
 }
 

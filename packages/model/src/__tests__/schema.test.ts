@@ -125,4 +125,62 @@ describe('zod schemas and migrations', () => {
       }),
     ).toThrow(/newer than supported/);
   });
+
+  it('validates rich editable content inside callout boxes', () => {
+    const doc = ChapterDocSchema.parse({
+      id: 'ch-rich',
+      title: '可修改觀念章節',
+      content: [
+        {
+          type: 'callout',
+          attrs: { variant: 'concept', title: '乘法公式重點' },
+          content: [
+            {
+              type: 'paragraph',
+              attrs: { textAlign: 'left', lineHeight: '1.75', indent: 0 },
+              content: [
+                {
+                  type: 'text',
+                  text: '和的平方公式',
+                  marks: [{ type: 'textStyle', attrs: { color: '#1e3a8a', fontSize: '14pt' } }],
+                },
+                { type: 'hardBreak' },
+                { type: 'text', text: '展開後共有三項。' },
+              ],
+            },
+            {
+              type: 'bulletList',
+              content: [{ type: 'listItem', content: [] }],
+            },
+            {
+              type: 'mathBlock',
+              attrs: { latex: '(a+b)^2 = a^2 + 2ab + b^2', numbered: false },
+            },
+            {
+              type: 'table',
+              content: [{ type: 'tableRow', content: [] }],
+            },
+          ],
+        },
+      ],
+    });
+
+    expect(doc.content).toHaveLength(1);
+    expect(doc.content[0].type).toBe('callout');
+  });
+
+  it('maps legacy styleTheme names and defaults selectedSectionIds in migrateProjectMeta', () => {
+    const migrated = migrateProjectMeta({
+      schemaVersion: 1,
+      id: 'legacy-theme-1',
+      name: '舊版主題講義',
+      subject: 'math',
+      styleTheme: 'academic-blue',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
+
+    expect(migrated.styleTheme).toBe('textbook');
+    expect(migrated.selectedSectionIds).toEqual([]);
+  });
 });

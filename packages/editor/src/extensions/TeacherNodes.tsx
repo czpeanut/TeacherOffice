@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Node, mergeAttributes } from '@tiptap/core';
+import { Node, mergeAttributes, type Editor } from '@tiptap/core';
 import {
   NodeViewContent,
   NodeViewWrapper,
@@ -7,12 +7,17 @@ import {
   type NodeViewProps,
 } from '@tiptap/react';
 import {
+  ArrowDown,
+  ArrowUp,
+  BookPlus,
   BookmarkPlus,
   Copy,
   Eye,
   EyeOff,
+  ListPlus,
   Plus,
   Presentation,
+  Sigma,
   Trash2,
 } from 'lucide-react';
 import { useEditorContext } from '../EditorContext.js';
@@ -20,6 +25,110 @@ import { resolveStyleTheme } from '../themePresets.js';
 
 function genId(prefix: string) {
   return `${prefix}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+const INTERACTIVE_VIEW_OPTIONS = {
+  stopEvent: ({ event }: { event: Event }) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return false;
+    return Boolean(
+      target.closest('input, textarea, select, button, math-field, [data-stop-pm="true"]'),
+    );
+  },
+};
+
+function findTopLevelSpan(editor: Editor, pos: number): { index: number; from: number; to: number } | null {
+  let result: { index: number; from: number; to: number } | null = null;
+  editor.state.doc.forEach((child, offset, index) => {
+    if (result) return;
+    const end = offset + child.nodeSize;
+    if (pos >= offset && pos < end) {
+      result = { index, from: offset, to: end };
+    }
+  });
+  return result;
+}
+
+function moveTopLevelNode(
+  editor: Editor,
+  getPos: (() => number | undefined) | boolean,
+  direction: -1 | 1,
+) {
+  const pos = typeof getPos === 'function' ? getPos() : undefined;
+  if (typeof pos !== 'number') return;
+  const spans: Array<{ from: number; to: number; node: typeof editor.state.doc }> = [];
+  let targetIdx = -1;
+  editor.state.doc.forEach((child, offset, index) => {
+    const end = offset + child.nodeSize;
+    spans.push({ from: offset, to: end, node: child });
+    if (pos >= offset && pos < end) {
+      targetIdx = index;
+    }
+  });
+  if (targetIdx < 0) return;
+  const swapIdx = targetIdx + direction;
+  if (swapIdx < 0 || swapIdx >= spans.length) return;
+  const firstIdx = Math.min(targetIdx, swapIdx);
+  const secondIdx = Math.max(targetIdx, swapIdx);
+  const first = spans[firstIdx];
+  const second = spans[secondIdx];
+  const tr = editor.state.tr.replaceWith(first.from, second.to, [second.node, first.node]);
+  editor.view.dispatch(tr);
+}
+
+function insertBlockAfterTopLevel(
+  editor: Editor,
+  getPos: (() => number | undefined) | boolean,
+  blockJson: Record<string, unknown>,
+) {
+  const pos = typeof getPos === 'function' ? getPos() : undefined;
+  if (typeof pos !== 'number') {
+    editor.chain().focus().insertContentAt(editor.state.doc.content.size, blockJson).run();
+    return;
+  }
+  const span = findTopLevelSpan(editor, pos);
+  const insertPos = span ? span.to : editor.state.doc.content.size;
+  editor.chain().focus().insertContentAt(insertPos, blockJson).run();
+}
+
+function createBlankExampleNode(): Record<string, unknown> {
+  return {
+    type: 'example',
+    attrs: { id: genId('ex'), title: '隨堂例題' },
+    content: [
+      {
+        type: 'paragraph',
+        content: [{ type: 'text', text: '（請點此輸入例題題目，支援數學式或圖表）' }],
+      },
+      {
+        type: 'solution',
+        attrs: { teacherOnly: true, shortAnswer: '' },
+        content: [{ type: 'paragraph', content: [{ type: 'text', text: '（請輸入教師詳解）' }] }],
+      },
+    ],
+  };
+}
+
+function createBlankExerciseNode(): Record<string, unknown> {
+  return {
+    type: 'exercise',
+    attrs: { id: genId('q'), points: 5 },
+    content: [
+      {
+        type: 'paragraph',
+        content: [{ type: 'text', text: '（請點此輸入練習題題幹）' }],
+      },
+      {
+        type: 'answerSpace',
+        attrs: { mode: 'lines', amount: 3 },
+      },
+      {
+        type: 'solution',
+        attrs: { teacherOnly: true, shortAnswer: '' },
+        content: [{ type: 'paragraph', content: [{ type: 'text', text: '參考答案：' }] }],
+      },
+    ],
+  };
 }
 
 // 1. ExamHeader
@@ -140,7 +249,7 @@ export const ExamHeaderExtension = Node.create({
     return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'exam-header' })];
   },
   addNodeView() {
-    return ReactNodeViewRenderer(ExamHeaderView);
+    return ReactNodeViewRenderer(ExamHeaderView, INTERACTIVE_VIEW_OPTIONS);
   },
 });
 
@@ -375,7 +484,7 @@ export const TitleBarExtension = Node.create({
     return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'title-bar' })];
   },
   addNodeView() {
-    return ReactNodeViewRenderer(TitleBarView);
+    return ReactNodeViewRenderer(TitleBarView, INTERACTIVE_VIEW_OPTIONS);
   },
 });
 
@@ -391,7 +500,7 @@ function SubtitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) 
     <button
       type="button"
       onClick={deleteNode}
-      className="rounded p-0.5 text-rose-500 hover:bg-rose-50 cursor-pointer print:hidden"
+      className="p-0.5 text-rose-500 hover:bg-rose-50 cursor-pointer print:hidden"
       title="刪除副標列"
     >
       <Trash2 className="h-3.5 w-3.5" />
@@ -440,7 +549,7 @@ function SubtitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) 
             value={tag}
             onChange={(e) => updateAttributes({ tag: e.target.value })}
             placeholder="壹"
-            className="w-12 shrink-0 rounded-full border-2 border-slate-800 bg-amber-200 px-1.5 py-0.5 text-center text-xs font-bold text-slate-900 focus:outline-none"
+            className="w-12 shrink-0 border-2 border-slate-800 bg-amber-200 px-1.5 py-0.5 text-center text-xs font-bold text-slate-900 focus:outline-none"
           />
           <input
             type="text"
@@ -476,7 +585,7 @@ function SubtitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) 
             value={tag}
             onChange={(e) => updateAttributes({ tag: e.target.value })}
             placeholder="1"
-            className="h-8 w-8 shrink-0 rounded-full bg-cyan-800 text-center text-xs font-bold text-white focus:outline-none"
+            className="h-8 w-8 shrink-0 bg-cyan-800 text-center text-xs font-bold text-white focus:outline-none"
           />
           <div className="min-w-0 flex-1">
             <input
@@ -589,7 +698,7 @@ export const SubtitleBarExtension = Node.create({
     return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'subtitle-bar' })];
   },
   addNodeView() {
-    return ReactNodeViewRenderer(SubtitleBarView);
+    return ReactNodeViewRenderer(SubtitleBarView, INTERACTIVE_VIEW_OPTIONS);
   },
 });
 
@@ -668,7 +777,7 @@ export const ClozeExtension = Node.create({
     return ['span', mergeAttributes(HTMLAttributes, { 'data-type': 'cloze' })];
   },
   addNodeView() {
-    return ReactNodeViewRenderer(ClozeView);
+    return ReactNodeViewRenderer(ClozeView, INTERACTIVE_VIEW_OPTIONS);
   },
 });
 
@@ -682,14 +791,14 @@ function ZhuyinView({ node, updateAttributes }: NodeViewProps) {
     <NodeViewWrapper as="span" className="relative inline-block mx-0.5 align-baseline">
       <ruby
         onClick={() => setEditing((v) => !v)}
-        className="cursor-pointer rounded px-0.5 hover:bg-amber-50"
+        className="cursor-pointer px-0.5 hover:bg-amber-50"
       >
         {base}
         <rt className="text-[10px] text-slate-600">{bopomofo}</rt>
       </ruby>
       {editing && (
         <div
-          className="absolute left-0 top-full z-40 mt-1 flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white p-2 shadow-lg"
+          className="absolute left-0 top-full z-40 mt-1 flex items-center gap-1.5 border border-slate-300 bg-white p-2 shadow-lg"
           contentEditable={false}
         >
           <input
@@ -697,19 +806,19 @@ function ZhuyinView({ node, updateAttributes }: NodeViewProps) {
             value={base}
             onChange={(e) => updateAttributes({ base: e.target.value })}
             placeholder="國字"
-            className="w-16 rounded border border-slate-300 px-2 py-1 text-xs"
+            className="w-16 border border-slate-300 px-2 py-1 text-xs"
           />
           <input
             type="text"
             value={bopomofo}
             onChange={(e) => updateAttributes({ bopomofo: e.target.value })}
             placeholder="注音"
-            className="w-20 rounded border border-slate-300 px-2 py-1 text-xs"
+            className="w-20 border border-slate-300 px-2 py-1 text-xs"
           />
           <button
             type="button"
             onClick={() => setEditing(false)}
-            className="rounded bg-indigo-600 px-2 py-1 text-xs text-white cursor-pointer"
+            className="bg-indigo-600 px-2 py-1 text-xs text-white cursor-pointer"
           >
             好
           </button>
@@ -738,7 +847,7 @@ export const ZhuyinExtension = Node.create({
     return ['span', mergeAttributes(HTMLAttributes, { 'data-type': 'zhuyin' })];
   },
   addNodeView() {
-    return ReactNodeViewRenderer(ZhuyinView);
+    return ReactNodeViewRenderer(ZhuyinView, INTERACTIVE_VIEW_OPTIONS);
   },
 });
 
@@ -751,7 +860,7 @@ function AnswerSpaceView({ node, updateAttributes, deleteNode }: NodeViewProps) 
   if (edition === 'teacher') {
     return (
       <NodeViewWrapper
-        className="my-1 rounded border border-dashed border-slate-300 bg-slate-50 px-3 py-1 text-xs text-slate-400 flex items-center justify-between"
+        className="my-1 border border-dashed border-slate-300 bg-slate-50 px-3 py-1 text-xs text-slate-400 flex items-center justify-between"
         contentEditable={false}
       >
         <span>作答空間已收合（{mode} × {amount}，學生版顯示）</span>
@@ -764,7 +873,7 @@ function AnswerSpaceView({ node, updateAttributes, deleteNode }: NodeViewProps) 
 
   return (
     <NodeViewWrapper
-      className="my-2 rounded-lg border border-dashed border-slate-300 bg-white p-3"
+      className="my-2 border border-dashed border-slate-300 bg-white p-3"
       contentEditable={false}
     >
       <div className="mb-2 flex items-center justify-between text-xs text-slate-400">
@@ -773,7 +882,7 @@ function AnswerSpaceView({ node, updateAttributes, deleteNode }: NodeViewProps) 
           <select
             value={mode}
             onChange={(e) => updateAttributes({ mode: e.target.value })}
-            className="rounded border border-slate-200 px-1.5 py-0.5 text-xs text-slate-600"
+            className="border border-slate-200 px-1.5 py-0.5 text-xs text-slate-600"
           >
             <option value="lines">空白行</option>
             <option value="cm">公分留白</option>
@@ -786,7 +895,7 @@ function AnswerSpaceView({ node, updateAttributes, deleteNode }: NodeViewProps) 
             max={20}
             value={amount}
             onChange={(e) => updateAttributes({ amount: Number(e.target.value) || 1 })}
-            className="w-12 rounded border border-slate-200 px-1.5 py-0.5 text-xs text-slate-600"
+            className="w-12 border border-slate-200 px-1.5 py-0.5 text-xs text-slate-600"
           />
           <button type="button" onClick={deleteNode} className="text-rose-500 cursor-pointer">
             <Trash2 className="h-3.5 w-3.5" />
@@ -833,7 +942,7 @@ export const AnswerSpaceExtension = Node.create({
     return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'answer-space' })];
   },
   addNodeView() {
-    return ReactNodeViewRenderer(AnswerSpaceView);
+    return ReactNodeViewRenderer(AnswerSpaceView, INTERACTIVE_VIEW_OPTIONS);
   },
 });
 
@@ -872,14 +981,14 @@ function ChoicesView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   };
 
   return (
-    <NodeViewWrapper className="my-2 rounded-lg border border-slate-200 bg-slate-50/50 p-2.5" contentEditable={false}>
+    <NodeViewWrapper className="my-2 border border-slate-200 bg-slate-50/50 p-2.5" contentEditable={false}>
       <div className="mb-2 flex items-center justify-between text-xs text-slate-500">
         <span>選擇題選項</span>
         <div className="flex items-center gap-2">
           <select
             value={columns}
             onChange={(e) => updateAttributes({ columns: Number(e.target.value) })}
-            className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-xs"
+            className="border border-slate-200 bg-white px-1.5 py-0.5 text-xs"
           >
             <option value={1}>1 欄</option>
             <option value={2}>2 欄</option>
@@ -892,7 +1001,7 @@ function ChoicesView({ node, updateAttributes, deleteNode }: NodeViewProps) {
                 items: [...items, { id: genId('opt'), text: `選項 ${items.length + 1}`, isCorrect: false }],
               })
             }
-            className="inline-flex items-center gap-0.5 rounded bg-white px-1.5 py-0.5 border border-slate-200 hover:bg-slate-100 cursor-pointer"
+            className="inline-flex items-center gap-0.5 bg-white px-1.5 py-0.5 border border-slate-200 hover:bg-slate-100 cursor-pointer"
           >
             <Plus className="h-3 w-3" /> 選項
           </button>
@@ -910,7 +1019,7 @@ function ChoicesView({ node, updateAttributes, deleteNode }: NodeViewProps) {
         {items.map((item, idx) => (
           <div
             key={item.id}
-            className={`flex items-center gap-1.5 rounded-md border px-2 py-1 text-sm ${
+            className={`flex items-center gap-1.5 border px-2 py-1 text-sm ${
               edition === 'teacher' && item.isCorrect
                 ? 'border-emerald-400 bg-emerald-50/70'
                 : 'border-slate-200 bg-white'
@@ -919,7 +1028,7 @@ function ChoicesView({ node, updateAttributes, deleteNode }: NodeViewProps) {
             <button
               type="button"
               onClick={() => updateItem(idx, { isCorrect: !item.isCorrect })}
-              className={`font-semibold text-xs px-1 rounded cursor-pointer ${
+              className={`font-semibold text-xs px-1 cursor-pointer ${
                 edition === 'teacher' && item.isCorrect ? 'text-emerald-700' : 'text-slate-600'
               }`}
               title="點擊設為正解"
@@ -964,7 +1073,7 @@ export const ChoicesExtension = Node.create({
     return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'choices' })];
   },
   addNodeView() {
-    return ReactNodeViewRenderer(ChoicesView);
+    return ReactNodeViewRenderer(ChoicesView, INTERACTIVE_VIEW_OPTIONS);
   },
 });
 
@@ -984,13 +1093,13 @@ function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
 
   const wrapperClass =
     st === 'buxiban'
-      ? 'my-2.5 rounded-xl border-2 border-dotted border-slate-700 bg-white p-3'
+      ? 'my-2.5 border-2 border-dotted border-slate-700 bg-white p-3'
       : st === 'magazine'
         ? 'my-2.5 border-l border-stone-400 pl-3.5 py-1 bg-transparent'
         : st === 'notebook'
-          ? 'my-2.5 rounded-lg border-2 border-dashed border-sky-700 bg-sky-50/40 p-3'
+          ? 'my-2.5 border-2 border-dashed border-sky-700 bg-sky-50/40 p-3'
           : st === 'textbook'
-            ? 'my-2.5 rounded-r-md border-l-4 border-l-cyan-700 bg-cyan-50/50 p-3'
+            ? 'my-2.5 border-l-4 border-l-cyan-700 bg-cyan-50/50 p-3'
             : 'my-2 border-l border-slate-500 pl-3 py-1 bg-transparent';
 
   const badgeClass =
@@ -999,9 +1108,9 @@ function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
       : st === 'magazine'
         ? 'font-serif text-xs font-bold tracking-wider text-stone-700'
         : st === 'notebook'
-          ? 'rounded-full border border-slate-800 bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-slate-900'
+          ? 'border border-slate-800 bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-slate-900'
           : st === 'textbook'
-            ? 'rounded bg-cyan-800 px-2 py-0.5 text-xs font-bold text-white'
+            ? 'bg-cyan-800 px-2 py-0.5 text-xs font-bold text-white'
             : 'font-serif text-xs font-bold text-slate-900';
 
   return (
@@ -1016,7 +1125,7 @@ function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
             value={shortAnswer}
             onChange={(e) => updateAttributes({ shortAnswer: e.target.value })}
             placeholder="簡答（供獨立答案表彙整，如：(A)）"
-            className="w-52 rounded border border-slate-300 bg-white px-2 py-0.5 text-xs focus:outline-none print:hidden"
+            className="w-52 border border-slate-300 bg-white px-2 py-0.5 text-xs focus:outline-none print:hidden"
           />
         </div>
         <button type="button" onClick={deleteNode} className="text-rose-500 cursor-pointer print:hidden">
@@ -1045,7 +1154,7 @@ export const SolutionExtension = Node.create({
     return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'solution' }), 0];
   },
   addNodeView() {
-    return ReactNodeViewRenderer(SolutionView);
+    return ReactNodeViewRenderer(SolutionView, INTERACTIVE_VIEW_OPTIONS);
   },
 });
 
@@ -1057,47 +1166,85 @@ function QuestionBlockView({
   editor,
   getPos,
 }: NodeViewProps) {
-  const { edition, styleTheme, onSendToBoard, onSaveToBank } = useEditorContext();
+  const { edition, styleTheme, onSendToBoard, onSaveToBank, onOpenQuestionPicker } =
+    useEditorContext();
   const st = resolveStyleTheme(styleTheme);
   const isExample = node.type.name === 'example';
   const isGroup = node.type.name === 'questionGroup';
   const points = node.attrs.points as number | undefined;
   const title = (node.attrs.title as string) ?? '';
+  const blockId = (node.attrs.id as string) ?? '';
 
   const label = isExample ? '例題' : isGroup ? '題組' : '練習／試題';
+  const deleteLabel = isExample ? '刪除例題' : isGroup ? '刪除題組' : '刪除此題';
+
+  let hasSolution = false;
+  node.forEach((child) => {
+    if (child.type.name === 'solution') hasSolution = true;
+  });
 
   const handleDuplicate = () => {
     const pos = typeof getPos === 'function' ? getPos() : undefined;
     if (typeof pos !== 'number') return;
     const json = node.toJSON();
     json.attrs = { ...json.attrs, id: genId(node.type.name) };
-    editor.chain().focus().insertContentAt(pos + node.nodeSize, json).run();
+    insertBlockAfterTopLevel(editor, getPos, json);
+  };
+
+  const handleAddSolution = () => {
+    const pos = typeof getPos === 'function' ? getPos() : undefined;
+    if (typeof pos !== 'number') return;
+    const endInside = pos + node.nodeSize - 1;
+    editor
+      .chain()
+      .focus()
+      .insertContentAt(endInside, {
+        type: 'solution',
+        attrs: { teacherOnly: true, shortAnswer: '' },
+        content: [{ type: 'paragraph', content: [{ type: 'text', text: '（請輸入教師詳解）' }] }],
+      })
+      .run();
+  };
+
+  const handleInsertAfterBlank = (kind: 'example' | 'exercise') => {
+    const nextNode = kind === 'example' ? createBlankExampleNode() : createBlankExerciseNode();
+    insertBlockAfterTopLevel(editor, getPos, nextNode);
+  };
+
+  const handleOpenPickerAfter = (defaultAs: 'example' | 'exercise') => {
+    const pos = typeof getPos === 'function' ? getPos() : undefined;
+    const span = typeof pos === 'number' ? findTopLevelSpan(editor, pos) : null;
+    onOpenQuestionPicker?.({
+      afterBlockId: blockId || undefined,
+      afterPos: span ? span.to : undefined,
+      defaultAs,
+    });
   };
 
   const containerClass =
     st === 'buxiban'
       ? isExample
-        ? 'my-4 border-l-[6px] border-l-slate-300 pl-4 py-1 bg-white'
+        ? 'my-4 border-l-[6px] border-l-slate-400 pl-4 py-1.5 bg-white'
         : 'my-3 border border-slate-400 p-3.5 bg-white'
       : st === 'magazine'
         ? 'my-4 border-b border-stone-300 pb-3 pt-1 bg-transparent'
         : st === 'notebook'
           ? isExample
-            ? 'my-4 rounded-2xl border-2 border-slate-800 bg-[#fffdf7] p-4 shadow-[3px_3px_0px_#1e293b]'
-            : 'my-3 rounded-xl border-2 border-slate-700 bg-white p-3.5'
+            ? 'my-4 border-2 border-slate-800 bg-[#fffdf7] p-4 shadow-[3px_3px_0px_#1e293b]'
+            : 'my-3 border-2 border-slate-700 bg-white p-3.5'
           : st === 'textbook'
             ? isExample
-              ? 'my-4 overflow-hidden rounded-lg border border-cyan-800 bg-white'
-              : 'my-3 rounded-lg border border-slate-300 bg-white p-3.5'
+              ? 'my-4 overflow-hidden border border-cyan-800 bg-white'
+              : 'my-3 border border-slate-300 bg-white p-3.5'
             : 'my-3 py-1.5 bg-transparent';
 
   const badgeClass =
     st === 'buxiban'
-      ? 'rounded border-2 border-slate-900 bg-slate-100 px-2.5 py-0.5 text-xs font-extrabold text-slate-900 shadow-[1px_1px_0px_#0f172a]'
+      ? 'border-2 border-slate-900 bg-slate-100 px-2.5 py-0.5 text-xs font-extrabold text-slate-900 shadow-[1px_1px_0px_#0f172a]'
       : st === 'magazine'
-        ? 'inline-flex items-center justify-center rounded-full border border-stone-800 px-2.5 py-0.5 font-serif text-xs font-bold text-stone-900'
+        ? 'inline-flex items-center justify-center border border-stone-800 px-2.5 py-0.5 font-serif text-xs font-bold text-stone-900'
         : st === 'notebook'
-          ? 'rounded-full border-2 border-slate-800 bg-sky-100 px-3 py-0.5 text-xs font-extrabold text-slate-900'
+          ? 'border-2 border-slate-800 bg-sky-100 px-3 py-0.5 text-xs font-extrabold text-slate-900'
           : st === 'textbook'
             ? 'bg-cyan-900 px-3 py-1 text-xs font-bold text-white'
             : 'font-serif text-sm font-bold text-slate-950';
@@ -1113,16 +1260,14 @@ function QuestionBlockView({
     <NodeViewWrapper className={`transition-colors ${containerClass}`}>
       <div className={headerBarClass} contentEditable={false}>
         <div className="flex items-center gap-2">
-          <span className={badgeClass}>
-            {st === 'academic' ? `${label}.` : label}
-          </span>
+          <span className={badgeClass}>{st === 'academic' ? `${label}.` : label}</span>
           {(isExample || isGroup) && (
             <input
               type="text"
               value={title}
               onChange={(e) => updateAttributes({ title: e.target.value })}
               placeholder={isGroup ? '題組標題（如：閱讀測驗）' : '題目標題（選填）'}
-              className="rounded border border-transparent px-1.5 py-0.5 text-sm font-semibold text-slate-900 hover:border-slate-300 focus:border-slate-900 focus:bg-white focus:outline-none"
+              className="border border-transparent px-1.5 py-0.5 text-sm font-semibold text-slate-900 hover:border-slate-300 focus:border-slate-900 focus:bg-white focus:outline-none"
             />
           )}
           {!isExample && !isGroup && (
@@ -1136,26 +1281,55 @@ function QuestionBlockView({
                   updateAttributes({ points: e.target.value ? Number(e.target.value) : undefined })
                 }
                 placeholder="-"
-                className="w-12 rounded border border-slate-300 px-1.5 py-0.5 text-xs text-slate-800"
+                className="w-12 border border-slate-300 px-1.5 py-0.5 text-xs text-slate-800"
               />
             </label>
           )}
         </div>
 
-        <div className="flex items-center gap-1 text-slate-500 print:hidden">
+        <div className="flex flex-wrap items-center gap-1 text-slate-600 print:hidden">
           {edition === 'student' && (
             <span className="mr-1 inline-flex items-center gap-0.5 text-[11px] text-slate-400">
               <EyeOff className="h-3 w-3" /> 學生版
             </span>
           )}
+          <button
+            type="button"
+            onClick={() => moveTopLevelNode(editor, getPos, -1)}
+            className="inline-flex items-center gap-0.5 border border-slate-200 bg-white px-1.5 py-0.5 text-[11px] hover:border-slate-400 hover:bg-slate-50 cursor-pointer"
+            title="上移區塊"
+          >
+            <ArrowUp className="h-3 w-3" />
+            上移
+          </button>
+          <button
+            type="button"
+            onClick={() => moveTopLevelNode(editor, getPos, 1)}
+            className="inline-flex items-center gap-0.5 border border-slate-200 bg-white px-1.5 py-0.5 text-[11px] hover:border-slate-400 hover:bg-slate-50 cursor-pointer"
+            title="下移區塊"
+          >
+            <ArrowDown className="h-3 w-3" />
+            下移
+          </button>
+          {!hasSolution && !isGroup && (
+            <button
+              type="button"
+              onClick={handleAddSolution}
+              className="inline-flex items-center gap-0.5 border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[11px] text-amber-800 hover:bg-amber-100 cursor-pointer"
+              title="新增教師詳解"
+            >
+              <Plus className="h-3 w-3" />
+              補詳解
+            </button>
+          )}
           {onSendToBoard && (
             <button
               type="button"
               onClick={() => onSendToBoard(node.toJSON(), title || label)}
-              className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer"
+              className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer"
               title="送到白板"
             >
-              <Presentation className="h-3.5 w-3.5" />
+              <Presentation className="h-3 w-3" />
               送白板
             </button>
           )}
@@ -1163,33 +1337,63 @@ function QuestionBlockView({
             <button
               type="button"
               onClick={() => onSaveToBank(node.toJSON())}
-              className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs hover:bg-amber-50 hover:text-amber-700 cursor-pointer"
+              className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] hover:bg-amber-50 hover:text-amber-700 cursor-pointer"
               title="收入個人題庫"
             >
-              <BookmarkPlus className="h-3.5 w-3.5" />
+              <BookmarkPlus className="h-3 w-3" />
               存題庫
             </button>
           )}
           <button
             type="button"
             onClick={handleDuplicate}
-            className="rounded p-1 hover:bg-slate-100 cursor-pointer"
+            className="inline-flex items-center gap-0.5 border border-slate-200 bg-white px-1.5 py-0.5 text-[11px] hover:border-slate-400 hover:bg-slate-50 cursor-pointer"
             title="複製區塊"
           >
-            <Copy className="h-3.5 w-3.5" />
+            <Copy className="h-3 w-3" />
+            複製
           </button>
           <button
             type="button"
             onClick={deleteNode}
-            className="rounded p-1 text-rose-500 hover:bg-rose-50 cursor-pointer"
-            title="刪除區塊"
+            className="inline-flex items-center gap-0.5 border border-rose-300 bg-rose-50 px-1.5 py-0.5 text-[11px] font-medium text-rose-700 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer"
+            title={deleteLabel}
           >
-            <Trash2 className="h-3.5 w-3.5" />
+            <Trash2 className="h-3 w-3" />
+            {deleteLabel}
           </button>
         </div>
       </div>
 
       <NodeViewContent className={`space-y-1 text-slate-900 ${bodyPaddingClass}`} />
+
+      {!isGroup && (
+        <div
+          className={`mt-2.5 flex flex-wrap items-center justify-end gap-2 border-t border-dashed border-slate-200 pt-1.5 text-[11px] text-slate-600 print:hidden ${
+            st === 'textbook' && isExample ? 'px-4 pb-2' : ''
+          }`}
+          contentEditable={false}
+        >
+          <button
+            type="button"
+            onClick={() => handleInsertAfterBlank(isExample ? 'example' : 'exercise')}
+            className="inline-flex items-center gap-1 border border-slate-300 bg-white px-2 py-0.5 font-medium hover:border-slate-900 hover:text-slate-950 cursor-pointer"
+          >
+            <Plus className="h-3 w-3" />
+            {isExample ? '在下方新增例題' : '新增空白練習題'}
+          </button>
+          {onOpenQuestionPicker && (
+            <button
+              type="button"
+              onClick={() => handleOpenPickerAfter(isExample ? 'example' : 'exercise')}
+              className="inline-flex items-center gap-1 border border-indigo-400 bg-indigo-50 px-2 py-0.5 font-semibold text-indigo-800 hover:bg-indigo-600 hover:text-white transition-colors cursor-pointer"
+            >
+              <BookPlus className="h-3 w-3" />
+              {isExample ? '從題庫挑例題插入下方' : '插入自選題（右側題庫）'}
+            </button>
+          )}
+        </div>
+      )}
     </NodeViewWrapper>
   );
 }
@@ -1211,7 +1415,7 @@ export const ExampleExtension = Node.create({
     return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'example' }), 0];
   },
   addNodeView() {
-    return ReactNodeViewRenderer(QuestionBlockView);
+    return ReactNodeViewRenderer(QuestionBlockView, INTERACTIVE_VIEW_OPTIONS);
   },
 });
 
@@ -1234,7 +1438,7 @@ export const ExerciseExtension = Node.create({
     return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'exercise' }), 0];
   },
   addNodeView() {
-    return ReactNodeViewRenderer(QuestionBlockView);
+    return ReactNodeViewRenderer(QuestionBlockView, INTERACTIVE_VIEW_OPTIONS);
   },
 });
 
@@ -1256,7 +1460,7 @@ export const QuestionGroupExtension = Node.create({
     return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'question-group' }), 0];
   },
   addNodeView() {
-    return ReactNodeViewRenderer(QuestionBlockView);
+    return ReactNodeViewRenderer(QuestionBlockView, INTERACTIVE_VIEW_OPTIONS);
   },
 });
 
@@ -1269,8 +1473,8 @@ const CALLOUT_LABELS: Record<string, { label: string; style: string }> = {
   'classical-note': { label: '原文與注釋對照', style: 'border-slate-900 border-double border-l-4 bg-white' },
 };
 
-function CalloutView({ node, updateAttributes, deleteNode }: NodeViewProps) {
-  const { styleTheme } = useEditorContext();
+function CalloutView({ node, updateAttributes, deleteNode, editor, getPos }: NodeViewProps) {
+  const { styleTheme, onOpenQuestionPicker } = useEditorContext();
   const st = resolveStyleTheme(styleTheme);
   const variant = (node.attrs.variant as string) ?? 'concept';
   const title = (node.attrs.title as string) ?? '';
@@ -1282,12 +1486,72 @@ function CalloutView({ node, updateAttributes, deleteNode }: NodeViewProps) {
         ? 'border-double'
         : '';
 
+  const appendInsideCallout = (innerNode: Record<string, unknown>) => {
+    const pos = typeof getPos === 'function' ? getPos() : undefined;
+    if (typeof pos !== 'number') return;
+    const endInside = pos + node.nodeSize - 1;
+    editor.chain().focus().insertContentAt(endInside, innerNode).run();
+  };
+
+  const handleOpenPickerForExample = () => {
+    const pos = typeof getPos === 'function' ? getPos() : undefined;
+    const span = typeof pos === 'number' ? findTopLevelSpan(editor, pos) : null;
+    onOpenQuestionPicker?.({
+      afterPos: span ? span.to : undefined,
+      defaultAs: 'example',
+    });
+  };
+
   const controls = (
-    <div className="flex items-center gap-1.5 print:hidden">
+    <div className="flex flex-wrap items-center gap-1 print:hidden">
+      <button
+        type="button"
+        onClick={() =>
+          appendInsideCallout({
+            type: 'paragraph',
+            content: [{ type: 'text', text: '補充說明：' }],
+          })
+        }
+        className="inline-flex items-center gap-0.5 border border-slate-300 bg-white px-1.5 py-0.5 text-[11px] text-slate-700 hover:border-slate-900 cursor-pointer"
+        title="在此觀念框內新增一段可編輯文字"
+      >
+        <ListPlus className="h-3 w-3" />
+        加段落
+      </button>
+      <button
+        type="button"
+        onClick={() =>
+          appendInsideCallout({
+            type: 'mathBlock',
+            attrs: { latex: '', numbered: false },
+          })
+        }
+        className="inline-flex items-center gap-0.5 border border-slate-300 bg-white px-1.5 py-0.5 text-[11px] text-slate-700 hover:border-slate-900 cursor-pointer"
+        title="在此觀念框內插入置中公式"
+      >
+        <Sigma className="h-3 w-3" />
+        加公式
+      </button>
+      <button
+        type="button"
+        onClick={() => moveTopLevelNode(editor, getPos, -1)}
+        className="border border-slate-300 bg-white px-1 py-0.5 text-[11px] text-slate-600 hover:border-slate-900 cursor-pointer"
+        title="上移觀念框"
+      >
+        <ArrowUp className="h-3 w-3" />
+      </button>
+      <button
+        type="button"
+        onClick={() => moveTopLevelNode(editor, getPos, 1)}
+        className="border border-slate-300 bg-white px-1 py-0.5 text-[11px] text-slate-600 hover:border-slate-900 cursor-pointer"
+        title="下移觀念框"
+      >
+        <ArrowDown className="h-3 w-3" />
+      </button>
       <select
         value={variant}
         onChange={(e) => updateAttributes({ variant: e.target.value })}
-        className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-xs text-slate-700"
+        className="border border-slate-300 bg-white px-1.5 py-0.5 text-xs text-slate-700"
         title="切換框線類型"
       >
         <option value="concept">觀念框</option>
@@ -1296,16 +1560,49 @@ function CalloutView({ node, updateAttributes, deleteNode }: NodeViewProps) {
         <option value="warning">注意事項</option>
         <option value="classical-note">古文對照框</option>
       </select>
-      <button type="button" onClick={deleteNode} className="text-rose-500 cursor-pointer">
-        <Trash2 className="h-3.5 w-3.5" />
+      <button
+        type="button"
+        onClick={deleteNode}
+        className="inline-flex items-center gap-0.5 border border-rose-300 bg-rose-50 px-1.5 py-0.5 text-[11px] text-rose-700 hover:bg-rose-600 hover:text-white cursor-pointer"
+        title="刪除此觀念框"
+      >
+        <Trash2 className="h-3 w-3" />
+        刪除
       </button>
+    </div>
+  );
+
+  const quickExampleFooter = (
+    <div
+      className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-slate-300/80 pt-1.5 text-[11px] text-slate-500 print:hidden"
+      contentEditable={false}
+    >
+      <span>直接點擊上方內文即可自由改寫觀念文字、表格或公式</span>
+      <div className="flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => insertBlockAfterTopLevel(editor, getPos, createBlankExampleNode())}
+          className="inline-flex items-center gap-1 border border-slate-300 bg-white px-2 py-0.5 font-medium text-slate-700 hover:border-slate-900 hover:text-slate-950 cursor-pointer"
+        >
+          <Plus className="h-3 w-3" /> 在下方新增空白例題
+        </button>
+        {onOpenQuestionPicker && (
+          <button
+            type="button"
+            onClick={handleOpenPickerForExample}
+            className="inline-flex items-center gap-1 border border-indigo-400 bg-indigo-50 px-2 py-0.5 font-semibold text-indigo-800 hover:bg-indigo-600 hover:text-white transition-colors cursor-pointer"
+          >
+            <BookPlus className="h-3 w-3" /> 從題庫挑例題插入下方
+          </button>
+        )}
+      </div>
     </div>
   );
 
   if (st === 'magazine') {
     return (
       <NodeViewWrapper className="my-5 border-y-4 border-double border-stone-700 py-4 px-2">
-        <div className="mb-2 flex items-center justify-between gap-2" contentEditable={false}>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2" contentEditable={false}>
           <div className="flex items-center gap-2">
             <span className="font-serif text-3xl leading-none text-stone-800 select-none">“</span>
             <input
@@ -1319,6 +1616,7 @@ function CalloutView({ node, updateAttributes, deleteNode }: NodeViewProps) {
           {controls}
         </div>
         <NodeViewContent className="space-y-1 pl-6 font-serif text-sm text-stone-900" />
+        {quickExampleFooter}
       </NodeViewWrapper>
     );
   }
@@ -1326,11 +1624,11 @@ function CalloutView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   if (st === 'notebook') {
     return (
       <NodeViewWrapper
-        className="relative my-4 rounded-lg border-2 border-slate-800 bg-[#fffef5] p-4 shadow-[3px_3px_0px_#1e293b] [background-image:linear-gradient(transparent_27px,#e2e8f0_28px)] [background-size:100%_28px]"
+        className="relative my-4 border-2 border-slate-800 bg-[#fffef5] p-4 shadow-[3px_3px_0px_#1e293b] [background-image:linear-gradient(transparent_27px,#e2e8f0_28px)] [background-size:100%_28px]"
       >
-        <div className="mb-2 flex items-center justify-between gap-2" contentEditable={false}>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2" contentEditable={false}>
           <div className="flex items-center gap-2">
-            <span className="rounded-r-full border-2 border-slate-800 bg-teal-500 px-3 py-0.5 text-xs font-extrabold text-white">
+            <span className="border-2 border-slate-800 bg-teal-500 px-3 py-0.5 text-xs font-extrabold text-white">
               {meta.label}
             </span>
             <input
@@ -1344,19 +1642,20 @@ function CalloutView({ node, updateAttributes, deleteNode }: NodeViewProps) {
           {controls}
         </div>
         <NodeViewContent className="space-y-1 text-sm leading-7 text-slate-900" />
+        {quickExampleFooter}
       </NodeViewWrapper>
     );
   }
 
   if (st === 'textbook') {
     return (
-      <NodeViewWrapper className="my-4 overflow-hidden rounded-lg border border-cyan-800 bg-white">
+      <NodeViewWrapper className="my-4 overflow-hidden border border-cyan-800 bg-white">
         <div
-          className="flex items-center justify-between gap-2 bg-cyan-800 px-3.5 py-1.5 text-white"
+          className="flex flex-wrap items-center justify-between gap-2 bg-cyan-800 px-3.5 py-1.5 text-white"
           contentEditable={false}
         >
           <div className="flex min-w-0 flex-1 items-center gap-2">
-            <span className="rounded bg-white/20 px-1.5 py-0.5 text-[11px] font-bold">
+            <span className="bg-white/20 px-1.5 py-0.5 text-[11px] font-bold">
               {meta.label}
             </span>
             <input
@@ -1371,6 +1670,7 @@ function CalloutView({ node, updateAttributes, deleteNode }: NodeViewProps) {
         </div>
         <div className="bg-cyan-50/30 p-3.5">
           <NodeViewContent className="space-y-1 text-sm text-slate-900" />
+          {quickExampleFooter}
         </div>
       </NodeViewWrapper>
     );
@@ -1379,7 +1679,7 @@ function CalloutView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   if (st === 'academic') {
     return (
       <NodeViewWrapper className="my-4 border-l-2 border-slate-800 py-1 pl-4">
-        <div className="mb-1 flex items-center justify-between gap-2" contentEditable={false}>
+        <div className="mb-1 flex flex-wrap items-center justify-between gap-2" contentEditable={false}>
           <div className="flex items-center gap-1 font-serif">
             <span className="text-sm font-bold text-slate-950">【{meta.label}】</span>
             <input
@@ -1393,11 +1693,12 @@ function CalloutView({ node, updateAttributes, deleteNode }: NodeViewProps) {
           {controls}
         </div>
         <NodeViewContent className="space-y-1 font-serif text-sm text-slate-900" />
+        {quickExampleFooter}
       </NodeViewWrapper>
     );
   }
 
-  // Default: 'buxiban' (四角 L 型括號框＋浮動圓角標籤)
+  // Default: 'buxiban' (四角 L 型括號框＋浮動標籤)
   return (
     <NodeViewWrapper className={`relative my-5 border border-slate-300 bg-white p-4 pt-5 ${extraBorder}`}>
       {/* 4 L-shaped corner brackets */}
@@ -1407,11 +1708,11 @@ function CalloutView({ node, updateAttributes, deleteNode }: NodeViewProps) {
       <span className="pointer-events-none absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 border-b-[3px] border-r-[3px] border-slate-900" />
 
       <div
-        className="mb-2 flex items-center justify-between gap-2"
+        className="mb-2 flex flex-wrap items-center justify-between gap-2"
         contentEditable={false}
       >
         <div className="flex items-center gap-2">
-          <span className=" -mt-8 inline-block rounded border-2 border-slate-900 bg-white px-2.5 py-0.5 text-xs font-extrabold text-slate-950">
+          <span className="-mt-8 inline-block border-2 border-slate-900 bg-white px-2.5 py-0.5 text-xs font-extrabold text-slate-950">
             {meta.label}
           </span>
           <input
@@ -1425,6 +1726,7 @@ function CalloutView({ node, updateAttributes, deleteNode }: NodeViewProps) {
         {controls}
       </div>
       <NodeViewContent className="space-y-1 text-sm text-slate-900" />
+      {quickExampleFooter}
     </NodeViewWrapper>
   );
 }
@@ -1446,7 +1748,7 @@ export const CalloutExtension = Node.create({
     return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'callout' }), 0];
   },
   addNodeView() {
-    return ReactNodeViewRenderer(CalloutView);
+    return ReactNodeViewRenderer(CalloutView, INTERACTIVE_VIEW_OPTIONS);
   },
 });
 
@@ -1459,7 +1761,7 @@ function FigureView({ node, updateAttributes, deleteNode }: NodeViewProps) {
 
   return (
     <NodeViewWrapper
-      className="my-3 rounded-lg border border-slate-300 bg-white p-3 text-center"
+      className="my-3 border border-slate-300 bg-white p-3 text-center"
       contentEditable={false}
     >
       <div className="mb-2 flex items-center justify-between text-xs text-slate-400 print:hidden">
@@ -1474,9 +1776,9 @@ function FigureView({ node, updateAttributes, deleteNode }: NodeViewProps) {
           dangerouslySetInnerHTML={{ __html: svgMarkup }}
         />
       ) : imageDataUrl ? (
-        <img src={imageDataUrl} alt={caption || 'figure'} className="mx-auto max-h-64 rounded" />
+        <img src={imageDataUrl} alt={caption || 'figure'} className="mx-auto max-h-64" />
       ) : (
-        <div className="flex h-24 items-center justify-center rounded-lg border border-dashed border-slate-300 text-xs text-slate-400">
+        <div className="flex h-24 items-center justify-center border border-dashed border-slate-300 text-xs text-slate-400">
           可從「3D 立體模組」一鍵插入線稿，或貼上圖片
         </div>
       )}
@@ -1512,7 +1814,7 @@ export const FigureExtension = Node.create({
     return ['figure', mergeAttributes(HTMLAttributes, { 'data-type': 'figure' })];
   },
   addNodeView() {
-    return ReactNodeViewRenderer(FigureView);
+    return ReactNodeViewRenderer(FigureView, INTERACTIVE_VIEW_OPTIONS);
   },
 });
 
@@ -1524,7 +1826,7 @@ function PageBreakView({ deleteNode }: NodeViewProps) {
       contentEditable={false}
     >
       <div className="flex-1 border-t-2 border-dashed border-slate-300" />
-      <span className="rounded bg-slate-100 px-2 py-0.5 font-medium">強制換頁</span>
+      <span className="bg-slate-100 px-2 py-0.5 font-medium">強制換頁</span>
       <button type="button" onClick={deleteNode} className="text-rose-400 hover:text-rose-600 cursor-pointer">
         ×
       </button>
@@ -1544,6 +1846,6 @@ export const PageBreakExtension = Node.create({
     return ['hr', mergeAttributes(HTMLAttributes, { 'data-type': 'page-break' })];
   },
   addNodeView() {
-    return ReactNodeViewRenderer(PageBreakView);
+    return ReactNodeViewRenderer(PageBreakView, INTERACTIVE_VIEW_OPTIONS);
   },
 });
