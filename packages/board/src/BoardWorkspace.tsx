@@ -887,6 +887,28 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
                   );
                 }
 
+                if (obj.kind === 'image') {
+                  return (
+                    <image
+                      key={obj.id}
+                      href={String(obj.data.src ?? '')}
+                      x={obj.x}
+                      y={obj.y}
+                      width={Number(obj.width ?? 820)}
+                      height={Number(obj.data.height ?? 320)}
+                      preserveAspectRatio="xMidYMid meet"
+                      onClick={() => {
+                        if (tool === 'eraser') {
+                          updateCurrentPage((p) => ({
+                            ...p,
+                            objects: p.objects.filter((o) => o.id !== obj.id),
+                          }));
+                        }
+                      }}
+                    />
+                  );
+                }
+
                 if (obj.kind === 'math') {
                   const html = renderMathToHtml(String(obj.data.latex ?? ''), { displayMode: true });
                   return (

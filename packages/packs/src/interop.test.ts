@@ -73,4 +73,28 @@ describe('@lectern/packs', () => {
     const drawn = drawRandomQuestions([1, 2, 3, 4, 5], 3);
     expect(drawn).toHaveLength(3);
   });
+
+  it('converts legacy Mermaid callouts into SVG image slides when includeConceptContent is true', () => {
+    const doc: ChapterDoc = {
+      schemaVersion: 1,
+      id: 'ch-mm',
+      title: '聲音三要素',
+      type: 'doc',
+      content: [
+        {
+          type: 'callout',
+          attrs: { variant: 'keypoint', title: '圖 1-2-2：聲音三要素與決定因素心智圖' },
+          content: [
+            { type: 'paragraph', content: [{ type: 'text', text: "%%{init: {'flowchart': {'nodeSpacing': 14}}}%%" }] },
+            { type: 'paragraph', content: [{ type: 'text', text: 'S[聲音三要素] --> L[響度：大小聲]' }] },
+            { type: 'paragraph', content: [{ type: 'text', text: 'S --> P[音調：高低音]' }] },
+          ],
+        },
+      ],
+    };
+    const board = generateSlidesFromChapter(doc, { includeConceptContent: true });
+    const imgObj = board.pages[1].objects.find((o) => o.kind === 'image');
+    expect(imgObj).toBeDefined();
+    expect(String((imgObj?.data as { src?: string })?.src)).toContain('data:image/svg+xml');
+  });
 });

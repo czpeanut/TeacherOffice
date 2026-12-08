@@ -1,5 +1,6 @@
 import type { ChapterDoc } from '@lectern/model';
 import { parseStemWithInlineMath } from './oleqsClient.js';
+import { mermaidToSvg } from './mermaidToSvg.js';
 
 export interface TextbookSectionRef {
   id: string;
@@ -254,16 +255,13 @@ function visualToNodes(
   if (vis.kind === 'mermaid' && vis.code) {
     return [
       {
-        type: 'callout',
-        attrs: { variant: 'keypoint', title: vis.caption || '概念流程圖' },
-        content: vis.code
-          .split(/\r?\n/)
-          .filter((l) => l.trim() && !l.trim().startsWith('graph ') && !l.trim().startsWith('flowchart '))
-          .slice(0, 8)
-          .map((l) => ({
-            type: 'paragraph',
-            content: [{ type: 'text', text: l.trim() }],
-          })),
+        type: 'figure',
+        attrs: {
+          kind: 'svg',
+          caption: vis.caption || '概念流程圖',
+          svgMarkup: mermaidToSvg(vis.code),
+          widthPercent: 90,
+        },
       },
     ];
   }

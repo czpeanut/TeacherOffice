@@ -1,4 +1,5 @@
 import type { Board, BoardObject, BoardPage, ChapterDoc } from '@lectern/model';
+import { looksLikeMermaidFlowchart, mermaidToSvg } from './mermaidToSvg.js';
 
 interface GenericNode {
   type?: string;
@@ -250,11 +251,29 @@ export function generateSlidesFromChapter(
           color: '#94a3b8',
           strokeWidth: 1.5,
         }),
-        makeText(`${keyPrefix}-body`, bodyText.slice(0, 520), 64, cardY + 14, 832, cardH - 28, {
-          fontSize: 18,
-          color: '#1e293b',
-        }),
       );
+      if (looksLikeMermaidFlowchart(bodyText)) {
+        const svg = mermaidToSvg(bodyText);
+        objects.push({
+          id: `${keyPrefix}-svg`,
+          kind: 'image',
+          x: 56,
+          y: cardY + 10,
+          width: 848,
+          rotation: 0,
+          data: {
+            src: `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`,
+            height: cardH - 20,
+          },
+        });
+      } else {
+        objects.push(
+          makeText(`${keyPrefix}-body`, bodyText.slice(0, 520), 64, cardY + 14, 832, cardH - 28, {
+            fontSize: 18,
+            color: '#1e293b',
+          }),
+        );
+      }
     } else {
       const boardY = subText ? 122 : 114;
       const boardH = 512 - boardY;
