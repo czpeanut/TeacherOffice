@@ -35,20 +35,71 @@ function escapeHtml(text: string): string {
 
 function renderInlineMathText(raw: string): string {
   const tokens: string[] = [];
-  const regex = /\$([^$\n]+?)\$/g;
+  const regex = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
   let lastIdx = 0;
   let match: RegExpExecArray | null;
   while ((match = regex.exec(raw)) !== null) {
     if (match.index > lastIdx) {
       tokens.push(escapeHtml(raw.slice(lastIdx, match.index)));
     }
-    tokens.push(renderMathToHtml((match[1] ?? '').trim(), { displayMode: false }));
+    const latex = (match[1] ?? match[2] ?? '').trim();
+    tokens.push(renderMathToHtml(latex, { displayMode: false }));
     lastIdx = regex.lastIndex;
   }
   if (lastIdx < raw.length) {
     tokens.push(escapeHtml(raw.slice(lastIdx)));
   }
   return tokens.join('');
+}
+
+function MathEditableText({
+  value,
+  onChange,
+  placeholder,
+  className = '',
+  inputClassName = '',
+  align = 'left',
+}: {
+  value: string;
+  onChange: (val: string) => void;
+  placeholder?: string;
+  className?: string;
+  inputClassName?: string;
+  align?: 'left' | 'center';
+}) {
+  const [editing, setEditing] = useState(false);
+  if (editing) {
+    return (
+      <input
+        type="text"
+        autoFocus
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onBlur={() => setEditing(false)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === 'Escape') {
+            setEditing(false);
+          }
+        }}
+        placeholder={placeholder}
+        className={inputClassName || className}
+      />
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => setEditing(true)}
+      title="點擊編輯（支援 $LaTeX$ 公式）"
+      className={`${className} ${align === 'center' ? 'text-center justify-center' : 'text-left'} cursor-text`}
+    >
+      {value ? (
+        <span dangerouslySetInnerHTML={{ __html: renderInlineMathText(value) }} />
+      ) : (
+        <span className="text-slate-400">{placeholder ?? '點擊輸入…'}</span>
+      )}
+    </button>
+  );
 }
 
 function genId(prefix: string) {
@@ -549,10 +600,9 @@ function SubtitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) 
           {deleteBtn}
         </div>
         <div className="flex items-baseline justify-between gap-2">
-          <input
-            type="text"
+          <MathEditableText
             value={title}
-            onChange={(e) => updateAttributes({ title: e.target.value })}
+            onChange={(val) => updateAttributes({ title: val })}
             placeholder="輸入雜誌風段落標題"
             className="min-w-0 flex-1 bg-transparent font-serif text-lg font-bold text-stone-900 focus:outline-none"
           />
@@ -579,10 +629,9 @@ function SubtitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) 
             placeholder="壹"
             className="w-12 shrink-0 border-2 border-slate-800 bg-amber-200 px-1.5 py-0.5 text-center text-xs font-bold text-slate-900 focus:outline-none"
           />
-          <input
-            type="text"
+          <MathEditableText
             value={title}
-            onChange={(e) => updateAttributes({ title: e.target.value })}
+            onChange={(val) => updateAttributes({ title: val })}
             placeholder="輸入重點標題"
             className="min-w-0 flex-1 bg-gradient-to-b from-transparent via-transparent to-amber-200/80 px-1 text-base font-extrabold text-slate-900 focus:outline-none"
           />
@@ -623,10 +672,9 @@ function SubtitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) 
               placeholder="STEP / 重點提示"
               className="block w-full bg-transparent text-[10px] font-bold tracking-wider uppercase text-cyan-800 focus:outline-none"
             />
-            <input
-              type="text"
+            <MathEditableText
               value={title}
-              onChange={(e) => updateAttributes({ title: e.target.value })}
+              onChange={(val) => updateAttributes({ title: val })}
               placeholder="輸入模組化段落標題"
               className="w-full bg-transparent text-base font-bold text-slate-900 focus:outline-none"
             />
@@ -650,10 +698,9 @@ function SubtitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) 
             className="w-8 bg-transparent text-center font-bold text-slate-900 focus:outline-none"
           />
           <span className="font-bold text-slate-900">]</span>
-          <input
-            type="text"
+          <MathEditableText
             value={title}
-            onChange={(e) => updateAttributes({ title: e.target.value })}
+            onChange={(val) => updateAttributes({ title: val })}
             placeholder="輸入學術章節標題"
             className="min-w-0 flex-1 bg-transparent text-base font-bold text-slate-950 focus:outline-none"
           />
@@ -686,10 +733,9 @@ function SubtitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) 
           placeholder="壹"
           className="w-16 shrink-0 bg-slate-900 py-0.5 pl-2 pr-3 text-center text-xs font-bold text-white [clip-path:polygon(0_0,85%_0,100%_100%,0_100%)] focus:outline-none"
         />
-        <input
-          type="text"
+        <MathEditableText
           value={title}
-          onChange={(e) => updateAttributes({ title: e.target.value })}
+          onChange={(val) => updateAttributes({ title: val })}
           placeholder="輸入副標題（例：核心觀念整理）"
           className="min-w-0 flex-1 bg-transparent text-base font-extrabold text-slate-950 focus:outline-none"
         />
@@ -1063,11 +1109,12 @@ function ChoicesView({ node, updateAttributes, deleteNode }: NodeViewProps) {
             >
               {getLabel(idx)}
             </button>
-            <input
-              type="text"
+            <MathEditableText
               value={getChoiceText(item)}
-              onChange={(e) => updateItem(idx, { text: e.target.value, content: undefined })}
-              className="flex-1 bg-transparent text-sm focus:outline-none"
+              onChange={(val) => updateItem(idx, { text: val, content: undefined })}
+              placeholder={`選項 ${idx + 1}`}
+              className="flex-1 text-sm text-slate-800"
+              inputClassName="flex-1 bg-transparent text-sm focus:outline-none"
             />
           </div>
         ))}
@@ -1853,12 +1900,13 @@ function FigureView({ node, updateAttributes, deleteNode }: NodeViewProps) {
           可從「3D 立體模組」一鍵插入線稿，或貼上圖片
         </div>
       )}
-      <input
-        type="text"
+      <MathEditableText
         value={caption}
-        onChange={(e) => updateAttributes({ caption: e.target.value })}
+        onChange={(val) => updateAttributes({ caption: val })}
         placeholder="輸入圖說（選填）"
-        className="mt-2 w-full text-center text-xs text-slate-600 focus:bg-slate-50 focus:outline-none"
+        align="center"
+        className="mt-2 inline-flex w-full justify-center text-xs text-slate-600"
+        inputClassName="mt-2 w-full text-center text-xs text-slate-600 focus:bg-slate-50 focus:outline-none"
       />
     </NodeViewWrapper>
   );

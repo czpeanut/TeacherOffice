@@ -463,7 +463,7 @@ function moduleConceptsAndExamplesToBlocks(
         type: 'solution',
         attrs: {
           teacherOnly: true,
-          shortAnswer: ex.hint_md ? ex.hint_md.slice(0, 40) : '',
+          shortAnswer: ex.hint_md ?? '',
         },
         content: markdownToParagraphNodes(ex.solution_md),
       });
@@ -745,7 +745,7 @@ export function extractScopedPickerQuestions(
           type: 'solution',
           attrs: {
             teacherOnly: true,
-            shortAnswer: wex.hint_md ? wex.hint_md.slice(0, 40) : '',
+            shortAnswer: wex.hint_md ?? '',
           },
           content: markdownToParagraphNodes(wex.solution_md),
         });
@@ -760,7 +760,7 @@ export function extractScopedPickerQuestions(
           knowledgePoints: kps,
           questionTypeLabel: '講解例題',
           stemMarkdown: wex.problem_md,
-          answerLabel: wex.hint_md ? `提示：${wex.hint_md.slice(0, 30)}` : undefined,
+          answerLabel: wex.hint_md ? `提示：${wex.hint_md}` : undefined,
           exerciseNode: {
             type: 'exercise',
             attrs: {
@@ -779,7 +779,7 @@ export function extractScopedPickerQuestions(
                 type: 'solution',
                 attrs: {
                   teacherOnly: true,
-                  shortAnswer: wex.hint_md ? wex.hint_md.slice(0, 40) : '',
+                  shortAnswer: wex.hint_md ?? '',
                 },
                 content: markdownToParagraphNodes(wex.solution_md),
               },

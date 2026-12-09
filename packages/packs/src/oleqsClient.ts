@@ -131,10 +131,15 @@ export async function fetchOleqsBankDocument(
 
 export function parseStemWithInlineMath(stem: string): Array<Record<string, unknown>> {
   const nodes: Array<Record<string, unknown>> = [];
-  const parts = stem.split(/(\$[^$\n]+\$)/g);
+  const parts = stem.split(/(\$\$[^$\n]+\$\$|\$[^$\n]+\$)/g);
   for (const part of parts) {
     if (!part) continue;
-    if (part.startsWith('$') && part.endsWith('$') && part.length > 2) {
+    if (part.startsWith('$$') && part.endsWith('$$') && part.length > 4) {
+      nodes.push({
+        type: 'mathInline',
+        attrs: { latex: part.slice(2, -2).trim(), chemistry: false },
+      });
+    } else if (part.startsWith('$') && part.endsWith('$') && part.length > 2) {
       nodes.push({
         type: 'mathInline',
         attrs: { latex: part.slice(1, -1).trim(), chemistry: false },

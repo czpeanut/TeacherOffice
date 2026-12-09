@@ -660,11 +660,11 @@ export function WorkspaceView({
       </div>
 
       <div className="border-t border-slate-200 pt-3">
-        <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-xs font-bold uppercase tracking-wide text-slate-500">
+        <div className="mb-2 space-y-1.5">
+          <h2 className="whitespace-nowrap text-xs font-bold uppercase tracking-wide text-slate-500">
             國高中章節觀念講義
           </h2>
-          <div className="flex items-center gap-1">
+          <div className="grid grid-cols-3 gap-1">
             {(
               [
                 { id: 'all', label: '全部' },
@@ -676,7 +676,7 @@ export function WorkspaceView({
                 key={s.id}
                 type="button"
                 onClick={() => setConceptStage(s.id)}
-                className={`rounded px-1.5 py-0.5 text-[11px] font-medium cursor-pointer ${
+                className={`whitespace-nowrap px-1.5 py-1 text-center text-[11px] font-medium cursor-pointer ${
                   conceptStage === s.id
                     ? 'bg-slate-900 text-white'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -687,7 +687,7 @@ export function WorkspaceView({
             ))}
           </div>
         </div>
-        <div className="mb-1.5 flex flex-wrap gap-1">
+        <div className="mb-1.5 grid grid-cols-3 gap-1">
           {(
             [
               { id: 'all', label: '全科' },
@@ -702,9 +702,9 @@ export function WorkspaceView({
               key={sub.id}
               type="button"
               onClick={() => setConceptSubject(sub.id)}
-              className={`rounded px-1.5 py-0.5 text-[11px] font-medium cursor-pointer ${
+              className={`whitespace-nowrap px-1.5 py-1 text-center text-[11px] font-medium cursor-pointer ${
                 conceptSubject === sub.id
-                  ? 'bg-indigo-600 text-white'
+                  ? 'bg-indigo-700 text-white'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
