@@ -113,6 +113,8 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
   const [replayProgress, setReplayProgress] = useState(1);
 
   const svgRef = useRef<SVGSVGElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [stageBox, setStageBox] = useState<{ w: number; h: number } | null>(null);
   const dragStateRef = useRef<{
     id: string;
     startX: number;
@@ -120,6 +122,22 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
     origX: number;
     origY: number;
   } | null>(null);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const update = () => {
+      const availW = Math.max(240, el.clientWidth - 24);
+      const availH = Math.max(135, el.clientHeight - 24);
+      const fitW = Math.min(availW, availH * (16 / 9), 1024);
+      const fitH = fitW * (9 / 16);
+      setStageBox({ w: Math.round(fitW), h: Math.round(fitH) });
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [presentMode]);
 
   const currentPage: BoardPage = board.pages[pageIdx] ?? board.pages[0];
 
@@ -172,8 +190,17 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
   };
 
   const getSvgCoords = (e: ReactPointerEvent<SVGSVGElement>): [number, number] => {
-    const rect = svgRef.current?.getBoundingClientRect();
-    if (!rect) return [0, 0];
+    const svg = svgRef.current;
+    if (!svg) return [0, 0];
+    const ctm = svg.getScreenCTM();
+    if (ctm) {
+      const pt = svg.createSVGPoint();
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+      const mapped = pt.matrixTransform(ctm.inverse());
+      return [mapped.x, mapped.y];
+    }
+    const rect = svg.getBoundingClientRect();
     return [
       ((e.clientX - rect.left) / rect.width) * 960,
       ((e.clientY - rect.top) / rect.height) * 540,
@@ -703,8 +730,18 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
         )}
 
         {/* 16:9 Vector Canvas */}
-        <div className="flex flex-1 flex-col items-center justify-center bg-slate-200/70 p-4 overflow-auto">
-          <div className="relative w-full max-w-4xl aspect-video rounded-xl bg-white shadow-lg overflow-hidden">
+        <div
+          ref={stageRef}
+          className="flex flex-1 min-h-0 min-w-0 items-center justify-center bg-slate-200/70 p-3 overflow-hidden"
+        >
+          <div
+            className="relative shrink-0 bg-white shadow-lg overflow-hidden border border-slate-300"
+            style={
+              stageBox
+                ? { width: `${stageBox.w}px`, height: `${stageBox.h}px` }
+                : { width: '100%', maxWidth: '896px', aspectRatio: '16 / 9' }
+            }
+          >
             <svg
               ref={svgRef}
               viewBox="0 0 960 540"
