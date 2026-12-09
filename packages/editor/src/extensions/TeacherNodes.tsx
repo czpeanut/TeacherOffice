@@ -20,7 +20,7 @@ import {
   Sigma,
   Trash2,
 } from 'lucide-react';
-import { renderMathToHtml } from '@lectern/math';
+import { looksLikeMermaidFlowchart, mermaidToSvg, renderMathToHtml } from '@lectern/math';
 import { useEditorContext } from '../EditorContext.js';
 import { resolveStyleTheme } from '../themePresets.js';
 
@@ -1533,6 +1533,23 @@ function CalloutView({ node, updateAttributes, deleteNode, editor, getPos }: Nod
   const variant = (node.attrs.variant as string) ?? 'concept';
   const title = (node.attrs.title as string) ?? '';
   const meta = CALLOUT_LABELS[variant] ?? CALLOUT_LABELS.concept;
+  const rawCalloutText = node.textBetween(0, node.content.size, '\n');
+  const isMermaid = looksLikeMermaidFlowchart(rawCalloutText);
+  const mermaidSvg = isMermaid ? mermaidToSvg(rawCalloutText) : '';
+  const renderCalloutBody = (cls: string) =>
+    isMermaid ? (
+      <>
+        <div
+          className="my-2 overflow-x-auto border border-slate-200 bg-white p-2 [&_svg]:mx-auto [&_svg]:max-h-80 [&_svg]:w-auto"
+          contentEditable={false}
+          dangerouslySetInnerHTML={{ __html: mermaidSvg }}
+        />
+        <NodeViewContent className="hidden" aria-hidden="true" />
+      </>
+    ) : (
+      <NodeViewContent className={cls} />
+    );
+
   const extraBorder =
     variant === 'warning'
       ? 'border-dashed'
@@ -1669,7 +1686,7 @@ function CalloutView({ node, updateAttributes, deleteNode, editor, getPos }: Nod
           </div>
           {controls}
         </div>
-        <NodeViewContent className="space-y-1 pl-6 font-serif text-sm text-stone-900" />
+        {renderCalloutBody('space-y-1 pl-6 font-serif text-sm text-stone-900')}
         {quickExampleFooter}
       </NodeViewWrapper>
     );
@@ -1695,7 +1712,7 @@ function CalloutView({ node, updateAttributes, deleteNode, editor, getPos }: Nod
           </div>
           {controls}
         </div>
-        <NodeViewContent className="space-y-1 text-sm leading-7 text-slate-900" />
+        {renderCalloutBody('space-y-1 text-sm leading-7 text-slate-900')}
         {quickExampleFooter}
       </NodeViewWrapper>
     );
@@ -1723,7 +1740,7 @@ function CalloutView({ node, updateAttributes, deleteNode, editor, getPos }: Nod
           {controls}
         </div>
         <div className="bg-cyan-50/30 p-3.5">
-          <NodeViewContent className="space-y-1 text-sm text-slate-900" />
+          {renderCalloutBody('space-y-1 text-sm text-slate-900')}
           {quickExampleFooter}
         </div>
       </NodeViewWrapper>
@@ -1746,7 +1763,7 @@ function CalloutView({ node, updateAttributes, deleteNode, editor, getPos }: Nod
           </div>
           {controls}
         </div>
-        <NodeViewContent className="space-y-1 font-serif text-sm text-slate-900" />
+        {renderCalloutBody('space-y-1 font-serif text-sm text-slate-900')}
         {quickExampleFooter}
       </NodeViewWrapper>
     );
@@ -1779,7 +1796,7 @@ function CalloutView({ node, updateAttributes, deleteNode, editor, getPos }: Nod
         </div>
         {controls}
       </div>
-      <NodeViewContent className="space-y-1 text-sm text-slate-900" />
+      {renderCalloutBody('space-y-1 text-sm text-slate-900')}
       {quickExampleFooter}
     </NodeViewWrapper>
   );

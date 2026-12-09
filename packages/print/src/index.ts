@@ -1,4 +1,4 @@
-import { renderMathToHtml } from '@lectern/math';
+import { looksLikeMermaidFlowchart, mermaidToSvg, renderMathToHtml } from '@lectern/math';
 import type { ChapterDoc, DocumentStyleTheme, LayoutPreset, ProjectMeta } from '@lectern/model';
 
 export type PrintEdition = 'student' | 'teacher' | 'answer-sheet';
@@ -447,9 +447,19 @@ export function renderNodeToHtml(
         'classical-note': '原文注釋',
       };
       const badge = badgeMap[variant] ?? '觀念框';
+      const extractText = (n: GenericNode): string =>
+        n.type === 'text'
+          ? (n.text ?? '')
+          : Array.isArray(n.content)
+            ? n.content.map(extractText).join(n.type === 'paragraph' ? '' : '\n')
+            : '';
+      const rawText = extractText(node);
+      const bodyHtml = looksLikeMermaidFlowchart(rawText)
+        ? `<div style="margin:6px 0;text-align:center;">${mermaidToSvg(rawText)}</div>`
+        : childrenHtml;
       return `<div class="callout-box" data-variant="${escapeHtml(variant)}"><div style="margin-bottom:4px;"><span class="callout-badge">${badge}</span>${
         node.attrs?.title ? `<strong>${escapeHtml(String(node.attrs.title))}</strong>` : ''
-      }</div>${childrenHtml}</div>`;
+      }</div>${bodyHtml}</div>`;
     }
     case 'figure': {
       const svg = String(node.attrs?.svgMarkup ?? '');

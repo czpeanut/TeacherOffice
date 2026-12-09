@@ -75,3 +75,5 @@ function escapeHtml(raw: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
+
+export { looksLikeMermaidFlowchart, mermaidToSvg } from './mermaidToSvg.js';
