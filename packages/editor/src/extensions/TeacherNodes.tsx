@@ -20,8 +20,36 @@ import {
   Sigma,
   Trash2,
 } from 'lucide-react';
+import { renderMathToHtml } from '@lectern/math';
 import { useEditorContext } from '../EditorContext.js';
 import { resolveStyleTheme } from '../themePresets.js';
+
+function escapeHtml(text: string): string {
+  return text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function renderInlineMathText(raw: string): string {
+  const tokens: string[] = [];
+  const regex = /\$([^$\n]+?)\$/g;
+  let lastIdx = 0;
+  let match: RegExpExecArray | null;
+  while ((match = regex.exec(raw)) !== null) {
+    if (match.index > lastIdx) {
+      tokens.push(escapeHtml(raw.slice(lastIdx, match.index)));
+    }
+    tokens.push(renderMathToHtml((match[1] ?? '').trim(), { displayMode: false }));
+    lastIdx = regex.lastIndex;
+  }
+  if (lastIdx < raw.length) {
+    tokens.push(escapeHtml(raw.slice(lastIdx)));
+  }
+  return tokens.join('');
+}
 
 function genId(prefix: string) {
   return `${prefix}-${Math.random().toString(36).slice(2, 8)}`;
@@ -1082,6 +1110,7 @@ function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   const { edition, styleTheme } = useEditorContext();
   const st = resolveStyleTheme(styleTheme);
   const shortAnswer = (node.attrs.shortAnswer as string) ?? '';
+  const [editingShort, setEditingShort] = useState(false);
 
   if (edition === 'student') {
     return (
@@ -1116,19 +1145,44 @@ function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   return (
     <NodeViewWrapper className={wrapperClass}>
       <div className="mb-1.5 flex items-center justify-between gap-2 text-xs" contentEditable={false}>
-        <div className="flex items-center gap-2">
-          <span className={`inline-flex items-center gap-1 ${badgeClass}`}>
+        <div className="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+          <span className={`inline-flex shrink-0 items-center gap-1 ${badgeClass}`}>
             <Eye className="h-3 w-3 print:hidden" /> {st === 'buxiban' ? '[解]' : '詳解（僅教師版）'}
           </span>
-          <input
-            type="text"
-            value={shortAnswer}
-            onChange={(e) => updateAttributes({ shortAnswer: e.target.value })}
-            placeholder="簡答（供獨立答案表彙整，如：(A)）"
-            className="w-52 border border-slate-300 bg-white px-2 py-0.5 text-xs focus:outline-none print:hidden"
-          />
+          {editingShort ? (
+            <input
+              type="text"
+              autoFocus
+              value={shortAnswer}
+              onChange={(e) => updateAttributes({ shortAnswer: e.target.value })}
+              onBlur={() => setEditingShort(false)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === 'Escape') {
+                  setEditingShort(false);
+                }
+              }}
+              placeholder="簡答（供獨立答案表彙整，如：(A) 或 $21.5\ \text{cm}$）"
+              className="min-w-[200px] flex-1 max-w-md border border-indigo-600 bg-white px-2 py-0.5 text-xs focus:outline-none print:hidden"
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setEditingShort(true)}
+              title="點擊編輯簡答（支援 $LaTeX$ 公式）"
+              className="inline-flex items-center gap-1 border border-slate-300 bg-white px-2 py-0.5 text-left text-xs text-slate-800 hover:border-indigo-700 cursor-text print:hidden"
+            >
+              {shortAnswer ? (
+                <span
+                  className="leading-snug"
+                  dangerouslySetInnerHTML={{ __html: renderInlineMathText(shortAnswer) }}
+                />
+              ) : (
+                <span className="text-slate-400">簡答（點擊輸入，如：(A)）</span>
+              )}
+            </button>
+          )}
         </div>
-        <button type="button" onClick={deleteNode} className="text-rose-500 cursor-pointer print:hidden">
+        <button type="button" onClick={deleteNode} className="shrink-0 text-rose-500 cursor-pointer print:hidden">
           <Trash2 className="h-3.5 w-3.5" />
         </button>
       </div>

@@ -509,8 +509,17 @@ export function renderProjectToPrintHtml(
     for (const ch of chapters) {
       collectAnswerSheetRows(ch.content as GenericNode[], rows, counter);
     }
+    const renderAns = (raw: string) =>
+      raw.replace(/\$([^$\n]+?)\$/g, (_, latex: string) =>
+        renderMathToHtml(latex.trim(), { displayMode: false }),
+      );
     const tableRows = rows
-      .map((r) => `<tr><td>第 ${r.num} 題</td><td>${escapeHtml(r.answer)}</td></tr>`)
+      .map(
+        (r) =>
+          `<tr><td>第 ${r.num} 題</td><td>${
+            r.answer.includes('$') ? renderAns(escapeHtml(r.answer)) : escapeHtml(r.answer)
+          }</td></tr>`,
+      )
       .join('');
     return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>${escapeHtml(
       project.name,
