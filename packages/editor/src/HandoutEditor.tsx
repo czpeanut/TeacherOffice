@@ -25,6 +25,8 @@ import {
   AArrowUp,
   Bold,
   BookPlus,
+  ChevronDown,
+  ChevronUp,
   Columns2,
   Eraser,
   Eye,
@@ -324,11 +326,11 @@ const SLASH_COMMANDS: SlashCommandItem[] = [
 
 function RibbonGroup({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col justify-between border-r border-slate-300 pr-3 mr-1 last:border-r-0 last:pr-0">
-      <div className="flex flex-wrap items-center gap-1.5">{children}</div>
-      <div className="mt-1 text-center text-[11px] font-medium text-slate-500 select-none">
-        {label}
-      </div>
+    <div
+      title={label}
+      className="flex shrink-0 items-center gap-1 border-r border-slate-300 pr-2 mr-1 last:border-r-0 last:pr-0"
+    >
+      {children}
     </div>
   );
 }
@@ -355,16 +357,19 @@ export function HandoutEditor({
 }: HandoutEditorProps) {
   const [ribbonTab, setRibbonTab] = useState<RibbonTab>('home');
   const [ribbonMobileOpen, setRibbonMobileOpen] = useState(false);
+  const [ribbonDesktopOpen, setRibbonDesktopOpen] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true,
   );
   const [zoom, setZoom] = useState(100);
   const [deskWidth, setDeskWidth] = useState(0);
+  const [contentHeight, setContentHeight] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
   const [marginPreset, setMarginPreset] = useState<MarginPreset>('normal');
   const [paperSize, setPaperSize] = useState<PaperSize>('A4');
   const [orientation, setOrientation] = useState<Orientation>('portrait');
   const [twoColumns, setTwoColumns] = useState(false);
-  const [showRuler, setShowRuler] = useState(true);
+  const [showRuler, setShowRuler] = useState(false);
   const [pageHeaderText, setPageHeaderText] = useState('');
   const [tableGridOpen, setTableGridOpen] = useState(false);
   const [tableHover, setTableHover] = useState({ rows: 3, cols: 3 });
@@ -375,6 +380,7 @@ export function HandoutEditor({
   const lastChapterIdRef = useRef(chapterId);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const deskRef = useRef<HTMLDivElement>(null);
+  const paperContentRef = useRef<HTMLDivElement>(null);
   const onOpenQuestionPickerRef = useRef(onOpenQuestionPicker);
 
   useEffect(() => {
@@ -390,6 +396,16 @@ export function HandoutEditor({
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+
+  useEffect(() => {
+    const el = paperContentRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const update = () => setContentHeight(el.scrollHeight);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [chapterId]);
 
   const extensions = useMemo(
     () => [
@@ -549,6 +565,12 @@ export function HandoutEditor({
   const effectiveScale = isCompactDesk
     ? Math.max(0.36, (deskWidth - 20) / paperWidthPx)
     : zoom / 100;
+  const pageGapPx = 20;
+  const pageCount = Math.max(
+    1,
+    Math.ceil((contentHeight + marginCfg.px * 2) / paperMinHeightPx),
+  );
+  const totalStackHeightPx = pageCount * paperMinHeightPx + (pageCount - 1) * pageGapPx;
 
   const activeTheme = resolveStyleTheme(styleTheme);
   const activeThemePreset = DOCUMENT_STYLE_THEMES[activeTheme];
@@ -568,13 +590,13 @@ export function HandoutEditor({
         {/* Word-style Grouped Ribbon (Fixed, never scrolls away) */}
         <div className="shrink-0 z-20 border-b border-slate-300 bg-slate-100">
           {/* Top Tab Strip */}
-          <div className="flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-1.5 md:gap-2 border-b border-slate-300 bg-white px-2 sm:px-3 pt-1.5 sm:pt-2">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-1 border-b border-slate-300 bg-white px-2 sm:px-3 pt-1">
             <div className="flex items-center gap-1 overflow-x-auto whitespace-nowrap">
               {leftSidebar && (
                 <button
                   type="button"
                   onClick={() => setSidebarOpen((v) => !v)}
-                  className={`md:hidden inline-flex items-center gap-1 border px-2.5 py-1.5 text-xs font-semibold shrink-0 cursor-pointer ${
+                  className={`md:hidden inline-flex items-center gap-1 border px-2 py-1 text-xs font-semibold shrink-0 cursor-pointer ${
                     sidebarOpen
                       ? 'border-indigo-700 bg-indigo-50 text-indigo-800'
                       : 'border-slate-300 bg-slate-50 text-slate-700'
@@ -598,8 +620,9 @@ export function HandoutEditor({
                   onClick={() => {
                     setRibbonTab(t.id);
                     setRibbonMobileOpen(true);
+                    setRibbonDesktopOpen(true);
                   }}
-                  className={`border-b-2 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold shrink-0 transition-colors cursor-pointer ${
+                  className={`border-b-2 px-2.5 sm:px-3.5 py-1 text-xs sm:text-sm font-semibold shrink-0 transition-colors cursor-pointer ${
                     ribbonTab === t.id
                       ? 'border-indigo-700 bg-slate-100 text-indigo-800'
                       : 'border-transparent text-slate-700 hover:bg-slate-50'
@@ -611,17 +634,17 @@ export function HandoutEditor({
               <button
                 type="button"
                 onClick={() => setRibbonMobileOpen((v) => !v)}
-                className="md:hidden ml-auto inline-flex items-center gap-1 border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 shrink-0 cursor-pointer"
+                className="md:hidden ml-auto inline-flex items-center gap-1 border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-semibold text-slate-700 shrink-0 cursor-pointer"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
-                {ribbonMobileOpen ? '收合工具' : '展開工具'}
+                {ribbonMobileOpen ? '收合' : '工具'}
               </button>
             </div>
 
-            <div className="mb-1.5 flex items-center gap-1.5 sm:gap-2 overflow-x-auto whitespace-nowrap">
+            <div className="mb-1 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
               {onStyleThemeChange && (
                 <div
-                  className="flex items-center gap-1 border border-slate-300 bg-slate-50 px-1.5 py-0.5 shrink-0"
+                  className="flex items-center gap-0.5 border border-slate-300 bg-slate-50 px-1 py-0.5 shrink-0"
                   title="切換講義版型風格（5 種）"
                 >
                   <span className="px-1 text-[11px] font-semibold text-slate-500">版型：</span>
@@ -633,14 +656,14 @@ export function HandoutEditor({
                         type="button"
                         onClick={() => onStyleThemeChange(preset.id)}
                         title={preset.desc}
-                        className={`inline-flex h-7 items-center gap-1 px-2 text-xs font-medium transition-colors cursor-pointer ${
+                        className={`inline-flex h-6 items-center gap-1 px-1.5 text-[11px] font-medium transition-colors cursor-pointer ${
                           active
                             ? 'bg-slate-900 text-white'
                             : 'text-slate-700 hover:bg-slate-200/70'
                         }`}
                       >
                         <span
-                          className="h-2.5 w-2.5 border"
+                          className="h-2 w-2 border"
                           style={{
                             backgroundColor: preset.swatchBg,
                             borderColor: preset.swatchAccent,
@@ -657,7 +680,7 @@ export function HandoutEditor({
                 <button
                   type="button"
                   onClick={() => onOpenQuestionPicker({ defaultAs: 'exercise' })}
-                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 border px-3 text-xs font-bold transition-all cursor-pointer ${
+                  className={`inline-flex h-7 shrink-0 items-center gap-1 border px-2.5 text-xs font-bold transition-all cursor-pointer ${
                     questionPickerOpen
                       ? 'border-indigo-900 bg-indigo-700 text-white'
                       : 'lectern-gradient-btn border-slate-900 text-white'
@@ -672,30 +695,47 @@ export function HandoutEditor({
                 <button
                   type="button"
                   onClick={() => onEditionChange('student')}
-                  className={`inline-flex h-7 sm:h-8 items-center gap-1 px-2.5 sm:px-3 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                  className={`inline-flex h-6 items-center gap-1 px-2 text-xs font-medium transition-colors cursor-pointer ${
                     edition === 'student' ? 'bg-slate-900 text-white' : 'text-slate-700'
                   }`}
                 >
-                  <EyeOff className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> 學生版
+                  <EyeOff className="h-3.5 w-3.5" /> 學生版
                 </button>
                 <button
                   type="button"
                   onClick={() => onEditionChange('teacher')}
-                  className={`inline-flex h-7 sm:h-8 items-center gap-1 px-2.5 sm:px-3 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                  className={`inline-flex h-6 items-center gap-1 px-2 text-xs font-medium transition-colors cursor-pointer ${
                     edition === 'teacher' ? 'bg-indigo-700 text-white' : 'text-slate-700'
                   }`}
                 >
-                  <Eye className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> 教師版
+                  <Eye className="h-3.5 w-3.5" /> 教師版
                 </button>
               </div>
+
+              <button
+                type="button"
+                onClick={() => setRibbonDesktopOpen((v) => !v)}
+                title={ribbonDesktopOpen ? '收合工具列以加大編輯區' : '展開工具列'}
+                className="hidden md:inline-flex h-7 items-center gap-1 border border-slate-300 bg-slate-50 px-2 text-[11px] font-semibold text-slate-600 hover:border-slate-900 hover:text-slate-900 shrink-0 cursor-pointer"
+              >
+                {ribbonDesktopOpen ? (
+                  <>
+                    <ChevronUp className="h-3.5 w-3.5" /> 收合
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="h-3.5 w-3.5" /> 工具列
+                  </>
+                )}
+              </button>
             </div>
           </div>
 
-          {/* Ribbon Grouped Body */}
+          {/* Ribbon Grouped Body (Single slim scrollable row, collapsible) */}
           <div
-            className={`${
-              ribbonMobileOpen ? 'flex' : 'hidden md:flex'
-            } flex-nowrap md:flex-wrap items-stretch gap-2 px-3 py-2 text-sm overflow-x-auto`}
+            className={`${ribbonMobileOpen ? 'flex' : 'hidden'} ${
+              ribbonDesktopOpen ? 'md:flex' : 'md:hidden'
+            } flex-nowrap items-center gap-1.5 px-3 py-1 text-xs overflow-x-auto`}
           >
             {ribbonTab === 'home' && (
               <>
@@ -1350,138 +1390,187 @@ export function HandoutEditor({
               </div>
             )}
 
-            {/* Word-style Centered Paper Desk (auto-scales to fit mobile screens) */}
+            {/* Word-style Centered Paper Desk (page-by-page cards + auto-scales on mobile) */}
             <div
               ref={deskRef}
-              className="flex-1 overflow-auto p-2.5 sm:p-5 flex justify-center items-start"
+              onScroll={(e) => {
+                const top = e.currentTarget.scrollTop;
+                const stride = (paperMinHeightPx + pageGapPx) * effectiveScale;
+                if (stride > 0) {
+                  const p = Math.min(pageCount, Math.max(1, Math.floor((top + stride * 0.35) / stride) + 1));
+                  if (p !== currentPage) setCurrentPage(p);
+                }
+              }}
+              className="flex-1 overflow-auto p-2.5 sm:p-4 flex justify-center items-start"
             >
               <div
                 className="relative shrink-0"
                 style={{
                   width: `${Math.round(paperWidthPx * effectiveScale)}px`,
-                  minHeight: `${Math.round(paperMinHeightPx * effectiveScale)}px`,
+                  minHeight: `${Math.round(totalStackHeightPx * effectiveScale)}px`,
                 }}
               >
                 <div
-                  className={`relative origin-top-left border border-slate-300 transition-all ${activeThemePreset.paperClass}`}
+                  className="relative origin-top-left transition-all"
                   style={{
                     width: `${paperWidthPx}px`,
-                    minHeight: `${paperMinHeightPx}px`,
-                    padding: `${marginCfg.px}px`,
+                    minHeight: `${totalStackHeightPx}px`,
                     transform: `scale(${effectiveScale})`,
                   }}
                 >
-                <div
-                  className="pointer-events-none absolute border-b border-r border-slate-300"
-                  style={{ top: marginCfg.px - 10, left: marginCfg.px - 10, width: 10, height: 10 }}
-                />
-                <div
-                  className="pointer-events-none absolute border-b border-l border-slate-300"
-                  style={{ top: marginCfg.px - 10, right: marginCfg.px - 10, width: 10, height: 10 }}
-                />
-
-                {pageHeaderText && (
-                  <div className="mb-4 border-b border-slate-200 pb-1 text-right text-xs text-slate-400 select-none">
-                    {pageHeaderText}
+                  {/* Individual Separated Page Cards Background Layer */}
+                  <div className="pointer-events-none absolute inset-0 z-0">
+                    {Array.from({ length: pageCount }).map((_, idx) => {
+                      const pageTop = idx * (paperMinHeightPx + pageGapPx);
+                      return (
+                        <div key={idx}>
+                          <div
+                            className={`absolute left-0 right-0 border border-slate-400 shadow-[0_2px_8px_rgba(15,23,42,0.08)] ${activeThemePreset.paperClass}`}
+                            style={{
+                              top: `${pageTop}px`,
+                              height: `${paperMinHeightPx}px`,
+                            }}
+                          >
+                            <div className="absolute right-2 top-2 z-20 border border-slate-300 bg-slate-50 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 shadow-xs">
+                              第 {idx + 1} / {pageCount} 頁
+                            </div>
+                          </div>
+                          {idx < pageCount - 1 && (
+                            <div
+                              className="absolute left-0 right-0 z-20 flex items-center justify-center border-y border-slate-300 bg-slate-200/95"
+                              style={{
+                                top: `${pageTop + paperMinHeightPx}px`,
+                                height: `${pageGapPx}px`,
+                              }}
+                            >
+                              <span className="border border-slate-300 bg-white px-2.5 py-0 text-[10px] font-semibold text-slate-600">
+                                第 {idx + 1} 頁結束 · 第 {idx + 2} 頁開始
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
-                )}
 
-                <div className={twoColumns ? 'columns-2 gap-8 [column-rule:1px_solid_#e2e8f0]' : ''}>
-                  <EditorContent
-                    editor={editor}
-                    className="prose prose-slate max-w-none focus:outline-none [&_.ProseMirror]:min-h-[780px] [&_.ProseMirror]:outline-none [&_.ProseMirror_table]:border-collapse [&_.ProseMirror_table]:w-full [&_.ProseMirror_td]:border [&_.ProseMirror_td]:border-slate-400 [&_.ProseMirror_td]:p-2 [&_.ProseMirror_th]:border [&_.ProseMirror_th]:border-slate-400 [&_.ProseMirror_th]:bg-slate-100 [&_.ProseMirror_th]:p-2 [&_.ProseMirror_img]:max-w-full"
-                  />
-                </div>
+                  {/* Continuous Editable Content Layer */}
+                  <div
+                    ref={paperContentRef}
+                    className="relative z-10"
+                    style={{ padding: `${marginCfg.px}px` }}
+                  >
+                    <div
+                      className="pointer-events-none absolute border-b border-r border-slate-300"
+                      style={{ top: marginCfg.px - 10, left: marginCfg.px - 10, width: 10, height: 10 }}
+                    />
+                    <div
+                      className="pointer-events-none absolute border-b border-l border-slate-300"
+                      style={{ top: marginCfg.px - 10, right: marginCfg.px - 10, width: 10, height: 10 }}
+                    />
 
-                {/* Persistent footer after basic exercises for adding custom questions */}
-                <div className="mt-8 border-2 border-dashed border-slate-300 bg-slate-50/90 p-3.5 transition-colors hover:border-indigo-600 print:hidden">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <div className="text-xs font-extrabold text-slate-900">
-                        基礎題目後擴充區（自選題／進階例題）
+                    {pageHeaderText && (
+                      <div className="mb-4 border-b border-slate-200 pb-1 text-right text-xs text-slate-400 select-none">
+                        {pageHeaderText}
                       </div>
-                      <div className="text-[11px] text-slate-500">
-                        可在下方直接新增空白題目，或開啟右側範圍題庫依難度與知識點挑選插入。
-                      </div>
+                    )}
+
+                    <div className={twoColumns ? 'columns-2 gap-8 [column-rule:1px_solid_#e2e8f0]' : ''}>
+                      <EditorContent
+                        editor={editor}
+                        className="prose prose-slate max-w-none focus:outline-none [&_.ProseMirror]:min-h-[780px] [&_.ProseMirror]:outline-none [&_.ProseMirror_table]:border-collapse [&_.ProseMirror_table]:w-full [&_.ProseMirror_td]:border [&_.ProseMirror_td]:border-slate-400 [&_.ProseMirror_td]:p-2 [&_.ProseMirror_th]:border [&_.ProseMirror_th]:border-slate-400 [&_.ProseMirror_th]:bg-slate-100 [&_.ProseMirror_th]:p-2 [&_.ProseMirror_img]:max-w-full"
+                      />
                     </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          editor
-                            .chain()
-                            .focus()
-                            .insertContentAt(editor.state.doc.content.size, {
-                              type: 'example',
-                              attrs: { id: `ex-${Math.random().toString(36).slice(2, 8)}`, title: '隨堂例題' },
-                              content: [
-                                {
-                                  type: 'paragraph',
-                                  content: [{ type: 'text', text: '（請輸入例題題目內容）' }],
-                                },
-                                {
-                                  type: 'solution',
-                                  attrs: { teacherOnly: true, shortAnswer: '' },
+
+                    {/* Persistent footer after basic exercises for adding custom questions */}
+                    <div className="mt-8 border-2 border-dashed border-slate-300 bg-slate-50/90 p-3.5 transition-colors hover:border-indigo-600 print:hidden">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                          <div className="text-xs font-extrabold text-slate-900">
+                            基礎題目後擴充區（自選題／進階例題）
+                          </div>
+                          <div className="text-[11px] text-slate-500">
+                            可在下方直接新增空白題目，或開啟右側範圍題庫依難度與知識點挑選插入。
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              editor
+                                .chain()
+                                .focus()
+                                .insertContentAt(editor.state.doc.content.size, {
+                                  type: 'example',
+                                  attrs: { id: `ex-${Math.random().toString(36).slice(2, 8)}`, title: '隨堂例題' },
                                   content: [
                                     {
                                       type: 'paragraph',
-                                      content: [{ type: 'text', text: '（請輸入教師詳解）' }],
+                                      content: [{ type: 'text', text: '（請輸入例題題目內容）' }],
+                                    },
+                                    {
+                                      type: 'solution',
+                                      attrs: { teacherOnly: true, shortAnswer: '' },
+                                      content: [
+                                        {
+                                          type: 'paragraph',
+                                          content: [{ type: 'text', text: '（請輸入教師詳解）' }],
+                                        },
+                                      ],
                                     },
                                   ],
-                                },
-                              ],
-                            })
-                            .run()
-                        }
-                        className="inline-flex h-8 items-center gap-1 border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-800 hover:border-slate-900 cursor-pointer"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                        新增空白例題
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          editor
-                            .chain()
-                            .focus()
-                            .insertContentAt(editor.state.doc.content.size, {
-                              type: 'exercise',
-                              attrs: { id: `q-${Math.random().toString(36).slice(2, 8)}`, points: 5 },
-                              content: [
-                                {
-                                  type: 'paragraph',
-                                  content: [{ type: 'text', text: '（請輸入練習題題幹）' }],
-                                },
-                                { type: 'answerSpace', attrs: { mode: 'lines', amount: 3 } },
-                                {
-                                  type: 'solution',
-                                  attrs: { teacherOnly: true, shortAnswer: '' },
+                                })
+                                .run()
+                            }
+                            className="inline-flex h-8 items-center gap-1 border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-800 hover:border-slate-900 cursor-pointer"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                            新增空白例題
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              editor
+                                .chain()
+                                .focus()
+                                .insertContentAt(editor.state.doc.content.size, {
+                                  type: 'exercise',
+                                  attrs: { id: `q-${Math.random().toString(36).slice(2, 8)}`, points: 5 },
                                   content: [
-                                    { type: 'paragraph', content: [{ type: 'text', text: '參考答案：' }] },
+                                    {
+                                      type: 'paragraph',
+                                      content: [{ type: 'text', text: '（請輸入練習題題幹）' }],
+                                    },
+                                    { type: 'answerSpace', attrs: { mode: 'lines', amount: 3 } },
+                                    {
+                                      type: 'solution',
+                                      attrs: { teacherOnly: true, shortAnswer: '' },
+                                      content: [
+                                        { type: 'paragraph', content: [{ type: 'text', text: '參考答案：' }] },
+                                      ],
+                                    },
                                   ],
-                                },
-                              ],
-                            })
-                            .run()
-                        }
-                        className="inline-flex h-8 items-center gap-1 border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-800 hover:border-slate-900 cursor-pointer"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                        新增空白練習題
-                      </button>
-                      {onOpenQuestionPicker && (
-                        <button
-                          type="button"
-                          onClick={() => onOpenQuestionPicker({ defaultAs: 'exercise' })}
-                          className="lectern-gradient-btn inline-flex h-8 items-center gap-1.5 border border-slate-900 px-3 text-xs font-bold text-white cursor-pointer"
-                        >
-                          <BookPlus className="h-3.5 w-3.5" />
-                          插入自選題（開啟右側題庫）
-                        </button>
-                      )}
+                                })
+                                .run()
+                            }
+                            className="inline-flex h-8 items-center gap-1 border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-800 hover:border-slate-900 cursor-pointer"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                            新增空白練習題
+                          </button>
+                          {onOpenQuestionPicker && (
+                            <button
+                              type="button"
+                              onClick={() => onOpenQuestionPicker({ defaultAs: 'exercise' })}
+                              className="lectern-gradient-btn inline-flex h-8 items-center gap-1.5 border border-slate-900 px-3 text-xs font-bold text-white cursor-pointer"
+                            >
+                              <BookPlus className="h-3.5 w-3.5" />
+                              插入自選題（開啟右側題庫）
+                            </button>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
                 </div>
               </div>
             </div>
@@ -1494,9 +1583,9 @@ export function HandoutEditor({
           )}
         </div>
 
-        {/* Word-style Bottom Status Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-300 bg-slate-100 px-3 sm:px-4 py-1.5 text-xs text-slate-700">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+        {/* Word-style Bottom Status Bar with Page Navigator */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-300 bg-slate-100 px-3 sm:px-4 py-1 text-xs text-slate-700">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {leftSidebar && (
               <button
                 type="button"
@@ -1506,10 +1595,36 @@ export function HandoutEditor({
                 {sidebarOpen ? '隱藏目錄' : '顯示目錄'}
               </button>
             )}
+            <span className="font-semibold text-indigo-700">
+              第 {currentPage} / {pageCount} 頁
+            </span>
+            {pageCount > 1 && (
+              <div className="hidden sm:flex items-center gap-1">
+                {Array.from({ length: Math.min(pageCount, 10) }).map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => {
+                      const el = deskRef.current;
+                      if (!el) return;
+                      const top = i * (paperMinHeightPx + pageGapPx) * effectiveScale;
+                      el.scrollTo({ top, behavior: 'smooth' });
+                      setCurrentPage(i + 1);
+                    }}
+                    className={`h-5 px-1.5 text-[11px] font-bold border cursor-pointer ${
+                      currentPage === i + 1
+                        ? 'border-indigo-700 bg-indigo-700 text-white'
+                        : 'border-slate-300 bg-white text-slate-600 hover:border-slate-900'
+                    }`}
+                  >
+                    P{i + 1}
+                  </button>
+                ))}
+              </div>
+            )}
             <span>字數：{wordCount}</span>
-            <span className="hidden sm:inline">
-              紙張：{paperSize} {orientation === 'portrait' ? '直向' : '橫向'} · 邊界：
-              {marginCfg.label} ({marginCfg.cm}cm)
+            <span className="hidden md:inline">
+              {paperSize} {orientation === 'portrait' ? '直向' : '橫向'} · {marginCfg.label}
             </span>
             <span>{edition === 'teacher' ? '教師版' : '學生版'}</span>
           </div>
@@ -1523,7 +1638,7 @@ export function HandoutEditor({
                 <button
                   type="button"
                   onClick={() => setZoom((z) => Math.max(70, z - 10))}
-                  className="p-1 hover:bg-slate-200 cursor-pointer"
+                  className="p-0.5 hover:bg-slate-200 cursor-pointer"
                   title="縮小"
                 >
                   <ZoomOut className="h-4 w-4" />
@@ -1532,7 +1647,7 @@ export function HandoutEditor({
                 <button
                   type="button"
                   onClick={() => setZoom((z) => Math.min(150, z + 10))}
-                  className="p-1 hover:bg-slate-200 cursor-pointer"
+                  className="p-0.5 hover:bg-slate-200 cursor-pointer"
                   title="放大"
                 >
                   <ZoomIn className="h-4 w-4" />
