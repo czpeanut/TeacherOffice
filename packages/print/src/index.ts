@@ -301,6 +301,27 @@ function escapeHtml(raw: string): string {
     .replace(/"/g, '&quot;');
 }
 
+function renderInlineMathInPrint(raw: string): string {
+  if (!raw.includes('$')) return escapeHtml(raw);
+  const regex = /(\$\$[^$\n]+\$\$|\$[^$\n]+\$)/g;
+  const tokens: string[] = [];
+  let lastIdx = 0;
+  let match: RegExpExecArray | null;
+  while ((match = regex.exec(raw)) !== null) {
+    if (match.index > lastIdx) {
+      tokens.push(escapeHtml(raw.slice(lastIdx, match.index)));
+    }
+    const token = match[0];
+    const latex = token.startsWith('$$') ? token.slice(2, -2).trim() : token.slice(1, -1).trim();
+    tokens.push(renderMathToHtml(latex, { displayMode: false }));
+    lastIdx = regex.lastIndex;
+  }
+  if (lastIdx < raw.length) {
+    tokens.push(escapeHtml(raw.slice(lastIdx)));
+  }
+  return tokens.join('');
+}
+
 export function renderNodeToHtml(
   node: GenericNode,
   options: PrintRenderOptions,
@@ -394,8 +415,8 @@ export function renderNodeToHtml(
     }
     case 'subtitleBar': {
       const tag = escapeHtml(String(node.attrs?.tag ?? ''));
-      const title = escapeHtml(String(node.attrs?.title ?? ''));
-      const note = escapeHtml(String(node.attrs?.note ?? ''));
+      const title = renderInlineMathInPrint(String(node.attrs?.title ?? ''));
+      const note = renderInlineMathInPrint(String(node.attrs?.note ?? ''));
       return `<div class="subtitle-bar"><div class="subtitle-bar-left">${
         tag ? `<span class="subtitle-bar-tag">${tag}</span>` : ''
       }<span class="subtitle-bar-main">${title}</span></div>${
@@ -404,7 +425,7 @@ export function renderNodeToHtml(
     }
     case 'example': {
       counters.example += 1;
-      const title = node.attrs?.title ? ` <strong>${escapeHtml(String(node.attrs.title))}</strong>` : '';
+      const title = node.attrs?.title ? ` <strong>${renderInlineMathInPrint(String(node.attrs.title))}</strong>` : '';
       return `<div class="block-example"><span class="block-badge">例題 ${counters.example}</span>${title}${childrenHtml}</div>`;
     }
     case 'exercise': {
@@ -413,7 +434,7 @@ export function renderNodeToHtml(
       return `<div class="block-exercise"><span class="block-badge">${counters.exercise}.</span>${pts}${childrenHtml}</div>`;
     }
     case 'questionGroup': {
-      const title = node.attrs?.title ? `<strong>${escapeHtml(String(node.attrs.title))}</strong>` : '';
+      const title = node.attrs?.title ? `<strong>${renderInlineMathInPrint(String(node.attrs.title))}</strong>` : '';
       return `<div class="block-question-group">${title}${childrenHtml}</div>`;
     }
     case 'choices': {
@@ -423,7 +444,7 @@ export function renderNodeToHtml(
         .map((item, idx) => {
           const label = `(${String.fromCharCode(65 + idx)})`;
           const cls = options.edition === 'teacher' && item.isCorrect ? 'choice-correct' : '';
-          return `<div class="${cls}">${label} ${escapeHtml(item.text ?? '')}</div>`;
+          return `<div class="${cls}">${label} ${renderInlineMathInPrint(item.text ?? '')}</div>`;
         })
         .join('');
       return `<div class="choices-grid" style="grid-template-columns:repeat(${cols},minmax(0,1fr));">${listHtml}</div>`;
@@ -458,7 +479,7 @@ export function renderNodeToHtml(
         ? `<div style="margin:6px 0;text-align:center;">${mermaidToSvg(rawText)}</div>`
         : childrenHtml;
       return `<div class="callout-box" data-variant="${escapeHtml(variant)}"><div style="margin-bottom:4px;"><span class="callout-badge">${badge}</span>${
-        node.attrs?.title ? `<strong>${escapeHtml(String(node.attrs.title))}</strong>` : ''
+        node.attrs?.title ? `<strong>${renderInlineMathInPrint(String(node.attrs.title))}</strong>` : ''
       }</div>${bodyHtml}</div>`;
     }
     case 'figure': {
@@ -469,7 +490,7 @@ export function renderNodeToHtml(
         : imageUrl
           ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(String(node.attrs?.caption ?? 'figure'))}" style="max-width:100%;max-height:240px;margin:0 auto;display:block;" />`
           : '';
-      const caption = node.attrs?.caption ? `<figcaption style="font-size:9pt;color:#475569;margin-top:4px;">${escapeHtml(String(node.attrs.caption))}</figcaption>` : '';
+      const caption = node.attrs?.caption ? `<figcaption style="font-size:9pt;color:#475569;margin-top:4px;">${renderInlineMathInPrint(String(node.attrs.caption))}</figcaption>` : '';
       return `<figure style="text-align:center;margin:8px 0;break-inside:avoid;">${media}${caption}</figure>`;
     }
     case 'pageBreak':
@@ -519,23 +540,17 @@ export function renderProjectToPrintHtml(
     for (const ch of chapters) {
       collectAnswerSheetRows(ch.content as GenericNode[], rows, counter);
     }
-    const renderAns = (raw: string) =>
-      raw.replace(/\$([^$\n]+?)\$/g, (_, latex: string) =>
-        renderMathToHtml(latex.trim(), { displayMode: false }),
-      );
     const tableRows = rows
       .map(
         (r) =>
-          `<tr><td>第 ${r.num} 題</td><td>${
-            r.answer.includes('$') ? renderAns(escapeHtml(r.answer)) : escapeHtml(r.answer)
-          }</td></tr>`,
+          `<tr><td>第 ${r.num} 題</td><td>${renderInlineMathInPrint(r.answer)}</td></tr>`,
       )
       .join('');
     return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>${escapeHtml(
       project.name,
-    )} - 答案卷</title><style>${css}</style></head><body><h2>${escapeHtml(
+    )} - 答案卷</title><link rel="stylesheet" href="./katex/katex.min.css"><style>${css}</style></head><body><div class="lectern-doc"><h2>${escapeHtml(
       project.name,
-    )} — 獨立簡答表</h2><table class="answer-sheet-table"><thead><tr><th>題號</th><th>參考答案</th></tr></thead><tbody>${tableRows}</tbody></table></body></html>`;
+    )} — 獨立簡答表</h2><table class="answer-sheet-table"><thead><tr><th>題號</th><th>參考答案</th></tr></thead><tbody>${tableRows}</tbody></table></div></body></html>`;
   }
 
   const counters = { example: 0, exercise: 0 };

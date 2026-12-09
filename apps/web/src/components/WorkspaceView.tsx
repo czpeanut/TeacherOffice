@@ -32,6 +32,7 @@ import {
   type TextbookIndex,
 } from '@lectern/packs';
 import { Badge, Button, Card, RollingTriangleLoader } from '@lectern/ui';
+import { PrintPreviewModal } from './PrintPreviewModal';
 import {
   ArrowDown,
   ArrowLeft,
@@ -1098,63 +1099,16 @@ export function WorkspaceView({
         />
       )}
 
-      {/* Print Preview Modal */}
-      {printOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 lectern-enter">
-          <div className="flex h-[88vh] w-full max-w-5xl flex-col border-2 border-slate-900 bg-white shadow-[10px_10px_0px_#0f172a]">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 px-4 py-3">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-slate-900">列印與 PDF 預覽</span>
-                {(['student', 'teacher', 'answer-sheet'] as PrintEdition[]).map((ed) => (
-                  <button
-                    key={ed}
-                    type="button"
-                    onClick={() => openPrintPreview(ed)}
-                    className={`border px-2.5 py-1 text-xs font-medium cursor-pointer ${
-                      printEdition === ed
-                        ? 'border-indigo-700 bg-indigo-700 text-white'
-                        : 'border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-200'
-                    }`}
-                  >
-                    {ed === 'student' ? '學生版' : ed === 'teacher' ? '教師版' : '獨立簡答表'}
-                  </button>
-                ))}
-              </div>
-              <div className="flex items-center gap-2">
-                <Button
-                  size="sm"
-                  onClick={() => {
-                    const w = window.open('', '_blank');
-                    if (w) {
-                      const htmlWithBase = printHtml.replace(
-                        '<head>',
-                        `<head><base href="${document.baseURI}">`,
-                      );
-                      w.document.write(htmlWithBase);
-                      w.document.close();
-                      w.onload = () => w.print();
-                    }
-                  }}
-                >
-                  <Printer className="h-4 w-4" /> 列印 / 另存 PDF
-                </Button>
-                <button
-                  type="button"
-                  onClick={() => setPrintOpen(false)}
-                  className="border border-slate-300 p-1.5 text-slate-500 hover:border-slate-900 hover:text-slate-900 cursor-pointer"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-            </div>
-            <iframe
-              title="Print Preview"
-              srcDoc={printHtml}
-              className="flex-1 w-full bg-white"
-            />
-          </div>
-        </div>
-      )}
+      {/* Word-style Page-by-Page Print Preview Modal */}
+      <PrintPreviewModal
+        open={printOpen}
+        html={printHtml}
+        edition={printEdition}
+        layout={project.layout}
+        projectName={project.name}
+        onChangeEdition={(ed) => openPrintPreview(ed)}
+        onClose={() => setPrintOpen(false)}
+      />
 
       {/* One-Click Slide Generation Options Modal */}
       {slideGenOpen && chapter && (() => {
