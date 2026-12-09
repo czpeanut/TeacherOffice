@@ -2,10 +2,22 @@ import { useEffect, useMemo, useRef, useState, type ChangeEvent, type ReactNode 
 import { EditorContent, useEditor, type Editor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
-import Table from '@tiptap/extension-table';
+import Table, { TableView } from '@tiptap/extension-table';
 import TableRow from '@tiptap/extension-table-row';
 import TableCell from '@tiptap/extension-table-cell';
 import TableHeader from '@tiptap/extension-table-header';
+
+class PaginatedTableView extends TableView {
+  override ignoreMutation(mutation: MutationRecord | { type: 'selection'; target: globalThis.Node }): boolean {
+    if (
+      mutation.type === 'attributes' &&
+      (mutation.attributeName === 'style' || mutation.attributeName === 'data-page-push')
+    ) {
+      return true;
+    }
+    return super.ignoreMutation(mutation as never);
+  }
+}
 import TextStyle from '@tiptap/extension-text-style';
 import FontFamily from '@tiptap/extension-font-family';
 import Color from '@tiptap/extension-color';
@@ -398,144 +410,172 @@ export function HandoutEditor({
     return () => ro.disconnect();
   }, []);
 
+  const paperDims = PAPER_DIMENSIONS_PX[paperSize];
+  const paperWidthPx = orientation === 'portrait' ? paperDims.w : paperDims.h;
+  const paperMinHeightPx = orientation === 'portrait' ? paperDims.h : paperDims.w;
+  const marginCfg = MARGIN_PRESETS[marginPreset];
+  const isCompactDesk = deskWidth > 0 && deskWidth < paperWidthPx + 24;
+  const effectiveScale = isCompactDesk
+    ? Math.max(0.36, (deskWidth - 20) / paperWidthPx)
+    : zoom / 100;
+
   useEffect(() => {
     const container = paperContentRef.current;
     if (!container || typeof ResizeObserver === 'undefined') return;
 
     const pageDims = PAPER_DIMENSIONS_PX[paperSize];
-    const pageW = orientation === 'portrait' ? pageDims.w : pageDims.h;
     const pageH = orientation === 'portrait' ? pageDims.h : pageDims.w;
     const marginPx = MARGIN_PRESETS[marginPreset].px;
     const gapPx = 20;
     const usableH = pageH - marginPx * 2;
 
     let rafId = 0;
+    let lastScrollH = -1;
     const runPagination = () => {
-      if (isPaginatingRef.current) return;
       const pmEl = container.querySelector('.ProseMirror') as HTMLElement | null;
       if (!pmEl) return;
 
       isPaginatingRef.current = true;
-      const children = Array.from(pmEl.children) as HTMLElement[];
+      try {
+        const children = Array.from(pmEl.children) as HTMLElement[];
 
-      // 1. Clear previous pagination pushes
-      for (const child of children) {
-        if (child.dataset.pagePush) {
-          child.style.marginTop = '';
-          delete child.dataset.pagePush;
-        }
-      }
-
-      if (twoColumns || children.length === 0) {
-        setPaginatedCount(Math.max(1, Math.ceil((container.scrollHeight + marginPx) / (pageH + gapPx))));
-        rafId = requestAnimationFrame(() => {
-          isPaginatingRef.current = false;
-        });
-        return;
-      }
-
-      // 2. Measure natural unpushed positions relative to container
-      const cRect = container.getBoundingClientRect();
-      const liveScale = cRect.width > 0 ? cRect.width / pageW : 1;
-      const measurements = children.map((child) => {
-        const r = child.getBoundingClientRect();
-        return {
-          el: child,
-          naturalTop: (r.top - cRect.top) / liveScale,
-          height: r.height / liveScale,
-          isGapHelper: child.classList.contains('lectern-gap-helper'),
-          isPageBreak: Boolean(
-            child.dataset.type === 'pageBreak' ||
-              child.classList.contains('lectern-page-break') ||
-              child.querySelector('[data-page-break]'),
-          ),
-          isHeadingOrSubtitle: Boolean(
-            /^H[1-3]$/.test(child.tagName) ||
-              child.dataset.type === 'subtitleBar' ||
-              child.querySelector('[data-node-type="subtitleBar"]'),
-          ),
-        };
-      });
-
-      // 3. Push any block that crosses a page bottom onto the next page's top margin
-      let extraPush = 0;
-      let pageIdx = 0;
-      let forceBreakNext = false;
-
-      for (let i = 0; i < measurements.length; i += 1) {
-        const m = measurements[i];
-        if (m.isGapHelper) continue;
-
-        if (m.isPageBreak) {
-          pageIdx += 1;
-          forceBreakNext = true;
-          continue;
-        }
-
-        const blockTop = m.naturalTop + extraPush;
-        const pageContentBottom = pageIdx * (pageH + gapPx) + pageH - marginPx;
-
-        // Check keep-with-next for headings / subtitleBars
-        let keepWithNextOverflow = false;
-        if (m.isHeadingOrSubtitle && !forceBreakNext) {
-          const nextContent = measurements.slice(i + 1).find((n) => !n.isGapHelper);
-          if (
-            nextContent &&
-            m.height + nextContent.height <= usableH &&
-            blockTop + m.height + nextContent.height + 8 > pageContentBottom
-          ) {
-            keepWithNextOverflow = true;
+        // 1. Clear previous pagination pushes
+        for (const child of children) {
+          if (child.dataset.pagePush) {
+            child.style.marginTop = '';
+            delete child.dataset.pagePush;
           }
         }
 
-        const crossesBottom = blockTop + m.height > pageContentBottom;
-        const shouldPushToNextPage =
-          forceBreakNext ||
-          keepWithNextOverflow ||
-          (crossesBottom && (m.height <= usableH || pageContentBottom - blockTop < 140));
+        if (twoColumns || children.length === 0) {
+          setPaginatedCount(Math.max(1, Math.ceil((container.scrollHeight + marginPx) / (pageH + gapPx))));
+          lastScrollH = container.scrollHeight;
+          return;
+        }
 
-        if (shouldPushToNextPage) {
-          if (!forceBreakNext) {
+        // 2. Measure natural unpushed positions relative to container
+        const cRect = container.getBoundingClientRect();
+        const liveScale = effectiveScale > 0 ? effectiveScale : 1;
+        const measurements = children.map((child) => {
+          const r = child.getBoundingClientRect();
+          return {
+            el: child,
+            naturalTop: (r.top - cRect.top) / liveScale,
+            height: r.height / liveScale,
+            isGapHelper: child.classList.contains('lectern-gap-helper'),
+            isPageBreak: Boolean(
+              child.dataset.type === 'pageBreak' ||
+                child.classList.contains('lectern-page-break') ||
+                child.querySelector('[data-page-break]'),
+            ),
+            isHeadingOrSubtitle: Boolean(
+              /^H[1-3]$/.test(child.tagName) ||
+                child.dataset.type === 'subtitleBar' ||
+                child.querySelector('[data-node-type="subtitleBar"]'),
+            ),
+          };
+        });
+
+        // 3. Push any block that crosses a page bottom (or starts in a page gap) onto the next page's top margin
+        let extraPush = 0;
+        let pageIdx = 0;
+        let forceBreakNext = false;
+
+        for (let i = 0; i < measurements.length; i += 1) {
+          const m = measurements[i];
+          if (m.isGapHelper) continue;
+
+          if (m.isPageBreak) {
+            pageIdx += 1;
+            forceBreakNext = true;
+            continue;
+          }
+
+          const blockTop = m.naturalTop + extraPush;
+          const pageContentTop = pageIdx * (pageH + gapPx) + marginPx;
+          const pageContentBottom = pageIdx * (pageH + gapPx) + pageH - marginPx;
+
+          // Check keep-with-next for headings / subtitleBars
+          let keepWithNextOverflow = false;
+          if (m.isHeadingOrSubtitle && !forceBreakNext) {
+            const nextContent = measurements.slice(i + 1).find((n) => !n.isGapHelper);
+            if (
+              nextContent &&
+              m.height + nextContent.height <= usableH &&
+              blockTop + m.height + nextContent.height + 8 > pageContentBottom
+            ) {
+              keepWithNextOverflow = true;
+            }
+          }
+
+          const startsBeforePageTop = blockTop < pageContentTop - 1;
+          const crossesBottom = blockTop + m.height > pageContentBottom;
+          const shouldPushToNextPage =
+            forceBreakNext ||
+            keepWithNextOverflow ||
+            (crossesBottom && (m.height <= usableH || pageContentBottom - blockTop < 140));
+
+          if (shouldPushToNextPage || startsBeforePageTop) {
+            if (shouldPushToNextPage && !forceBreakNext) {
+              pageIdx += 1;
+            }
+            forceBreakNext = false;
+            const targetTop = pageIdx * (pageH + gapPx) + marginPx;
+            let delta = Math.max(0, Math.round(targetTop - blockTop));
+            if (delta > 0) {
+              m.el.style.marginTop = `${delta}px`;
+              m.el.dataset.pagePush = '1';
+              // Re-read exact DOM top once per page-break push to cancel CSS margin-collapse drift
+              const actualTop = (m.el.getBoundingClientRect().top - cRect.top) / liveScale;
+              if (actualTop < targetTop - 1) {
+                delta += Math.ceil(targetTop - actualTop);
+                m.el.style.marginTop = `${delta}px`;
+              }
+              const finalTop = (m.el.getBoundingClientRect().top - cRect.top) / liveScale;
+              extraPush = finalTop - m.naturalTop;
+            }
+          } else {
+            forceBreakNext = false;
+          }
+
+          // If a mega-block is taller than usableH, advance pageIdx past its end
+          const blockBottomAfter = m.naturalTop + extraPush + m.height;
+          while (blockBottomAfter > pageIdx * (pageH + gapPx) + pageH - marginPx && pageIdx < 100) {
             pageIdx += 1;
           }
-          forceBreakNext = false;
-          const nextPageContentTop = pageIdx * (pageH + gapPx) + marginPx;
-          const delta = Math.max(0, Math.round(nextPageContentTop - blockTop));
-          if (delta > 0) {
-            m.el.style.marginTop = `${delta}px`;
-            m.el.dataset.pagePush = '1';
-            extraPush += delta;
-          }
-        } else {
-          forceBreakNext = false;
         }
 
-        // If a mega-block is taller than usableH, advance pageIdx past its end
-        const blockBottomAfter = m.naturalTop + extraPush + m.height;
-        while (blockBottomAfter > pageIdx * (pageH + gapPx) + pageH - marginPx && pageIdx < 100) {
-          pageIdx += 1;
-        }
-      }
-
-      const finalScrollH = container.scrollHeight;
-      const totalPages = Math.max(
-        1,
-        pageIdx + 1,
-        Math.ceil((finalScrollH + gapPx) / (pageH + gapPx)),
-      );
-      setPaginatedCount(totalPages);
-      rafId = requestAnimationFrame(() => {
+        const finalScrollH = container.scrollHeight;
+        lastScrollH = finalScrollH;
+        const totalPages = Math.max(
+          1,
+          pageIdx + 1,
+          Math.ceil((finalScrollH + gapPx) / (pageH + gapPx)),
+        );
+        setPaginatedCount(totalPages);
+      } finally {
         isPaginatingRef.current = false;
-      });
+      }
     };
 
     const schedule = () => {
+      if (isPaginatingRef.current) return;
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(runPagination);
     };
 
     schedule();
-    const ro = new ResizeObserver(schedule);
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        lastScrollH = -1;
+        schedule();
+      });
+    }
+    const ro = new ResizeObserver(() => {
+      if (isPaginatingRef.current) return;
+      if (Math.abs(container.scrollHeight - lastScrollH) <= 2) return;
+      schedule();
+    });
     ro.observe(container);
     const pmEl = container.querySelector('.ProseMirror');
     if (pmEl) ro.observe(pmEl);
@@ -543,7 +583,7 @@ export function HandoutEditor({
       cancelAnimationFrame(rafId);
       ro.disconnect();
     };
-  }, [chapterId, paperSize, orientation, marginPreset, twoColumns, edition, styleTheme, wordCount]);
+  }, [chapterId, paperSize, orientation, marginPreset, twoColumns, edition, styleTheme, wordCount, effectiveScale]);
 
   const extensions = useMemo(
     () => [
@@ -565,7 +605,7 @@ export function HandoutEditor({
       Superscript,
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
       Image.configure({ inline: false, allowBase64: true }),
-      Table.configure({ resizable: true }),
+      Table.configure({ resizable: true, View: PaginatedTableView }),
       TableRow,
       TableCell,
       TableHeader,
@@ -695,14 +735,6 @@ export function HandoutEditor({
     editor.chain().focus().setFontSize(FONT_SIZES[nextIdx]).run();
   };
 
-  const paperDims = PAPER_DIMENSIONS_PX[paperSize];
-  const paperWidthPx = orientation === 'portrait' ? paperDims.w : paperDims.h;
-  const paperMinHeightPx = orientation === 'portrait' ? paperDims.h : paperDims.w;
-  const marginCfg = MARGIN_PRESETS[marginPreset];
-  const isCompactDesk = deskWidth > 0 && deskWidth < paperWidthPx + 24;
-  const effectiveScale = isCompactDesk
-    ? Math.max(0.36, (deskWidth - 20) / paperWidthPx)
-    : zoom / 100;
   const pageGapPx = 20;
   const pageCount = paginatedCount;
   const totalStackHeightPx = pageCount * paperMinHeightPx + (pageCount - 1) * pageGapPx;
@@ -1546,7 +1578,7 @@ export function HandoutEditor({
                 }}
               >
                 <div
-                  className="relative origin-top-left transition-all"
+                  className="relative origin-top-left"
                   style={{
                     width: `${paperWidthPx}px`,
                     minHeight: `${totalStackHeightPx}px`,
