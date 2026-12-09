@@ -1033,7 +1033,7 @@ export function WorkspaceView({
           ))}
 
         {activeTab === 'board' && (
-          <div className="flex-1 overflow-y-auto p-4 lectern-enter">
+          <div className="flex flex-1 flex-col min-h-0 overflow-hidden p-2 sm:p-3 lectern-enter">
             {board ? (
               <BoardWorkspace
                 board={board}

@@ -403,8 +403,8 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
 
   return (
     <div
-      className={`flex flex-col rounded-lg border border-slate-300 bg-white ${
-        presentMode ? 'fixed inset-0 z-50 rounded-none border-0 bg-slate-950' : ''
+      className={`flex flex-1 min-h-0 h-full flex-col overflow-hidden border border-slate-300 bg-white ${
+        presentMode ? 'fixed inset-0 z-50 border-0 bg-slate-950' : ''
       }`}
     >
       {/* Top Toolbar */}
@@ -611,53 +611,53 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
       )}
 
       {/* Main Content Area */}
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 min-h-0 overflow-hidden">
         {/* Slide Thumbnails Sidebar (hidden in present mode) */}
         {!presentMode && (
-          <aside className="w-44 shrink-0 border-r border-slate-200 bg-slate-50/70 p-2.5 space-y-2 overflow-y-auto">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
+          <aside className="flex w-44 shrink-0 flex-col gap-2 border-r border-slate-200 bg-slate-50/70 p-2.5 min-h-0 overflow-hidden">
+            <div className="flex shrink-0 items-center justify-between text-xs font-semibold text-slate-600">
               <span>投影片 ({board.pages.length})</span>
               <button
                 type="button"
                 onClick={() => addSlide('blank')}
-                className="rounded bg-indigo-600 p-1 text-white hover:bg-indigo-700 cursor-pointer"
+                className="bg-indigo-700 p-1 text-white hover:bg-indigo-800 cursor-pointer"
                 title="新增空白頁"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
             </div>
-            <div className="grid grid-cols-2 gap-1">
+            <div className="grid shrink-0 grid-cols-2 gap-1">
               <button
                 type="button"
                 onClick={() => addSlide('title')}
-                className="rounded border border-slate-200 bg-white px-1.5 py-1 text-[11px] hover:bg-indigo-50 cursor-pointer"
+                className="border border-slate-200 bg-white px-1.5 py-1 text-[11px] hover:bg-indigo-50 cursor-pointer"
               >
                 + 標題頁
               </button>
               <button
                 type="button"
                 onClick={() => addSlide('twoColumn')}
-                className="rounded border border-slate-200 bg-white px-1.5 py-1 text-[11px] hover:bg-indigo-50 cursor-pointer"
+                className="border border-slate-200 bg-white px-1.5 py-1 text-[11px] hover:bg-indigo-50 cursor-pointer"
               >
                 + 雙欄頁
               </button>
               <button
                 type="button"
                 onClick={() => addSlide('summary')}
-                className="col-span-2 rounded border border-slate-200 bg-white px-1.5 py-1 text-[11px] hover:bg-indigo-50 cursor-pointer"
+                className="col-span-2 border border-slate-200 bg-white px-1.5 py-1 text-[11px] hover:bg-indigo-50 cursor-pointer"
               >
                 + 重點揭曉頁
               </button>
             </div>
 
-            <div className="space-y-1.5 pt-1">
+            <div className="flex-1 min-h-0 overflow-y-auto space-y-1.5 pr-1">
               {board.pages.map((p, idx) => (
                 <div
                   key={p.id}
                   onClick={() => setPageIdx(idx)}
-                  className={`flex items-center justify-between rounded-lg border p-2 text-xs cursor-pointer ${
+                  className={`flex items-center justify-between border p-2 text-xs cursor-pointer ${
                     idx === pageIdx
-                      ? 'border-indigo-500 bg-indigo-50 text-indigo-800 font-semibold'
+                      ? 'border-indigo-700 bg-indigo-50 text-indigo-800 font-semibold'
                       : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                   }`}
                 >
@@ -680,7 +680,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
               ))}
             </div>
 
-            <div className="border-t border-slate-200 pt-2">
+            <div className="shrink-0 border-t border-slate-200 pt-2">
               <label className="mb-1 block text-[11px] font-medium text-slate-500">頁面背景</label>
               <select
                 value={currentPage?.background.type ?? 'blank'}
