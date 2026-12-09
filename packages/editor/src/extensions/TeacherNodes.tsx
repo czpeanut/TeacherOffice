@@ -1312,16 +1312,16 @@ function QuestionBlockView({
 
   return (
     <NodeViewWrapper className={`transition-colors ${containerClass}`}>
-      <div className={headerBarClass} contentEditable={false}>
-        <div className="flex items-center gap-2">
-          <span className={badgeClass}>{st === 'academic' ? `${label}.` : label}</span>
+      <div className={`${headerBarClass} flex-wrap`} contentEditable={false}>
+        <div className="flex items-center gap-2 min-w-0 flex-1">
+          <span className={`${badgeClass} shrink-0`}>{st === 'academic' ? `${label}.` : label}</span>
           {(isExample || isGroup) && (
             <input
               type="text"
               value={title}
               onChange={(e) => updateAttributes({ title: e.target.value })}
               placeholder={isGroup ? '題組標題（如：閱讀測驗）' : '題目標題（選填）'}
-              className="border border-transparent px-1.5 py-0.5 text-sm font-semibold text-slate-900 hover:border-slate-300 focus:border-slate-900 focus:bg-white focus:outline-none"
+              className="min-w-[120px] flex-1 w-full border border-transparent px-1.5 py-0.5 text-sm font-semibold text-slate-900 hover:border-slate-300 focus:border-slate-900 focus:bg-white focus:outline-none"
             />
           )}
           {!isExample && !isGroup && (

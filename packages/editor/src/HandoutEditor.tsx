@@ -363,7 +363,7 @@ export function HandoutEditor({
   );
   const [zoom, setZoom] = useState(100);
   const [deskWidth, setDeskWidth] = useState(0);
-  const [contentHeight, setContentHeight] = useState(0);
+  const [paginatedCount, setPaginatedCount] = useState(1);
   const [currentPage, setCurrentPage] = useState(1);
   const [marginPreset, setMarginPreset] = useState<MarginPreset>('normal');
   const [paperSize, setPaperSize] = useState<PaperSize>('A4');
@@ -427,7 +427,7 @@ export function HandoutEditor({
       }
 
       if (twoColumns || children.length === 0) {
-        setContentHeight(container.scrollHeight);
+        setPaginatedCount(Math.max(1, Math.ceil((container.scrollHeight + marginPx) / (pageH + gapPx))));
         rafId = requestAnimationFrame(() => {
           isPaginatingRef.current = false;
         });
@@ -517,7 +517,13 @@ export function HandoutEditor({
         }
       }
 
-      setContentHeight(container.scrollHeight);
+      const finalScrollH = container.scrollHeight;
+      const totalPages = Math.max(
+        1,
+        pageIdx + 1,
+        Math.ceil((finalScrollH + gapPx) / (pageH + gapPx)),
+      );
+      setPaginatedCount(totalPages);
       rafId = requestAnimationFrame(() => {
         isPaginatingRef.current = false;
       });
@@ -531,11 +537,13 @@ export function HandoutEditor({
     schedule();
     const ro = new ResizeObserver(schedule);
     ro.observe(container);
+    const pmEl = container.querySelector('.ProseMirror');
+    if (pmEl) ro.observe(pmEl);
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
     };
-  }, [chapterId, paperSize, orientation, marginPreset, twoColumns, edition, styleTheme]);
+  }, [chapterId, paperSize, orientation, marginPreset, twoColumns, edition, styleTheme, wordCount]);
 
   const extensions = useMemo(
     () => [
@@ -696,10 +704,7 @@ export function HandoutEditor({
     ? Math.max(0.36, (deskWidth - 20) / paperWidthPx)
     : zoom / 100;
   const pageGapPx = 20;
-  const pageCount = Math.max(
-    1,
-    Math.ceil((contentHeight + marginCfg.px + pageGapPx) / (paperMinHeightPx + pageGapPx)),
-  );
+  const pageCount = paginatedCount;
   const totalStackHeightPx = pageCount * paperMinHeightPx + (pageCount - 1) * pageGapPx;
 
   const activeTheme = resolveStyleTheme(styleTheme);

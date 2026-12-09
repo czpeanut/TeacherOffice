@@ -44,21 +44,68 @@ function createHelperWidget(
   wrapper.setAttribute('contenteditable', 'false');
   wrapper.dataset.gapPos = String(pos);
 
-  // Subtle horizontal guide line
+  // Subtle horizontal guide line (clicking the gap track itself inserts a blank line to press Enter)
   const line = document.createElement('div');
   line.className =
     'pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 border-t border-dashed border-slate-300 transition-colors group-hover/gap:border-indigo-600';
   wrapper.appendChild(line);
 
-  // Compact "+" trigger pill (visible by default as subtle helper, hidden when expanded)
+  const insertBlankLine = () => {
+    const safePos = Math.max(0, Math.min(pos, editor.state.doc.content.size));
+    editor
+      .chain()
+      .focus()
+      .insertContentAt(safePos, { type: 'paragraph' })
+      .setTextSelection(safePos + 1)
+      .run();
+  };
+
+  wrapper.addEventListener('mousedown', (e) => {
+    if (e.target === wrapper) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  });
+  wrapper.addEventListener('click', (e) => {
+    if (e.target === wrapper) {
+      e.preventDefault();
+      e.stopPropagation();
+      insertBlankLine();
+    }
+  });
+
+  // Compact pills: 1-click "↵ 換行" + "+ 插入"
+  const compactGroup = document.createElement('div');
+  compactGroup.className = 'relative z-10 inline-flex items-center gap-1 group-hover/gap:hidden';
+
+  const enterBtn = document.createElement('button');
+  enterBtn.type = 'button';
+  enterBtn.title = '在兩個元件中間插入空白行（可直接按 Enter 換行或打字）';
+  enterBtn.className =
+    'inline-flex h-4 items-center gap-1 border border-slate-300 bg-white px-2 text-[10px] font-semibold text-slate-500 transition-all hover:border-indigo-700 hover:bg-indigo-50 hover:text-indigo-800 cursor-text';
+  enterBtn.innerHTML =
+    '<svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg><span>點此換行</span>';
+  enterBtn.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  });
+  enterBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    insertBlankLine();
+  });
+
   const triggerBtn = document.createElement('button');
   triggerBtn.type = 'button';
-  triggerBtn.title = '在此處插入空白行、觀念框、例題或題庫題目';
+  triggerBtn.title = '在此處插入觀念框、例題或題庫題目';
   triggerBtn.className =
-    'relative z-10 inline-flex h-4 items-center gap-1 border border-slate-300 bg-white px-2 text-[10px] font-bold text-slate-500 transition-all hover:border-indigo-700 hover:bg-indigo-50 hover:text-indigo-800 group-hover/gap:hidden cursor-pointer';
+    'inline-flex h-4 items-center gap-1 border border-slate-300 bg-white px-2 text-[10px] font-bold text-slate-500 transition-all hover:border-indigo-700 hover:bg-indigo-50 hover:text-indigo-800 cursor-pointer';
   triggerBtn.innerHTML =
     '<svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg><span>插入</span>';
-  wrapper.appendChild(triggerBtn);
+
+  compactGroup.appendChild(enterBtn);
+  compactGroup.appendChild(triggerBtn);
+  wrapper.appendChild(compactGroup);
 
   // Expanded quick-insert bar (shown on hover or when toggled open on touch/click)
   const bar = document.createElement('div');
@@ -69,11 +116,11 @@ function createHelperWidget(
     if (open) {
       bar.classList.remove('hidden');
       bar.classList.add('inline-flex');
-      triggerBtn.classList.add('hidden');
+      compactGroup.classList.add('hidden');
     } else {
       bar.classList.add('hidden');
       bar.classList.remove('inline-flex');
-      triggerBtn.classList.remove('hidden');
+      compactGroup.classList.remove('hidden');
     }
   };
 
