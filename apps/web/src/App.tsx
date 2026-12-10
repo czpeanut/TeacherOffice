@@ -11,7 +11,8 @@ import {
   buildExamFromModulesContent,
   buildMultiModuleChapterContent,
   fetchTextbookModule,
-  importWordFileToChapterDoc,
+  describeWordImportReport,
+  importWordFileWithReport,
 } from '@lectern/packs';
 import { Badge, Button, Card, RollingTriangleLoader } from '@lectern/ui';
 import {
@@ -196,7 +197,7 @@ export function App() {
     setErrorMsg(null);
     try {
       const buffer = await file.arrayBuffer();
-      const doc = await importWordFileToChapterDoc(buffer, file.name);
+      const { doc, report } = await importWordFileWithReport(buffer, file.name);
       const created = await idbStorage.createProject({ name: doc.title });
       const updatedMeta = await idbStorage.saveProjectMeta({
         ...created,
@@ -206,6 +207,8 @@ export function App() {
       await refreshProjects();
       setActiveStorage(idbStorage);
       setCurrentProject(updatedMeta);
+      const notice = describeWordImportReport(report);
+      if (notice) window.alert(notice);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : '讀取 Word 檔案 (.docx / .doc) 失敗');
     } finally {

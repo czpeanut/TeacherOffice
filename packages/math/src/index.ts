@@ -13,6 +13,8 @@ export const TAIWAN_KATEX_MACROS: Record<string, string> = {
   '\\deg': '^{\\circ}',
   '\\ang': '\\angle',
   '\\tri': '\\triangle',
+  // KaTeX has no \overparen; map it to \overgroup so \arc and MathLive output render as 弧.
+  '\\overparen': '\\overgroup{#1}',
   '\\arc': '\\overparen{#1}',
   '\\vec': '\\overrightarrow{#1}',
 };

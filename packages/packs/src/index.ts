@@ -6,3 +6,4 @@ export * from './questionBank.js';
 export * from './oleqsClient.js';
 export * from './curriculumConcepts.js';
 export * from './modularTextbook.js';
+export * from './ommlToLatex.js';

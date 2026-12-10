@@ -22,7 +22,8 @@ import {
   fetchTextbookIndex,
   fetchTextbookModule,
   generateSlidesFromChapter,
-  importWordFileToChapterDoc,
+  describeWordImportReport,
+  importWordFileWithReport,
   inspectChapterSlideStats,
   modularTextbookToChapterContent,
   PROJECT_TEMPLATES,
@@ -366,7 +367,7 @@ export function WorkspaceView({
     if (!file) return;
     try {
       const buf = await file.arrayBuffer();
-      const doc = await importWordFileToChapterDoc(buf, file.name);
+      const { doc, report } = await importWordFileWithReport(buf, file.name);
       await storage.saveChapter(project.id, doc);
       const updatedMeta = await storage.saveProjectMeta({
         ...project,
@@ -374,6 +375,8 @@ export function WorkspaceView({
       });
       setProject(updatedMeta);
       setActiveChapterId(doc.id);
+      const notice = describeWordImportReport(report);
+      if (notice) window.alert(notice);
     } catch (err) {
       window.alert(err instanceof Error ? err.message : '匯入 Word 檔失敗');
     } finally {
