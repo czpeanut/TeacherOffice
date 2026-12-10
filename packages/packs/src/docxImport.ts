@@ -211,28 +211,35 @@ function paragraphToBlocks(inner: string, math?: DocxMathTable): JsonNode[] {
 
 function parseInlineHtml(html: string, math?: DocxMathTable): JsonNode[] {
   const nodes: JsonNode[] = [];
-  const tokenRegex = /(<\/?(?:strong|b|em|i|u|s|sup|sub|br)\b[^>]*>)|([^<]+)/gi;
+  // Known formatting tags | any other tag (ignored, e.g. <p>, <a>, <span>) | text
+  const tokenRegex = /<(\/?)([a-z0-9]+)\b[^>]*>|([^<]+)/gi;
+  const MARK_BY_TAG: Record<string, string> = {
+    strong: 'bold', b: 'bold', em: 'italic', i: 'italic', u: 'underline', s: 'strike',
+    sup: 'superscript', sub: 'subscript',
+  };
   const activeMarks: string[] = [];
+  let needsSeparator = false;
   let m: RegExpExecArray | null;
 
   while ((m = tokenRegex.exec(html)) !== null) {
-    const tag = m[1];
-    const text = m[2];
-    if (tag) {
-      const lower = tag.toLowerCase();
-      if (lower.startsWith('<strong') || lower.startsWith('<b')) activeMarks.push('bold');
-      else if (lower.startsWith('</strong') || lower.startsWith('</b')) removeMark(activeMarks, 'bold');
-      else if (lower.startsWith('<em') || lower.startsWith('<i')) activeMarks.push('italic');
-      else if (lower.startsWith('</em') || lower.startsWith('</i')) removeMark(activeMarks, 'italic');
-      else if (lower.startsWith('<u')) activeMarks.push('underline');
-      else if (lower.startsWith('</u')) removeMark(activeMarks, 'underline');
-      else if (lower.startsWith('<s')) activeMarks.push('strike');
-      else if (lower.startsWith('</s')) removeMark(activeMarks, 'strike');
-      else if (lower.startsWith('<sup')) activeMarks.push('superscript');
-      else if (lower.startsWith('</sup')) removeMark(activeMarks, 'superscript');
-      else if (lower.startsWith('<sub')) activeMarks.push('subscript');
-      else if (lower.startsWith('</sub')) removeMark(activeMarks, 'subscript');
-    } else if (text) {
+    const tagName = m[2]?.toLowerCase();
+    let text = m[3];
+    if (tagName) {
+      const mark = MARK_BY_TAG[tagName];
+      if (mark) {
+        if (m[1]) removeMark(activeMarks, mark);
+        else activeMarks.push(mark);
+      } else if (nodes.length > 0 && (tagName === 'br' || (m[1] && tagName === 'p'))) {
+        // Paragraph/line boundaries inside a cell or list item become a space.
+        needsSeparator = true;
+      }
+      continue;
+    }
+    if (text && needsSeparator) {
+      text = ` ${text}`;
+      needsSeparator = false;
+    }
+    if (text) {
       const decoded = decodeHtmlEntities(text);
       const pushText = (value: string, extraMarks: JsonNode[] = []) => {
         if (value.length === 0) return;

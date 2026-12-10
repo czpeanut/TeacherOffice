@@ -1,0 +1,139 @@
+/**
+ * Shared page/column layout used by the editor (live pagination) and the print preview.
+ *
+ * Blocks are placed in reading order: page 1 left column → page 1 right column → page 2 left column …
+ * A `span` block (exam header, title bar) runs across both columns and starts a new "band":
+ * the columns below it begin at its bottom edge.
+ *
+ * IMPORTANT: this function must stay self-contained (no imports, no outer references) because the
+ * print preview injects it into its iframe via `layoutBlocks.toString()`.
+ */
+
+/** Gap between the two exam columns in px (≈ 9mm, matches the print CSS column-gap). */
+export const EXAM_COLUMN_GAP_PX = 34;
+
+export interface LayoutBlockInput {
+  /** Measured outer height in px (at column width, or full width for span blocks). */
+  h: number;
+  /** Runs across both columns (column-span: all). Ignored in single-column layout. */
+  span?: boolean;
+  /** Forced page break marker; occupies no space. */
+  pageBreak?: boolean;
+  /** Heading-like block that must not be stranded at the bottom of a column. */
+  keepWithNext?: boolean;
+}
+
+export interface LayoutPlacement {
+  page: number;
+  /** 0 = left (or the only) column, 1 = right column. */
+  col: number;
+  /** Top offset inside the page body, px. */
+  y: number;
+  span: boolean;
+}
+
+export interface LayoutResult {
+  /** One entry per input block; null for page-break markers. */
+  placements: Array<LayoutPlacement | null>;
+  pageCount: number;
+}
+
+export interface LayoutOptions {
+  /** Usable page body height, px. */
+  bodyH: number;
+  columns: 1 | 2;
+}
+
+export function layoutBlocks(blocks: LayoutBlockInput[], opts: LayoutOptions): LayoutResult {
+  const H = opts.bodyH;
+  const twoCol = opts.columns === 2;
+  const placements: Array<LayoutPlacement | null> = [];
+  let page = 0;
+  let bandTop = 0;
+  let colH = [0, 0];
+  let col = 0;
+  let pageHasContent = false;
+
+  const newPage = () => {
+    page += 1;
+    bandTop = 0;
+    colH = [0, 0];
+    col = 0;
+    pageHasContent = false;
+  };
+
+  const nextContentHeight = (i: number): number => {
+    for (let j = i + 1; j < blocks.length; j += 1) {
+      if (blocks[j].pageBreak) return 0;
+      if (blocks[j].h > 0) return blocks[j].h;
+    }
+    return 0;
+  };
+
+  for (let i = 0; i < blocks.length; i += 1) {
+    const b = blocks[i];
+    if (b.pageBreak) {
+      if (pageHasContent) newPage();
+      placements.push(null);
+      continue;
+    }
+
+    const h = Math.max(0, b.h);
+    let need = h;
+    if (b.keepWithNext) {
+      const nh = nextContentHeight(i);
+      if (h + nh <= H) need = h + nh;
+    }
+    const isSpan = twoCol && Boolean(b.span);
+
+    if (isSpan) {
+      let top = bandTop + Math.max(colH[0], colH[1]);
+      if (top > 0 && top + need > H) {
+        newPage();
+        top = 0;
+      }
+      placements.push({ page, col: 0, y: top, span: true });
+      bandTop = top + h;
+      colH = [0, 0];
+      col = 0;
+      pageHasContent = pageHasContent || h > 0;
+      continue;
+    }
+
+    let y = bandTop + colH[col];
+    if (h > 0 && y > 0 && y + need > H) {
+      if (twoCol && col === 0) {
+        col = 1;
+        y = bandTop + colH[1];
+        if (y > 0 && y + need > H) {
+          newPage();
+          y = 0;
+        }
+      } else {
+        newPage();
+        y = 0;
+      }
+    }
+    placements.push({ page, col, y, span: false });
+    colH[col] += h;
+    pageHasContent = pageHasContent || h > 0;
+
+    // A block taller than a whole column overflows (only when it could not be split upstream).
+    const end = bandTop + colH[col];
+    if (end > H) {
+      if (twoCol && col === 0) {
+        // The overflowing block owns the left column; continue in the right column.
+        col = 1;
+      } else {
+        const keepCol = col;
+        const extraPages = Math.ceil(end / H) - 1;
+        for (let k = 0; k < extraPages; k += 1) newPage();
+        col = keepCol;
+        colH[col] = end - extraPages * H;
+        pageHasContent = true;
+      }
+    }
+  }
+
+  return { placements, pageCount: page + 1 };
+}

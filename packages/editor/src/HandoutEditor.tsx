@@ -28,6 +28,7 @@ import Subscript from '@tiptap/extension-subscript';
 import Superscript from '@tiptap/extension-superscript';
 import Image from '@tiptap/extension-image';
 import type { ChoiceStyle, DocumentStyleTheme } from '@lectern/model';
+import { EXAM_COLUMN_GAP_PX, layoutBlocks } from '@lectern/print';
 import {
   AlignCenter,
   AlignJustify,
@@ -106,6 +107,9 @@ export interface HandoutEditorProps {
   choiceStyle: ChoiceStyle;
   styleTheme?: DocumentStyleTheme;
   onStyleThemeChange?: (theme: DocumentStyleTheme) => void;
+  /** Two-column exam layout (controlled by the project's layout preset when provided). */
+  twoColumns?: boolean;
+  onTwoColumnsChange?: (twoColumns: boolean) => void;
   onChange: (docJson: Record<string, unknown>) => void;
   onSplitChapter?: (beforeContent: unknown[], afterContent: unknown[]) => void;
   onSendToBoard?: (nodeJson: Record<string, unknown>, label: string) => void;
@@ -355,6 +359,8 @@ export function HandoutEditor({
   choiceStyle,
   styleTheme = 'buxiban',
   onStyleThemeChange,
+  twoColumns: twoColumnsProp,
+  onTwoColumnsChange,
   onChange,
   onSplitChapter,
   onSendToBoard,
@@ -380,7 +386,15 @@ export function HandoutEditor({
   const [marginPreset, setMarginPreset] = useState<MarginPreset>('normal');
   const [paperSize, setPaperSize] = useState<PaperSize>('A4');
   const [orientation, setOrientation] = useState<Orientation>('portrait');
-  const [twoColumns, setTwoColumns] = useState(false);
+  const [twoColumns, setTwoColumnsState] = useState(twoColumnsProp ?? false);
+  useEffect(() => {
+    if (twoColumnsProp !== undefined) setTwoColumnsState(twoColumnsProp);
+  }, [twoColumnsProp]);
+  const toggleTwoColumns = () => {
+    const next = !twoColumns;
+    setTwoColumnsState(next);
+    onTwoColumnsChange?.(next);
+  };
   const [showRuler, setShowRuler] = useState(false);
   const [pageHeaderText, setPageHeaderText] = useState('');
   const [tableGridOpen, setTableGridOpen] = useState(false);
@@ -431,6 +445,102 @@ export function HandoutEditor({
 
     let rafId = 0;
     let lastScrollH = -1;
+
+    // Column placement is applied through a scoped stylesheet (never inline styles on ProseMirror-managed
+    // nodes: ProseMirror's DOMObserver would revert them).
+    const layoutScope = `lp${Math.random().toString(36).slice(2, 9)}`;
+    container.dataset.layoutScope = layoutScope;
+    const columnStyleEl = document.createElement('style');
+    columnStyleEl.dataset.lecternColumns = layoutScope;
+    document.head.appendChild(columnStyleEl);
+    const childSelector = (index: number) =>
+      `[data-layout-scope="${layoutScope}"] .ProseMirror > :nth-child(${index + 1})`;
+
+    /**
+     * Two-column exam layout: ProseMirror flows naturally at column width; each top-level block is then
+     * translated onto its page/column slot computed by the shared layoutBlocks (same as print preview).
+     * Returns the page count.
+     */
+    const layoutTwoColumns = (children: HTMLElement[], container: HTMLElement, host: HTMLElement | null): number => {
+      const pageW = orientation === 'portrait' ? pageDims.w : pageDims.h;
+      const contentW = pageW - marginPx * 2;
+      const colW = Math.floor((contentW - EXAM_COLUMN_GAP_PX) / 2);
+      const liveScale = effectiveScale > 0 ? effectiveScale : 1;
+
+      const isSpan = (el: HTMLElement) =>
+        el.classList.contains('node-examHeader') || el.classList.contains('node-titleBar');
+      const isBreak = (el: HTMLElement) =>
+        el.classList.contains('node-pageBreak') ||
+        el.dataset.type === 'pageBreak' ||
+        el.classList.contains('lectern-page-break') ||
+        Boolean(el.querySelector('[data-page-break]'));
+      const isHeadingLike = (el: HTMLElement) =>
+        /^H[1-3]$/.test(el.tagName) ||
+        el.classList.contains('node-subtitleBar') ||
+        el.dataset.type === 'subtitleBar' ||
+        Boolean(el.querySelector('[data-node-type="subtitleBar"]'));
+
+      const spanRules = children
+        .map((child, idx) => (isSpan(child) ? `${childSelector(idx)} { width: ${contentW}px; max-width: none; }` : ''))
+        .filter(Boolean);
+      columnStyleEl.textContent = spanRules.join('\n');
+
+      const cRect = container.getBoundingClientRect();
+      const blocks = children
+        .filter((el) => !el.classList.contains('lectern-gap-helper'))
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          return { el, top: (r.top - cRect.top) / liveScale, height: r.height / liveScale };
+        });
+      // Height = stride to the next block, so collapsed margins and gap helpers are accounted for.
+      const inputs = blocks.map((b, i) => ({
+        h: isBreak(b.el) ? 0 : i + 1 < blocks.length ? Math.max(b.height, blocks[i + 1].top - b.top) : b.height,
+        span: isSpan(b.el),
+        pageBreak: isBreak(b.el),
+        keepWithNext: isHeadingLike(b.el),
+      }));
+      const result = layoutBlocks(inputs, { bodyH: usableH, columns: 2 });
+
+      const shiftOf = new Map<HTMLElement, { dx: number; dy: number }>();
+      let visualBottom = 0;
+      let pending: { dx: number; dy: number } | null = null;
+      for (let i = blocks.length - 1; i >= 0; i -= 1) {
+        const pl = result.placements[i];
+        if (!pl) {
+          if (pending) shiftOf.set(blocks[i].el, pending);
+          continue;
+        }
+        const visualTop = pl.page * (pageH + gapPx) + marginPx + pl.y;
+        const shift = { dx: pl.col * (colW + EXAM_COLUMN_GAP_PX), dy: visualTop - blocks[i].top };
+        shiftOf.set(blocks[i].el, shift);
+        pending = shift;
+        visualBottom = Math.max(visualBottom, visualTop + blocks[i].height);
+      }
+
+      // Gap helpers / page breaks follow the block after them.
+      const shiftRules: string[] = [];
+      let next: { dx: number; dy: number } | null = null;
+      for (let i = children.length - 1; i >= 0; i -= 1) {
+        const own = shiftOf.get(children[i]);
+        if (own) next = own;
+        const shift = own ?? next;
+        if (!shift) continue;
+        if (Math.abs(shift.dx) > 0.5 || Math.abs(shift.dy) > 0.5) {
+          shiftRules.push(
+            `${childSelector(i)} { transform: translate(${Math.round(shift.dx)}px, ${Math.round(shift.dy)}px); }`,
+          );
+        }
+      }
+      columnStyleEl.textContent = [...spanRules, ...shiftRules].join('\n');
+
+      // Collapse the leftover natural-flow height so the paper stack ends at the last visual block.
+      if (host) {
+        const naturalBottom = (host.getBoundingClientRect().bottom - cRect.top) / liveScale;
+        host.style.marginBottom = `${Math.round(visualBottom - naturalBottom)}px`;
+      }
+      return Math.max(1, result.pageCount);
+    };
+
     const runPagination = () => {
       const pmEl = container.querySelector('.ProseMirror') as HTMLElement | null;
       if (!pmEl) return;
@@ -439,16 +549,20 @@ export function HandoutEditor({
       try {
         const children = Array.from(pmEl.children) as HTMLElement[];
 
-        // 1. Clear previous pagination pushes
-        for (const child of children) {
-          if (child.dataset.pagePush) {
-            child.style.marginTop = '';
-            delete child.dataset.pagePush;
-          }
+        // 1. Clear previous pagination pushes / column placements (all applied via the scoped stylesheet)
+        columnStyleEl.textContent = '';
+        const host = pmEl.parentElement;
+        if (host) host.style.marginBottom = '';
+
+        if (children.length === 0) {
+          setPaginatedCount(1);
+          lastScrollH = container.scrollHeight;
+          return;
         }
 
-        if (twoColumns || children.length === 0) {
-          setPaginatedCount(Math.max(1, Math.ceil((container.scrollHeight + marginPx) / (pageH + gapPx))));
+        if (twoColumns) {
+          const total = layoutTwoColumns(children, container, host);
+          setPaginatedCount(total);
           lastScrollH = container.scrollHeight;
           return;
         }
@@ -477,6 +591,12 @@ export function HandoutEditor({
         });
 
         // 3. Push any block that crosses a page bottom (or starts in a page gap) onto the next page's top margin
+        const pushRules = new Map<number, number>();
+        const applyPushRules = () => {
+          columnStyleEl.textContent = Array.from(pushRules.entries())
+            .map(([idx, px]) => `${childSelector(idx)} { margin-top: ${px}px !important; }`)
+            .join('\n');
+        };
         let extraPush = 0;
         let pageIdx = 0;
         let forceBreakNext = false;
@@ -523,13 +643,14 @@ export function HandoutEditor({
             const targetTop = pageIdx * (pageH + gapPx) + marginPx;
             let delta = Math.max(0, Math.round(targetTop - blockTop));
             if (delta > 0) {
-              m.el.style.marginTop = `${delta}px`;
-              m.el.dataset.pagePush = '1';
+              pushRules.set(i, delta);
+              applyPushRules();
               // Re-read exact DOM top once per page-break push to cancel CSS margin-collapse drift
               const actualTop = (m.el.getBoundingClientRect().top - cRect.top) / liveScale;
               if (actualTop < targetTop - 1) {
                 delta += Math.ceil(targetTop - actualTop);
-                m.el.style.marginTop = `${delta}px`;
+                pushRules.set(i, delta);
+                applyPushRules();
               }
               const finalTop = (m.el.getBoundingClientRect().top - cRect.top) / liveScale;
               extraPush = finalTop - m.naturalTop;
@@ -579,9 +700,16 @@ export function HandoutEditor({
     ro.observe(container);
     const pmEl = container.querySelector('.ProseMirror');
     if (pmEl) ro.observe(pmEl);
+    // Layout rules target blocks by :nth-child, so re-run whenever top-level children are added/removed
+    // (new blocks, gap-helper widgets). Pagination itself never touches ProseMirror's children.
+    const mo = typeof MutationObserver !== 'undefined' ? new MutationObserver(() => schedule()) : null;
+    if (pmEl && mo) mo.observe(pmEl, { childList: true });
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      mo?.disconnect();
+      columnStyleEl.remove();
+      delete container.dataset.layoutScope;
     };
   }, [chapterId, paperSize, orientation, marginPreset, twoColumns, edition, styleTheme, wordCount, effectiveScale]);
 
@@ -1394,7 +1522,7 @@ export function HandoutEditor({
                 <RibbonGroup label="欄數與頁首">
                   <button
                     type="button"
-                    onClick={() => setTwoColumns((v) => !v)}
+                    onClick={toggleTwoColumns}
                     className={`inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-sm cursor-pointer ${
                       twoColumns
                         ? 'border-indigo-600 bg-indigo-50 font-semibold text-indigo-800'
@@ -1598,6 +1726,16 @@ export function HandoutEditor({
                               height: `${paperMinHeightPx}px`,
                             }}
                           >
+                            {twoColumns && (
+                              <div
+                                className="absolute border-l border-slate-300"
+                                style={{
+                                  left: `${marginCfg.px + Math.floor((paperWidthPx - marginCfg.px * 2 - EXAM_COLUMN_GAP_PX) / 2) + EXAM_COLUMN_GAP_PX / 2}px`,
+                                  top: `${marginCfg.px}px`,
+                                  bottom: `${marginCfg.px}px`,
+                                }}
+                              />
+                            )}
                             <div className="absolute right-2 top-2 z-20 border border-slate-300 bg-slate-50 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 shadow-xs">
                               第 {idx + 1} / {pageCount} 頁
                             </div>
@@ -1641,7 +1779,15 @@ export function HandoutEditor({
                       </div>
                     )}
 
-                    <div className={twoColumns ? 'columns-2 gap-8 [column-rule:1px_solid_#e2e8f0]' : ''}>
+                    <div
+                      style={
+                        twoColumns
+                          ? {
+                              width: `${Math.floor((paperWidthPx - marginCfg.px * 2 - EXAM_COLUMN_GAP_PX) / 2)}px`,
+                            }
+                          : undefined
+                      }
+                    >
                       <EditorContent
                         editor={editor}
                         className="prose prose-slate max-w-none focus:outline-none [&_.ProseMirror]:min-h-[780px] [&_.ProseMirror]:outline-none [&_.ProseMirror_table]:border-collapse [&_.ProseMirror_table]:w-full [&_.ProseMirror_td]:border [&_.ProseMirror_td]:border-slate-400 [&_.ProseMirror_td]:p-2 [&_.ProseMirror_th]:border [&_.ProseMirror_th]:border-slate-400 [&_.ProseMirror_th]:bg-slate-100 [&_.ProseMirror_th]:p-2 [&_.ProseMirror_img]:max-w-full"

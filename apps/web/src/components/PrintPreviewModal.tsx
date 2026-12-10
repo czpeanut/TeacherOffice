@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Columns2, FileText, Printer, X, ZoomIn, ZoomOut } from 'lucide-react';
 import type { LayoutPreset } from '@lectern/model';
-import type { PrintEdition } from '@lectern/print';
+import { EXAM_COLUMN_GAP_PX as COLUMN_GAP_PX, layoutBlocks, type PrintEdition } from '@lectern/print';
 import { Button } from '@lectern/ui';
 
 interface PrintPreviewModalProps {
@@ -31,6 +31,7 @@ function buildWordPaginatedSrcDoc(
   zoom: number,
   twoUp: boolean,
   projectName: string,
+  twoColumns: boolean,
 ): string {
   const previewCss = `
     <style id="lectern-word-preview-style">
@@ -90,6 +91,39 @@ function buildWordPaginatedSrcDoc(
         width: ${paper.widthPx - 106}px;
         visibility: hidden;
       }
+      /* Columns are laid out explicitly per page (left → right → next page), never by CSS multi-column. */
+      .preview-measure-root.lectern-doc,
+      .preview-page .lectern-doc {
+        column-count: auto !important;
+        column-rule: none !important;
+      }
+      .lp-band-cols {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: ${COLUMN_GAP_PX}px;
+        align-items: start;
+        background: linear-gradient(#334155, #334155) center / 1px 100% no-repeat;
+      }
+      .lp-continued { border-top-style: dashed !important; }
+      @media print {
+        @page { size: ${paper.widthMm}mm ${paper.heightMm}mm; margin: 0; }
+        html, body { background: #ffffff !important; }
+        #preview-stage { display: block !important; padding: 0 !important; gap: 0 !important; }
+        .preview-page-slot {
+          width: auto !important;
+          height: auto !important;
+          break-after: page;
+          page-break-after: always;
+        }
+        .preview-page-slot:last-child { break-after: auto; page-break-after: auto; }
+        .preview-page {
+          transform: none !important;
+          border: none !important;
+          box-shadow: none !important;
+          width: ${paper.widthMm}mm !important;
+          height: ${paper.heightMm}mm !important;
+        }
+      }
     </style>
   `;
 
@@ -101,6 +135,9 @@ function buildWordPaginatedSrcDoc(
         var PAGE_H = ${paper.heightPx};
         var MAX_BODY_H = ${paper.heightPx - 53 - 44 - 32};
         var PROJECT_NAME = ${JSON.stringify(projectName)};
+        var TWO_COL = ${twoColumns ? 'true' : 'false'};
+        var BODY_W = ${paper.widthPx - 106};
+        var COL_W = ${Math.floor((paper.widthPx - 106 - COLUMN_GAP_PX) / 2)};
 
         function applyZoom(z) {
           ZOOM = z;
@@ -134,96 +171,126 @@ function buildWordPaginatedSrcDoc(
           return rect.height + mt + mb;
         }
 
+        var layoutBlocks = (${layoutBlocks.toString()});
+
+        function isSpanBlock(el) {
+          if (!TWO_COL || !el || el.nodeType !== 1) return false;
+          var span = window.getComputedStyle(el).columnSpan;
+          return span === 'all';
+        }
+
+        function makeMeasureRoot(width) {
+          var root = document.createElement('div');
+          root.className = 'preview-measure-root lectern-doc';
+          root.style.width = width + 'px';
+          document.body.appendChild(root);
+          return root;
+        }
+
+        // Split a too-tall table by rows (repeating <thead>) or a too-tall container by its child blocks.
+        function splitTall(el, root, maxH) {
+          var out = [];
+          if (el.tagName === 'TABLE') {
+            var thead = el.querySelector(':scope > thead');
+            var rows = Array.prototype.slice.call(el.querySelectorAll(':scope > tbody > tr, :scope > tr'));
+            if (rows.length < 2) return null;
+            var tbody = null;
+            var clone = null;
+            var startChunk = function () {
+              clone = el.cloneNode(false);
+              if (out.length > 0) clone.classList.add('lp-continued');
+              if (thead) clone.appendChild(thead.cloneNode(true));
+              tbody = document.createElement('tbody');
+              clone.appendChild(tbody);
+              root.appendChild(clone);
+            };
+            startChunk();
+            for (var r = 0; r < rows.length; r++) {
+              tbody.appendChild(rows[r]);
+              if (tbody.children.length > 1 && measureOuterHeight(clone) > maxH) {
+                tbody.removeChild(rows[r]);
+                out.push({ el: clone, height: measureOuterHeight(clone) });
+                startChunk();
+                tbody.appendChild(rows[r]);
+              }
+            }
+            out.push({ el: clone, height: measureOuterHeight(clone) });
+            el.remove();
+            return out;
+          }
+          var kids = Array.prototype.slice.call(el.children);
+          if (el.tagName !== 'DIV' || kids.length < 2) return null;
+          var box = null;
+          var startBox = function () {
+            box = el.cloneNode(false);
+            if (out.length > 0) box.classList.add('lp-continued');
+            root.appendChild(box);
+          };
+          startBox();
+          for (var k = 0; k < kids.length; k++) {
+            box.appendChild(kids[k]);
+            if (box.children.length > 1 && measureOuterHeight(box) > maxH) {
+              box.removeChild(kids[k]);
+              out.push({ el: box, height: measureOuterHeight(box) });
+              startBox();
+              box.appendChild(kids[k]);
+            }
+          }
+          out.push({ el: box, height: measureOuterHeight(box) });
+          el.remove();
+          return out;
+        }
+
         function paginate() {
           var docEl = document.querySelector('.lectern-doc');
           if (!docEl) return;
+          var fullRoot = makeMeasureRoot(BODY_W);
+          var colRoot = TWO_COL ? makeMeasureRoot(COL_W) : fullRoot;
 
-          var measureRoot = document.createElement('div');
-          measureRoot.className = 'preview-measure-root lectern-doc';
-          document.body.appendChild(measureRoot);
-
-          // Move children into measureRoot to measure exact rendered heights
           var rawChildren = Array.prototype.slice.call(docEl.children);
           var expandedBlocks = [];
 
           for (var i = 0; i < rawChildren.length; i++) {
             var child = rawChildren[i];
-            measureRoot.appendChild(child);
-            // If an answer-sheet table is taller than one page, split by rows
-            if (child.tagName === 'TABLE' && child.classList.contains('answer-sheet-table')) {
-              var fullH = measureOuterHeight(child);
-              if (fullH > MAX_BODY_H) {
-                var thead = child.querySelector('thead');
-                var tbody = child.querySelector('tbody');
-                if (tbody) {
-                  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
-                  var headH = thead ? thead.getBoundingClientRect().height : 32;
-                  var chunk = [];
-                  var chunkH = headH + 16;
-                  for (var r = 0; r < rows.length; r++) {
-                    var rowH = rows[r].getBoundingClientRect().height || 28;
-                    if (chunk.length > 0 && chunkH + rowH > MAX_BODY_H) {
-                      var tClone = child.cloneNode(false);
-                      if (thead) tClone.appendChild(thead.cloneNode(true));
-                      var tb = document.createElement('tbody');
-                      chunk.forEach(function (tr) { tb.appendChild(tr); });
-                      tClone.appendChild(tb);
-                      expandedBlocks.push({ el: tClone, height: chunkH });
-                      chunk = [rows[r]];
-                      chunkH = headH + 16 + rowH;
-                    } else {
-                      chunk.push(rows[r]);
-                      chunkH += rowH;
-                    }
-                  }
-                  if (chunk.length > 0) {
-                    var tLast = child.cloneNode(false);
-                    if (thead) tLast.appendChild(thead.cloneNode(true));
-                    var tbLast = document.createElement('tbody');
-                    chunk.forEach(function (tr) { tbLast.appendChild(tr); });
-                    tLast.appendChild(tbLast);
-                    expandedBlocks.push({ el: tLast, height: chunkH });
-                  }
-                  continue;
+            var span = isSpanBlock(child);
+            var root = span || !TWO_COL ? fullRoot : colRoot;
+            root.appendChild(child);
+            var h = measureOuterHeight(child);
+            if (h > MAX_BODY_H && !isPageBreak(child)) {
+              var parts = splitTall(child, root, MAX_BODY_H);
+              if (parts) {
+                for (var q = 0; q < parts.length; q++) {
+                  expandedBlocks.push({ el: parts[q].el, height: parts[q].height, span: span });
                 }
+                continue;
               }
             }
-            expandedBlocks.push({ el: child, height: measureOuterHeight(child) });
+            expandedBlocks.push({ el: child, height: h, span: span });
           }
 
-          var pages = [[]];
-          var pageHeights = [0];
+          var result = layoutBlocks(
+            expandedBlocks.map(function (b) {
+              return {
+                h: b.height,
+                span: b.span,
+                pageBreak: isPageBreak(b.el),
+                keepWithNext: isHeadingLike(b.el),
+              };
+            }),
+            { bodyH: MAX_BODY_H, columns: TWO_COL ? 2 : 1 },
+          );
 
+          var pages = [];
+          for (var pi = 0; pi < result.pageCount; pi++) pages.push([]);
           for (var idx = 0; idx < expandedBlocks.length; idx++) {
-            var item = expandedBlocks[idx];
-            if (isPageBreak(item.el)) {
-              if (pages[pages.length - 1].length > 0) {
-                pages.push([]);
-                pageHeights.push(0);
-              }
-              continue;
-            }
-            var curList = pages[pages.length - 1];
-            var curH = pageHeights[pageHeights.length - 1];
-            if (curList.length > 0 && curH + item.height > MAX_BODY_H) {
-              // Keep orphan heading with its following block
-              var carried = null;
-              if (curList.length > 1 && isHeadingLike(curList[curList.length - 1].el)) {
-                carried = curList.pop();
-              }
-              pages.push(carried ? [carried, item] : [item]);
-              pageHeights.push((carried ? carried.height : 0) + item.height);
-            } else {
-              curList.push(item);
-              pageHeights[pageHeights.length - 1] = curH + item.height;
-            }
+            var pl = result.placements[idx];
+            if (!pl) continue;
+            pages[pl.page].push({ el: expandedBlocks[idx].el, place: pl });
           }
+          while (pages.length > 1 && pages[pages.length - 1].length === 0) pages.pop();
 
-          if (pages.length > 1 && pages[pages.length - 1].length === 0) {
-            pages.pop();
-          }
-
-          measureRoot.remove();
+          fullRoot.remove();
+          if (colRoot !== fullRoot) colRoot.remove();
           docEl.remove();
           var creditEl = document.querySelector('.footer-credit');
           var creditText = creditEl ? creditEl.textContent : '';
@@ -245,8 +312,27 @@ function buildWordPaginatedSrcDoc(
             bodyEl.className = 'preview-page-body';
             var innerDoc = document.createElement('div');
             innerDoc.className = 'lectern-doc';
+            var band = null;
             pages[p].forEach(function (b) {
-              innerDoc.appendChild(b.el);
+              if (!TWO_COL) {
+                innerDoc.appendChild(b.el);
+                return;
+              }
+              if (b.place.span) {
+                innerDoc.appendChild(b.el);
+                band = null;
+                return;
+              }
+              if (!band) {
+                band = document.createElement('div');
+                band.className = 'lp-band-cols';
+                band.appendChild(document.createElement('div'));
+                band.appendChild(document.createElement('div'));
+                band.children[0].className = 'lp-col';
+                band.children[1].className = 'lp-col';
+                innerDoc.appendChild(band);
+              }
+              band.children[b.place.col].appendChild(b.el);
             });
             bodyEl.appendChild(innerDoc);
 
@@ -341,24 +427,35 @@ export function PrintPreviewModal({
   const [currentPage, setCurrentPage] = useState(1);
   const [zoom, setZoom] = useState(0.75);
   const [twoUp, setTwoUp] = useState(false);
+  const [pagesReady, setPagesReady] = useState(false);
 
   const paper = PAPER_SPECS[layout] ?? PAPER_SPECS.handout;
 
   const srcDoc = useMemo(() => {
     if (!open || !html) return '';
-    return buildWordPaginatedSrcDoc(html, document.baseURI, paper, zoom, twoUp, projectName);
+    return buildWordPaginatedSrcDoc(
+      html,
+      document.baseURI,
+      paper,
+      zoom,
+      twoUp,
+      projectName,
+      layout === 'exam-a4' || layout === 'exam-b4',
+    );
     // Intentionally omit zoom and twoUp so toggling them updates via postMessage without re-paginating
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, html, paper, projectName]);
+  }, [open, html, paper, projectName, layout]);
 
   useEffect(() => {
     if (!open) return;
     setCurrentPage(1);
     setTotalPages(1);
+    setPagesReady(false);
     const handler = (ev: MessageEvent) => {
       if (!ev.data || typeof ev.data !== 'object') return;
       if (ev.data.type === 'lectern-preview-pages') {
         setTotalPages(Math.max(1, Number(ev.data.totalPages ?? 1)));
+        setPagesReady(true);
       } else if (ev.data.type === 'lectern-preview-current-page') {
         setCurrentPage(Math.max(1, Number(ev.data.currentPage ?? 1)));
       }
@@ -479,6 +576,13 @@ export function PrintPreviewModal({
             <Button
               size="sm"
               onClick={() => {
+                // Print exactly the paginated pages shown in the preview (WYSIWYG).
+                const frameWin = iframeRef.current?.contentWindow;
+                if (pagesReady && frameWin) {
+                  frameWin.focus();
+                  frameWin.print();
+                  return;
+                }
                 const w = window.open('', '_blank');
                 if (w) {
                   const htmlWithBase = html.replace(
