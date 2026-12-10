@@ -111,7 +111,7 @@ describe('zod schemas and migrations', () => {
       name: '舊版數學講義',
     });
 
-    expect(migrated.schemaVersion).toBe(1);
+    expect(migrated.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
     expect(migrated.subject).toBe('general');
     expect(migrated.enabledPacks).toEqual([]);
   });
@@ -182,5 +182,21 @@ describe('zod schemas and migrations', () => {
 
     expect(migrated.styleTheme).toBe('textbook');
     expect(migrated.selectedSectionIds).toEqual([]);
+  });
+
+  it('migrates v1 projects to v2 with a page setup derived from the layout', () => {
+    const base = { id: 'p', name: '段考', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+    const b4 = migrateProjectMeta({ ...base, schemaVersion: 1, layout: 'exam-b4' });
+    expect(b4.schemaVersion).toBe(2);
+    expect(b4.pageSetup).toEqual({ paperSize: 'B4', orientation: 'landscape', margin: 'normal', headerText: '' });
+    const handout = migrateProjectMeta({ ...base, schemaVersion: 1, layout: 'handout' });
+    expect(handout.pageSetup.paperSize).toBe('A4');
+    const kept = migrateProjectMeta({
+      ...base,
+      schemaVersion: 1,
+      pageSetup: { paperSize: 'A5', orientation: 'portrait', margin: 'wide', headerText: '第一章' },
+    });
+    expect(kept.pageSetup.margin).toBe('wide');
+    expect(kept.pageSetup.headerText).toBe('第一章');
   });
 });

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const CURRENT_SCHEMA_VERSION = 1;
+export const CURRENT_SCHEMA_VERSION = 2;
 
 export const SubjectSchema = z.enum([
   'general',
@@ -29,6 +29,31 @@ export const LayoutPresetSchema = z.enum([
   'worksheet',
 ]);
 export type LayoutPreset = z.infer<typeof LayoutPresetSchema>;
+
+export const PaperSizeSchema = z.enum(['A4', 'B4', 'A5']);
+export type PaperSize = z.infer<typeof PaperSizeSchema>;
+
+export const PageOrientationSchema = z.enum(['portrait', 'landscape']);
+export type PageOrientation = z.infer<typeof PageOrientationSchema>;
+
+export const MarginPresetSchema = z.enum(['normal', 'narrow', 'moderate', 'wide']);
+export type MarginPreset = z.infer<typeof MarginPresetSchema>;
+
+/** Page setup shared by the editor's page view and print/preview (schema v2). */
+export const PageSetupSchema = z.object({
+  paperSize: PaperSizeSchema.default('A4'),
+  orientation: PageOrientationSchema.default('portrait'),
+  margin: MarginPresetSchema.default('normal'),
+  headerText: z.string().default(''),
+});
+export type PageSetup = z.infer<typeof PageSetupSchema>;
+
+/** Paper implied by a layout preset: B4 exams are landscape, booklets are A5. */
+export function defaultPageSetupForLayout(layout: LayoutPreset | string | undefined): PageSetup {
+  if (layout === 'exam-b4') return { paperSize: 'B4', orientation: 'landscape', margin: 'normal', headerText: '' };
+  if (layout === 'booklet') return { paperSize: 'A5', orientation: 'portrait', margin: 'narrow', headerText: '' };
+  return { paperSize: 'A4', orientation: 'portrait', margin: 'normal', headerText: '' };
+}
 
 export const NumberingModeSchema = z.enum(['continuous', 'per-chapter']);
 export type NumberingMode = z.infer<typeof NumberingModeSchema>;
@@ -65,6 +90,7 @@ export const ProjectMetaSchema = z.object({
   enabledPacks: z.array(SubjectPackSchema).default([]),
   layout: LayoutPresetSchema.default('handout'),
   styleTheme: DocumentStyleThemeSchema.default('buxiban'),
+  pageSetup: PageSetupSchema.default({}),
   selectedSectionIds: z.array(z.string()).default([]),
   grade: z.number().int().min(7).max(12).optional(),
   stage: z.enum(['junior_high', 'senior_high']).optional(),

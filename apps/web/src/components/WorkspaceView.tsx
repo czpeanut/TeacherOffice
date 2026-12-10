@@ -3,6 +3,7 @@ import type {
   Board,
   ChapterDoc,
   DocumentStyleTheme,
+  PageSetup,
   ProjectMeta,
   StorageAdapter,
 } from '@lectern/model';
@@ -89,6 +90,7 @@ export function WorkspaceView({
   const [printOpen, setPrintOpen] = useState(false);
   const [printEdition, setPrintEdition] = useState<PrintEdition>('student');
   const [printHtml, setPrintHtml] = useState('');
+  const [printChapters, setPrintChapters] = useState<ChapterDoc[]>([]);
 
   // One-click slide generation options modal state
   const [slideGenOpen, setSlideGenOpen] = useState(false);
@@ -396,15 +398,28 @@ export function WorkspaceView({
       theme: project.styleTheme ?? 'buxiban',
     });
     setPrintEdition(ed);
+    setPrintChapters(allChapters);
     setPrintHtml(html);
     setPrintOpen(true);
   };
 
   const isExamLayout = project.layout === 'exam-a4' || project.layout === 'exam-b4';
   const handleTwoColumnsChange = async (twoColumns: boolean) => {
-    const nextLayout = twoColumns ? (project.layout === 'exam-b4' ? 'exam-b4' : 'exam-a4') : 'handout';
+    const nextLayout = twoColumns ? (project.pageSetup.paperSize === 'B4' ? 'exam-b4' : 'exam-a4') : 'handout';
     if (nextLayout === project.layout) return;
     const updated = await storage.saveProjectMeta({ ...project, layout: nextLayout });
+    setProject(updated);
+  };
+
+  const handlePageSetupChange = async (pageSetup: PageSetup) => {
+    // B4 exams are always printed landscape with two columns; switching paper keeps layout in sync.
+    let nextSetup = pageSetup;
+    let layout = project.layout;
+    if (pageSetup.paperSize === 'B4' && project.pageSetup.paperSize !== 'B4' && isExamLayout) {
+      nextSetup = { ...pageSetup, orientation: 'landscape' };
+    }
+    if (isExamLayout) layout = nextSetup.paperSize === 'B4' ? 'exam-b4' : 'exam-a4';
+    const updated = await storage.saveProjectMeta({ ...project, pageSetup: nextSetup, layout });
     setProject(updated);
   };
 
@@ -1012,6 +1027,9 @@ export function WorkspaceView({
               onStyleThemeChange={handleStyleThemeChange}
               twoColumns={isExamLayout}
               onTwoColumnsChange={handleTwoColumnsChange}
+              pageSetup={project.pageSetup}
+              onPageSetupChange={handlePageSetupChange}
+              footerLeft={project.authorCredit || project.name}
               onChange={handleChapterChange}
               onSplitChapter={handleSplitChapter}
               onSendToBoard={handleSendBlockToBoard}
@@ -1121,6 +1139,12 @@ export function WorkspaceView({
         projectName={project.name}
         onChangeEdition={(ed) => openPrintPreview(ed)}
         onClose={() => setPrintOpen(false)}
+        chapters={printChapters}
+        pageSetup={project.pageSetup}
+        twoColumns={isExamLayout}
+        styleTheme={project.styleTheme ?? 'buxiban'}
+        choiceStyle={project.choiceStyle}
+        footerLeft={project.authorCredit || project.name}
       />
 
       {/* One-Click Slide Generation Options Modal */}

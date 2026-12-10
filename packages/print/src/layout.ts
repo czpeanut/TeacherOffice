@@ -21,6 +21,24 @@ export interface LayoutBlockInput {
   pageBreak?: boolean;
   /** Heading-like block that must not be stranded at the bottom of a column. */
   keepWithNext?: boolean;
+  /**
+   * Row heights of a splittable table (sum ≈ h). Only used when the block is taller than a column:
+   * shorter tables are never split, they move whole to the next column/page.
+   */
+  rows?: number[];
+  /** Height of the header row (rows[0]) repeated at the top of each continuation fragment; 0 = none. */
+  head?: number;
+}
+
+export interface LayoutFragment {
+  page: number;
+  col: number;
+  y: number;
+  /** Rows [rowStart, rowEnd) of the table shown in this fragment. */
+  rowStart: number;
+  rowEnd: number;
+  /** A copy of the header row is drawn above this fragment's rows. */
+  repeatHead: boolean;
 }
 
 export interface LayoutPlacement {
@@ -30,6 +48,8 @@ export interface LayoutPlacement {
   /** Top offset inside the page body, px. */
   y: number;
   span: boolean;
+  /** Present when a tall table was split across columns/pages. */
+  fragments?: LayoutFragment[];
 }
 
 export interface LayoutResult {
@@ -101,6 +121,54 @@ export function layoutBlocks(blocks: LayoutBlockInput[], opts: LayoutOptions): L
     }
 
     let y = bandTop + colH[col];
+
+    if (b.rows && b.rows.length > 1 && h > H - bandTop) {
+      // Tall table: fill the current column, continue in the next column/page with the header repeated.
+      const rows = b.rows;
+      const headH = Math.max(0, b.head ?? 0);
+      const fragments: LayoutFragment[] = [];
+      let r = 0;
+      let guard = 0;
+      const advance = () => {
+        if (twoCol && col === 0) {
+          col = 1;
+        } else {
+          newPage();
+        }
+        y = bandTop + colH[col];
+      };
+      while (r < rows.length && guard < 10000) {
+        guard += 1;
+        const repeat = fragments.length > 0 && headH > 0;
+        const avail = H - y - (repeat ? headH : 0);
+        let end = r;
+        let used = 0;
+        while (end < rows.length && used + rows[end] <= avail) {
+          used += rows[end];
+          end += 1;
+        }
+        // Never leave the header row alone at the bottom of a column.
+        const headerOnly = fragments.length === 0 && headH > 0 && end === 1 && rows.length > 1;
+        if (end === r || headerOnly) {
+          if (y > bandTop) {
+            advance();
+            continue;
+          }
+          if (end === r) {
+            used = rows[r];
+            end = r + 1;
+          }
+        }
+        fragments.push({ page, col, y, rowStart: r, rowEnd: end, repeatHead: repeat });
+        colH[col] = y - bandTop + (repeat ? headH : 0) + used;
+        pageHasContent = true;
+        r = end;
+        if (r < rows.length) advance();
+      }
+      placements.push({ page: fragments[0].page, col: fragments[0].col, y: fragments[0].y, span: false, fragments });
+      continue;
+    }
+
     if (h > 0 && y > 0 && y + need > H) {
       if (twoCol && col === 0) {
         col = 1;
