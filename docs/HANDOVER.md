@@ -145,32 +145,13 @@
 
 ---
 
-## 雙 Agent 協同進度交接更新區（Handover Sync Log）
+## LOG
 
-> **使用規則**：每次任一 Agent 完成一個里程碑或暫停交接時，請在下方表格或區塊**由新到舊（最新在最上面）**新增一筆紀錄，並 commit 到 `main`，讓另一位 Agent 一拉取最新程式碼即可掌握進度。
+> 格式與代碼定義見 `CLAUDE.md`「Agent 交接協定」。最新在最前，一筆一行。代號：A1 前任 Agent、A2 現任 Agent。
 
-### 交接紀錄格式範本
-```markdown
-#### [YYYY-MM-DD HH:mm] Agent 名稱 / 識別（Commit: `<hash>`）
-- **已完成**：
-  - ...
-- **進行中 / 待接手**：
-  - ...
-- **注意事項 / 踩坑提醒**：
-  - ...
+```json
+[
+{"t":"2026-12-10T13:00+08:00","a":"A2","c":"680acbc","i":[["D",".github/workflows/ci.yml","typecheck 前先 build packages"],["D","package.json","新增 pnpm verify 完整驗收"],["D","packages/packs/src/mermaidToSvg.ts","刪除重複檔，改由 @lectern/math 匯入"],["D",".gitignore","忽略 *.tsbuildinfo；移出版控"],["D","CLAUDE.md","命名、使用者規範、JSON 交接協定"],["D","docs/HANDOVER.md","LOG 改 JSON 格式"],["T","packages/packs/src/docxImport.ts","#1 OMML 公式轉 LaTeX；MathType 保留圖片並標記"],["T","packages/editor/src/HandoutEditor.tsx","#2 雙欄考卷跨欄／跨頁推擠"],["T","packages/editor/src/HandoutEditor.tsx","#3 超長表格拆頁並重複表頭"],["T","-","#4 iPad + Apple Pencil 實機手寫延遲測試"],["X","-","驗證一律 pnpm verify"],["X","CLAUDE.md","交接僅用 JSON 陣列，禁自然語言寒暄／解釋"]]},
+{"t":"2026-12-10T12:05+08:00","a":"A1","c":"fbcbc8c","i":[["D","packages/packs/src/oleqsClient.ts","$／$$ 外露與 hint_md 截斷修復"],["D","apps/web/src/components/WorkspaceView.tsx","左側欄篩選按鈕直式斷字修復"],["D","apps/web/src/components/PrintPreviewModal.tsx","Word 式逐頁預覽列印"],["D","packages/editor/src/HandoutEditor.tsx","PaginatedTableView 修表格跨分頁線"],["D","docs/HANDOVER.md","21 項交接問題回覆"],["X","packages/editor/src/HandoutEditor.tsx","NodeView style 變更須經 ignoreMutation 放行"]]}
+]
 ```
-
----
-
-#### [2026-12-10 12:05] 前任 Agent（Commit: `74773fc` → 交接文件提交）
-- **已完成**：
-  - 徹底排查並修復所有 `$` / `$$` 外露與 `hint_md` 截斷問題（`oleqsClient.ts`、`TeacherNodes.tsx`、`modularTextbook.ts`）。
-  - 修復左側欄「國高中章節觀念講義」篩選按鈕直式斷字問題（`WorkspaceView.tsx`）。
-  - 實作 Word 式逐頁預覽列印（`PrintPreviewModal.tsx`，支援單頁／雙頁並排、縮放、頁碼跳轉與紙張尺寸對齊）。
-  - 修復 `HandoutEditor.tsx` 中 `.tableWrapper` 跨越分頁線的 bug（新增 `PaginatedTableView` + 修正 `effectiveScale` 與 margin 折疊誤差）。
-  - 建立本交接文件 `docs/HANDOVER.md` 並完整回覆 21 項交接問題。
-- **進行中 / 待接手**：
-  - 建議接手者先處理 `ci.yml` 先 build packages 再 `typecheck` 的問題，並逐步推進 `.docx` OMML 公式解析與雙欄分頁。
-- **注意事項 / 踩坑提醒**：
-  - 本地驗證請務必執行 `pnpm --filter "./packages/*" build && pnpm --filter @lectern/web build && pnpm lint && pnpm test`。
-  - 修改 `HandoutEditor.tsx` 分頁邏輯時，切記任何 ProseMirror NodeView DOM 的 `style` 變更都會觸發 `DOMObserver`，必須透過 `ignoreMutation` 放行。

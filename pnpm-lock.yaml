@@ -460,6 +460,9 @@ importers:
 
   packages/packs:
     dependencies:
+      '@lectern/math':
+        specifier: workspace:*
+        version: link:../math
       '@lectern/model':
         specifier: workspace:*
         version: link:../model
