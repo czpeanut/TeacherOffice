@@ -206,6 +206,15 @@ export class FileSystemStorageAdapter implements StorageAdapter {
     }
   }
 
+  async deleteAsset(_projectId: string, assetPath: string): Promise<void> {
+    try {
+      const dir = await this.rootDir.getDirectoryHandle('assets');
+      await dir.removeEntry(assetPath);
+    } catch {
+      // 已不存在
+    }
+  }
+
   async exportZip(projectId: string): Promise<Uint8Array> {
     const meta = await this.openProject(projectId);
     if (!meta) throw new Error('Project not found in directory');
@@ -218,6 +227,13 @@ export class FileSystemStorageAdapter implements StorageAdapter {
     for (const b of meta.boards) {
       const board = await this.loadBoard(projectId, b.id);
       if (board) zip.file(`boards/${b.id}.json`, JSON.stringify(board, null, 2));
+    }
+    for (const rec of meta.recordings) {
+      for (const asset of [rec.dataAsset, rec.audioAsset]) {
+        if (!asset) continue;
+        const data = await this.loadAsset(projectId, asset);
+        if (data) zip.file(`assets/${asset}`, data);
+      }
     }
     return zip.generateAsync({ type: 'uint8array' });
   }

@@ -3,6 +3,8 @@ import {
   BoardSchema,
   ChapterDocSchema,
   CURRENT_SCHEMA_VERSION,
+  LessonRecordingDataSchema,
+  lessonAssetNames,
   migrateProjectMeta,
   ProjectMetaSchema,
 } from '../index.js';
@@ -205,10 +207,42 @@ describe('zod schemas and migrations', () => {
     expect(migrated.selectedSectionIds).toEqual([]);
   });
 
+  it('migrates v2 projects to v3 with an empty lesson recording list', () => {
+    const base = { id: 'p', name: '段考', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+    const v2 = migrateProjectMeta({ ...base, schemaVersion: 2, pageSetup: { paperSize: 'A4' } });
+    expect(v2.schemaVersion).toBe(3);
+    expect(v2.recordings).toEqual([]);
+    const v1 = migrateProjectMeta({ ...base, schemaVersion: 1, layout: 'handout' });
+    expect(v1.recordings).toEqual([]);
+  });
+
+  it('validates lesson recording data and asset names', () => {
+    const page = { id: 'pg', objects: [], steps: [] };
+    const data = LessonRecordingDataSchema.parse({
+      version: 1,
+      boardId: 'b1',
+      durationMs: 4200,
+      initial: { pages: [page], pageIdx: 0, step: null, mode: 'whiteboard' },
+      events: [
+        { t: 10, k: 'diff', d: { pages: [{ id: 'pg', add: [{ id: 'ink1', kind: 'ink', x: 0, y: 0, data: {} }] }] } },
+        { t: 20, k: 'laser', x: 1, y: 2 },
+        { t: 30, k: 'step', s: null },
+      ],
+    });
+    expect(data.events).toHaveLength(3);
+    expect(() => LessonRecordingDataSchema.parse({ ...data, events: [{ t: 1, k: 'nope' }] })).toThrow();
+    expect(lessonAssetNames('x1', 'audio/webm;codecs=opus')).toEqual({
+      dataAsset: 'lesson-x1.json',
+      audioAsset: 'lesson-x1.webm',
+    });
+    expect(lessonAssetNames('x1', 'audio/mp4').audioAsset).toBe('lesson-x1.m4a');
+    expect(lessonAssetNames('x1').audioAsset).toBeUndefined();
+  });
+
   it('migrates v1 projects to v2 with a page setup derived from the layout', () => {
     const base = { id: 'p', name: '段考', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
     const b4 = migrateProjectMeta({ ...base, schemaVersion: 1, layout: 'exam-b4' });
-    expect(b4.schemaVersion).toBe(2);
+    expect(b4.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
     expect(b4.pageSetup).toEqual({ paperSize: 'B4', orientation: 'landscape', margin: 'normal', headerText: '' });
     const handout = migrateProjectMeta({ ...base, schemaVersion: 1, layout: 'handout' });
     expect(handout.pageSetup.paperSize).toBe('A4');

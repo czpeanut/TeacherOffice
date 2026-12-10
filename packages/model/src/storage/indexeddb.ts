@@ -263,6 +263,11 @@ export class IndexedDbStorageAdapter implements StorageAdapter {
     return record ? record.data : null;
   }
 
+  async deleteAsset(projectId: string, assetPath: string): Promise<void> {
+    const db = await this.getDb();
+    await db.delete('assets', `${projectId}:${assetPath}`);
+  }
+
   async exportZip(projectId: string): Promise<Uint8Array> {
     const meta = await this.openProject(projectId);
     if (!meta) {
