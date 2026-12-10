@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import katex from 'katex';
 import {
+  MATH_SHORTCUTS,
   expandMathShortcut,
   formatCopyableLatex,
   renderMathToHtml,
@@ -19,5 +21,22 @@ describe('@lectern/math', () => {
     expect(TAIWAN_KATEX_MACROS['\\parallel']).toBeDefined();
     expect(formatCopyableLatex('\\frac{a}{b}')).toBe('$\\dfrac{a}{b}$');
     expect(expandMathShortcut('AB // CD')).toContain('\\parallel');
+  });
+
+  it('renders every Taiwan macro and shortcut without KaTeX errors', () => {
+    const samples = [
+      '\\arc{AB}',
+      '\\overparen{AB}',
+      '\\vec{AB}',
+      'L_1 \\parallel L_2',
+      '\\ang A + \\tri ABC',
+      '30\\deg',
+      ...MATH_SHORTCUTS.map((s) => s.latex.replace(/#0|#\?/g, 'x')),
+    ];
+    for (const latex of samples) {
+      expect(() =>
+        katex.renderToString(latex, { throwOnError: true, strict: false, macros: { ...TAIWAN_KATEX_MACROS } }),
+      ).not.toThrow();
+    }
   });
 });

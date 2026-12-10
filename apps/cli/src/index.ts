@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFile, writeFile } from 'node:fs/promises';
+import { basename } from 'node:path';
 import JSZip from 'jszip';
 import {
   CURRENT_SCHEMA_VERSION,
@@ -8,7 +9,7 @@ import {
   type ChapterDoc,
   type LayoutPreset,
 } from '@lectern/model';
-import { importDocxToChapterDoc } from '@lectern/packs';
+import { describeWordImportReport, importWordFileWithReport } from '@lectern/packs';
 import { renderProjectToPrintHtml, type PrintEdition } from '@lectern/print';
 
 function getArgValue(args: string[], flag: string, fallback?: string): string | undefined {
@@ -73,9 +74,11 @@ async function main() {
     const outPath = getArgValue(args, '--out', `${inputPath}.chapter.json`)!;
     const buf = await readFile(inputPath);
     const arrayBuffer = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
-    const doc = await importDocxToChapterDoc(arrayBuffer, inputPath);
+    const { doc, report } = await importWordFileWithReport(arrayBuffer, basename(inputPath));
     await writeFile(outPath, JSON.stringify(doc, null, 2), 'utf-8');
-    console.log(`Imported ${inputPath} -> ${outPath}`);
+    console.log(`Imported ${inputPath} -> ${outPath} (OMML equations: ${report.ommlEquations}, MathType: ${report.mathTypeObjects})`);
+    const notice = describeWordImportReport(report);
+    if (notice) console.warn(notice);
     return;
   }
 

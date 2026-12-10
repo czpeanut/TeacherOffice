@@ -1,13 +1,115 @@
 import mammoth from 'mammoth';
 import CFB from 'cfb';
+import JSZip from 'jszip';
 import type { ChapterDoc } from '@lectern/model';
+import { ommlToLatex } from './ommlToLatex.js';
 
 type JsonNode = Record<string, unknown>;
+
+/** Equations lifted out of document.xml before mammoth runs (mammoth drops OMML). */
+export interface DocxMathTable {
+  /** LaTeX of each OMML equation, indexed by placeholder number. */
+  equations: Array<{ latex: string; display: boolean }>;
+  /** Number of MathType / Equation Editor 3.0 OLE objects found (kept as images, flagged for review). */
+  mathTypeCount: number;
+}
+
+export interface WordImportReport {
+  ommlEquations: number;
+  mathTypeObjects: number;
+}
+
+// Private-use delimiters so placeholders can never collide with real document text.
+const PH_OPEN = '\uE000';
+const PH_CLOSE = '\uE001';
+const PLACEHOLDER = /\uE000(LMI|LMB|LMT)(\d+)\uE001/g;
+export const MATHTYPE_FLAG_TEXT = '［MathType 公式：請重新輸入］';
+
+function placeholderRun(kind: 'LMI' | 'LMB', index: number): string {
+  return `<w:r><w:t xml:space="preserve">${PH_OPEN}${kind}${index}${PH_CLOSE}</w:t></w:r>`;
+}
+
+/**
+ * Replace OMML equations in word/document.xml with text placeholders and flag MathType OLE objects,
+ * so that mammoth's HTML keeps their exact position in the text flow.
+ */
+export function extractDocumentMath(documentXml: string): { xml: string; math: DocxMathTable } {
+  const equations: DocxMathTable['equations'] = [];
+  let mathTypeCount = 0;
+  let xml = documentXml;
+
+  // Word 2010+ may wrap equations in mc:AlternateContent; mammoth only reads the Fallback branch.
+  xml = xml.replace(/<mc:AlternateContent\b[\s\S]*?<\/mc:AlternateContent>/g, (block) => {
+    const choice = block.match(/<mc:Choice\b[\s\S]*?<\/mc:Choice>/)?.[0] ?? '';
+    if (!/<m:oMath\b/.test(choice)) return block;
+    return choice.replace(/^<mc:Choice\b[^>]*>/, '').replace(/<\/mc:Choice>$/, '');
+  });
+
+  // Display equations: <m:oMathPara> may hold several <m:oMath> (one per line).
+  xml = xml.replace(/<m:oMathPara\b[^>]*>([\s\S]*?)<\/m:oMathPara>/g, (_, inner: string) => {
+    const parts = inner.match(/<m:oMath\b[^>]*>[\s\S]*?<\/m:oMath>/g) ?? [];
+    return parts
+      .map((part) => {
+        equations.push({ latex: ommlToLatex(part), display: true });
+        return placeholderRun('LMB', equations.length - 1);
+      })
+      .join('');
+  });
+
+  // Inline equations
+  xml = xml.replace(/<m:oMath\b[^>]*>[\s\S]*?<\/m:oMath>/g, (part) => {
+    equations.push({ latex: ommlToLatex(part), display: false });
+    return placeholderRun('LMI', equations.length - 1);
+  });
+
+  // MathType / Equation Editor OLE objects: keep the preview image, add a visible flag in the same run.
+  xml = xml.replace(/<w:object\b[\s\S]*?<\/w:object>/g, (obj) => {
+    if (!/ProgID="(?:Equation\.(?:DSMT\d*|3)|MathType[^"]*)"/i.test(obj)) return obj;
+    const index = mathTypeCount;
+    mathTypeCount += 1;
+    return `<w:t xml:space="preserve">${PH_OPEN}LMT${index}${PH_CLOSE}</w:t>${obj}`;
+  });
+
+  return { xml, math: { equations, mathTypeCount } };
+}
+
+async function preprocessDocx(arrayBuffer: ArrayBuffer): Promise<{ buffer: ArrayBuffer; math: DocxMathTable }> {
+  const empty: DocxMathTable = { equations: [], mathTypeCount: 0 };
+  let zip: JSZip;
+  try {
+    zip = await JSZip.loadAsync(arrayBuffer);
+  } catch {
+    return { buffer: arrayBuffer, math: empty };
+  }
+  const docFile = zip.file('word/document.xml');
+  if (!docFile) return { buffer: arrayBuffer, math: empty };
+  const original = await docFile.async('string');
+  const { xml, math } = extractDocumentMath(original);
+  if (xml === original) return { buffer: arrayBuffer, math };
+  zip.file('word/document.xml', xml);
+  const buffer = await zip.generateAsync({ type: 'arraybuffer' });
+  return { buffer, math };
+}
+
+/** Notice for the teacher after import; null when nothing needs attention. */
+export function describeWordImportReport(report: WordImportReport): string | null {
+  if (report.mathTypeObjects === 0) return null;
+  const converted = report.ommlEquations > 0 ? `已自動轉換 ${report.ommlEquations} 個 Word 公式。` : '';
+  return `${converted}另有 ${report.mathTypeObjects} 個 MathType 公式無法直接轉換，已保留為圖片並以黃底標示「${MATHTYPE_FLAG_TEXT}」，請以公式工具重新輸入。`;
+}
+
+/** mammoth reads `arrayBuffer` in browsers but `buffer` in Node; pass both. */
+function mammothInput(arrayBuffer: ArrayBuffer): { arrayBuffer: ArrayBuffer } {
+  const input: Record<string, unknown> = { arrayBuffer };
+  const NodeBuffer = (globalThis as { Buffer?: { from(b: ArrayBuffer): unknown } }).Buffer;
+  if (NodeBuffer) input.buffer = NodeBuffer.from(arrayBuffer);
+  return input as { arrayBuffer: ArrayBuffer };
+}
 
 /**
  * Lightweight HTML-to-ProseMirror/TipTap JSON converter that works in both Browser and Node.
  */
-export function htmlToTipTapContent(html: string): JsonNode[] {
+export function htmlToTipTapContent(html: string, math?: DocxMathTable): JsonNode[] {
   const blocks: JsonNode[] = [];
   // Normalize line breaks
   const cleaned = html.replace(/\r?\n/g, ' ');
@@ -25,22 +127,10 @@ export function htmlToTipTapContent(html: string): JsonNode[] {
       blocks.push({
         type: 'heading',
         attrs: { level },
-        content: parseInlineHtml(inner),
+        content: parseInlineHtml(inner, math),
       });
     } else if (tag === 'p') {
-      const imgMatch = inner.match(/<img[^>]+src="([^"]+)"[^>]*>/i);
-      if (imgMatch && inner.replace(/<[^>]+>/g, '').trim() === '') {
-        blocks.push({
-          type: 'image',
-          attrs: { src: imgMatch[1] },
-        });
-      } else {
-        const inline = parseInlineHtml(inner);
-        blocks.push({
-          type: 'paragraph',
-          content: inline.length > 0 ? inline : [{ type: 'text', text: '' }],
-        });
-      }
+      blocks.push(...paragraphToBlocks(inner, math));
     } else if (tag === 'ul' || tag === 'ol') {
       const listType = tag === 'ul' ? 'bulletList' : 'orderedList';
       const items: JsonNode[] = [];
@@ -49,7 +139,7 @@ export function htmlToTipTapContent(html: string): JsonNode[] {
       while ((liMatch = liRegex.exec(inner)) !== null) {
         items.push({
           type: 'listItem',
-          content: [{ type: 'paragraph', content: parseInlineHtml(liMatch[1]) }],
+          content: [{ type: 'paragraph', content: parseInlineHtml(liMatch[1], math) }],
         });
       }
       if (items.length > 0) {
@@ -67,7 +157,7 @@ export function htmlToTipTapContent(html: string): JsonNode[] {
           const cellType = cellMatch[1].toLowerCase() === 'th' ? 'tableHeader' : 'tableCell';
           cells.push({
             type: cellType,
-            content: [{ type: 'paragraph', content: parseInlineHtml(cellMatch[2]) }],
+            content: [{ type: 'paragraph', content: parseInlineHtml(cellMatch[2], math) }],
           });
         }
         if (cells.length > 0) {
@@ -83,7 +173,43 @@ export function htmlToTipTapContent(html: string): JsonNode[] {
   return blocks;
 }
 
-function parseInlineHtml(html: string): JsonNode[] {
+/**
+ * A Word paragraph may contain display equations and images (TipTap images are block nodes),
+ * so split it: text runs → paragraph, display equation → mathBlock, image → image block.
+ */
+function paragraphToBlocks(inner: string, math?: DocxMathTable): JsonNode[] {
+  const out: JsonNode[] = [];
+  let pending = '';
+  const flushText = (force = false) => {
+    const inline = parseInlineHtml(pending, math);
+    const hasContent = inline.some((n) => n.type !== 'text' || String(n.text).trim() !== '');
+    if (hasContent || (force && out.length === 0)) {
+      out.push({ type: 'paragraph', content: inline.length > 0 ? inline : [{ type: 'text', text: '' }] });
+    }
+    pending = '';
+  };
+  const splitter = /<img[^>]+src="([^"]+)"[^>]*>|\uE000LMB(\d+)\uE001/gi;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = splitter.exec(inner)) !== null) {
+    pending += inner.slice(last, m.index);
+    last = m.index + m[0].length;
+    if (m[1]) {
+      flushText();
+      out.push({ type: 'image', attrs: { src: m[1] } });
+    } else {
+      const eq = math?.equations[Number(m[2])];
+      if (!eq) continue;
+      flushText();
+      out.push({ type: 'mathBlock', attrs: { latex: eq.latex, numbered: false } });
+    }
+  }
+  pending += inner.slice(last);
+  flushText(true);
+  return out;
+}
+
+function parseInlineHtml(html: string, math?: DocxMathTable): JsonNode[] {
   const nodes: JsonNode[] = [];
   const tokenRegex = /(<\/?(?:strong|b|em|i|u|s|sup|sub|br)\b[^>]*>)|([^<]+)/gi;
   const activeMarks: string[] = [];
@@ -108,13 +234,27 @@ function parseInlineHtml(html: string): JsonNode[] {
       else if (lower.startsWith('</sub')) removeMark(activeMarks, 'subscript');
     } else if (text) {
       const decoded = decodeHtmlEntities(text);
-      if (decoded.length > 0) {
-        const node: JsonNode = { type: 'text', text: decoded };
-        if (activeMarks.length > 0) {
-          node.marks = Array.from(new Set(activeMarks)).map((type) => ({ type }));
-        }
+      const pushText = (value: string, extraMarks: JsonNode[] = []) => {
+        if (value.length === 0) return;
+        const node: JsonNode = { type: 'text', text: value };
+        const marks = [...Array.from(new Set(activeMarks)).map((type) => ({ type })), ...extraMarks];
+        if (marks.length > 0) node.marks = marks;
         nodes.push(node);
+      };
+      let last = 0;
+      PLACEHOLDER.lastIndex = 0;
+      let pm: RegExpExecArray | null;
+      while ((pm = PLACEHOLDER.exec(decoded)) !== null) {
+        pushText(decoded.slice(last, pm.index));
+        last = pm.index + pm[0].length;
+        if (pm[1] === 'LMT') {
+          pushText(MATHTYPE_FLAG_TEXT, [{ type: 'highlight', attrs: { color: '#fde68a' } }]);
+          continue;
+        }
+        const eq = math?.equations[Number(pm[2])];
+        if (eq) nodes.push({ type: 'mathInline', attrs: { latex: eq.latex } });
       }
+      pushText(decoded.slice(last));
     }
   }
 
@@ -205,6 +345,15 @@ export async function importWordFileToChapterDoc(
   arrayBuffer: ArrayBuffer,
   filename: string,
 ): Promise<ChapterDoc> {
+  return (await importWordFileWithReport(arrayBuffer, filename)).doc;
+}
+
+/** Same as importWordFileToChapterDoc, plus counts of converted OMML equations and flagged MathType objects. */
+export async function importWordFileWithReport(
+  arrayBuffer: ArrayBuffer,
+  filename: string,
+): Promise<{ doc: ChapterDoc; report: WordImportReport }> {
+  const report: WordImportReport = { ommlEquations: 0, mathTypeObjects: 0 };
   const title = filename.replace(/\.(docx|doc)$/i, '') || '匯入的 Word 文件';
   const lower = filename.toLowerCase();
 
@@ -215,42 +364,55 @@ export async function importWordFileToChapterDoc(
       content: [{ type: 'text' as const, text: line }],
     }));
     return {
-      schemaVersion: 1,
-      id: `ch-${Date.now().toString(36)}`,
-      title,
-      type: 'doc',
-      content: content.length > 0 ? content : [{ type: 'paragraph', content: [{ type: 'text', text: '' }] }],
+      doc: {
+        schemaVersion: 1,
+        id: `ch-${Date.now().toString(36)}`,
+        title,
+        type: 'doc',
+        content: content.length > 0 ? content : [{ type: 'paragraph', content: [{ type: 'text', text: '' }] }],
+      },
+      report,
     };
   }
 
-  // .docx via mammoth HTML conversion (preserves headings, bold, italic, underline, lists, tables, images)
-  const result = await mammoth.convertToHtml({ arrayBuffer });
-  const parsedBlocks = htmlToTipTapContent(result.value);
+  // .docx: lift OMML equations out first (mammoth drops them), then mammoth HTML conversion
+  // (preserves headings, bold, italic, underline, lists, tables, images).
+  const { buffer, math } = await preprocessDocx(arrayBuffer);
+  report.ommlEquations = math.equations.length;
+  report.mathTypeObjects = math.mathTypeCount;
+  const result = await mammoth.convertToHtml(mammothInput(buffer));
+  const parsedBlocks = htmlToTipTapContent(result.value, math);
 
   if (parsedBlocks.length === 0) {
-    const fallback = await mammoth.extractRawText({ arrayBuffer });
+    const fallback = await mammoth.extractRawText(mammothInput(arrayBuffer));
     const lines = fallback.value
       .split(/\r?\n/)
       .map((l) => l.trim())
       .filter(Boolean);
     return {
-      schemaVersion: 1,
-      id: `ch-${Date.now().toString(36)}`,
-      title,
-      type: 'doc',
-      content: lines.map((line) => ({
-        type: 'paragraph' as const,
-        content: [{ type: 'text' as const, text: line }],
-      })),
+      doc: {
+        schemaVersion: 1,
+        id: `ch-${Date.now().toString(36)}`,
+        title,
+        type: 'doc',
+        content: lines.map((line) => ({
+          type: 'paragraph' as const,
+          content: [{ type: 'text' as const, text: line }],
+        })),
+      },
+      report,
     };
   }
 
   return {
-    schemaVersion: 1,
-    id: `ch-${Date.now().toString(36)}`,
-    title,
-    type: 'doc',
-    content: parsedBlocks as ChapterDoc['content'],
+    doc: {
+      schemaVersion: 1,
+      id: `ch-${Date.now().toString(36)}`,
+      title,
+      type: 'doc',
+      content: parsedBlocks as ChapterDoc['content'],
+    },
+    report,
   };
 }
 
