@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ProjectMetaSchema, type ChapterDoc } from '@lectern/model';
-import { renderProjectToPrintHtml } from './index.js';
+import { renderNodeToHtml, renderProjectToPrintHtml } from './index.js';
 
 describe('@lectern/print', () => {
   const now = new Date().toISOString();
@@ -56,5 +56,24 @@ describe('@lectern/print', () => {
     expect(sheetHtml).toContain('獨立簡答表');
     expect(sheetHtml).toContain('第 1 題');
     expect(sheetHtml).toContain('平行');
+  });
+
+  it('renders leading header rows as <thead> so split tables repeat their header', () => {
+    const cell = (type: string, text: string) => ({
+      type,
+      content: [{ type: 'paragraph', content: [{ type: 'text', text }] }],
+    });
+    const html = renderNodeToHtml(
+      {
+        type: 'table',
+        content: [
+          { type: 'tableRow', content: [cell('tableHeader', '題號'), cell('tableHeader', '答案')] },
+          { type: 'tableRow', content: [cell('tableCell', '1'), cell('tableCell', 'A')] },
+        ],
+      },
+      { edition: 'student' },
+      { example: 0, exercise: 0 },
+    );
+    expect(html).toMatch(/<thead><tr>.*題號.*<\/tr><\/thead><tbody><tr>.*>1<.*<\/tr><\/tbody>/);
   });
 });

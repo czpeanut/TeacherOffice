@@ -19,6 +19,7 @@
   "dependencies": {
     "@lectern/math": "workspace:*",
     "@lectern/model": "workspace:*",
+    "@lectern/print": "workspace:*",
     "@tiptap/core": "^2.11.5",
     "@tiptap/extension-color": "^2.11.5",
     "@tiptap/extension-font-family": "^2.11.5",

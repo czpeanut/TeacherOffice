@@ -124,6 +124,8 @@ export function getPrintCss(options: PrintRenderOptions): string {
       font-size: 9pt;
       color: #334155;
     }
+    .lectern-table thead { display: table-header-group; }
+    .lectern-table tr { break-inside: avoid; page-break-inside: avoid; }
     .block-example, .block-exercise, .block-question-group {
       break-inside: avoid;
       page-break-inside: avoid;
@@ -385,8 +387,21 @@ export function renderNodeToHtml(
       return `<ol style="margin:4px 0;padding-left:18px;">${childrenHtml}</ol>`;
     case 'listItem':
       return `<li>${childrenHtml}</li>`;
-    case 'table':
-      return `<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:9.5pt;break-inside:avoid;">${childrenHtml}</table>`;
+    case 'table': {
+      // Leading rows made only of header cells become <thead> so they repeat when the table is split across pages/columns.
+      const rows = node.content ?? [];
+      let headCount = 0;
+      while (
+        headCount < rows.length - 1 &&
+        (rows[headCount].content ?? []).length > 0 &&
+        (rows[headCount].content ?? []).every((cell) => cell.type === 'tableHeader')
+      ) {
+        headCount += 1;
+      }
+      const renderRows = (list: GenericNode[]) => list.map((row) => renderNodeToHtml(row, options, counters)).join('');
+      const thead = headCount > 0 ? `<thead>${renderRows(rows.slice(0, headCount))}</thead>` : '';
+      return `<table class="lectern-table" style="width:100%;border-collapse:collapse;margin:8px 0;font-size:9.5pt;">${thead}<tbody>${renderRows(rows.slice(headCount))}</tbody></table>`;
+    }
     case 'tableRow':
       return `<tr>${childrenHtml}</tr>`;
     case 'tableHeader':
@@ -572,3 +587,4 @@ export function renderProjectToPrintHtml(
     project.name,
   )}</title><link rel="stylesheet" href="./katex/katex.min.css"><style>${css}</style></head><body><div class="lectern-doc">${bodyHtml}</div>${credit}</body></html>`;
 }
+export * from './layout.js';

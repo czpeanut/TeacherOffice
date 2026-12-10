@@ -400,6 +400,14 @@ export function WorkspaceView({
     setPrintOpen(true);
   };
 
+  const isExamLayout = project.layout === 'exam-a4' || project.layout === 'exam-b4';
+  const handleTwoColumnsChange = async (twoColumns: boolean) => {
+    const nextLayout = twoColumns ? (project.layout === 'exam-b4' ? 'exam-b4' : 'exam-a4') : 'handout';
+    if (nextLayout === project.layout) return;
+    const updated = await storage.saveProjectMeta({ ...project, layout: nextLayout });
+    setProject(updated);
+  };
+
   const handleStyleThemeChange = async (nextTheme: DocumentStyleTheme) => {
     const updated = await storage.saveProjectMeta({ ...project, styleTheme: nextTheme });
     setProject(updated);
@@ -1002,6 +1010,8 @@ export function WorkspaceView({
               choiceStyle={project.choiceStyle}
               styleTheme={project.styleTheme ?? 'buxiban'}
               onStyleThemeChange={handleStyleThemeChange}
+              twoColumns={isExamLayout}
+              onTwoColumnsChange={handleTwoColumnsChange}
               onChange={handleChapterChange}
               onSplitChapter={handleSplitChapter}
               onSendToBoard={handleSendBlockToBoard}

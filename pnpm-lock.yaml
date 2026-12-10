@@ -337,6 +337,9 @@ importers:
       '@lectern/model':
         specifier: workspace:*
         version: link:../model
+      '@lectern/print':
+        specifier: workspace:*
+        version: link:../print
       '@tiptap/core':
         specifier: ^2.11.5
         version: 2.27.3(@tiptap/pm@2.27.3)

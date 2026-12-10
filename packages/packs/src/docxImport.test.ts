@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
-import { importWordFileWithReport, MATHTYPE_FLAG_TEXT } from './docxImport.js';
+import { htmlToTipTapContent, importWordFileWithReport, MATHTYPE_FLAG_TEXT } from './docxImport.js';
 
 const NS =
   'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
@@ -81,5 +81,17 @@ describe('.docx import with equations', () => {
     const { doc, report } = await importWordFileWithReport(await buildDocx(`<w:p>${run('純文字段落')}</w:p>`), 'plain.docx');
     expect(report).toEqual({ ommlEquations: 0, mathTypeObjects: 0 });
     expect(doc.content).toEqual([{ type: 'paragraph', content: [{ type: 'text', text: '純文字段落' }] }]);
+  });
+
+  it('does not leak <p> tags from table cells and keeps superscripts distinct from strike-through', () => {
+    const blocks = htmlToTipTapContent(
+      '<table><tr><th><p>題號</p></th><th><p>答案</p></th></tr><tr><td><p>1</p><p>第二段</p></td><td><p>x<sup>2</sup> <s>錯</s></p></td></tr></table>',
+    );
+    const json = JSON.stringify(blocks);
+    expect(json).not.toContain('p>');
+    expect(json).toContain('"text":"題號"');
+    expect(json).toContain('"text":" 第二段"');
+    expect(json).toContain('{"type":"text","text":"2","marks":[{"type":"superscript"}]}');
+    expect(json).toContain('{"type":"text","text":"錯","marks":[{"type":"strike"}]}');
   });
 });
