@@ -1,0 +1,176 @@
+# 交接文件與問題回覆（課頁 PageOut／講台 Lectern）
+
+> 本文件供接手協同開發的 Agent 對照程式碼與專案現況使用。  
+> 最後更新：2026-12-10（commit `74773fc`）
+
+---
+
+## A. 產品方向與命名
+
+### 1. 產品名稱是否正式從「講台 Lectern」改成「課頁 PageOut」？套件名 `@lectern/*`、`.lectern` 副檔名、CLI 指令 `lectern` 是否也要跟著改，還是刻意保留？
+- **對外品牌／UI 名稱**：已正式從「講台 Lectern」改為 **「課頁 PageOut」**（見 `apps/web/src/components/DashboardView.tsx` 與 `WorkspaceView.tsx` 頁首），並搭配使用者提供的青綠色系 Logo（`apps/web/public/logo.jpg`）。
+- **內部套件與副檔名**：`@lectern/*` workspace 套件名、`.lectern` 專案資料夾格式、CLI 指令 `lectern` **刻意保留不動**，避免無謂的 monorepo 大規模重構與既有 `.lectern` 相容性破壞。除非未來要對外公開 npm 套件或桌面版註冊新副檔名，否則維持「對外叫課頁 PageOut、內部代號 `@lectern/*`」即可。
+
+### 2. 首頁的定位已經變成「勾選課綱章節，自動排出講義」，跟 `docs/DEV_PLAN.md` 寫的「Word／PowerPoint 替代品」不太一樣。現在的主線是哪一個？DEV_PLAN 還算數嗎？
+- **目前主線**：以台灣國高中教師實際備課流程為核心——**「勾選課綱章節 → 挑選 5 種美編版型 → 自動鋪排模組化觀念／圖表／例題 → 編修與題庫抽題補題 → 輸出學生版／教師版 PDF 與一鍵轉教學白板簡報」**。
+- **`docs/DEV_PLAN.md` 的定位**：僅作為最初的技術架構藍圖（monorepo 分層、雙版本輸出、Tauri 離線打包等基礎方向仍有效），但**功能優先序與產品 UX 一律以使用者最新對話需求與本交接文件為準**。
+
+### 3. 目前的主力使用者是誰（科目、國中或高中）、用什麼裝置？最近的開發幾乎都集中在數學。
+- **主力使用者**：台灣國中、高中補習班與學校教師（涵蓋國七～高三全科：國文、英文、數學、自然理化生、歷史、地理、公民）。
+- **使用裝置**：
+  - 主要為 **Windows 桌機／筆電**（準備講義、Word 式編輯、PDF 列印、Tauri `.exe`）與 **教室大屏／平板**（白板簡報講課）。
+  - **手機版響應式佈局**也已設計完成（`WorkspaceView` 抽屜式目錄、縮放自適應、無水平溢位），確保手機瀏覽與簡單操作可用。
+- 近期測試多以數學／理化示範，是因為數學／理化含有最多 KaTeX 公式、SVG 幾何圖表與表格，最容易暴露排版與分頁 edge case；所有功能與 218 單元資料庫皆支援全科。
+
+---
+
+## B. 偏離原本技術選型的原因
+
+### 4. 白板改用 SVG、沒用 Konva，是刻意的決定嗎？iPad 加 Apple Pencil 的手寫延遲實測過了嗎？
+- **刻意決定**：`packages/board/src/BoardWorkspace.tsx` 採用純 React + Pointer Events + SVG 渲染，原因是無須額外綁定 Canvas 狀態機，即可直接內嵌 KaTeX DOM、HTML 簡報元件、向量筆跡與幾何工具（直尺／圓規／簡易圖形辨識），且與 16:9 簡報畫布縮放對齊最單純。
+- **iPad + Apple Pencil 實測狀態**：**尚未在實機 iPad 上測過手寫延遲**（目前都在 headless Chromium 桌面／手機視口驗證座標與 Ink 繪製）。若後續有高頻率快速書寫延遲，可保留 SVG 匯出結構、將即時筆畫層改為 `<canvas>` overlay 再轉存 SVG。
+
+### 5. 3D 沒用 Three.js，改成自製的投影運算（`packages/solid`）。之後還打算接 Three.js 嗎？GLB／STL 模型載入還要做嗎？
+- **原因**：`packages/solid/src/solidMath.ts` + `SolidStudio.tsx` 以輕量 3D 旋轉矩陣與透視投影搭配 SVG 實作，零 bundle 膨脹、支援即時展開圖（net）、截面切割與教學標註，離線與 GitHub Pages 載入速度極快。
+- **後續規劃**：目前教學常用多面體（柱體、錐體、正多面體）已足夠；**短期不急著接 Three.js 或 GLB/STL**，除非使用者明確提出「匯入外部 3D 模型（如生物器官／化學分子 GLB）」需求。
+
+### 6. 列印預覽沒用 Paged.js，改成自製分頁（`PrintPreviewModal`、`PaginatedTableView`）。這是最後定案嗎？PDF 的正式輸出管道是瀏覽器的列印功能，還是之後要補 Playwright？
+- **這是目前定案**：
+  - 編輯器內使用 `HandoutEditor.tsx` 的實時 A4/B4/A5 離散頁面推擠（搭配 `PaginatedTableView` 防止 ProseMirror `TableView` 覆寫 `marginTop`）。
+  - 預覽列印（`apps/web/src/components/PrintPreviewModal.tsx`）採用獨立 `iframe` 依實際紙張尺寸與字體量測進行區塊分頁，支援單頁／雙頁並排、縮放與快速跳頁，無 Paged.js 與 Tailwind/KaTeX CSS 衝突風險。
+- **PDF 正式輸出管道**：目前 Web 版透過 `window.print()`（瀏覽器「另存為 PDF」）輸出；GitHub Pages 純前端環境無法跑後端 Playwright。未來若需一鍵靜默產出 PDF 檔案，可在 `apps/desktop`（Tauri）或本機 CLI 端接 headless print。
+
+### 7. JSXGraph（動態幾何）、步驟動畫、遮罩揭曉、板書錄製重播，這些是做了一部分還是還沒開始？
+- **目前皆尚未實作**（屬於早期藍圖中的進階教學互動功能）。
+- 近期已優先完成「講義一鍵轉簡報（自動依觀念／例題拆頁、可勾選是否含觀念內容或練習題）」、「精準 16:9 簡報白板」與「手寫註記」。
+
+---
+
+## C. 資料與內容來源
+
+### 8. `apps/web/public/textbook-modules`（218 個章節）和 `packages/packs/src/oleqsIndex.json` 的內容從哪裡來？版權與授權狀態如何，可以公開部署到 GitHub Pages 嗎？
+- `apps/web/public/textbook-modules`（218 個 JSON 模組）：為先前對話依台灣 108 課綱目錄整理並經專案建置／匯入之結構化教學講義模組（概念講解、比較表、SVG/Mermaid 圖示與原創／通用範例題）。
+- `packages/packs/src/oleqsIndex.json`：為對應外部題庫 repo `czpeanut/OLE-QS` 的檔案索引清單（只存檔案路徑字串，題目內容於選題時即時抓取）。
+- **公開部署注意**：此 repo（`czpeanut/TeacherOffice`）與 `czpeanut/OLE-QS` 目前皆為使用者自己的 GitHub 帳號專案，已直接公開部署於 GitHub Pages。接手者**請勿自行刪除或覆寫 218 個模組 JSON**，若需調整內容格式請保留向下相容。
+
+### 9. `oleqsClient.ts` 連的是哪個外部服務？需要帳號或金鑰嗎？目前能正常連線嗎？
+- 連線目標為 GitHub 公開／使用者倉庫 **`czpeanut/OLE-QS`**（`packages/packs/src/oleqsClient.ts`）：
+  - 目錄索引優先讀取內建 `oleqsIndex.json`（避免打 GitHub API rate limit）。
+  - 讀取單題庫檔案時請求 `https://raw.githubusercontent.com/${repo}/HEAD/${encodedPath}`（YAML 格式）。
+- **不需要帳號或 API 金鑰**（只要 `czpeanut/OLE-QS` 為公開可讀取狀態即可正常連線）。
+
+### 10. `curriculumConcepts.ts`（1300 行）是手寫的，還是由某個腳本或資料產生的？如果有產生腳本，放在哪裡？
+- 是早期版本人工＋生成式整理寫死的靜態範本陣列（沒有額外外部產生腳本）。
+- 目前系統主力已轉向 `apps/web/public/textbook-modules`（透過 `packages/packs/src/modularTextbook.ts` 讀取 218 個 JSON 模組），`curriculumConcepts.ts` 保留作為舊範本／快速插入相容來源。
+
+### 11. Schema 一直維持 v1，是否已經有使用者存了真實資料？日後改資料結構時，需要相容舊資料嗎？
+- 目前已在 GitHub Pages 上線供使用者操作測試，資料儲存在瀏覽器 IndexedDB 與本機 `.lectern` 資料夾（`schemaVersion: 1`）。
+- **需要維持向下相容**：未來若升級至 v2，請務必保留 v1 讀取與自動遷移（migration）邏輯，避免既有老師存在 IndexedDB 中的講義打不開。
+
+---
+
+## D. 已知問題與進行中的工作
+
+### 12. 最近十幾個 commit 都在修分頁、KaTeX、Mermaid、表格邊界。目前還有哪些已知但沒修好的 bug？可以重現的步驟是什麼？
+- 截至 `74773fc`，使用者回報的「`$` / `$$` 殘留」、「舊版 Mermaid 原始碼外露」、「左側欄直式斷字」、「Word 式預覽列印」、「表格跨過編輯器分頁線」皆已修復並以 Playwright 驗證通過。
+- **仍需留意／潛在待改善項目**：
+  1. **雙欄考卷模式（`twoColumns === true`）**：`HandoutEditor.tsx` 在雙欄模式下目前只做總頁數估算，未對單一題目做跨欄／跨頁推擠。
+  2. **超長單一區塊（高度 > 單頁可用高度 `usableH`）**：若單一 `callout` 或超長 `table` 本身超過一整頁高度，編輯器與預覽列印不會自動拆成兩半，僅會順延頁碼（`answer-sheet-table` 在 `PrintPreviewModal` 中有做拆列，一般編輯器內長表格尚無跨頁重複表頭）。
+  3. **iPad Apple Pencil 實機手寫延遲**尚未實測。
+
+### 13. 舊版的 Mermaid callout（`renderLegacyMermaid`）是什麼來源的資料？還會繼續產生嗎？
+- 來源是早期還沒導入 `Figure`（SVG）節點前，少數將 `flowchart TD ...` 純文字直接塞進 `callout` 段落內的舊範本／舊講義。
+- 新的 218 個模組已將圖表統一放在 `visual` / `figure` 節點，不會再新產生這種結構；但為了相容舊資料，`CalloutView`（`TeacherNodes.tsx`）與 `@lectern/print` 皆已內建 `looksLikeMermaidFlowchart` + `mermaidToSvg` 自動轉 SVG，可安全保留。
+
+### 14. 有沒有做到一半、還沒 commit 的工作，或是只存在其他分支、沒合併進 main 的改動？
+- **沒有**。`git status` 乾淨，倉庫只有 `main` 分支，所有改動均已 commit 並推送至 `origin/main`（最新為 `74773fc`）。
+
+### 15. 「開啟 Word」、「匯入講義檔」、「開啟本機資料夾」這三個入口，各自的完成度如何？`.docx` 匯入對 MathType 公式的處理做到哪一步？
+- **「開啟 Word」（`.docx` / `.doc`）**（`packages/packs/src/docxImport.ts`）：
+  - `.docx` 使用 `mammoth.convertToHtml` 保留標題、粗斜底線、清單、表格、圖片並轉為 TipTap 節點。
+  - 舊版 `.doc` 使用 `cfb` 讀取 WordDocument stream 擷取純文字（支援 UTF-16LE / Big5）。
+  - **MathType / OMML 公式現況**：**尚未支援解析**（`mammoth` 預設會略過 Word OMML `<m:oMath>` 與 OLE MathType 物件；若為圖片形式公式可匯入為 `<img>`）。此為後續高價值待補功能。
+- **「匯入講義檔」**：可匯入標準 `.json` / `.lectern` 講義檔案並寫入專案章節。
+- **「開啟本機資料夾」**（`apps/web/src/App.tsx`）：使用瀏覽器 File System Access API（`showDirectoryPicker`）搭配 `BrowserFsAdapter` 讀寫本機 `.lectern` 專案資料夾；需 Chrome / Edge 支援，Safari / Firefox 則退回 IndexedDB 模式。
+
+---
+
+## E. 建置、部署與流程
+
+### 16. 剛 clone 下來時，`pnpm typecheck` 和 `pnpm test` 會因為還沒產生 `dist/` 而失敗。CI 實際上能通過嗎？平常是先 build 再檢查嗎？
+- **CI 現況**：`.github/workflows/ci.yml` 目前直接先跑 `pnpm typecheck` 再跑 `pnpm build`，因此**在 clean checkout 上會失敗**（最近兩次 `CI` workflow 皆因此 fail，反觀 `pages.yml` 與 `desktop.yml` 因先執行 `pnpm --filter "./packages/*" build` 而全數通過）。
+- **日常與建議流程**：
+  - 平常開發驗證指令一律先建置套件：
+    ```bash
+    pnpm --filter "./packages/*" build && pnpm --filter @lectern/web build && pnpm lint && pnpm test
+    ```
+  - **建議接手者優先修正**：在 `ci.yml` 的 `pnpm typecheck` 前加上 `pnpm --filter "./packages/*" build`（或在根目錄 `package.json` 調整 script）。
+
+### 17. GitHub Pages 和 Windows `.exe` 的自動建置現在正常嗎？正式網址在哪裡？`.exe` 有實際發給使用者用嗎？
+- **GitHub Pages（`pages.yml`）**：**正常綠燈**。正式網址為 `https://czpeanut.github.io/TeacherOffice/`（依 repo `czpeanut/TeacherOffice` 與 `vite.config.ts` base 設定）。
+- **Windows `.exe`（`desktop.yml`）**：**正常綠燈**（每次 push `main` 皆會成功編譯 Tauri NSIS 安裝檔上傳為 workflow artifact），但目前使用者主要透過網頁版（GitHub Pages）測試與回報操作截圖，尚未全面正式發布桌面版安裝包。
+
+### 18. `apps/web/tsconfig.tsbuildinfo` 進了版控，是不小心的嗎？
+- 是不小心被 commit 進去的（`.gitignore` 尚未忽略 `*.tsbuildinfo`）。建議接手者可順手 `git rm --cached apps/web/tsconfig.tsbuildinfo` 並在 `.gitignore` 補上 `*.tsbuildinfo`。
+
+### 19. `packages/math/src/mermaidToSvg.ts` 和 `packages/packs/src/mermaidToSvg.ts` 內容完全相同，哪一份才是正本？
+- **`packages/math/src/mermaidToSvg.ts` 是正本**（透過 `@lectern/math` 對外匯出 `looksLikeMermaidFlowchart` 與 `mermaidToSvg`）。
+- `packages/packs/src/mermaidToSvg.ts` 是先前為了避免跨套件編譯時序問題留下的重複檔，建議後續統一改為從 `@lectern/math` 匯入並移除重複份。
+
+### 20. 有沒有沒寫進 `CLAUDE.md` 的使用者偏好或約定？例如 UI 一律直角（0px 圓角）、品牌色、圖示風格、commit 訊息格式、是否直接推到 main。
+以下是使用者在多次迭代中明確要求的規範，接手務必遵守：
+1. **UI 幾何風格**：**全域一律直角（`border-radius: 0px`）**，不喜歡圓角；搭配細微漸變動畫／轉場動畫，載入時使用「滾動三角形」loader（`RollingTriangleLoader`）。
+2. **品牌配色與圖示**：依使用者提供的 Logo 配色（深青綠 `teal/emerald-900` 為主色、高對比黑白印刷風格），**禁止使用 Emoji**，所有圖示一律使用搭配配色的**單色扁平 SVG / Lucide icon**。
+3. **版型與排版原則**：
+   - 5 種講義美編版型（補習班經典、雜誌編輯、筆記便利貼、現代教科書、極簡學術）必須呈現真正的排版結構差異，不能只是換色。
+   - **絕對不能跨頁切斷同一元件**（標題、題目、表格、圖表），編輯器與預覽列印都必須一頁一頁清楚分開（類似 Word 預覽列印）。
+   - 所有數學公式（含標題、選項、圖表 caption、詳解簡答）必須正確渲染 KaTeX，不可外露 `$` / `$$`。
+4. **開發與交付流程**：
+   - 使用 **繁體中文（台灣教育用語）** 回覆，名詞需準確（如「教材」而非誤字、「講義編排」等）。
+   - 目前直接 commit 並推送至 `main`（Conventional Commits 格式，如 `feat:` / `fix:`），每次推送後須確認 `Deploy Web App to GitHub Pages` 綠燈通過，重要 UI 改動建議用 Playwright 實際截圖檢查。
+
+---
+
+## F. 優先順序
+
+### 21. 你認為接下來最該做的三件事是什麼？使用者最近提過、但還沒做的需求有哪些？
+**建議最優先的三件事**：
+1. **修正 `.github/workflows/ci.yml` 與清理技術債**：在 `ci.yml` 補上 `pnpm --filter "./packages/*" build` 讓 CI 恢復綠燈、移除重複的 `packages/packs/src/mermaidToSvg.ts`、將 `*.tsbuildinfo` 加入 `.gitignore`。
+2. **強化 `.docx` Word 匯入的公式解析（OMML / MathType）**：許多台灣老師手邊都有大量含 Word 方程式或 MathType 的舊講義，目前 `mammoth` 會跳過 `<m:oMath>`，若能直接解析 `.docx` XML 中的 OMML 轉為 LaTeX `$...$`，實用價值極高。
+3. **雙欄考卷分頁與一般長表格跨頁拆列**：目前單欄講義與「獨立簡答表」已有完整分頁，但若老師切換成「雙欄考卷（`exam-a4` / `exam-b4`）」或插入超過一頁的長表格，仍需補齊跨欄／拆列並重複表頭的支援。
+
+**使用者過去提過但尚未實作的需求**：
+- iPad + Apple Pencil 實機手寫延遲壓測與調校。
+- 動態幾何（JSXGraph）、步驟動畫、遮罩揭曉、板書錄製重播。
+
+---
+
+## 雙 Agent 協同進度交接更新區（Handover Sync Log）
+
+> **使用規則**：每次任一 Agent 完成一個里程碑或暫停交接時，請在下方表格或區塊**由新到舊（最新在最上面）**新增一筆紀錄，並 commit 到 `main`，讓另一位 Agent 一拉取最新程式碼即可掌握進度。
+
+### 交接紀錄格式範本
+```markdown
+#### [YYYY-MM-DD HH:mm] Agent 名稱 / 識別（Commit: `<hash>`）
+- **已完成**：
+  - ...
+- **進行中 / 待接手**：
+  - ...
+- **注意事項 / 踩坑提醒**：
+  - ...
+```
+
+---
+
+#### [2026-12-10 12:05] 前任 Agent（Commit: `74773fc` → 交接文件提交）
+- **已完成**：
+  - 徹底排查並修復所有 `$` / `$$` 外露與 `hint_md` 截斷問題（`oleqsClient.ts`、`TeacherNodes.tsx`、`modularTextbook.ts`）。
+  - 修復左側欄「國高中章節觀念講義」篩選按鈕直式斷字問題（`WorkspaceView.tsx`）。
+  - 實作 Word 式逐頁預覽列印（`PrintPreviewModal.tsx`，支援單頁／雙頁並排、縮放、頁碼跳轉與紙張尺寸對齊）。
+  - 修復 `HandoutEditor.tsx` 中 `.tableWrapper` 跨越分頁線的 bug（新增 `PaginatedTableView` + 修正 `effectiveScale` 與 margin 折疊誤差）。
+  - 建立本交接文件 `docs/HANDOVER.md` 並完整回覆 21 項交接問題。
+- **進行中 / 待接手**：
+  - 建議接手者先處理 `ci.yml` 先 build packages 再 `typecheck` 的問題，並逐步推進 `.docx` OMML 公式解析與雙欄分頁。
+- **注意事項 / 踩坑提醒**：
+  - 本地驗證請務必執行 `pnpm --filter "./packages/*" build && pnpm --filter @lectern/web build && pnpm lint && pnpm test`。
+  - 修改 `HandoutEditor.tsx` 分頁邏輯時，切記任何 ProseMirror NodeView DOM 的 `style` 變更都會觸發 `DOMObserver`，必須透過 `ignoreMutation` 放行。
