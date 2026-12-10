@@ -1,6 +1,6 @@
 # 課堂錄影可行性評估（電子白板）
 
-> 狀態：方案 A 已實作（`packages/board/src/recording.ts`、`RecordingControl.tsx`），方案 C 為建議下一步。
+> 狀態：方案 A（分頁錄影）與方案 C（板書錄音重播）皆已實作。
 
 ## 目標
 老師在電子白板／上課簡報時一鍵錄下「板書＋講解聲音」，課後提供學生複習或補課，不需另裝錄影軟體。
@@ -11,7 +11,7 @@
 |---|---|---|---|
 | A. 分頁擷取（已實作） | `getDisplayMedia({ preferCurrentTab })` 擷取本分頁＋`getUserMedia` 麥克風，`MediaRecorder` 編碼；Chrome／Edge 以 Region Capture（`CropTarget`）只錄白板區域 | 所見即所錄（KaTeX、動態幾何、雷射筆、遮罩全都錄得到）；零依賴；檔案為一般影片 | 需電腦版瀏覽器；每次需按一次瀏覽器分享確認；檔案較大（約 1080p 2.5 Mbps，約 19 MB／分） |
 | B. 畫布重繪 | 每格把 SVG 序列化畫到 `<canvas>`，`canvas.captureStream()` 錄影 | 不需分享確認 | `foreignObject`（KaTeX、文字、幾何）會汙染 canvas 導致無法錄影；效能差，不建議 |
-| C. 事件錄製（建議下一步） | 錄「筆跡座標＋時間、換頁、步驟、遮罩揭曉」事件與麥克風音訊，App 內同步重播；需要時再用 WebCodecs 離線算成影片 | 檔案極小（約 0.5 MB／分，主要是語音）；iPad 也能錄（只需麥克風）；可跳轉、可改速、可再編輯；已有筆跡時間戳記與重播引擎 | 需開發重播器與匯出；幾何拖曳等互動需另記事件 |
+| C. 事件錄製（已實作） | 錄「筆跡座標＋時間、換頁、步驟、遮罩揭曉」事件與麥克風音訊，App 內同步重播；需要時再用 WebCodecs 離線算成影片 | 檔案極小（約 0.5 MB／分，主要是語音）；iPad 也能錄（只需麥克風）；可跳轉、可改速、可再編輯；已有筆跡時間戳記與重播引擎 | 需開發重播器與匯出；幾何拖曳等互動需另記事件 |
 | D. 桌面版原生 | Tauri 外掛呼叫 Windows Graphics Capture／macOS ScreenCaptureKit | 不受瀏覽器限制、可錄整個螢幕 | 需撰寫 Rust 外掛與各平台簽章；維護成本高 |
 
 ## 平台支援（方案 A）
@@ -36,7 +36,16 @@
 - Region Capture 只在真實 Chrome 選擇「此分頁」時生效；CI 的假擷取來源是「螢幕」，無法驗證裁切，程式會自動退回錄整個分頁。
 - WebM（Chrome 舊版）缺少總長度資訊，部分播放器拖曳進度不順；Chrome 126+ 會優先輸出 MP4。
 
+## 已實作行為（方案 C：板書錄音重播）
+- 入口：白板工具列與電子白板底部工具列的「錄板書」；工具列「板書錄音（n）」可播放或刪除。
+- 記錄內容：白板內容差異（新增／刪除／修改物件、新增頁）、翻頁、簡報步驟、模式切換、遮罩揭曉、雷射筆（每 40 ms 取樣）。筆跡依原書寫速度逐點重畫。
+- 聲音：麥克風 64 kbps，MP4（AAC）優先，其次 WebM／Ogg Opus；拒絕麥克風時只錄板書。
+- 儲存：`lesson-<id>.json`（事件）＋`lesson-<id>.m4a|webm|ogg`（聲音）存為專案資產，清單記於 `ProjectMeta.recordings`（schema v3）。匯出 `.lectern` 一併打包，可在其他裝置匯入重播。
+- 重播：全螢幕、唯讀；以音訊時間為主時鐘；可拖曳進度、0.75×–2× 變速、空白鍵播放／暫停、←／→ 跳 5 秒、Esc 結束。
+- 程式：`packages/board/src/lessonRecording.ts`（差異、錄製、時間軸、錄音）、`useLessonRecording.ts`、`useLessonPlayback.ts`、`LessonControls.tsx`；儲存接線在 `apps/web/src/components/WorkspaceView.tsx`。
+- 限制：幾何物件重播顯示最終快照狀態變化，不重現拖曳過程的中間影格；聲音在 Safari 需使用者點擊後才開始播放（按播放鍵即可）。
+
 ## 建議
-1. 短期：方案 A 已可用於電腦＋觸控大螢幕教室（台灣多數班級電腦為 Windows＋Chrome／Edge）。
-2. 中期：實作方案 C「板書錄音重播」，讓 iPad 老師也能錄，並把重播檔存進 `.lectern`（需新增 schema 與遷移）。
-3. 長期：視需求再評估方案 D。
+1. 電腦＋觸控大螢幕教室：方案 A 產出一般影片檔，可直接上傳 Classroom／YouTube。
+2. iPad 或需要小檔案：方案 C，一節 45 分鐘課約 20 MB（幾乎都是聲音，板書事件通常不到 1 MB），可在 App 內重播。
+3. 長期：視需求再評估方案 D（方案 C 事件轉成影片檔匯出）。

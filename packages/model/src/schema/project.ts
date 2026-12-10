@@ -1,6 +1,7 @@
 import { z } from 'zod';
+import { LessonRecordingMetaSchema } from './lesson.js';
 
-export const CURRENT_SCHEMA_VERSION = 2;
+export const CURRENT_SCHEMA_VERSION = 3;
 
 export const SubjectSchema = z.enum([
   'general',
@@ -114,6 +115,8 @@ export const ProjectMetaSchema = z.object({
     .default({}),
   chapters: z.array(ChapterMetaSchema).default([]),
   boards: z.array(BoardMetaSchema).default([]),
+  /** 板書錄音清單（v3 起） */
+  recordings: z.array(LessonRecordingMetaSchema).default([]),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
 });

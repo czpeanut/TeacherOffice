@@ -38,6 +38,7 @@ export interface StorageAdapter {
 
   saveAsset(projectId: string, assetPath: string, data: Uint8Array): Promise<void>;
   loadAsset(projectId: string, assetPath: string): Promise<Uint8Array | null>;
+  deleteAsset(projectId: string, assetPath: string): Promise<void>;
 
   exportZip(projectId: string): Promise<Uint8Array>;
   importZip(zipData: Uint8Array | ArrayBuffer): Promise<ProjectMeta>;

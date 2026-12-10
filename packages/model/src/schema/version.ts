@@ -29,6 +29,12 @@ const projectMigrations: Record<number, MigrationFn> = {
     schemaVersion: 2,
     pageSetup: raw.pageSetup ?? defaultPageSetupForLayout(raw.layout as string | undefined),
   }),
+  // v2 -> v3: 板書錄音清單（事件與音訊存於資產）
+  2: (raw) => ({
+    ...raw,
+    schemaVersion: 3,
+    recordings: Array.isArray(raw.recordings) ? raw.recordings : [],
+  }),
 };
 
 export function migrateProjectMeta(rawInput: unknown): ProjectMeta {

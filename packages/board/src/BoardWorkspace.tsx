@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { getStroke } from 'perfect-freehand';
 import { renderMathToHtml } from '@lectern/math';
-import type { Board, BoardObject, BoardPage, InkPoint, SlideLayout } from '@lectern/model';
+import type { Board, BoardObject, BoardPage, InkPoint, LessonRecordingMeta, SlideLayout } from '@lectern/model';
 import {
   ArrowDown,
   ArrowUp,
@@ -38,6 +38,9 @@ import { useFullscreen } from './fullscreen.js';
 import { createHistory, recordHistory, redoHistory, undoHistory } from './history.js';
 import { RecordingControl } from './RecordingControl.js';
 import { WhiteboardDock } from './WhiteboardDock.js';
+import { LessonListButton, LessonPlayerBar, LessonRecordButton } from './LessonControls.js';
+import { useLessonRecording, type SavedLessonRecording } from './useLessonRecording.js';
+import { useLessonPlayback, type LoadedLesson } from './useLessonPlayback.js';
 import {
   GeoEditorPanel,
   GeoView,
@@ -53,6 +56,7 @@ import {
   moveStep,
   removeObjectFromPage,
   stepKindsFor,
+  strokeTimes,
   visiblePointCount,
   type StepKind,
 } from './steps.js';
@@ -61,6 +65,11 @@ export interface BoardWorkspaceProps {
   board: Board;
   onChange: (updated: Board) => void;
   onExportNotesHtml?: (board: Board) => void;
+  /** 本白板的板書錄音（筆跡事件＋聲音） */
+  lessonRecordings?: LessonRecordingMeta[];
+  onSaveLessonRecording?: (rec: SavedLessonRecording) => Promise<void>;
+  onLoadLessonRecording?: (meta: LessonRecordingMeta) => Promise<Omit<LoadedLesson, 'meta'>>;
+  onDeleteLessonRecording?: (meta: LessonRecordingMeta) => Promise<void>;
 }
 
 type ToolMode = 'pen' | 'highlighter' | 'eraser' | 'select' | 'laser';
@@ -115,7 +124,15 @@ function renderSlideTextHtml(raw: string): string {
   return tokens.join('');
 }
 
-export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWorkspaceProps) {
+export function BoardWorkspace({
+  board,
+  onChange,
+  onExportNotesHtml,
+  lessonRecordings = [],
+  onSaveLessonRecording,
+  onLoadLessonRecording,
+  onDeleteLessonRecording,
+}: BoardWorkspaceProps) {
   const [pageIdx, setPageIdx] = useState(0);
   const [tool, setTool] = useState<ToolMode>('pen');
   const [color, setColor] = useState(PEN_COLORS[0]);
@@ -126,7 +143,13 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
   const [presentMode, setPresentMode] = useState(false);
   /** 電子白板模式：全螢幕、大按鈕工具列，所有物件直接顯示 */
   const [whiteboardMode, setWhiteboardMode] = useState(false);
-  const immersive = presentMode || whiteboardMode;
+  // 板書錄音重播（重播時白板唯讀，畫面來自錄音時間軸）
+  const [lesson, setLesson] = useState<LoadedLesson | null>(null);
+  const [lessonLoadingId, setLessonLoadingId] = useState<string | null>(null);
+  const playback = useLessonPlayback(lesson);
+  const lessonView = lesson ? playback.state : null;
+  const lessonActive = Boolean(lesson);
+  const immersive = presentMode || whiteboardMode || lessonActive;
   const [currentStep, setCurrentStep] = useState<number>(Infinity);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [laserPos, setLaserPos] = useState<{ x: number; y: number } | null>(null);
@@ -188,7 +211,8 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
       // 上課簡報／電子白板不設寬度上限，大型觸控螢幕可滿版
       const pad = immersive ? 8 : 24;
       const availW = Math.max(240, el.clientWidth - pad);
-      const availH = Math.max(135, el.clientHeight - pad);
+      // 重播控制列固定在底部，畫布讓出它的高度
+      const availH = Math.max(135, el.clientHeight - pad - (lessonActive ? 72 : 0));
       const fitW = Math.min(availW, availH * (16 / 9), immersive ? Infinity : 1024);
       const fitH = fitW * (9 / 16);
       setStageBox({ w: Math.round(fitW), h: Math.round(fitH) });
@@ -197,9 +221,12 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [immersive]);
+  }, [immersive, lessonActive]);
 
-  const currentPage: BoardPage = board.pages[pageIdx] ?? board.pages[0];
+  const livePage: BoardPage = board.pages[pageIdx] ?? board.pages[0];
+  const currentPage: BoardPage = lessonView
+    ? (lessonView.pages[lessonView.pageIdx] ?? lessonView.pages[0] ?? livePage)
+    : livePage;
 
   // Switching slides in the editor ends any preview, selection or replay of the previous slide.
   useEffect(() => {
@@ -252,6 +279,15 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
       const target = e.target as HTMLElement | null;
       if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
       const mod = e.ctrlKey || e.metaKey;
+      if (lesson) {
+        if (e.key === ' ') {
+          e.preventDefault();
+          playback.toggle();
+        } else if (e.key === 'Escape') closeLesson();
+        else if (e.key === 'ArrowRight') playback.seek(playback.t + 5000);
+        else if (e.key === 'ArrowLeft') playback.seek(playback.t - 5000);
+        return;
+      }
       if (!presentMode && mod && (e.key === 'z' || e.key === 'Z')) {
         e.preventDefault();
         applyHistory(e.shiftKey ? 'redo' : 'undo');
@@ -388,7 +424,8 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
       return;
     }
     if (fsWasActiveRef.current && immersive && !recordingPickerOpenRef.current && !keepImmersiveRef.current) {
-      exitImmersive();
+      if (lesson) closeLesson();
+      else exitImmersive();
     }
     fsWasActiveRef.current = false;
     keepImmersiveRef.current = false;
@@ -414,6 +451,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
   };
 
   const handlePointerDown = (e: ReactPointerEvent<SVGSVGElement>) => {
+    if (lesson) return;
     const [x, y] = getSvgCoords(e);
     if (tool === 'select') setSelectedId(null);
     if (tool === 'laser') {
@@ -427,6 +465,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
   };
 
   const handlePointerMove = (e: ReactPointerEvent<SVGSVGElement>) => {
+    if (lesson) return;
     const [x, y] = getSvgCoords(e);
     if (tool === 'laser') {
       setLaserPos({ x, y });
@@ -457,6 +496,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
   };
 
   const handlePointerUp = () => {
+    if (lesson) return;
     if (dragStateRef.current) {
       dragStateRef.current = null;
       return;
@@ -604,7 +644,15 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
   const inkTimeline = useMemo(() => buildInkTimeline(currentPage?.objects ?? []), [currentPage?.objects]);
   const timelineById = useMemo(() => new Map(inkTimeline.entries.map((e) => [e.id, e])), [inkTimeline]);
 
-  const executedSteps = presentMode ? (Number.isFinite(currentStep) ? currentStep : null) : previewStep;
+  const executedSteps = lessonView
+    ? lessonView.mode === 'present'
+      ? lessonView.step
+      : null
+    : presentMode
+      ? Number.isFinite(currentStep)
+        ? currentStep
+        : null
+      : previewStep;
   const stepView = useMemo(
     () => (currentPage ? computeStepView(currentPage, executedSteps) : { hidden: new Set<string>(), replayedAt: new Map<string, number>() }),
     [currentPage, executedSteps],
@@ -652,7 +700,13 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
   }, [animatingStroke, stepEnteredAt, timelineById]);
 
   /** Points of an ink object to draw now (full stroke unless a replay is running). */
-  const inkPointCount = (objId: string, total: number): number => {
+  const inkPointCount = (objId: string, total: number, points: InkPoint[]): number => {
+    if (lessonView) {
+      // 重播時筆跡依錄製當下的速度逐點畫出
+      const startedAt = lessonView.inkStartedAt.get(objId);
+      if (startedAt === undefined) return total;
+      return visiblePointCount(strokeTimes(points), playback.t - startedAt);
+    }
     const entry = timelineById.get(objId);
     if (!entry) return total;
     if (replayT !== null) return visiblePointCount(entry.times, replayT - entry.start);
@@ -698,7 +752,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
   const renderObjectContent = (obj: BoardObject, objIndex: number) => {
     if (obj.kind === 'ink') {
       const rawPts = (obj.data.points as InkPoint[]) ?? [];
-      const count = inkPointCount(obj.id, rawPts.length);
+      const count = inkPointCount(obj.id, rawPts.length, rawPts);
       if (count === 0) return null;
       const stroke = getStroke(rawPts.slice(0, Math.max(count, 1)), {
         size: Number(obj.data.width ?? 4),
@@ -773,7 +827,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
         <g
           transform={`translate(${obj.x}, ${obj.y})`}
           onDoubleClick={() => {
-            if (presentMode) return;
+            if (presentMode || lesson) return;
             const next = window.prompt('編輯文字', String(obj.data.text ?? ''));
             if (next !== null) {
               updateCurrentPage((p) => ({
@@ -831,9 +885,9 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
           ? (raw as GeoConstruction)
           : cloneTemplateConstruction('quadratic');
       // 選取工具：可拖曳幾何點／滑桿；畫筆類工具：直接在幾何圖上書寫
-      const geoInteractive = tool === 'select';
+      const geoInteractive = tool === 'select' && !lesson;
       const passThrough = tool === 'pen' || tool === 'highlighter' || tool === 'laser';
-      const handle = !presentMode ? 22 : 0;
+      const handle = !presentMode && !lesson ? 22 : 0;
       return (
         <foreignObject
           x={obj.x}
@@ -881,6 +935,39 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
     return null;
   };
 
+  const lessonRec = useLessonRecording({
+    boardId: board.id,
+    pages: board.pages,
+    pageIdx,
+    step: presentMode && Number.isFinite(currentStep) ? currentStep : null,
+    mode: whiteboardMode ? 'whiteboard' : presentMode ? 'present' : 'edit',
+    revealedIds,
+    laser: tool === 'laser' ? laserPos : null,
+    onSave: onSaveLessonRecording,
+  });
+
+  const openLesson = async (meta: LessonRecordingMeta) => {
+    if (!onLoadLessonRecording || lessonLoadingId) return;
+    setLessonLoadingId(meta.id);
+    try {
+      const loaded = await onLoadLessonRecording(meta);
+      setPresentMode(false);
+      setWhiteboardMode(false);
+      setSelectedId(null);
+      setLesson({ meta, ...loaded });
+      void fullscreen.enter();
+    } catch (err) {
+      window.alert(`無法開啟板書錄音：${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setLessonLoadingId(null);
+    }
+  };
+
+  const closeLesson = () => {
+    setLesson(null);
+    void fullscreen.exit();
+  };
+
   const backgroundPattern = useMemo(() => {
     const bgType = currentPage?.background.type ?? 'blank';
     if (bgType === 'grid') {
@@ -925,13 +1012,13 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
   return (
     <div
       ref={rootRef}
-      data-board-mode={whiteboardMode ? 'whiteboard' : presentMode ? 'present' : 'edit'}
+      data-board-mode={lesson ? 'playback' : whiteboardMode ? 'whiteboard' : presentMode ? 'present' : 'edit'}
       className={`flex flex-1 min-h-0 h-full flex-col overflow-hidden border border-slate-300 bg-white ${
         immersive ? 'fixed inset-0 z-50 border-0 bg-slate-950' : ''
       }`}
     >
       {/* Top Toolbar（電子白板模式改用底部大按鈕工具列） */}
-      {!whiteboardMode && (
+      {!whiteboardMode && !lesson && (
       <div
         className={`flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2.5 ${
           presentMode ? 'border-slate-800 bg-slate-900 text-slate-800' : 'border-slate-300 bg-slate-100'
@@ -1107,6 +1194,15 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
             >
               匯出筆記
             </button>
+          )}
+          <LessonRecordButton rec={lessonRec} variant="toolbar" />
+          {onLoadLessonRecording && !presentMode && (
+            <LessonListButton
+              recordings={lessonRecordings}
+              onPlay={(meta) => void openLesson(meta)}
+              onDelete={onDeleteLessonRecording ? (meta) => void onDeleteLessonRecording(meta) : undefined}
+              busyId={lessonLoadingId}
+            />
           )}
           <RecordingControl
             variant="toolbar"
@@ -1333,7 +1429,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
         <div
           ref={stageRef}
           className={`relative flex flex-1 min-h-0 min-w-0 items-center justify-center overflow-hidden ${
-            immersive ? 'bg-slate-800 p-1' : 'bg-slate-200/70 p-3'
+            immersive ? `bg-slate-800 p-1 ${lessonActive ? 'pb-[72px]' : ''}` : 'bg-slate-200/70 p-3'
           }`}
         >
           <div
@@ -1368,7 +1464,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
               {/* Render Board Objects */}
               {currentPage?.objects.map((obj, objIndex) => {
                 if (stepView.hidden.has(obj.id)) return null;
-                if (obj.kind === 'revealMask' && revealedIds[obj.id]) return null;
+                if (obj.kind === 'revealMask' && (lessonView ? lessonView.revealed.has(obj.id) : revealedIds[obj.id])) return null;
                 const content = renderObjectContent(obj, objIndex);
                 if (!content) return null;
                 const offsetX = obj.kind === 'ink' ? obj.x : obj.kind === 'shape' ? Number(obj.data.dx ?? 0) : 0;
@@ -1381,6 +1477,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
                     style={selectedId === obj.id && !presentMode ? { filter: 'drop-shadow(0 0 2px #12766e) drop-shadow(0 0 2px #12766e)' } : undefined}
                     className={tool === 'select' ? 'cursor-move' : tool === 'eraser' ? 'cursor-crosshair' : obj.kind === 'revealMask' ? 'cursor-pointer' : ''}
                     onPointerDown={(e) => {
+                      if (lesson) return;
                       if (tool === 'eraser') {
                         e.stopPropagation();
                         updateCurrentPage((p) => removeObjectFromPage(p, obj.id));
@@ -1465,7 +1562,17 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
               )}
 
               {/* Laser Pointer */}
-              {tool === 'laser' && laserPos && (
+              {lessonView?.laser && (
+                <circle
+                  cx={lessonView.laser.x}
+                  cy={lessonView.laser.y}
+                  r={10}
+                  fill="#ef4444"
+                  opacity={0.8}
+                  style={{ pointerEvents: 'none' }}
+                />
+              )}
+              {!lesson && tool === 'laser' && laserPos && (
                 <circle
                   cx={laserPos.x}
                   cy={laserPos.y}
@@ -1478,7 +1585,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
             </svg>
 
             {/* Presentation Mode Bottom Controls */}
-            {presentMode && (
+            {presentMode && !lesson && (
               <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-slate-900/85 px-4 py-1.5 text-xs text-white shadow-lg">
                 <button
                   type="button"
@@ -1505,7 +1612,23 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
             )}
           </div>
 
-          {whiteboardMode && (
+          {lesson && (
+            <LessonPlayerBar
+              title={lesson.meta.title}
+              t={playback.t}
+              duration={playback.duration}
+              playing={playback.playing}
+              speed={playback.speed}
+              hasAudio={playback.hasAudio}
+              pageLabel={`第 ${(lessonView?.pageIdx ?? 0) + 1} / ${lessonView?.pages.length ?? 1} 頁`}
+              onToggle={playback.toggle}
+              onSeek={playback.seek}
+              onSpeed={playback.setSpeed}
+              onClose={closeLesson}
+            />
+          )}
+
+          {whiteboardMode && !lesson && (
             <WhiteboardDock
               tool={tool}
               onTool={(t) => {
@@ -1551,6 +1674,8 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
               }}
               onExit={exitImmersive}
               recording={
+                <>
+                <LessonRecordButton rec={lessonRec} variant="dock" />
                 <RecordingControl
                   variant="dock"
                   getCropTarget={() => canvasRef.current}
@@ -1561,6 +1686,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
                     recordingPickerOpenRef.current = false;
                   }}
                 />
+                </>
               }
             />
           )}

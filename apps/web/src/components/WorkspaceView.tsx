@@ -2,18 +2,20 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } f
 import type {
   Board,
   ChapterDoc,
+  LessonRecordingMeta,
   DocumentStyleTheme,
   PageSetup,
   ProjectMeta,
   StorageAdapter,
 } from '@lectern/model';
+import { LessonRecordingDataSchema, lessonAssetNames } from '@lectern/model';
 import {
   HandoutEditor,
   type EditionMode,
   type Editor,
   type QuestionPickerOpenRequest,
 } from '@lectern/editor';
-import { BoardWorkspace } from '@lectern/board';
+import { BoardWorkspace, type SavedLessonRecording } from '@lectern/board';
 import { SolidStudio } from '@lectern/solid';
 import { renderProjectToPrintHtml, type PrintEdition } from '@lectern/print';
 import {
@@ -171,6 +173,62 @@ export function WorkspaceView({
     },
     [project.id, storage],
   );
+
+  // 板書錄音：事件 JSON 與聲音分開存成專案資產，清單記在 project.recordings
+  const projectRef = useRef(project);
+  projectRef.current = project;
+
+  const handleSaveLessonRecording = async (rec: SavedLessonRecording) => {
+    const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    const names = lessonAssetNames(id, rec.audio ? rec.audioMime : undefined);
+    const json = new TextEncoder().encode(JSON.stringify(rec.data));
+    await storage.saveAsset(project.id, names.dataAsset, json);
+    let audioBytes = 0;
+    if (rec.audio && names.audioAsset) {
+      const bytes = new Uint8Array(await rec.audio.arrayBuffer());
+      audioBytes = bytes.byteLength;
+      await storage.saveAsset(project.id, names.audioAsset, bytes);
+    }
+    const meta: LessonRecordingMeta = {
+      id,
+      boardId: rec.data.boardId,
+      title: rec.title,
+      createdAt: new Date().toISOString(),
+      durationMs: rec.data.durationMs,
+      dataAsset: names.dataAsset,
+      audioAsset: rec.audio ? names.audioAsset : undefined,
+      audioMime: rec.audio ? rec.audioMime : undefined,
+      sizeBytes: json.byteLength + audioBytes,
+    };
+    const current = projectRef.current;
+    const updated = await storage.saveProjectMeta({ ...current, recordings: [meta, ...current.recordings] });
+    projectRef.current = updated;
+    setProject(updated);
+  };
+
+  const handleLoadLessonRecording = async (meta: LessonRecordingMeta) => {
+    const raw = await storage.loadAsset(project.id, meta.dataAsset);
+    if (!raw) throw new Error('找不到板書錄音資料');
+    const data = LessonRecordingDataSchema.parse(JSON.parse(new TextDecoder().decode(raw)));
+    let audio: Blob | null = null;
+    if (meta.audioAsset) {
+      const bytes = await storage.loadAsset(project.id, meta.audioAsset);
+      if (bytes) audio = new Blob([bytes as Uint8Array<ArrayBuffer>], { type: meta.audioMime ?? 'audio/mp4' });
+    }
+    return { data, audio };
+  };
+
+  const handleDeleteLessonRecording = async (meta: LessonRecordingMeta) => {
+    await storage.deleteAsset(project.id, meta.dataAsset);
+    if (meta.audioAsset) await storage.deleteAsset(project.id, meta.audioAsset);
+    const current = projectRef.current;
+    const updated = await storage.saveProjectMeta({
+      ...current,
+      recordings: current.recordings.filter((r) => r.id !== meta.id),
+    });
+    projectRef.current = updated;
+    setProject(updated);
+  };
 
   const handleAddChapter = async () => {
     const newId = `ch-${Date.now().toString(36)}`;
@@ -1072,6 +1130,10 @@ export function WorkspaceView({
               <BoardWorkspace
                 board={board}
                 onChange={handleBoardChange}
+                lessonRecordings={project.recordings.filter((r) => r.boardId === board.id)}
+                onSaveLessonRecording={handleSaveLessonRecording}
+                onLoadLessonRecording={handleLoadLessonRecording}
+                onDeleteLessonRecording={handleDeleteLessonRecording}
                 onExportNotesHtml={(b) => {
                   const html = `<!doctype html><html><head><meta charset="utf-8"><title>${b.title}</title></head><body><h1>${b.title}</h1>${b.pages
                     .map(
