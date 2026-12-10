@@ -13,6 +13,8 @@ export interface GenerateSlidesOptions {
   includeConceptContent?: boolean;
   /** 是否一併納入隨堂練習題（預設 false） */
   includeExercises?: boolean;
+  /** 是否將詳解逐行放入解題區並建立「逐步出現」步驟（預設 true） */
+  revealSolutionSteps?: boolean;
 }
 
 export interface ChapterSlideStats {
@@ -60,6 +62,72 @@ function extractSolutionText(node: GenericNode): string {
     .filter(Boolean)
     .join('\n')
     .trim();
+}
+
+const ALIGN_ENV =
+  /^\\begin\{(aligned|align\*?|gathered|gather\*?|split|eqnarray\*?)\}([\s\S]*)\\end\{\1\}$/;
+
+/** 將 aligned/gathered 等多列公式拆成逐列公式；其他公式原樣回傳。 */
+export function splitDisplayMathRows(latex: string): string[] {
+  const trimmed = latex.trim();
+  const match = ALIGN_ENV.exec(trimmed);
+  if (!match) return [trimmed];
+  const rows: string[] = [];
+  let depth = 0;
+  let current = '';
+  const body = match[2];
+  for (let i = 0; i < body.length; i += 1) {
+    const ch = body[i];
+    if (ch === '{') depth += 1;
+    if (ch === '}') depth -= 1;
+    if (ch === '\\' && body[i + 1] === '\\' && depth === 0) {
+      rows.push(current);
+      current = '';
+      i += 1;
+      continue;
+    }
+    current += ch;
+  }
+  rows.push(current);
+  return rows.map((row) => row.replace(/(^|[^\\])&/g, '$1').trim()).filter(Boolean);
+}
+
+/** 依詳解的區塊結構切成逐行內容（段落、公式列、清單項各為一行）。 */
+export function extractSolutionLines(node: GenericNode): string[] {
+  if (!Array.isArray(node.content)) return [];
+  const lines: string[] = [];
+  const visit = (child: GenericNode) => {
+    if (child.type === 'mathBlock') {
+      for (const row of splitDisplayMathRows(String(child.attrs?.latex ?? ''))) {
+        lines.push(`$${row}$`);
+      }
+      return;
+    }
+    if (child.type === 'bulletList' || child.type === 'orderedList' || child.type === 'listItem') {
+      for (const inner of child.content ?? []) visit(inner);
+      return;
+    }
+    for (const part of extractPlainText(child).split('\n')) {
+      if (part.trim()) lines.push(part.trim());
+    }
+  };
+  for (const sol of node.content.filter((child) => child.type === 'solution')) {
+    for (const child of sol.content ?? []) visit(child);
+    const shortAns = String(sol.attrs?.shortAnswer ?? '').trim();
+    if (shortAns) lines.push(`答：${shortAns}`);
+  }
+  return lines;
+}
+
+/** 解題區最多切成的步數；超過時相鄰行合併為同一步。 */
+const MAX_SOLUTION_STEPS = 8;
+
+function groupSolutionLines(lines: string[]): string[][] {
+  if (lines.length <= MAX_SOLUTION_STEPS) return lines.map((line) => [line]);
+  const perGroup = Math.ceil(lines.length / MAX_SOLUTION_STEPS);
+  const groups: string[][] = [];
+  for (let i = 0; i < lines.length; i += perGroup) groups.push(lines.slice(i, i + perGroup));
+  return groups;
 }
 
 function makeRect(
@@ -151,7 +219,11 @@ export function generateSlidesFromChapter(
   chapter: ChapterDoc,
   options: GenerateSlidesOptions = {},
 ): Board {
-  const { includeConceptContent = false, includeExercises = false } = options;
+  const {
+    includeConceptContent = false,
+    includeExercises = false,
+    revealSolutionSteps = true,
+  } = options;
   const nodes = (chapter.content ?? []) as GenericNode[];
 
   const titleBar = nodes.find((n) => n.type === 'titleBar');
@@ -314,6 +386,7 @@ export function generateSlidesFromChapter(
     stemText: string,
     solText: string,
     isExample: boolean,
+    solLines: string[],
   ) => {
     const badgeColor = isExample ? '#12766e' : '#334155';
     const objects: BoardObject[] = [
@@ -345,11 +418,37 @@ export function generateSlidesFromChapter(
         strokeWidth: 1.5,
         dashed: true,
       }),
-      makeText(`${keyPrefix}-workhint`, '解題板書區', 62, 266, 200, 26, {
-        fontSize: 12,
-        color: '#94a3b8',
-      }),
     ];
+
+    const steps: BoardPage['steps'] = [];
+    const groups = revealSolutionSteps ? groupSolutionLines(solLines) : [];
+    if (groups.length > 0) {
+      objects.push(
+        makeText(`${keyPrefix}-workhint`, '詳解（按下一步逐行出現）', 62, 262, 300, 22, {
+          fontSize: 12,
+          color: '#94a3b8',
+        }),
+      );
+      const top = 286;
+      const totalLines = groups.reduce((sum, g) => sum + g.length, 0);
+      const lineH = Math.min(34, (504 - top) / totalLines);
+      const fontSize = Math.max(12, Math.min(18, Math.floor(lineH * 0.56)));
+      let y = top;
+      groups.forEach((group, idx) => {
+        const id = `${keyPrefix}-sol-${idx + 1}`;
+        const h = lineH * group.length;
+        objects.push(makeText(id, group.join('\n'), 62, y, 836, h, { fontSize, color: '#0f172a' }));
+        steps.push({ id: `${keyPrefix}-step-${idx + 1}`, actions: [{ objectId: id, kind: 'appear' }] });
+        y += h;
+      });
+    } else {
+      objects.push(
+        makeText(`${keyPrefix}-workhint`, '解題板書區', 62, 266, 200, 26, {
+          fontSize: 12,
+          color: '#94a3b8',
+        }),
+      );
+    }
 
     pages.push({
       id: `slide-${keyPrefix}-${pages.length}`,
@@ -358,7 +457,7 @@ export function generateSlidesFromChapter(
       infinite: false,
       background: { type: 'blank' },
       objects,
-      steps: [],
+      steps,
     });
   };
 
@@ -408,6 +507,7 @@ export function generateSlidesFromChapter(
         stemText,
         solText,
         true,
+        extractSolutionLines(node),
       );
       continue;
     }
@@ -424,6 +524,7 @@ export function generateSlidesFromChapter(
         stemText,
         solText,
         false,
+        extractSolutionLines(node),
       );
     }
   }

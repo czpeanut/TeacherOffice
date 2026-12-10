@@ -96,6 +96,7 @@ export function WorkspaceView({
   const [slideGenOpen, setSlideGenOpen] = useState(false);
   const [includeConceptContent, setIncludeConceptContent] = useState(false);
   const [includeExercises, setIncludeExercises] = useState(false);
+  const [revealSolutionSteps, setRevealSolutionSteps] = useState(true);
 
   // Curriculum concept selector state
   const [conceptStage, setConceptStage] = useState<'all' | SchoolStage>('all');
@@ -280,6 +281,7 @@ export function WorkspaceView({
     const generated = generateSlidesFromChapter(chapter, {
       includeConceptContent,
       includeExercises,
+      revealSolutionSteps,
     });
     await storage.saveBoard(project.id, generated);
     const updatedMeta = await storage.saveProjectMeta({
@@ -1217,6 +1219,23 @@ export function WorkspaceView({
                     </div>
                     <div className="text-[11px] text-slate-500">
                       預設僅轉換例題，若需於白板帶練隨堂練習可勾選此項。
+                    </div>
+                  </div>
+                </label>
+
+                <label className="flex items-start gap-2.5 border border-slate-300 bg-white p-3 hover:border-indigo-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={revealSolutionSteps}
+                    onChange={(e) => setRevealSolutionSteps(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 accent-indigo-700"
+                  />
+                  <div>
+                    <div className="text-xs font-extrabold text-slate-900">
+                      詳解逐行揭示
+                    </div>
+                    <div className="text-[11px] text-slate-500">
+                      將詳解每一行（含多列公式的每一列）放入解題區，簡報時按下一步依序出現；取消則保留空白板書區。
                     </div>
                   </div>
                 </label>

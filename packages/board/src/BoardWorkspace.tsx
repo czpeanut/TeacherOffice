@@ -144,6 +144,8 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
     startY: number;
     origX: number;
     origY: number;
+    origDx: number;
+    origDy: number;
   } | null>(null);
 
   useEffect(() => {
@@ -280,12 +282,19 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
       return;
     }
     if (dragStateRef.current) {
-      const { id, startX, startY, origX, origY } = dragStateRef.current;
+      const { id, startX, startY, origX, origY, origDx, origDy } = dragStateRef.current;
       const dx = x - startX;
       const dy = y - startY;
       updateCurrentPage((p) => ({
         ...p,
-        objects: p.objects.map((o) => (o.id === id ? { ...o, x: origX + dx, y: origY + dy } : o)),
+        objects: p.objects.map((o) => {
+          if (o.id !== id) return o;
+          const moved = { ...o, x: origX + dx, y: origY + dy };
+          // 圖形以 data 內的絕對座標繪製，位移另存於 data.dx/dy，避免與 obj.x/y 重複平移
+          return o.kind === 'shape'
+            ? { ...moved, data: { ...o.data, dx: origDx + dx, dy: origDy + dy } }
+            : moved;
+        }),
       }));
       return;
     }
@@ -1093,12 +1102,13 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
                 if (obj.kind === 'revealMask' && revealedIds[obj.id]) return null;
                 const content = renderObjectContent(obj, objIndex);
                 if (!content) return null;
-                const absolute = obj.kind === 'ink' || obj.kind === 'shape';
+                const offsetX = obj.kind === 'ink' ? obj.x : obj.kind === 'shape' ? Number(obj.data.dx ?? 0) : 0;
+                const offsetY = obj.kind === 'ink' ? obj.y : obj.kind === 'shape' ? Number(obj.data.dy ?? 0) : 0;
                 return (
                   <g
                     key={obj.id}
                     data-board-object={obj.id}
-                    transform={absolute && (obj.x || obj.y) ? `translate(${obj.x}, ${obj.y})` : undefined}
+                    transform={offsetX || offsetY ? `translate(${offsetX}, ${offsetY})` : undefined}
                     style={selectedId === obj.id && !presentMode ? { filter: 'drop-shadow(0 0 2px #12766e) drop-shadow(0 0 2px #12766e)' } : undefined}
                     className={tool === 'select' ? 'cursor-move' : tool === 'eraser' ? 'cursor-crosshair' : obj.kind === 'revealMask' ? 'cursor-pointer' : ''}
                     onPointerDown={(e) => {
@@ -1111,7 +1121,15 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
                       if (tool === 'select' && !presentMode) {
                         e.stopPropagation();
                         const [sx, sy] = getSvgCoords(e as unknown as ReactPointerEvent<SVGSVGElement>);
-                        dragStateRef.current = { id: obj.id, startX: sx, startY: sy, origX: obj.x, origY: obj.y };
+                        dragStateRef.current = {
+                          id: obj.id,
+                          startX: sx,
+                          startY: sy,
+                          origX: obj.x,
+                          origY: obj.y,
+                          origDx: Number(obj.data.dx ?? 0),
+                          origDy: Number(obj.data.dy ?? 0),
+                        };
                         setSelectedId(obj.id);
                         return;
                       }
