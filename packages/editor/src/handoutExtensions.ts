@@ -35,6 +35,7 @@ import {
   ZhuyinExtension,
 } from './extensions/TeacherNodes.js';
 import { BlockGapHelperExtension } from './extensions/BlockGapHelper.js';
+import { GeoGraphExtension } from './extensions/GeoGraphNode.js';
 
 export class PaginatedTableView extends TableView {
   override ignoreMutation(mutation: MutationRecord | { type: 'selection'; target: globalThis.Node }): boolean {
@@ -103,6 +104,7 @@ export function createHandoutExtensions(options: HandoutExtensionOptions = {}): 
     QuestionGroupExtension,
     CalloutExtension,
     FigureExtension,
+    GeoGraphExtension,
     PageBreakExtension,
     BlockGapHelperExtension.configure({
       getOnOpenQuestionPicker: options.getOnOpenQuestionPicker,

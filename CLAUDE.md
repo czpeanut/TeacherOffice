@@ -13,6 +13,7 @@
 - `packages/editor` (`@lectern/editor`): TipTap 編輯器、斜線指令 `/`、公式節點、考卷標頭／題組／填空／選擇題／詳解／作答空間／注音積木、學生／教師版切換
 - `packages/print` (`@lectern/print`): 講義／考卷雙欄／小冊子列印 CSS、學生版／教師版／獨立簡答表輸出
 - `packages/board` (`@lectern/board`): 向量白板與簡報（`perfect-freehand` 壓力筆、圖形辨識、直尺、遮罩揭曉、簡報版面、備忘錄、倒數計時、隨機抽籤、筆跡重播）
+- `packages/geometry` (`@lectern/geometry`): 動態幾何（JSXGraph 延遲載入）、課頁幾何 JSON 建構格式、安全算式編譯、範本（二次函數滑桿／三角形四心／圓周角／圖形變換）、SVG 快照列印
 - `packages/solid` (`@lectern/solid`): 3D 數學立體、三視圖、隱藏線、截面與 SVG 線稿匯出
 - `packages/packs` (`@lectern/packs`): 講義一鍵轉簡報、`.docx` 匯入、各科學科積木範本、個人本機題庫
 - `packages/ui` (`@lectern/ui`): 共用 React 18 UI 元件

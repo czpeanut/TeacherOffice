@@ -137,6 +137,17 @@ export const FigureNodeSchema = z.object({
   }),
 });
 
+/** 動態幾何（JSXGraph）：construction 為課頁幾何 JSON，svg 為列印用快照 */
+export const GeoGraphNodeSchema = z.object({
+  type: z.literal('geoGraph'),
+  attrs: z.object({
+    construction: z.record(z.unknown()).nullable().default(null),
+    svg: z.string().default(''),
+    height: z.number().positive().default(300),
+    caption: z.string().default(''),
+  }),
+});
+
 export const TableNodeSchema = z.object({
   type: z.literal('table'),
   content: z.array(z.record(z.unknown())).default([]),
@@ -195,6 +206,7 @@ export const CalloutInnerBlockSchema = z.discriminatedUnion('type', [
   MathBlockNodeSchema,
   TableNodeSchema,
   FigureNodeSchema,
+  GeoGraphNodeSchema,
   ImageBlockNodeSchema,
 ]);
 
@@ -227,6 +239,7 @@ export const SolutionInnerBlockSchema = z.discriminatedUnion('type', [
   MathBlockNodeSchema,
   TableNodeSchema,
   FigureNodeSchema,
+  GeoGraphNodeSchema,
   ImageBlockNodeSchema,
   CalloutNodeSchema,
 ]);
@@ -250,6 +263,7 @@ export const QuestionInnerBlockSchema = z.union([
   TableNodeSchema,
   ChoicesNodeSchema,
   FigureNodeSchema,
+  GeoGraphNodeSchema,
   ImageBlockNodeSchema,
   CalloutNodeSchema,
   AnswerSpaceNodeSchema,
@@ -304,6 +318,7 @@ export const TopLevelBlockSchema = z.union([
   QuestionGroupNodeSchema,
   CalloutNodeSchema,
   FigureNodeSchema,
+  GeoGraphNodeSchema,
   ImageBlockNodeSchema,
   TableNodeSchema,
   AnswerSpaceNodeSchema,

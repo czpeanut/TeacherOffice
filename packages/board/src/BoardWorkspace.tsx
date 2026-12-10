@@ -10,6 +10,7 @@ import {
   ChevronRight,
   Clock,
   Dices,
+  DraftingCompass,
   Eraser,
   Eye,
   EyeOff,
@@ -30,6 +31,13 @@ import {
   X,
 } from 'lucide-react';
 import { recognizeShape } from './shapeRecognition.js';
+import {
+  GeoEditorPanel,
+  GeoView,
+  cloneTemplateConstruction,
+  validateConstruction,
+  type GeoConstruction,
+} from '@lectern/geometry';
 import {
   STEP_KIND_LABELS,
   buildInkTimeline,
@@ -406,6 +414,29 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
     updateCurrentPage((p) => ({ ...p, objects: [...p.objects, obj] }));
   };
 
+  const addGeoObject = () => {
+    const obj: BoardObject = {
+      id: genId('geo'),
+      kind: 'geo',
+      x: 160,
+      y: 70,
+      width: 640,
+      height: 400,
+      rotation: 0,
+      data: { construction: cloneTemplateConstruction('quadratic') },
+    };
+    updateCurrentPage((p) => ({ ...p, objects: [...p.objects, obj] }));
+    setTool('select');
+    setSelectedId(obj.id);
+  };
+
+  const updateObjectData = (id: string, patch: Record<string, unknown>) => {
+    updateCurrentPage((p) => ({
+      ...p,
+      objects: p.objects.map((o) => (o.id === id ? { ...o, data: { ...o.data, ...patch } } : o)),
+    }));
+  };
+
   const addRevealMask = () => {
     const obj: BoardObject = {
       id: genId('mask'),
@@ -645,6 +676,49 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
       );
     }
 
+    if (obj.kind === 'geo') {
+      const w = Number(obj.width ?? 640);
+      const h = Number(obj.height ?? 400);
+      const raw = obj.data.construction;
+      const construction =
+        raw && typeof raw === 'object' && validateConstruction(raw).length === 0
+          ? (raw as GeoConstruction)
+          : cloneTemplateConstruction('quadratic');
+      // 選取工具：可拖曳幾何點／滑桿；畫筆類工具：直接在幾何圖上書寫
+      const geoInteractive = tool === 'select';
+      const passThrough = tool === 'pen' || tool === 'highlighter' || tool === 'laser';
+      const handle = !presentMode ? 22 : 0;
+      return (
+        <foreignObject
+          x={obj.x}
+          y={obj.y - handle}
+          width={w}
+          height={h + handle}
+          style={passThrough ? { pointerEvents: 'none' } : undefined}
+        >
+          {handle ? (
+            <div
+              data-geo-handle=""
+              className="flex h-[22px] items-center gap-1 bg-[#12766e] px-2 text-[11px] font-bold text-white"
+            >
+              <DraftingCompass className="h-3 w-3" /> 動態幾何（拖曳此列移動；選取工具下可操作點與滑桿）
+            </div>
+          ) : null}
+          <div className="border border-slate-300 bg-white">
+            <GeoView
+              construction={construction}
+              width={w - 2}
+              height={h - 2}
+              interactive={geoInteractive}
+              fallbackSvg={typeof obj.data.svg === 'string' ? obj.data.svg : undefined}
+              onChange={(next) => updateObjectData(obj.id, { construction: next })}
+              onSnapshot={(svg) => updateObjectData(obj.id, { svg })}
+            />
+          </div>
+        </foreignObject>
+      );
+    }
+
     if (obj.kind === 'revealMask') {
       const w = obj.width ?? 240;
       const h = obj.height ?? 60;
@@ -795,6 +869,14 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
             className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm hover:bg-slate-50 cursor-pointer"
           >
             <Sigma className="h-4 w-4" /> 公式
+          </button>
+          <button
+            type="button"
+            onClick={addGeoObject}
+            title="插入動態幾何（JSXGraph）"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm hover:bg-slate-50 cursor-pointer"
+          >
+            <DraftingCompass className="h-4 w-4" /> 幾何
           </button>
           <button
             type="button"
@@ -1325,6 +1407,18 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
                   <div className="truncate">
                     選取：<span className="font-medium text-slate-800">{describeObject(selectedObject)}</span>
                   </div>
+                  {selectedObject.kind === 'geo' ? (
+                    <GeoEditorPanel
+                      className="border-b border-slate-200 pb-1.5"
+                      construction={
+                        selectedObject.data.construction &&
+                        validateConstruction(selectedObject.data.construction).length === 0
+                          ? (selectedObject.data.construction as GeoConstruction)
+                          : cloneTemplateConstruction('quadratic')
+                      }
+                      onChange={(next) => updateObjectData(selectedObject.id, { construction: next })}
+                    />
+                  ) : null}
                   <div className="flex gap-1">
                     <select
                       aria-label="步驟動作"

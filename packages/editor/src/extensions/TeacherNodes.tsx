@@ -52,7 +52,7 @@ function renderInlineMathText(raw: string): string {
   return tokens.join('');
 }
 
-function MathEditableText({
+export function MathEditableText({
   value,
   onChange,
   placeholder,
