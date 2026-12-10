@@ -3,6 +3,7 @@
 @source "../../../packages/editor/src";
 @source "../../../packages/board/src";
 @source "../../../packages/solid/src";
+@source "../../../packages/geometry/src";
 
 @theme {
   --color-indigo-50: #effaf9;

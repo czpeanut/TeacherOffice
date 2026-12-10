@@ -508,6 +508,15 @@ export function renderNodeToHtml(
       const caption = node.attrs?.caption ? `<figcaption style="font-size:9pt;color:#475569;margin-top:4px;">${renderInlineMathInPrint(String(node.attrs.caption))}</figcaption>` : '';
       return `<figure style="text-align:center;margin:8px 0;break-inside:avoid;">${media}${caption}</figure>`;
     }
+    case 'geoGraph': {
+      const svg = String(node.attrs?.svg ?? '');
+      const height = Number(node.attrs?.height ?? 300);
+      const media = svg
+        ? `<div style="height:${height}px;">${svg.replace(/<svg\b/, '<svg style="width:100%;height:100%;"')}</div>`
+        : `<div style="height:${height}px;border:1px dashed #94a3b8;"></div>`;
+      const caption = node.attrs?.caption ? `<figcaption style="font-size:9pt;color:#475569;margin-top:4px;">${renderInlineMathInPrint(String(node.attrs.caption))}</figcaption>` : '';
+      return `<figure style="text-align:center;margin:8px 0;break-inside:avoid;">${media}${caption}</figure>`;
+    }
     case 'pageBreak':
       return `<div class="page-break"></div>`;
     default:

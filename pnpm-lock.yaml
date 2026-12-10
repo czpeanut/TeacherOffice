@@ -297,6 +297,9 @@ importers:
 
   packages/board:
     dependencies:
+      '@lectern/geometry':
+        specifier: workspace:*
+        version: link:../geometry
       '@lectern/math':
         specifier: workspace:*
         version: link:../math
@@ -331,6 +334,9 @@ importers:
 
   packages/editor:
     dependencies:
+      '@lectern/geometry':
+        specifier: workspace:*
+        version: link:../geometry
       '@lectern/math':
         specifier: workspace:*
         version: link:../math
@@ -403,6 +409,37 @@ importers:
       mathlive:
         specifier: ^0.105.0
         version: 0.105.3
+    devDependencies:
+      '@types/react':
+        specifier: ^18.3.18
+        version: 18.3.32
+      '@types/react-dom':
+        specifier: ^18.3.5
+        version: 18.3.7(@types/react@18.3.32)
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+      typescript:
+        specifier: ^5.8.2
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.9
+        version: 3.2.7(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0)(supports-color@7.2.0)(terser@5.51.4)
+
+  packages/geometry:
+    dependencies:
+      '@lectern/ui':
+        specifier: workspace:*
+        version: link:../ui
+      jsxgraph:
+        specifier: ^1.14.4
+        version: 1.14.4
+      lucide-react:
+        specifier: ^0.483.0
+        version: 0.483.0(react@18.3.1)
     devDependencies:
       '@types/react':
         specifier: ^18.3.18
@@ -2959,6 +2996,10 @@ packages:
   jsonpointer@5.0.1:
     resolution: {integrity: sha512-p/nXbhSEcu3pZRdkW1OfJhpsVtW1gd4Wa1fnQc9YLiTfAjn0312eMKimbdIQzuZl9aa9xUGaRlP9T/CJE/ditQ==}
     engines: {node: '>=0.10.0'}
+
+  jsxgraph@1.14.4:
+    resolution: {integrity: sha512-RefWP1eJxgbOdKXCXbEUnwb+t+CX9kzqg6zWblTSVPa9liBSCS805WdfY7XRxv0wnpdMMkJUGkXf/FJHa54Qxw==}
+    engines: {node: '>=20.19.0'}
 
   jszip@3.10.2:
     resolution: {integrity: sha512-3l+rb15IOWtUhU0H5MFqES/T6Kh7abYwjosBey/vD6hDt8zoEffkSC5Ws5SGtgVw3gBx2NEbhTeSW1+kWkpyTQ==}
@@ -6334,6 +6375,8 @@ snapshots:
       graceful-fs: 4.2.12
 
   jsonpointer@5.0.1: {}
+
+  jsxgraph@1.14.4: {}
 
   jszip@3.10.2:
     dependencies:

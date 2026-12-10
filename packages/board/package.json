@@ -17,6 +17,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@lectern/geometry": "workspace:*",
     "@lectern/math": "workspace:*",
     "@lectern/model": "workspace:*",
     "lucide-react": "^0.483.0",

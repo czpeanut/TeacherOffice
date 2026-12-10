@@ -126,6 +126,27 @@ describe('zod schemas and migrations', () => {
     ).toThrow(/newer than supported/);
   });
 
+  it('accepts dynamic geometry blocks at top level and inside examples', () => {
+    const construction = { version: 1, bbox: [-5, 5, 5, -5], elements: [{ id: 'A', type: 'point', x: 0, y: 0 }] };
+    const doc = ChapterDocSchema.parse({
+      id: 'ch-geo',
+      title: '動態幾何',
+      content: [
+        { type: 'geoGraph', attrs: { construction, svg: '<svg></svg>', height: 300, caption: '圖 1' } },
+        {
+          type: 'example',
+          attrs: { id: 'ex-geo' },
+          content: [{ type: 'geoGraph', attrs: { construction: null } }],
+        },
+      ],
+    });
+    const top = doc.content[0] as { attrs: { construction: unknown; caption: string } };
+    expect(top.attrs.construction).toEqual(construction);
+    expect(top.attrs.caption).toBe('圖 1');
+    const inner = (doc.content[1] as { content: Array<{ attrs: { height: number } }> }).content[0];
+    expect(inner.attrs.height).toBe(300);
+  });
+
   it('validates rich editable content inside callout boxes', () => {
     const doc = ChapterDocSchema.parse({
       id: 'ch-rich',

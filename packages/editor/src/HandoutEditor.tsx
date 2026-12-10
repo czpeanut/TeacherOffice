@@ -289,6 +289,12 @@ const SLASH_COMMANDS: SlashCommandItem[] = [
         .run(),
   },
   {
+    id: 'geoGraph',
+    label: '動態幾何（JSXGraph）',
+    desc: '可拖曳的幾何作圖：二次函數滑桿、三角形四心、圓周角、圖形變換',
+    run: (ed) => ed.chain().focus().insertContent({ type: 'geoGraph' }).run(),
+  },
+  {
     id: 'pageBreak',
     label: '強制換頁',
     desc: '列印時從此處換到下一頁',

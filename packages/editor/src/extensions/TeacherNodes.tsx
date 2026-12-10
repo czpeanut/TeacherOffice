@@ -52,7 +52,7 @@ function renderInlineMathText(raw: string): string {
   return tokens.join('');
 }
 
-function MathEditableText({
+export function MathEditableText({
   value,
   onChange,
   placeholder,
@@ -1216,10 +1216,11 @@ function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
             />
           ) : (
             <button
+              {...(shortAnswer ? { 'data-lp-content': '' } : { 'data-lp-chrome': '' })}
               type="button"
               onClick={() => setEditingShort(true)}
               title="點擊編輯簡答（支援 $LaTeX$ 公式）"
-              className="inline-flex items-center gap-1 border border-slate-300 bg-white px-2 py-0.5 text-left text-xs text-slate-800 hover:border-indigo-700 cursor-text print:hidden"
+              className="inline-flex items-center gap-1 border border-slate-300 bg-white px-2 py-0.5 text-left text-xs text-slate-800 hover:border-indigo-700 cursor-text"
             >
               {shortAnswer ? (
                 <span
@@ -1227,7 +1228,7 @@ function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
                   dangerouslySetInnerHTML={{ __html: renderInlineMathText(shortAnswer) }}
                 />
               ) : (
-                <span className="text-slate-400">簡答（點擊輸入，如：(A)）</span>
+                <span data-lp-chrome="" className="text-slate-400">簡答（點擊輸入，如：(A)）</span>
               )}
             </button>
           )}

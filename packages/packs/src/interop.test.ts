@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ChapterDoc } from '@lectern/model';
-import { generateSlidesFromChapter } from './interop.js';
+import { generateSlidesFromChapter, splitDisplayMathRows } from './interop.js';
 import { htmlToTipTapContent } from './docxImport.js';
 import { drawRandomQuestions, oleqsQuestionToTipTapNode } from './oleqsClient.js';
 
@@ -96,5 +96,51 @@ describe('@lectern/packs', () => {
     const imgObj = board.pages[1].objects.find((o) => o.kind === 'image');
     expect(imgObj).toBeDefined();
     expect(String((imgObj?.data as { src?: string })?.src)).toContain('data:image/svg+xml');
+  });
+  it('splits aligned display math into rows', () => {
+    expect(splitDisplayMathRows('\\begin{aligned} a &= (x+1)^2 \\\\ &= x^2+2x+1 \\end{aligned}')).toEqual([
+      'a = (x+1)^2',
+      '= x^2+2x+1',
+    ]);
+    expect(splitDisplayMathRows('x^2')).toEqual(['x^2']);
+  });
+
+  it('turns solution lines into appear steps on example slides', () => {
+    const doc: ChapterDoc = {
+      schemaVersion: 1,
+      id: 'ch-sol',
+      title: '乘法公式',
+      type: 'doc',
+      content: [
+        {
+          type: 'example',
+          attrs: { id: 'ex-1' },
+          content: [
+            { type: 'paragraph', content: [{ type: 'text', text: '比較大小' }] },
+            {
+              type: 'solution',
+              attrs: { teacherOnly: true, shortAnswer: '(B)' },
+              content: [
+                { type: 'paragraph', content: [{ type: 'text', text: '利用乘法公式' }] },
+                {
+                  type: 'mathBlock',
+                  attrs: { latex: '\\begin{aligned} a &= 2022^2-4 \\\\ b &= 2022^2 \\end{aligned}', numbered: false },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    const page = generateSlidesFromChapter(doc).pages[1];
+    expect(page.steps).toHaveLength(4);
+    const texts = page.steps.map((step) => {
+      const obj = page.objects.find((o) => o.id === step.actions[0].objectId);
+      expect(step.actions[0].kind).toBe('appear');
+      return String(obj?.data.text);
+    });
+    expect(texts).toEqual(['利用乘法公式', '$a = 2022^2-4$', '$b = 2022^2$', '答：(B)']);
+    const plain = generateSlidesFromChapter(doc, { revealSolutionSteps: false }).pages[1];
+    expect(plain.steps).toHaveLength(0);
   });
 });

@@ -58,6 +58,21 @@ describe('@lectern/print', () => {
     expect(sheetHtml).toContain('平行');
   });
 
+  it('prints dynamic geometry as its SVG snapshot with a KaTeX caption', () => {
+    const html = renderNodeToHtml(
+      {
+        type: 'geoGraph',
+        attrs: { svg: '<svg width="400" height="300"><circle r="3"/></svg>', height: 280, caption: '圖：$\\angle ACB$' },
+      },
+      { edition: 'student' },
+      { example: 0, exercise: 0 },
+    );
+    expect(html).toContain('<svg style="width:100%;height:100%;" width="400"');
+    expect(html).toContain('height:280px');
+    expect(html).toContain('katex');
+    expect(html).not.toContain('$');
+  });
+
   it('renders leading header rows as <thead> so split tables repeat their header', () => {
     const cell = (type: string, text: string) => ({
       type,
