@@ -1,5 +1,5 @@
 import type { Board, BoardObject, BoardPage, ChapterDoc } from '@lectern/model';
-import { looksLikeMermaidFlowchart, mermaidToSvg } from './mermaidToSvg.js';
+import { looksLikeMermaidFlowchart, mermaidToSvg } from '@lectern/math';
 
 interface GenericNode {
   type?: string;

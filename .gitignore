@@ -12,3 +12,4 @@ fonts/*.otf
 fonts/*.ttc
 fonts/*.woff
 fonts/*.woff2
+*.tsbuildinfo

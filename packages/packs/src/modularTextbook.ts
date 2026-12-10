@@ -1,6 +1,6 @@
 import type { ChapterDoc } from '@lectern/model';
 import { parseStemWithInlineMath } from './oleqsClient.js';
-import { mermaidToSvg } from './mermaidToSvg.js';
+import { mermaidToSvg } from '@lectern/math';
 
 export interface TextbookSectionRef {
   id: string;
