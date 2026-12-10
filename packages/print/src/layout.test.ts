@@ -57,4 +57,39 @@ describe('layoutBlocks', () => {
     const fn = new Function(`return (${layoutBlocks.toString()});`)() as typeof layoutBlocks;
     expect(pos(fn([{ h: 600 }, { h: 600 }], { bodyH: 1000, columns: 2 }))).toEqual(['0:0:0', '0:1:0']);
   });
+
+  it('never splits a table that fits in one column: it moves whole', () => {
+    const r = layoutBlocks([{ h: 700 }, { h: 500, rows: [50, 150, 150, 150], head: 50 }], { bodyH: 1000, columns: 1 });
+    expect(pos(r)).toEqual(['0:0:0', '1:0:0']);
+    expect(r.placements[1]?.fragments).toBeUndefined();
+  });
+
+  it('splits a table taller than a page by rows and repeats the header', () => {
+    const rows = [40, ...Array.from({ length: 30 }, () => 50)]; // 1540px
+    const r = layoutBlocks([{ h: 600 }, { h: 1540, rows, head: 40 }, { h: 100 }], { bodyH: 1000, columns: 1 });
+    const frags = r.placements[1]?.fragments ?? [];
+    expect(frags.map((f) => [f.page, f.y, f.rowStart, f.rowEnd, f.repeatHead])).toEqual([
+      [0, 600, 0, 8, false], // 40 + 7*50 = 390 ≤ 400
+      [1, 0, 8, 27, true], // 40 head + 19*50 = 990
+      [2, 0, 27, 31, true], // 40 + 4*50 = 240
+    ]);
+    expect(pos(r)[2]).toBe('2:0:240');
+    expect(r.pageCount).toBe(3);
+  });
+
+  it('splits a tall table across the two exam columns before moving to the next page', () => {
+    const rows = [40, ...Array.from({ length: 30 }, () => 50)];
+    const r = layoutBlocks([{ h: 1540, rows, head: 40 }], { bodyH: 1000, columns: 2 });
+    const frags = r.placements[0]?.fragments ?? [];
+    expect(frags.map((f) => [f.page, f.col, f.rowStart, f.rowEnd])).toEqual([
+      [0, 0, 0, 20],
+      [0, 1, 20, 31],
+    ]);
+  });
+
+  it('does not leave a lone header row at the bottom of a column', () => {
+    const rows = [40, ...Array.from({ length: 30 }, () => 50)];
+    const r = layoutBlocks([{ h: 920 }, { h: 1540, rows, head: 40 }], { bodyH: 1000, columns: 1 });
+    expect(r.placements[1]?.fragments?.[0]).toMatchObject({ page: 1, y: 0, rowStart: 0 });
+  });
 });

@@ -88,6 +88,7 @@ function MathEditableText({
   }
   return (
     <button
+      data-lp-content=""
       type="button"
       onClick={() => setEditing(true)}
       title="點擊編輯（支援 $LaTeX$ 公式）"
@@ -96,7 +97,7 @@ function MathEditableText({
       {value ? (
         <span dangerouslySetInnerHTML={{ __html: renderInlineMathText(value) }} />
       ) : (
-        <span className="text-slate-400">{placeholder ?? '點擊輸入…'}</span>
+        <span data-lp-chrome="" className="text-slate-400">{placeholder ?? '點擊輸入…'}</span>
       )}
     </button>
   );
@@ -224,7 +225,7 @@ function ExamHeaderView({ node, updateAttributes, deleteNode }: NodeViewProps) {
       className="my-3 rounded-xl border-2 border-slate-800 bg-white p-4 text-slate-900"
       contentEditable={false}
     >
-      <div className="mb-2 flex items-center justify-between text-xs text-slate-400">
+      <div data-lp-chrome="" className="mb-2 flex items-center justify-between text-xs text-slate-400">
         <span>考卷標頭</span>
         <div className="flex items-center gap-2">
           <label className="flex items-center gap-1 cursor-pointer">
@@ -935,6 +936,7 @@ function AnswerSpaceView({ node, updateAttributes, deleteNode }: NodeViewProps) 
     return (
       <NodeViewWrapper
         className="my-1 border border-dashed border-slate-300 bg-slate-50 px-3 py-1 text-xs text-slate-400 flex items-center justify-between"
+        data-lp-chrome=""
         contentEditable={false}
       >
         <span>作答空間已收合（{mode} × {amount}，學生版顯示）</span>
@@ -950,7 +952,7 @@ function AnswerSpaceView({ node, updateAttributes, deleteNode }: NodeViewProps) 
       className="my-2 border border-dashed border-slate-300 bg-white p-3"
       contentEditable={false}
     >
-      <div className="mb-2 flex items-center justify-between text-xs text-slate-400">
+      <div data-lp-chrome="" className="mb-2 flex items-center justify-between text-xs text-slate-400">
         <span>作答空間</span>
         <div className="flex items-center gap-2">
           <select
@@ -1057,7 +1059,7 @@ function ChoicesView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   return (
     <NodeViewWrapper className="my-2 border border-slate-200 bg-slate-50/50 p-2.5" contentEditable={false}>
       <div className="mb-2 flex items-center justify-between text-xs text-slate-500">
-        <span>選擇題選項</span>
+        <span data-lp-chrome="">選擇題選項</span>
         <div className="flex items-center gap-2">
           <select
             value={columns}
@@ -1100,6 +1102,7 @@ function ChoicesView({ node, updateAttributes, deleteNode }: NodeViewProps) {
             }`}
           >
             <button
+              data-lp-content=""
               type="button"
               onClick={() => updateItem(idx, { isCorrect: !item.isCorrect })}
               className={`font-semibold text-xs px-1 cursor-pointer ${
@@ -1942,6 +1945,7 @@ function PageBreakView({ deleteNode }: NodeViewProps) {
   return (
     <NodeViewWrapper
       className="my-4 flex items-center gap-2 text-xs text-slate-400 select-none"
+      data-lp-chrome=""
       contentEditable={false}
     >
       <div className="flex-1 border-t-2 border-dashed border-slate-300" />

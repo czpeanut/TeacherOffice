@@ -5,6 +5,7 @@ import {
   ProjectMetaSchema,
   RECOMMENDED_PACKS_BY_SUBJECT,
   type ProjectMeta,
+  defaultPageSetupForLayout,
 } from '../schema/project.js';
 import { ChapterDocSchema, type ChapterDoc } from '../schema/chapter.js';
 import { BoardSchema, type Board } from '../schema/board.js';
@@ -98,6 +99,7 @@ export class IndexedDbStorageAdapter implements StorageAdapter {
       subject,
       enabledPacks,
       layout: input.layout ?? 'handout',
+      pageSetup: defaultPageSetupForLayout(input.layout ?? 'handout'),
       styleTheme: input.styleTheme ?? 'buxiban',
       selectedSectionIds: input.selectedSectionIds ?? [],
       grade: input.grade,

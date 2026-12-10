@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Columns2, FileText, Printer, X, ZoomIn, ZoomOut } from 'lucide-react';
-import type { LayoutPreset } from '@lectern/model';
+import type { ChapterDoc, ChoiceStyle, DocumentStyleTheme, LayoutPreset, PageSetup } from '@lectern/model';
+import { PAGE_GAP_PX, PagedChapterView, computePageGeometry, printPagedStacks } from '@lectern/editor';
 import { EXAM_COLUMN_GAP_PX as COLUMN_GAP_PX, layoutBlocks, type PrintEdition } from '@lectern/print';
 import { Button } from '@lectern/ui';
 
@@ -12,6 +13,13 @@ interface PrintPreviewModalProps {
   projectName?: string;
   onChangeEdition: (ed: PrintEdition) => void;
   onClose: () => void;
+  /** Student/teacher editions render these chapters with the editor's own paged renderer. */
+  chapters?: ChapterDoc[];
+  pageSetup?: PageSetup;
+  twoColumns?: boolean;
+  styleTheme?: DocumentStyleTheme;
+  choiceStyle?: ChoiceStyle;
+  footerLeft?: string;
 }
 
 const PAPER_SPECS: Record<
@@ -421,7 +429,58 @@ export function PrintPreviewModal({
   projectName = '',
   onChangeEdition,
   onClose,
+  chapters,
+  pageSetup,
+  twoColumns = false,
+  styleTheme = 'buxiban',
+  choiceStyle = 'alpha',
+  footerLeft = '',
 }: PrintPreviewModalProps) {
+  const pagedMode = edition !== 'answer-sheet' && !!chapters && !!pageSetup;
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [pageCounts, setPageCounts] = useState<Record<string, number>>({});
+  const pagedGeometry = pageSetup ? computePageGeometry(pageSetup, twoColumns) : null;
+  const pageCountHandlers = useMemo(() => {
+    const map: Record<string, (n: number) => void> = {};
+    for (const c of chapters ?? []) {
+      map[c.id] = (n: number) => setPageCounts((prev) => (prev[c.id] === n ? prev : { ...prev, [c.id]: n }));
+    }
+    return map;
+  }, [chapters]);
+  const chapterOffsets = useMemo(() => {
+    const offsets: number[] = [];
+    let acc = 0;
+    for (const c of chapters ?? []) {
+      offsets.push(acc);
+      acc += pageCounts[c.id] ?? 1;
+    }
+    return { offsets, total: Math.max(1, acc) };
+  }, [chapters, pageCounts]);
+
+  const pagedPages = useCallback(
+    () => Array.from(scrollRef.current?.querySelectorAll<HTMLElement>('.lp-page') ?? []),
+    [],
+  );
+  const onPagedScroll = () => {
+    const box = scrollRef.current;
+    if (!box) return;
+    const top = box.getBoundingClientRect().top + 40;
+    let current = 1;
+    pagedPages().forEach((el, i) => {
+      if (el.getBoundingClientRect().top <= top) current = i + 1;
+    });
+    setCurrentPage(current);
+  };
+  const printPaged = () => {
+    if (!scrollRef.current || !pagedGeometry) return;
+    const cleanup = printPagedStacks(scrollRef.current, pagedGeometry);
+    const done = () => {
+      window.removeEventListener('afterprint', done);
+      cleanup();
+    };
+    window.addEventListener('afterprint', done);
+    window.print();
+  };
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [totalPages, setTotalPages] = useState(1);
   const [currentPage, setCurrentPage] = useState(1);
@@ -430,9 +489,12 @@ export function PrintPreviewModal({
   const [pagesReady, setPagesReady] = useState(false);
 
   const paper = PAPER_SPECS[layout] ?? PAPER_SPECS.handout;
+  const paperLabel = pagedGeometry && pageSetup
+    ? `${pageSetup.paperSize} ${pageSetup.orientation === 'landscape' ? '橫向' : '直向'}${twoColumns ? '雙欄' : ''} (${pagedGeometry.mmW}×${pagedGeometry.mmH}mm)`
+    : paper.label;
 
   const srcDoc = useMemo(() => {
-    if (!open || !html) return '';
+    if (!open || !html || pagedMode) return '';
     return buildWordPaginatedSrcDoc(
       html,
       document.baseURI,
@@ -444,7 +506,7 @@ export function PrintPreviewModal({
     );
     // Intentionally omit zoom and twoUp so toggling them updates via postMessage without re-paginating
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, html, paper, projectName, layout]);
+  }, [open, html, paper, projectName, layout, pagedMode]);
 
   useEffect(() => {
     if (!open) return;
@@ -474,9 +536,14 @@ export function PrintPreviewModal({
 
   if (!open) return null;
 
+  const pageTotal = pagedMode ? chapterOffsets.total : totalPages;
   const jumpToPage = (p: number) => {
-    const clamped = Math.min(totalPages, Math.max(1, p));
+    const clamped = Math.min(pageTotal, Math.max(1, p));
     setCurrentPage(clamped);
+    if (pagedMode) {
+      pagedPages()[clamped - 1]?.scrollIntoView({ block: 'start' });
+      return;
+    }
     iframeRef.current?.contentWindow?.postMessage(
       { type: 'lectern-preview-scroll-page', page: clamped },
       '*',
@@ -491,7 +558,7 @@ export function PrintPreviewModal({
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm font-bold text-slate-900">列印與 PDF 預覽</span>
             <span className="border border-slate-300 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-              {paper.label}
+              {paperLabel}
             </span>
             <div className="flex items-center gap-1 border-l border-slate-200 pl-2">
               {(['student', 'teacher', 'answer-sheet'] as PrintEdition[]).map((ed) => (
@@ -513,7 +580,7 @@ export function PrintPreviewModal({
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Single vs Two-Page Toggle */}
-            <div className="flex items-center border border-slate-300 bg-slate-50">
+            <div className={`${pagedMode ? 'hidden' : 'flex'} items-center border border-slate-300 bg-slate-50`}>
               <button
                 type="button"
                 onClick={() => setTwoUp(false)}
@@ -577,6 +644,10 @@ export function PrintPreviewModal({
               size="sm"
               onClick={() => {
                 // Print exactly the paginated pages shown in the preview (WYSIWYG).
+                if (pagedMode) {
+                  printPaged();
+                  return;
+                }
                 const frameWin = iframeRef.current?.contentWindow;
                 if (pagesReady && frameWin) {
                   frameWin.focus();
@@ -620,11 +691,11 @@ export function PrintPreviewModal({
               <ChevronLeft className="h-3.5 w-3.5" /> 上一頁
             </button>
             <span className="px-2 font-semibold text-slate-800">
-              第 {currentPage} / {totalPages} 頁
+              第 {currentPage} / {pageTotal} 頁
             </span>
             <button
               type="button"
-              disabled={currentPage >= totalPages}
+              disabled={currentPage >= pageTotal}
               onClick={() => jumpToPage(currentPage + 1)}
               className="flex items-center gap-0.5 border border-slate-300 bg-white px-2 py-0.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
             >
@@ -633,7 +704,7 @@ export function PrintPreviewModal({
           </div>
 
           <div className="flex flex-wrap items-center gap-1">
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+            {Array.from({ length: pageTotal }, (_, i) => i + 1).map((p) => (
               <button
                 key={p}
                 type="button"
@@ -651,12 +722,40 @@ export function PrintPreviewModal({
         </div>
 
         {/* Paginated Word-style Desk Canvas */}
-        <iframe
-          ref={iframeRef}
-          title="Print Preview"
-          srcDoc={srcDoc}
-          className="flex-1 w-full bg-slate-300"
-        />
+        {pagedMode && pageSetup ? (
+          <div
+            ref={scrollRef}
+            onScroll={onPagedScroll}
+            data-lp-preview=""
+            className="flex-1 w-full overflow-auto bg-slate-300"
+          >
+            <div className="flex flex-col items-center px-5 py-6" style={{ gap: `${PAGE_GAP_PX * zoom}px` }}>
+              {chapters!.map((c, i) => (
+                <PagedChapterView
+                  key={c.id}
+                  content={c.content}
+                  pageSetup={pageSetup}
+                  twoColumns={twoColumns}
+                  edition={edition === 'teacher' ? 'teacher' : 'student'}
+                  choiceStyle={choiceStyle}
+                  styleTheme={styleTheme}
+                  footerLeft={footerLeft}
+                  pageNumberOffset={chapterOffsets.offsets[i]}
+                  totalPages={chapterOffsets.total}
+                  scale={zoom}
+                  onPageCount={pageCountHandlers[c.id]}
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <iframe
+            ref={iframeRef}
+            title="Print Preview"
+            srcDoc={srcDoc}
+            className="flex-1 w-full bg-slate-300"
+          />
+        )}
       </div>
     </div>
   );

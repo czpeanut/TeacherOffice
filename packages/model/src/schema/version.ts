@@ -1,4 +1,9 @@
-import { CURRENT_SCHEMA_VERSION, ProjectMetaSchema, type ProjectMeta } from './project.js';
+import {
+  CURRENT_SCHEMA_VERSION,
+  ProjectMetaSchema,
+  defaultPageSetupForLayout,
+  type ProjectMeta,
+} from './project.js';
 import { ChapterDocSchema, type ChapterDoc } from './chapter.js';
 import { BoardSchema, type Board } from './board.js';
 
@@ -17,6 +22,13 @@ const projectMigrations: Record<number, MigrationFn> = {
       updatedAt: raw.updatedAt ?? now,
     };
   },
+  // v1 -> v2: page setup (paper / orientation / margins / header) is stored on the project so the
+  // editor page view and print preview share it. Derived from the layout preset.
+  1: (raw) => ({
+    ...raw,
+    schemaVersion: 2,
+    pageSetup: raw.pageSetup ?? defaultPageSetupForLayout(raw.layout as string | undefined),
+  }),
 };
 
 export function migrateProjectMeta(rawInput: unknown): ProjectMeta {

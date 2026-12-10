@@ -1,34 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import { EditorContent, useEditor, type Editor } from '@tiptap/react';
-import StarterKit from '@tiptap/starter-kit';
-import Placeholder from '@tiptap/extension-placeholder';
-import Table, { TableView } from '@tiptap/extension-table';
-import TableRow from '@tiptap/extension-table-row';
-import TableCell from '@tiptap/extension-table-cell';
-import TableHeader from '@tiptap/extension-table-header';
-
-class PaginatedTableView extends TableView {
-  override ignoreMutation(mutation: MutationRecord | { type: 'selection'; target: globalThis.Node }): boolean {
-    if (
-      mutation.type === 'attributes' &&
-      (mutation.attributeName === 'style' || mutation.attributeName === 'data-page-push')
-    ) {
-      return true;
-    }
-    return super.ignoreMutation(mutation as never);
-  }
-}
-import TextStyle from '@tiptap/extension-text-style';
-import FontFamily from '@tiptap/extension-font-family';
-import Color from '@tiptap/extension-color';
-import Highlight from '@tiptap/extension-highlight';
-import Underline from '@tiptap/extension-underline';
-import TextAlign from '@tiptap/extension-text-align';
-import Subscript from '@tiptap/extension-subscript';
-import Superscript from '@tiptap/extension-superscript';
-import Image from '@tiptap/extension-image';
-import type { ChoiceStyle, DocumentStyleTheme } from '@lectern/model';
-import { EXAM_COLUMN_GAP_PX, layoutBlocks } from '@lectern/print';
+import type { ChoiceStyle, DocumentStyleTheme, PageSetup } from '@lectern/model';
 import {
   AlignCenter,
   AlignJustify,
@@ -78,26 +50,17 @@ import {
   type QuestionPickerOpenRequest,
 } from './EditorContext.js';
 import { DOCUMENT_STYLE_THEME_LIST, DOCUMENT_STYLE_THEMES, resolveStyleTheme } from './themePresets.js';
-import { FontSizeExtension } from './extensions/FontSize.js';
-import { IndentExtension, LineHeightExtension } from './extensions/WordParagraph.js';
-import { MathBlockExtension, MathInlineExtension } from './extensions/MathNodes.js';
+import { createHandoutExtensions } from './handoutExtensions.js';
 import {
-  AnswerSpaceExtension,
-  CalloutExtension,
-  ChoicesExtension,
-  ClozeExtension,
-  ExamHeaderExtension,
-  ExampleExtension,
-  ExerciseExtension,
-  FigureExtension,
-  PageBreakExtension,
-  QuestionGroupExtension,
-  SolutionExtension,
-  SubtitleBarExtension,
-  TitleBarExtension,
-  ZhuyinExtension,
-} from './extensions/TeacherNodes.js';
-import { BlockGapHelperExtension } from './extensions/BlockGapHelper.js';
+  EDITOR_CONTENT_CLASS,
+  MARGIN_PRESETS,
+  PAGE_GAP_PX,
+  PAPER_DIMENSIONS,
+  PageStack,
+  computePageGeometry,
+  usePagedLayout,
+  type MarginPresetKey,
+} from './PagedDocument.js';
 
 export interface HandoutEditorProps {
   chapterId: string;
@@ -107,6 +70,11 @@ export interface HandoutEditorProps {
   choiceStyle: ChoiceStyle;
   styleTheme?: DocumentStyleTheme;
   onStyleThemeChange?: (theme: DocumentStyleTheme) => void;
+  /** Page setup (paper, orientation, margins, header) persisted on the project; shared with print. */
+  pageSetup?: PageSetup;
+  onPageSetupChange?: (setup: PageSetup) => void;
+  /** Left footer text on every page (e.g. author credit), identical to print. */
+  footerLeft?: string;
   /** Two-column exam layout (controlled by the project's layout preset when provided). */
   twoColumns?: boolean;
   onTwoColumnsChange?: (twoColumns: boolean) => void;
@@ -124,22 +92,10 @@ export interface HandoutEditorProps {
 }
 
 type RibbonTab = 'home' | 'insert' | 'layout' | 'view';
-type MarginPreset = 'normal' | 'narrow' | 'moderate' | 'wide';
-type PaperSize = 'A4' | 'B4' | 'A5';
-type Orientation = 'portrait' | 'landscape';
+type MarginPreset = MarginPresetKey;
+type PaperSize = PageSetup['paperSize'];
+type Orientation = PageSetup['orientation'];
 
-const MARGIN_PRESETS: Record<MarginPreset, { label: string; desc: string; cm: number; px: number }> = {
-  normal: { label: '標準', desc: '上下左右 2.54 cm', cm: 2.54, px: 56 },
-  narrow: { label: '窄邊界', desc: '上下左右 1.27 cm', cm: 1.27, px: 28 },
-  moderate: { label: '適中', desc: '上下左右 1.90 cm', cm: 1.9, px: 42 },
-  wide: { label: '寬邊界', desc: '上下左右 3.18 cm', cm: 3.18, px: 72 },
-};
-
-const PAPER_DIMENSIONS_PX: Record<PaperSize, { w: number; h: number; cmW: number }> = {
-  A4: { w: 794, h: 1123, cmW: 21 },
-  B4: { w: 945, h: 1334, cmW: 25 },
-  A5: { w: 559, h: 794, cmW: 14.8 },
-};
 
 const FONT_FAMILIES = [
   { label: '預設（考卷字型）', value: '' },
@@ -361,6 +317,9 @@ export function HandoutEditor({
   onStyleThemeChange,
   twoColumns: twoColumnsProp,
   onTwoColumnsChange,
+  pageSetup: pageSetupProp,
+  onPageSetupChange,
+  footerLeft = '',
   onChange,
   onSplitChapter,
   onSendToBoard,
@@ -381,11 +340,26 @@ export function HandoutEditor({
   );
   const [zoom, setZoom] = useState(100);
   const [deskWidth, setDeskWidth] = useState(0);
-  const [paginatedCount, setPaginatedCount] = useState(1);
   const [currentPage, setCurrentPage] = useState(1);
-  const [marginPreset, setMarginPreset] = useState<MarginPreset>('normal');
-  const [paperSize, setPaperSize] = useState<PaperSize>('A4');
-  const [orientation, setOrientation] = useState<Orientation>('portrait');
+  const [localSetup, setLocalSetup] = useState<PageSetup>(
+    () => pageSetupProp ?? { paperSize: 'A4', orientation: 'portrait', margin: 'normal', headerText: '' },
+  );
+  useEffect(() => {
+    if (pageSetupProp) setLocalSetup(pageSetupProp);
+  }, [pageSetupProp]);
+  const updateSetup = (patch: Partial<PageSetup>) => {
+    const next = { ...localSetup, ...patch };
+    setLocalSetup(next);
+    onPageSetupChange?.(next);
+  };
+  const marginPreset: MarginPreset = localSetup.margin;
+  const paperSize: PaperSize = localSetup.paperSize;
+  const orientation: Orientation = localSetup.orientation;
+  const pageHeaderText = localSetup.headerText;
+  const setMarginPreset = (margin: MarginPreset) => updateSetup({ margin });
+  const setPaperSize = (next: PaperSize) => updateSetup({ paperSize: next });
+  const setOrientation = (next: Orientation) => updateSetup({ orientation: next });
+  const setPageHeaderText = (headerText: string) => updateSetup({ headerText });
   const [twoColumns, setTwoColumnsState] = useState(twoColumnsProp ?? false);
   useEffect(() => {
     if (twoColumnsProp !== undefined) setTwoColumnsState(twoColumnsProp);
@@ -396,7 +370,6 @@ export function HandoutEditor({
     onTwoColumnsChange?.(next);
   };
   const [showRuler, setShowRuler] = useState(false);
-  const [pageHeaderText, setPageHeaderText] = useState('');
   const [tableGridOpen, setTableGridOpen] = useState(false);
   const [tableHover, setTableHover] = useState({ rows: 3, cols: 3 });
   const [symbolOpen, setSymbolOpen] = useState(false);
@@ -408,7 +381,6 @@ export function HandoutEditor({
   const deskRef = useRef<HTMLDivElement>(null);
   const paperContentRef = useRef<HTMLDivElement>(null);
   const onOpenQuestionPickerRef = useRef(onOpenQuestionPicker);
-  const isPaginatingRef = useRef(false);
 
   useEffect(() => {
     onOpenQuestionPickerRef.current = onOpenQuestionPicker;
@@ -424,339 +396,19 @@ export function HandoutEditor({
     return () => ro.disconnect();
   }, []);
 
-  const paperDims = PAPER_DIMENSIONS_PX[paperSize];
-  const paperWidthPx = orientation === 'portrait' ? paperDims.w : paperDims.h;
-  const paperMinHeightPx = orientation === 'portrait' ? paperDims.h : paperDims.w;
+  const geometry = computePageGeometry(localSetup, twoColumns);
+  const paperDims = PAPER_DIMENSIONS[paperSize];
+  const paperWidthPx = geometry.paperW;
+  const paperMinHeightPx = geometry.paperH;
   const marginCfg = MARGIN_PRESETS[marginPreset];
   const isCompactDesk = deskWidth > 0 && deskWidth < paperWidthPx + 24;
   const effectiveScale = isCompactDesk
     ? Math.max(0.36, (deskWidth - 20) / paperWidthPx)
     : zoom / 100;
 
-  useEffect(() => {
-    const container = paperContentRef.current;
-    if (!container || typeof ResizeObserver === 'undefined') return;
-
-    const pageDims = PAPER_DIMENSIONS_PX[paperSize];
-    const pageH = orientation === 'portrait' ? pageDims.h : pageDims.w;
-    const marginPx = MARGIN_PRESETS[marginPreset].px;
-    const gapPx = 20;
-    const usableH = pageH - marginPx * 2;
-
-    let rafId = 0;
-    let lastScrollH = -1;
-
-    // Column placement is applied through a scoped stylesheet (never inline styles on ProseMirror-managed
-    // nodes: ProseMirror's DOMObserver would revert them).
-    const layoutScope = `lp${Math.random().toString(36).slice(2, 9)}`;
-    container.dataset.layoutScope = layoutScope;
-    const columnStyleEl = document.createElement('style');
-    columnStyleEl.dataset.lecternColumns = layoutScope;
-    document.head.appendChild(columnStyleEl);
-    const childSelector = (index: number) =>
-      `[data-layout-scope="${layoutScope}"] .ProseMirror > :nth-child(${index + 1})`;
-
-    /**
-     * Two-column exam layout: ProseMirror flows naturally at column width; each top-level block is then
-     * translated onto its page/column slot computed by the shared layoutBlocks (same as print preview).
-     * Returns the page count.
-     */
-    const layoutTwoColumns = (children: HTMLElement[], container: HTMLElement, host: HTMLElement | null): number => {
-      const pageW = orientation === 'portrait' ? pageDims.w : pageDims.h;
-      const contentW = pageW - marginPx * 2;
-      const colW = Math.floor((contentW - EXAM_COLUMN_GAP_PX) / 2);
-      const liveScale = effectiveScale > 0 ? effectiveScale : 1;
-
-      const isSpan = (el: HTMLElement) =>
-        el.classList.contains('node-examHeader') || el.classList.contains('node-titleBar');
-      const isBreak = (el: HTMLElement) =>
-        el.classList.contains('node-pageBreak') ||
-        el.dataset.type === 'pageBreak' ||
-        el.classList.contains('lectern-page-break') ||
-        Boolean(el.querySelector('[data-page-break]'));
-      const isHeadingLike = (el: HTMLElement) =>
-        /^H[1-3]$/.test(el.tagName) ||
-        el.classList.contains('node-subtitleBar') ||
-        el.dataset.type === 'subtitleBar' ||
-        Boolean(el.querySelector('[data-node-type="subtitleBar"]'));
-
-      const spanRules = children
-        .map((child, idx) => (isSpan(child) ? `${childSelector(idx)} { width: ${contentW}px; max-width: none; }` : ''))
-        .filter(Boolean);
-      columnStyleEl.textContent = spanRules.join('\n');
-
-      const cRect = container.getBoundingClientRect();
-      const blocks = children
-        .filter((el) => !el.classList.contains('lectern-gap-helper'))
-        .map((el) => {
-          const r = el.getBoundingClientRect();
-          return { el, top: (r.top - cRect.top) / liveScale, height: r.height / liveScale };
-        });
-      // Height = stride to the next block, so collapsed margins and gap helpers are accounted for.
-      const inputs = blocks.map((b, i) => ({
-        h: isBreak(b.el) ? 0 : i + 1 < blocks.length ? Math.max(b.height, blocks[i + 1].top - b.top) : b.height,
-        span: isSpan(b.el),
-        pageBreak: isBreak(b.el),
-        keepWithNext: isHeadingLike(b.el),
-      }));
-      const result = layoutBlocks(inputs, { bodyH: usableH, columns: 2 });
-
-      const shiftOf = new Map<HTMLElement, { dx: number; dy: number }>();
-      let visualBottom = 0;
-      let pending: { dx: number; dy: number } | null = null;
-      for (let i = blocks.length - 1; i >= 0; i -= 1) {
-        const pl = result.placements[i];
-        if (!pl) {
-          if (pending) shiftOf.set(blocks[i].el, pending);
-          continue;
-        }
-        const visualTop = pl.page * (pageH + gapPx) + marginPx + pl.y;
-        const shift = { dx: pl.col * (colW + EXAM_COLUMN_GAP_PX), dy: visualTop - blocks[i].top };
-        shiftOf.set(blocks[i].el, shift);
-        pending = shift;
-        visualBottom = Math.max(visualBottom, visualTop + blocks[i].height);
-      }
-
-      // Gap helpers / page breaks follow the block after them.
-      const shiftRules: string[] = [];
-      let next: { dx: number; dy: number } | null = null;
-      for (let i = children.length - 1; i >= 0; i -= 1) {
-        const own = shiftOf.get(children[i]);
-        if (own) next = own;
-        const shift = own ?? next;
-        if (!shift) continue;
-        if (Math.abs(shift.dx) > 0.5 || Math.abs(shift.dy) > 0.5) {
-          shiftRules.push(
-            `${childSelector(i)} { transform: translate(${Math.round(shift.dx)}px, ${Math.round(shift.dy)}px); }`,
-          );
-        }
-      }
-      columnStyleEl.textContent = [...spanRules, ...shiftRules].join('\n');
-
-      // Collapse the leftover natural-flow height so the paper stack ends at the last visual block.
-      if (host) {
-        const naturalBottom = (host.getBoundingClientRect().bottom - cRect.top) / liveScale;
-        host.style.marginBottom = `${Math.round(visualBottom - naturalBottom)}px`;
-      }
-      return Math.max(1, result.pageCount);
-    };
-
-    const runPagination = () => {
-      const pmEl = container.querySelector('.ProseMirror') as HTMLElement | null;
-      if (!pmEl) return;
-
-      isPaginatingRef.current = true;
-      try {
-        const children = Array.from(pmEl.children) as HTMLElement[];
-
-        // 1. Clear previous pagination pushes / column placements (all applied via the scoped stylesheet)
-        columnStyleEl.textContent = '';
-        const host = pmEl.parentElement;
-        if (host) host.style.marginBottom = '';
-
-        if (children.length === 0) {
-          setPaginatedCount(1);
-          lastScrollH = container.scrollHeight;
-          return;
-        }
-
-        if (twoColumns) {
-          const total = layoutTwoColumns(children, container, host);
-          setPaginatedCount(total);
-          lastScrollH = container.scrollHeight;
-          return;
-        }
-
-        // 2. Measure natural unpushed positions relative to container
-        const cRect = container.getBoundingClientRect();
-        const liveScale = effectiveScale > 0 ? effectiveScale : 1;
-        const measurements = children.map((child) => {
-          const r = child.getBoundingClientRect();
-          return {
-            el: child,
-            naturalTop: (r.top - cRect.top) / liveScale,
-            height: r.height / liveScale,
-            isGapHelper: child.classList.contains('lectern-gap-helper'),
-            isPageBreak: Boolean(
-              child.dataset.type === 'pageBreak' ||
-                child.classList.contains('lectern-page-break') ||
-                child.querySelector('[data-page-break]'),
-            ),
-            isHeadingOrSubtitle: Boolean(
-              /^H[1-3]$/.test(child.tagName) ||
-                child.dataset.type === 'subtitleBar' ||
-                child.querySelector('[data-node-type="subtitleBar"]'),
-            ),
-          };
-        });
-
-        // 3. Push any block that crosses a page bottom (or starts in a page gap) onto the next page's top margin
-        const pushRules = new Map<number, number>();
-        const applyPushRules = () => {
-          columnStyleEl.textContent = Array.from(pushRules.entries())
-            .map(([idx, px]) => `${childSelector(idx)} { margin-top: ${px}px !important; }`)
-            .join('\n');
-        };
-        let extraPush = 0;
-        let pageIdx = 0;
-        let forceBreakNext = false;
-
-        for (let i = 0; i < measurements.length; i += 1) {
-          const m = measurements[i];
-          if (m.isGapHelper) continue;
-
-          if (m.isPageBreak) {
-            pageIdx += 1;
-            forceBreakNext = true;
-            continue;
-          }
-
-          const blockTop = m.naturalTop + extraPush;
-          const pageContentTop = pageIdx * (pageH + gapPx) + marginPx;
-          const pageContentBottom = pageIdx * (pageH + gapPx) + pageH - marginPx;
-
-          // Check keep-with-next for headings / subtitleBars
-          let keepWithNextOverflow = false;
-          if (m.isHeadingOrSubtitle && !forceBreakNext) {
-            const nextContent = measurements.slice(i + 1).find((n) => !n.isGapHelper);
-            if (
-              nextContent &&
-              m.height + nextContent.height <= usableH &&
-              blockTop + m.height + nextContent.height + 8 > pageContentBottom
-            ) {
-              keepWithNextOverflow = true;
-            }
-          }
-
-          const startsBeforePageTop = blockTop < pageContentTop - 1;
-          const crossesBottom = blockTop + m.height > pageContentBottom;
-          const shouldPushToNextPage =
-            forceBreakNext ||
-            keepWithNextOverflow ||
-            (crossesBottom && (m.height <= usableH || pageContentBottom - blockTop < 140));
-
-          if (shouldPushToNextPage || startsBeforePageTop) {
-            if (shouldPushToNextPage && !forceBreakNext) {
-              pageIdx += 1;
-            }
-            forceBreakNext = false;
-            const targetTop = pageIdx * (pageH + gapPx) + marginPx;
-            let delta = Math.max(0, Math.round(targetTop - blockTop));
-            if (delta > 0) {
-              pushRules.set(i, delta);
-              applyPushRules();
-              // Re-read exact DOM top once per page-break push to cancel CSS margin-collapse drift
-              const actualTop = (m.el.getBoundingClientRect().top - cRect.top) / liveScale;
-              if (actualTop < targetTop - 1) {
-                delta += Math.ceil(targetTop - actualTop);
-                pushRules.set(i, delta);
-                applyPushRules();
-              }
-              const finalTop = (m.el.getBoundingClientRect().top - cRect.top) / liveScale;
-              extraPush = finalTop - m.naturalTop;
-            }
-          } else {
-            forceBreakNext = false;
-          }
-
-          // If a mega-block is taller than usableH, advance pageIdx past its end
-          const blockBottomAfter = m.naturalTop + extraPush + m.height;
-          while (blockBottomAfter > pageIdx * (pageH + gapPx) + pageH - marginPx && pageIdx < 100) {
-            pageIdx += 1;
-          }
-        }
-
-        const finalScrollH = container.scrollHeight;
-        lastScrollH = finalScrollH;
-        const totalPages = Math.max(
-          1,
-          pageIdx + 1,
-          Math.ceil((finalScrollH + gapPx) / (pageH + gapPx)),
-        );
-        setPaginatedCount(totalPages);
-      } finally {
-        isPaginatingRef.current = false;
-      }
-    };
-
-    const schedule = () => {
-      if (isPaginatingRef.current) return;
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(runPagination);
-    };
-
-    schedule();
-    if (typeof document !== 'undefined' && document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        lastScrollH = -1;
-        schedule();
-      });
-    }
-    const ro = new ResizeObserver(() => {
-      if (isPaginatingRef.current) return;
-      if (Math.abs(container.scrollHeight - lastScrollH) <= 2) return;
-      schedule();
-    });
-    ro.observe(container);
-    const pmEl = container.querySelector('.ProseMirror');
-    if (pmEl) ro.observe(pmEl);
-    // Layout rules target blocks by :nth-child, so re-run whenever top-level children are added/removed
-    // (new blocks, gap-helper widgets). Pagination itself never touches ProseMirror's children.
-    const mo = typeof MutationObserver !== 'undefined' ? new MutationObserver(() => schedule()) : null;
-    if (pmEl && mo) mo.observe(pmEl, { childList: true });
-    return () => {
-      cancelAnimationFrame(rafId);
-      ro.disconnect();
-      mo?.disconnect();
-      columnStyleEl.remove();
-      delete container.dataset.layoutScope;
-    };
-  }, [chapterId, paperSize, orientation, marginPreset, twoColumns, edition, styleTheme, wordCount, effectiveScale]);
 
   const extensions = useMemo(
-    () => [
-      StarterKit.configure({
-        heading: { levels: [1, 2, 3] },
-      }),
-      Placeholder.configure({
-        placeholder: '像 Word 一樣直接輸入文字，或點擊上方功能區調整字型、邊界與題型積木…',
-      }),
-      TextStyle,
-      FontFamily,
-      FontSizeExtension,
-      LineHeightExtension,
-      IndentExtension,
-      Color,
-      Highlight.configure({ multicolor: true }),
-      Underline,
-      Subscript,
-      Superscript,
-      TextAlign.configure({ types: ['heading', 'paragraph'] }),
-      Image.configure({ inline: false, allowBase64: true }),
-      Table.configure({ resizable: true, View: PaginatedTableView }),
-      TableRow,
-      TableCell,
-      TableHeader,
-      MathInlineExtension,
-      MathBlockExtension,
-      ExamHeaderExtension,
-      TitleBarExtension,
-      SubtitleBarExtension,
-      ClozeExtension,
-      ZhuyinExtension,
-      AnswerSpaceExtension,
-      ChoicesExtension,
-      SolutionExtension,
-      ExampleExtension,
-      ExerciseExtension,
-      QuestionGroupExtension,
-      CalloutExtension,
-      FigureExtension,
-      PageBreakExtension,
-      BlockGapHelperExtension.configure({
-        getOnOpenQuestionPicker: () => onOpenQuestionPickerRef.current,
-      }),
-    ],
+    () => createHandoutExtensions({ getOnOpenQuestionPicker: () => onOpenQuestionPickerRef.current }),
     [],
   );
 
@@ -783,6 +435,8 @@ export function HandoutEditor({
       }
     },
   });
+
+  const paginatedCount = usePagedLayout(paperContentRef, geometry, effectiveScale, [chapterId, edition, styleTheme, editor]);
 
   useEffect(() => {
     if (editor && onEditorReady) {
@@ -863,9 +517,8 @@ export function HandoutEditor({
     editor.chain().focus().setFontSize(FONT_SIZES[nextIdx]).run();
   };
 
-  const pageGapPx = 20;
+  const pageGapPx = PAGE_GAP_PX;
   const pageCount = paginatedCount;
-  const totalStackHeightPx = pageCount * paperMinHeightPx + (pageCount - 1) * pageGapPx;
 
   const activeTheme = resolveStyleTheme(styleTheme);
   const activeThemePreset = DOCUMENT_STYLE_THEMES[activeTheme];
@@ -1514,7 +1167,7 @@ export function HandoutEditor({
                     className="h-9 rounded-md border border-slate-300 bg-white px-2.5 text-sm"
                   >
                     <option value="A4">A4 (21×29.7cm)</option>
-                    <option value="B4">B4 (25×35.3cm)</option>
+                    <option value="B4">B4 (25.7×36.4cm)</option>
                     <option value="A5">A5 (14.8×21cm)</option>
                   </select>
                 </RibbonGroup>
@@ -1675,7 +1328,7 @@ export function HandoutEditor({
                     style={{ width: `${Math.round(marginCfg.px * effectiveScale)}px` }}
                   />
                   <div className="relative z-10 flex w-full justify-between px-2">
-                    {Array.from({ length: Math.floor(paperDims.cmW) + 1 }).map((_, cm) => (
+                    {Array.from({ length: Math.floor((orientation === 'portrait' ? paperDims.mmW : paperDims.mmH) / 10) + 1 }).map((_, cm) => (
                       <span key={cm} className="font-mono">
                         {cm}
                       </span>
@@ -1698,102 +1351,16 @@ export function HandoutEditor({
               }}
               className="flex-1 overflow-auto p-2.5 sm:p-4 flex justify-center items-start"
             >
-              <div
-                className="relative shrink-0"
-                style={{
-                  width: `${Math.round(paperWidthPx * effectiveScale)}px`,
-                  minHeight: `${Math.round(totalStackHeightPx * effectiveScale)}px`,
-                }}
-              >
-                <div
-                  className="relative origin-top-left"
-                  style={{
-                    width: `${paperWidthPx}px`,
-                    minHeight: `${totalStackHeightPx}px`,
-                    transform: `scale(${effectiveScale})`,
-                  }}
-                >
-                  {/* Individual Separated Page Cards Background Layer */}
-                  <div className="pointer-events-none absolute inset-0 z-0">
-                    {Array.from({ length: pageCount }).map((_, idx) => {
-                      const pageTop = idx * (paperMinHeightPx + pageGapPx);
-                      return (
-                        <div key={idx}>
-                          <div
-                            className={`absolute left-0 right-0 border border-slate-400 shadow-[0_2px_8px_rgba(15,23,42,0.08)] ${activeThemePreset.paperClass}`}
-                            style={{
-                              top: `${pageTop}px`,
-                              height: `${paperMinHeightPx}px`,
-                            }}
-                          >
-                            {twoColumns && (
-                              <div
-                                className="absolute border-l border-slate-300"
-                                style={{
-                                  left: `${marginCfg.px + Math.floor((paperWidthPx - marginCfg.px * 2 - EXAM_COLUMN_GAP_PX) / 2) + EXAM_COLUMN_GAP_PX / 2}px`,
-                                  top: `${marginCfg.px}px`,
-                                  bottom: `${marginCfg.px}px`,
-                                }}
-                              />
-                            )}
-                            <div className="absolute right-2 top-2 z-20 border border-slate-300 bg-slate-50 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 shadow-xs">
-                              第 {idx + 1} / {pageCount} 頁
-                            </div>
-                          </div>
-                          {idx < pageCount - 1 && (
-                            <div
-                              className="absolute left-0 right-0 z-20 flex items-center justify-center border-y border-slate-300 bg-slate-200/95"
-                              style={{
-                                top: `${pageTop + paperMinHeightPx}px`,
-                                height: `${pageGapPx}px`,
-                              }}
-                            >
-                              <span className="border border-slate-300 bg-white px-2.5 py-0 text-[10px] font-semibold text-slate-600">
-                                第 {idx + 1} 頁結束 · 第 {idx + 2} 頁開始
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* Continuous Editable Content Layer */}
-                  <div
-                    ref={paperContentRef}
-                    className="relative z-10"
-                    style={{ padding: `${marginCfg.px}px` }}
-                  >
-                    <div
-                      className="pointer-events-none absolute border-b border-r border-slate-300"
-                      style={{ top: marginCfg.px - 10, left: marginCfg.px - 10, width: 10, height: 10 }}
-                    />
-                    <div
-                      className="pointer-events-none absolute border-b border-l border-slate-300"
-                      style={{ top: marginCfg.px - 10, right: marginCfg.px - 10, width: 10, height: 10 }}
-                    />
-
-                    {pageHeaderText && (
-                      <div className="mb-4 border-b border-slate-200 pb-1 text-right text-xs text-slate-400 select-none">
-                        {pageHeaderText}
-                      </div>
-                    )}
-
-                    <div
-                      style={
-                        twoColumns
-                          ? {
-                              width: `${Math.floor((paperWidthPx - marginCfg.px * 2 - EXAM_COLUMN_GAP_PX) / 2)}px`,
-                            }
-                          : undefined
-                      }
-                    >
-                      <EditorContent
-                        editor={editor}
-                        className="prose prose-slate max-w-none focus:outline-none [&_.ProseMirror]:min-h-[780px] [&_.ProseMirror]:outline-none [&_.ProseMirror_table]:border-collapse [&_.ProseMirror_table]:w-full [&_.ProseMirror_td]:border [&_.ProseMirror_td]:border-slate-400 [&_.ProseMirror_td]:p-2 [&_.ProseMirror_th]:border [&_.ProseMirror_th]:border-slate-400 [&_.ProseMirror_th]:bg-slate-100 [&_.ProseMirror_th]:p-2 [&_.ProseMirror_img]:max-w-full"
-                      />
-                    </div>
-
+              <PageStack
+                geometry={geometry}
+                pageCount={pageCount}
+                scale={effectiveScale}
+                paperClass={activeThemePreset.paperClass}
+                contentRef={paperContentRef}
+                headerText={pageHeaderText}
+                footerLeft={footerLeft}
+                afterContent={
+                  <>
                     {/* Persistent footer after basic exercises for adding custom questions */}
                     <div className="mt-8 border-2 border-dashed border-slate-300 bg-slate-50/90 p-3.5 transition-colors hover:border-indigo-600 print:hidden">
                       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1883,9 +1450,11 @@ export function HandoutEditor({
                         </div>
                       </div>
                     </div>
-                  </div>
-                </div>
-              </div>
+                  </>
+                }
+              >
+                <EditorContent editor={editor} className={`${EDITOR_CONTENT_CLASS} [&_.ProseMirror]:min-h-[200px]`} />
+              </PageStack>
             </div>
           </div>
 
