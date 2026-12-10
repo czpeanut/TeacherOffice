@@ -3,6 +3,7 @@ import CFB from 'cfb';
 import JSZip from 'jszip';
 import type { ChapterDoc } from '@lectern/model';
 import { ommlToLatex } from './ommlToLatex.js';
+import { mathTypeOleToLatex } from './mtefToLatex.js';
 
 type JsonNode = Record<string, unknown>;
 
@@ -10,13 +11,18 @@ type JsonNode = Record<string, unknown>;
 export interface DocxMathTable {
   /** LaTeX of each OMML equation, indexed by placeholder number. */
   equations: Array<{ latex: string; display: boolean }>;
-  /** Number of MathType / Equation Editor 3.0 OLE objects found (kept as images, flagged for review). */
+  /** MathType / Equation Editor 3.0 OLE objects that could not be decoded (kept as images, flagged). */
   mathTypeCount: number;
+  /** MathType / Equation Editor 3.0 objects decoded from their MTEF data into LaTeX. */
+  mathTypeConverted: number;
 }
 
 export interface WordImportReport {
   ommlEquations: number;
+  /** MathType objects that could not be converted (flagged for review). */
   mathTypeObjects: number;
+  /** MathType objects converted to LaTeX. */
+  mathTypeConverted: number;
 }
 
 // Private-use delimiters so placeholders can never collide with real document text.
@@ -33,9 +39,14 @@ function placeholderRun(kind: 'LMI' | 'LMB', index: number): string {
  * Replace OMML equations in word/document.xml with text placeholders and flag MathType OLE objects,
  * so that mammoth's HTML keeps their exact position in the text flow.
  */
-export function extractDocumentMath(documentXml: string): { xml: string; math: DocxMathTable } {
+export function extractDocumentMath(
+  documentXml: string,
+  /** LaTeX of decoded MathType OLE objects, keyed by the relationship id of their embedding. */
+  mathTypeLatex: ReadonlyMap<string, string> = new Map(),
+): { xml: string; math: DocxMathTable } {
   const equations: DocxMathTable['equations'] = [];
   let mathTypeCount = 0;
+  let mathTypeConverted = 0;
   let xml = documentXml;
 
   // Word 2010+ may wrap equations in mc:AlternateContent; mammoth only reads the Fallback branch.
@@ -62,19 +73,27 @@ export function extractDocumentMath(documentXml: string): { xml: string; math: D
     return placeholderRun('LMI', equations.length - 1);
   });
 
-  // MathType / Equation Editor OLE objects: keep the preview image, add a visible flag in the same run.
+  // MathType / Equation Editor OLE objects: decoded ones become equations; the rest keep their
+  // preview image plus a visible flag in the same run.
   xml = xml.replace(/<w:object\b[\s\S]*?<\/w:object>/g, (obj) => {
     if (!/ProgID="(?:Equation\.(?:DSMT\d*|3)|MathType[^"]*)"/i.test(obj)) return obj;
+    const relId = obj.match(/<o:OLEObject\b[^>]*\br:id="([^"]+)"/)?.[1];
+    const latex = relId ? mathTypeLatex.get(relId) : undefined;
+    if (latex) {
+      equations.push({ latex, display: false });
+      mathTypeConverted += 1;
+      return `<w:t xml:space="preserve">${PH_OPEN}LMI${equations.length - 1}${PH_CLOSE}</w:t>`;
+    }
     const index = mathTypeCount;
     mathTypeCount += 1;
     return `<w:t xml:space="preserve">${PH_OPEN}LMT${index}${PH_CLOSE}</w:t>${obj}`;
   });
 
-  return { xml, math: { equations, mathTypeCount } };
+  return { xml, math: { equations, mathTypeCount, mathTypeConverted } };
 }
 
 async function preprocessDocx(arrayBuffer: ArrayBuffer): Promise<{ buffer: ArrayBuffer; math: DocxMathTable }> {
-  const empty: DocxMathTable = { equations: [], mathTypeCount: 0 };
+  const empty: DocxMathTable = { equations: [], mathTypeCount: 0, mathTypeConverted: 0 };
   let zip: JSZip;
   try {
     zip = await JSZip.loadAsync(arrayBuffer);
@@ -84,17 +103,43 @@ async function preprocessDocx(arrayBuffer: ArrayBuffer): Promise<{ buffer: Array
   const docFile = zip.file('word/document.xml');
   if (!docFile) return { buffer: arrayBuffer, math: empty };
   const original = await docFile.async('string');
-  const { xml, math } = extractDocumentMath(original);
+  const { xml, math } = extractDocumentMath(original, await decodeMathTypeObjects(zip, original));
   if (xml === original) return { buffer: arrayBuffer, math };
   zip.file('word/document.xml', xml);
   const buffer = await zip.generateAsync({ type: 'arraybuffer' });
   return { buffer, math };
 }
 
+/** Decodes every MathType OLE embedding referenced by document.xml; returns LaTeX keyed by r:id. */
+async function decodeMathTypeObjects(zip: JSZip, documentXml: string): Promise<Map<string, string>> {
+  const result = new Map<string, string>();
+  const ids = Array.from(
+    documentXml.matchAll(/<o:OLEObject\b[^>]*ProgID="(?:Equation\.(?:DSMT\d*|3)|MathType[^"]*)"[^>]*>/gi),
+    (m) => m[0].match(/\br:id="([^"]+)"/)?.[1],
+  ).filter((id): id is string => Boolean(id));
+  if (ids.length === 0) return result;
+  const rels = (await zip.file('word/_rels/document.xml.rels')?.async('string')) ?? '';
+  const targets = new Map<string, string>();
+  for (const rel of rels.match(/<Relationship\b[^>]*>/g) ?? []) {
+    const id = rel.match(/\bId="([^"]+)"/)?.[1];
+    const target = rel.match(/\bTarget="([^"]+)"/)?.[1];
+    if (id && target) targets.set(id, target.replace(/^\//, '').replace(/^(?!word\/)/, 'word/'));
+  }
+  for (const id of new Set(ids)) {
+    const path = targets.get(id);
+    const file = path ? zip.file(path) : null;
+    if (!file) continue;
+    const latex = mathTypeOleToLatex(await file.async('uint8array'));
+    if (latex) result.set(id, latex);
+  }
+  return result;
+}
+
 /** Notice for the teacher after import; null when nothing needs attention. */
 export function describeWordImportReport(report: WordImportReport): string | null {
   if (report.mathTypeObjects === 0) return null;
-  const converted = report.ommlEquations > 0 ? `已自動轉換 ${report.ommlEquations} 個 Word 公式。` : '';
+  const total = report.ommlEquations + report.mathTypeConverted;
+  const converted = total > 0 ? `已自動轉換 ${total} 個公式。` : '';
   return `${converted}另有 ${report.mathTypeObjects} 個 MathType 公式無法直接轉換，已保留為圖片並以黃底標示「${MATHTYPE_FLAG_TEXT}」，請以公式工具重新輸入。`;
 }
 
@@ -360,7 +405,7 @@ export async function importWordFileWithReport(
   arrayBuffer: ArrayBuffer,
   filename: string,
 ): Promise<{ doc: ChapterDoc; report: WordImportReport }> {
-  const report: WordImportReport = { ommlEquations: 0, mathTypeObjects: 0 };
+  const report: WordImportReport = { ommlEquations: 0, mathTypeObjects: 0, mathTypeConverted: 0 };
   const title = filename.replace(/\.(docx|doc)$/i, '') || '匯入的 Word 文件';
   const lower = filename.toLowerCase();
 
@@ -385,8 +430,9 @@ export async function importWordFileWithReport(
   // .docx: lift OMML equations out first (mammoth drops them), then mammoth HTML conversion
   // (preserves headings, bold, italic, underline, lists, tables, images).
   const { buffer, math } = await preprocessDocx(arrayBuffer);
-  report.ommlEquations = math.equations.length;
+  report.ommlEquations = math.equations.length - math.mathTypeConverted;
   report.mathTypeObjects = math.mathTypeCount;
+  report.mathTypeConverted = math.mathTypeConverted;
   const result = await mammoth.convertToHtml(mammothInput(buffer));
   const parsedBlocks = htmlToTipTapContent(result.value, math);
 
