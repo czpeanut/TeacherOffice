@@ -3,6 +3,8 @@ import { getStroke } from 'perfect-freehand';
 import { renderMathToHtml } from '@lectern/math';
 import type { Board, BoardObject, BoardPage, InkPoint, SlideLayout } from '@lectern/model';
 import {
+  ArrowDown,
+  ArrowUp,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -16,6 +18,7 @@ import {
   Maximize2,
   Minimize2,
   MousePointer,
+  Pause,
   Pen,
   Play,
   Plus,
@@ -24,8 +27,20 @@ import {
   Sparkles,
   Trash2,
   Type,
+  X,
 } from 'lucide-react';
 import { recognizeShape } from './shapeRecognition.js';
+import {
+  STEP_KIND_LABELS,
+  buildInkTimeline,
+  computeStepView,
+  describeObject,
+  moveStep,
+  removeObjectFromPage,
+  stepKindsFor,
+  visiblePointCount,
+  type StepKind,
+} from './steps.js';
 
 export interface BoardWorkspaceProps {
   board: Board;
@@ -108,9 +123,17 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
   const [pickerMax, setPickerMax] = useState(35);
   const [pickedNum, setPickedNum] = useState<number | null>(null);
 
-  // Ink replay
-  const [replaying, setReplaying] = useState(false);
-  const [replayProgress, setReplayProgress] = useState(1);
+  // Ink replay (whole page, on its own clock) and step-triggered stroke replays
+  const [replayT, setReplayT] = useState<number | null>(null);
+  const [replayPlaying, setReplayPlaying] = useState(false);
+  const [replaySpeed, setReplaySpeed] = useState(1);
+  const [stepEnteredAt, setStepEnteredAt] = useState(0);
+  const [animNow, setAnimNow] = useState(0);
+
+  // Step editing: preview the slide as it looks after N steps (null = show everything)
+  const [previewStep, setPreviewStep] = useState<number | null>(null);
+  const [newStepKind, setNewStepKind] = useState<StepKind>('appear');
+  const [newStepTarget, setNewStepTarget] = useState<'new' | number>('new');
 
   const svgRef = useRef<SVGSVGElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -141,6 +164,16 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
 
   const currentPage: BoardPage = board.pages[pageIdx] ?? board.pages[0];
 
+  // Switching slides in the editor ends any preview, selection or replay of the previous slide.
+  useEffect(() => {
+    if (presentMode) return;
+    setPreviewStep(null);
+    setSelectedId(null);
+    setReplayT(null);
+    setReplayPlaying(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pageIdx]);
+
   useEffect(() => {
     if (!timerRunning) return;
     const id = setInterval(() => {
@@ -155,26 +188,46 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
     return () => clearInterval(id);
   }, [timerRunning]);
 
+  const enterStep = (page: number, step: number) => {
+    setPageIdx(page);
+    setCurrentStep(step);
+    setStepEnteredAt(performance.now());
+    if (page !== pageIdx) setRevealedIds({});
+  };
+
+  /** Next step, or the next slide once every step of this one has run (clicker / → / PageDown). */
+  const presentNext = () => {
+    const totalSteps = currentPage?.steps.length ?? 0;
+    const step = Number.isFinite(currentStep) ? currentStep : totalSteps;
+    if (step < totalSteps) enterStep(pageIdx, step + 1);
+    else if (pageIdx < board.pages.length - 1) enterStep(pageIdx + 1, 0);
+  };
+
+  /** Previous step, or the end state of the previous slide. */
+  const presentPrev = () => {
+    const step = Number.isFinite(currentStep) ? currentStep : (currentPage?.steps.length ?? 0);
+    if (step > 0) enterStep(pageIdx, step - 1);
+    else if (pageIdx > 0) enterStep(pageIdx - 1, board.pages[pageIdx - 1]?.steps.length ?? 0);
+  };
+
   useEffect(() => {
-    if (!presentMode) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
-        e.preventDefault();
-        const totalSteps = currentPage?.steps.length ?? 0;
-        if (currentStep < totalSteps) {
-          setCurrentStep((s) => s + 1);
-        } else if (pageIdx < board.pages.length - 1) {
-          setPageIdx((p) => p + 1);
-          setCurrentStep(0);
+      const target = e.target as HTMLElement | null;
+      if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+      if (!presentMode) {
+        if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) {
+          e.preventDefault();
+          updateCurrentPage((p) => removeObjectFromPage(p, selectedId));
+          setSelectedId(null);
         }
-      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
-        if (currentStep > 0) {
-          setCurrentStep((s) => s - 1);
-        } else if (pageIdx > 0) {
-          setPageIdx((p) => p - 1);
-          setCurrentStep(Infinity);
-        }
+        presentNext();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Backspace') {
+        e.preventDefault();
+        presentPrev();
       } else if (e.key === 'Escape') {
         setPresentMode(false);
         setCurrentStep(Infinity);
@@ -182,7 +235,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [presentMode, currentStep, pageIdx, board.pages.length, currentPage?.steps.length]);
+  });
 
   const updateCurrentPage = (updater: (page: BoardPage) => BoardPage) => {
     const nextPages = board.pages.map((p, idx) => (idx === pageIdx ? updater(p) : p));
@@ -209,6 +262,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
 
   const handlePointerDown = (e: ReactPointerEvent<SVGSVGElement>) => {
     const [x, y] = getSvgCoords(e);
+    if (tool === 'select') setSelectedId(null);
     if (tool === 'laser') {
       setLaserPos({ x, y });
       return;
@@ -361,30 +415,241 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
     }));
   };
 
-  const startInkReplay = () => {
-    setReplaying(true);
-    setReplayProgress(0);
-    const start = performance.now();
-    const duration = 2000;
+  const inkTimeline = useMemo(() => buildInkTimeline(currentPage?.objects ?? []), [currentPage?.objects]);
+  const timelineById = useMemo(() => new Map(inkTimeline.entries.map((e) => [e.id, e])), [inkTimeline]);
+
+  const executedSteps = presentMode ? (Number.isFinite(currentStep) ? currentStep : null) : previewStep;
+  const stepView = useMemo(
+    () => (currentPage ? computeStepView(currentPage, executedSteps) : { hidden: new Set<string>(), replayedAt: new Map<string, number>() }),
+    [currentPage, executedSteps],
+  );
+
+  // Whole-page replay clock
+  useEffect(() => {
+    if (!replayPlaying) return;
+    let last = performance.now();
+    let raf = 0;
     const tick = (now: number) => {
-      const p = Math.min((now - start) / duration, 1);
-      setReplayProgress(p);
-      if (p < 1) {
-        requestAnimationFrame(tick);
-      } else {
-        setReplaying(false);
-      }
+      const dt = (now - last) * replaySpeed;
+      last = now;
+      let done = false;
+      setReplayT((t) => {
+        const next = (t ?? 0) + dt;
+        if (next >= inkTimeline.total) {
+          done = true;
+          return inkTimeline.total;
+        }
+        return next;
+      });
+      if (done) setReplayPlaying(false);
+      else raf = requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [replayPlaying, replaySpeed, inkTimeline.total]);
+
+  // Strokes whose replay was triggered by the step just entered draw themselves in.
+  const animatingStroke = useMemo(() => {
+    if (executedSteps === null || executedSteps === 0) return [];
+    return [...stepView.replayedAt].filter(([, step]) => step === executedSteps - 1).map(([id]) => id);
+  }, [stepView, executedSteps]);
+  useEffect(() => {
+    if (animatingStroke.length === 0) return;
+    const longest = Math.max(...animatingStroke.map((id) => timelineById.get(id)?.duration ?? 0));
+    let raf = 0;
+    const tick = (now: number) => {
+      setAnimNow(now);
+      if (now - stepEnteredAt < longest + 50) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [animatingStroke, stepEnteredAt, timelineById]);
+
+  /** Points of an ink object to draw now (full stroke unless a replay is running). */
+  const inkPointCount = (objId: string, total: number): number => {
+    const entry = timelineById.get(objId);
+    if (!entry) return total;
+    if (replayT !== null) return visiblePointCount(entry.times, replayT - entry.start);
+    if (animatingStroke.includes(objId)) return visiblePointCount(entry.times, animNow - stepEnteredAt);
+    return total;
   };
 
-  const isObjectVisibleAtStep = (objId: string): boolean => {
-    if (!presentMode || currentStep === Infinity) return true;
-    const stepIndex = currentPage.steps.findIndex((s) =>
-      s.actions.some((a) => a.objectId === objId && a.kind === 'appear'),
-    );
-    if (stepIndex === -1) return true;
-    return currentStep >= stepIndex + 1;
+  const startInkReplay = () => {
+    setReplayT(0);
+    setReplayPlaying(true);
+  };
+
+  const addSelectedToSteps = () => {
+    if (!selectedId) return;
+    updateCurrentPage((p) => {
+      const action = { objectId: selectedId, kind: newStepKind };
+      if (newStepTarget === 'new' || !p.steps[newStepTarget]) {
+        return { ...p, steps: [...p.steps, { id: genId('step'), actions: [action] }] };
+      }
+      return {
+        ...p,
+        steps: p.steps.map((st, i) => (i === newStepTarget ? { ...st, actions: [...st.actions, action] } : st)),
+      };
+    });
+  };
+
+  const removeAction = (stepIndex: number, actionIndex: number) => {
+    updateCurrentPage((p) => ({
+      ...p,
+      steps: p.steps
+        .map((st, i) => (i === stepIndex ? { ...st, actions: st.actions.filter((_, j) => j !== actionIndex) } : st))
+        .filter((st) => st.actions.length > 0),
+    }));
+  };
+
+  const selectedObject = currentPage?.objects.find((o) => o.id === selectedId);
+  const selectedKinds = selectedObject ? stepKindsFor(selectedObject) : [];
+  useEffect(() => {
+    if (selectedKinds.length > 0 && !selectedKinds.includes(newStepKind)) setNewStepKind(selectedKinds[0]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedId]);
+
+  const renderObjectContent = (obj: BoardObject, objIndex: number) => {
+    if (obj.kind === 'ink') {
+      const rawPts = (obj.data.points as InkPoint[]) ?? [];
+      const count = inkPointCount(obj.id, rawPts.length);
+      if (count === 0) return null;
+      const stroke = getStroke(rawPts.slice(0, Math.max(count, 1)), {
+        size: Number(obj.data.width ?? 4),
+        thinning: 0.45,
+        smoothing: 0.5,
+        streamline: 0.5,
+        last: count >= rawPts.length,
+      });
+      return (
+        <path
+          d={getSvgPathFromStroke(stroke)}
+          fill={String(obj.data.color ?? '#111827')}
+          opacity={obj.data.highlighter ? 0.35 : 1}
+        />
+      );
+    }
+
+    if (obj.kind === 'shape') {
+      const sColor = String(obj.data.color ?? '#111827');
+      const sWidth = Number(obj.data.width ?? 3);
+      if (obj.data.kind === 'line') {
+        return (
+          <line
+            x1={Number(obj.data.x1)}
+            y1={Number(obj.data.y1)}
+            x2={Number(obj.data.x2)}
+            y2={Number(obj.data.y2)}
+            stroke={sColor}
+            strokeWidth={sWidth}
+            strokeLinecap="round"
+          />
+        );
+      }
+      if (obj.data.kind === 'circle') {
+        return (
+          <circle
+            cx={Number(obj.data.cx)}
+            cy={Number(obj.data.cy)}
+            r={Number(obj.data.r)}
+            fill="none"
+            stroke={sColor}
+            strokeWidth={sWidth}
+          />
+        );
+      }
+      if (obj.data.kind === 'rect') {
+        const rectStroke = typeof obj.data.strokeWidth === 'number' ? obj.data.strokeWidth : sWidth;
+        return (
+          <rect
+            x={Number(obj.data.x)}
+            y={Number(obj.data.y)}
+            width={Number(obj.data.width)}
+            height={Number(obj.data.height)}
+            fill={String(obj.data.fill ?? 'none')}
+            stroke={rectStroke > 0 ? sColor : 'none'}
+            strokeWidth={rectStroke}
+            strokeDasharray={obj.data.dashed ? '6 4' : undefined}
+          />
+        );
+      }
+      return null;
+    }
+
+    if (obj.kind === 'text') {
+      const boxWidth = Number(obj.width ?? 820);
+      const fontSize = Number(obj.data.fontSize ?? 22);
+      const boxHeight = Number(obj.data.height ?? 380);
+      const textColor = String(obj.data.color ?? '#0f172a');
+      const textAlign = String(obj.data.align ?? 'left') as 'left' | 'center' | 'right';
+      const html = renderSlideTextHtml(String(obj.data.text ?? ''));
+      return (
+        <g
+          transform={`translate(${obj.x}, ${obj.y})`}
+          onDoubleClick={() => {
+            if (presentMode) return;
+            const next = window.prompt('編輯文字', String(obj.data.text ?? ''));
+            if (next !== null) {
+              updateCurrentPage((p) => ({
+                ...p,
+                objects: p.objects.map((o) => (o.id === obj.id ? { ...o, data: { ...o.data, text: next } } : o)),
+              }));
+            }
+          }}
+        >
+          <foreignObject x={0} y={0} width={boxWidth} height={boxHeight}>
+            <div
+              className="select-none break-words"
+              style={{
+                fontSize: `${fontSize}px`,
+                fontWeight: obj.data.bold ? 700 : 400,
+                color: textColor,
+                textAlign,
+                lineHeight: 1.55,
+              }}
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
+          </foreignObject>
+        </g>
+      );
+    }
+
+    if (obj.kind === 'image') {
+      return (
+        <image
+          href={String(obj.data.src ?? '')}
+          x={obj.x}
+          y={obj.y}
+          width={Number(obj.width ?? 820)}
+          height={Number(obj.data.height ?? 320)}
+          preserveAspectRatio="xMidYMid meet"
+        />
+      );
+    }
+
+    if (obj.kind === 'math') {
+      const html = renderMathToHtml(String(obj.data.latex ?? ''), { displayMode: true });
+      return (
+        <foreignObject x={obj.x} y={obj.y} width={420} height={90}>
+          <div className="inline-block bg-white/90 px-3 py-1 text-slate-900" dangerouslySetInnerHTML={{ __html: html }} />
+        </foreignObject>
+      );
+    }
+
+    if (obj.kind === 'revealMask') {
+      const w = obj.width ?? 240;
+      const h = obj.height ?? 60;
+      return (
+        <g transform={`translate(${obj.x}, ${obj.y})`}>
+          <rect width={w} height={h} fill="#12766e" opacity={0.94} />
+          <text x={w / 2} y={h / 2 + 5} textAnchor="middle" fill="#ffffff" fontSize={16} fontWeight="bold">
+            {String(obj.data.label ?? '點擊揭曉')} #{objIndex + 1}
+          </text>
+        </g>
+      );
+    }
+
+    return null;
   };
 
   const backgroundPattern = useMemo(() => {
@@ -437,7 +702,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
       {/* Top Toolbar */}
       <div
         className={`flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2.5 ${
-          presentMode ? 'border-slate-800 bg-slate-900 text-slate-100' : 'border-slate-300 bg-slate-100 rounded-t-lg'
+          presentMode ? 'border-slate-800 bg-slate-900 text-slate-800' : 'border-slate-300 bg-slate-100'
         }`}
       >
         <div className="flex flex-wrap items-center gap-1.5">
@@ -553,7 +818,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
           <button
             type="button"
             onClick={startInkReplay}
-            disabled={replaying}
+            disabled={inkTimeline.entries.length === 0}
             className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-700 hover:bg-slate-50 cursor-pointer"
           >
             <Play className="h-4 w-4" /> 重播板書
@@ -588,6 +853,10 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
             onClick={() => {
               setPresentMode((v) => !v);
               setCurrentStep(presentMode ? Infinity : 0);
+              setStepEnteredAt(performance.now());
+              setRevealedIds({});
+              setReplayT(null);
+              setReplayPlaying(false);
             }}
             className="inline-flex h-9 items-center gap-1.5 rounded-md bg-indigo-600 px-3.5 text-sm font-semibold text-white hover:bg-indigo-700 cursor-pointer"
           >
@@ -634,6 +903,63 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
               className="w-12 rounded border border-amber-300 bg-white px-1 py-0.5"
             />
           </div>
+        </div>
+      )}
+
+      {/* Ink replay bar */}
+      {replayT !== null && (
+        <div className="flex items-center gap-3 border-b border-teal-200 bg-teal-50 px-4 py-1.5 text-xs text-teal-900" data-board-replay="">
+          <span className="font-semibold">重播板書</span>
+          <button
+            type="button"
+            onClick={() => {
+              if (!replayPlaying && replayT >= inkTimeline.total) setReplayT(0);
+              setReplayPlaying((v) => !v);
+            }}
+            className="inline-flex items-center gap-1 border border-teal-300 bg-white px-2 py-0.5 cursor-pointer"
+            title={replayPlaying ? '暫停' : '播放'}
+          >
+            {replayPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+            {replayPlaying ? '暫停' : '播放'}
+          </button>
+          <input
+            type="range"
+            aria-label="重播進度"
+            min={0}
+            max={Math.max(1, Math.round(inkTimeline.total))}
+            value={Math.round(replayT)}
+            onChange={(e) => {
+              setReplayPlaying(false);
+              setReplayT(Number(e.target.value));
+            }}
+            className="flex-1 accent-teal-700"
+          />
+          <span className="w-20 text-right tabular-nums">
+            {(replayT / 1000).toFixed(1)} / {(inkTimeline.total / 1000).toFixed(1)} 秒
+          </span>
+          <select
+            aria-label="重播速度"
+            value={replaySpeed}
+            onChange={(e) => setReplaySpeed(Number(e.target.value))}
+            className="border border-teal-300 bg-white px-1 py-0.5"
+          >
+            {[0.5, 1, 2, 4].map((v) => (
+              <option key={v} value={v}>
+                {v}×
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={() => {
+              setReplayPlaying(false);
+              setReplayT(null);
+            }}
+            className="p-0.5 text-teal-700 hover:text-teal-950 cursor-pointer"
+            aria-label="結束重播"
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>
       )}
 
@@ -763,256 +1089,42 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
 
               {/* Render Board Objects */}
               {currentPage?.objects.map((obj, objIndex) => {
-                if (!isObjectVisibleAtStep(obj.id)) return null;
-
-                if (obj.kind === 'ink') {
-                  const rawPts = (obj.data.points as InkPoint[]) ?? [];
-                  const maxCount = replaying
-                    ? Math.max(2, Math.floor(rawPts.length * replayProgress))
-                    : rawPts.length;
-                  const sliced = rawPts.slice(0, maxCount);
-                  const stroke = getStroke(sliced, {
-                    size: Number(obj.data.width ?? 4),
-                    thinning: 0.45,
-                    smoothing: 0.5,
-                    streamline: 0.5,
-                  });
-                  const pathD = getSvgPathFromStroke(stroke);
-                  return (
-                    <path
-                      key={obj.id}
-                      d={pathD}
-                      fill={String(obj.data.color ?? '#111827')}
-                      opacity={obj.data.highlighter ? 0.35 : 1}
-                      onClick={() => {
-                        if (tool === 'eraser') {
-                          updateCurrentPage((p) => ({
-                            ...p,
-                            objects: p.objects.filter((o) => o.id !== obj.id),
-                          }));
-                        }
-                      }}
-                      className={tool === 'eraser' ? 'cursor-crosshair hover:opacity-50' : ''}
-                    />
-                  );
-                }
-
-                if (obj.kind === 'shape') {
-                  const sColor = String(obj.data.color ?? '#111827');
-                  const sWidth = Number(obj.data.width ?? 3);
-                  const onErase = () => {
-                    if (tool === 'eraser') {
-                      updateCurrentPage((p) => ({
-                        ...p,
-                        objects: p.objects.filter((o) => o.id !== obj.id),
-                      }));
-                    }
-                  };
-                  if (obj.data.kind === 'line') {
-                    return (
-                      <line
-                        key={obj.id}
-                        x1={Number(obj.data.x1)}
-                        y1={Number(obj.data.y1)}
-                        x2={Number(obj.data.x2)}
-                        y2={Number(obj.data.y2)}
-                        stroke={sColor}
-                        strokeWidth={sWidth}
-                        strokeLinecap="round"
-                        onClick={onErase}
-                      />
-                    );
-                  }
-                  if (obj.data.kind === 'circle') {
-                    return (
-                      <circle
-                        key={obj.id}
-                        cx={Number(obj.data.cx)}
-                        cy={Number(obj.data.cy)}
-                        r={Number(obj.data.r)}
-                        fill="none"
-                        stroke={sColor}
-                        strokeWidth={sWidth}
-                        onClick={onErase}
-                      />
-                    );
-                  }
-                  if (obj.data.kind === 'rect') {
-                    const rectStroke =
-                      typeof obj.data.strokeWidth === 'number' ? obj.data.strokeWidth : sWidth;
-                    return (
-                      <rect
-                        key={obj.id}
-                        x={Number(obj.data.x)}
-                        y={Number(obj.data.y)}
-                        width={Number(obj.data.width)}
-                        height={Number(obj.data.height)}
-                        fill={String(obj.data.fill ?? 'none')}
-                        stroke={rectStroke > 0 ? sColor : 'none'}
-                        strokeWidth={rectStroke}
-                        strokeDasharray={obj.data.dashed ? '6 4' : undefined}
-                        onClick={onErase}
-                      />
-                    );
-                  }
-                }
-
-                if (obj.kind === 'text') {
-                  const boxWidth = Number(obj.width ?? 820);
-                  const fontSize = Number(obj.data.fontSize ?? 22);
-                  const boxHeight = Number(obj.data.height ?? 380);
-                  const textColor = String(obj.data.color ?? '#0f172a');
-                  const textAlign = String(obj.data.align ?? 'left') as 'left' | 'center' | 'right';
-                  const html = renderSlideTextHtml(String(obj.data.text ?? ''));
-                  return (
-                    <g
-                      key={obj.id}
-                      transform={`translate(${obj.x}, ${obj.y})`}
-                      onPointerDown={(e) => {
-                        if (tool === 'eraser') {
-                          updateCurrentPage((p) => ({
-                            ...p,
-                            objects: p.objects.filter((o) => o.id !== obj.id),
-                          }));
-                          return;
-                        }
-                        if (tool === 'select') {
-                          e.stopPropagation();
-                          const [sx, sy] = getSvgCoords(e as unknown as ReactPointerEvent<SVGSVGElement>);
-                          dragStateRef.current = { id: obj.id, startX: sx, startY: sy, origX: obj.x, origY: obj.y };
-                          setSelectedId(obj.id);
-                        }
-                      }}
-                      onDoubleClick={() => {
-                        const next = window.prompt('編輯文字', String(obj.data.text ?? ''));
-                        if (next !== null) {
-                          updateCurrentPage((p) => ({
-                            ...p,
-                            objects: p.objects.map((o) =>
-                              o.id === obj.id ? { ...o, data: { ...o.data, text: next } } : o,
-                            ),
-                          }));
-                        }
-                      }}
-                      className={tool === 'select' ? 'cursor-move' : ''}
-                    >
-                      <foreignObject x={0} y={0} width={boxWidth} height={boxHeight}>
-                        <div
-                          className="select-none break-words"
-                          style={{
-                            fontSize: `${fontSize}px`,
-                            fontWeight: obj.data.bold ? 700 : 400,
-                            color: textColor,
-                            textAlign,
-                            lineHeight: 1.55,
-                          }}
-                          dangerouslySetInnerHTML={{ __html: html }}
-                        />
-                      </foreignObject>
-                      {selectedId === obj.id && (
-                        <rect
-                          x={-4}
-                          y={-4}
-                          width={boxWidth + 8}
-                          height={Math.min(boxHeight, fontSize * 2.5)}
-                          fill="none"
-                          stroke="#12766e"
-                          strokeDasharray="4 2"
-                        />
-                      )}
-                    </g>
-                  );
-                }
-
-                if (obj.kind === 'image') {
-                  return (
-                    <image
-                      key={obj.id}
-                      href={String(obj.data.src ?? '')}
-                      x={obj.x}
-                      y={obj.y}
-                      width={Number(obj.width ?? 820)}
-                      height={Number(obj.data.height ?? 320)}
-                      preserveAspectRatio="xMidYMid meet"
-                      onClick={() => {
-                        if (tool === 'eraser') {
-                          updateCurrentPage((p) => ({
-                            ...p,
-                            objects: p.objects.filter((o) => o.id !== obj.id),
-                          }));
-                        }
-                      }}
-                    />
-                  );
-                }
-
-                if (obj.kind === 'math') {
-                  const html = renderMathToHtml(String(obj.data.latex ?? ''), { displayMode: true });
-                  return (
-                    <foreignObject
-                      key={obj.id}
-                      x={obj.x}
-                      y={obj.y}
-                      width={420}
-                      height={90}
-                      onClick={() => {
-                        if (tool === 'eraser') {
-                          updateCurrentPage((p) => ({
-                            ...p,
-                            objects: p.objects.filter((o) => o.id !== obj.id),
-                          }));
-                        }
-                      }}
-                    >
-                      <div
-                        className="inline-block rounded-lg bg-white/90 px-3 py-1 text-slate-900 shadow-xs"
-                        dangerouslySetInnerHTML={{ __html: html }}
-                      />
-                    </foreignObject>
-                  );
-                }
-
-                if (obj.kind === 'revealMask') {
-                  const isRevealed = Boolean(revealedIds[obj.id]);
-                  if (isRevealed) return null;
-                  return (
-                    <g
-                      key={obj.id}
-                      transform={`translate(${obj.x}, ${obj.y})`}
-                      onClick={() => {
-                        if (tool === 'eraser') {
-                          updateCurrentPage((p) => ({
-                            ...p,
-                            objects: p.objects.filter((o) => o.id !== obj.id),
-                          }));
-                        } else {
-                          setRevealedIds((prev) => ({ ...prev, [obj.id]: true }));
-                        }
-                      }}
-                      className="cursor-pointer"
-                    >
-                      <rect
-                        width={obj.width ?? 240}
-                        height={obj.height ?? 60}
-                        rx={8}
-                        fill="#4f46e5"
-                        opacity={0.92}
-                      />
-                      <text
-                        x={(obj.width ?? 240) / 2}
-                        y={(obj.height ?? 60) / 2 + 5}
-                        textAnchor="middle"
-                        fill="#ffffff"
-                        fontSize={16}
-                        fontWeight="bold"
-                      >
-                        {String(obj.data.label ?? '點擊揭曉')} #{objIndex + 1}
-                      </text>
-                    </g>
-                  );
-                }
-
-                return null;
+                if (stepView.hidden.has(obj.id)) return null;
+                if (obj.kind === 'revealMask' && revealedIds[obj.id]) return null;
+                const content = renderObjectContent(obj, objIndex);
+                if (!content) return null;
+                const absolute = obj.kind === 'ink' || obj.kind === 'shape';
+                return (
+                  <g
+                    key={obj.id}
+                    data-board-object={obj.id}
+                    transform={absolute && (obj.x || obj.y) ? `translate(${obj.x}, ${obj.y})` : undefined}
+                    style={selectedId === obj.id && !presentMode ? { filter: 'drop-shadow(0 0 2px #12766e) drop-shadow(0 0 2px #12766e)' } : undefined}
+                    className={tool === 'select' ? 'cursor-move' : tool === 'eraser' ? 'cursor-crosshair' : obj.kind === 'revealMask' ? 'cursor-pointer' : ''}
+                    onPointerDown={(e) => {
+                      if (tool === 'eraser') {
+                        e.stopPropagation();
+                        updateCurrentPage((p) => removeObjectFromPage(p, obj.id));
+                        if (selectedId === obj.id) setSelectedId(null);
+                        return;
+                      }
+                      if (tool === 'select' && !presentMode) {
+                        e.stopPropagation();
+                        const [sx, sy] = getSvgCoords(e as unknown as ReactPointerEvent<SVGSVGElement>);
+                        dragStateRef.current = { id: obj.id, startX: sx, startY: sy, origX: obj.x, origY: obj.y };
+                        setSelectedId(obj.id);
+                        return;
+                      }
+                      if (obj.kind === 'revealMask' && tool !== 'laser') {
+                        // Clicking a mask reveals it instead of starting a stroke.
+                        e.stopPropagation();
+                        setRevealedIds((prev) => ({ ...prev, [obj.id]: true }));
+                      }
+                    }}
+                  >
+                    {content}
+                  </g>
+                );
               })}
 
               {/* Active Ink Stroke */}
@@ -1083,18 +1195,22 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
               <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-slate-900/85 px-4 py-1.5 text-xs text-white shadow-lg">
                 <button
                   type="button"
-                  onClick={() => setPageIdx((p) => Math.max(0, p - 1))}
-                  className="rounded p-1 hover:bg-slate-700 cursor-pointer"
+                  onClick={presentPrev}
+                  aria-label="上一步"
+                  className="p-1 hover:bg-slate-700 cursor-pointer"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
-                <span>
+                <span data-board-present-status="">
                   第 {pageIdx + 1} / {board.pages.length} 頁
+                  {(currentPage?.steps.length ?? 0) > 0 &&
+                    ` · 步驟 ${Number.isFinite(currentStep) ? currentStep : currentPage.steps.length} / ${currentPage.steps.length}`}
                 </span>
                 <button
                   type="button"
-                  onClick={() => setPageIdx((p) => Math.min(board.pages.length - 1, p + 1))}
-                  className="rounded p-1 hover:bg-slate-700 cursor-pointer"
+                  onClick={presentNext}
+                  aria-label="下一步"
+                  className="p-1 hover:bg-slate-700 cursor-pointer"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -1105,25 +1221,139 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
 
         {/* Right Step Timeline Panel */}
         {!presentMode && (
-          <aside className="hidden w-52 shrink-0 border-l border-slate-200 bg-slate-50/70 p-3 lg:block">
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+          <aside className="hidden w-60 shrink-0 flex-col gap-2 overflow-y-auto border-l border-slate-200 bg-slate-50/70 p-3 lg:flex" data-board-steps="">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
               <Layers className="h-3.5 w-3.5" /> 動畫步驟 ({currentPage?.steps.length ?? 0})
             </div>
-            <p className="mb-2 text-[11px] text-slate-500">
-              簡報模式按下 → 或 PageDown 依序執行步驟與揭曉遮罩。
-            </p>
+
+            {(currentPage?.steps.length ?? 0) > 0 && (
+              <div className="flex items-center justify-between border border-slate-200 bg-white px-2 py-1 text-[11px] text-slate-600">
+                <button
+                  type="button"
+                  onClick={() => setPreviewStep((v) => Math.max(0, (v ?? currentPage.steps.length) - 1))}
+                  className="p-0.5 hover:text-slate-900 cursor-pointer"
+                  aria-label="預覽上一步"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <span>{previewStep === null ? '顯示全部（編輯中）' : `預覽：第 ${previewStep} / ${currentPage.steps.length} 步`}</span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPreviewStep((v) => (v === null ? null : v + 1 >= currentPage.steps.length ? null : v + 1))
+                  }
+                  className="p-0.5 hover:text-slate-900 cursor-pointer"
+                  aria-label="預覽下一步"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+
             <div className="space-y-1.5">
               {currentPage?.steps.map((step, i) => (
-                <div key={step.id} className="rounded border border-slate-200 bg-white px-2 py-1.5 text-xs">
-                  步驟 {i + 1}：{step.actions.map((a) => a.kind).join(', ')}
+                <div
+                  key={step.id}
+                  className={`border bg-white px-2 py-1.5 text-xs ${previewStep !== null && previewStep === i + 1 ? 'border-teal-600' : 'border-slate-200'}`}
+                >
+                  <div className="mb-1 flex items-center justify-between font-semibold text-slate-700">
+                    <span>步驟 {i + 1}</span>
+                    <span className="flex items-center gap-0.5 text-slate-400">
+                      <button type="button" onClick={() => updateCurrentPage((p) => moveStep(p, i, -1))} className="p-0.5 hover:text-slate-800 cursor-pointer" aria-label="上移步驟">
+                        <ArrowUp className="h-3 w-3" />
+                      </button>
+                      <button type="button" onClick={() => updateCurrentPage((p) => moveStep(p, i, 1))} className="p-0.5 hover:text-slate-800 cursor-pointer" aria-label="下移步驟">
+                        <ArrowDown className="h-3 w-3" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => updateCurrentPage((p) => ({ ...p, steps: p.steps.filter((_, j) => j !== i) }))}
+                        className="p-0.5 hover:text-rose-600 cursor-pointer"
+                        aria-label="刪除步驟"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </button>
+                    </span>
+                  </div>
+                  {step.actions.map((action, j) => {
+                    const target = currentPage.objects.find((o) => o.id === action.objectId);
+                    return (
+                      <div
+                        key={`${action.objectId}-${j}`}
+                        className={`flex items-center justify-between gap-1 py-0.5 ${selectedId === action.objectId ? 'text-teal-800' : 'text-slate-600'}`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => target && setSelectedId(target.id)}
+                          className="min-w-0 truncate text-left cursor-pointer"
+                          title={describeObject(target)}
+                        >
+                          <span className="mr-1 font-medium">{STEP_KIND_LABELS[action.kind] ?? action.kind}</span>
+                          {describeObject(target)}
+                        </button>
+                        <button type="button" onClick={() => removeAction(i, j)} className="shrink-0 text-slate-400 hover:text-rose-600 cursor-pointer" aria-label="移除動作">
+                          <X className="h-3 w-3" />
+                        </button>
+                      </div>
+                    );
+                  })}
                 </div>
               ))}
             </div>
+
+            <div className="border border-dashed border-slate-300 bg-white p-2 text-xs text-slate-600">
+              {selectedObject ? (
+                <div className="space-y-1.5">
+                  <div className="truncate">
+                    選取：<span className="font-medium text-slate-800">{describeObject(selectedObject)}</span>
+                  </div>
+                  <div className="flex gap-1">
+                    <select
+                      aria-label="步驟動作"
+                      value={newStepKind}
+                      onChange={(e) => setNewStepKind(e.target.value as StepKind)}
+                      className="flex-1 border border-slate-300 bg-white px-1 py-0.5"
+                    >
+                      {selectedKinds.map((k) => (
+                        <option key={k} value={k}>
+                          {STEP_KIND_LABELS[k]}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      aria-label="加入哪一步"
+                      value={String(newStepTarget)}
+                      onChange={(e) => setNewStepTarget(e.target.value === 'new' ? 'new' : Number(e.target.value))}
+                      className="flex-1 border border-slate-300 bg-white px-1 py-0.5"
+                    >
+                      <option value="new">新的一步</option>
+                      {currentPage.steps.map((st, i) => (
+                        <option key={st.id} value={i}>
+                          與步驟 {i + 1} 同時
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={addSelectedToSteps}
+                    className="inline-flex w-full items-center justify-center gap-1 bg-teal-700 px-2 py-1 font-medium text-white hover:bg-teal-800 cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> 加入步驟
+                  </button>
+                </div>
+              ) : (
+                <p className="text-[11px] leading-relaxed text-slate-500">
+                  用「選取」工具點選投影片上的物件，即可設定它在第幾步出現、消失、揭開或重播筆跡。上課時按 →、空白鍵或翻頁筆逐步播放。
+                </p>
+              )}
+            </div>
+
             {Object.keys(revealedIds).length > 0 && (
               <button
                 type="button"
                 onClick={() => setRevealedIds({})}
-                className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded border border-indigo-200 bg-indigo-50 px-2 py-1 text-xs text-indigo-700 cursor-pointer"
+                className="inline-flex w-full items-center justify-center gap-1 border border-teal-200 bg-teal-50 px-2 py-1 text-xs text-teal-800 cursor-pointer"
               >
                 <Eye className="h-3.5 w-3.5" /> 重新蓋上所有遮罩
               </button>
