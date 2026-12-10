@@ -78,7 +78,7 @@ function isOn(value: string | undefined): boolean {
   return value !== undefined && value !== '0' && value !== 'off' && value !== 'false';
 }
 
-const CHAR_MAP: Record<string, string> = {
+export const CHAR_MAP: Record<string, string> = {
   // Greek
   α: '\\alpha', β: '\\beta', γ: '\\gamma', δ: '\\delta', ε: '\\varepsilon', ϵ: '\\epsilon', ζ: '\\zeta',
   η: '\\eta', θ: '\\theta', ϑ: '\\vartheta', ι: '\\iota', κ: '\\kappa', λ: '\\lambda', μ: '\\mu', ν: '\\nu',
@@ -108,10 +108,10 @@ const CHAR_MAP: Record<string, string> = {
   '%': '\\%', '#': '\\#', $: '\\$', _: '\\_', '{': '\\{', '}': '\\}', '\\': '\\backslash', '~': '\\sim', '^': '\\wedge',
 };
 
-const CJK = /[\u2e80-\u9fff\uf900-\ufaff\uff01-\uff60\u3000-\u303f]/;
+export const CJK = /[\u2e80-\u9fff\uf900-\ufaff\uff01-\uff60\u3000-\u303f]/;
 
 /** Convert OMML run text to LaTeX, wrapping CJK in \text{} and escaping specials. */
-function mapMathText(text: string, inArray: boolean): string {
+export function mapMathText(text: string, inArray: boolean): string {
   let out = '';
   let cjk = '';
   const flushCjk = () => {
@@ -136,7 +136,7 @@ function mapMathText(text: string, inArray: boolean): string {
   return out;
 }
 
-const KNOWN_FUNCTIONS = new Set([
+export const KNOWN_FUNCTIONS = new Set([
   'sin', 'cos', 'tan', 'cot', 'sec', 'csc', 'arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'tanh',
   'log', 'ln', 'lg', 'exp', 'lim', 'max', 'min', 'sup', 'inf', 'det', 'gcd', 'deg', 'dim', 'arg',
 ]);
@@ -147,7 +147,7 @@ const DELIMS: Record<string, string> = {
   '⌈': '\\lceil', '⌉': '\\rceil', '': '.',
 };
 
-const NARY: Record<string, string> = {
+export const NARY: Record<string, string> = {
   '∑': '\\sum', '∏': '\\prod', '∐': '\\coprod', '∫': '\\int', '∬': '\\iint', '∭': '\\iiint', '∮': '\\oint',
   '⋃': '\\bigcup', '⋂': '\\bigcap', '⋁': '\\bigvee', '⋀': '\\bigwedge',
 };

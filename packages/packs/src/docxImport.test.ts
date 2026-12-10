@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
 import { htmlToTipTapContent, importWordFileWithReport, MATHTYPE_FLAG_TEXT } from './docxImport.js';
@@ -14,7 +15,7 @@ const PNG = Uint8Array.from(
   (c) => c.charCodeAt(0),
 );
 
-async function buildDocx(body: string): Promise<ArrayBuffer> {
+async function buildDocx(body: string, embeddings: Record<string, Uint8Array> = {}): Promise<ArrayBuffer> {
   const zip = new JSZip();
   zip.file(
     '[Content_Types].xml',
@@ -31,9 +32,17 @@ async function buildDocx(body: string): Promise<ArrayBuffer> {
   zip.file(
     'word/_rels/document.xml.rels',
     '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-      '<Relationship Id="rIdImg" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.png"/></Relationships>',
+      '<Relationship Id="rIdImg" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.png"/>' +
+      Object.keys(embeddings)
+        .map(
+          (id) =>
+            `<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/oleObject" Target="embeddings/${id}.bin"/>`,
+        )
+        .join('') +
+      '</Relationships>',
   );
   zip.file('word/media/image1.png', PNG);
+  for (const [id, data] of Object.entries(embeddings)) zip.file(`word/embeddings/${id}.bin`, data);
   zip.file('word/document.xml', `<?xml version="1.0" encoding="UTF-8"?><w:document ${NS}><w:body>${body}</w:body></w:document>`);
   return zip.generateAsync({ type: 'arraybuffer' });
 }
@@ -48,7 +57,7 @@ describe('.docx import with equations', () => {
       `<w:p><m:oMathPara><m:oMath><m:f><m:num>${mr('a')}</m:num><m:den>${mr('b')}</m:den></m:f></m:oMath></m:oMathPara></w:p>`;
     const { doc, report } = await importWordFileWithReport(await buildDocx(body), '測試.docx');
 
-    expect(report).toEqual({ ommlEquations: 2, mathTypeObjects: 0 });
+    expect(report).toEqual({ ommlEquations: 2, mathTypeObjects: 0, mathTypeConverted: 0 });
     expect(doc.title).toBe('測試');
     const [p, block] = doc.content as Array<{ type: string; attrs?: { latex: string }; content?: Array<Record<string, unknown>> }>;
     expect(p.type).toBe('paragraph');
@@ -77,9 +86,30 @@ describe('.docx import with equations', () => {
     expect(text).toContain('data:image/png;base64');
   });
 
+  it('converts MathType OLE objects into math nodes when their MTEF data decodes', async () => {
+    const ole = new Uint8Array(readFileSync(new URL('../test-fixtures/mathtype/equation2.bin', import.meta.url)));
+    const obj =
+      '<w:object><v:shape id="_x0000_i1025" type="#_x0000_t75"><v:imagedata r:id="rIdImg" o:title=""/></v:shape>' +
+      '<o:OLEObject Type="Embed" ProgID="Equation.DSMT4" ShapeID="_x0000_i1025" DrawAspect="Content" ObjectID="_1" r:id="rIdOle1"/></w:object>';
+    const body = `<w:p>${run('公式 ')}<w:r>${obj}</w:r>${run(' 為解')}</w:p>`;
+    const { doc, report } = await importWordFileWithReport(await buildDocx(body, { rIdOle1: ole }), 'mt.docx');
+
+    expect(report).toEqual({ ommlEquations: 0, mathTypeObjects: 0, mathTypeConverted: 1 });
+    expect(doc.content).toEqual([
+      {
+        type: 'paragraph',
+        content: [
+          { type: 'text', text: '公式 ' },
+          { type: 'mathInline', attrs: { latex: '\\dfrac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}' } },
+          { type: 'text', text: ' 為解' },
+        ],
+      },
+    ]);
+  });
+
   it('imports documents without equations unchanged', async () => {
     const { doc, report } = await importWordFileWithReport(await buildDocx(`<w:p>${run('純文字段落')}</w:p>`), 'plain.docx');
-    expect(report).toEqual({ ommlEquations: 0, mathTypeObjects: 0 });
+    expect(report).toEqual({ ommlEquations: 0, mathTypeObjects: 0, mathTypeConverted: 0 });
     expect(doc.content).toEqual([{ type: 'paragraph', content: [{ type: 'text', text: '純文字段落' }] }]);
   });
 

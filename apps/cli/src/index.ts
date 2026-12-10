@@ -76,7 +76,7 @@ async function main() {
     const arrayBuffer = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
     const { doc, report } = await importWordFileWithReport(arrayBuffer, basename(inputPath));
     await writeFile(outPath, JSON.stringify(doc, null, 2), 'utf-8');
-    console.log(`Imported ${inputPath} -> ${outPath} (OMML equations: ${report.ommlEquations}, MathType: ${report.mathTypeObjects})`);
+    console.log(`Imported ${inputPath} -> ${outPath} (OMML equations: ${report.ommlEquations}, MathType converted: ${report.mathTypeConverted}, MathType flagged: ${report.mathTypeObjects})`);
     const notice = describeWordImportReport(report);
     if (notice) console.warn(notice);
     return;
