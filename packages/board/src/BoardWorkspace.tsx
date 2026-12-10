@@ -17,6 +17,8 @@ import {
   Highlighter,
   Layers,
   Maximize2,
+  Monitor,
+  Redo2,
   Minimize2,
   MousePointer,
   Pause,
@@ -28,9 +30,14 @@ import {
   Sparkles,
   Trash2,
   Type,
+  Undo2,
   X,
 } from 'lucide-react';
 import { recognizeShape } from './shapeRecognition.js';
+import { useFullscreen } from './fullscreen.js';
+import { createHistory, recordHistory, redoHistory, undoHistory } from './history.js';
+import { RecordingControl } from './RecordingControl.js';
+import { WhiteboardDock } from './WhiteboardDock.js';
 import {
   GeoEditorPanel,
   GeoView,
@@ -117,6 +124,9 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
   const [showRuler, setShowRuler] = useState(false);
   const [rulerPos, setRulerPos] = useState({ x: 180, y: 260, angle: 0 });
   const [presentMode, setPresentMode] = useState(false);
+  /** 電子白板模式：全螢幕、大按鈕工具列，所有物件直接顯示 */
+  const [whiteboardMode, setWhiteboardMode] = useState(false);
+  const immersive = presentMode || whiteboardMode;
   const [currentStep, setCurrentStep] = useState<number>(Infinity);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [laserPos, setLaserPos] = useState<{ x: number; y: number } | null>(null);
@@ -144,7 +154,22 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
   const [newStepTarget, setNewStepTarget] = useState<'new' | number>('new');
 
   const svgRef = useRef<SVGSVGElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const fullscreen = useFullscreen(rootRef);
+  const fsWasActiveRef = useRef(false);
+  const recordingPickerOpenRef = useRef(false);
+  /** 老師按「離開全螢幕（保留大畫面）」時不結束白板模式 */
+  const keepImmersiveRef = useRef(false);
+
+  // 復原／重做（以整份 pages 快照；換白板時重置）
+  const historyRef = useRef(createHistory<BoardPage[]>());
+  const [historyVersion, setHistoryVersion] = useState(0);
+  useEffect(() => {
+    historyRef.current = createHistory<BoardPage[]>();
+    setHistoryVersion((v) => v + 1);
+  }, [board.id]);
   const [stageBox, setStageBox] = useState<{ w: number; h: number } | null>(null);
   const dragStateRef = useRef<{
     id: string;
@@ -160,9 +185,11 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
     const el = stageRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
     const update = () => {
-      const availW = Math.max(240, el.clientWidth - 24);
-      const availH = Math.max(135, el.clientHeight - 24);
-      const fitW = Math.min(availW, availH * (16 / 9), 1024);
+      // 上課簡報／電子白板不設寬度上限，大型觸控螢幕可滿版
+      const pad = immersive ? 8 : 24;
+      const availW = Math.max(240, el.clientWidth - pad);
+      const availH = Math.max(135, el.clientHeight - pad);
+      const fitW = Math.min(availW, availH * (16 / 9), immersive ? Infinity : 1024);
       const fitH = fitW * (9 / 16);
       setStageBox({ w: Math.round(fitW), h: Math.round(fitH) });
     };
@@ -170,7 +197,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [presentMode]);
+  }, [immersive]);
 
   const currentPage: BoardPage = board.pages[pageIdx] ?? board.pages[0];
 
@@ -224,6 +251,28 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+      const mod = e.ctrlKey || e.metaKey;
+      if (!presentMode && mod && (e.key === 'z' || e.key === 'Z')) {
+        e.preventDefault();
+        applyHistory(e.shiftKey ? 'redo' : 'undo');
+        return;
+      }
+      if (!presentMode && mod && (e.key === 'y' || e.key === 'Y')) {
+        e.preventDefault();
+        applyHistory('redo');
+        return;
+      }
+      if (whiteboardMode) {
+        if (e.key === 'PageDown' && pageIdx < board.pages.length - 1) setPageIdx(pageIdx + 1);
+        else if (e.key === 'PageUp' && pageIdx > 0) setPageIdx(pageIdx - 1);
+        else if (e.key === 'Escape') exitImmersive();
+        else if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) {
+          e.preventDefault();
+          updateCurrentPage((p) => removeObjectFromPage(p, selectedId));
+          setSelectedId(null);
+        }
+        return;
+      }
       if (!presentMode) {
         if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) {
           e.preventDefault();
@@ -239,18 +288,112 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
         e.preventDefault();
         presentPrev();
       } else if (e.key === 'Escape') {
-        setPresentMode(false);
-        setCurrentStep(Infinity);
+        exitImmersive();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   });
 
-  const updateCurrentPage = (updater: (page: BoardPage) => BoardPage) => {
-    const nextPages = board.pages.map((p, idx) => (idx === pageIdx ? updater(p) : p));
+  /** 所有白板變更的出口；history=false 用於衍生資料（如幾何快照） */
+  const commitPages = (nextPages: BoardPage[], options: { history?: boolean } = {}) => {
+    if (options.history !== false) {
+      historyRef.current = recordHistory(historyRef.current, board.pages, performance.now());
+      setHistoryVersion((v) => v + 1);
+    }
     onChange({ ...board, pages: nextPages });
   };
+
+  const updateCurrentPage = (updater: (page: BoardPage) => BoardPage, options?: { history?: boolean }) => {
+    const nextPages = board.pages.map((p, idx) => (idx === pageIdx ? updater(p) : p));
+    commitPages(nextPages, options);
+  };
+
+  const applyHistory = (direction: 'undo' | 'redo') => {
+    const step =
+      direction === 'undo'
+        ? undoHistory(historyRef.current, board.pages)
+        : redoHistory(historyRef.current, board.pages);
+    if (!step) return;
+    historyRef.current = step.history;
+    setHistoryVersion((v) => v + 1);
+    setSelectedId(null);
+    setPageIdx((idx) => Math.min(idx, step.value.length - 1));
+    onChange({ ...board, pages: step.value });
+  };
+  const canUndo = historyVersion >= 0 && historyRef.current.past.length > 0;
+  const canRedo = historyVersion >= 0 && historyRef.current.future.length > 0;
+
+  /** 清除本頁手寫筆跡（保留投影片內容） */
+  const clearPageInk = () => {
+    const handwritten = (currentPage?.objects ?? []).filter(
+      (o) => o.kind === 'ink' || (o.kind === 'shape' && o.data.handDrawn === true),
+    );
+    if (!handwritten.length) return;
+    updateCurrentPage((p) => handwritten.reduce((page, o) => removeObjectFromPage(page, o.id), p));
+  };
+
+  const BACKGROUND_CYCLE: Array<[BoardPage['background']['type'], string]> = [
+    ['blank', '空白'],
+    ['grid', '方格'],
+    ['dots', '點陣'],
+    ['lines', '橫線'],
+  ];
+  const backgroundIndex = Math.max(
+    0,
+    BACKGROUND_CYCLE.findIndex(([t]) => t === currentPage?.background.type),
+  );
+  const cycleBackground = () => {
+    const [next] = BACKGROUND_CYCLE[(backgroundIndex + 1) % BACKGROUND_CYCLE.length];
+    updateCurrentPage((p) => ({ ...p, background: { type: next } }));
+  };
+
+  const resetPresentationState = () => {
+    setRevealedIds({});
+    setReplayT(null);
+    setReplayPlaying(false);
+    setStepEnteredAt(performance.now());
+  };
+
+  const enterPresent = () => {
+    setWhiteboardMode(false);
+    setPresentMode(true);
+    setCurrentStep(0);
+    resetPresentationState();
+    void fullscreen.enter();
+  };
+
+  const enterWhiteboard = () => {
+    setPresentMode(false);
+    setWhiteboardMode(true);
+    setCurrentStep(Infinity);
+    setPreviewStep(null);
+    resetPresentationState();
+    if (tool === 'select') setTool('pen');
+    void fullscreen.enter();
+  };
+
+  const exitImmersive = () => {
+    setPresentMode(false);
+    setWhiteboardMode(false);
+    setCurrentStep(Infinity);
+    resetPresentationState();
+    void fullscreen.exit();
+  };
+
+  // 老師按 Esc 或瀏覽器提示離開全螢幕時，一併結束簡報／白板模式（錄影對話框造成的除外）
+  useEffect(() => {
+    if (fullscreen.isFullscreen) {
+      fsWasActiveRef.current = true;
+      return;
+    }
+    if (fsWasActiveRef.current && immersive && !recordingPickerOpenRef.current && !keepImmersiveRef.current) {
+      exitImmersive();
+    }
+    fsWasActiveRef.current = false;
+    keepImmersiveRef.current = false;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fullscreen.isFullscreen]);
 
   const getSvgCoords = (e: ReactPointerEvent<SVGSVGElement>): [number, number] => {
     const svg = svgRef.current;
@@ -331,7 +474,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
         x: 0,
         y: 0,
         rotation: 0,
-        data: { ...recognized, color, width },
+        data: { ...recognized, color, width, handDrawn: true },
       };
       updateCurrentPage((p) => ({ ...p, objects: [...p.objects, shapeObj] }));
     } else {
@@ -381,7 +524,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
       objects,
       steps: [],
     };
-    onChange({ ...board, pages: [...board.pages, newPage] });
+    commitPages([...board.pages, newPage]);
     setPageIdx(board.pages.length);
   };
 
@@ -430,11 +573,14 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
     setSelectedId(obj.id);
   };
 
-  const updateObjectData = (id: string, patch: Record<string, unknown>) => {
-    updateCurrentPage((p) => ({
-      ...p,
-      objects: p.objects.map((o) => (o.id === id ? { ...o, data: { ...o.data, ...patch } } : o)),
-    }));
+  const updateObjectData = (id: string, patch: Record<string, unknown>, history = true) => {
+    updateCurrentPage(
+      (p) => ({
+        ...p,
+        objects: p.objects.map((o) => (o.id === id ? { ...o, data: { ...o.data, ...patch } } : o)),
+      }),
+      { history },
+    );
   };
 
   const addRevealMask = () => {
@@ -712,7 +858,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
               interactive={geoInteractive}
               fallbackSvg={typeof obj.data.svg === 'string' ? obj.data.svg : undefined}
               onChange={(next) => updateObjectData(obj.id, { construction: next })}
-              onSnapshot={(svg) => updateObjectData(obj.id, { svg })}
+              onSnapshot={(svg) => updateObjectData(obj.id, { svg }, false)}
             />
           </div>
         </foreignObject>
@@ -778,11 +924,14 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
 
   return (
     <div
+      ref={rootRef}
+      data-board-mode={whiteboardMode ? 'whiteboard' : presentMode ? 'present' : 'edit'}
       className={`flex flex-1 min-h-0 h-full flex-col overflow-hidden border border-slate-300 bg-white ${
-        presentMode ? 'fixed inset-0 z-50 border-0 bg-slate-950' : ''
+        immersive ? 'fixed inset-0 z-50 border-0 bg-slate-950' : ''
       }`}
     >
-      {/* Top Toolbar */}
+      {/* Top Toolbar（電子白板模式改用底部大按鈕工具列） */}
+      {!whiteboardMode && (
       <div
         className={`flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2.5 ${
           presentMode ? 'border-slate-800 bg-slate-900 text-slate-800' : 'border-slate-300 bg-slate-100'
@@ -828,6 +977,26 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
             title="雷射筆"
           >
             雷射
+          </button>
+          <button
+            type="button"
+            onClick={() => applyHistory('undo')}
+            disabled={!canUndo}
+            className="flex h-9 w-9 items-center justify-center border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+            title="復原（Ctrl+Z）"
+            aria-label="復原"
+          >
+            <Undo2 className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => applyHistory('redo')}
+            disabled={!canRedo}
+            className="flex h-9 w-9 items-center justify-center border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+            title="重做（Ctrl+Y）"
+            aria-label="重做"
+          >
+            <Redo2 className="h-4 w-4" />
           </button>
 
           <div className="mx-1 h-5 w-px bg-slate-300" />
@@ -939,16 +1108,29 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
               匯出筆記
             </button>
           )}
+          <RecordingControl
+            variant="toolbar"
+            getCropTarget={() => canvasRef.current}
+            onPickerOpen={() => {
+              recordingPickerOpenRef.current = true;
+            }}
+            onPickerClose={() => {
+              recordingPickerOpenRef.current = false;
+            }}
+          />
+          {!presentMode && (
+            <button
+              type="button"
+              onClick={enterWhiteboard}
+              className="inline-flex h-9 items-center gap-1.5 border border-[#12766e] bg-white px-3 text-sm font-semibold text-[#12766e] hover:bg-teal-50 cursor-pointer"
+              title="全螢幕電子白板：大按鈕工具列、適合觸控大螢幕"
+            >
+              <Monitor className="h-4 w-4" /> 電子白板
+            </button>
+          )}
           <button
             type="button"
-            onClick={() => {
-              setPresentMode((v) => !v);
-              setCurrentStep(presentMode ? Infinity : 0);
-              setStepEnteredAt(performance.now());
-              setRevealedIds({});
-              setReplayT(null);
-              setReplayPlaying(false);
-            }}
+            onClick={() => (presentMode ? exitImmersive() : enterPresent())}
             className="inline-flex h-9 items-center gap-1.5 rounded-md bg-indigo-600 px-3.5 text-sm font-semibold text-white hover:bg-indigo-700 cursor-pointer"
           >
             {presentMode ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
@@ -956,6 +1138,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
           </button>
         </div>
       </div>
+      )}
 
       {/* Timer quick bar */}
       {timerOpen && (
@@ -1056,8 +1239,8 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
 
       {/* Main Content Area */}
       <div className="flex flex-1 min-h-0 overflow-hidden">
-        {/* Slide Thumbnails Sidebar (hidden in present mode) */}
-        {!presentMode && (
+        {/* Slide Thumbnails Sidebar (hidden in present / whiteboard mode) */}
+        {!immersive && (
           <aside className="flex w-44 shrink-0 flex-col gap-2 border-r border-slate-200 bg-slate-50/70 p-2.5 min-h-0 overflow-hidden">
             <div className="flex shrink-0 items-center justify-between text-xs font-semibold text-slate-600">
               <span>投影片 ({board.pages.length})</span>
@@ -1112,7 +1295,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
                       onClick={(e) => {
                         e.stopPropagation();
                         const next = board.pages.filter((_, i) => i !== idx);
-                        onChange({ ...board, pages: next });
+                        commitPages(next);
                         setPageIdx(Math.max(0, idx - 1));
                       }}
                       className="text-slate-400 hover:text-rose-600 cursor-pointer"
@@ -1149,9 +1332,13 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
         {/* 16:9 Vector Canvas */}
         <div
           ref={stageRef}
-          className="flex flex-1 min-h-0 min-w-0 items-center justify-center bg-slate-200/70 p-3 overflow-hidden"
+          className={`relative flex flex-1 min-h-0 min-w-0 items-center justify-center overflow-hidden ${
+            immersive ? 'bg-slate-800 p-1' : 'bg-slate-200/70 p-3'
+          }`}
         >
           <div
+            ref={canvasRef}
+            data-board-canvas=""
             className="relative shrink-0 bg-white shadow-lg overflow-hidden border border-slate-300"
             style={
               stageBox
@@ -1317,10 +1504,70 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
               </div>
             )}
           </div>
+
+          {whiteboardMode && (
+            <WhiteboardDock
+              tool={tool}
+              onTool={(t) => {
+                setTool(t);
+                if (t !== 'select') setSelectedId(null);
+              }}
+              colors={PEN_COLORS}
+              color={color}
+              onColor={(c) => {
+                setColor(c);
+                if (tool !== 'pen' && tool !== 'highlighter') setTool('pen');
+              }}
+              widths={PEN_WIDTHS}
+              width={width}
+              onWidth={setWidth}
+              canUndo={canUndo}
+              canRedo={canRedo}
+              onUndo={() => applyHistory('undo')}
+              onRedo={() => applyHistory('redo')}
+              onClearInk={clearPageInk}
+              pageIdx={pageIdx}
+              pageCount={board.pages.length}
+              onPrevPage={() => setPageIdx((i) => Math.max(0, i - 1))}
+              onNextPage={() => setPageIdx((i) => Math.min(board.pages.length - 1, i + 1))}
+              onAddPage={() => addSlide('blank')}
+              backgroundLabel={BACKGROUND_CYCLE[backgroundIndex][1]}
+              onCycleBackground={cycleBackground}
+              showRuler={showRuler}
+              onToggleRuler={() => setShowRuler((v) => !v)}
+              timerLabel={`${Math.floor(timerSec / 60)}:${String(timerSec % 60).padStart(2, '0')}`}
+              onToggleTimer={() => setTimerOpen((v) => !v)}
+              pickLabel={pickedNum ? `${pickedNum} 號` : '抽籤'}
+              onPick={() => setPickedNum(Math.floor(Math.random() * pickerMax) + 1)}
+              isFullscreen={fullscreen.isFullscreen}
+              fullscreenSupported={fullscreen.supported}
+              onToggleFullscreen={() => {
+                if (fullscreen.isFullscreen) {
+                  keepImmersiveRef.current = true;
+                  void fullscreen.exit();
+                } else {
+                  void fullscreen.enter();
+                }
+              }}
+              onExit={exitImmersive}
+              recording={
+                <RecordingControl
+                  variant="dock"
+                  getCropTarget={() => canvasRef.current}
+                  onPickerOpen={() => {
+                    recordingPickerOpenRef.current = true;
+                  }}
+                  onPickerClose={() => {
+                    recordingPickerOpenRef.current = false;
+                  }}
+                />
+              }
+            />
+          )}
         </div>
 
         {/* Right Step Timeline Panel */}
-        {!presentMode && (
+        {!immersive && (
           <aside className="hidden w-60 shrink-0 flex-col gap-2 overflow-y-auto border-l border-slate-200 bg-slate-50/70 p-3 lg:flex" data-board-steps="">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
               <Layers className="h-3.5 w-3.5" /> 動畫步驟 ({currentPage?.steps.length ?? 0})
@@ -1475,7 +1722,7 @@ export function BoardWorkspace({ board, onChange, onExportNotesHtml }: BoardWork
       </div>
 
       {/* Speaker Notes Drawer */}
-      {!presentMode && (
+      {!immersive && (
         <div className="border-t border-slate-200 bg-slate-50 px-4 py-2 rounded-b-2xl">
           <div className="mb-1 flex items-center justify-between">
             <button
