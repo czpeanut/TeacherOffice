@@ -1,6 +1,6 @@
 # 課頁雲端帳號與考卷紀錄方案
 
-> 狀態：草案，待確認後動工。範圍：Google 登入、考卷與題目上雲、題型統計。
+> 狀態：已確認，進行 P0。範圍：Google 登入、考卷與題目上雲、題型統計。
 > 資料庫：與 OLE-QS 共用同一個 Supabase 專案（新加坡 ap-southeast-1、Pro 方案、Micro 運算規格）。
 
 ## 1. 目標與不做的事
@@ -43,7 +43,7 @@ Supabase 現況（2026-12-11 截圖）：資料庫 2.2 GB、WAL 1 GB、磁碟用
 7. **Supabase 專屬功能集中在一處**：只有 RLS 規則用到 `auth.uid()`，而且都寫在 `deploy/pageout/policies.sql`。搬到其他 PostgreSQL 時只要改寫這個檔案。
 8. **前端只透過一個介面存取雲端**：課頁新增 `CloudSync` 介面，Supabase 的呼叫全部放在 `packages/cloud` 裡，編輯器、白板、題庫不直接呼叫 Supabase。換後端只要換掉這個套件。
 
-**搬出流程**（寫成 `scripts/pageout-export.sh`，並實際演練一次）：
+**搬出流程**（`deploy/pageout/export.sh`；本機測試 `deploy/pageout/test/run-local.sh` 每次都會實際演練）：
 1. `pg_dump --schema=pageout --no-owner` 匯出結構與資料。
 2. 下載 `pageout-assets` bucket 的全部檔案。
 3. 匯出 `auth.users` 中課頁老師的 email 與 uuid 對照表，供新登入系統重新對應。
@@ -114,7 +114,7 @@ create table pageout.exam (
   chapter_id    text,
   title         text not null,
   subject       text,
-  grade         smallint,                  -- 7–12
+  grade         smallint,                  -- 7–12（含高中）
   exam_kind     text,                      -- 段考 | 小考 | 模擬考 | 複習卷 | 其他
   school_year   smallint,                  -- 民國學年度
   semester      smallint,
@@ -179,7 +179,7 @@ create table pageout.schema_migrations (
 );
 ```
 
-要不要定稿進 `exam` 由老師決定：列印或匯出考卷時詢問「記錄這份考卷」，預設勾選，可在設定中關閉。
+列印或匯出考卷時寫入 `exam`；「記錄這份考卷」預設開啟，老師可在設定中關閉。
 
 ## 5. 權限規則
 
@@ -272,8 +272,8 @@ create policy own_rows on pageout.chapter
 3. 提供 Supabase 專案網址與公開金鑰（anon key）。公開金鑰本來就會放進前端，可以直接給。管理者金鑰（service role）不要貼在對話裡；套用結構變更時改用 Supabase 後台的 SQL Editor，由你執行我準備好的 SQL。
 4. 確認使用條款與隱私權政策的內容（我可以先擬草稿）。
 
-## 13. 待決事項
+## 13. 已定案（2026-12-11）
 
-- 考卷紀錄要預設開啟（老師可關閉），還是預設關閉（老師要勾選才記錄）？本方案先採預設開啟。
-- 年級範圍是否包含高中（OLE-QS 已在處理高中卷）。
-- 是否需要「學校」層級的管理者（例如教學組長看全校考卷）。本方案未包含。
+- 考卷紀錄**預設開啟**：列印或匯出時預設勾選「記錄這份考卷」，老師可在設定中關閉。
+- 年級**包含高中**：`grade` 範圍 7–12，與 OLE-QS 國中、高中題庫對應。
+- **不設學校層級管理者**：本軟體為老師個人使用，權限只有「老師本人」與「系統管理者（後台統計）」兩種。
