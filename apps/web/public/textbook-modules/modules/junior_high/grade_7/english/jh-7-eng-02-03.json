@@ -95,7 +95,8 @@
           "title": "範例 1：Be 動詞過去式與時間副詞轉換",
           "problem_md": "填入正確的 Be 動詞形式：\n1. Where ____ (be) you and your sister at 8:00 last night? We ____ (be) at the night market.\n2. There ____ (be) a small bookstore near my school two years ago, but now it ____ (be) a coffee shop.",
           "hint_md": "第 1 題 `you and your sister` 為複數；第 2 題注意前半句有 `two years ago`（過去），後半句有 `now`（現在）。",
-          "solution_md": "1. `you and your sister` 是「你們」（複數），且時間為 `last night`，填 **were**；答句主詞為 `We`，填 **were**。\n2. 前半句 `two years ago` 配單數 `a small bookstore`，填 **was**；後半句 `now` 配 `it`，填 **is**。"
+          "solution_md": "1. `you and your sister` 是「你們」（複數），且時間為 `last night`，填 **were**；答句主詞為 `We`，填 **were**。\n2. 前半句 `two years ago` 配單數 `a small bookstore`，填 **was**；後半句 `now` 配 `it`，填 **is**。",
+          "answer_md": "1. were／were；2. was／is"
         }
       ]
     },
@@ -160,7 +161,8 @@
           "title": "範例 2：規則與不規則過去式動詞填空",
           "problem_md": "將括號內動詞改為過去式：\n1. Tina ____ (study) math for two hours last night, and then she ____ (sleep) well.\n2. My dad ____ (stop) his car and ____ (buy) some fruit on his way home yesterday.",
           "hint_md": "注意 `study`（子音+y）、`sleep`（不規則）、`stop`（短母音+單子音）、`buy`（不規則）。",
-          "solution_md": "1. `study` 變 **studied**；`sleep` 為不規則 **slept**。\n2. `stop` 重複 p 加 ed 變 **stopped**；`buy` 為不規則 **bought**。"
+          "solution_md": "1. `study` 變 **studied**；`sleep` 為不規則 **slept**。\n2. `stop` 重複 p 加 ed 變 **stopped**；`buy` 為不規則 **bought**。",
+          "answer_md": "1. studied／slept；2. stopped／bought"
         }
       ]
     },
@@ -232,7 +234,8 @@
           "title": "範例 3：過去式否定與疑問句改寫",
           "problem_md": "依提示改寫句子：\n1. `Bella rode a bicycle to school this morning.`（改為否定句）\n2. `Did you have a good time at the party?`（請先肯定簡答，再補寫「我們吃了披薩」）",
           "hint_md": "第 1 題 `rode` 遇到 `didn't` 要還原為原形 `ride`；第 2 題簡答用 `did`，詳答時沒有 `did`，`eat` 要改為過去式 `ate`。",
-          "solution_md": "1. **Bella didn't ride a bicycle to school this morning.**\n2. **Yes, I did. We ate pizza (at the party).**"
+          "solution_md": "1. **Bella didn't ride a bicycle to school this morning.**\n2. **Yes, I did. We ate pizza (at the party).**",
+          "answer_md": "1. Bella didn't ride a bicycle to school this morning.；2. Yes, I did. We ate pizza (at the party)."
         }
       ]
     }

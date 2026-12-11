@@ -111,14 +111,16 @@
           "title": "範例 1：Not only... but also... 與時態助動詞判斷",
           "problem_md": "單選題：*Not only ______ the deadline, but she also submitted a report full of creative ideas.*\n(A) did Mia meet  (B) Mia met  (C) met Mia  (D) had Mia meet",
           "hint_md": "1. 句首出現 `Not only` 連接兩個獨立子句，須採用「前倒後不倒」的部分倒裝。\n2. 觀察後方子句 `submitted` 為過去簡單式，且 `meet` 為一般動詞，須借用過去式助動詞。",
-          "solution_md": "答案：**`(A)`**\n- 解析：`Not only` 置於句首修飾整個句子，前方子句須進行「部分倒裝」（助動詞 + 主詞 + 原形動詞）。後方動詞 `submitted` 顯示時態為過去簡單式，故借用助動詞 `did`，後面動詞還原為原形 `meet`，選 `(A) did Mia meet`。(C) 直接將一般動詞 `met` 移至主詞前是「全部倒裝」的錯誤用法；(D) `had + S + 原形動詞` 文法錯誤。"
+          "solution_md": "答案：**`(A)`**\n- 解析：`Not only` 置於句首修飾整個句子，前方子句須進行「部分倒裝」（助動詞 + 主詞 + 原形動詞）。後方動詞 `submitted` 顯示時態為過去簡單式，故借用助動詞 `did`，後面動詞還原為原形 `meet`，選 `(A) did Mia meet`。(C) 直接將一般動詞 `met` 移至主詞前是「全部倒裝」的錯誤用法；(D) `had + S + 原形動詞` 文法錯誤。",
+          "answer_md": "(A)"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：Not until 的主從倒裝改寫",
           "problem_md": "句型改寫：請將下列句子改以 `Not until` 開頭，維持原意。\n*The rescue team did not find the missing hiker until the storm died down.*",
           "hint_md": "將 `not until the storm died down` 移至句首，注意從屬子句 `the storm died down` 維持正常語序，僅主要子句倒裝並移除 `not`。",
-          "solution_md": "答案：**`Not until the storm died down did the rescue team find the missing hiker.`**\n- 解析：\n  1. 將 `Not until + 從屬子句 (the storm died down)` 置於句首（**不倒裝**）。\n  2. 主要子句原為 `the rescue team did not find...`，移除 `not` 後將助動詞 `did` 移至主詞 `the rescue team` 之前，變成 `did the rescue team find...`。"
+          "solution_md": "答案：**`Not until the storm died down did the rescue team find the missing hiker.`**\n- 解析：\n  1. 將 `Not until + 從屬子句 (the storm died down)` 置於句首（**不倒裝**）。\n  2. 主要子句原為 `the rescue team did not find...`，移除 `not` 後將助動詞 `did` 移至主詞 `the rescue team` 之前，變成 `did the rescue team find...`。",
+          "answer_md": "Not until the storm died down did the rescue team find the missing hiker."
         }
       ]
     },
@@ -183,14 +185,16 @@
           "title": "範例 3：地方副詞倒裝的主詞單複數與代名詞陷阱",
           "problem_md": "單選題：*Out of the dark cave ______, which startled the explorers.*\n(A) rushed a dozen bats  (B) a dozen bats rushed  (C) did a dozen bats rush  (D) rushed they",
           "hint_md": "1. 句首 `Out of the dark cave` 為地方副詞片語，觸發「全部倒裝」。\n2. 全部倒裝不可借用 `did`，且若主詞為代名詞 `they` 則不可倒裝。",
-          "solution_md": "答案：**`(A)`**\n- 解析：地方副詞片語置於句首且主詞為名詞 `a dozen bats` 時，須使用「全部倒裝」：`地方副詞片語 + 不及物動詞 + 名詞主詞`，即 `(A) rushed a dozen bats`。(B) 未倒裝；(C) 誤用部分倒裝的助動詞 `did`；(D) 主詞為代名詞 `they` 時不可倒裝，若用代名詞應為 `they rushed`。"
+          "solution_md": "答案：**`(A)`**\n- 解析：地方副詞片語置於句首且主詞為名詞 `a dozen bats` 時，須使用「全部倒裝」：`地方副詞片語 + 不及物動詞 + 名詞主詞`，即 `(A) rushed a dozen bats`。(B) 未倒裝；(C) 誤用部分倒裝的助動詞 `did`；(D) 主詞為代名詞 `they` 時不可倒裝，若用代名詞應為 `they rushed`。",
+          "answer_md": "(A)"
         },
         {
           "example_id": "ex-04",
           "title": "範例 4：So... that... 強調倒裝句改寫",
           "problem_md": "句型改寫：*The lecture was so boring that half of the audience fell asleep.*\n請以 `So boring...` 開頭改寫此句。",
           "hint_md": "將 `So boring` 移至句首，後方接 `Be 動詞 + 主詞`。",
-          "solution_md": "答案：**`So boring was the lecture that half of the audience fell asleep.`**\n- 解析：`So + adj.` 移至句首時，後接 `was + the lecture` 形成倒裝，`that` 引導的結果子句維持正常語序不變。"
+          "solution_md": "答案：**`So boring was the lecture that half of the audience fell asleep.`**\n- 解析：`So + adj.` 移至句首時，後接 `was + the lecture` 形成倒裝，`that` 引導的結果子句維持正常語序不變。",
+          "answer_md": "So boring was the lecture that half of the audience fell asleep."
         }
       ]
     },
@@ -258,14 +262,16 @@
           "title": "範例 5：強調句連接詞與主詞動詞一致",
           "problem_md": "單選題：*It is you, rather than your younger brother, who ______ responsible for locking the laboratory door every evening.*\n(A) is  (B) are  (C) was  (D) were",
           "hint_md": "1. 這是一個強調句，`rather than your younger brother` 是插入的補充片語，真正被強調的主詞是 `you`。\n2. 注意後方時間副詞 `every evening` 顯示時態為現在簡單式。",
-          "solution_md": "答案：**`(B)`**\n- 解析：本句為強調主詞 `you` 的分裂句（`rather than...` 只是對比插入語，不影響主詞單複數）。`who` 後方的動詞須與被強調的主詞 `you` 一致，且句尾 `every evening` 表習慣性的現在事實，故選 `(B) are`。"
+          "solution_md": "答案：**`(B)`**\n- 解析：本句為強調主詞 `you` 的分裂句（`rather than...` 只是對比插入語，不影響主詞單複數）。`who` 後方的動詞須與被強調的主詞 `you` 一致，且句尾 `every evening` 表習慣性的現在事實，故選 `(B) are`。",
+          "answer_md": "(B)"
         },
         {
           "example_id": "ex-06",
           "title": "範例 6：去頭去尾還原法辨識強調句",
           "problem_md": "請判斷下列兩句何者為「強調句」，何者為「虛主詞 `It` 句型」？\n1. *It is clear that everyone needs enough sleep to stay focused.*\n2. *It is only through constant communication that a team can build trust.*",
           "hint_md": "試著將兩句中的 `It is` 和 `that` 遮住，檢查剩下的詞組是否能成為一個獨立完整的英文句子。",
-          "solution_md": "答案：**第 1 句為虛主詞 `It` 句型；第 2 句為強調句**。\n- 解析：\n  1. 刪去 `It is` 與 `that` 後剩下 `clear everyone needs enough sleep...`，文法不完整（`clear` 無法單獨修飾整個句子），因此第 1 句是**虛主詞句型**。\n  2. 刪去 `It is` 與 `that` 後可還原為 `Only through constant communication can a team build trust.`（或原句 `A team can build trust only through constant communication.`），語意與文法皆完整，故第 2 句為**強調句**。"
+          "solution_md": "答案：**第 1 句為虛主詞 `It` 句型；第 2 句為強調句**。\n- 解析：\n  1. 刪去 `It is` 與 `that` 後剩下 `clear everyone needs enough sleep...`，文法不完整（`clear` 無法單獨修飾整個句子），因此第 1 句是**虛主詞句型**。\n  2. 刪去 `It is` 與 `that` 後可還原為 `Only through constant communication can a team build trust.`（或原句 `A team can build trust only through constant communication.`），語意與文法皆完整，故第 2 句為**強調句**。",
+          "answer_md": "第 1 句為虛主詞 It 句型；第 2 句為強調句"
         }
       ]
     }

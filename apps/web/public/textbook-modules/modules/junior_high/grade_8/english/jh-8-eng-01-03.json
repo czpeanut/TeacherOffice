@@ -86,7 +86,8 @@
           "title": "範例 1：未來式與條件子句時態綜合判別",
           "problem_md": "1. There ______ (be) a big night market near our school next month.\n2. If Jenny ______ (have) enough time next weekend, she ______ (join) our trip.",
           "hint_md": "第 1 題為 `There be` 未來式；第 2 題為 `If` 條件子句搭配主要子句。",
-          "solution_md": "1. `There be` 未來式須用 `will be` 或 `is going to be`（主詞 `a big night market` 為單數），故填 **will be**（或 **is going to be**）。\n2. `If` 副詞子句用現在簡單式（主詞 `Jenny` 為三單），主要子句用未來式，故填：**has**；**will join**。"
+          "solution_md": "1. `There be` 未來式須用 `will be` 或 `is going to be`（主詞 `a big night market` 為單數），故填 **will be**（或 **is going to be**）。\n2. `If` 副詞子句用現在簡單式（主詞 `Jenny` 為三單），主要子句用未來式，故填：**has**；**will join**。",
+          "answer_md": "1. will be（或 is going to be）；2. has／will join"
         }
       ]
     },
@@ -149,7 +150,8 @@
           "title": "範例 2：授與動詞句型改寫",
           "problem_md": "請將下列句子改寫（調換「人」與「物」的位置）：\n1. Uncle John sent me a postcard from Japan.\n2. Tina made a birthday cake for her best friend.",
           "hint_md": "確認 `send` 搭配 `to`，`make` 搭配 `for`。",
-          "solution_md": "1. Uncle John sent **a postcard to me** from Japan.\n2. Tina made **her best friend a birthday cake**."
+          "solution_md": "1. Uncle John sent **a postcard to me** from Japan.\n2. Tina made **her best friend a birthday cake**.",
+          "answer_md": "1. Uncle John sent a postcard to me from Japan.；2. Tina made her best friend a birthday cake."
         }
       ]
     },
@@ -215,7 +217,8 @@
           "title": "範例 3：代名詞位置與花費動詞同義改寫",
           "problem_md": "1. A: Those apples look fresh. Who bought ______?\n   B: Grandma did.\n   (A) you them  (B) them to you  (C) them for you  (D) you for them\n2. Helen spent three hours cleaning her room yesterday.（請用 `It took ...` 改寫）",
           "hint_md": "第 1 題注意 `buy` 的介系詞與 `them` 的位置；第 2 題 `It took + 人 + 時間 + to V`。",
-          "solution_md": "1. 答案為 **(C) them for you**。`them` 為複數代名詞指 `those apples`，必須放在 `buy` 後方並搭配介系詞 `for + 人`。\n2. **It took Helen three hours to clean her room yesterday.**"
+          "solution_md": "1. 答案為 **(C) them for you**。`them` 為複數代名詞指 `those apples`，必須放在 `buy` 後方並搭配介系詞 `for + 人`。\n2. **It took Helen three hours to clean her room yesterday.**",
+          "answer_md": "1. (C) them for you；2. It took Helen three hours to clean her room yesterday."
         }
       ]
     }

@@ -101,7 +101,8 @@
           "title": "範例 1：不可數名詞與單位詞動詞搭配",
           "problem_md": "請選出或填入正確的形式：\n1. There ____ (be) some rice in the bowl, and there ____ (be) two bowls of rice on the table.\n2. Mom needs three ____ (box) of ____ (chocolate) for the party.",
           "hint_md": "第 1 題前句看 `rice`（不可數），後句看單位詞 `bowls`（複數）；第 2 題複數變化加在單位詞 `box` 上，不可數名詞 `chocolate` 保持原形。",
-          "solution_md": "1. 前句填 **is**；後句單位詞 `bowls` 為複數，填 **are**。\n2. `box` 字尾為 x，複數加 `es` 變 **boxes**；`chocolate` 為不可數名詞不加 s，填 **chocolate**。"
+          "solution_md": "1. 前句填 **is**；後句單位詞 `bowls` 為複數，填 **are**。\n2. `box` 字尾為 x，複數加 `es` 變 **boxes**；`chocolate` 為不可數名詞不加 s，填 **chocolate**。",
+          "answer_md": "1. is／are；2. boxes／chocolate"
         }
       ]
     },
@@ -180,7 +181,8 @@
           "title": "範例 2：There is / There are 與數量詞選擇",
           "problem_md": "填入適當的詞語：\n1. There ____ (is/are) some juice and three apples in the fridge.\n2. We don't have ____ (some/any) sugar at home, so let's buy ____ (some/any).",
           "hint_md": "第 1 題適用「就近原則」，看離空格最近的 `some juice`；第 2 題前半是否定句，後半是肯定祈使句。",
-          "solution_md": "1. 離空格最近的是不可數名詞 `some juice`，故填 **is**。\n2. 前半句為否定句（`don't`），填 **any**；後半句為肯定建議句，填 **some**。"
+          "solution_md": "1. 離空格最近的是不可數名詞 `some juice`，故填 **is**。\n2. 前半句為否定句（`don't`），填 **any**；後半句為肯定建議句，填 **some**。",
+          "answer_md": "1. is；2. any／some"
         }
       ]
     },
@@ -239,7 +241,8 @@
           "title": "範例 3：依畫線部分造 How many / How much 問句",
           "problem_md": "針對畫線部分造原問句：\n1. There are **twenty-eight** students in Class 701.\n2. Mom needs **two bags of** flour to make the cake.\n3. The pair of sneakers is **two thousand dollars**.",
           "hint_md": "第 1 題問學生人數（可數）；第 2 題畫線包含可數單位詞 `two bags of`，注意疑問詞選用！第 3 題問價錢，且主詞核心為 `The pair`（單數）。",
-          "solution_md": "1. **How many students are there in Class 701?**\n2. **How many bags of flour does Mom need to make the cake?**（注意畫線的是單位詞數量 `two`，故問「幾袋」用 `How many bags of flour`；若畫線是 `two bags of`，也可依語意問 `How much flour does Mom need...`）\n3. **How much is the pair of sneakers?**（`pair` 為單數，故用 `is`）"
+          "solution_md": "1. **How many students are there in Class 701?**\n2. **How many bags of flour does Mom need to make the cake?**（注意畫線的是單位詞數量 `two`，故問「幾袋」用 `How many bags of flour`；若畫線是 `two bags of`，也可依語意問 `How much flour does Mom need...`）\n3. **How much is the pair of sneakers?**（`pair` 為單數，故用 `is`）",
+          "answer_md": "1. How many students are there in Class 701?；2. How many bags of flour does Mom need to make the cake?；3. How much is the pair of sneakers?"
         }
       ]
     }

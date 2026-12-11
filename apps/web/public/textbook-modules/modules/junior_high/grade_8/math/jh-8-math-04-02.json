@@ -92,7 +92,8 @@
           "title": "範例 1：中垂線與三角形周長轉換",
           "problem_md": "在 $\\triangle ABC$ 中，$\\overline{AB} = 10$，$\\overline{AC} = 14$，作 $\\overline{BC}$ 的中垂線 $L$ 交 $\\overline{AC}$ 於 $P$ 點，求 $\\triangle ABP$ 的周長。",
           "hint_md": "中垂線 $L$ 交 $\\overline{AC}$ 於 $P$，故 $\\overline{PB} = \\overline{PC}$。",
-          "solution_md": "1. 因為 $P$ 在 $\\overline{BC}$ 的中垂線上，由中垂線性質得 $\\overline{PB} = \\overline{PC}$。\n2. $\\triangle ABP$ 周長 $= \\overline{AB} + \\overline{AP} + \\overline{PB} = \\overline{AB} + (\\overline{AP} + \\overline{PC}) = \\overline{AB} + \\overline{AC} = 10 + 14 = 24$。"
+          "solution_md": "1. 因為 $P$ 在 $\\overline{BC}$ 的中垂線上，由中垂線性質得 $\\overline{PB} = \\overline{PC}$。\n2. $\\triangle ABP$ 周長 $= \\overline{AB} + \\overline{AP} + \\overline{PB} = \\overline{AB} + (\\overline{AP} + \\overline{PC}) = \\overline{AB} + \\overline{AC} = 10 + 14 = 24$。",
+          "answer_md": "$24$"
         }
       ]
     },
@@ -143,7 +144,8 @@
           "title": "範例 2：角平分線與面積拆分法求距離",
           "problem_md": "在 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$，$\\overline{AC} = 6$，$\\overline{BC} = 8$。若 $\\overline{AD}$ 平分 $\\angle BAC$ 並交 $\\overline{BC}$ 於 $D$，求 $\\overline{CD}$ 的長度。",
           "hint_md": "先用畢氏定理求 $\\overline{AB} = 10$，再從 $D$ 向 $\\overline{AB}$ 作垂線 $\\overline{DE}$，並利用 $\\triangle ABC = \\triangle ACD + \\triangle ABD$ 面積相等求解。",
-          "solution_md": "1. 由畢氏定理得斜邊 $\\overline{AB} = \\sqrt{6^2 + 8^2} = 10$。\n2. 作 $\\overline{DE} \\perp \\overline{AB}$ 於 $E$，由角平分線性質得 $\\overline{DE} = \\overline{CD} = x$。\n3. 利用面積和相等：\n   $$\\triangle ABC\\ \\text{面積} = \\triangle ACD\\ \\text{面積} + \\triangle ABD\\ \\text{面積}$$\n   $$\\frac{1}{2} \\times 6 \\times 8 = \\frac{1}{2} \\times 6 \\times x + \\frac{1}{2} \\times 10 \\times x$$\n   $24 = 3x + 5x = 8x \\implies x = 3$，故 $\\overline{CD} = 3$。"
+          "solution_md": "1. 由畢氏定理得斜邊 $\\overline{AB} = \\sqrt{6^2 + 8^2} = 10$。\n2. 作 $\\overline{DE} \\perp \\overline{AB}$ 於 $E$，由角平分線性質得 $\\overline{DE} = \\overline{CD} = x$。\n3. 利用面積和相等：\n   $$\\triangle ABC\\ \\text{面積} = \\triangle ACD\\ \\text{面積} + \\triangle ABD\\ \\text{面積}$$\n   $$\\frac{1}{2} \\times 6 \\times 8 = \\frac{1}{2} \\times 6 \\times x + \\frac{1}{2} \\times 10 \\times x$$\n   $24 = 3x + 5x = 8x \\implies x = 3$，故 $\\overline{CD} = 3$。",
+          "answer_md": "$\\overline{CD}=3$"
         }
       ]
     }

@@ -105,14 +105,16 @@
           "title": "範例 1：杜馬法測定未知揮發性液體的莫耳質量",
           "problem_md": "某生利用杜馬法測定一未知易揮發有機液體之莫耳質量。先將過量液體注入容積為 $246\\text{ mL}$ 的乾燥錐形瓶（蓋上刺有針孔的鋁箔），置於 $100^\\circ\\text{C}$ 沸水浴中加熱至液體完全汽化且不再冒出蒸氣，當時大氣壓力為 $760\\text{ mmHg}$。冷卻秤重後測得瓶內凝結液體淨重為 $0.768\\text{ g}$。試求此未知液體的莫耳質量（$\\text{g/mol}$）。（$R = 0.082\\ \\text{atm}\\cdot\\text{L}/(\\text{mol}\\cdot\\text{K})$）",
           "hint_md": "先將壓力換算為 $\\text{atm}$、體積換算為 $\\text{L}$、溫度換算為 $\\text{K}$，再代入 $M = \\frac{mRT}{PV}$。",
-          "solution_md": "1. **統一單位**：\n   - 壓力 $P = \\frac{760}{760} = 1.00\\text{ atm}$\n   - 體積 $V = 246\\text{ mL} = 0.246\\text{ L}$\n   - 溫度 $T = 100 + 273 = 373\\text{ K}$\n   - 質量 $m = 0.768\\text{ g}$\n2. **代入理想氣體莫耳質量公式**：\n   $$M = \\frac{mRT}{PV} = \\frac{0.768 \\times 0.082 \\times 373}{1.00 \\times 0.246}$$\n   注意到 $\\frac{0.082}{0.246} = \\frac{1}{3}$，且 $\\frac{0.768}{3} = 0.256$：\n   $$M = 0.256 \\times 373 = 95.488 \\approx 95.5\\text{ g/mol}$$"
+          "solution_md": "1. **統一單位**：\n   - 壓力 $P = \\frac{760}{760} = 1.00\\text{ atm}$\n   - 體積 $V = 246\\text{ mL} = 0.246\\text{ L}$\n   - 溫度 $T = 100 + 273 = 373\\text{ K}$\n   - 質量 $m = 0.768\\text{ g}$\n2. **代入理想氣體莫耳質量公式**：\n   $$M = \\frac{mRT}{PV} = \\frac{0.768 \\times 0.082 \\times 373}{1.00 \\times 0.246}$$\n   注意到 $\\frac{0.082}{0.246} = \\frac{1}{3}$，且 $\\frac{0.768}{3} = 0.256$：\n   $$M = 0.256 \\times 373 = 95.488 \\approx 95.5\\text{ g/mol}$$",
+          "answer_md": "約 $95.5\\text{ g/mol}$"
         },
         {
           "example_id": "sh-11-che-01-01-ex-02",
           "title": "範例 2：定壓與定容下氣體密度對溫度、壓力的變化",
           "problem_md": "某密閉鋼瓶（體積固定）內裝有氮氣（$\\text{N}_2$），在 $27^\\circ\\text{C}$、$2.0\\text{ atm}$ 時測得密度為 $d_1$。若將鋼瓶加熱至 $127^\\circ\\text{C}$，則此時瓶內氮氣的壓力變為多少 $\\text{atm}$？密度變為 $d_1$ 的幾倍？",
           "hint_md": "鋼瓶體積 $V$ 與氣體質量 $m$ 均不變，分別檢視 $P$ 與 $T$ 的比例關係以及密度定義 $d = m/V$。",
-          "solution_md": "1. **求新壓力 $P_2$**：\n   因鋼瓶容積 $V$ 與瓶內 $\\text{N}_2$ 莫耳數 $n$ 皆固定，由 $\\frac{P_1}{T_1} = \\frac{P_2}{T_2}$：\n   $$\\frac{2.0\\text{ atm}}{27 + 273} = \\frac{P_2}{127 + 273} \\implies \\frac{2.0}{300} = \\frac{P_2}{400} \\implies P_2 = \\frac{8}{3} \\approx 2.67\\text{ atm}$$\n2. **求密度變化**：\n   密度定義為 $d = \\frac{m}{V}$。由於鋼瓶為剛性密閉容器（無氣體漏出且體積不變），$m$ 與 $V$ 皆不變，故密度維持不變（為 $1$ 倍），不可誤代定壓公式 $d \\propto \\frac{1}{T}$！"
+          "solution_md": "1. **求新壓力 $P_2$**：\n   因鋼瓶容積 $V$ 與瓶內 $\\text{N}_2$ 莫耳數 $n$ 皆固定，由 $\\frac{P_1}{T_1} = \\frac{P_2}{T_2}$：\n   $$\\frac{2.0\\text{ atm}}{27 + 273} = \\frac{P_2}{127 + 273} \\implies \\frac{2.0}{300} = \\frac{P_2}{400} \\implies P_2 = \\frac{8}{3} \\approx 2.67\\text{ atm}$$\n2. **求密度變化**：\n   密度定義為 $d = \\frac{m}{V}$。由於鋼瓶為剛性密閉容器（無氣體漏出且體積不變），$m$ 與 $V$ 皆不變，故密度維持不變（為 $1$ 倍），不可誤代定壓公式 $d \\propto \\frac{1}{T}$！",
+          "answer_md": "$P_2=\\dfrac{8}{3}\\approx2.67\\text{ atm}$；密度不變（$1$ 倍）"
         }
       ]
     },
@@ -187,14 +189,16 @@
           "title": "範例 3：連通球泡氣體反應與分壓計算",
           "problem_md": "如圖所示，兩個以細管（體積忽略不計）及活栓相連的剛性球形容器 $A$（$2.0\\text{ L}$）與 $B$（$3.0\\text{ L}$），在定溫 $27^\\circ\\text{C}$ 下，容器 $A$ 裝有 $3.0\\text{ atm}$ 的 $\\text{NH}_3(g)$，容器 $B$ 裝有 $1.0\\text{ atm}$ 的 $\\text{HCl}(g)$。今打開活栓使兩氣體充分反應生成白色固體 $\\text{NH}_4\\text{Cl}(s)$（固體體積可忽略）。求反應完全後，定溫下系統內的總壓力為多少 $\\text{atm}$？",
           "hint_md": "利用 $PV$ 值正比於莫耳數，列出反應式 $\\text{NH}_3(g) + \\text{HCl}(g) \\to \\text{NH}_4\\text{Cl}(s)$ 的初、變、末表，注意固體不產生氣體壓力。",
-          "solution_md": "1. **計算反應前各氣體的 $PV$ 當量（正比於 $n$）**：\n   - $\\text{NH}_3$：$P_A V_A = 3.0 \\times 2.0 = 6.0\\ (\\text{atm}\\cdot\\text{L})$\n   - $\\text{HCl}$：$P_B V_B = 1.0 \\times 3.0 = 3.0\\ (\\text{atm}\\cdot\\text{L})$\n2. **列出反應計量表**：\n   $$\\text{NH}_3(g) + \\text{HCl}(g) \\longrightarrow \\text{NH}_4\\text{Cl}(s)$$\n   - 初：$6.0\\ (\\text{NH}_3)$，$3.0\\ (\\text{HCl})$，$0$\n   - 變：$-3.0$，$-3.0$，$+3.0$（固體）\n   - 末：$3.0\\ (\\text{NH}_3)$ 剩餘，$0\\ (\\text{HCl})$ 耗盡\n3. **計算反應後系統總壓**：\n   總氣體體積 $V_{\\text{總}} = 2.0 + 3.0 = 5.0\\text{ L}$，故系統內僅餘 $\\text{NH}_3(g)$：\n   $$P_{\\text{總}} = \\frac{(PV)_{\\text{剩餘}}}{V_{\\text{總}}} = \\frac{3.0\\ \\text{atm}\\cdot\\text{L}}{5.0\\text{ L}} = 0.60\\text{ atm}$$"
+          "solution_md": "1. **計算反應前各氣體的 $PV$ 當量（正比於 $n$）**：\n   - $\\text{NH}_3$：$P_A V_A = 3.0 \\times 2.0 = 6.0\\ (\\text{atm}\\cdot\\text{L})$\n   - $\\text{HCl}$：$P_B V_B = 1.0 \\times 3.0 = 3.0\\ (\\text{atm}\\cdot\\text{L})$\n2. **列出反應計量表**：\n   $$\\text{NH}_3(g) + \\text{HCl}(g) \\longrightarrow \\text{NH}_4\\text{Cl}(s)$$\n   - 初：$6.0\\ (\\text{NH}_3)$，$3.0\\ (\\text{HCl})$，$0$\n   - 變：$-3.0$，$-3.0$，$+3.0$（固體）\n   - 末：$3.0\\ (\\text{NH}_3)$ 剩餘，$0\\ (\\text{HCl})$ 耗盡\n3. **計算反應後系統總壓**：\n   總氣體體積 $V_{\\text{總}} = 2.0 + 3.0 = 5.0\\text{ L}$，故系統內僅餘 $\\text{NH}_3(g)$：\n   $$P_{\\text{總}} = \\frac{(PV)_{\\text{剩餘}}}{V_{\\text{總}}} = \\frac{3.0\\ \\text{atm}\\cdot\\text{L}}{5.0\\text{ L}} = 0.60\\text{ atm}$$",
+          "answer_md": "$0.60\\text{ atm}$"
         },
         {
           "example_id": "sh-11-che-01-01-ex-04",
           "title": "範例 4：排水集氣法求乾燥氧氣質量",
           "problem_md": "在 $27^\\circ\\text{C}$、大氣壓力 $765\\text{ mmHg}$ 下，以排水集氣法收集氧氣 $410\\text{ mL}$。收集完畢後發現集氣瓶內水面比水槽外水面**高出 $27.2\\text{ cm}$**。已知 $27^\\circ\\text{C}$ 時水的飽和蒸氣壓為 $25\\text{ mmHg}$，試求所收集的氧氣莫耳數與質量（$\\text{O} = 16$）。",
           "hint_md": "先將 $27.2\\text{ cm}$ 水柱換算成 $\\text{mmHg}$，再利用管內外壓力平衡求出乾燥氧氣的分壓。",
-          "solution_md": "1. **換算水柱壓力**：\n   $27.2\\text{ cm}$ 水柱 $= 272\\text{ mm}$ 水柱，相當於水銀柱高：\n   $$P_{\\text{水柱}} = \\frac{272}{13.6} = 20\\text{ mmHg}$$\n2. **求乾燥氧氣分壓 $P_{\\text{O}_2}$**：\n   因管內水面較高，故：\n   $$P_{\\text{O}_2} + P_{\\text{H}_2\\text{O}}^\\circ + P_{\\text{水柱}} = P_{\\text{大氣}}$$\n   $$P_{\\text{O}_2} = 765 - 25 - 20 = 720\\text{ mmHg} = \\frac{720}{760}\\text{ atm}$$\n   （或簡算為 $\\frac{18}{19}\\text{ atm}$；若寫為 $760\\text{ mmHg}$ 系統則先留分數形式代入）\n3. **計算氧氣莫耳數與質量**：\n   $V = 0.410\\text{ L}$，$T = 27 + 273 = 300\\text{ K}$：\n   $$n_{\\text{O}_2} = \\frac{P V}{R T} = \\frac{(720/760) \\times 0.410}{0.082 \\times 300} = \\frac{720}{760} \\times \\frac{5}{300} = \\frac{12}{760} \\approx 0.0158\\text{ mol}$$\n   質量 $m = 0.0158 \\times 32 \\approx 0.505\\text{ g}$。"
+          "solution_md": "1. **換算水柱壓力**：\n   $27.2\\text{ cm}$ 水柱 $= 272\\text{ mm}$ 水柱，相當於水銀柱高：\n   $$P_{\\text{水柱}} = \\frac{272}{13.6} = 20\\text{ mmHg}$$\n2. **求乾燥氧氣分壓 $P_{\\text{O}_2}$**：\n   因管內水面較高，故：\n   $$P_{\\text{O}_2} + P_{\\text{H}_2\\text{O}}^\\circ + P_{\\text{水柱}} = P_{\\text{大氣}}$$\n   $$P_{\\text{O}_2} = 765 - 25 - 20 = 720\\text{ mmHg} = \\frac{720}{760}\\text{ atm}$$\n   （或簡算為 $\\frac{18}{19}\\text{ atm}$；若寫為 $760\\text{ mmHg}$ 系統則先留分數形式代入）\n3. **計算氧氣莫耳數與質量**：\n   $V = 0.410\\text{ L}$，$T = 27 + 273 = 300\\text{ K}$：\n   $$n_{\\text{O}_2} = \\frac{P V}{R T} = \\frac{(720/760) \\times 0.410}{0.082 \\times 300} = \\frac{720}{760} \\times \\frac{5}{300} = \\frac{12}{760} \\approx 0.0158\\text{ mol}$$\n   質量 $m = 0.0158 \\times 32 \\approx 0.505\\text{ g}$。",
+          "answer_md": "約 $0.0158\\text{ mol}$，約 $0.505\\text{ g}$"
         }
       ]
     },
@@ -268,14 +272,16 @@
           "title": "範例 5：含電解質溶液之凝固點與沸點比較（凡特荷夫因子應用）",
           "problem_md": "在 $1\\text{ atm}$ 下，將下列四種稀薄水溶液依其「**沸點由高到低**」及「**凝固點由高到低**」分別排序：\n(甲) $0.10\\ m$ 葡萄糖溶液\n(乙) $0.08\\ m$ $\\text{NaCl}$ 水溶液\n(丙) $0.06\\ m$ $\\text{CaCl}_2$ 水溶液\n(丁) $0.10\\ m$ $\\text{CH}_3\\text{COOH}$ 水溶液（$K_a$ 極小，解離度約 $1.3\\%$）\n（假設強電解質視為完全解離）",
           "hint_md": "計算各溶液的有效粒子重量莫耳濃度 $i \\cdot C_m$，數值愈大者，沸點愈高、凝固點愈低。",
-          "solution_md": "1. **計算有效粒子濃度 $i \\cdot C_m$**：\n   - (甲) 葡萄糖（非電解質，$i = 1$）：$1 \\times 0.10 = 0.10\\ m$\n   - (乙) $\\text{NaCl}$（完全解離，$i = 2$）：$2 \\times 0.08 = 0.16\\ m$\n   - (丙) $\\text{CaCl}_2$（完全解離，$i = 3$）：$3 \\times 0.06 = 0.18\\ m$\n   - (丁) $\\text{CH}_3\\text{COOH}$（弱酸，部分解離，$i = 1 + 0.013 = 1.013$）：$1.013 \\times 0.10 = 0.1013\\ m$\n2. **比較依數性質大小**：\n   有效粒子濃度順序：(丙) $>$ (乙) $>$ (丁) $>$ (甲)\n   - **沸點由高到低**（$T_b' = 100 + \\Delta T_b$）：**(丙) $>$ (乙) $>$ (丁) $>$ (甲)**\n   - **凝固點由高到低**（$T_f' = 0 - \\Delta T_f$，下降愈多反而愈低）：**(甲) $>$ (丁) $>$ (乙) $>$ (丙)**"
+          "solution_md": "1. **計算有效粒子濃度 $i \\cdot C_m$**：\n   - (甲) 葡萄糖（非電解質，$i = 1$）：$1 \\times 0.10 = 0.10\\ m$\n   - (乙) $\\text{NaCl}$（完全解離，$i = 2$）：$2 \\times 0.08 = 0.16\\ m$\n   - (丙) $\\text{CaCl}_2$（完全解離，$i = 3$）：$3 \\times 0.06 = 0.18\\ m$\n   - (丁) $\\text{CH}_3\\text{COOH}$（弱酸，部分解離，$i = 1 + 0.013 = 1.013$）：$1.013 \\times 0.10 = 0.1013\\ m$\n2. **比較依數性質大小**：\n   有效粒子濃度順序：(丙) $>$ (乙) $>$ (丁) $>$ (甲)\n   - **沸點由高到低**（$T_b' = 100 + \\Delta T_b$）：**(丙) $>$ (乙) $>$ (丁) $>$ (甲)**\n   - **凝固點由高到低**（$T_f' = 0 - \\Delta T_f$，下降愈多反而愈低）：**(甲) $>$ (丁) $>$ (乙) $>$ (丙)**",
+          "answer_md": "沸點：丙 $>$ 乙 $>$ 丁 $>$ 甲；凝固點：甲 $>$ 丁 $>$ 乙 $>$ 丙"
         },
         {
           "example_id": "sh-11-che-01-01-ex-06",
           "title": "範例 6：利用滲透壓測定高分子聚合物之莫耳質量",
           "problem_md": "將 $1.50\\text{ g}$ 的某非電解質高分子聚合物溶於水並定容成 $250\\text{ mL}$ 溶液，在 $27^\\circ\\text{C}$ 下測得此溶液的滲透壓為 $15.2\\text{ mmHg}$。試求此高分子聚合物的莫耳質量（$\\text{g/mol}$）。（$R = 0.082\\ \\text{atm}\\cdot\\text{L}/(\\text{mol}\\cdot\\text{K})$）",
           "hint_md": "由 $\\pi = C_M RT = \\frac{m}{M V} RT$，將壓力換算為 $\\text{atm}$、體積換算為 $\\text{L}$ 後求解 $M$。",
-          "solution_md": "1. **換算單位**：\n   - $\\pi = \\frac{15.2}{760} = 0.020\\text{ atm}$\n   - $V = 250\\text{ mL} = 0.250\\text{ L}$\n   - $T = 27 + 273 = 300\\text{ K}$\n   - 非電解質 $i = 1$\n2. **代入滲透壓公式求 $M$**：\n   $$\\pi = \\frac{m}{M V} RT \\implies M = \\frac{mRT}{\\pi V}$$\n   $$M = \\frac{1.50 \\times 0.082 \\times 300}{0.020 \\times 0.250} = \\frac{1.50 \\times 24.6}{0.0050} = 300 \\times 24.6 = 7380\\text{ g/mol}$$"
+          "solution_md": "1. **換算單位**：\n   - $\\pi = \\frac{15.2}{760} = 0.020\\text{ atm}$\n   - $V = 250\\text{ mL} = 0.250\\text{ L}$\n   - $T = 27 + 273 = 300\\text{ K}$\n   - 非電解質 $i = 1$\n2. **代入滲透壓公式求 $M$**：\n   $$\\pi = \\frac{m}{M V} RT \\implies M = \\frac{mRT}{\\pi V}$$\n   $$M = \\frac{1.50 \\times 0.082 \\times 300}{0.020 \\times 0.250} = \\frac{1.50 \\times 24.6}{0.0050} = 300 \\times 24.6 = 7380\\text{ g/mol}$$",
+          "answer_md": "$7380\\text{ g/mol}$"
         }
       ]
     }

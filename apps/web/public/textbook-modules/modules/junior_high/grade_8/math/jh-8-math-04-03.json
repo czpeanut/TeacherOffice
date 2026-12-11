@@ -90,7 +90,8 @@
           "title": "範例 1：平行線判定與折線角度計算",
           "problem_md": "已知 $L_1 // L_2$，折線 $A-P-B$ 位於兩平行線之間，其中 $A$ 在 $L_1$ 上、$B$ 在 $L_2$ 上，若 $\\angle A$ 與 $L_1$ 向右夾角為 $38^\\circ$（朝右下），$\\angle B$ 與 $L_2$ 向右夾角為 $47^\\circ$（朝右上），求開口朝左的 $\\angle APB$ 度數。",
           "hint_md": "過頂點 $P$ 作一條同時平行於 $L_1$ 與 $L_2$ 的直線 $L_3$。",
-          "solution_md": "1. 過 $P$ 作 $L_3 // L_1 // L_2$，將 $\\angle APB$ 分成上角 $\\angle 1$ 與下角 $\\angle 2$。\n2. 由內錯角相等：$\\angle 1 = 38^\\circ$，且 $\\angle 2 = 47^\\circ$。\n3. 故 $\\angle APB = 38^\\circ + 47^\\circ = 85^\\circ$。"
+          "solution_md": "1. 過 $P$ 作 $L_3 // L_1 // L_2$，將 $\\angle APB$ 分成上角 $\\angle 1$ 與下角 $\\angle 2$。\n2. 由內錯角相等：$\\angle 1 = 38^\\circ$，且 $\\angle 2 = 47^\\circ$。\n3. 故 $\\angle APB = 38^\\circ + 47^\\circ = 85^\\circ$。",
+          "answer_md": "$85^\\circ$"
         }
       ]
     },
@@ -151,7 +152,8 @@
           "title": "範例 2：平行四邊形角度與對角線面積",
           "problem_md": "在平行四邊形 $ABCD$ 中，已知 $\\angle A = (3x + 15)^\\circ$，$\\angle B = (2x - 10)^\\circ$，且兩對角線 $\\overline{AC}$、$\\overline{BD}$ 交於 $O$ 點。若 $\\triangle AOB$ 的面積為 $12$，求 $\\angle C$ 的度數與平行四邊形 $ABCD$ 的面積。",
           "hint_md": "平行四邊形鄰角互補（$\\angle A + \\angle B = 180^\\circ$）、對角相等（$\\angle C = \\angle A$），且兩對角線平分出四塊等面積三角形。",
-          "solution_md": "1. 由鄰角互補得：$(3x + 15) + (2x - 10) = 180 \\implies 5x + 5 = 180 \\implies x = 35$。\n2. $\\angle A = 3(35) + 15 = 120^\\circ$，由對角相等得 $\\angle C = \\angle A = 120^\\circ$。\n3. 平行四邊形對角線互相平分，故 $\\triangle AOB、\\triangle BOC、\\triangle COD、\\triangle DOA$ 面積皆相等，總面積 $= 4 \\times 12 = 48$。"
+          "solution_md": "1. 由鄰角互補得：$(3x + 15) + (2x - 10) = 180 \\implies 5x + 5 = 180 \\implies x = 35$。\n2. $\\angle A = 3(35) + 15 = 120^\\circ$，由對角相等得 $\\angle C = \\angle A = 120^\\circ$。\n3. 平行四邊形對角線互相平分，故 $\\triangle AOB、\\triangle BOC、\\triangle COD、\\triangle DOA$ 面積皆相等，總面積 $= 4 \\times 12 = 48$。",
+          "answer_md": "$\\angle C=120^\\circ$；面積 $48$"
         }
       ]
     },
@@ -240,7 +242,8 @@
           "title": "範例 3：菱形面積與等腰梯形高計算",
           "problem_md": "1. 已知菱形 $ABCD$ 的周長為 $52$，其中一條對角線 $\\overline{AC} = 10$，求菱形面積與另一條對角線 $\\overline{BD}$。\n2. 等腰梯形 $ABCD$ 中，$\\overline{AD} // \\overline{BC}$，$\\overline{AD} = 8$，$\\overline{BC} = 18$，腰長 $\\overline{AB} = \\overline{CD} = 13$，求此梯形的中線長與面積。",
           "hint_md": "第 1 題菱形四邊等長且對角線互相垂直平分；第 2 題從 $A, D$ 向下底作雙垂線（高），利用對稱性求底邊投影長。",
-          "solution_md": "1. 菱形邊長 $= 52 \\div 4 = 13$。設對角線交於 $O$，則 $\\overline{AO} = 10 \\div 2 = 5$ 且 $\\angle AOB = 90^\\circ$。\n   在直角 $\\triangle AOB$ 中，$\\overline{BO} = \\sqrt{13^2 - 5^2} = 12$，故 $\\overline{BD} = 24$。\n   菱形面積 $= \\frac{1}{2} \\times \\overline{AC} \\times \\overline{BD} = \\frac{1}{2} \\times 10 \\times 24 = 120$。\n2. 中線長 $= \\frac{8 + 18}{2} = 13$。\n   作雙高 $\\overline{AE} \\perp \\overline{BC}$、$\\overline{DF} \\perp \\overline{BC}$，則 $\\overline{BE} = \\overline{CF} = \\frac{18 - 8}{2} = 5$。\n   在直角 $\\triangle ABE$ 中，高 $\\overline{AE} = \\sqrt{13^2 - 5^2} = 12$。\n   梯形面積 $= \\text{中線長} \\times \\text{高} = 13 \\times 12 = 156$。"
+          "solution_md": "1. 菱形邊長 $= 52 \\div 4 = 13$。設對角線交於 $O$，則 $\\overline{AO} = 10 \\div 2 = 5$ 且 $\\angle AOB = 90^\\circ$。\n   在直角 $\\triangle AOB$ 中，$\\overline{BO} = \\sqrt{13^2 - 5^2} = 12$，故 $\\overline{BD} = 24$。\n   菱形面積 $= \\frac{1}{2} \\times \\overline{AC} \\times \\overline{BD} = \\frac{1}{2} \\times 10 \\times 24 = 120$。\n2. 中線長 $= \\frac{8 + 18}{2} = 13$。\n   作雙高 $\\overline{AE} \\perp \\overline{BC}$、$\\overline{DF} \\perp \\overline{BC}$，則 $\\overline{BE} = \\overline{CF} = \\frac{18 - 8}{2} = 5$。\n   在直角 $\\triangle ABE$ 中，高 $\\overline{AE} = \\sqrt{13^2 - 5^2} = 12$。\n   梯形面積 $= \\text{中線長} \\times \\text{高} = 13 \\times 12 = 156$。",
+          "answer_md": "(1) 面積 $120$，$\\overline{BD}=24$；(2) 中線長 $13$，面積 $156$"
         }
       ]
     }

@@ -57,7 +57,8 @@
           "title": "範例 1：史都華定理直接求一般分點連線長",
           "problem_md": "在 $\\triangle ABC$ 中，已知 $\\overline{AB} = 7, \\overline{AC} = 9, \\overline{BC} = 8$。點 $D$ 在 $\\overline{BC}$ 上且 $\\overline{BD} = 2, \\overline{DC} = 6$，求 $\\overline{AD}$ 的長度。",
           "hint_md": "依序確認 $a=8, b=9, c=7, m=2, n=6$，小心交叉配對 $b^2 m + c^2 n = a(d^2 + mn)$。",
-          "solution_md": "1. 確認各數值：$a = 8,\\ b = 9,\\ c = 7,\\ m = 2,\\ n = 6$，令 $d = \\overline{AD}$。\n2. 代入史都華定理 $b^2 m + c^2 n = a(d^2 + mn)$：\n   $$9^2 \\cdot 2 + 7^2 \\cdot 6 = 8(d^2 + 2 \\cdot 6)$$\n   $$162 + 294 = 8d^2 + 96$$\n   $$456 - 96 = 8d^2 \\implies 8d^2 = 360 \\implies d^2 = 45$$\n3. 因長度為正，得 $\\overline{AD} = \\sqrt{45} = 3\\sqrt{5}$。"
+          "solution_md": "1. 確認各數值：$a = 8,\\ b = 9,\\ c = 7,\\ m = 2,\\ n = 6$，令 $d = \\overline{AD}$。\n2. 代入史都華定理 $b^2 m + c^2 n = a(d^2 + mn)$：\n   $$9^2 \\cdot 2 + 7^2 \\cdot 6 = 8(d^2 + 2 \\cdot 6)$$\n   $$162 + 294 = 8d^2 + 96$$\n   $$456 - 96 = 8d^2 \\implies 8d^2 = 360 \\implies d^2 = 45$$\n3. 因長度為正，得 $\\overline{AD} = \\sqrt{45} = 3\\sqrt{5}$。",
+          "answer_md": "$\\overline{AD}=3\\sqrt{5}$"
         }
       ]
     },
@@ -127,7 +128,8 @@
           "title": "範例 2：中線長公式與內角平分線長公式應用",
           "problem_md": "設 $\\triangle ABC$ 的三邊長為 $a=\\overline{BC}=7,\\ b=\\overline{CA}=6,\\ c=\\overline{AB}=8$，求：\n(1) $\\overline{BC}$ 邊上的中線長 $m_a$（可用根號表示）。\n(2) $\\angle A$ 的內角平分線長 $l_a$。",
           "hint_md": "第 (1) 題代中線長公式；第 (2) 題先用內分比性質將 $a=7$ 依 $c:b = 8:6$ 拆成 $m, n$，再代 $l_a^2 = bc - mn$。",
-          "solution_md": "1. **求中線長 $m_a$**：\n   $$m_a = \\frac{1}{2}\\sqrt{2b^2 + 2c^2 - a^2} = \\frac{1}{2}\\sqrt{2(6^2) + 2(8^2) - 7^2} = \\frac{1}{2}\\sqrt{72 + 128 - 49} = \\frac{\\sqrt{151}}{2}$$\n2. **求內角平分線長 $l_a$**：\n   設內角平分線交 $\\overline{BC}$ 於 $D$，由內分比性質：\n   $$\\overline{BD} : \\overline{DC} = c : b = 8 : 6 = 4 : 3$$\n   因為 $\\overline{BD} + \\overline{DC} = 7$，故 $m = \\overline{BD} = 4,\\ n = \\overline{DC} = 3$。\n   代入內角平分線長公式：\n   $$l_a^2 = bc - mn = 6 \\times 8 - 4 \\times 3 = 48 - 12 = 36 \\implies l_a = 6$$"
+          "solution_md": "1. **求中線長 $m_a$**：\n   $$m_a = \\frac{1}{2}\\sqrt{2b^2 + 2c^2 - a^2} = \\frac{1}{2}\\sqrt{2(6^2) + 2(8^2) - 7^2} = \\frac{1}{2}\\sqrt{72 + 128 - 49} = \\frac{\\sqrt{151}}{2}$$\n2. **求內角平分線長 $l_a$**：\n   設內角平分線交 $\\overline{BC}$ 於 $D$，由內分比性質：\n   $$\\overline{BD} : \\overline{DC} = c : b = 8 : 6 = 4 : 3$$\n   因為 $\\overline{BD} + \\overline{DC} = 7$，故 $m = \\overline{BD} = 4,\\ n = \\overline{DC} = 3$。\n   代入內角平分線長公式：\n   $$l_a^2 = bc - mn = 6 \\times 8 - 4 \\times 3 = 48 - 12 = 36 \\implies l_a = 6$$",
+          "answer_md": "(1) $m_a=\\dfrac{\\sqrt{151}}{2}$；(2) $l_a=6$"
         }
       ]
     }

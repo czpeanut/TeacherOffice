@@ -58,13 +58,15 @@
           "example_id": "ex-01",
           "title": "範例 1：已知一邊與三角比求其餘兩邊",
           "problem_md": "在直角 $\\triangle ABC$ 中，$\\angle C = 90{}^\\circ$，已知 $\\sin A = \\dfrac{5}{13}$ 且 $\\overline{AB} = 26$，求 $\\overline{BC}$ 與 $\\cos A$、$\\tan A$。",
-          "solution_md": "1. 由 $\\sin A = \\dfrac{\\overline{BC}}{\\overline{AB}} = \\dfrac{5}{13}$，得 $\\overline{BC} = 26 \\times \\dfrac{5}{13} = 10$。\n2. 由畢氏定理：$\\overline{AC} = \\sqrt{26^2 - 10^2} = 24$。\n3. 故 $\\cos A = \\dfrac{24}{26} = \\dfrac{12}{13}$，$\\tan A = \\dfrac{10}{24} = \\dfrac{5}{12}$。"
+          "solution_md": "1. 由 $\\sin A = \\dfrac{\\overline{BC}}{\\overline{AB}} = \\dfrac{5}{13}$，得 $\\overline{BC} = 26 \\times \\dfrac{5}{13} = 10$。\n2. 由畢氏定理：$\\overline{AC} = \\sqrt{26^2 - 10^2} = 24$。\n3. 故 $\\cos A = \\dfrac{24}{26} = \\dfrac{12}{13}$，$\\tan A = \\dfrac{10}{24} = \\dfrac{5}{12}$。",
+          "answer_md": "$\\overline{BC}=10$，$\\cos A=\\dfrac{12}{13}$，$\\tan A=\\dfrac{5}{12}$"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：仰角測量應用問題",
           "problem_md": "小宇在平地上測得某大樓頂端的仰角為 $30{}^\\circ$，朝大樓前進 $40$ 公尺後，再測得頂端仰角為 $60{}^\\circ$。若忽略測量者身高，求此大樓的高度。",
-          "solution_md": "設大樓高為 $h$，前進後與大樓的水平距離為 $x$：\n1. 在 $60{}^\\circ$ 直角三角形中，$\\tan 60{}^\\circ = \\dfrac{h}{x} = \\sqrt{3} \\implies x = \\dfrac{h}{\\sqrt{3}}$。\n2. 在 $30{}^\\circ$ 直角三角形中，$\\tan 30{}^\\circ = \\dfrac{h}{40 + x} = \\dfrac{1}{\\sqrt{3}} \\implies \\sqrt{3}h = 40 + \\dfrac{h}{\\sqrt{3}}$。\n3. 整理得 $\\dfrac{2h}{\\sqrt{3}} = 40 \\implies h = 20\\sqrt{3}$ 公尺。"
+          "solution_md": "設大樓高為 $h$，前進後與大樓的水平距離為 $x$：\n1. 在 $60{}^\\circ$ 直角三角形中，$\\tan 60{}^\\circ = \\dfrac{h}{x} = \\sqrt{3} \\implies x = \\dfrac{h}{\\sqrt{3}}$。\n2. 在 $30{}^\\circ$ 直角三角形中，$\\tan 30{}^\\circ = \\dfrac{h}{40 + x} = \\dfrac{1}{\\sqrt{3}} \\implies \\sqrt{3}h = 40 + \\dfrac{h}{\\sqrt{3}}$。\n3. 整理得 $\\dfrac{2h}{\\sqrt{3}} = 40 \\implies h = 20\\sqrt{3}$ 公尺。",
+          "answer_md": "$20\\sqrt{3}$ 公尺"
         }
       ]
     },
@@ -107,7 +109,8 @@
           "example_id": "ex-03",
           "title": "範例 3：利用平方關係與完全平方求值",
           "problem_md": "設 $\\theta$ 為銳角，且 $\\sin\\theta + \\cos\\theta = \\dfrac{7}{5}$，求 $\\sin\\theta \\cos\\theta$ 與 $\\tan\\theta + \\dfrac{1}{\\tan\\theta}$ 之值。",
-          "solution_md": "1. 將等式兩邊平方：$\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\dfrac{49}{25}$。\n2. 代入 $\\sin^2\\theta + \\cos^2\\theta = 1$，得 $1 + 2\\sin\\theta\\cos\\theta = \\dfrac{49}{25} \\implies \\sin\\theta\\cos\\theta = \\dfrac{12}{25}$。\n3. 由商數關係：$\\tan\\theta + \\dfrac{1}{\\tan\\theta} = \\dfrac{\\sin\\theta}{\\cos\\theta} + \\dfrac{\\cos\\theta}{\\sin\\theta} = \\dfrac{\\sin^2\\theta + \\cos^2\\theta}{\\sin\\theta\\cos\\theta} = \\dfrac{1}{12/25} = \\dfrac{25}{12}$。"
+          "solution_md": "1. 將等式兩邊平方：$\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\dfrac{49}{25}$。\n2. 代入 $\\sin^2\\theta + \\cos^2\\theta = 1$，得 $1 + 2\\sin\\theta\\cos\\theta = \\dfrac{49}{25} \\implies \\sin\\theta\\cos\\theta = \\dfrac{12}{25}$。\n3. 由商數關係：$\\tan\\theta + \\dfrac{1}{\\tan\\theta} = \\dfrac{\\sin\\theta}{\\cos\\theta} + \\dfrac{\\cos\\theta}{\\sin\\theta} = \\dfrac{\\sin^2\\theta + \\cos^2\\theta}{\\sin\\theta\\cos\\theta} = \\dfrac{1}{12/25} = \\dfrac{25}{12}$。",
+          "answer_md": "$\\sin\\theta\\cos\\theta=\\dfrac{12}{25}$；$\\tan\\theta+\\dfrac{1}{\\tan\\theta}=\\dfrac{25}{12}$"
         }
       ]
     }

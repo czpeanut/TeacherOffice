@@ -88,7 +88,8 @@
           "example_id": "ex-01",
           "title": "範例 1：求通過兩點的直線方程式與軸圍面積",
           "problem_md": "已知一直線 $L$ 通過 $A(1, 5)$ 與 $B(-2, -1)$ 兩點。\n(1) 求直線 $L$ 的方程式。\n(2) 求直線 $L$ 與兩坐標軸所圍成的三角形面積。",
-          "solution_md": "(1) 設直線 $L$ 為 $y = ax + b$，分別代入 $A(1, 5)$ 與 $B(-2, -1)$：\n$$\\begin{cases} 5 = a + b \\\\ -1 = -2a + b \\end{cases}$$\n兩式相減得 $6 = 3a \\implies a = 2$，代回得 $b = 3$。故直線方程式為 **$y = 2x + 3$**。\n(2) 求與兩軸交點：\n- 令 $x = 0 \\implies y = 3$，交 $y$ 軸於 $(0, 3)$\n- 令 $y = 0 \\implies 2x + 3 = 0 \\implies x = -\\frac{3}{2}$，交 $x$ 軸於 $(-\\frac{3}{2}, 0)$\n面積 $= \\frac{1}{2} \\times \\left|-\\frac{3}{2}\\right| \\times |3| = \\frac{1}{2} \\times \\frac{3}{2} \\times 3 = \\frac{9}{4}$。"
+          "solution_md": "(1) 設直線 $L$ 為 $y = ax + b$，分別代入 $A(1, 5)$ 與 $B(-2, -1)$：\n$$\\begin{cases} 5 = a + b \\\\ -1 = -2a + b \\end{cases}$$\n兩式相減得 $6 = 3a \\implies a = 2$，代回得 $b = 3$。故直線方程式為 **$y = 2x + 3$**。\n(2) 求與兩軸交點：\n- 令 $x = 0 \\implies y = 3$，交 $y$ 軸於 $(0, 3)$\n- 令 $y = 0 \\implies 2x + 3 = 0 \\implies x = -\\frac{3}{2}$，交 $x$ 軸於 $(-\\frac{3}{2}, 0)$\n面積 $= \\frac{1}{2} \\times \\left|-\\frac{3}{2}\\right| \\times |3| = \\frac{1}{2} \\times \\frac{3}{2} \\times 3 = \\frac{9}{4}$。",
+          "answer_md": "(1) $y=2x+3$；(2) $\\dfrac{9}{4}$"
         }
       ]
     },
@@ -151,7 +152,8 @@
           "example_id": "ex-02",
           "title": "範例 2：求兩直線交點與三線共點問題",
           "problem_md": "已知三條直線 $L_1: x + 2y = 7$、$L_2: 3x - y = 7$ 與 $L_3: kx + y = 11$ 相交於同一點，求 $k$ 的值。",
-          "solution_md": "1. 先解 $L_1$ 與 $L_2$ 的交點：\n$$\\begin{cases} x + 2y = 7 \\\\ 3x - y = 7 \\end{cases}$$\n第二式 $\\times 2$ 得 $6x - 2y = 14$，與第一式相加得 $7x = 21 \\implies x = 3$，代回得 $y = 2$，交點為 $(3, 2)$。\n2. 因 $L_3$ 也通過 $(3, 2)$，代入 $L_3$：\n$$k(3) + 2 = 11 \\implies 3k = 9 \\implies k = 3$$"
+          "solution_md": "1. 先解 $L_1$ 與 $L_2$ 的交點：\n$$\\begin{cases} x + 2y = 7 \\\\ 3x - y = 7 \\end{cases}$$\n第二式 $\\times 2$ 得 $6x - 2y = 14$，與第一式相加得 $7x = 21 \\implies x = 3$，代回得 $y = 2$，交點為 $(3, 2)$。\n2. 因 $L_3$ 也通過 $(3, 2)$，代入 $L_3$：\n$$k(3) + 2 = 11 \\implies 3k = 9 \\implies k = 3$$",
+          "answer_md": "$k=3$"
         }
       ]
     }

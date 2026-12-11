@@ -76,7 +76,8 @@
           "title": "範例 1：等腰三角形「三線合一」幾何證明",
           "problem_md": "已知：在 $\\triangle ABC$ 中，$\\overline{AB} = \\overline{AC}$，$D$ 為 $\\overline{BC}$ 的中點。\n求證：$\\overline{AD} \\perp \\overline{BC}$ 且 $\\overline{AD}$ 平分 $\\angle BAC$。",
           "hint_md": "比較 $\\triangle ABD$ 與 $\\triangle ACD$ 的三邊關係。",
-          "solution_md": "**證明**：\n1. 在 $\\triangle ABD$ 與 $\\triangle ACD$ 中：\n   - $\\overline{AB} = \\overline{AC}$（已知）\n   - $\\overline{BD} = \\overline{CD}$（$D$ 為 $\\overline{BC}$ 中點）\n   - $\\overline{AD} = \\overline{AD}$（共用邊）\n2. 故 $\\triangle ABD \\cong \\triangle ACD$（**SSS 全等**）。\n3. 由全等三角形對應角相等，得：\n   - $\\angle BAD = \\angle CAD$，即 $\\overline{AD}$ 平分 $\\angle BAC$。\n   - $\\angle ADB = \\angle ADC$，又 $B$、$D$、$C$ 共線，故 $\\angle ADB + \\angle ADC = 180^\\circ \\implies \\angle ADB = \\angle ADC = 90^\\circ$，即 $\\overline{AD} \\perp \\overline{BC}$。"
+          "solution_md": "**證明**：\n1. 在 $\\triangle ABD$ 與 $\\triangle ACD$ 中：\n   - $\\overline{AB} = \\overline{AC}$（已知）\n   - $\\overline{BD} = \\overline{CD}$（$D$ 為 $\\overline{BC}$ 中點）\n   - $\\overline{AD} = \\overline{AD}$（共用邊）\n2. 故 $\\triangle ABD \\cong \\triangle ACD$（**SSS 全等**）。\n3. 由全等三角形對應角相等，得：\n   - $\\angle BAD = \\angle CAD$，即 $\\overline{AD}$ 平分 $\\angle BAC$。\n   - $\\angle ADB = \\angle ADC$，又 $B$、$D$、$C$ 共線，故 $\\angle ADB + \\angle ADC = 180^\\circ \\implies \\angle ADB = \\angle ADC = 90^\\circ$，即 $\\overline{AD} \\perp \\overline{BC}$。",
+          "answer_md": "$\\triangle ABD\\cong\\triangle ACD$（SSS），對應角相等得 $\\overline{AD}$ 平分 $\\angle BAC$ 且 $\\angle ADB=90^\\circ$"
         }
       ]
     },
@@ -136,7 +137,8 @@
           "title": "範例 2：直角三角形外心、內心半徑與角度計算",
           "problem_md": "1. 已知直角三角形的兩股長分別為 $6$ 與 $8$，求其外接圓半徑 $R$ 與內切圓半徑 $r$。\n2. 在銳角 $\\triangle ABC$ 中，若 $\\angle A = 70^\\circ$，$O$ 為外心、$I$ 為內心，求 $\\angle BOC$ 與 $\\angle BIC$。",
           "hint_md": "第 1 題先算斜邊長；第 2 題套用外心與內心的角度公式。",
-          "solution_md": "1. 斜邊長 $= \\sqrt{6^2 + 8^2} = 10$。\n   - 外心在斜邊中點，故 $R = \\frac{10}{2} = 5$。\n   - 內切圓半徑 $r = \\frac{6 + 8 - 10}{2} = 2$。\n2. 在銳角 $\\triangle ABC$ 中：\n   - 外心角度：$\\angle BOC = 2\\angle A = 2 \\times 70^\\circ = 140^\\circ$。\n   - 內心角度：$\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle A = 90^\\circ + 35^\\circ = 125^\\circ$。"
+          "solution_md": "1. 斜邊長 $= \\sqrt{6^2 + 8^2} = 10$。\n   - 外心在斜邊中點，故 $R = \\frac{10}{2} = 5$。\n   - 內切圓半徑 $r = \\frac{6 + 8 - 10}{2} = 2$。\n2. 在銳角 $\\triangle ABC$ 中：\n   - 外心角度：$\\angle BOC = 2\\angle A = 2 \\times 70^\\circ = 140^\\circ$。\n   - 內心角度：$\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle A = 90^\\circ + 35^\\circ = 125^\\circ$。",
+          "answer_md": "(1) $R=5$，$r=2$；(2) $\\angle BOC=140^\\circ$，$\\angle BIC=125^\\circ$"
         }
       ]
     },
@@ -206,7 +208,8 @@
           "title": "範例 3：直角三角形外心與重心的黃金組合",
           "problem_md": "在直角 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$，兩股長 $\\overline{AC} = 6$、$\\overline{BC} = 8$。若 $G$ 為 $\\triangle ABC$ 的重心，求 $\\overline{CG}$ 的長度。",
           "hint_md": "延長 $\\overline{CG}$ 交斜邊 $\\overline{AB}$ 於中點 $D$，$D$ 恰好是直角三角形的外心！",
-          "solution_md": "1. 由畢氏定理得斜邊 $\\overline{AB} = \\sqrt{6^2 + 8^2} = 10$。\n2. 設斜邊中點為 $D$，因為直角三角形的斜邊中點為**外心**，故斜邊中線：\n   $$\\overline{CD} = \\frac{1}{2}\\overline{AB} = 5$$\n3. 因為 $G$ 為重心，所以 $\\overline{CG} = \\frac{2}{3}\\overline{CD} = \\frac{2}{3} \\times 5 = \\frac{10}{3}$。"
+          "solution_md": "1. 由畢氏定理得斜邊 $\\overline{AB} = \\sqrt{6^2 + 8^2} = 10$。\n2. 設斜邊中點為 $D$，因為直角三角形的斜邊中點為**外心**，故斜邊中線：\n   $$\\overline{CD} = \\frac{1}{2}\\overline{AB} = 5$$\n3. 因為 $G$ 為重心，所以 $\\overline{CG} = \\frac{2}{3}\\overline{CD} = \\frac{2}{3} \\times 5 = \\frac{10}{3}$。",
+          "answer_md": "$\\overline{CG}=\\dfrac{10}{3}$"
         }
       ]
     }

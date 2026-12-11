@@ -90,7 +90,8 @@
           "title": "範例 1：兩中線/分點交點求線性組合",
           "problem_md": "在 $\\triangle ABC$ 中，$D$ 在 $\\overline{BC}$ 上且 $\\overline{BD}:\\overline{DC} = 1:2$，$E$ 為 $\\overline{AC}$ 中點。若 $\\overline{AD}$ 與 $\\overline{BE}$ 交於 $P$，試以 $\\overrightarrow{AB}$ 與 $\\overrightarrow{AC}$ 表示 $\\overrightarrow{AP}$。",
           "hint_md": "利用三點共線係數和為 $1$：先寫出 $\\overrightarrow{AP} = t\\overrightarrow{AD}$，再同時寫成 $\\overrightarrow{AB}$ 與 $\\overrightarrow{AE}$ 的係數和為 $1$。",
-          "solution_md": "1. 由分點公式，$\\overrightarrow{AD} = \\frac{2}{3}\\overrightarrow{AB} + \\frac{1}{3}\\overrightarrow{AC}$。\n2. 因 $A, P, D$ 共線，設 $\\overrightarrow{AP} = t\\overrightarrow{AD} = \\frac{2t}{3}\\overrightarrow{AB} + \\frac{t}{3}\\overrightarrow{AC}$。\n3. 因 $E$ 為 $\\overline{AC}$ 中點，$\\overrightarrow{AC} = 2\\overrightarrow{AE}$，代入得：\n   $$\\overrightarrow{AP} = \\frac{2t}{3}\\overrightarrow{AB} + \\frac{2t}{3}\\overrightarrow{AE}$$\n4. 因 $B, P, E$ 三點共線，係數和必須為 $1$：\n   $$\\frac{2t}{3} + \\frac{2t}{3} = 1 \\implies \\frac{4t}{3} = 1 \\implies t = \\frac{3}{4}$$\n5. 代回得 $\\overrightarrow{AP} = \\frac{1}{2}\\overrightarrow{AB} + \\frac{1}{4}\\overrightarrow{AC}$。"
+          "solution_md": "1. 由分點公式，$\\overrightarrow{AD} = \\frac{2}{3}\\overrightarrow{AB} + \\frac{1}{3}\\overrightarrow{AC}$。\n2. 因 $A, P, D$ 共線，設 $\\overrightarrow{AP} = t\\overrightarrow{AD} = \\frac{2t}{3}\\overrightarrow{AB} + \\frac{t}{3}\\overrightarrow{AC}$。\n3. 因 $E$ 為 $\\overline{AC}$ 中點，$\\overrightarrow{AC} = 2\\overrightarrow{AE}$，代入得：\n   $$\\overrightarrow{AP} = \\frac{2t}{3}\\overrightarrow{AB} + \\frac{2t}{3}\\overrightarrow{AE}$$\n4. 因 $B, P, E$ 三點共線，係數和必須為 $1$：\n   $$\\frac{2t}{3} + \\frac{2t}{3} = 1 \\implies \\frac{4t}{3} = 1 \\implies t = \\frac{3}{4}$$\n5. 代回得 $\\overrightarrow{AP} = \\frac{1}{2}\\overrightarrow{AB} + \\frac{1}{4}\\overrightarrow{AC}$。",
+          "answer_md": "$\\overrightarrow{AP}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{4}\\overrightarrow{AC}$"
         }
       ]
     },
@@ -154,7 +155,8 @@
           "example_id": "ex-02",
           "title": "範例 2：平方展開求向量夾角與長度",
           "problem_md": "已知 $|\\vec{a}| = 3$、$|\\vec{b}| = 5$，且 $|\\vec{a} + \\vec{b}| = 7$，試求 $\\vec{a}$ 與 $\\vec{b}$ 的夾角 $\\theta$ 以及 $|\\vec{a} - 2\\vec{b}|$。",
-          "solution_md": "1. **將 $|\\vec{a} + \\vec{b}| = 7$ 兩邊平方**：\n   $$|\\vec{a}|^2 + 2\\vec{a}\\cdot\\vec{b} + |\\vec{b}|^2 = 49 \\implies 9 + 2\\vec{a}\\cdot\\vec{b} + 25 = 49 \\implies \\vec{a}\\cdot\\vec{b} = \\frac{15}{2}$$\n2. **求夾角 $\\theta$**：\n   $$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = \\frac{15/2}{3 \\times 5} = \\frac{1}{2} \\implies \\theta = 60^\\circ\\ (\\text{或 }\\frac{\\pi}{3})$$\n3. **求 $|\\vec{a} - 2\\vec{b}|$**：\n   $$|\\vec{a} - 2\\vec{b}|^2 = |\\vec{a}|^2 - 4\\vec{a}\\cdot\\vec{b} + 4|\\vec{b}|^2 = 9 - 4\\left(\\frac{15}{2}\\right) + 4(25) = 9 - 30 + 100 = 79$$\n   故 $|\\vec{a} - 2\\vec{b}| = \\sqrt{79}$。"
+          "solution_md": "1. **將 $|\\vec{a} + \\vec{b}| = 7$ 兩邊平方**：\n   $$|\\vec{a}|^2 + 2\\vec{a}\\cdot\\vec{b} + |\\vec{b}|^2 = 49 \\implies 9 + 2\\vec{a}\\cdot\\vec{b} + 25 = 49 \\implies \\vec{a}\\cdot\\vec{b} = \\frac{15}{2}$$\n2. **求夾角 $\\theta$**：\n   $$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = \\frac{15/2}{3 \\times 5} = \\frac{1}{2} \\implies \\theta = 60^\\circ\\ (\\text{或 }\\frac{\\pi}{3})$$\n3. **求 $|\\vec{a} - 2\\vec{b}|$**：\n   $$|\\vec{a} - 2\\vec{b}|^2 = |\\vec{a}|^2 - 4\\vec{a}\\cdot\\vec{b} + 4|\\vec{b}|^2 = 9 - 4\\left(\\frac{15}{2}\\right) + 4(25) = 9 - 30 + 100 = 79$$\n   故 $|\\vec{a} - 2\\vec{b}| = \\sqrt{79}$。",
+          "answer_md": "$\\theta=60^\\circ$；$|\\vec{a}-2\\vec{b}|=\\sqrt{79}$"
         }
       ]
     },
@@ -213,7 +215,8 @@
           "example_id": "ex-03",
           "title": "範例 3：正射影與垂直拆解",
           "problem_md": "設 $\\vec{a} = (3, 4)$、$\\vec{b} = (2, -1)$，試求 $\\vec{a}$ 在 $\\vec{b}$ 上的正射影向量 $\\vec{p}$，並將 $\\vec{a}$ 拆解為平行 $\\vec{b}$ 與垂直 $\\vec{b}$ 的兩向量之和。",
-          "solution_md": "1. 計算內積與長度平方：\n   $$\\vec{a} \\cdot \\vec{b} = 3(2) + 4(-1) = 2, \\quad |\\vec{b}|^2 = 2^2 + (-1)^2 = 5$$\n2. 求正射影向量（平行分量）：\n   $$\\vec{p} = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}\\vec{b} = \\frac{2}{5}(2, -1) = \\left(\\frac{4}{5}, -\\frac{2}{5}\\right)$$\n3. 求垂直分量 $\\vec{q} = \\vec{a} - \\vec{p}$：\n   $$\\vec{q} = (3, 4) - \\left(\\frac{4}{5}, -\\frac{2}{5}\\right) = \\left(\\frac{11}{5}, \\frac{22}{5}\\right)$$\n   （驗算：$\\vec{q} \\cdot \\vec{b} = \\frac{22}{5} - \\frac{22}{5} = 0$，確實垂直！）\n   故 $\\vec{a} = \\left(\\frac{4}{5}, -\\frac{2}{5}\\right) + \\left(\\frac{11}{5}, \\frac{22}{5}\\right)$。"
+          "solution_md": "1. 計算內積與長度平方：\n   $$\\vec{a} \\cdot \\vec{b} = 3(2) + 4(-1) = 2, \\quad |\\vec{b}|^2 = 2^2 + (-1)^2 = 5$$\n2. 求正射影向量（平行分量）：\n   $$\\vec{p} = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}\\vec{b} = \\frac{2}{5}(2, -1) = \\left(\\frac{4}{5}, -\\frac{2}{5}\\right)$$\n3. 求垂直分量 $\\vec{q} = \\vec{a} - \\vec{p}$：\n   $$\\vec{q} = (3, 4) - \\left(\\frac{4}{5}, -\\frac{2}{5}\\right) = \\left(\\frac{11}{5}, \\frac{22}{5}\\right)$$\n   （驗算：$\\vec{q} \\cdot \\vec{b} = \\frac{22}{5} - \\frac{22}{5} = 0$，確實垂直！）\n   故 $\\vec{a} = \\left(\\frac{4}{5}, -\\frac{2}{5}\\right) + \\left(\\frac{11}{5}, \\frac{22}{5}\\right)$。",
+          "answer_md": "$\\vec{p}=\\left(\\dfrac{4}{5},-\\dfrac{2}{5}\\right)$；$\\vec{a}=\\left(\\dfrac{4}{5},-\\dfrac{2}{5}\\right)+\\left(\\dfrac{11}{5},\\dfrac{22}{5}\\right)$"
         }
       ]
     }

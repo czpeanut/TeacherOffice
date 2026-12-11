@@ -90,7 +90,8 @@
           "title": "範例 1：虛主詞 It 句型與介系詞辨析",
           "problem_md": "1. Drinking enough water every day ______ (be) good for your health.\n2. It is very thoughtful ______ you to bring an umbrella for me.\n   (A) to  (B) for  (C) of  (D) with",
           "hint_md": "第 1 題找出真正的主詞是單一件事；第 2 題判斷形容詞 `thoughtful`（體貼的）是形容事情還是人的品格。",
-          "solution_md": "1. 主詞為動名詞片語 `Drinking enough water every day`（每天喝足夠的水這件事），視為第三人稱單數，故填 **is**。\n2. 答案為 **(C) of**。`thoughtful`（體貼的、設想周到的）用來讚美人的品格特質（you are thoughtful），因此介系詞用 `of`。"
+          "solution_md": "1. 主詞為動名詞片語 `Drinking enough water every day`（每天喝足夠的水這件事），視為第三人稱單數，故填 **is**。\n2. 答案為 **(C) of**。`thoughtful`（體貼的、設想周到的）用來讚美人的品格特質（you are thoughtful），因此介系詞用 `of`。",
+          "answer_md": "1. is；2. (C) of"
         }
       ]
     },
@@ -158,7 +159,8 @@
           "title": "範例 2：必背動詞搭配與特殊片語應用",
           "problem_md": "1. After ______ (finish) his homework, Leo went out to play.\n2. Do you mind my ______ (open) the window? It's a little hot here.\n3. My dad decided ______ (not buy) that expensive car.",
           "hint_md": "注意介系詞 `after`、動詞 `mind`，以及不定詞的否定位置。",
-          "solution_md": "1. `After` 在此作介系詞（後方無主詞），故接動名詞：**finishing**。\n2. `mind` 後面只接動名詞，所有格 `my` 可作為動名詞的邏輯主詞，故填：**opening**。\n3. `decide` 後接不定詞 `to V`，否定將 `not` 放 `to` 前面，故填：**not to buy**。"
+          "solution_md": "1. `After` 在此作介系詞（後方無主詞），故接動名詞：**finishing**。\n2. `mind` 後面只接動名詞，所有格 `my` 可作為動名詞的邏輯主詞，故填：**opening**。\n3. `decide` 後接不定詞 `to V`，否定將 `not` 放 `to` 前面，故填：**not to buy**。",
+          "answer_md": "1. finishing；2. opening；3. not to buy"
         }
       ]
     },
@@ -214,7 +216,8 @@
           "title": "範例 3：情境推論判斷 to V 或 V-ing",
           "problem_md": "1. The baby was crying loudly, so Mom stopped ______ (work) and went to hold him.\n2. Please remember ______ (turn) off the lights when you leave the classroom.",
           "hint_md": "第 1 題媽媽是停止手邊的工作；第 2 題離開教室時關燈是「還沒做的動作」。",
-          "solution_md": "1. 媽媽停止「原本正在做的工作」，去抱寶寶，故填 **working**。\n2. 提醒對方等一下離開教室時要記得去關燈（尚未發生），故填 **to turn**。"
+          "solution_md": "1. 媽媽停止「原本正在做的工作」，去抱寶寶，故填 **working**。\n2. 提醒對方等一下離開教室時要記得去關燈（尚未發生），故填 **to turn**。",
+          "answer_md": "1. working；2. to turn"
         }
       ]
     }

@@ -93,7 +93,8 @@
           "title": "範例 1：平行線截比例線段求未知線段長",
           "problem_md": "如圖，在 $\\triangle ABC$ 中，$D$、$E$ 分別在 $\\overline{AB}$、$\\overline{AC}$ 上，且 $\\overline{DE} // \\overline{BC}$。已知 $\\overline{AD} = 6$，$\\overline{DB} = 9$，$\\overline{AE} = 8$，$\\overline{BC} = 20$，求 $\\overline{EC}$ 與 $\\overline{DE}$ 的長度。",
           "hint_md": "求側邊 $\\overline{EC}$ 用「左比右」；求底邊 $\\overline{DE}$ 務必改用「上比全」！",
-          "solution_md": "1. 因為 $\\overline{DE} // \\overline{BC}$，由截比例線段性質：\n   $$\\frac{\\overline{AD}}{\\overline{DB}} = \\frac{\\overline{AE}}{\\overline{EC}} \\implies \\frac{6}{9} = \\frac{8}{\\overline{EC}}$$\n   交叉相乘得 $6 \\times \\overline{EC} = 72 \\implies \\overline{EC} = 12$。\n2. 求 $\\overline{DE}$ 時須使用「上比全」：\n   $$\\frac{\\overline{AD}}{\\overline{AB}} = \\frac{\\overline{DE}}{\\overline{BC}} \\implies \\frac{6}{6+9} = \\frac{\\overline{DE}}{20}$$\n   化簡 $\\frac{6}{15} = \\frac{2}{5} = \\frac{\\overline{DE}}{20} \\implies \\overline{DE} = 8$。"
+          "solution_md": "1. 因為 $\\overline{DE} // \\overline{BC}$，由截比例線段性質：\n   $$\\frac{\\overline{AD}}{\\overline{DB}} = \\frac{\\overline{AE}}{\\overline{EC}} \\implies \\frac{6}{9} = \\frac{8}{\\overline{EC}}$$\n   交叉相乘得 $6 \\times \\overline{EC} = 72 \\implies \\overline{EC} = 12$。\n2. 求 $\\overline{DE}$ 時須使用「上比全」：\n   $$\\frac{\\overline{AD}}{\\overline{AB}} = \\frac{\\overline{DE}}{\\overline{BC}} \\implies \\frac{6}{6+9} = \\frac{\\overline{DE}}{20}$$\n   化簡 $\\frac{6}{15} = \\frac{2}{5} = \\frac{\\overline{DE}}{20} \\implies \\overline{DE} = 8$。",
+          "answer_md": "$\\overline{EC}=12$，$\\overline{DE}=8$"
         }
       ]
     },
@@ -157,7 +158,8 @@
           "title": "範例 2：中點連線求周長與面積比",
           "problem_md": "在 $\\triangle ABC$ 中，$D$、$E$ 分別為 $\\overline{AB}$、$\\overline{AC}$ 的中點。已知 $\\overline{AB} = 10$，$\\overline{AC} = 12$，$\\overline{BC} = 14$。求：\n1. $\\triangle ADE$ 的周長。\n2. $\\triangle ADE$ 面積與四邊形 $DBCE$ 面積的比。",
           "hint_md": "先用中點連線性質算出 $\\overline{DE}$，面積比則可連接 $\\overline{BE}$，利用同高三角形面積比逐步推算。",
-          "solution_md": "1. 由中點定義與中點連線性質：\n   $$\\overline{AD} = \\frac{1}{2}\\overline{AB} = 5,\\quad \\overline{AE} = \\frac{1}{2}\\overline{AC} = 6,\\quad \\overline{DE} = \\frac{1}{2}\\overline{BC} = 7$$\n   故 $\\triangle ADE$ 的周長 $= 5 + 6 + 7 = 18$。\n2. 連接 $\\overline{BE}$：\n   - 因為 $\\overline{AD} = \\overline{DB}$，所以 $\\triangle ADE$ 與 $\\triangle BDE$ 同高且等底，設 $\\triangle ADE$ 面積 $= 1$ 份，則 $\\triangle BDE = 1$ 份，故 $\\triangle ABE = 2$ 份。\n   - 又因為 $\\overline{AE} = \\overline{EC}$，所以 $\\triangle ABE$ 與 $\\triangle CBE$ 同高且等底，得 $\\triangle CBE = 2$ 份。\n   - 因此四邊形 $DBCE$ 的面積 $= \\triangle BDE + \\triangle CBE = 1 + 2 = 3$ 份。\n   - 所求面積比 $= 1 : 3$。"
+          "solution_md": "1. 由中點定義與中點連線性質：\n   $$\\overline{AD} = \\frac{1}{2}\\overline{AB} = 5,\\quad \\overline{AE} = \\frac{1}{2}\\overline{AC} = 6,\\quad \\overline{DE} = \\frac{1}{2}\\overline{BC} = 7$$\n   故 $\\triangle ADE$ 的周長 $= 5 + 6 + 7 = 18$。\n2. 連接 $\\overline{BE}$：\n   - 因為 $\\overline{AD} = \\overline{DB}$，所以 $\\triangle ADE$ 與 $\\triangle BDE$ 同高且等底，設 $\\triangle ADE$ 面積 $= 1$ 份，則 $\\triangle BDE = 1$ 份，故 $\\triangle ABE = 2$ 份。\n   - 又因為 $\\overline{AE} = \\overline{EC}$，所以 $\\triangle ABE$ 與 $\\triangle CBE$ 同高且等底，得 $\\triangle CBE = 2$ 份。\n   - 因此四邊形 $DBCE$ 的面積 $= \\triangle BDE + \\triangle CBE = 1 + 2 = 3$ 份。\n   - 所求面積比 $= 1 : 3$。",
+          "answer_md": "(1) $18$；(2) $1:3$"
         }
       ]
     }

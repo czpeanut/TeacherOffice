@@ -89,7 +89,8 @@
           "title": "範例 1：弧度比例與圓周角計算",
           "problem_md": "圓周上依序有 $A$、$B$、$C$ 三點，將圓周分成三段劣弧，已知 $\\widehat{AB} : \\widehat{BC} : \\widehat{CA} = 2 : 3 : 4$，求 $\\triangle ABC$ 三個內角的度數。",
           "hint_md": "圓周總度數為 $360^\\circ$，先依比例分配各弧度數，再除以 $2$ 得對應圓周角。",
-          "solution_md": "1. 圓周總度數 $= 360^\\circ$，依比例 $2 : 3 : 4$ 分配（共 $9$ 份，每份 $40^\\circ$）：\n   $$\\widehat{AB} = 80^\\circ,\\quad \\widehat{BC} = 120^\\circ,\\quad \\widehat{CA} = 160^\\circ$$\n2. 圓周角等於所對弧度數的一半：\n   - $\\angle A = \\frac{1}{2}\\widehat{BC} = \\frac{1}{2}(120^\\circ) = 60^\\circ$\n   - $\\angle B = \\frac{1}{2}\\widehat{CA} = \\frac{1}{2}(160^\\circ) = 80^\\circ$\n   - $\\angle C = \\frac{1}{2}\\widehat{AB} = \\frac{1}{2}(80^\\circ) = 40^\\circ$"
+          "solution_md": "1. 圓周總度數 $= 360^\\circ$，依比例 $2 : 3 : 4$ 分配（共 $9$ 份，每份 $40^\\circ$）：\n   $$\\widehat{AB} = 80^\\circ,\\quad \\widehat{BC} = 120^\\circ,\\quad \\widehat{CA} = 160^\\circ$$\n2. 圓周角等於所對弧度數的一半：\n   - $\\angle A = \\frac{1}{2}\\widehat{BC} = \\frac{1}{2}(120^\\circ) = 60^\\circ$\n   - $\\angle B = \\frac{1}{2}\\widehat{CA} = \\frac{1}{2}(160^\\circ) = 80^\\circ$\n   - $\\angle C = \\frac{1}{2}\\widehat{AB} = \\frac{1}{2}(80^\\circ) = 40^\\circ$",
+          "answer_md": "$\\angle A=60^\\circ$，$\\angle B=80^\\circ$，$\\angle C=40^\\circ$"
         }
       ]
     },
@@ -154,7 +155,8 @@
           "title": "範例 2：圓內接四邊形與弦切角綜合計算",
           "problem_md": "四邊形 $ABCD$ 內接於圓 $O$，直線 $L$ 切圓 $O$ 於 $A$ 點（$T$ 為 $L$ 上一點，與 $B$ 在 $\\overline{AC}$ 同側）。若 $\\angle B = 105^\\circ$，且劣弧 $\\widehat{AB} = 80^\\circ$，求 $\\angle D$ 與弦切角 $\\angle TAB$ 的度數。",
           "hint_md": "利用圓內接四邊形對角互補求 $\\angle D$，再利用弦切角等於所夾弧的一半求 $\\angle TAB$。",
-          "solution_md": "1. 因為四邊形 $ABCD$ 內接於圓，對角互補：\n   $$\\angle D = 180^\\circ - \\angle B = 180^\\circ - 105^\\circ = 75^\\circ$$\n2. 弦切角 $\\angle TAB$ 所夾的弧為劣弧 $\\widehat{AB} = 80^\\circ$，故：\n   $$\\angle TAB = \\frac{1}{2}\\widehat{AB} = \\frac{1}{2}(80^\\circ) = 40^\\circ$$"
+          "solution_md": "1. 因為四邊形 $ABCD$ 內接於圓，對角互補：\n   $$\\angle D = 180^\\circ - \\angle B = 180^\\circ - 105^\\circ = 75^\\circ$$\n2. 弦切角 $\\angle TAB$ 所夾的弧為劣弧 $\\widehat{AB} = 80^\\circ$，故：\n   $$\\angle TAB = \\frac{1}{2}\\widehat{AB} = \\frac{1}{2}(80^\\circ) = 40^\\circ$$",
+          "answer_md": "$\\angle D=75^\\circ$，$\\angle TAB=40^\\circ$"
         }
       ]
     }

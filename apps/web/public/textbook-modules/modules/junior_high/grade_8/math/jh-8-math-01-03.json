@@ -78,7 +78,8 @@
           "title": "範例 1：最簡根式加減與有理化混合運算",
           "problem_md": "化簡下列各式：\n1. $\\sqrt{48} - \\sqrt{27} + \\sqrt{12}$\n2. $\\frac{4}{\\sqrt{6}-\\sqrt{2}} - \\sqrt{24}$",
           "hint_md": "先將每個根式分解成「平方數 × 質數」，分母有兩項根式時上下同乘共軛根式。",
-          "solution_md": "1. 原式 $= 4\\sqrt{3} - 3\\sqrt{3} + 2\\sqrt{3} = (4 - 3 + 2)\\sqrt{3} = 3\\sqrt{3}$\n2. 先有理化分母：\n$$\\frac{4(\\sqrt{6}+\\sqrt{2})}{6 - 2} - 2\\sqrt{6} = (\\sqrt{6}+\\sqrt{2}) - 2\\sqrt{6} = \\sqrt{2} - \\sqrt{6}$$"
+          "solution_md": "1. 原式 $= 4\\sqrt{3} - 3\\sqrt{3} + 2\\sqrt{3} = (4 - 3 + 2)\\sqrt{3} = 3\\sqrt{3}$\n2. 先有理化分母：\n$$\\frac{4(\\sqrt{6}+\\sqrt{2})}{6 - 2} - 2\\sqrt{6} = (\\sqrt{6}+\\sqrt{2}) - 2\\sqrt{6} = \\sqrt{2} - \\sqrt{6}$$",
+          "answer_md": "(1) $3\\sqrt{3}$；(2) $\\sqrt{2}-\\sqrt{6}$"
         }
       ]
     },
@@ -148,7 +149,8 @@
           "title": "範例 2：直角三角形斜邊上的高與坐標距離",
           "problem_md": "1. 在直角 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$，兩股 $\\overline{AC} = 5$、$\\overline{BC} = 12$，求斜邊 $\\overline{AB}$ 與斜邊上的高 $h$。\n2. 在坐標平面上，求 $P(-2, 5)$ 與 $Q(4, -3)$ 兩點的距離。",
           "hint_md": "第 1 題用 $(5, 12, 13)$ 畢氏數與面積相等求高；第 2 題代入距離公式。",
-          "solution_md": "1. 斜邊 $\\overline{AB} = \\sqrt{5^2 + 12^2} = \\sqrt{169} = 13$。\n   由面積 $\\frac{1}{2} \\times 5 \\times 12 = \\frac{1}{2} \\times 13 \\times h$，得 $h = \\frac{60}{13}$。\n2. $\\overline{PQ} = \\sqrt{(4 - (-2))^2 + (-3 - 5)^2} = \\sqrt{6^2 + (-8)^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10$。"
+          "solution_md": "1. 斜邊 $\\overline{AB} = \\sqrt{5^2 + 12^2} = \\sqrt{169} = 13$。\n   由面積 $\\frac{1}{2} \\times 5 \\times 12 = \\frac{1}{2} \\times 13 \\times h$，得 $h = \\frac{60}{13}$。\n2. $\\overline{PQ} = \\sqrt{(4 - (-2))^2 + (-3 - 5)^2} = \\sqrt{6^2 + (-8)^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10$。",
+          "answer_md": "(1) $\\overline{AB}=13$，$h=\\dfrac{60}{13}$；(2) $10$"
         }
       ]
     }

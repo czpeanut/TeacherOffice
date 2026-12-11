@@ -90,13 +90,15 @@
           "example_id": "ex-01",
           "title": "範例 1：已知兩項求公比與指定項",
           "problem_md": "一等比數列的第 $2$ 項為 $6$，第 $5$ 項為 $48$，求此數列的公比 $r$ 與第 $7$ 項 $a_7$。",
-          "solution_md": "1. 由 $a_5 = a_2 \\cdot r^3$ 得：$48 = 6 \\cdot r^3 \\implies r^3 = 8 \\implies r = 2$。\n2. 第 $7$ 項 $a_7 = a_5 \\cdot r^2 = 48 \\times 2^2 = 192$。"
+          "solution_md": "1. 由 $a_5 = a_2 \\cdot r^3$ 得：$48 = 6 \\cdot r^3 \\implies r^3 = 8 \\implies r = 2$。\n2. 第 $7$ 項 $a_7 = a_5 \\cdot r^2 = 48 \\times 2^2 = 192$。",
+          "answer_md": "$r=2$，$a_7=192$"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：等比中項與對稱項性質",
           "problem_md": "已知等比數列 $\\langle a_n \\rangle$ 各項皆為正數，且 $a_3 \\times a_7 = 64$，求 $a_5$ 之值。",
-          "solution_md": "由對稱項性質 $a_3 \\times a_7 = a_5^2$，得 $a_5^2 = 64$；因各項皆正，故 $a_5 = 8$。"
+          "solution_md": "由對稱項性質 $a_3 \\times a_7 = a_5^2$，得 $a_5^2 = 64$；因各項皆正，故 $a_5 = 8$。",
+          "answer_md": "$a_5=8$"
         }
       ]
     },
@@ -146,7 +148,8 @@
           "example_id": "ex-03",
           "title": "範例 3：彈跳球高度計算",
           "problem_md": "一皮球從 $81$ 公尺高處自由落下，每次著地後反彈的高度均為前一次落下高度的 $\\dfrac{2}{3}$。求第 $3$ 次反彈後的高度。",
-          "solution_md": "第 1 次反彈：$81 \\times \\dfrac{2}{3} = 54$；第 2 次：$54 \\times \\dfrac{2}{3} = 36$；第 3 次：$81 \\times \\left(\\dfrac{2}{3}\\right)^3 = 81 \\times \\dfrac{8}{27} = 24$ 公尺。"
+          "solution_md": "第 1 次反彈：$81 \\times \\dfrac{2}{3} = 54$；第 2 次：$54 \\times \\dfrac{2}{3} = 36$；第 3 次：$81 \\times \\left(\\dfrac{2}{3}\\right)^3 = 81 \\times \\dfrac{8}{27} = 24$ 公尺。",
+          "answer_md": "$24$ 公尺"
         }
       ]
     }

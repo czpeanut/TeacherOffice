@@ -91,14 +91,16 @@
           "title": "範例 1：濃溶液換算體積莫耳濃度與稀釋計算",
           "problem_md": "實驗室有一瓶標示為 $98\\%$（重量百分率）、密度為 $1.84\\ \\text{g/cm}^3$ 的濃硫酸（$\\text{H}_2\\text{SO}_4$ 分子量為 $98$）。\n1. 求此濃硫酸的體積莫耳濃度 $M$。\n2. 若欲利用此濃硫酸配製 $2.0\\ \\text{M}$ 的稀硫酸 $460\\ \\text{mL}$，應取濃硫酸多少 $\\text{mL}$？",
           "hint_md": "先利用公式 $M = \\frac{10 \\times d \\times P}{M_w}$ 算出原液濃度，再套用稀釋前後溶質莫耳數守恆 $M_1 V_1 = M_2 V_2$。",
-          "solution_md": "1. **求濃硫酸體積莫耳濃度**：\n   $$M_1 = \\frac{10 \\times 1.84 \\times 98}{98} = 18.4\\ \\text{M}$$\n2. **稀釋計算**：\n   設需取濃硫酸 $V_1\\ \\text{mL}$，由溶質莫耳數不變（$M_1 V_1 = M_2 V_2$）：\n   $$18.4 \\times V_1 = 2.0 \\times 460 \\implies V_1 = \\frac{920}{18.4} = 50\\ \\text{mL}$$（操作時務必將「濃硫酸緩緩沿玻棒倒入裝有水的燒杯中」並攪拌散熱，切勿將水倒入濃硫酸！）"
+          "solution_md": "1. **求濃硫酸體積莫耳濃度**：\n   $$M_1 = \\frac{10 \\times 1.84 \\times 98}{98} = 18.4\\ \\text{M}$$\n2. **稀釋計算**：\n   設需取濃硫酸 $V_1\\ \\text{mL}$，由溶質莫耳數不變（$M_1 V_1 = M_2 V_2$）：\n   $$18.4 \\times V_1 = 2.0 \\times 460 \\implies V_1 = \\frac{920}{18.4} = 50\\ \\text{mL}$$（操作時務必將「濃硫酸緩緩沿玻棒倒入裝有水的燒杯中」並攪拌散熱，切勿將水倒入濃硫酸！）",
+          "answer_md": "1. $18.4\\ \\text{M}$；2. $50\\ \\text{mL}$"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：溶解度與降溫結晶析出計算",
           "problem_md": "已知硝酸鉀（$\\text{KNO}_3$）在 $60{}^\\circ\\text{C}$ 的溶解度為 $110\\ \\text{g}/100\\ \\text{g 水}$，在 $20{}^\\circ\\text{C}$ 的溶解度為 $30\\ \\text{g}/100\\ \\text{g 水}$。今在 $60{}^\\circ\\text{C}$ 配製了 $420\\ \\text{g}$ 的硝酸鉀飽和水溶液，將其降溫冷卻至 $20{}^\\circ\\text{C}$ 後，最多可析出多少克 $\\text{KNO}_3$ 晶體？",
           "hint_md": "先利用 $60{}^\\circ\\text{C}$ 飽和溶液的組成比例（溶質 $110\\ \\text{g}$ ：水 $100\\ \\text{g}$ ：溶液 $210\\ \\text{g}$），算出該溶液中「水的質量」與「原有溶質質量」。",
-          "solution_md": "1. **計算原本所含的水與溶質**：\n   $60{}^\\circ\\text{C}$ 時每 $100\\ \\text{g}$ 水可溶 $110\\ \\text{g}$ $\\text{KNO}_3$，飽和溶液總重 $210\\ \\text{g}$。\n   題給 $420\\ \\text{g}$ 飽和溶液恰好為兩倍，故含 **水 $200\\ \\text{g}$** 與 **$\\text{KNO}_3$ $220\\ \\text{g}$**。\n2. **計算 $20{}^\\circ\\text{C}$ 時最多可溶解的溶質**：\n   $200\\ \\text{g}$ 水在 $20{}^\\circ\\text{C}$ 最多可溶 $30 \\times 2 = 60\\ \\text{g}$ $\\text{KNO}_3$。\n3. **求析出晶體質量**：\n   $$220 - 60 = 160\\ \\text{g}$$"
+          "solution_md": "1. **計算原本所含的水與溶質**：\n   $60{}^\\circ\\text{C}$ 時每 $100\\ \\text{g}$ 水可溶 $110\\ \\text{g}$ $\\text{KNO}_3$，飽和溶液總重 $210\\ \\text{g}$。\n   題給 $420\\ \\text{g}$ 飽和溶液恰好為兩倍，故含 **水 $200\\ \\text{g}$** 與 **$\\text{KNO}_3$ $220\\ \\text{g}$**。\n2. **計算 $20{}^\\circ\\text{C}$ 時最多可溶解的溶質**：\n   $200\\ \\text{g}$ 水在 $20{}^\\circ\\text{C}$ 最多可溶 $30 \\times 2 = 60\\ \\text{g}$ $\\text{KNO}_3$。\n3. **求析出晶體質量**：\n   $$220 - 60 = 160\\ \\text{g}$$",
+          "answer_md": "$160\\ \\text{g}$"
         }
       ]
     },
@@ -166,14 +168,16 @@
           "title": "範例 3：強酸與強鹼混合後的 pH 值計算",
           "problem_md": "在 $25{}^\\circ\\text{C}$ 下，將 $0.20\\ \\text{M}$ 的鹽酸（$\\text{HCl}$）$300\\ \\text{mL}$ 與 $0.15\\ \\text{M}$ 的氫氧化鈉（$\\text{NaOH}$）$200\\ \\text{mL}$ 均勻混合，假設混合後體積具加成性，求混合溶液的 $\\text{pH}$ 值。（$\\log 2 \\approx 0.3$）",
           "hint_md": "先分別算出 $n_{\\text{H}^+}$ 與 $n_{\\text{OH}^-}$，扣抵中和後用「剩餘莫耳數除以混合總體積 $0.5\\ \\text{L}$」求濃度。",
-          "solution_md": "1. **計算酸與鹼的莫耳數**：\n   - $n_{\\text{H}^+} = 0.20\\ \\text{M} \\times 0.30\\ \\text{L} = 0.060\\ \\text{mol}$\n   - $n_{\\text{OH}^-} = 0.15\\ \\text{M} \\times 0.20\\ \\text{L} = 0.030\\ \\text{mol}$\n2. **酸鹼中和扣抵**：\n   $\\text{H}^+$ 過量，剩餘 $n_{\\text{H}^+} = 0.060 - 0.030 = 0.030\\ \\text{mol}$。\n3. **求混合後濃度與 $\\text{pH}$ 值**：\n   混合總體積 $V_{\\text{總}} = 0.30 + 0.20 = 0.50\\ \\text{L}$：\n   $$[\\text{H}^+] = \\frac{0.030\\ \\text{mol}}{0.50\\ \\text{L}} = 0.060\\ \\text{M} = 6 \\times 10^{-2}\\ \\text{M}$$\n   取對數（已知 $\\log 2 \\approx 0.3,\\ \\log 3 \\approx 0.48$；若精簡考題常設最後濃度為 $10^{-2}\\ \\text{M}$ 或考範圍，此處得 $\\text{pH} = 2 - \\log 6 \\approx 2 - 0.78 = 1.22$）。"
+          "solution_md": "1. **計算酸與鹼的莫耳數**：\n   - $n_{\\text{H}^+} = 0.20\\ \\text{M} \\times 0.30\\ \\text{L} = 0.060\\ \\text{mol}$\n   - $n_{\\text{OH}^-} = 0.15\\ \\text{M} \\times 0.20\\ \\text{L} = 0.030\\ \\text{mol}$\n2. **酸鹼中和扣抵**：\n   $\\text{H}^+$ 過量，剩餘 $n_{\\text{H}^+} = 0.060 - 0.030 = 0.030\\ \\text{mol}$。\n3. **求混合後濃度與 $\\text{pH}$ 值**：\n   混合總體積 $V_{\\text{總}} = 0.30 + 0.20 = 0.50\\ \\text{L}$：\n   $$[\\text{H}^+] = \\frac{0.030\\ \\text{mol}}{0.50\\ \\text{L}} = 0.060\\ \\text{M} = 6 \\times 10^{-2}\\ \\text{M}$$\n   取對數（已知 $\\log 2 \\approx 0.3,\\ \\log 3 \\approx 0.48$；若精簡考題常設最後濃度為 $10^{-2}\\ \\text{M}$ 或考範圍，此處得 $\\text{pH} = 2 - \\log 6 \\approx 2 - 0.78 = 1.22$）。",
+          "answer_md": "$\\text{pH}\\approx1.22$"
         },
         {
           "example_id": "ex-04",
           "title": "範例 4：氧化數變化與氧化劑／還原劑判別",
           "problem_md": "次氯酸鈉漂白水不可與鹽酸潔廁劑混用，否則會產生劇毒氯氣，其未平衡反應式為：\n$$\\text{NaClO} + \\text{HCl} \\rightarrow \\text{NaCl} + \\text{Cl}_2 + \\text{H}_2\\text{O}$$\n試標出各含氯物質中 $\\text{Cl}$ 的氧化數，並指出何者為氧化劑、何者為還原劑？",
           "hint_md": "依 $\\text{Na}$ 為 $+1$、$\\text{H}$ 為 $+1$、$\\text{O}$ 為 $-2$ 推算 $\\text{Cl}$ 的氧化數。",
-          "solution_md": "1. **計算 $\\text{Cl}$ 的氧化數**：\n   - $\\text{NaClO}$：$+1 + x + (-2) = 0 \\implies \\text{Cl}$ 為 **$+1$**。\n   - $\\text{HCl}$：$+1 + y = 0 \\implies \\text{Cl}$ 為 **$-1$**。\n   - $\\text{Cl}_2$（元素單質）：$\\text{Cl}$ 為 **$0$**；$\\text{NaCl}$ 中 $\\text{Cl}$ 仍為 $-1$。\n2. **判別氧化劑與還原劑**：\n   - $\\text{NaClO}$ 中的 $\\text{Cl}$ 氧化數由 $+1 \\rightarrow 0$（**下降、得電子被還原**），故 $\\text{NaClO}$ 為**氧化劑**。\n   - 參與變化的 $\\text{HCl}$ 中 $\\text{Cl}$ 氧化數由 $-1 \\rightarrow 0$（**上升、失電子被氧化**），故 $\\text{HCl}$ 為**還原劑**。"
+          "solution_md": "1. **計算 $\\text{Cl}$ 的氧化數**：\n   - $\\text{NaClO}$：$+1 + x + (-2) = 0 \\implies \\text{Cl}$ 為 **$+1$**。\n   - $\\text{HCl}$：$+1 + y = 0 \\implies \\text{Cl}$ 為 **$-1$**。\n   - $\\text{Cl}_2$（元素單質）：$\\text{Cl}$ 為 **$0$**；$\\text{NaCl}$ 中 $\\text{Cl}$ 仍為 $-1$。\n2. **判別氧化劑與還原劑**：\n   - $\\text{NaClO}$ 中的 $\\text{Cl}$ 氧化數由 $+1 \\rightarrow 0$（**下降、得電子被還原**），故 $\\text{NaClO}$ 為**氧化劑**。\n   - 參與變化的 $\\text{HCl}$ 中 $\\text{Cl}$ 氧化數由 $-1 \\rightarrow 0$（**上升、失電子被氧化**），故 $\\text{HCl}$ 為**還原劑**。",
+          "answer_md": "$\\text{NaClO}$ 中 $+1$、$\\text{HCl}$ 與 $\\text{NaCl}$ 中 $-1$、$\\text{Cl}_2$ 為 $0$；$\\text{NaClO}$ 為氧化劑，$\\text{HCl}$ 為還原劑"
         }
       ]
     }

@@ -90,14 +90,16 @@
           "title": "範例 1：相交弦定理求弦長與點到圓心距離",
           "problem_md": "圓 $O$ 的半徑為 $7$，兩弦 $\\overline{AB}$ 與 $\\overline{CD}$ 相交於圓內一點 $P$。已知 $\\overline{AP} = 4, \\overline{PB} = 9, \\overline{CP} = 3$，求：\n(1) $\\overline{PD}$ 的長度\n(2) 線段 $\\overline{OP}$ 的長度",
           "hint_md": "第 (1) 題直接套用相交弦定理；第 (2) 題可過 $P$ 作直徑 $\\overline{EF}$，再對弦 $\\overline{AB}$ 與直徑 $\\overline{EF}$ 套用相交弦定理！",
-          "solution_md": "1. **求 $\\overline{PD}$**：\n   由相交弦定理：$\\overline{PA}\\cdot\\overline{PB} = \\overline{PC}\\cdot\\overline{PD} \\implies 4 \\times 9 = 3 \\times \\overline{PD} \\implies \\overline{PD} = 12$。\n2. **求 $\\overline{OP}$**：\n   過 $O$ 與 $P$ 作直徑 $\\overline{EF}$，設 $\\overline{OP} = d$，則 $\\overline{PE} = R - d = 7 - d$，且 $\\overline{PF} = R + d = 7 + d$。\n   對相交弦 $\\overline{AB}$ 與直徑 $\\overline{EF}$ 再用一次相交弦定理：\n   $$(7 - d)(7 + d) = \\overline{PA}\\cdot\\overline{PB} = 4 \\times 9 = 36$$\n   $$49 - d^2 = 36 \\implies d^2 = 13 \\implies \\overline{OP} = \\sqrt{13}$$"
+          "solution_md": "1. **求 $\\overline{PD}$**：\n   由相交弦定理：$\\overline{PA}\\cdot\\overline{PB} = \\overline{PC}\\cdot\\overline{PD} \\implies 4 \\times 9 = 3 \\times \\overline{PD} \\implies \\overline{PD} = 12$。\n2. **求 $\\overline{OP}$**：\n   過 $O$ 與 $P$ 作直徑 $\\overline{EF}$，設 $\\overline{OP} = d$，則 $\\overline{PE} = R - d = 7 - d$，且 $\\overline{PF} = R + d = 7 + d$。\n   對相交弦 $\\overline{AB}$ 與直徑 $\\overline{EF}$ 再用一次相交弦定理：\n   $$(7 - d)(7 + d) = \\overline{PA}\\cdot\\overline{PB} = 4 \\times 9 = 36$$\n   $$49 - d^2 = 36 \\implies d^2 = 13 \\implies \\overline{OP} = \\sqrt{13}$$",
+          "answer_md": "(1) $\\overline{PD}=12$；(2) $\\overline{OP}=\\sqrt{13}$"
         },
         {
           "example_id": "ext-pop-ex-02",
           "title": "範例 2：切割線定理求弦長與圓半徑",
           "problem_md": "從圓 $O$ 外一點 $P$ 作圓的切線切圓於 $T$ 點，另作一割線交圓於 $A, B$ 兩點（$A$ 在 $P, B$ 之間）。已知 $\\overline{PT} = 6$，$\\overline{PA} = 4$：\n(1) 求弦 $\\overline{AB}$ 的長度。\n(2) 若割線 $PAB$ 恰好通過圓心 $O$，求圓 $O$ 的半徑 $R$。",
           "hint_md": "注意切割線定理是 $\\overline{PT}^2 = \\overline{PA}\\cdot\\overline{PB}$，其中 $\\overline{PB} = \\overline{PA} + \\overline{AB}$。",
-          "solution_md": "1. **求 $\\overline{AB}$**：\n   由切割線定理：$\\overline{PT}^2 = \\overline{PA}\\cdot\\overline{PB} \\implies 6^2 = 4 \\cdot (4 + \\overline{AB})$。\n   解得 $36 = 16 + 4\\overline{AB} \\implies 4\\overline{AB} = 20 \\implies \\overline{AB} = 5$。\n2. **求半徑 $R$**：\n   若割線 $PAB$ 通過圓心 $O$，則弦 $\\overline{AB}$ 即為直徑，故半徑 $R = \\frac{\\overline{AB}}{2} = 2.5$（亦可用直角 $\\triangle PTO$ 驗證：$6^2 + 2.5^2 = 36 + 6.25 = 42.25 = (4 + 2.5)^2 = \\overline{PO}^2$）。"
+          "solution_md": "1. **求 $\\overline{AB}$**：\n   由切割線定理：$\\overline{PT}^2 = \\overline{PA}\\cdot\\overline{PB} \\implies 6^2 = 4 \\cdot (4 + \\overline{AB})$。\n   解得 $36 = 16 + 4\\overline{AB} \\implies 4\\overline{AB} = 20 \\implies \\overline{AB} = 5$。\n2. **求半徑 $R$**：\n   若割線 $PAB$ 通過圓心 $O$，則弦 $\\overline{AB}$ 即為直徑，故半徑 $R = \\frac{\\overline{AB}}{2} = 2.5$（亦可用直角 $\\triangle PTO$ 驗證：$6^2 + 2.5^2 = 36 + 6.25 = 42.25 = (4 + 2.5)^2 = \\overline{PO}^2$）。",
+          "answer_md": "(1) $\\overline{AB}=5$；(2) $R=2.5$"
         }
       ]
     },
@@ -130,7 +132,8 @@
           "title": "範例 3：利用圓冪逆定理判別四點共圓並求切線長",
           "problem_md": "在 $\\triangle ABC$ 中，$D$ 在 $\\overline{AB}$ 上，$E$ 在 $\\overline{AC}$ 上。已知 $\\overline{AD} = 4, \\overline{DB} = 5, \\overline{AE} = 3, \\overline{EC} = 9$：\n(1) 試說明 $B, C, E, D$ 四點共圓。\n(2) 若延長 $\\overline{BC}$ 與過 $A$ 點的某切線交於同一圓外（或過 $A$ 作四點所在圓的切線 $\\overline{AT}$），求切線段 $\\overline{AT}$ 的長度。",
           "hint_md": "計算 $\\overline{AD}\\cdot\\overline{AB}$ 與 $\\overline{AE}\\cdot\\overline{AC}$ 是否相等；若四點共圓，再從圓外點 $A$ 套用切割線定理。",
-          "solution_md": "1. **驗證四點共圓**：\n   - $\\overline{AB} = \\overline{AD} + \\overline{DB} = 4 + 5 = 9$，故 $\\overline{AD}\\cdot\\overline{AB} = 4 \\times 9 = 36$。\n   - $\\overline{AC} = \\overline{AE} + \\overline{EC} = 3 + 9 = 12$，故 $\\overline{AE}\\cdot\\overline{AC} = 3 \\times 12 = 36$。\n   因為 $\\overline{AD}\\cdot\\overline{AB} = \\overline{AE}\\cdot\\overline{AC}$ 且共用 $\\angle A$，得 $\\triangle ADE \\sim \\triangle ACB$（SAS 相似），故 $\\angle ADE = \\angle C$，外角等於內對角，因此 **$B, C, E, D$ 四點共圓**。\n2. **求切線段 $\\overline{AT}$**：\n   點 $A$ 在此圓的外部，由切割線定理：\n   $$\\overline{AT}^2 = \\overline{AD}\\cdot\\overline{AB} = 36 \\implies \\overline{AT} = 6$$"
+          "solution_md": "1. **驗證四點共圓**：\n   - $\\overline{AB} = \\overline{AD} + \\overline{DB} = 4 + 5 = 9$，故 $\\overline{AD}\\cdot\\overline{AB} = 4 \\times 9 = 36$。\n   - $\\overline{AC} = \\overline{AE} + \\overline{EC} = 3 + 9 = 12$，故 $\\overline{AE}\\cdot\\overline{AC} = 3 \\times 12 = 36$。\n   因為 $\\overline{AD}\\cdot\\overline{AB} = \\overline{AE}\\cdot\\overline{AC}$ 且共用 $\\angle A$，得 $\\triangle ADE \\sim \\triangle ACB$（SAS 相似），故 $\\angle ADE = \\angle C$，外角等於內對角，因此 **$B, C, E, D$ 四點共圓**。\n2. **求切線段 $\\overline{AT}$**：\n   點 $A$ 在此圓的外部，由切割線定理：\n   $$\\overline{AT}^2 = \\overline{AD}\\cdot\\overline{AB} = 36 \\implies \\overline{AT} = 6$$",
+          "answer_md": "(1) $\\overline{AD}\\cdot\\overline{AB}=\\overline{AE}\\cdot\\overline{AC}=36$，故四點共圓；(2) $\\overline{AT}=6$"
         }
       ]
     }
