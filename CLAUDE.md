@@ -16,6 +16,7 @@
 - `packages/geometry` (`@lectern/geometry`): 動態幾何（JSXGraph 延遲載入）、課頁幾何 JSON 建構格式、安全算式編譯、範本（二次函數滑桿／三角形四心／圓周角／圖形變換）、SVG 快照列印
 - `packages/solid` (`@lectern/solid`): 3D 數學立體、三視圖、隱藏線、截面與 SVG 線稿匯出
 - `packages/packs` (`@lectern/packs`): 講義一鍵轉簡報、`.docx` 匯入、各科學科積木範本、個人本機題庫
+- `packages/cloud` (`@lectern/cloud`): 雲端帳號與備份（Supabase，與 OLE-QS 共用專案、`pageout` 結構）；同步邏輯只依賴 `CloudBackend` 介面，Supabase 呼叫集中在 `supabaseBackend.ts`；結構與權限在 `deploy/pageout/`，設計見 `docs/CLOUD_PLAN.md`
 - `packages/ui` (`@lectern/ui`): 共用 React 18 UI 元件
 - `fonts/`: 本機授權字型放置處（不進版控，見 `fonts/README.md`）
 

@@ -16,6 +16,7 @@ import {
 } from '@lectern/packs';
 import { Badge, Button, Card, RollingTriangleLoader } from '@lectern/ui';
 import {
+  Cloud,
   Download,
   FileArchive,
   FolderOpen,
@@ -30,6 +31,8 @@ import {
   type CreateHandoutSubmitPayload,
 } from './components/CreateProjectModal.js';
 import { WorkspaceView } from './components/WorkspaceView.js';
+import { CloudPanel } from './cloud/CloudPanel.js';
+import { useCloud } from './cloud/useCloud.js';
 import { LAYOUT_LABELS, PACK_LABELS, SUBJECT_LABELS } from './labels.js';
 
 function triggerDownload(bytes: Uint8Array, filename: string) {
@@ -53,6 +56,12 @@ export function App() {
     typeof navigator !== 'undefined' ? navigator.onLine : true,
   );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const cloud = useCloud();
+  const [cloudOpen, setCloudOpen] = useState(false);
+  // 從 Google 登入回來時自動打開雲端面板
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has('code')) setCloudOpen(true);
+  }, []);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const wordInputRef = useRef<HTMLInputElement>(null);
 
@@ -268,6 +277,17 @@ export function App() {
             </div>
           </div>
 
+          <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setCloudOpen(true)}
+            className="inline-flex h-9 items-center gap-1.5 border border-slate-300 bg-white px-3 text-sm text-slate-700 hover:border-[#12766e] hover:text-[#12766e] cursor-pointer"
+            title="雲端備份：登入 Google 帳號，換電腦也能取回講義"
+            data-cloud-open=""
+          >
+            <Cloud className={`h-4 w-4 ${cloud.user ? 'text-[#12766e]' : ''}`} />
+            <span className="hidden sm:inline max-w-40 truncate">{cloud.user ? (cloud.teacher?.display_name ?? cloud.user.email) : '雲端備份'}</span>
+          </button>
           <Badge tone={online ? 'emerald' : 'amber'}>
             {online ? (
               <span className="inline-flex items-center gap-1 whitespace-nowrap">
@@ -279,6 +299,7 @@ export function App() {
               </span>
             )}
           </Badge>
+          </div>
         </div>
         <div className="h-1 w-full lectern-gradient-bar" />
       </header>
@@ -428,6 +449,16 @@ export function App() {
           )}
         </section>
       </main>
+
+      {cloudOpen && (
+        <CloudPanel
+          cloud={cloud}
+          storage={idbStorage}
+          localProjects={projects}
+          onClose={() => setCloudOpen(false)}
+          onLocalChanged={refreshProjects}
+        />
+      )}
 
       <CreateProjectModal
         open={modalOpen}
