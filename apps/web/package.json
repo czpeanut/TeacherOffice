@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@lectern/board": "workspace:*",
+    "@lectern/cloud": "workspace:*",
     "@lectern/editor": "workspace:*",
     "@lectern/math": "workspace:*",
     "@lectern/model": "workspace:*",
