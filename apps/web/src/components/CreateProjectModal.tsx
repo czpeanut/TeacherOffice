@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   RECOMMENDED_PACKS_BY_SUBJECT,
   type DocumentStyleTheme,
@@ -7,10 +7,28 @@ import {
   type SubjectPack,
 } from '@lectern/model';
 import { DOCUMENT_STYLE_THEME_LIST } from '@lectern/editor';
-import { fetchTextbookIndex, type TextbookIndex } from '@lectern/packs';
+import {
+  fetchTextbookIndex,
+  fetchTextbookModule,
+  type TextbookIndex,
+  type TextbookModule,
+} from '@lectern/packs';
 import { Button, RollingTriangleLoader } from '@lectern/ui';
-import { BookOpen, CheckSquare, FileText, Search, Sparkles, Square, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  FileText,
+  BookOpen,
+  PenLine,
+  Search,
+  Wand2,
+  X,
+} from 'lucide-react';
 import { LAYOUT_LABELS } from '../labels.js';
+
+export type DocMode = 'handout' | 'exam';
+export type ExerciseLevel = 'basic' | 'intermediate' | 'advanced';
 
 export interface CreateHandoutSubmitPayload {
   name: string;
@@ -19,15 +37,24 @@ export interface CreateHandoutSubmitPayload {
   layout: LayoutPreset;
   styleTheme: DocumentStyleTheme;
   authorCredit: string;
-  docMode: 'handout' | 'exam';
+  docMode: DocMode;
+  /** 手工模式：直接建立空白文件 */
+  manual: boolean;
   selectedSectionIds: string[];
   selectedModulePaths: string[];
+  /** 講義：每個模組 id 要放入的觀念 */
+  conceptIdsByModule?: Record<string, string[]>;
+  includeExamples?: boolean;
+  includeBasicExercises?: boolean;
+  /** 考卷：要放入的難度 */
+  examLevels?: ExerciseLevel[];
   grade?: number;
   stage?: 'junior_high' | 'senior_high';
 }
 
 interface CreateProjectModalProps {
-  open: boolean;
+  /** null 代表關閉 */
+  mode: DocMode | null;
   onClose: () => void;
   onCreate: (input: CreateHandoutSubmitPayload) => Promise<void>;
 }
@@ -41,74 +68,93 @@ const GRADE_SHORT_LABELS: Record<number, string> = {
   12: '高三',
 };
 
-const LAYOUTS = Object.keys(LAYOUT_LABELS) as LayoutPreset[];
+const ALL_PACKS: SubjectPack[] = ['math', 'science', 'chinese', 'english', 'social'];
+const HANDOUT_LAYOUTS: LayoutPreset[] = ['handout', 'booklet', 'worksheet'];
+const EXAM_LAYOUTS: LayoutPreset[] = ['exam-a4', 'exam-b4'];
+
+const LEVEL_LABELS: Record<ExerciseLevel, string> = {
+  basic: '基礎',
+  intermediate: '進階',
+  advanced: '挑戰',
+};
+
+const PREVIEW_BASE = './style-previews';
 
 function mapCurriculumSubjectToAppSubject(subKey: string): Subject {
-  if (subKey === 'math' || subKey === 'chinese' || subKey === 'english') {
-    return subKey;
-  }
-  if (['science', 'biology', 'physics', 'chemistry', 'earth_science'].includes(subKey)) {
-    return 'science';
-  }
-  if (['social', 'history', 'geography', 'civics'].includes(subKey)) {
-    return 'social';
-  }
+  if (subKey === 'math' || subKey === 'chinese' || subKey === 'english') return subKey;
+  if (['science', 'biology', 'physics', 'chemistry', 'earth_science'].includes(subKey)) return 'science';
+  if (['social', 'history', 'geography', 'civics'].includes(subKey)) return 'social';
   return 'general';
 }
 
-export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectModalProps) {
+function stripConceptPrefix(title: string): string {
+  return title.replace(/^觀念\s*[\d一二三四五六七八九十百]+[：:]\s*/, '').trim();
+}
+
+type Step = 'mode' | 'scope' | 'style';
+
+export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectModalProps) {
+  const docMode: DocMode = mode ?? 'handout';
+  const isExam = docMode === 'exam';
+  const label = isExam ? '考卷' : '講義';
+
+  const [step, setStep] = useState<Step>('mode');
   const [textbookIndex, setTextbookIndex] = useState<TextbookIndex | null>(null);
   const [loadingIndex, setLoadingIndex] = useState(false);
-
-  const [docMode, setDocMode] = useState<'handout' | 'exam'>('handout');
   const [selectedGrade, setSelectedGrade] = useState<number>(8);
   const [selectedCurriculumSubject, setSelectedCurriculumSubject] = useState<string>('math');
   const [selectedSectionIds, setSelectedSectionIds] = useState<string[]>([]);
   const [sectionSearch, setSectionSearch] = useState('');
 
+  const [modules, setModules] = useState<Record<string, TextbookModule | 'loading' | 'error'>>({});
+  const [excludedConcepts, setExcludedConcepts] = useState<Record<string, true>>({});
+  const [includeExamples, setIncludeExamples] = useState(true);
+  const [includeBasicExercises, setIncludeBasicExercises] = useState(true);
+  const [examLevels, setExamLevels] = useState<ExerciseLevel[]>(['basic', 'intermediate']);
+
   const [styleTheme, setStyleTheme] = useState<DocumentStyleTheme>('buxiban');
   const [layout, setLayout] = useState<LayoutPreset>('handout');
-  const [name, setName] = useState('國八數學｜1-1 乘法公式 觀念講義');
+  const [name, setName] = useState('');
   const [nameEdited, setNameEdited] = useState(false);
   const [authorCredit, setAuthorCredit] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
+  // 每次開啟重設步驟
   useEffect(() => {
-    if (!open || textbookIndex) return;
+    if (!mode) return;
+    setStep('mode');
+    setLayout(mode === 'exam' ? 'exam-a4' : 'handout');
+    setNameEdited(false);
+    setSubmitting(false);
+  }, [mode]);
+
+  useEffect(() => {
+    if (!mode || step !== 'scope' || textbookIndex) return;
     let cancelled = false;
     setLoadingIndex(true);
     fetchTextbookIndex()
       .then((idx) => {
         if (!cancelled) setTextbookIndex(idx);
       })
-      .catch(() => {
-        // fallback if offline
-      })
+      .catch(() => undefined)
       .finally(() => {
         if (!cancelled) setLoadingIndex(false);
       });
     return () => {
       cancelled = true;
     };
-  }, [open, textbookIndex]);
+  }, [mode, step, textbookIndex]);
 
-  const gradeObj = useMemo(() => {
-    if (!textbookIndex) return null;
-    return (
-      textbookIndex.grades.find((g) => g.grade === selectedGrade) ?? textbookIndex.grades[0] ?? null
-    );
-  }, [textbookIndex, selectedGrade]);
+  const gradeObj = useMemo(
+    () => textbookIndex?.grades.find((g) => g.grade === selectedGrade) ?? textbookIndex?.grades[0] ?? null,
+    [textbookIndex, selectedGrade],
+  );
+  const subjectObj = useMemo(
+    () =>
+      gradeObj?.subjects.find((s) => s.subject === selectedCurriculumSubject) ?? gradeObj?.subjects[0] ?? null,
+    [gradeObj, selectedCurriculumSubject],
+  );
 
-  const subjectObj = useMemo(() => {
-    if (!gradeObj) return null;
-    return (
-      gradeObj.subjects.find((s) => s.subject === selectedCurriculumSubject) ??
-      gradeObj.subjects[0] ??
-      null
-    );
-  }, [gradeObj, selectedCurriculumSubject]);
-
-  // Keep selectedCurriculumSubject valid when grade changes
   useEffect(() => {
     if (!gradeObj || gradeObj.subjects.length === 0) return;
     if (!gradeObj.subjects.some((s) => s.subject === selectedCurriculumSubject)) {
@@ -116,17 +162,16 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
     }
   }, [gradeObj, selectedCurriculumSubject]);
 
-  // Pre-check first section when grade/subject changes so teacher can create right away or multi-select more
+  // 換科目／年級時清空勾選
   useEffect(() => {
-    if (!subjectObj) return;
-    const firstSec = subjectObj.units[0]?.sections[0];
-    setSelectedSectionIds(firstSec ? [firstSec.id] : []);
+    setSelectedSectionIds([]);
   }, [subjectObj]);
 
-  const allSubjectSections = useMemo(() => {
-    if (!subjectObj) return [];
-    return subjectObj.units.flatMap((u) => u.sections);
-  }, [subjectObj]);
+  const allSections = useMemo(() => subjectObj?.units.flatMap((u) => u.sections) ?? [], [subjectObj]);
+  const checkedSections = useMemo(
+    () => allSections.filter((s) => selectedSectionIds.includes(s.id)),
+    [allSections, selectedSectionIds],
+  );
 
   const filteredUnits = useMemo(() => {
     if (!subjectObj) return [];
@@ -142,68 +187,110 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
       .filter((u) => u.sections.length > 0);
   }, [subjectObj, sectionSearch]);
 
-  // Auto-generate natural handout title whenever checked sections or mode changes (unless user manually typed)
+  // 勾選章節時載入該模組，以顯示觀念清單
   useEffect(() => {
-    if (nameEdited || !gradeObj || !subjectObj) return;
-    const gradeShort = GRADE_SHORT_LABELS[gradeObj.grade] ?? `${gradeObj.grade}年級`;
-    const checked = allSubjectSections.filter((s) => selectedSectionIds.includes(s.id));
-    const modeSuffix = docMode === 'exam' ? '評量試卷' : '觀念講義';
-    if (checked.length === 0) {
-      setName(`${gradeShort}${subjectObj.subject_name}｜自訂${modeSuffix}`);
-    } else if (checked.length === 1) {
-      setName(
-        `${gradeShort}${subjectObj.subject_name}｜${checked[0].section_code} ${checked[0].section_title} ${modeSuffix}`,
-      );
-    } else {
-      setName(
-        `${gradeShort}${subjectObj.subject_name}｜${checked[0].section_code} ${checked[0].section_title} 等 ${checked.length} 節${modeSuffix}`,
-      );
+    for (const sec of checkedSections) {
+      if (modules[sec.module_path]) continue;
+      setModules((prev) => ({ ...prev, [sec.module_path]: 'loading' }));
+      fetchTextbookModule(sec.module_path)
+        .then((m) => setModules((prev) => ({ ...prev, [sec.module_path]: m })))
+        .catch(() => setModules((prev) => ({ ...prev, [sec.module_path]: 'error' })));
     }
-  }, [nameEdited, gradeObj, subjectObj, allSubjectSections, selectedSectionIds, docMode]);
+  }, [checkedSections, modules]);
 
-  if (!open) return null;
+  const loadedChecked = checkedSections
+    .map((s) => ({ sec: s, mod: modules[s.module_path] }))
+    .filter((x): x is { sec: typeof x.sec; mod: TextbookModule } => typeof x.mod === 'object');
 
-  const toggleSection = (secId: string) => {
-    setSelectedSectionIds((prev) =>
-      prev.includes(secId) ? prev.filter((id) => id !== secId) : [...prev, secId],
-    );
-  };
+  const conceptKey = (modId: string, cId: string) => `${modId}::${cId}`;
+  const selectedConceptCount = loadedChecked.reduce(
+    (n, { mod }) => n + mod.concepts.filter((c) => !excludedConcepts[conceptKey(mod.id, c.concept_id)]).length,
+    0,
+  );
+  const exampleCount = loadedChecked.reduce(
+    (n, { mod }) =>
+      n +
+      mod.concepts
+        .filter((c) => !excludedConcepts[conceptKey(mod.id, c.concept_id)])
+        .reduce((k, c) => k + (c.worked_examples?.length ?? 0), 0),
+    0,
+  );
+  const basicCount = loadedChecked.reduce((n, { mod }) => {
+    const b = mod.exercises.filter((e) => e.level === 'basic').length;
+    return n + (b > 0 ? b : Math.min(2, mod.exercises.length));
+  }, 0);
+  const levelCounts = (['basic', 'intermediate', 'advanced'] as ExerciseLevel[]).reduce(
+    (acc, lv) => {
+      acc[lv] = loadedChecked.reduce((n, { mod }) => n + mod.exercises.filter((e) => e.level === lv).length, 0);
+      return acc;
+    },
+    {} as Record<ExerciseLevel, number>,
+  );
+  const examQuestionCount = examLevels.reduce((n, lv) => n + levelCounts[lv], 0);
+  const stillLoading = checkedSections.some((s) => modules[s.module_path] === 'loading');
 
-  const toggleUnit = (sectionIdsInUnit: string[]) => {
-    const allChecked = sectionIdsInUnit.every((id) => selectedSectionIds.includes(id));
-    setSelectedSectionIds((prev) => {
-      if (allChecked) {
-        return prev.filter((id) => !sectionIdsInUnit.includes(id));
-      }
-      const next = new Set(prev);
-      for (const id of sectionIdsInUnit) next.add(id);
-      return Array.from(next);
+  // 自動命名
+  useEffect(() => {
+    if (nameEdited) return;
+    const suffix = isExam ? '評量試卷' : '觀念講義';
+    if (!gradeObj || !subjectObj || checkedSections.length === 0) {
+      setName(`未命名${label}`);
+      return;
+    }
+    const g = GRADE_SHORT_LABELS[gradeObj.grade] ?? `${gradeObj.grade}年級`;
+    const first = checkedSections[0];
+    const more = checkedSections.length > 1 ? ` 等 ${checkedSections.length} 節` : '';
+    setName(`${g}${subjectObj.subject_name}｜${first.section_code} ${first.section_title}${more}${suffix}`);
+  }, [nameEdited, gradeObj, subjectObj, checkedSections, isExam, label]);
+
+  if (!mode) return null;
+
+  const toggleSection = (id: string) =>
+    setSelectedSectionIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+
+  const toggleConcept = (modId: string, cId: string) =>
+    setExcludedConcepts((prev) => {
+      const k = conceptKey(modId, cId);
+      const next = { ...prev };
+      if (next[k]) delete next[k];
+      else next[k] = true;
+      return next;
     });
-  };
 
-  const selectAllInSubject = () => {
-    setSelectedSectionIds(allSubjectSections.map((s) => s.id));
-  };
+  const toggleLevel = (lv: ExerciseLevel) =>
+    setExamLevels((prev) => (prev.includes(lv) ? prev.filter((x) => x !== lv) : [...prev, lv]));
 
-  const clearAllInSubject = () => {
-    setSelectedSectionIds([]);
-  };
-
-  const handleModeSwitch = (nextMode: 'handout' | 'exam') => {
-    setDocMode(nextMode);
-    setLayout(nextMode === 'exam' ? 'exam-a4' : 'handout');
-  };
-
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || submitting) return;
+  const submitManual = async () => {
     setSubmitting(true);
     try {
-      const appSubject = mapCurriculumSubjectToAppSubject(selectedCurriculumSubject);
-      const selectedPaths = allSubjectSections
-        .filter((s) => selectedSectionIds.includes(s.id))
-        .map((s) => s.module_path);
+      await onCreate({
+        name: `未命名${label}`,
+        subject: 'general',
+        enabledPacks: ALL_PACKS,
+        layout: isExam ? 'exam-a4' : 'handout',
+        styleTheme: 'buxiban',
+        authorCredit: '',
+        docMode,
+        manual: true,
+        selectedSectionIds: [],
+        selectedModulePaths: [],
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
+  const submitAssisted = async () => {
+    if (!name.trim()) return;
+    setSubmitting(true);
+    try {
+      const appSubject = mapCurriculumSubjectToAppSubject(subjectObj?.subject ?? 'general');
+      const conceptIdsByModule: Record<string, string[]> = {};
+      for (const { mod } of loadedChecked) {
+        conceptIdsByModule[mod.id] = mod.concepts
+          .filter((c) => !excludedConcepts[conceptKey(mod.id, c.concept_id)])
+          .map((c) => c.concept_id);
+      }
       await onCreate({
         name: name.trim(),
         subject: appSubject,
@@ -212,8 +299,13 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
         styleTheme,
         authorCredit: authorCredit.trim(),
         docMode,
+        manual: false,
         selectedSectionIds,
-        selectedModulePaths: selectedPaths,
+        selectedModulePaths: checkedSections.map((s) => s.module_path),
+        conceptIdsByModule,
+        includeExamples,
+        includeBasicExercises,
+        examLevels,
         grade: gradeObj?.grade ?? selectedGrade,
         stage: gradeObj?.stage ?? (selectedGrade >= 10 ? 'senior_high' : 'junior_high'),
       });
@@ -222,328 +314,452 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4 overflow-y-auto lectern-enter">
-      <div className="w-full max-w-4xl border-2 border-slate-900 bg-white shadow-[10px_10px_0px_#0f172a]">
-        <div className="h-1.5 w-full lectern-gradient-bar" />
+  const scopeReady =
+    checkedSections.length > 0 &&
+    !stillLoading &&
+    (isExam ? examQuestionCount > 0 : selectedConceptCount > 0 || (includeBasicExercises && basicCount > 0));
 
-        <div className="flex items-center justify-between border-b border-slate-300 px-5 py-3">
-          <div>
-            <h2 className="text-base font-extrabold text-slate-950">編製新講義／試卷</h2>
-            <p className="text-xs text-slate-500">
-              參考題庫勾選章節範圍與美編版型，系統將自動鋪排可編修的模組化觀念、例題與基礎練習題。
-            </p>
+  const steps: Array<{ id: Step; label: string }> = [
+    { id: 'mode', label: '建立方式' },
+    { id: 'scope', label: isExam ? '範圍與難度' : '範圍與觀念' },
+    { id: 'style', label: isExam ? '紙張版型' : '講義樣式' },
+  ];
+  const stepIndex = steps.findIndex((s) => s.id === step);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-3 sm:p-4 lectern-enter"
+      data-create-modal={docMode}
+    >
+      <div className="flex max-h-[94vh] w-full max-w-5xl flex-col border-2 border-slate-900 bg-white shadow-[10px_10px_0px_#0f172a]">
+        <div className="h-1.5 w-full shrink-0 lectern-gradient-bar" />
+
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-300 px-4 py-3 sm:px-5">
+          <div className="flex min-w-0 items-center gap-3">
+            {isExam ? (
+              <FileText className="h-5 w-5 shrink-0 text-[#12766e]" />
+            ) : (
+              <BookOpen className="h-5 w-5 shrink-0 text-[#12766e]" />
+            )}
+            <h2 className="text-base font-extrabold text-slate-950">新增{label}</h2>
+            <ol className="hidden items-center gap-1 sm:flex">
+              {steps.map((s, i) => (
+                <li key={s.id} className="flex items-center gap-1 text-xs">
+                  {i > 0 && <span className="h-px w-4 bg-slate-300" />}
+                  <span
+                    className={`inline-flex h-5 w-5 items-center justify-center border text-[11px] font-bold ${
+                      i < stepIndex
+                        ? 'border-[#12766e] bg-[#12766e] text-white'
+                        : i === stepIndex
+                          ? 'border-slate-900 bg-slate-900 text-white'
+                          : 'border-slate-300 text-slate-400'
+                    }`}
+                  >
+                    {i < stepIndex ? <Check className="h-3 w-3" /> : i + 1}
+                  </span>
+                  <span className={i === stepIndex ? 'font-bold text-slate-900' : 'text-slate-500'}>{s.label}</span>
+                </li>
+              ))}
+            </ol>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center border border-slate-300 text-slate-600 hover:border-slate-900 hover:text-slate-950 cursor-pointer"
+            className="flex h-8 w-8 shrink-0 items-center justify-center border border-slate-300 text-slate-600 hover:border-slate-900 hover:text-slate-950 cursor-pointer"
             aria-label="關閉"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-5 space-y-3.5 max-h-[86vh] overflow-y-auto">
-          {/* Step 1: Mode Switch */}
-          <div>
-            <label className="mb-1.5 block text-xs font-extrabold uppercase tracking-wide text-slate-700">
-              1. 選擇編製類型
-            </label>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
+          {step === 'mode' && (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <button
                 type="button"
-                onClick={() => handleModeSwitch('handout')}
-                className={`flex items-start gap-2.5 border p-2.5 text-left transition-all cursor-pointer ${
-                  docMode === 'handout'
-                    ? 'border-2 border-slate-900 bg-indigo-50/70'
-                    : 'border-slate-300 bg-white hover:border-slate-500'
-                }`}
+                disabled={submitting}
+                onClick={submitManual}
+                data-create-manual=""
+                className="group flex flex-col items-start gap-3 border-2 border-slate-300 bg-white p-6 text-left transition-all hover:border-slate-900 hover:shadow-[5px_5px_0px_#0f172a] cursor-pointer disabled:opacity-60"
               >
-                <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-indigo-700" />
+                <PenLine className="h-8 w-8 text-slate-700" />
                 <div>
-                  <div className="text-sm font-bold text-slate-950">單元觀念講義</div>
-                  <div className="text-xs text-slate-600">
-                    勾選章節自動鋪排模組化觀念框、圖表、例題詳解與基礎練習題
+                  <div className="text-lg font-extrabold text-slate-950">手工模式</div>
+                  <div className="mt-1 text-sm text-slate-600">
+                    {isExam ? '空白考卷（含抬頭與座號欄），直接進入編輯頁自行出題。' : '空白講義，直接進入編輯頁自由排版。'}
                   </div>
                 </div>
+                <span className="mt-auto inline-flex items-center gap-1 text-sm font-bold text-slate-900">
+                  {submitting ? '建立中…' : '直接開始'} <ArrowRight className="h-4 w-4" />
+                </span>
               </button>
               <button
                 type="button"
-                onClick={() => handleModeSwitch('exam')}
-                className={`flex items-start gap-2.5 border p-2.5 text-left transition-all cursor-pointer ${
-                  docMode === 'exam'
-                    ? 'border-2 border-slate-900 bg-indigo-50/70'
-                    : 'border-slate-300 bg-white hover:border-slate-500'
-                }`}
+                onClick={() => setStep('scope')}
+                data-create-assisted=""
+                className="group flex flex-col items-start gap-3 border-2 border-[#12766e] bg-[#12766e]/5 p-6 text-left transition-all hover:shadow-[5px_5px_0px_#12766e] cursor-pointer"
               >
-                <FileText className="mt-0.5 h-4 w-4 shrink-0 text-cyan-700" />
+                <Wand2 className="h-8 w-8 text-[#12766e]" />
                 <div>
-                  <div className="text-sm font-bold text-slate-950">段考／隨堂試卷</div>
-                  <div className="text-xs text-slate-600">
-                    自動套用考卷抬頭、學生班級座號欄與所選範圍基礎試題
+                  <div className="text-lg font-extrabold text-slate-950">自動輔助模式</div>
+                  <div className="mt-1 text-sm text-slate-600">
+                    {isExam
+                      ? '選章節範圍與難度，系統依題型分大題自動組卷。'
+                      : '選章節與要放入的觀念、例題，挑好樣式後自動鋪排。'}
                   </div>
                 </div>
+                <span className="mt-auto inline-flex items-center gap-1 text-sm font-bold text-[#12766e]">
+                  下一步：選擇範圍 <ArrowRight className="h-4 w-4" />
+                </span>
               </button>
             </div>
-          </div>
+          )}
 
-          {/* Step 2: Grade + Subject + Checkbox Chapter Picker */}
-          <div className="space-y-2.5 border border-slate-300 bg-slate-50 p-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-extrabold uppercase tracking-wide text-slate-800">
-                2. 勾選課綱章節範圍（支援跨單元複選，共 218 單元模組）
-              </span>
-              <span className="border border-indigo-400 bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-900">
-                已勾選 {selectedSectionIds.length} 個章節
-              </span>
-            </div>
-
-            {loadingIndex ? (
-              <RollingTriangleLoader compact label="載入國高中課綱章節清單…" />
+          {step === 'scope' &&
+            (loadingIndex || !textbookIndex ? (
+              loadingIndex ? (
+                <RollingTriangleLoader compact label="載入課綱章節清單…" />
+              ) : (
+                <div className="p-8 text-center text-sm text-slate-500">無法載入課綱章節清單，請確認網路後重試，或改用手工模式。</div>
+              )
             ) : (
-              <>
-                {/* Grade Tabs */}
+              <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 text-xs font-bold text-slate-600">年級：</span>
-                  {(textbookIndex?.grades ?? []).map((g) => {
-                    const active = g.grade === (gradeObj?.grade ?? selectedGrade);
-                    return (
-                      <button
-                        key={g.grade}
-                        type="button"
-                        onClick={() => setSelectedGrade(g.grade)}
-                        className={`border px-3 py-1 text-xs font-bold transition-colors cursor-pointer ${
-                          active
-                            ? 'border-slate-900 bg-slate-900 text-white'
-                            : 'border-slate-300 bg-white text-slate-700 hover:border-slate-500'
-                        }`}
-                      >
-                        {GRADE_SHORT_LABELS[g.grade] ?? `${g.grade}年級`}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Subject Tabs */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 text-xs font-bold text-slate-600">科目：</span>
-                  {(gradeObj?.subjects ?? []).map((sub) => {
-                    const active = sub.subject === subjectObj?.subject;
-                    return (
-                      <button
-                        key={sub.subject}
-                        type="button"
-                        onClick={() => setSelectedCurriculumSubject(sub.subject)}
-                        className={`border px-3 py-1 text-xs font-bold transition-colors cursor-pointer ${
-                          active
-                            ? 'border-indigo-700 bg-indigo-700 text-white'
-                            : 'border-slate-300 bg-white text-slate-700 hover:border-slate-500'
-                        }`}
-                      >
-                        {sub.subject_name}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Search + Select All Controls */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <div className="relative flex-1 min-w-[200px]">
-                    <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
-                    <input
-                      type="text"
-                      value={sectionSearch}
-                      onChange={(e) => setSectionSearch(e.target.value)}
-                      placeholder="搜尋章節名稱或節次（例：1-1、多項式、畢氏定理）…"
-                      className="h-8 w-full border border-slate-300 bg-white pl-8 pr-3 text-xs focus:border-slate-900 focus:outline-none"
-                    />
-                  </div>
-                  <div className="flex items-center gap-1.5">
+                  <span className="mr-1 text-xs font-bold text-slate-600">年級</span>
+                  {textbookIndex.grades.map((g) => (
                     <button
+                      key={g.grade}
                       type="button"
-                      onClick={selectAllInSubject}
-                      className="inline-flex h-8 items-center gap-1 border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 hover:border-slate-900 cursor-pointer"
+                      onClick={() => setSelectedGrade(g.grade)}
+                      className={`border px-3 py-1 text-xs font-bold cursor-pointer ${
+                        g.grade === gradeObj?.grade
+                          ? 'border-slate-900 bg-slate-900 text-white'
+                          : 'border-slate-300 bg-white text-slate-700 hover:border-slate-500'
+                      }`}
                     >
-                      <CheckSquare className="h-3.5 w-3.5 text-indigo-700" /> 全選本科
+                      {GRADE_SHORT_LABELS[g.grade] ?? `${g.grade}年級`}
                     </button>
+                  ))}
+                  <span className="ml-3 mr-1 text-xs font-bold text-slate-600">科目</span>
+                  {(gradeObj?.subjects ?? []).map((sub) => (
                     <button
+                      key={sub.subject}
                       type="button"
-                      onClick={clearAllInSubject}
-                      className="inline-flex h-8 items-center gap-1 border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-600 hover:border-slate-900 cursor-pointer"
+                      onClick={() => setSelectedCurriculumSubject(sub.subject)}
+                      className={`border px-3 py-1 text-xs font-bold cursor-pointer ${
+                        sub.subject === subjectObj?.subject
+                          ? 'border-[#12766e] bg-[#12766e] text-white'
+                          : 'border-slate-300 bg-white text-slate-700 hover:border-slate-500'
+                      }`}
                     >
-                      <Square className="h-3.5 w-3.5" /> 清除勾選
+                      {sub.subject_name}
                     </button>
-                  </div>
+                  ))}
                 </div>
 
-                {/* Unit & Section Checkbox Tree */}
-                <div className="max-h-40 overflow-y-auto border border-slate-300 bg-white divide-y divide-slate-200">
-                  {filteredUnits.length === 0 ? (
-                    <div className="p-4 text-center text-xs text-slate-400">
-                      {textbookIndex ? '查無符合的章節' : '尚未載入課綱章節索引（可先建立空白講義）'}
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+                  {/* 左：章節 */}
+                  <div className="flex min-h-0 flex-col border border-slate-300">
+                    <div className="relative border-b border-slate-200 p-2">
+                      <Search className="pointer-events-none absolute left-4 top-4 h-3.5 w-3.5 text-slate-400" />
+                      <input
+                        type="text"
+                        value={sectionSearch}
+                        onChange={(e) => setSectionSearch(e.target.value)}
+                        placeholder="搜尋章節（例：1-1、畢氏定理）"
+                        className="h-8 w-full border border-slate-300 bg-white pl-8 pr-3 text-xs focus:border-slate-900 focus:outline-none"
+                      />
                     </div>
-                  ) : (
-                    filteredUnits.map((unit) => {
-                      const unitIds = unit.sections.map((s) => s.id);
-                      const checkedCount = unitIds.filter((id) => selectedSectionIds.includes(id)).length;
-                      const allUnitChecked = unitIds.length > 0 && checkedCount === unitIds.length;
-                      return (
-                        <div key={unit.unit_code} className="p-2.5">
-                          <label className="mb-1.5 flex items-center justify-between gap-2 bg-slate-100 px-2 py-1 text-xs font-bold text-slate-800 cursor-pointer">
-                            <span className="flex items-center gap-2">
-                              <input
-                                type="checkbox"
-                                checked={allUnitChecked}
-                                onChange={() => toggleUnit(unitIds)}
-                                className="h-4 w-4 accent-slate-900"
-                              />
-                              <span>
-                                【{unit.semester}】{unit.unit_title}
-                              </span>
-                            </span>
-                            <span className="text-[11px] font-medium text-slate-500">
-                              已選 {checkedCount} / {unitIds.length}
-                            </span>
-                          </label>
-                          <div className="grid grid-cols-1 gap-1 pl-4 sm:grid-cols-2">
-                            {unit.sections.map((sec) => {
-                              const checked = selectedSectionIds.includes(sec.id);
-                              return (
-                                <label
-                                  key={sec.id}
-                                  className={`flex items-center gap-2 border px-2.5 py-1.5 text-xs transition-colors cursor-pointer ${
-                                    checked
-                                      ? 'border-indigo-600 bg-indigo-50/70 font-semibold text-indigo-950'
-                                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
-                                  }`}
-                                >
-                                  <input
-                                    type="checkbox"
-                                    checked={checked}
-                                    onChange={() => toggleSection(sec.id)}
-                                    className="h-4 w-4 accent-indigo-700 shrink-0"
-                                  />
-                                  <span className="border border-slate-300 bg-white px-1 font-mono text-[10px] font-bold text-slate-700">
-                                    {sec.section_code}
-                                  </span>
-                                  <span className="truncate">{sec.section_title}</span>
-                                </label>
-                              );
-                            })}
+                    <div className="max-h-[46vh] overflow-y-auto divide-y divide-slate-100">
+                      {filteredUnits.map((unit) => (
+                        <div key={unit.unit_code} className="p-2">
+                          <div className="mb-1 bg-slate-100 px-2 py-1 text-xs font-bold text-slate-800">
+                            【{unit.semester}】{unit.unit_title}
                           </div>
+                          {unit.sections.map((sec) => {
+                            const checked = selectedSectionIds.includes(sec.id);
+                            return (
+                              <label
+                                key={sec.id}
+                                className={`mb-0.5 flex items-center gap-2 border px-2 py-1.5 text-xs cursor-pointer ${
+                                  checked
+                                    ? 'border-[#12766e] bg-[#12766e]/10 font-semibold text-slate-950'
+                                    : 'border-transparent text-slate-700 hover:border-slate-300'
+                                }`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={checked}
+                                  onChange={() => toggleSection(sec.id)}
+                                  className="h-4 w-4 shrink-0 accent-[#12766e]"
+                                  data-section-code={sec.section_code}
+                                />
+                                <span className="font-mono text-[10px] font-bold text-slate-500">{sec.section_code}</span>
+                                <span className="truncate">{sec.section_title}</span>
+                              </label>
+                            );
+                          })}
                         </div>
-                      );
-                    })
-                  )}
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 右：觀念／難度 */}
+                  <div className="flex min-h-0 flex-col border border-slate-300 bg-slate-50">
+                    <div className="border-b border-slate-200 bg-white px-3 py-2 text-xs font-extrabold text-slate-800">
+                      {isExam ? '已選範圍的題目' : '要放入的觀念'}
+                    </div>
+                    <div className="max-h-[38vh] flex-1 overflow-y-auto p-2">
+                      {checkedSections.length === 0 ? (
+                        <div className="p-6 text-center text-xs text-slate-400">從左側勾選章節</div>
+                      ) : (
+                        checkedSections.map((sec) => {
+                          const m = modules[sec.module_path];
+                          return (
+                            <div key={sec.id} className="mb-2 border border-slate-200 bg-white p-2">
+                              <div className="mb-1 text-xs font-bold text-slate-900">
+                                {sec.section_code} {sec.section_title}
+                              </div>
+                              {m === 'loading' || !m ? (
+                                <RollingTriangleLoader compact label="載入觀念…" />
+                              ) : m === 'error' ? (
+                                <div className="text-xs text-rose-600">載入失敗</div>
+                              ) : isExam ? (
+                                <div className="flex flex-wrap gap-1.5 text-[11px] text-slate-600">
+                                  {(['basic', 'intermediate', 'advanced'] as ExerciseLevel[]).map((lv) => (
+                                    <span key={lv} className="border border-slate-200 px-1.5 py-0.5">
+                                      {LEVEL_LABELS[lv]} {m.exercises.filter((e) => e.level === lv).length} 題
+                                    </span>
+                                  ))}
+                                </div>
+                              ) : (
+                                <div className="space-y-0.5">
+                                  {m.concepts.map((c) => {
+                                    const on = !excludedConcepts[conceptKey(m.id, c.concept_id)];
+                                    const exN = c.worked_examples?.length ?? 0;
+                                    return (
+                                      <label key={c.concept_id} className="flex items-start gap-2 px-1 py-0.5 text-xs cursor-pointer hover:bg-slate-50">
+                                        <input
+                                          type="checkbox"
+                                          checked={on}
+                                          onChange={() => toggleConcept(m.id, c.concept_id)}
+                                          className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#12766e]"
+                                          data-concept-id={c.concept_id}
+                                        />
+                                        <span className={on ? 'text-slate-900' : 'text-slate-400 line-through'}>
+                                          {stripConceptPrefix(c.title)}
+                                        </span>
+                                        {exN > 0 && <span className="ml-auto shrink-0 text-[10px] text-slate-400">例題 {exN}</span>}
+                                      </label>
+                                    );
+                                  })}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+                    <div className="space-y-1.5 border-t border-slate-200 bg-white p-3">
+                      {isExam ? (
+                        <>
+                          <div className="text-xs font-bold text-slate-700">放入難度</div>
+                          <div className="flex flex-wrap gap-2">
+                            {(['basic', 'intermediate', 'advanced'] as ExerciseLevel[]).map((lv) => (
+                              <label
+                                key={lv}
+                                className={`flex items-center gap-1.5 border px-2.5 py-1 text-xs cursor-pointer ${
+                                  examLevels.includes(lv) ? 'border-[#12766e] bg-[#12766e]/10 font-bold' : 'border-slate-300'
+                                }`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={examLevels.includes(lv)}
+                                  onChange={() => toggleLevel(lv)}
+                                  className="h-3.5 w-3.5 accent-[#12766e]"
+                                  data-level={lv}
+                                />
+                                {LEVEL_LABELS[lv]}（{levelCounts[lv]}）
+                              </label>
+                            ))}
+                          </div>
+                          <div className="text-xs text-slate-500">
+                            將放入 {examQuestionCount} 題，依單選、多選、填充、計算、問答分大題
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <label className="flex items-center gap-2 text-xs cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={includeExamples}
+                              onChange={(e) => setIncludeExamples(e.target.checked)}
+                              className="h-4 w-4 accent-[#12766e]"
+                              data-include-examples=""
+                            />
+                            加入觀念例題（含詳解，{exampleCount} 題）
+                          </label>
+                          <label className="flex items-center gap-2 text-xs cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={includeBasicExercises}
+                              onChange={(e) => setIncludeBasicExercises(e.target.checked)}
+                              className="h-4 w-4 accent-[#12766e]"
+                              data-include-basic=""
+                            />
+                            加入基礎練習題（{basicCount} 題）
+                          </label>
+                          <div className="text-xs text-slate-500">已選 {selectedConceptCount} 個觀念</div>
+                        </>
+                      )}
+                    </div>
+                  </div>
                 </div>
-              </>
+              </div>
+            ))}
+
+          {step === 'style' && (
+            <div className="space-y-4">
+              {isExam ? (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-[2fr_3fr]">
+                  {EXAM_LAYOUTS.map((l) => (
+                    <PreviewCard
+                      key={l}
+                      active={layout === l}
+                      onClick={() => setLayout(l)}
+                      src={`${PREVIEW_BASE}/${l}.jpg`}
+                      title={LAYOUT_LABELS[l]}
+                      desc={l === 'exam-a4' ? '一般隨堂測驗、小考' : '段考常用，橫式兩欄'}
+                      dataId={l}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                  {DOCUMENT_STYLE_THEME_LIST.map((preset) => (
+                    <PreviewCard
+                      key={preset.id}
+                      active={styleTheme === preset.id}
+                      onClick={() => setStyleTheme(preset.id)}
+                      src={`${PREVIEW_BASE}/handout-${preset.id}.jpg`}
+                      title={preset.shortName}
+                      desc={preset.desc}
+                      dataId={preset.id}
+                    />
+                  ))}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className={isExam ? 'sm:col-span-2' : ''}>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">{label}名稱</label>
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      setNameEdited(true);
+                    }}
+                    className="h-9 w-full border border-slate-300 px-3 text-sm focus:border-slate-900 focus:outline-none"
+                    data-create-name=""
+                  />
+                </div>
+                {!isExam && (
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-slate-700">紙張</label>
+                    <select
+                      value={layout}
+                      onChange={(e) => setLayout(e.target.value as LayoutPreset)}
+                      className="h-9 w-full border border-slate-300 bg-white px-2.5 text-sm focus:border-slate-900 focus:outline-none"
+                    >
+                      {HANDOUT_LAYOUTS.map((l) => (
+                        <option key={l} value={l}>
+                          {LAYOUT_LABELS[l]}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">署名（選填）</label>
+                  <input
+                    type="text"
+                    value={authorCredit}
+                    onChange={(e) => setAuthorCredit(e.target.value)}
+                    placeholder="例如：王老師 編"
+                    className="h-9 w-full border border-slate-300 px-3 text-sm focus:border-slate-900 focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {step !== 'mode' && (
+          <div className="flex shrink-0 items-center justify-between gap-3 border-t border-slate-300 px-4 py-3 sm:px-5">
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => setStep(step === 'style' ? 'scope' : 'mode')}
+            >
+              <ArrowLeft className="h-4 w-4" /> 上一步
+            </Button>
+            {step === 'scope' ? (
+              <Button type="button" disabled={!scopeReady} onClick={() => setStep('style')} data-create-next="">
+                下一步：{isExam ? '紙張版型' : '選擇樣式'} <ArrowRight className="h-4 w-4" />
+              </Button>
+            ) : (
+              <Button type="button" disabled={!name.trim() || submitting} onClick={submitAssisted} data-create-submit="">
+                {submitting ? '建立中…' : `建立${label}並開始編輯`} <ArrowRight className="h-4 w-4" />
+              </Button>
             )}
           </div>
-
-          {/* Step 3: 5 Graphic Style Cards */}
-          <div>
-            <label className="mb-2 block text-xs font-extrabold uppercase tracking-wide text-slate-700">
-              3. 選擇講義美編版型（決定標題列、觀念框與例題的結構風格）
-            </label>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
-              {DOCUMENT_STYLE_THEME_LIST.map((preset) => {
-                const active = styleTheme === preset.id;
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => setStyleTheme(preset.id)}
-                    className={`flex flex-col justify-between border p-2.5 text-left transition-all cursor-pointer ${
-                      active
-                        ? 'border-2 border-slate-900 bg-indigo-50/60 shadow-[3px_3px_0px_#0f172a]'
-                        : 'border-slate-300 bg-white hover:border-slate-600'
-                    }`}
-                  >
-                    <div>
-                      <div
-                        className="mb-2 flex h-7 w-full items-center justify-between border px-1.5 text-[10px] font-bold"
-                        style={{
-                          backgroundColor: preset.swatchBg,
-                          borderColor: preset.swatchBorder,
-                          color: preset.swatchAccent,
-                        }}
-                      >
-                        <span>題</span>
-                        <span
-                          className="h-2 w-6"
-                          style={{ backgroundColor: preset.swatchAccent }}
-                        />
-                      </div>
-                      <div className="text-xs font-extrabold text-slate-950">{preset.shortName}</div>
-                    </div>
-                    <div className="mt-1 text-[10px] leading-snug text-slate-500">{preset.desc}</div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Step 4: Name, Paper Layout, Author Credit */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="sm:col-span-1">
-              <label className="mb-1 block text-xs font-bold text-slate-700">講義／試卷名稱</label>
-              <input
-                type="text"
-                required
-                value={name}
-                onChange={(e) => {
-                  setName(e.target.value);
-                  setNameEdited(true);
-                }}
-                placeholder="輸入講義或試卷標題"
-                className="h-9 w-full border border-slate-300 px-3 text-sm focus:border-slate-900 focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-bold text-slate-700">紙張與欄數配置</label>
-              <select
-                value={layout}
-                onChange={(e) => setLayout(e.target.value as LayoutPreset)}
-                className="h-9 w-full border border-slate-300 bg-white px-2.5 text-sm focus:border-slate-900 focus:outline-none"
-              >
-                {LAYOUTS.map((l) => (
-                  <option key={l} value={l}>
-                    {LAYOUT_LABELS[l]}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-bold text-slate-700">教師／班系署名（選填）</label>
-              <input
-                type="text"
-                value={authorCredit}
-                onChange={(e) => setAuthorCredit(e.target.value)}
-                placeholder="例如：群翊老師 編授"
-                className="h-9 w-full border border-slate-300 px-3 text-sm focus:border-slate-900 focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
-            <span className="text-xs text-slate-500">
-              {selectedSectionIds.length > 0
-                ? `將鋪排 ${selectedSectionIds.length} 個章節的觀念、例題與基礎練習題（未勾選亦可進入空白編輯）`
-                : '目前未勾選課綱章節，將建立空白講義供自由編輯'}
-            </span>
-            <div className="flex items-center gap-2">
-              <Button type="button" variant="secondary" onClick={onClose}>
-                取消
-              </Button>
-              <Button type="submit" disabled={!name.trim() || submitting}>
-                <Sparkles className="h-4 w-4" />
-                {submitting ? '鋪排中…' : '開始鋪排講義 →'}
-              </Button>
-            </div>
-          </div>
-        </form>
+        )}
       </div>
     </div>
+  );
+}
+
+function PreviewCard({
+  active,
+  onClick,
+  src,
+  title,
+  desc,
+  dataId,
+}: {
+  active: boolean;
+  onClick: () => void;
+  src: string;
+  title: string;
+  desc: string;
+  dataId: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      data-style-card={dataId}
+      className={`flex flex-col border-2 bg-white text-left transition-all cursor-pointer ${
+        active ? 'border-[#12766e] shadow-[4px_4px_0px_#12766e]' : 'border-slate-200 hover:border-slate-500'
+      }`}
+    >
+      <div className="border-b border-slate-200 bg-slate-100 p-1.5">
+        <img src={src} alt={`${title} 預覽`} loading="lazy" className="block w-full border border-slate-300 bg-white" />
+      </div>
+      <div className="flex items-start gap-1.5 p-2">
+        <span
+          className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center border ${
+            active ? 'border-[#12766e] bg-[#12766e] text-white' : 'border-slate-300'
+          }`}
+        >
+          {active && <Check className="h-3 w-3" />}
+        </span>
+        <div>
+          <div className="text-xs font-extrabold text-slate-950">{title}</div>
+          <div className="mt-0.5 text-[10px] leading-snug text-slate-500">{desc}</div>
+        </div>
+      </div>
+    </button>
   );
 }

@@ -800,3 +800,106 @@ export function extractScopedPickerQuestions(
 
   return out;
 }
+
+// ---------------------------------------------------------------------------
+// 自動輔助建立（步驟式精靈）：依老師勾選的觀念／難度鋪排
+// ---------------------------------------------------------------------------
+
+export interface AssistedHandoutOptions {
+  /** 每個模組 id 對應要放入的 concept_id；未列出的模組視為全選 */
+  conceptIdsByModule?: Record<string, string[]>;
+  /** 是否放入觀念例題（worked examples） */
+  includeExamples: boolean;
+  /** 是否放入基礎練習題 */
+  includeBasicExercises: boolean;
+}
+
+/** 依勾選觀念與選項複製出精簡後的模組（不修改原物件） */
+export function filterModuleForHandout(
+  mod: TextbookModule,
+  options: AssistedHandoutOptions,
+): TextbookModule {
+  const wanted = options.conceptIdsByModule?.[mod.id];
+  const concepts = (wanted ? mod.concepts.filter((c) => wanted.includes(c.concept_id)) : mod.concepts).map(
+    (c) => (options.includeExamples ? c : { ...c, worked_examples: [] }),
+  );
+  let exercises: TextbookExercise[] = [];
+  if (options.includeBasicExercises) {
+    const basics = mod.exercises.filter((e) => e.level === 'basic');
+    exercises = basics.length > 0 ? basics : mod.exercises.slice(0, 2);
+  }
+  return { ...mod, concepts, exercises };
+}
+
+export function buildAssistedHandoutContent(
+  modules: TextbookModule[],
+  options: AssistedHandoutOptions,
+  baseUrl = './textbook-modules',
+): ChapterDoc['content'] {
+  const filtered = modules
+    .map((m) => filterModuleForHandout(m, options))
+    .filter((m) => m.concepts.length > 0 || m.exercises.length > 0);
+  return buildMultiModuleChapterContent(filtered, baseUrl);
+}
+
+const EXAM_TYPE_ORDER: Array<TextbookExercise['type']> = [
+  'single_choice',
+  'multi_choice',
+  'fill_in',
+  'calculation',
+  'short_answer',
+];
+
+const EXAM_SECTION_TAGS = ['壹', '貳', '參', '肆', '伍', '陸'];
+
+export interface AssistedExamOptions {
+  levels: Array<TextbookExercise['level']>;
+}
+
+/** 依難度篩選後，按題型（單選→多選→填充→計算→問答）分大題鋪排考卷 */
+export function buildAssistedExamContent(
+  modules: TextbookModule[],
+  examTitle: string,
+  options: AssistedExamOptions,
+): ChapterDoc['content'] {
+  const firstMod = modules[0];
+  const subjectLabel = firstMod?.meta.subject_name || firstMod?.meta.subject || '各科';
+  const blocks: Array<Record<string, unknown>> = [
+    {
+      type: 'examHeader',
+      attrs: {
+        schoolName: '精選評量試卷',
+        examTitle,
+        subjectLabel,
+        showStudentFields: true,
+        showScoreBox: true,
+        bindingLine: false,
+      },
+    },
+  ];
+  const levels = new Set(options.levels);
+  const rangeNote = modules.map((m) => m.meta.section_code || m.meta.section_title).join('、');
+  let sectionIndex = 0;
+  for (const type of EXAM_TYPE_ORDER) {
+    const items: Array<Record<string, unknown>> = [];
+    for (const mod of modules) {
+      for (const ex of mod.exercises) {
+        if (ex.type === type && levels.has(ex.level)) {
+          items.push(textbookExerciseToTipTapExercise(mod.id, ex, [mod.meta.section_title]));
+        }
+      }
+    }
+    if (items.length === 0) continue;
+    blocks.push({
+      type: 'subtitleBar',
+      attrs: {
+        tag: EXAM_SECTION_TAGS[sectionIndex] ?? String(sectionIndex + 1),
+        title: EXERCISE_TYPE_LABELS[type] ?? type,
+        note: sectionIndex === 0 ? `範圍：${rangeNote}` : `共 ${items.length} 題`,
+      },
+    });
+    blocks.push(...items);
+    sectionIndex++;
+  }
+  return blocks as unknown as ChapterDoc['content'];
+}

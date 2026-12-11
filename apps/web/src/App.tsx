@@ -8,17 +8,19 @@ import {
 } from '@lectern/model';
 import { DOCUMENT_STYLE_THEMES } from '@lectern/editor';
 import {
-  buildExamFromModulesContent,
-  buildMultiModuleChapterContent,
+  buildAssistedExamContent,
+  buildAssistedHandoutContent,
   fetchTextbookModule,
   describeWordImportReport,
   importWordFileWithReport,
 } from '@lectern/packs';
 import { Badge, Button, Card, RollingTriangleLoader } from '@lectern/ui';
 import {
+  BookOpen,
   Cloud,
   Download,
   FileArchive,
+  FileText,
   FolderOpen,
   HardDrive,
   Plus,
@@ -29,6 +31,7 @@ import {
 import {
   CreateProjectModal,
   type CreateHandoutSubmitPayload,
+  type DocMode,
 } from './components/CreateProjectModal.js';
 import { WorkspaceView } from './components/WorkspaceView.js';
 import { CloudPanel } from './cloud/CloudPanel.js';
@@ -45,12 +48,30 @@ function triggerDownload(bytes: Uint8Array, filename: string) {
   URL.revokeObjectURL(url);
 }
 
+function buildBlankExamContent(title: string) {
+  return [
+    {
+      type: 'examHeader',
+      attrs: {
+        schoolName: '',
+        examTitle: title,
+        subjectLabel: '',
+        showStudentFields: true,
+        showScoreBox: true,
+        bindingLine: false,
+      },
+    },
+    { type: 'subtitleBar', attrs: { tag: '壹', title: '選擇題', note: '' } },
+    { type: 'paragraph' },
+  ];
+}
+
 export function App() {
   const idbStorage = useMemo(() => new IndexedDbStorageAdapter(), []);
   const [activeStorage, setActiveStorage] = useState<StorageAdapter>(idbStorage);
   const [projects, setProjects] = useState<ProjectMeta[]>([]);
   const [currentProject, setCurrentProject] = useState<ProjectMeta | null>(null);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [createMode, setCreateMode] = useState<DocMode | null>(null);
   const [layoutLoading, setLayoutLoading] = useState<string | null>(null);
   const [online, setOnline] = useState(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true,
@@ -89,14 +110,14 @@ export function App() {
 
   const handleCreateProject = async (payload: CreateHandoutSubmitPayload) => {
     setErrorMsg(null);
-    setModalOpen(false);
-    setLayoutLoading('正在依所選版型鋪排模組化觀念與例題…');
+    setCreateMode(null);
+    setLayoutLoading(payload.manual ? `正在建立空白${payload.docMode === 'exam' ? '考卷' : '講義'}…` : '正在依所選範圍與樣式鋪排觀念與例題…');
     try {
       const [modules] = await Promise.all([
         payload.selectedModulePaths.length > 0
           ? Promise.all(payload.selectedModulePaths.map((p) => fetchTextbookModule(p)))
           : Promise.resolve([]),
-        new Promise<void>((resolve) => setTimeout(resolve, 550)),
+        new Promise<void>((resolve) => setTimeout(resolve, payload.manual ? 200 : 550)),
       ]);
 
       const created = await idbStorage.createProject({
@@ -114,9 +135,17 @@ export function App() {
       const content =
         modules.length > 0
           ? payload.docMode === 'exam'
-            ? buildExamFromModulesContent(modules, payload.name)
-            : buildMultiModuleChapterContent(modules)
-          : [
+            ? buildAssistedExamContent(modules, payload.name, {
+                levels: payload.examLevels ?? ['basic'],
+              })
+            : buildAssistedHandoutContent(modules, {
+                conceptIdsByModule: payload.conceptIdsByModule,
+                includeExamples: payload.includeExamples ?? true,
+                includeBasicExercises: payload.includeBasicExercises ?? true,
+              })
+          : payload.docMode === 'exam'
+            ? buildBlankExamContent(payload.name)
+            : [
               {
                 type: 'titleBar',
                 attrs: {
@@ -271,9 +300,6 @@ export function App() {
             <img src="./icon.svg" alt="課頁 PageOut" className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 border border-slate-300" />
             <div className="min-w-0">
               <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-950 truncate">課頁 PageOut</h1>
-              <p className="text-[11px] sm:text-xs text-slate-500 truncate">
-                各科目教師講義編製、模組化觀念排版與教學白板系統
-              </p>
             </div>
           </div>
 
@@ -311,13 +337,41 @@ export function App() {
           </div>
         )}
 
+        <section className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="新增">
+          <button
+            type="button"
+            onClick={() => setCreateMode('handout')}
+            data-create-open="handout"
+            className="group flex items-center gap-4 border-2 border-[#12766e] bg-[#12766e] p-4 sm:p-5 text-left text-white transition-all hover:shadow-[5px_5px_0px_#0f172a] cursor-pointer"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-white/80">
+              <BookOpen className="h-6 w-6" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-lg sm:text-xl font-extrabold">新增講義</span>
+              <span className="block text-xs sm:text-sm text-white/80">手工排版或依章節觀念自動鋪排</span>
+            </span>
+            <Plus className="h-6 w-6 shrink-0 transition-transform group-hover:rotate-90" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setCreateMode('exam')}
+            data-create-open="exam"
+            className="group flex items-center gap-4 border-2 border-slate-900 bg-white p-4 sm:p-5 text-left text-slate-950 transition-all hover:shadow-[5px_5px_0px_#0f172a] cursor-pointer"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-slate-900">
+              <FileText className="h-6 w-6" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-lg sm:text-xl font-extrabold">新增考卷</span>
+              <span className="block text-xs sm:text-sm text-slate-500">手工出題或依範圍與難度自動組卷</span>
+            </span>
+            <Plus className="h-6 w-6 shrink-0 transition-transform group-hover:rotate-90" />
+          </button>
+        </section>
+
         <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <h2 className="text-base sm:text-lg font-extrabold text-slate-950">我的講義與試卷</h2>
-            <p className="text-xs sm:text-sm text-slate-500">
-              勾選課綱章節自動鋪排模組化觀念與例題，隨時抽題擴充、一鍵輸出學生版與教師版 PDF。
-            </p>
-          </div>
+          <h2 className="text-base sm:text-lg font-extrabold text-slate-950">我的講義與試卷</h2>
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             <input
               ref={fileInputRef}
@@ -355,10 +409,6 @@ export function App() {
                 開啟本機資料夾
               </Button>
             )}
-            <Button onClick={() => setModalOpen(true)} className="col-span-2 sm:col-span-1 justify-center">
-              <Plus className="h-4 w-4 shrink-0" />
-              編製新講義／試卷
-            </Button>
           </div>
         </section>
 
@@ -371,13 +421,9 @@ export function App() {
           {projects.length === 0 ? (
             <Card className="flex flex-col items-center justify-center border-dashed p-12 text-center">
               <p className="mb-2 text-base font-bold text-slate-800">尚無講義或試卷</p>
-              <p className="mb-5 max-w-md text-sm text-slate-500">
-                點選「編製新講義／試卷」勾選章節與美編版型，系統將自動為您鋪排模組化觀念、例題與基礎練習題。
+              <p className="max-w-md text-sm text-slate-500">
+                從上方「新增講義」或「新增考卷」開始。
               </p>
-              <Button onClick={() => setModalOpen(true)}>
-                <Plus className="h-4 w-4" />
-                編製第一份講義
-              </Button>
             </Card>
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -461,8 +507,8 @@ export function App() {
       )}
 
       <CreateProjectModal
-        open={modalOpen}
-        onClose={() => setModalOpen(false)}
+        mode={createMode}
+        onClose={() => setCreateMode(null)}
         onCreate={handleCreateProject}
       />
 
