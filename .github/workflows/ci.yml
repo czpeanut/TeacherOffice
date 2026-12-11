@@ -22,3 +22,10 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
+
+  pageout-db:
+    # 課頁雲端資料：在拋棄式 PostgreSQL 驗證結構、權限隔離與搬出流程（不連 Supabase）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: deploy/pageout/test/run-local.sh
