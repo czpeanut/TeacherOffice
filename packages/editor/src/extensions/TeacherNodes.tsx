@@ -759,15 +759,14 @@ function ClozeView({ node, updateAttributes }: NodeViewProps) {
     <NodeViewWrapper as="span" className="relative inline-block mx-1 align-baseline">
       <span
         onClick={() => setEditing((v) => !v)}
-        className={`inline-flex items-center border-b-2 px-2 py-0.5 text-sm cursor-pointer ${
-          edition === 'teacher'
-            ? 'border-rose-400 bg-rose-50/60 font-semibold text-rose-700'
-            : 'border-slate-700 bg-slate-100/70 text-transparent select-none min-w-[4rem]'
+        className={`inline-flex min-w-[4rem] items-center border-b-2 border-slate-700 px-2 py-0.5 text-sm cursor-pointer ${
+          edition === 'teacher' ? 'text-[#12766e]' : 'text-transparent select-none'
         }`}
         title="點擊編輯填空答案"
       >
         {index ? <span className="mr-1 text-xs text-slate-600 select-text">({index})</span> : null}
-        {edition === 'teacher' ? answer : '　　　　'}
+        {/* 兩版都排入答案文字（學生版透明），底線長度與換行位置才會一致 */}
+        {answer}
       </span>
       {editing && (
         <div
@@ -899,24 +898,9 @@ export const ZhuyinExtension = Node.create({
 
 // 4. AnswerSpace (作答空間)
 function AnswerSpaceView({ node, updateAttributes, deleteNode }: NodeViewProps) {
-  const { edition } = useEditorContext();
+  // 教師版與學生版保留同樣的作答空間，兩版頁數與題目位置才會一致
   const mode = (node.attrs.mode as string) ?? 'lines';
   const amount = Number(node.attrs.amount ?? 4);
-
-  if (edition === 'teacher') {
-    return (
-      <NodeViewWrapper
-        className="my-1 border border-dashed border-slate-300 bg-slate-50 px-3 py-1 text-xs text-slate-400 flex items-center justify-between"
-        data-lp-chrome=""
-        contentEditable={false}
-      >
-        <span>作答空間已收合（{mode} × {amount}，學生版顯示）</span>
-        <button type="button" onClick={deleteNode} className="text-rose-500 cursor-pointer">
-          移除
-        </button>
-      </NodeViewWrapper>
-    );
-  }
 
   return (
     <NodeViewWrapper
@@ -1072,7 +1056,7 @@ function ChoicesView({ node, updateAttributes, deleteNode }: NodeViewProps) {
                 data-lp-content=""
                 type="button"
                 onClick={() => updateItem(idx, { isCorrect: !item.isCorrect })}
-                className={`shrink-0 cursor-pointer ${markCorrect ? 'font-bold text-[#12766e] underline underline-offset-2' : ''}`}
+                className={`shrink-0 cursor-pointer ${markCorrect ? 'text-[#12766e] underline underline-offset-2' : ''}`}
                 title="點擊設為正解"
               >
                 {getLabel(idx)}
@@ -1129,13 +1113,8 @@ function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   const showDetail = node.attrs.showDetail !== false;
   const [editingShort, setEditingShort] = useState(false);
 
-  if (edition === 'student') {
-    return (
-      <NodeViewWrapper className="my-1 hidden" aria-hidden="true">
-        <NodeViewContent />
-      </NodeViewWrapper>
-    );
-  }
+  // 學生版與教師版版面必須完全一致：學生版保留同樣的空間，只是不顯示（等同作答留白）
+  const editionHide = edition === 'student' ? ' invisible' : '';
 
   const shortAnswerEditor = editingShort ? (
     <input
@@ -1170,7 +1149,11 @@ function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   if (!showDetail) {
     ensureExamCss();
     return (
-      <NodeViewWrapper className="lp-hover-scope relative my-0.5" data-solution-mode="short">
+      <NodeViewWrapper
+        className={`lp-hover-scope relative my-0.5${editionHide}`}
+        data-solution-mode="short"
+        aria-hidden={edition === 'student' ? 'true' : undefined}
+      >
         <FloatTools className="-top-6">
           <button
             type="button"
@@ -1217,7 +1200,7 @@ function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
             : 'font-serif text-xs font-bold text-slate-900';
 
   return (
-    <NodeViewWrapper className={wrapperClass}>
+    <NodeViewWrapper className={`${wrapperClass}${editionHide}`} aria-hidden={edition === 'student' ? 'true' : undefined}>
       <div className="mb-1.5 flex items-center justify-between gap-2 text-xs" contentEditable={false}>
         <div className="flex flex-wrap items-center gap-2 min-w-0 flex-1">
           <span className={`inline-flex shrink-0 items-center gap-1 ${badgeClass}`}>
@@ -1312,7 +1295,7 @@ function QuestionBlockView({
   editor,
   getPos,
 }: NodeViewProps) {
-  const { edition, styleTheme, examMode, onSendToBoard, onSaveToBank, onOpenQuestionPicker } =
+  const { styleTheme, examMode, onSendToBoard, onSaveToBank, onOpenQuestionPicker } =
     useEditorContext();
   const st = resolveStyleTheme(styleTheme);
   const isExample = node.type.name === 'example';
@@ -1497,11 +1480,6 @@ function QuestionBlockView({
         </div>
 
         <div className="flex flex-wrap items-center gap-1 text-slate-600 print:hidden">
-          {edition === 'student' && (
-            <span className="mr-1 inline-flex items-center gap-0.5 text-[11px] text-slate-400">
-              <EyeOff className="h-3 w-3" /> 學生版
-            </span>
-          )}
           <button
             type="button"
             onClick={() => moveTopLevelNode(editor, getPos, -1)}

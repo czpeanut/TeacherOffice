@@ -717,7 +717,7 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
                               className="h-4 w-4 accent-[#12766e]"
                               data-include-examples=""
                             />
-                            加入觀念例題（含詳解，{exampleCount} 題）
+                            加入觀念例題（{exampleCount} 題）
                           </label>
                           <label className="flex items-center gap-2 text-xs cursor-pointer">
                             <input
@@ -729,18 +729,16 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
                             />
                             加入基礎練習題（{basicCount} 題）
                           </label>
-                          {includeBasicExercises && (
-                            <label className="ml-6 flex items-center gap-2 text-xs cursor-pointer">
-                              <input
-                                type="checkbox"
-                                checked={includeDetail}
-                                onChange={(e) => setIncludeDetail(e.target.checked)}
-                                className="h-3.5 w-3.5 accent-[#12766e]"
-                                data-include-detail=""
-                              />
-                              練習題教師版附完整詳解（不勾選只顯示簡答）
-                            </label>
-                          )}
+                          <label className="flex items-center gap-2 text-xs cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={includeDetail}
+                              onChange={(e) => setIncludeDetail(e.target.checked)}
+                              className="h-4 w-4 accent-[#12766e]"
+                              data-include-detail=""
+                            />
+                            教師版附完整詳解（不勾選時例題與練習題只顯示簡答）
+                          </label>
                           <div className="text-xs text-slate-500">已選 {selectedConceptCount} 個觀念</div>
                         </>
                       )}

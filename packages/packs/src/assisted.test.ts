@@ -93,3 +93,27 @@ describe('assisted builders', () => {
     expect(types(all).filter((x) => x === 'subtitleBar')).toHaveLength(3);
   });
 });
+
+describe('deriveShortAnswer', () => {
+  it('takes the final value of each sub-question', async () => {
+    const { deriveShortAnswer } = await import('./modularTextbook.js');
+    expect(deriveShortAnswer('將 $x$ 代入：\n$$-6 + a = -6$$\n$$a = -6 + 6 = 0$$')).toBe('$0$');
+    expect(
+      deriveShortAnswer(
+        '(1) 結果為負：\n$$(-4) \\times 15 = -100 \\times 30 = -3000$$\n(2) 分配律：\n$$199 \\times (-23) = -4600 + 23 = -4577$$',
+      ),
+    ).toBe('(1) $-3000$；(2) $-4577$');
+    expect(deriveShortAnswer('$$\\begin{aligned} x &= 1 \\\\ &= \\frac{10}{21} \\end{aligned}$$')).toBe(
+      '$\\frac{10}{21}$',
+    );
+    expect(deriveShortAnswer('只有文字說明')).toBe('');
+    expect(
+      deriveShortAnswer(
+        '1. $203^2 = (200+3)^2 = 41209$\n2. $(99.5)^2 = 9900.25$',
+        '計算下列各式的值：\n1. $203^2$\n2. $(99.5)^2$',
+      ),
+    ).toBe('(1) $41209$；(2) $9900.25$');
+    expect(deriveShortAnswer('說明略。\n5. 答案：(C)')).toBe('(C)');
+    expect(deriveShortAnswer('推論如下。故兩者互為因果')).toBe('兩者互為因果');
+  });
+});
