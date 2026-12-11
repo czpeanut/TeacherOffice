@@ -260,7 +260,8 @@ function visualToNodes(
           kind: 'svg',
           caption: vis.caption || '概念流程圖',
           svgMarkup: mermaidToSvg(vis.code),
-          widthPercent: 90,
+          mermaidCode: vis.code,
+          widthPercent: 100,
         },
       },
     ];
@@ -268,10 +269,36 @@ function visualToNodes(
   return [];
 }
 
+/** 估計選項在版面上的寬度（以中文字寬 em 計） */
+export function estimateOptionWidthEm(text: string): number {
+  const plain = text
+    .replace(/\\(?:d?frac|sqrt|text|mathrm|left|right)/g, ' ')
+    .replace(/\\[a-zA-Z]+/g, 'x')
+    .replace(/[{}$^_\\]/g, '');
+  let w = 0;
+  for (const ch of plain) w += /[⺀-￿]/.test(ch) ? 1 : 0.55;
+  return w;
+}
+
+/** 台灣考卷慣例：短選項一列兩個，否則一個選項一列 */
+export function chooseOptionColumns(options: string[], narrow = true): 1 | 2 {
+  const limit = narrow ? 8 : 17;
+  return options.every((o) => estimateOptionWidthEm(o.replace(/^\([A-Za-z0-9]+\)\s*/, '')) <= limit) ? 2 : 1;
+}
+
+export interface ExerciseNodeOptions {
+  /** 教師版是否顯示完整詳解；預設只顯示簡答 */
+  showDetail?: boolean;
+  /** 欄寬較窄（雙欄考卷）時選項較容易換成一列一個 */
+  narrow?: boolean;
+  points?: number;
+}
+
 function textbookExerciseToTipTapExercise(
   modId: string,
   ex: TextbookExercise,
   extraTags?: string[],
+  opts: ExerciseNodeOptions = {},
 ): Record<string, unknown> {
   const exContent: Array<Record<string, unknown>> = [
     ...markdownToParagraphNodes(ex.question_md),
@@ -287,7 +314,7 @@ function textbookExerciseToTipTapExercise(
       type: 'choices',
       attrs: {
         multiple: ex.type === 'multi_choice',
-        columns: ex.options.every((o) => o.length <= 16) ? 4 : 2,
+        columns: chooseOptionColumns(ex.options, opts.narrow ?? true),
         items: ex.options.map((opt, idx) => {
           const letter = String.fromCharCode(65 + idx);
           const cleanText = opt.replace(/^\([A-Za-z0-9]+\)\s*/, '');
@@ -311,6 +338,7 @@ function textbookExerciseToTipTapExercise(
     attrs: {
       teacherOnly: true,
       shortAnswer: ex.answer,
+      showDetail: opts.showDetail ?? false,
     },
     content: markdownToParagraphNodes(ex.explanation_md || `參考答案：${ex.answer}`),
   });
@@ -319,7 +347,7 @@ function textbookExerciseToTipTapExercise(
     type: 'exercise',
     attrs: {
       id: `${modId}-${ex.exercise_id}`,
-      points: 5,
+      points: opts.points ?? 5,
       difficulty: ex.level === 'basic' ? 'easy' : ex.level === 'advanced' ? 'hard' : 'medium',
       tags: extraTags ?? [],
     },
@@ -343,7 +371,7 @@ function textbookExerciseToTipTapExample(
       type: 'choices',
       attrs: {
         multiple: ex.type === 'multi_choice',
-        columns: ex.options.every((o) => o.length <= 16) ? 4 : 2,
+        columns: chooseOptionColumns(ex.options, false),
         items: ex.options.map((opt, idx) => {
           const letter = String.fromCharCode(65 + idx);
           const cleanText = opt.replace(/^\([A-Za-z0-9]+\)\s*/, '');
@@ -802,7 +830,7 @@ export function extractScopedPickerQuestions(
 }
 
 // ---------------------------------------------------------------------------
-// 自動輔助建立（步驟式精靈）：依老師勾選的觀念／難度鋪排
+// 自動輔助建立（步驟式精靈）：依老師勾選的觀念／題型／難度鋪排
 // ---------------------------------------------------------------------------
 
 export interface AssistedHandoutOptions {
@@ -812,6 +840,8 @@ export interface AssistedHandoutOptions {
   includeExamples: boolean;
   /** 是否放入基礎練習題 */
   includeBasicExercises: boolean;
+  /** 練習題教師版是否附完整詳解（預設只給簡答） */
+  includeExerciseDetail?: boolean;
 }
 
 /** 依勾選觀念與選項複製出精簡後的模組（不修改原物件） */
@@ -839,10 +869,22 @@ export function buildAssistedHandoutContent(
   const filtered = modules
     .map((m) => filterModuleForHandout(m, options))
     .filter((m) => m.concepts.length > 0 || m.exercises.length > 0);
-  return buildMultiModuleChapterContent(filtered, baseUrl);
+  const blocks = buildMultiModuleChapterContent(filtered, baseUrl) as unknown as Array<Record<string, unknown>>;
+  if (options.includeExerciseDetail) {
+    for (const b of blocks) {
+      if (b.type !== 'exercise') continue;
+      for (const c of (b.content as Array<Record<string, unknown>>) ?? []) {
+        if (c.type === 'solution') c.attrs = { ...(c.attrs as object), showDetail: true };
+      }
+    }
+  }
+  return blocks as unknown as ChapterDoc['content'];
 }
 
-const EXAM_TYPE_ORDER: Array<TextbookExercise['type']> = [
+export type ExerciseType = TextbookExercise['type'];
+export type ExerciseLevel = TextbookExercise['level'];
+
+export const EXAM_TYPE_ORDER: ExerciseType[] = [
   'single_choice',
   'multi_choice',
   'fill_in',
@@ -850,25 +892,96 @@ const EXAM_TYPE_ORDER: Array<TextbookExercise['type']> = [
   'short_answer',
 ];
 
-const EXAM_SECTION_TAGS = ['壹', '貳', '參', '肆', '伍', '陸'];
+export const EXAM_TYPE_TITLES: Record<ExerciseType, string> = {
+  single_choice: '單一選擇題',
+  multi_choice: '多重選擇題',
+  fill_in: '填充題',
+  calculation: '計算題',
+  short_answer: '問答題',
+};
+
+export const EXAM_TYPE_DEFAULT_POINTS: Record<ExerciseType, number> = {
+  single_choice: 4,
+  multi_choice: 5,
+  fill_in: 4,
+  calculation: 8,
+  short_answer: 8,
+};
+
+const EXAM_SECTION_TAGS = ['一', '二', '三', '四', '五', '六'];
+const LEVEL_ORDER: ExerciseLevel[] = ['basic', 'intermediate', 'advanced'];
 
 export interface AssistedExamOptions {
-  levels: Array<TextbookExercise['level']>;
+  levels: ExerciseLevel[];
+  /** 每種題型最多放幾題；未指定則全放，0 代表不放 */
+  typeCounts?: Partial<Record<ExerciseType, number>>;
+  /** 個別章節（模組 id）排除的題型 */
+  excludedTypesByModule?: Record<string, ExerciseType[]>;
+  /** 教師版附完整詳解（預設只給簡答） */
+  includeDetail?: boolean;
+  /** 雙欄版面（選項欄寬較窄） */
+  twoColumn?: boolean;
+  pointsByType?: Partial<Record<ExerciseType, number>>;
 }
 
-/** 依難度篩選後，按題型（單選→多選→填充→計算→問答）分大題鋪排考卷 */
+export interface PickedExamGroup {
+  type: ExerciseType;
+  items: Array<{ mod: TextbookModule; ex: TextbookExercise }>;
+}
+
+/** 某章節在指定難度下各題型的可用題數 */
+export function countExercisesByType(
+  mod: TextbookModule,
+  levels: ExerciseLevel[],
+): Record<ExerciseType, number> {
+  const out = Object.fromEntries(EXAM_TYPE_ORDER.map((t) => [t, 0])) as Record<ExerciseType, number>;
+  for (const ex of mod.exercises) {
+    if (levels.includes(ex.level)) out[ex.type] = (out[ex.type] ?? 0) + 1;
+  }
+  return out;
+}
+
+/** 依範圍、題型、難度挑出題目（各章節輪流取，同章節由易到難） */
+export function pickExamExercises(modules: TextbookModule[], options: AssistedExamOptions): PickedExamGroup[] {
+  const levels = new Set(options.levels);
+  const modIndex = new Map(modules.map((m, i) => [m.id, i]));
+  const out: PickedExamGroup[] = [];
+  for (const type of EXAM_TYPE_ORDER) {
+    const perModule = modules.map((mod) => {
+      if (options.excludedTypesByModule?.[mod.id]?.includes(type)) return [];
+      return mod.exercises
+        .filter((ex) => ex.type === type && levels.has(ex.level))
+        .sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level))
+        .map((ex) => ({ mod, ex }));
+    });
+    const available = perModule.reduce((n, l) => n + l.length, 0);
+    const limit = Math.min(available, options.typeCounts?.[type] ?? available);
+    if (limit <= 0) continue;
+    const picked: PickedExamGroup['items'] = [];
+    for (let round = 0; picked.length < limit; round++) {
+      for (const list of perModule) {
+        if (round < list.length && picked.length < limit) picked.push(list[round]);
+      }
+    }
+    picked.sort((a, b) => (modIndex.get(a.mod.id) ?? 0) - (modIndex.get(b.mod.id) ?? 0));
+    out.push({ type, items: picked });
+  }
+  return out;
+}
+
+/** 依題型（單選→多選→填充→計算→問答）分大題鋪排考卷 */
 export function buildAssistedExamContent(
   modules: TextbookModule[],
   examTitle: string,
   options: AssistedExamOptions,
 ): ChapterDoc['content'] {
   const firstMod = modules[0];
-  const subjectLabel = firstMod?.meta.subject_name || firstMod?.meta.subject || '各科';
+  const subjectLabel = firstMod?.meta.subject_name || firstMod?.meta.subject || '';
   const blocks: Array<Record<string, unknown>> = [
     {
       type: 'examHeader',
       attrs: {
-        schoolName: '精選評量試卷',
+        schoolName: '',
         examTitle,
         subjectLabel,
         showStudentFields: true,
@@ -877,29 +990,25 @@ export function buildAssistedExamContent(
       },
     },
   ];
-  const levels = new Set(options.levels);
-  const rangeNote = modules.map((m) => m.meta.section_code || m.meta.section_title).join('、');
-  let sectionIndex = 0;
-  for (const type of EXAM_TYPE_ORDER) {
-    const items: Array<Record<string, unknown>> = [];
-    for (const mod of modules) {
-      for (const ex of mod.exercises) {
-        if (ex.type === type && levels.has(ex.level)) {
-          items.push(textbookExerciseToTipTapExercise(mod.id, ex, [mod.meta.section_title]));
-        }
-      }
-    }
-    if (items.length === 0) continue;
+  pickExamExercises(modules, options).forEach((g, i) => {
+    const points = options.pointsByType?.[g.type] ?? EXAM_TYPE_DEFAULT_POINTS[g.type];
     blocks.push({
       type: 'subtitleBar',
       attrs: {
-        tag: EXAM_SECTION_TAGS[sectionIndex] ?? String(sectionIndex + 1),
-        title: EXERCISE_TYPE_LABELS[type] ?? type,
-        note: sectionIndex === 0 ? `範圍：${rangeNote}` : `共 ${items.length} 題`,
+        tag: EXAM_SECTION_TAGS[i] ?? String(i + 1),
+        title: EXAM_TYPE_TITLES[g.type],
+        note: `每題 ${points} 分，共 ${points * g.items.length} 分`,
       },
     });
-    blocks.push(...items);
-    sectionIndex++;
-  }
+    for (const { mod, ex } of g.items) {
+      blocks.push(
+        textbookExerciseToTipTapExercise(mod.id, ex, [mod.meta.section_title], {
+          showDetail: options.includeDetail ?? false,
+          narrow: options.twoColumn ?? true,
+          points,
+        }),
+      );
+    }
+  });
   return blocks as unknown as ChapterDoc['content'];
 }

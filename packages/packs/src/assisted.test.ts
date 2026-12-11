@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildAssistedExamContent,
   buildAssistedHandoutContent,
+  chooseOptionColumns,
   filterModuleForHandout,
   type TextbookModule,
 } from './modularTextbook.js';
@@ -54,6 +55,32 @@ describe('assisted builders', () => {
     const c = buildAssistedHandoutContent([mod], { includeExamples: true, includeBasicExercises: false });
     expect(types(c)).not.toContain('exercise');
     expect(types(c)).toContain('example');
+  });
+
+  it('exam honours type counts, per-section exclusions and short-answer default', () => {
+    const c = buildAssistedExamContent([mod], 'T', {
+      levels: ['basic', 'intermediate'],
+      typeCounts: { single_choice: 1, calculation: 0 },
+    }) as unknown as Array<{ type: string; attrs?: Record<string, unknown>; content?: Array<{ type: string; attrs?: Record<string, unknown> }> }>;
+    expect(c.filter((b) => b.type === 'exercise')).toHaveLength(2);
+    const sol = c.find((b) => b.type === 'exercise')!.content!.find((x) => x.type === 'solution')!;
+    expect(sol.attrs!.showDetail).toBe(false);
+    const bars = c.filter((b) => b.type === 'subtitleBar').map((b) => b.attrs!.title);
+    expect(bars).toEqual(['單一選擇題', '填充題']);
+    const ex = buildAssistedExamContent([mod], 'T', {
+      levels: ['basic'],
+      excludedTypesByModule: { m1: ['fill_in'] },
+      includeDetail: true,
+    }) as unknown as Array<{ type: string; content?: Array<{ type: string; attrs?: Record<string, unknown> }> }>;
+    const ex1 = ex.filter((b) => b.type === 'exercise');
+    expect(ex1).toHaveLength(1);
+    expect(ex1[0].content!.find((x) => x.type === 'solution')!.attrs!.showDetail).toBe(true);
+  });
+
+  it('chooses two options per row only when they are short', () => {
+    expect(chooseOptionColumns(['$1$', '$2$', '$3$', '$4$'])).toBe(2);
+    expect(chooseOptionColumns(['這是一個很長很長很長的選項敘述', '短'])).toBe(1);
+    expect(chooseOptionColumns(['這是一個稍長的選項敘述', '短'], false)).toBe(2);
   });
 
   it('exam groups by type in fixed order and filters level', () => {

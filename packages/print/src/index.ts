@@ -21,7 +21,7 @@ interface GenericNode {
 export function getPrintCss(options: PrintRenderOptions): string {
   const layout = options.layout ?? 'handout';
   const isB4 = layout === 'exam-b4';
-  const isTwoCol = layout === 'exam-a4' || layout === 'exam-b4';
+  const isTwoCol = layout === 'exam-a4' || layout === 'exam-b4'; // exam-single：A4 單欄
   const pageSize = isB4 ? 'B4 landscape' : layout === 'booklet' ? 'A5 portrait' : 'A4 portrait';
 
   return `

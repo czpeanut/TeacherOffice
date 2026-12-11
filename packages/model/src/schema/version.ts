@@ -35,6 +35,8 @@ const projectMigrations: Record<number, MigrationFn> = {
     schemaVersion: 3,
     recordings: Array.isArray(raw.recordings) ? raw.recordings : [],
   }),
+  // v3 -> v4: 新增 'exam-single'（A4 單欄考卷）版面；既有資料不需轉換
+  3: (raw) => ({ ...raw, schemaVersion: 4 }),
 };
 
 export function migrateProjectMeta(rawInput: unknown): ProjectMeta {

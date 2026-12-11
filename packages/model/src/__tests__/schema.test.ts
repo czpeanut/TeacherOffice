@@ -3,6 +3,8 @@ import {
   BoardSchema,
   ChapterDocSchema,
   CURRENT_SCHEMA_VERSION,
+  isExamLayout,
+  isTwoColumnLayout,
   LessonRecordingDataSchema,
   lessonAssetNames,
   migrateProjectMeta,
@@ -210,10 +212,49 @@ describe('zod schemas and migrations', () => {
   it('migrates v2 projects to v3 with an empty lesson recording list', () => {
     const base = { id: 'p', name: '段考', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
     const v2 = migrateProjectMeta({ ...base, schemaVersion: 2, pageSetup: { paperSize: 'A4' } });
-    expect(v2.schemaVersion).toBe(3);
+    expect(v2.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
     expect(v2.recordings).toEqual([]);
     const v1 = migrateProjectMeta({ ...base, schemaVersion: 1, layout: 'handout' });
     expect(v1.recordings).toEqual([]);
+  });
+
+  it('migrates v3 projects to v4 and accepts the single-column exam layout', () => {
+    const base = { id: 'p', name: '段考', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+    const v3 = migrateProjectMeta({ ...base, schemaVersion: 3, layout: 'exam-a4', recordings: [] });
+    expect(v3.schemaVersion).toBe(4);
+    expect(v3.layout).toBe('exam-a4');
+    const single = migrateProjectMeta({ ...base, schemaVersion: 4, layout: 'exam-single' });
+    expect(single.layout).toBe('exam-single');
+    expect(isExamLayout('exam-single')).toBe(true);
+    expect(isTwoColumnLayout('exam-single')).toBe(false);
+    expect(isExamLayout('handout')).toBe(false);
+  });
+
+  it('keeps solution showDetail and figure mermaidCode attributes', () => {
+    const doc = ChapterDocSchema.parse({
+      schemaVersion: 1,
+      id: 'c',
+      title: 't',
+      type: 'doc',
+      content: [
+        {
+          type: 'exercise',
+          attrs: { id: 'q1' },
+          content: [
+            { type: 'paragraph', content: [{ type: 'text', text: '題' }] },
+            {
+              type: 'solution',
+              attrs: { teacherOnly: true, shortAnswer: '(A)', showDetail: false },
+              content: [{ type: 'paragraph', content: [{ type: 'text', text: '解' }] }],
+            },
+          ],
+        },
+        { type: 'figure', attrs: { kind: 'svg', svgMarkup: '<svg/>', mermaidCode: 'flowchart LR\n A-->B' } },
+      ],
+    });
+    const json = JSON.stringify(doc);
+    expect(json).toContain('"showDetail":false');
+    expect(json).toContain('mermaidCode');
   });
 
   it('validates lesson recording data and asset names', () => {

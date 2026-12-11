@@ -13,6 +13,8 @@ export interface EditorContextValue {
   edition: EditionMode;
   choiceStyle: ChoiceStyle;
   styleTheme: DocumentStyleTheme;
+  /** 考卷版面：題目以題號／作答括號／大題呈現 */
+  examMode?: boolean;
   onSendToBoard?: (nodeJson: Record<string, unknown>, label: string) => void;
   onSaveToBank?: (nodeJson: Record<string, unknown>) => void;
   onOpenQuestionPicker?: (req?: QuestionPickerOpenRequest) => void;

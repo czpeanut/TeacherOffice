@@ -172,6 +172,9 @@ export function usePagedLayout(
       el.dataset.type === 'pageBreak' ||
       el.classList.contains('lectern-page-break') ||
       Boolean(el.querySelector('[data-page-break]'));
+    // 章節標題列一律從新的一頁頁首開始
+    const isPageStart = (el: HTMLElement) =>
+      el.classList.contains('node-titleBar') || el.dataset.type === 'titleBar';
     const isHeadingLike = (el: HTMLElement) =>
       /^H[1-3]$/.test(el.tagName) ||
       el.classList.contains('node-subtitleBar') ||
@@ -237,6 +240,7 @@ export function usePagedLayout(
             span: isSpan(b.el),
             pageBreak: isBreak(b.el),
             keepWithNext: isHeadingLike(b.el),
+            pageStart: isPageStart(b.el),
             rows: tr ? tr.heights.map((h, k) => (k === tr.heights.length - 1 ? h + (stride - b.height) : h)) : undefined,
             head: tr ? tr.head : undefined,
           };

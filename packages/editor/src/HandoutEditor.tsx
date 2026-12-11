@@ -49,7 +49,13 @@ import {
   type EditionMode,
   type QuestionPickerOpenRequest,
 } from './EditorContext.js';
-import { DOCUMENT_STYLE_THEME_LIST, DOCUMENT_STYLE_THEMES, resolveStyleTheme } from './themePresets.js';
+import {
+  DOCUMENT_STYLE_THEME_LIST,
+  DOCUMENT_STYLE_THEMES,
+  EXAM_STYLE_THEMES,
+  EXAM_STYLE_THEME_LIST,
+  resolveStyleTheme,
+} from './themePresets.js';
 import { createHandoutExtensions } from './handoutExtensions.js';
 import {
   EDITOR_CONTENT_CLASS,
@@ -77,6 +83,8 @@ export interface HandoutEditorProps {
   footerLeft?: string;
   /** Two-column exam layout (controlled by the project's layout preset when provided). */
   twoColumns?: boolean;
+  /** 考卷版面：題號、作答括號、大題與考卷樣式 */
+  examMode?: boolean;
   onTwoColumnsChange?: (twoColumns: boolean) => void;
   onChange: (docJson: Record<string, unknown>) => void;
   onSplitChapter?: (beforeContent: unknown[], afterContent: unknown[]) => void;
@@ -322,6 +330,7 @@ export function HandoutEditor({
   styleTheme = 'buxiban',
   onStyleThemeChange,
   twoColumns: twoColumnsProp,
+  examMode = false,
   onTwoColumnsChange,
   pageSetup: pageSetupProp,
   onPageSetupChange,
@@ -527,7 +536,7 @@ export function HandoutEditor({
   const pageCount = paginatedCount;
 
   const activeTheme = resolveStyleTheme(styleTheme);
-  const activeThemePreset = DOCUMENT_STYLE_THEMES[activeTheme];
+  const activeThemePreset = examMode ? EXAM_STYLE_THEMES[activeTheme] : DOCUMENT_STYLE_THEMES[activeTheme];
 
   return (
     <EditorContext.Provider
@@ -535,6 +544,7 @@ export function HandoutEditor({
         edition,
         choiceStyle,
         styleTheme: activeTheme,
+        examMode,
         onSendToBoard,
         onSaveToBank,
         onOpenQuestionPicker,
@@ -602,7 +612,10 @@ export function HandoutEditor({
                   title="切換講義版型風格（5 種）"
                 >
                   <span className="px-1 text-[11px] font-semibold text-slate-500">版型：</span>
-                  {DOCUMENT_STYLE_THEME_LIST.map((preset) => {
+                  {(examMode
+                    ? EXAM_STYLE_THEME_LIST.map((p) => ({ ...DOCUMENT_STYLE_THEMES[p.id], shortName: p.shortName, desc: p.desc }))
+                    : DOCUMENT_STYLE_THEME_LIST
+                  ).map((preset) => {
                     const active = activeTheme === preset.id;
                     return (
                       <button

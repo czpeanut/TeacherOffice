@@ -93,3 +93,15 @@ describe('layoutBlocks', () => {
     expect(r.placements[1]?.fragments?.[0]).toMatchObject({ page: 1, y: 0, rowStart: 0 });
   });
 });
+
+describe('layoutBlocks pageStart', () => {
+  it('starts a chapter title bar on a new page unless the page is empty', () => {
+    const r = layoutBlocks(
+      [{ h: 50, pageStart: true }, { h: 100 }, { h: 60, pageStart: true }, { h: 40 }],
+      { bodyH: 1000, columns: 1 },
+    );
+    expect(r.placements.map((p) => p?.page)).toEqual([0, 0, 1, 1]);
+    expect(r.placements[2]?.y).toBe(0);
+    expect(r.pageCount).toBe(2);
+  });
+});
