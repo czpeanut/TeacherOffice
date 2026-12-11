@@ -102,13 +102,15 @@
           "example_id": "ex-01",
           "title": "範例 1：含摩擦力的牛頓第二定律計算",
           "problem_md": "質量 $2\\ \\text{kg}$ 的木塊靜置於水平桌面上，今施以水平向右 $10\\ \\text{N}$ 的拉力，若木塊與桌面間的動摩擦力為 $4\\ \\text{N}$，求木塊獲得的加速度大小。",
-          "solution_md": "1. 計算水平方向合力：$\\text{合力} = F - f = 10 - 4 = 6\\ \\text{N}$（向右）。\n2. 代入 $\\text{合力} = ma$：\n$$6 = 2 \\times a \\implies a = 3\\ \\text{m/s}^2$$"
+          "solution_md": "1. 計算水平方向合力：$\\text{合力} = F - f = 10 - 4 = 6\\ \\text{N}$（向右）。\n2. 代入 $\\text{合力} = ma$：\n$$6 = 2 \\times a \\implies a = 3\\ \\text{m/s}^2$$",
+          "answer_md": "$3\\ \\text{m/s}^2$"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：F-a 關係圖判讀質量",
           "problem_md": "甲、乙兩物體在光滑水平面上受不同水平定力作用，若甲質量為 $3\\ \\text{kg}$，施力 $12\\ \\text{N}$；乙質量為 $6\\ \\text{kg}$，施力 $12\\ \\text{N}$，試比較兩者加速度之比。",
-          "solution_md": "依 $a = \\dfrac{F}{m}$：\n1. 甲之加速度 $a_甲 = \\dfrac{12}{3} = 4\\ \\text{m/s}^2$。\n2. 乙之加速度 $a_乙 = \\dfrac{12}{6} = 2\\ \\text{m/s}^2$。\n3. 故 $a_甲 : a_乙 = 4 : 2 = 2 : 1$（受力相同時，加速度與質量成反比）。"
+          "solution_md": "依 $a = \\dfrac{F}{m}$：\n1. 甲之加速度 $a_甲 = \\dfrac{12}{3} = 4\\ \\text{m/s}^2$。\n2. 乙之加速度 $a_乙 = \\dfrac{12}{6} = 2\\ \\text{m/s}^2$。\n3. 故 $a_甲 : a_乙 = 4 : 2 = 2 : 1$（受力相同時，加速度與質量成反比）。",
+          "answer_md": "$2:1$"
         }
       ],
       "common_mistakes": [

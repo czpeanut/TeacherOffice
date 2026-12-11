@@ -146,14 +146,16 @@
           "title": "範例 1：連綴動詞與及物／不及物動詞高頻陷阱",
           "problem_md": "選出文法完全正確的選項：\nAt the meeting, the manager ______ the budget issue, and his tone sounded ______.\n(A) discussed about; seriously  (B) discussed; serious  (C) discussed about; serious  (D) discussed; seriously",
           "hint_md": "先判斷 `discuss` 是否為及物動詞；再判斷 `sound`（聽起來）是否為連綴動詞。",
-          "solution_md": "答案：**`(B)`**\n- 解析：\n  1. `discuss` 為**完全及物動詞**，直接接受詞 `the budget issue`，不可加 `about`。\n  2. `sound`（聽起來）為**連綴動詞**，後方須接形容詞 `serious` 作主詞補語（形容 `his tone`），不可用副詞 `seriously`。"
+          "solution_md": "答案：**`(B)`**\n- 解析：\n  1. `discuss` 為**完全及物動詞**，直接接受詞 `the budget issue`，不可加 `about`。\n  2. `sound`（聽起來）為**連綴動詞**，後方須接形容詞 `serious` 作主詞補語（形容 `his tone`），不可用副詞 `seriously`。",
+          "answer_md": "(B)"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：第五句型使役與感官動詞的主被動補語判斷",
           "problem_md": "填入適當的動詞形式：\n1. Because his car broke down, Leo had it ______ (repair) at the garage.\n2. When I walked past the classroom, I heard someone ______ (play) the piano inside.",
           "hint_md": "判斷「受詞」與「補語動詞」之間是主動還是被動關係。",
-          "solution_md": "1. **repaired**：受詞 `it`（車子）與 `repair`（修理）為**被動關係**（車子「被」修理），故使役動詞 `have` 後接過去分詞 `repaired`。\n2. **playing**：受詞 `someone` 主動彈鋼琴，且題意強調走過教室時「正在」聽到，感官動詞 `heard` 後接現在分詞 `playing`（若強調聽到完整一首過程可用原形 `play`，此處進行感更自然）。"
+          "solution_md": "1. **repaired**：受詞 `it`（車子）與 `repair`（修理）為**被動關係**（車子「被」修理），故使役動詞 `have` 後接過去分詞 `repaired`。\n2. **playing**：受詞 `someone` 主動彈鋼琴，且題意強調走過教室時「正在」聽到，感官動詞 `heard` 後接現在分詞 `playing`（若強調聽到完整一首過程可用原形 `play`，此處進行感更自然）。",
+          "answer_md": "1. repaired；2. playing"
         }
       ]
     },
@@ -262,14 +264,16 @@
           "title": "範例 3：過去完成式與未來完成式的基準時間判別",
           "problem_md": "填入適當的動詞時態：\n1. By the time the firefighters arrived, the fire ______ (destroy) half of the warehouse.\n2. By the end of this semester, we ______ (learn) more than 1,500 new words.",
           "hint_md": "第 1 題基準點 `arrived` 是過去式；第 2 題基準點 `the end of this semester` 尚未到來（未來時間）。",
-          "solution_md": "1. **had destroyed**：`arrived` 為過去時間點，「大火燒毀倉庫」發生在消防員抵達之前，屬「過去的過去」，故用過去完成式 `had destroyed`。\n2. **will have learned**：`By the end of this semester` 為未來時間期限，表示屆時將已完成累積，故用未來完成式 `will have learned`。"
+          "solution_md": "1. **had destroyed**：`arrived` 為過去時間點，「大火燒毀倉庫」發生在消防員抵達之前，屬「過去的過去」，故用過去完成式 `had destroyed`。\n2. **will have learned**：`By the end of this semester` 為未來時間期限，表示屆時將已完成累積，故用未來完成式 `will have learned`。",
+          "answer_md": "1. had destroyed；2. will have learned"
         },
         {
           "example_id": "ex-04",
           "title": "範例 4：when / if 名詞子句與副詞子句的時態陷阱",
           "problem_md": "單選題：*Nobody knows when the typhoon ______ Taiwan, but we will cancel the trip if it ______ tomorrow.*\n(A) hits; comes  (B) will hit; will come  (C) hits; will come  (D) will hit; comes",
           "hint_md": "判斷兩個子句分別是 `knows` 的受詞（名詞子句）還是表達條件的副詞子句。",
-          "solution_md": "答案：**`(D)`**\n- 解析：\n  1. 第一格 `when the typhoon ... Taiwan` 作及物動詞 `knows` 的受詞，為**名詞子句**（譯為「颱風何時會襲擊臺灣」），須依真實未來時間用 `will hit`。\n  2. 第二格 `if it ... tomorrow` 為**條件副詞子句**（譯為「如果明天它來的話」），主句為未來式 `will cancel`，故條件子句須以現在簡單式 `comes` 代替未來式。"
+          "solution_md": "答案：**`(D)`**\n- 解析：\n  1. 第一格 `when the typhoon ... Taiwan` 作及物動詞 `knows` 的受詞，為**名詞子句**（譯為「颱風何時會襲擊臺灣」），須依真實未來時間用 `will hit`。\n  2. 第二格 `if it ... tomorrow` 為**條件副詞子句**（譯為「如果明天它來的話」），主句為未來式 `will cancel`，故條件子句須以現在簡單式 `comes` 代替未來式。",
+          "answer_md": "(D)"
         }
       ]
     }

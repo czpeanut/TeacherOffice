@@ -115,7 +115,8 @@
           "title": "範例 1：正多邊形內外角計算與星形角度和",
           "problem_md": "1. 若一個正 $n$ 邊形的每一個內角都是 $140^\\circ$，求 $n$。\n2. 如五角星形（五個尖角分別為 $\\angle A, \\angle B, \\angle C, \\angle D, \\angle E$），求 $\\angle A + \\angle B + \\angle C + \\angle D + \\angle E$ 的度數。",
           "hint_md": "第 1 題先求單一外角 $= 180^\\circ - 140^\\circ$；第 2 題利用三角形外角定理把五個角集中到中間一個三角形內。",
-          "solution_md": "1. 單一外角 $= 180^\\circ - 140^\\circ = 40^\\circ$，故邊數 $n = \\frac{360^\\circ}{40^\\circ} = 9$（正九邊形）。\n2. 由外角定理，將不相鄰兩角兩兩集中到五角星中間小三角形的兩個外角（或內角和），五個頂角總和恆為三角形內角和 $= 180^\\circ$。"
+          "solution_md": "1. 單一外角 $= 180^\\circ - 140^\\circ = 40^\\circ$，故邊數 $n = \\frac{360^\\circ}{40^\\circ} = 9$（正九邊形）。\n2. 由外角定理，將不相鄰兩角兩兩集中到五角星中間小三角形的兩個外角（或內角和），五個頂角總和恆為三角形內角和 $= 180^\\circ$。",
+          "answer_md": "(1) $n=9$；(2) $180^\\circ$"
         }
       ]
     },
@@ -203,7 +204,8 @@
           "title": "範例 2：全等性質的判別與幾何證明應用",
           "problem_md": "在正方形 $ABCD$ 中，延長 $\\overline{BC}$ 至 $E$，若點 $F$ 在 $\\overline{CD}$ 上且 $\\overline{CF} = \\overline{CE}$，連接 $\\overline{BF}$ 與 $\\overline{DE}$。\n1. 試證明 $\\triangle BCF \\cong \\triangle DCE$。\n2. 若 $\\angle CBF = 28^\\circ$，求 $\\angle EDC$ 與 $\\angle AED$（設 $DE$ 與 $BF$ 交於 $G$，求 $\\angle BGD$）。",
           "hint_md": "利用正方形邊長相等（$\\overline{BC} = \\overline{DC}$）與內角皆為 $90^\\circ$，檢查夾角兩邊。",
-          "solution_md": "1. 在 $\\triangle BCF$ 與 $\\triangle DCE$ 中：\n   - $\\overline{BC} = \\overline{DC}$（正方形邊長相等）\n   - $\\angle BCF = \\angle DCE = 90^\\circ$（平角兩側皆直角）\n   - $\\overline{CF} = \\overline{CE}$（已知）\n   因此 $\\triangle BCF \\cong \\triangle DCE$（**SAS 全等**）。\n2. 由全等對應角相等，得 $\\angle EDC = \\angle CBF = 28^\\circ$。\n   又 $\\angle BFC = 90^\\circ - 28^\\circ = 62^\\circ = \\angle DFG$（對頂角），在 $\\triangle DFG$ 中：\n   $\\angle DGF = 180^\\circ - 28^\\circ - 62^\\circ = 90^\\circ$，故 $\\angle BGD = 90^\\circ$（即 $\\overline{BF} \\perp \\overline{DE}$）。"
+          "solution_md": "1. 在 $\\triangle BCF$ 與 $\\triangle DCE$ 中：\n   - $\\overline{BC} = \\overline{DC}$（正方形邊長相等）\n   - $\\angle BCF = \\angle DCE = 90^\\circ$（平角兩側皆直角）\n   - $\\overline{CF} = \\overline{CE}$（已知）\n   因此 $\\triangle BCF \\cong \\triangle DCE$（**SAS 全等**）。\n2. 由全等對應角相等，得 $\\angle EDC = \\angle CBF = 28^\\circ$。\n   又 $\\angle BFC = 90^\\circ - 28^\\circ = 62^\\circ = \\angle DFG$（對頂角），在 $\\triangle DFG$ 中：\n   $\\angle DGF = 180^\\circ - 28^\\circ - 62^\\circ = 90^\\circ$，故 $\\angle BGD = 90^\\circ$（即 $\\overline{BF} \\perp \\overline{DE}$）。",
+          "answer_md": "(1) SAS 全等；(2) $\\angle EDC=28^\\circ$，$\\angle BGD=90^\\circ$"
         }
       ]
     }

@@ -104,14 +104,16 @@
           "title": "範例 1：A 字型相似求線段長",
           "problem_md": "在 $\\triangle ABC$ 中，$D$、$E$ 分別在 $\\overline{AB}$、$\\overline{AC}$ 上，且 $\\overline{DE} // \\overline{BC}$。若 $\\overline{AD} = 6$，$\\overline{DB} = 4$，$\\overline{DE} = 9$，求 $\\overline{BC}$ 的長度。",
           "hint_md": "利用平行線同位角相等，先證明 $\\triangle ADE \\sim \\triangle ABC$（AA 相似）。",
-          "solution_md": "1. 因為 $\\overline{DE} // \\overline{BC}$，所以 $\\angle ADE = \\angle B$、$\\angle AED = \\angle C$（同位角相等）。\n2. 故 $\\triangle ADE \\sim \\triangle ABC$（**AA 相似**）。\n3. 對應邊成比例：\n$$\\frac{\\overline{AD}}{\\overline{AB}} = \\frac{\\overline{DE}}{\\overline{BC}} \\implies \\frac{6}{6+4} = \\frac{9}{\\overline{BC}}$$\n4. 解得 $\\frac{6}{10} = \\frac{9}{\\overline{BC}} \\implies \\overline{BC} = \\frac{90}{6} = 15$。"
+          "solution_md": "1. 因為 $\\overline{DE} // \\overline{BC}$，所以 $\\angle ADE = \\angle B$、$\\angle AED = \\angle C$（同位角相等）。\n2. 故 $\\triangle ADE \\sim \\triangle ABC$（**AA 相似**）。\n3. 對應邊成比例：\n$$\\frac{\\overline{AD}}{\\overline{AB}} = \\frac{\\overline{DE}}{\\overline{BC}} \\implies \\frac{6}{6+4} = \\frac{9}{\\overline{BC}}$$\n4. 解得 $\\frac{6}{10} = \\frac{9}{\\overline{BC}} \\implies \\overline{BC} = \\frac{90}{6} = 15$。",
+          "answer_md": "$\\overline{BC}=15$"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：直角三角形子母相似",
           "problem_md": "在直角 $\\triangle ABC$ 中，$\\angle BAC = 90^\\circ$，$\\overline{AD} \\perp \\overline{BC}$ 於 $D$。若 $\\overline{BD} = 4$，$\\overline{DC} = 9$，求 $\\overline{AD}$ 與 $\\overline{AB}$。",
           "hint_md": "證明 $\\triangle ABD \\sim \\triangle CAD$ 與 $\\triangle ABD \\sim \\triangle CBA$。",
-          "solution_md": "1. 由互餘關係得 $\\angle BAD = \\angle C$，又 $\\angle ADB = \\angle CDA = 90^\\circ$，故 $\\triangle ABD \\sim \\triangle CAD$（AA 相似）。\n2. 由母子相似性質（比例中項）：\n   - $\\overline{AD}^2 = \\overline{BD} \\times \\overline{DC} = 4 \\times 9 = 36 \\implies \\overline{AD} = 6$\n   - $\\overline{AB}^2 = \\overline{BD} \\times \\overline{BC} = 4 \\times (4+9) = 52 \\implies \\overline{AB} = 2\\sqrt{13}$"
+          "solution_md": "1. 由互餘關係得 $\\angle BAD = \\angle C$，又 $\\angle ADB = \\angle CDA = 90^\\circ$，故 $\\triangle ABD \\sim \\triangle CAD$（AA 相似）。\n2. 由母子相似性質（比例中項）：\n   - $\\overline{AD}^2 = \\overline{BD} \\times \\overline{DC} = 4 \\times 9 = 36 \\implies \\overline{AD} = 6$\n   - $\\overline{AB}^2 = \\overline{BD} \\times \\overline{BC} = 4 \\times (4+9) = 52 \\implies \\overline{AB} = 2\\sqrt{13}$",
+          "answer_md": "$\\overline{AD}=6$，$\\overline{AB}=2\\sqrt{13}$"
         }
       ],
       "common_mistakes": [

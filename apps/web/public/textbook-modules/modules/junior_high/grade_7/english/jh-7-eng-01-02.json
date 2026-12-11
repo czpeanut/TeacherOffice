@@ -83,7 +83,8 @@
           "title": "範例 1：冠詞綜合填空",
           "problem_md": "請在空格中填入 `a`、`an`、`the` 或打 `X`（不填）：\n1. That is ____ orange eraser. ____ eraser is from Japan.\n2. Kevin is ____ honest boy, and he is in ____ junior high school uniform.",
           "hint_md": "第 1 題第一次提到用不定冠詞，第二次提到改用定冠詞；第 2 題注意 `honest` 的 `h` 不發音，而 `junior` 以 /dʒ/ 子音開頭。",
-          "solution_md": "1. 第一格後方為母音開頭的 `orange`，填 **an**；第二格指前句剛提過的橡皮擦（特指），填 **The**。\n2. `honest` 開頭 `h` 不發音（母音開頭），填 **an**；`junior` 為子音開頭，填 **a**。"
+          "solution_md": "1. 第一格後方為母音開頭的 `orange`，填 **an**；第二格指前句剛提過的橡皮擦（特指），填 **The**。\n2. `honest` 開頭 `h` 不發音（母音開頭），填 **an**；`junior` 為子音開頭，填 **a**。",
+          "answer_md": "1. an／The；2. an／a"
         }
       ]
     },
@@ -163,7 +164,8 @@
           "title": "範例 2：單數句改寫為複數句",
           "problem_md": "將下列單數句改為複數句（數字以外的名詞與動詞皆須配合改寫）：\n1. `The woman has a cute baby.` → 改為 `Two ...`\n2. `Look! A yellow leaf is on the box.` → 改為 `Look! Some ...`",
           "hint_md": "注意 `woman`、`baby`、`leaf`、`box` 的複數拼法，並同步調整動詞 `is → are`。",
-          "solution_md": "1. **Two women have cute babies.**（注意 `woman` 變 `women`，`baby` 去 y 加 `ies`，且拿掉 `a`）\n2. **Look! Some yellow leaves are on the boxes.**（`leaf` 去 f 加 `ves`，`is` 改 `are`，`box` 加 `es`）"
+          "solution_md": "1. **Two women have cute babies.**（注意 `woman` 變 `women`，`baby` 去 y 加 `ies`，且拿掉 `a`）\n2. **Look! Some yellow leaves are on the boxes.**（`leaf` 去 f 加 `ves`，`is` 改 `are`，`box` 加 `es`）",
+          "answer_md": "1. Two women have cute babies.；2. Look! Some yellow leaves are on the boxes."
         }
       ]
     },
@@ -242,7 +244,8 @@
           "title": "範例 3：指示代名詞問答與單複數互換",
           "problem_md": "依提示作答或改寫：\n1. `Is that your notebook?`（請寫出肯定簡答與否定簡答）\n2. `What is this? It is a cherry.`（整組改為複數句）",
           "hint_md": "第 1 題 `that` 在簡答中必須換成 `it`；第 2 題 `this` 的複數是 `these`，`cherry` 去 y 加 `ies`。",
-          "solution_md": "1. 肯定簡答：**Yes, it is.** ／ 否定簡答：**No, it isn't.**\n2. **What are these? They are cherries.**"
+          "solution_md": "1. 肯定簡答：**Yes, it is.** ／ 否定簡答：**No, it isn't.**\n2. **What are these? They are cherries.**",
+          "answer_md": "1. Yes, it is.／No, it isn't.；2. What are these? They are cherries."
         }
       ]
     }

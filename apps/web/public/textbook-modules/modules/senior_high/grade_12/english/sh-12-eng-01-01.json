@@ -105,7 +105,8 @@
           "title": "範例 1：轉承詞精準選填與錯誤訂正",
           "problem_md": "請選出最適當的選項並修正錯誤句子：\n1. ____ the rapid advancement of renewable energy, fossil fuels still dominate global power generation.\n   (A) Although  (B) Despite  (C) However  (D) Whereas\n2. 請修改以下逗號拼接句：`Online learning offers great flexibility, therefore, students must develop strong self-discipline.`",
           "hint_md": "第 1 題先看空格後方是 `the rapid advancement...`（名詞片語）還是完整子句；第 2 題檢查 `therefore` 的詞性。",
-          "solution_md": "1. 正解為 **(B) Despite**。空格後方 `the rapid advancement of renewable energy` 為**名詞片語**，沒有動詞，因此須填入介系詞 `Despite`；(A)(D) 皆須接完整子句，(C) 為副詞且後方須有逗號隔開完整子句。\n2. `therefore` 為連接副詞，不可僅以逗號連接兩個子句。應改寫為：`Online learning offers great flexibility; therefore, students must develop strong self-discipline.` 或 `Online learning offers great flexibility, so students must develop strong self-discipline.`。"
+          "solution_md": "1. 正解為 **(B) Despite**。空格後方 `the rapid advancement of renewable energy` 為**名詞片語**，沒有動詞，因此須填入介系詞 `Despite`；(A)(D) 皆須接完整子句，(C) 為副詞且後方須有逗號隔開完整子句。\n2. `therefore` 為連接副詞，不可僅以逗號連接兩個子句。應改寫為：`Online learning offers great flexibility; therefore, students must develop strong self-discipline.` 或 `Online learning offers great flexibility, so students must develop strong self-discipline.`。",
+          "answer_md": "1. (B) Despite；2. Online learning offers great flexibility; therefore, students must develop strong self-discipline."
         }
       ]
     },
@@ -178,7 +179,8 @@
           "title": "範例 2：診斷並重寫平庸主題句",
           "problem_md": "某生針對題目「Should High Schools Ban Smartphones on Campus?」寫了以下第一段主題句：\n> *Nowadays, almost every high school student has a smartphone, and it is a big issue.*\n\n請指出此句作為主題句的兩項缺點，並改寫為立場明確（贊成限制使用）的高分主題句。",
           "hint_md": "檢查此句是否具備「明確立場（Controlling Idea）」以及是否能讓讀者預期後文的具體論點（例如：上課專心度、面對面互動）。",
-          "solution_md": "**原句缺點**：\n1. 前半句「幾乎每位高中生都有手機」僅為**一般常識／事實陳述**。\n2. 後半句 `it is a big issue` 過於空泛（Vague），沒有明確表達作者究竟支持或反對校園禁手機，也看不出本段要論證的面向。\n\n**改寫示範（贊成校園規範手機）**：\n> *Restricting smartphone use on campus plays a vital role in minimizing classroom distractions and fostering genuine face-to-face communication among students.*\n（說明：以動名詞片語 `Restricting smartphone use on campus` 當主詞，明確給出「減少課堂分心」與「促進真實互動」兩個可展開論述的 Controlling Ideas。）"
+          "solution_md": "**原句缺點**：\n1. 前半句「幾乎每位高中生都有手機」僅為**一般常識／事實陳述**。\n2. 後半句 `it is a big issue` 過於空泛（Vague），沒有明確表達作者究竟支持或反對校園禁手機，也看不出本段要論證的面向。\n\n**改寫示範（贊成校園規範手機）**：\n> *Restricting smartphone use on campus plays a vital role in minimizing classroom distractions and fostering genuine face-to-face communication among students.*\n（說明：以動名詞片語 `Restricting smartphone use on campus` 當主詞，明確給出「減少課堂分心」與「促進真實互動」兩個可展開論述的 Controlling Ideas。）",
+          "answer_md": "缺點：前半為一般事實陳述，後半 it is a big issue 空泛無立場；改寫：Restricting smartphone use on campus plays a vital role in minimizing classroom distractions and fostering genuine face-to-face communication among students."
         }
       ]
     },
@@ -259,7 +261,8 @@
           "title": "範例 3：平庸句型升級改寫實戰",
           "problem_md": "請依括號內提示的高級句型，改寫下列兩個句子：\n1. People can achieve sustainable development only by balancing economic growth and environmental protection.（將 `Only by...` 移至句首改寫為倒裝句）\n2. Because the city was devastated by the typhoon, it spent months rebuilding its infrastructure.（改寫為分詞構句）",
           "hint_md": "第 1 題注意 `Only by + V-ing` 後方主要子句須將助動詞 `can` 移至主詞 `people` 前；第 2 題確認前後主詞皆為 `the city`，採被動分詞構句保留過去分詞。",
-          "solution_md": "1. **Only by balancing economic growth and environmental protection can people achieve sustainable development.**\n   （解析：`Only`＋介系詞片語置於句首，主要子句助動詞 `can` 倒裝至主詞 `people` 之前。）\n2. **Devastated by the typhoon, the city spent months rebuilding its infrastructure.**\n   （解析：原句 `Because the city was devastated...` 為主詞一致的被動副詞子句，省略連接詞 `Because`、主詞 `the city` 與 Be 動詞 `was`，保留過去分詞 `Devastated` 即成精簡的高分開頭。）"
+          "solution_md": "1. **Only by balancing economic growth and environmental protection can people achieve sustainable development.**\n   （解析：`Only`＋介系詞片語置於句首，主要子句助動詞 `can` 倒裝至主詞 `people` 之前。）\n2. **Devastated by the typhoon, the city spent months rebuilding its infrastructure.**\n   （解析：原句 `Because the city was devastated...` 為主詞一致的被動副詞子句，省略連接詞 `Because`、主詞 `the city` 與 Be 動詞 `was`，保留過去分詞 `Devastated` 即成精簡的高分開頭。）",
+          "answer_md": "1. Only by balancing economic growth and environmental protection can people achieve sustainable development. 2. Devastated by the typhoon, the city spent months rebuilding its infrastructure."
         }
       ]
     }

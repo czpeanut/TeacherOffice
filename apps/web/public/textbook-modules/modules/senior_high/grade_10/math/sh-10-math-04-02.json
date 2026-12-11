@@ -114,14 +114,16 @@
           "title": "範例 1：已知三角比值與象限求其他三角比",
           "problem_md": "已知 $\\theta$ 為第三象限角，且 $\\cos\\theta = -\\frac{5}{13}$，求 $\\sin\\theta$ 與 $\\tan\\theta$ 的值。",
           "hint_md": "由定義 $\\cos\\theta = \\frac{x}{r} = \\frac{-5}{13}$ 可設 $x=-5, r=13$，再依第三象限 $y<0$ 求出 $y$。",
-          "solution_md": "1. 由廣義角定義 $\\cos\\theta = \\frac{x}{r} = -\\frac{5}{13}$，因 $r > 0$ 且 $\\theta$ 在第三象限（$x < 0, y < 0$），取終邊上一點 $P(x, y)$ 令 $x = -5,\\ r = 13$。\n2. 由 $x^2 + y^2 = r^2$ 得：\n   $$y = -\\sqrt{13^2 - (-5)^2} = -\\sqrt{144} = -12$$\n3. 代入定義求值：\n   $$\\sin\\theta = \\frac{y}{r} = -\\frac{12}{13}, \\qquad \\tan\\theta = \\frac{y}{x} = \\frac{-12}{-5} = \\frac{12}{5}$$"
+          "solution_md": "1. 由廣義角定義 $\\cos\\theta = \\frac{x}{r} = -\\frac{5}{13}$，因 $r > 0$ 且 $\\theta$ 在第三象限（$x < 0, y < 0$），取終邊上一點 $P(x, y)$ 令 $x = -5,\\ r = 13$。\n2. 由 $x^2 + y^2 = r^2$ 得：\n   $$y = -\\sqrt{13^2 - (-5)^2} = -\\sqrt{144} = -12$$\n3. 代入定義求值：\n   $$\\sin\\theta = \\frac{y}{r} = -\\frac{12}{13}, \\qquad \\tan\\theta = \\frac{y}{x} = \\frac{-12}{-5} = \\frac{12}{5}$$",
+          "answer_md": "$\\sin\\theta=-\\dfrac{12}{13}$，$\\tan\\theta=\\dfrac{12}{5}$"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：廣義角三角比與轉換公式化簡",
           "problem_md": "計算 $\\sin 210^\\circ \\cdot \\cos(-300^\\circ) + \\tan 135^\\circ \\cdot \\sin 90^\\circ$ 的值。",
           "hint_md": "分別利用負角性質與同界角／參考角算出每一項的三角比值。",
-          "solution_md": "1. **逐項求值**：\n   - $\\sin 210^\\circ = \\sin(180^\\circ + 30^\\circ) = -\\sin 30^\\circ = -\\frac{1}{2}$。\n   - $\\cos(-300^\\circ) = \\cos 300^\\circ = \\cos(360^\\circ - 60^\\circ) = \\cos 60^\\circ = \\frac{1}{2}$。\n   - $\\tan 135^\\circ = \\tan(180^\\circ - 45^\\circ) = -\\tan 45^\\circ = -1$。\n   - $\\sin 90^\\circ = 1$。\n2. **代回計算**：\n   $$\\left(-\\frac{1}{2}\\right) \\times \\frac{1}{2} + (-1) \\times 1 = -\\frac{1}{4} - 1 = -\\frac{5}{4}$$"
+          "solution_md": "1. **逐項求值**：\n   - $\\sin 210^\\circ = \\sin(180^\\circ + 30^\\circ) = -\\sin 30^\\circ = -\\frac{1}{2}$。\n   - $\\cos(-300^\\circ) = \\cos 300^\\circ = \\cos(360^\\circ - 60^\\circ) = \\cos 60^\\circ = \\frac{1}{2}$。\n   - $\\tan 135^\\circ = \\tan(180^\\circ - 45^\\circ) = -\\tan 45^\\circ = -1$。\n   - $\\sin 90^\\circ = 1$。\n2. **代回計算**：\n   $$\\left(-\\frac{1}{2}\\right) \\times \\frac{1}{2} + (-1) \\times 1 = -\\frac{1}{4} - 1 = -\\frac{5}{4}$$",
+          "answer_md": "$-\\dfrac{5}{4}$"
         }
       ]
     },
@@ -200,7 +202,8 @@
           "title": "範例 3：極坐標與直角坐標的雙向轉換",
           "problem_md": "(1) 將極坐標 $A[6, 150^\\circ]$ 轉換為直角坐標 $(x, y)$。\n(2) 將直角坐標 $B(2\\sqrt{3}, -2)$ 轉換為極坐標 $[r, \\theta]$（其中 $r > 0,\\ 0^\\circ \\le \\theta < 360^\\circ$）。",
           "hint_md": "(1) 直接代入 $x=r\\cos\\theta, y=r\\sin\\theta$；(2) 先算 $r$，再依點 $B$ 在第四象限求極角。",
-          "solution_md": "1. **極坐標轉直角坐標**：\n   - $x = 6\\cos 150^\\circ = 6 \\times \\left(-\\frac{\\sqrt{3}}{2}\\right) = -3\\sqrt{3}$\n   - $y = 6\\sin 150^\\circ = 6 \\times \\frac{1}{2} = 3$\n   - 故 $A$ 的直角坐標為 $(-3\\sqrt{3}, 3)$。\n2. **直角坐標轉極坐標**：\n   - $r = \\sqrt{(2\\sqrt{3})^2 + (-2)^2} = \\sqrt{12 + 4} = \\sqrt{16} = 4$。\n   - 因 $\\cos\\theta = \\frac{2\\sqrt{3}}{4} = \\frac{\\sqrt{3}}{2}$ 且 $\\sin\\theta = \\frac{-2}{4} = -\\frac{1}{2}$，點 $B$ 在第四象限，故參考角為 $30^\\circ$，得 $\\theta = 360^\\circ - 30^\\circ = 330^\\circ$。\n   - 故 $B$ 的極坐標為 $[4, 330^\\circ]$。"
+          "solution_md": "1. **極坐標轉直角坐標**：\n   - $x = 6\\cos 150^\\circ = 6 \\times \\left(-\\frac{\\sqrt{3}}{2}\\right) = -3\\sqrt{3}$\n   - $y = 6\\sin 150^\\circ = 6 \\times \\frac{1}{2} = 3$\n   - 故 $A$ 的直角坐標為 $(-3\\sqrt{3}, 3)$。\n2. **直角坐標轉極坐標**：\n   - $r = \\sqrt{(2\\sqrt{3})^2 + (-2)^2} = \\sqrt{12 + 4} = \\sqrt{16} = 4$。\n   - 因 $\\cos\\theta = \\frac{2\\sqrt{3}}{4} = \\frac{\\sqrt{3}}{2}$ 且 $\\sin\\theta = \\frac{-2}{4} = -\\frac{1}{2}$，點 $B$ 在第四象限，故參考角為 $30^\\circ$，得 $\\theta = 360^\\circ - 30^\\circ = 330^\\circ$。\n   - 故 $B$ 的極坐標為 $[4, 330^\\circ]$。",
+          "answer_md": "(1) $(-3\\sqrt{3},3)$；(2) $[4,330^\\circ]$"
         }
       ]
     }

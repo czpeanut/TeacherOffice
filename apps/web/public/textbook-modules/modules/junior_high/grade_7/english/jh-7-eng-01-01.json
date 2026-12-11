@@ -150,7 +150,8 @@
           "title": "範例 1：人稱代名詞與 Be 動詞填空",
           "problem_md": "請填入正確的代名詞或 Be 動詞：\n1. Look at the boy. ____ name is Eric. ____ is my classmate.\n2. Amy and I ____ in Class 702. ____ teacher is Miss Lin.",
           "hint_md": "先判斷空格後面是否有「名詞」（有名詞通常填所有格），再判斷主詞是單數還是複數（`Amy and I` 代表「我們」）。",
-          "solution_md": "1. 第一格後方有 `name`（名詞），需填所有格 **His**；第二格當主詞指代 `the boy`，填主格 **He**。\n2. `Amy and I` 為第一人稱複數（等於 `we`），故 Be 動詞用 **are**；第二句後方有 `teacher`，表「我們的老師」，填所有格 **Our**。"
+          "solution_md": "1. 第一格後方有 `name`（名詞），需填所有格 **His**；第二格當主詞指代 `the boy`，填主格 **He**。\n2. `Amy and I` 為第一人稱複數（等於 `we`），故 Be 動詞用 **are**；第二句後方有 `teacher`，表「我們的老師」，填所有格 **Our**。",
+          "answer_md": "1. His／He；2. are／Our"
         }
       ]
     },
@@ -221,7 +222,8 @@
           "title": "範例 2：Be 動詞句型改寫",
           "problem_md": "依提示改寫句子：\n1. `Mr. Wang is a math teacher.`（改為否定句，用縮寫）\n2. `Are you from Taiwan?`（肯定簡答後再詳答）",
           "hint_md": "第 1 題在 `is` 後加 `not` 並縮寫；第 2 題注意肯定簡答不可縮寫。",
-          "solution_md": "1. **Mr. Wang isn't a math teacher.**\n2. **Yes, I am. I'm from Taiwan.**（或 `Yes, I am. I am from Taiwan.`）"
+          "solution_md": "1. **Mr. Wang isn't a math teacher.**\n2. **Yes, I am. I'm from Taiwan.**（或 `Yes, I am. I am from Taiwan.`）",
+          "answer_md": "1. Mr. Wang isn't a math teacher.；2. Yes, I am. I'm from Taiwan."
         }
       ]
     },
@@ -292,7 +294,8 @@
           "title": "範例 3：依畫線部分造原問句",
           "problem_md": "請針對畫線部分造出正確的疑問句：\n1. My English teacher is **in the library**.\n2. Kevin is **twelve years old**.",
           "hint_md": "先判斷畫線部分是「地點」還是「年齡」，選出對應的疑問詞，再將 Be 動詞移到主詞前面。",
-          "solution_md": "1. 畫線部分為地點，用 `Where` 提問：**Where is your English teacher?**（問句時 `My` 要改為 `your`）\n2. 畫線部分為年齡，用 `How old` 提問：**How old is Kevin?**"
+          "solution_md": "1. 畫線部分為地點，用 `Where` 提問：**Where is your English teacher?**（問句時 `My` 要改為 `your`）\n2. 畫線部分為年齡，用 `How old` 提問：**How old is Kevin?**",
+          "answer_md": "1. Where is your English teacher?；2. How old is Kevin?"
         }
       ]
     }

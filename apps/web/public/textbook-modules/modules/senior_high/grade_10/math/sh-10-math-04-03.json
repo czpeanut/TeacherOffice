@@ -96,14 +96,16 @@
           "title": "範例 1：正弦定理與外接圓半徑應用",
           "problem_md": "在 $\\triangle ABC$ 中，已知 $\\angle B = 45^\\circ$、$\\angle C = 75^\\circ$ 且 $b = \\overline{AC} = 4\\sqrt{2}$。試求：\n(1) $\\triangle ABC$ 的外接圓半徑 $R$。\n(2) 邊長 $a = \\overline{BC}$。",
           "hint_md": "先利用三角形內角和 $180^\\circ$ 求出 $\\angle A$，再套用正弦定理 $\\frac{b}{\\sin B} = \\frac{a}{\\sin A} = 2R$。",
-          "solution_md": "1. **求第三角**：\n   $$\\angle A = 180^\\circ - 45^\\circ - 75^\\circ = 60^\\circ$$\n2. **求外接圓半徑 $R$**：\n   由正弦定理 $\\frac{b}{\\sin B} = 2R$，代入 $b = 4\\sqrt{2}$ 與 $\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$：\n   $$2R = \\frac{4\\sqrt{2}}{\\frac{\\sqrt{2}}{2}} = 8 \\implies R = 4$$\n3. **求邊長 $a$**：\n   $$a = 2R\\sin A = 8 \\times \\sin 60^\\circ = 8 \\times \\frac{\\sqrt{3}}{2} = 4\\sqrt{3}$$"
+          "solution_md": "1. **求第三角**：\n   $$\\angle A = 180^\\circ - 45^\\circ - 75^\\circ = 60^\\circ$$\n2. **求外接圓半徑 $R$**：\n   由正弦定理 $\\frac{b}{\\sin B} = 2R$，代入 $b = 4\\sqrt{2}$ 與 $\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$：\n   $$2R = \\frac{4\\sqrt{2}}{\\frac{\\sqrt{2}}{2}} = 8 \\implies R = 4$$\n3. **求邊長 $a$**：\n   $$a = 2R\\sin A = 8 \\times \\sin 60^\\circ = 8 \\times \\frac{\\sqrt{3}}{2} = 4\\sqrt{3}$$",
+          "answer_md": "(1) $R=4$；(2) $a=4\\sqrt{3}$"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：角平分線與面積分割法",
           "problem_md": "在 $\\triangle ABC$ 中，已知 $\\overline{AB} = 6$、$\\overline{AC} = 4$ 且 $\\angle BAC = 120^\\circ$。若 $\\angle BAC$ 的內角平分線交 $\\overline{BC}$ 於 $D$ 點，求線段 $\\overline{AD}$ 的長度。",
           "hint_md": "利用「大三角形面積 $= \\triangle ABD$ 面積 $+ \\triangle ACD$ 面積」列式即可直接求出 $\\overline{AD}$。",
-          "solution_md": "1. 令 $\\overline{AD} = x$，因 $\\overline{AD}$ 平分 $\\angle BAC = 120^\\circ$，故 $\\angle BAD = \\angle CAD = 60^\\circ$。\n2. 由 $\\triangle ABC = \\triangle ABD + \\triangle ACD$ 及兩邊夾角面積公式：\n   $$\\frac{1}{2}(6)(4)\\sin 120^\\circ = \\frac{1}{2}(6)(x)\\sin 60^\\circ + \\frac{1}{2}(4)(x)\\sin 60^\\circ$$\n3. 因 $\\sin 120^\\circ = \\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$，兩邊約去 $\\frac{1}{2}\\sin 60^\\circ$ 得：\n   $$24 = 6x + 4x = 10x \\implies x = \\frac{24}{10} = \\frac{12}{5}$$"
+          "solution_md": "1. 令 $\\overline{AD} = x$，因 $\\overline{AD}$ 平分 $\\angle BAC = 120^\\circ$，故 $\\angle BAD = \\angle CAD = 60^\\circ$。\n2. 由 $\\triangle ABC = \\triangle ABD + \\triangle ACD$ 及兩邊夾角面積公式：\n   $$\\frac{1}{2}(6)(4)\\sin 120^\\circ = \\frac{1}{2}(6)(x)\\sin 60^\\circ + \\frac{1}{2}(4)(x)\\sin 60^\\circ$$\n3. 因 $\\sin 120^\\circ = \\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$，兩邊約去 $\\frac{1}{2}\\sin 60^\\circ$ 得：\n   $$24 = 6x + 4x = 10x \\implies x = \\frac{24}{10} = \\frac{12}{5}$$",
+          "answer_md": "$\\overline{AD}=\\dfrac{12}{5}$"
         }
       ]
     },
@@ -172,14 +174,16 @@
           "title": "範例 3：餘弦定理與最大角求解",
           "problem_md": "已知 $\\triangle ABC$ 的三邊長分別為 $a = 3,\\ b = 5,\\ c = 7$，試求：\n(1) $\\triangle ABC$ 的最大內角度數。\n(2) $\\triangle ABC$ 的面積與外接圓半徑 $R$。",
           "hint_md": "大邊對大角，最大邊 $c=7$ 所對的 $\\angle C$ 即為最大內角。",
-          "solution_md": "1. **求最大內角 $\\angle C$**：\n   由餘弦定理角度式：\n   $$\\cos C = \\frac{a^2 + b^2 - c^2}{2ab} = \\frac{3^2 + 5^2 - 7^2}{2(3)(5)} = \\frac{9 + 25 - 49}{30} = \\frac{-15}{30} = -\\frac{1}{2}$$\n   因 $0^\\circ < C < 180^\\circ$，故 $\\angle C = 120^\\circ$。\n2. **求面積與外接圓半徑**：\n   - 面積 $\\triangle ABC = \\frac{1}{2}ab\\sin C = \\frac{1}{2}(3)(5)\\sin 120^\\circ = \\frac{15}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{15\\sqrt{3}}{4}$。\n   - 由正弦定理 $2R = \\frac{c}{\\sin C} = \\frac{7}{\\frac{\\sqrt{3}}{2}} = \\frac{14}{\\sqrt{3}}$，故 $R = \\frac{7}{\\sqrt{3}} = \\frac{7\\sqrt{3}}{3}$。"
+          "solution_md": "1. **求最大內角 $\\angle C$**：\n   由餘弦定理角度式：\n   $$\\cos C = \\frac{a^2 + b^2 - c^2}{2ab} = \\frac{3^2 + 5^2 - 7^2}{2(3)(5)} = \\frac{9 + 25 - 49}{30} = \\frac{-15}{30} = -\\frac{1}{2}$$\n   因 $0^\\circ < C < 180^\\circ$，故 $\\angle C = 120^\\circ$。\n2. **求面積與外接圓半徑**：\n   - 面積 $\\triangle ABC = \\frac{1}{2}ab\\sin C = \\frac{1}{2}(3)(5)\\sin 120^\\circ = \\frac{15}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{15\\sqrt{3}}{4}$。\n   - 由正弦定理 $2R = \\frac{c}{\\sin C} = \\frac{7}{\\frac{\\sqrt{3}}{2}} = \\frac{14}{\\sqrt{3}}$，故 $R = \\frac{7}{\\sqrt{3}} = \\frac{7\\sqrt{3}}{3}$。",
+          "answer_md": "(1) $120^\\circ$；(2) 面積 $\\dfrac{15\\sqrt{3}}{4}$，$R=\\dfrac{7\\sqrt{3}}{3}$"
         },
         {
           "example_id": "ex-04",
           "title": "範例 4：圓內接四邊形的餘弦定理連用",
           "problem_md": "圓內接四邊形 $ABCD$ 中，已知 $\\overline{AB} = 2$、$\\overline{BC} = 3$、$\\overline{CD} = 4$、$\\overline{DA} = 5$，試求對角線 $\\overline{AC}$ 的長度與 $\\cos B$。",
           "hint_md": "在 $\\triangle ABC$ 與 $\\triangle ADC$ 中分別對 $\\overline{AC}^2$ 列餘弦定理，並利用圓內接四邊形對角互補 $\\cos D = -\\cos B$。",
-          "solution_md": "1. 因 $ABCD$ 為圓內接四邊形，故 $\\angle B + \\angle D = 180^\\circ$，即 $\\cos D = -\\cos B$。\n2. 分別在 $\\triangle ABC$ 與 $\\triangle ADC$ 中使用餘弦定理表示 $\\overline{AC}^2$：\n   - $\\overline{AC}^2 = 2^2 + 3^2 - 2(2)(3)\\cos B = 13 - 12\\cos B$\n   - $\\overline{AC}^2 = 4^2 + 5^2 - 2(4)(5)\\cos D = 41 + 40\\cos B$\n3. 令兩式相等解 $\\cos B$：\n   $$13 - 12\\cos B = 41 + 40\\cos B \\implies 52\\cos B = -28 \\implies \\cos B = -\\frac{7}{13}$$\n4. 代回求 $\\overline{AC}$：\n   $$\\overline{AC}^2 = 13 - 12\\left(-\\frac{7}{13}\\right) = \\frac{169 + 84}{13} = \\frac{253}{13} \\implies \\overline{AC} = \\sqrt{\\frac{253}{13}} = \\frac{\\sqrt{3289}}{13}$$"
+          "solution_md": "1. 因 $ABCD$ 為圓內接四邊形，故 $\\angle B + \\angle D = 180^\\circ$，即 $\\cos D = -\\cos B$。\n2. 分別在 $\\triangle ABC$ 與 $\\triangle ADC$ 中使用餘弦定理表示 $\\overline{AC}^2$：\n   - $\\overline{AC}^2 = 2^2 + 3^2 - 2(2)(3)\\cos B = 13 - 12\\cos B$\n   - $\\overline{AC}^2 = 4^2 + 5^2 - 2(4)(5)\\cos D = 41 + 40\\cos B$\n3. 令兩式相等解 $\\cos B$：\n   $$13 - 12\\cos B = 41 + 40\\cos B \\implies 52\\cos B = -28 \\implies \\cos B = -\\frac{7}{13}$$\n4. 代回求 $\\overline{AC}$：\n   $$\\overline{AC}^2 = 13 - 12\\left(-\\frac{7}{13}\\right) = \\frac{169 + 84}{13} = \\frac{253}{13} \\implies \\overline{AC} = \\sqrt{\\frac{253}{13}} = \\frac{\\sqrt{3289}}{13}$$",
+          "answer_md": "$\\overline{AC}=\\sqrt{\\dfrac{253}{13}}$，$\\cos B=-\\dfrac{7}{13}$"
         }
       ]
     }

@@ -145,14 +145,16 @@
           "title": "範例 1：基礎分詞構句主動／被動與否定判斷",
           "problem_md": "單選題：______ by the heavy workload, Emily decided to take a short break before continuing her report.\n(A) Exhausting  (B) Exhausted  (C) Being exhausting  (D) Having exhausting",
           "hint_md": "主句主詞為 `Emily`，判斷 Emily 是「使別人精疲力竭」還是「被繁重工作弄得精疲力竭」。",
-          "solution_md": "答案：**`(B)`**\n- 解析：`exhaust` 意為「使……筋疲力盡」。Emily 是「被工作累壞（be exhausted by...）」，兩者為**被動關係**，省略 `Because she was` 後留下過去分詞 `Exhausted`（原為 `Being exhausted`，通常省略 `Being`）。"
+          "solution_md": "答案：**`(B)`**\n- 解析：`exhaust` 意為「使……筋疲力盡」。Emily 是「被工作累壞（be exhausted by...）」，兩者為**被動關係**，省略 `Because she was` 後留下過去分詞 `Exhausted`（原為 `Being exhausted`，通常省略 `Being`）。",
+          "answer_md": "(B)"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：完成式分詞構句與懸垂分詞陷阱",
           "problem_md": "選出文法正確且語意邏輯合理的句子：\n(A) Not finishing his lunch, the teacher told Kevin to stay in the classroom.\n(B) Having lived in Kyoto for five years, Mia knows many hidden alleys there.\n(C) Driven carefully, the icy road caused no accidents last night.\n(D) Knowing not what to bring, Jason called his teammate.",
           "hint_md": "逐一檢查：(1) 前後主詞是否一致；(2) `not` 的位置；(3) 主被動與完成式時序。",
-          "solution_md": "答案：**`(B)`**\n- 解析：\n  - (A) 錯：懸垂分詞，變成「老師沒吃完午餐」；應改為主詞一致或還原為 *Because Kevin hadn't finished...*。\n  - **(B) 正確**：主詞 `Mia` 主動「在京都住過五年」（先發生的經驗導致現在很熟），故用完成式分詞 `Having lived`。\n  - (C) 錯：`the icy road` 不會「被謹慎駕駛」（是車子被駕駛）。\n  - (D) 錯：`not` 必須放在分詞前，應為 `Not knowing`。"
+          "solution_md": "答案：**`(B)`**\n- 解析：\n  - (A) 錯：懸垂分詞，變成「老師沒吃完午餐」；應改為主詞一致或還原為 *Because Kevin hadn't finished...*。\n  - **(B) 正確**：主詞 `Mia` 主動「在京都住過五年」（先發生的經驗導致現在很熟），故用完成式分詞 `Having lived`。\n  - (C) 錯：`the icy road` 不會「被謹慎駕駛」（是車子被駕駛）。\n  - (D) 錯：`not` 必須放在分詞前，應為 `Not knowing`。",
+          "answer_md": "(B)"
         }
       ]
     },
@@ -255,14 +257,16 @@
           "title": "範例 3：分詞構句還原為完整副詞子句",
           "problem_md": "將下列分詞構句還原為以 `Because` 或 `After` 引導的完整副詞子句：\n1. *Not having received any reply, Mark sent the email again.*\n2. *Guided by a local expert, the tourists explored the ancient temple safely.*",
           "hint_md": "注意主句時態皆為過去式，第 1 題有 `Not having + p.p.` 表示「先於主句發生」。",
-          "solution_md": "1. **Because Mark had not received any reply, he sent the email again.**\n   - 解析：主句 `sent` 為過去簡單式，`Not having received` 表更早之前「還沒收到回覆」，退一格還原為過去完成式否定 `had not received`。\n2. **Because the tourists were guided by a local expert, they explored the ancient temple safely.**\n   - 解析：分詞 `Guided` 表被動，主句 `explored` 為過去式，故補主詞 `the tourists` 與過去被動式 `were guided`。"
+          "solution_md": "1. **Because Mark had not received any reply, he sent the email again.**\n   - 解析：主句 `sent` 為過去簡單式，`Not having received` 表更早之前「還沒收到回覆」，退一格還原為過去完成式否定 `had not received`。\n2. **Because the tourists were guided by a local expert, they explored the ancient temple safely.**\n   - 解析：分詞 `Guided` 表被動，主句 `explored` 為過去式，故補主詞 `the tourists` 與過去被動式 `were guided`。",
+          "answer_md": "1. Because Mark had not received any reply, he sent the email again.；2. Because the tourists were guided by a local expert, they explored the ancient temple safely."
         },
         {
           "example_id": "ex-04",
           "title": "範例 4：獨立分詞構句與 with 附帶狀況綜合題",
           "problem_md": "單選題：1. ______ from the dark clouds gathering in the sky, a heavy storm is on the way.\n2. The little girl fell asleep on the couch with the TV ______ and her hands ______ a teddy bear.\n(A) Judged; turning on; held  (B) Judging; turned on; holding  (C) Judging; turning on; held  (D) Judged; turned on; holding",
           "hint_md": "判斷固定片語 `Judging from`，以及 `TV` 與「打開」、`hands` 與「抱著熊」的主被動關係。",
-          "solution_md": "答案：**`(B)`**\n- 解析：\n  1. 第一格為無人稱慣用片語「從烏雲判斷」，固定用 `Judging from`。\n  2. 第二格 `the TV` 是「被打開」的（被動狀態），故用過去分詞 `turned on`。\n  3. 第三格 `her hands` 主動「抓著／抱著」泰迪熊（主動動作），故用現在分詞 `holding`。"
+          "solution_md": "答案：**`(B)`**\n- 解析：\n  1. 第一格為無人稱慣用片語「從烏雲判斷」，固定用 `Judging from`。\n  2. 第二格 `the TV` 是「被打開」的（被動狀態），故用過去分詞 `turned on`。\n  3. 第三格 `her hands` 主動「抓著／抱著」泰迪熊（主動動作），故用現在分詞 `holding`。",
+          "answer_md": "(B)"
         }
       ]
     }

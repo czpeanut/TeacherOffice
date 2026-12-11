@@ -129,14 +129,16 @@
           "title": "範例 1：現在相反 vs. 過去相反時間線索判別",
           "problem_md": "填入適當的動詞形式：\n1. If I ______ (be) rich enough today, I ______ (donate) half of my money to animal shelters.\n2. If we ______ (book) the tickets last week, we ______ (get) front-row seats for the concert yesterday.",
           "hint_md": "第 1 題有 `today`（與現在相反）；第 2 題有 `last week` 與 `yesterday`（全發生於過去）。",
-          "solution_md": "1. **were; would donate**：與現在（`today`）事實相反，`If` 子句的 `be` 動詞一律用 `were`，主要子句用 `would + V原形`。\n2. **had booked; would have gotten**（或 `could have gotten`）：從 `last week` 與 `yesterday` 可知皆為過去已成定局的事，屬與過去事實相反，因此 `If` 子句用過去完成式 `had booked`，主要子句用 `would have gotten`。"
+          "solution_md": "1. **were; would donate**：與現在（`today`）事實相反，`If` 子句的 `be` 動詞一律用 `were`，主要子句用 `would + V原形`。\n2. **had booked; would have gotten**（或 `could have gotten`）：從 `last week` 與 `yesterday` 可知皆為過去已成定局的事，屬與過去事實相反，因此 `If` 子句用過去完成式 `had booked`，主要子句用 `would have gotten`。",
+          "answer_md": "1. were／would donate；2. had booked／would have gotten"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：將直述句（真實事實）改寫為假設語氣",
           "problem_md": "將下列真實情況改寫為假設語氣：\n*Because David forgot to set his alarm clock, he didn't catch the early flight.*\n→ If David ______ ______ to set his alarm clock, he ______ ______ ______ the early flight.",
           "hint_md": "原句為過去式（`forgot`, `didn't catch`），因此改寫成「與過去事實相反」，且注意**正負相反原則**（原句肯定 → 假設變否定；原句否定 → 假設變肯定）。",
-          "solution_md": "答案：**hadn't forgotten / had not forgotten**；**would have caught**（或 `could have caught`）\n- 解析：原句兩邊皆為過去式，改寫為與過去事實相反。因原本「忘記設鬧鐘（肯定）」，假設改為「如果沒忘記（否定）」→ `had not forgotten`；原本「沒趕上飛機（否定）」，假設改為「就會趕上（肯定）」→ `would have caught`。"
+          "solution_md": "答案：**hadn't forgotten / had not forgotten**；**would have caught**（或 `could have caught`）\n- 解析：原句兩邊皆為過去式，改寫為與過去事實相反。因原本「忘記設鬧鐘（肯定）」，假設改為「如果沒忘記（否定）」→ `had not forgotten`；原本「沒趕上飛機（否定）」，假設改為「就會趕上（肯定）」→ `would have caught`。",
+          "answer_md": "hadn't forgotten／would have caught"
         }
       ]
     },
@@ -238,14 +240,16 @@
           "title": "範例 3：混合假設與省略 If 倒裝綜合判別",
           "problem_md": "單選題：______ the doctor's warning years ago, Mr. Chen ______ still in good health now.\n(A) If he followed; would be  (B) Had he followed; would be  (C) Had he followed; would have been  (D) Were he to follow; will be",
           "hint_md": "注意前半句有 `years ago`（過去時間）、後半句有 `now`（現在時間），且選項 (B)(C) 使用了省略 `If` 的倒裝結構。",
-          "solution_md": "答案：**`(B)`**\n- 解析：\n  1. 後半句時間線索為 `now`（現在還保持健康），屬「與現在事實相反」→ 主要子句必須用 `would be`（排除 C、D）。\n  2. 前半句時間線索為 `years ago`（數年前聽從醫生警告），屬「與過去事實相反」→ 原句應為 `If he had followed`，省略 `If` 倒裝後為 `Had he followed`（排除 A）。\n  - 兩者結合即為經典「過去因 → 現在果」的**混合假設**！"
+          "solution_md": "答案：**`(B)`**\n- 解析：\n  1. 後半句時間線索為 `now`（現在還保持健康），屬「與現在事實相反」→ 主要子句必須用 `would be`（排除 C、D）。\n  2. 前半句時間線索為 `years ago`（數年前聽從醫生警告），屬「與過去事實相反」→ 原句應為 `If he had followed`，省略 `If` 倒裝後為 `Had he followed`（排除 A）。\n  - 兩者結合即為經典「過去因 → 現在果」的**混合假設**！",
+          "answer_md": "(B)"
         },
         {
           "example_id": "ex-04",
           "title": "範例 4：含蓄假設（But for / Without）與倒裝改寫",
           "problem_md": "改寫句子：*If it had not been for the firefighter's courage, the trapped family wouldn't have survived.*\n1. 用 `But for` 改寫：______ the firefighter's courage, the trapped family wouldn't have survived.\n2. 省略 `If` 並倒裝改寫：______ ______ ______ ______ for the firefighter's courage, the trapped family wouldn't have survived.",
           "hint_md": "注意倒裝時 `not` 必須留在主詞 `it` 之後。",
-          "solution_md": "1. **But for**：`But for + 名詞片語` 可直接替換 `If it had not been for + 名詞片語`（意為「要不是……的話」）。\n2. **Had it not been**：將 `If` 刪除，助動詞 `had` 移至句首，否定詞 `not` 留在主詞 `it` 之後，後接 `been`。"
+          "solution_md": "1. **But for**：`But for + 名詞片語` 可直接替換 `If it had not been for + 名詞片語`（意為「要不是……的話」）。\n2. **Had it not been**：將 `If` 刪除，助動詞 `had` 移至句首，否定詞 `not` 留在主詞 `it` 之後，後接 `been`。",
+          "answer_md": "1. But for；2. Had it not been"
         }
       ]
     }

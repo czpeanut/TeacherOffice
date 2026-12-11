@@ -89,14 +89,16 @@
           "title": "範例 1：克漏字情境判斷過去動作先後",
           "problem_md": "單選題：*When Emma got to the bakery, all the strawberry cakes ______, so she bought a chocolate one instead.*\n(A) have been sold out  (B) were selling out  (C) had been sold out  (D) would be sold out",
           "hint_md": "先結合「過去完成式」與上一單元學過的「被動語態」：蛋糕在 Emma 到達 (`got`) **之前**就已經「被賣光」。",
-          "solution_md": "答案：**`(C)`**\n- 解析：Emma 到達麵包店（`got`）為過去時間參考點；蛋糕賣光是在她到達**之前**就已經發生的狀態，因此要用「過去完成式」；又蛋糕是被賣光，結合被動語態 `had been + p.p.`，故選 `(C) had been sold out`。"
+          "solution_md": "答案：**`(C)`**\n- 解析：Emma 到達麵包店（`got`）為過去時間參考點；蛋糕賣光是在她到達**之前**就已經發生的狀態，因此要用「過去完成式」；又蛋糕是被賣光，結合被動語態 `had been + p.p.`，故選 `(C) had been sold out`。",
+          "answer_md": "(C)"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：until 與過去完成式的否定搭配",
           "problem_md": "單選題：*Kevin told me that he ______ a real snowstorm before he visited Hokkaido last winter.*\n(A) has never seen  (B) had never seen  (C) never sees  (D) would never see",
           "hint_md": "主要子句 `told` 與從屬子句 `visited` 皆為過去時態，表示在「去年冬天去北海道之前」的累積經驗。",
-          "solution_md": "答案：**`(B)`**\n- 解析：以去年冬天去北海道（`visited`，過去時間）為基準點，在此之前的經驗「從未見過暴風雪」屬於「過去的過去」，故選用過去完成式 `(B) had never seen`。"
+          "solution_md": "答案：**`(B)`**\n- 解析：以去年冬天去北海道（`visited`，過去時間）為基準點，在此之前的經驗「從未見過暴風雪」屬於「過去的過去」，故選用過去完成式 `(B) had never seen`。",
+          "answer_md": "(B)"
         }
       ]
     },
@@ -164,14 +166,16 @@
           "title": "範例 3：真實條件句與假設語氣對比判斷",
           "problem_md": "單選題：*If I ______ a million dollars right now, I ______ a big animal shelter for stray dogs. Sadly, I only have five hundred dollars in my bank account.*\n(A) have; will build  (B) had; would build  (C) had; built  (D) would have; built",
           "hint_md": "後句 `Sadly, I only have five hundred dollars...` 明確點出這與「現在事實相反」！",
-          "solution_md": "答案：**`(B)`**\n- 解析：由 `Sadly, I only have...` 可知說話者現在並沒有一百萬，屬於「與現在事實相反」的假設語氣。`If` 子句用過去式 `had`，主要子句用 `would + 原形動詞 build`，故選 `(B)`。"
+          "solution_md": "答案：**`(B)`**\n- 解析：由 `Sadly, I only have...` 可知說話者現在並沒有一百萬，屬於「與現在事實相反」的假設語氣。`If` 子句用過去式 `had`，主要子句用 `would + 原形動詞 build`，故選 `(B)`。",
+          "answer_md": "(B)"
         },
         {
           "example_id": "ex-04",
           "title": "範例 4：`wish` 表達與現在事實相反的遺憾",
           "problem_md": "單選題：*It's raining heavily outside, and we forgot our umbrellas. I really wish it ______ sunny right now.*\n(A) is  (B) was being  (C) were  (D) will be",
           "hint_md": "外面正在下大雨，卻希望「現在是晴天」，明顯與現在事實相反。",
-          "solution_md": "答案：**`(C)`**\n- 解析：`wish` 後接與現在事實相反的願望時，子句動詞須往後退一格，且 `be` 動詞使用 `were`，故選 `(C)`。"
+          "solution_md": "答案：**`(C)`**\n- 解析：`wish` 後接與現在事實相反的願望時，子句動詞須往後退一格，且 `be` 動詞使用 `were`，故選 `(C)`。",
+          "answer_md": "(C)"
         }
       ]
     }

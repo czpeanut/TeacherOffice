@@ -111,14 +111,16 @@
           "title": "範例 1：循環小數化分數與運算",
           "problem_md": "將 $0.2\\overline{36}$ 化為最簡分數，並計算 $1.\\overline{4} + 0.2\\overline{6}$ 的值（以最簡分數表示）。",
           "hint_md": "套用口訣「有循環補 $9$、不循環補 $0$，分子全減不循環」，注意帶分數 $1.\\overline{4} = 1 + 0.\\overline{4}$。",
-          "solution_md": "1. 化簡 $0.2\\overline{36}$：小數點後共 3 位，其中 2 位循環、1 位不循環：\n   $$0.2\\overline{36} = \\frac{236 - 2}{990} = \\frac{234}{990} = \\frac{13}{55}$$\n2. 計算 $1.\\overline{4} + 0.2\\overline{6}$：\n   - $1.\\overline{4} = 1 + \\frac{4}{9} = \\frac{13}{9}$\n   - $0.2\\overline{6} = \\frac{26 - 2}{90} = \\frac{24}{90} = \\frac{4}{15}$\n   - 兩者相加：$\\frac{13}{9} + \\frac{4}{15} = \\frac{65 + 12}{45} = \\frac{77}{45}$。"
+          "solution_md": "1. 化簡 $0.2\\overline{36}$：小數點後共 3 位，其中 2 位循環、1 位不循環：\n   $$0.2\\overline{36} = \\frac{236 - 2}{990} = \\frac{234}{990} = \\frac{13}{55}$$\n2. 計算 $1.\\overline{4} + 0.2\\overline{6}$：\n   - $1.\\overline{4} = 1 + \\frac{4}{9} = \\frac{13}{9}$\n   - $0.2\\overline{6} = \\frac{26 - 2}{90} = \\frac{24}{90} = \\frac{4}{15}$\n   - 兩者相加：$\\frac{13}{9} + \\frac{4}{15} = \\frac{65 + 12}{45} = \\frac{77}{45}$。",
+          "answer_md": "$\\dfrac{13}{55}$；$\\dfrac{77}{45}$"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：利用有理數與無理數的獨立性求係數",
           "problem_md": "設 $a, b$ 皆為有理數，若 $(2 + \\sqrt{3})a + (1 - 2\\sqrt{3})b = 5 - 5\\sqrt{3}$，求 $a$ 與 $b$ 的值。",
           "hint_md": "先依「有理數部分」與「$\\sqrt{3}$ 係數部分」重新整理成 $A + B\\sqrt{3} = 0$ 的形式。",
-          "solution_md": "1. 將原式展開並將有理部與 $\\sqrt{3}$ 項分組：\n   $$(2a + b - 5) + (a - 2b + 5)\\sqrt{3} = 0$$\n2. 因為 $a, b \\in \\mathbb{Q}$，故 $2a + b - 5$ 與 $a - 2b + 5$ 皆為有理數，且 $\\sqrt{3}$ 為無理數，因此兩部分必須同時為 $0$：\n   $$\\begin{cases} 2a + b = 5 \\\\ a - 2b = -5 \\end{cases}$$\n3. 解聯立方程式得 $a = 1,\\ b = 3$。"
+          "solution_md": "1. 將原式展開並將有理部與 $\\sqrt{3}$ 項分組：\n   $$(2a + b - 5) + (a - 2b + 5)\\sqrt{3} = 0$$\n2. 因為 $a, b \\in \\mathbb{Q}$，故 $2a + b - 5$ 與 $a - 2b + 5$ 皆為有理數，且 $\\sqrt{3}$ 為無理數，因此兩部分必須同時為 $0$：\n   $$\\begin{cases} 2a + b = 5 \\\\ a - 2b = -5 \\end{cases}$$\n3. 解聯立方程式得 $a = 1,\\ b = 3$。",
+          "answer_md": "$a=1,\\ b=3$"
         }
       ]
     },
@@ -182,14 +184,16 @@
           "title": "範例 3：雙重根式化簡與整數/小數部分",
           "problem_md": "化簡下列各式：\n(1) $\\sqrt{4 + \\sqrt{15}}$\n(2) 設 $\\sqrt{7 - 2\\sqrt{10}}$ 的整數部分為 $a$，小數部分為 $b$，求 $a$ 與 $b$。",
           "hint_md": "第 (1) 題先上下同乘 $2$ 湊出 $2\\sqrt{15}$；第 (2) 題先化簡根式，再估算近似值。",
-          "solution_md": "1. **化簡 $\\sqrt{4 + \\sqrt{15}}$**：\n   $$\\sqrt{4 + \\sqrt{15}} = \\frac{\\sqrt{8 + 2\\sqrt{15}}}{\\sqrt{2}} = \\frac{\\sqrt{5} + \\sqrt{3}}{\\sqrt{2}} = \\frac{\\sqrt{10} + \\sqrt{6}}{2}$$\n2. **求整數與小數部分**：\n   - 先化簡：$\\sqrt{7 - 2\\sqrt{10}} = \\sqrt{5} - \\sqrt{2}$。\n   - 估算範圍：$\\sqrt{5} \\approx 2.236$，$\\sqrt{2} \\approx 1.414$，相減約為 $0.822$（亦可直接檢查：$0 < \\sqrt{5} - \\sqrt{2} < 1$）。\n   - 故整數部分 $a = 0$，小數部分 $b = (\\sqrt{5} - \\sqrt{2}) - 0 = \\sqrt{5} - \\sqrt{2}$。"
+          "solution_md": "1. **化簡 $\\sqrt{4 + \\sqrt{15}}$**：\n   $$\\sqrt{4 + \\sqrt{15}} = \\frac{\\sqrt{8 + 2\\sqrt{15}}}{\\sqrt{2}} = \\frac{\\sqrt{5} + \\sqrt{3}}{\\sqrt{2}} = \\frac{\\sqrt{10} + \\sqrt{6}}{2}$$\n2. **求整數與小數部分**：\n   - 先化簡：$\\sqrt{7 - 2\\sqrt{10}} = \\sqrt{5} - \\sqrt{2}$。\n   - 估算範圍：$\\sqrt{5} \\approx 2.236$，$\\sqrt{2} \\approx 1.414$，相減約為 $0.822$（亦可直接檢查：$0 < \\sqrt{5} - \\sqrt{2} < 1$）。\n   - 故整數部分 $a = 0$，小數部分 $b = (\\sqrt{5} - \\sqrt{2}) - 0 = \\sqrt{5} - \\sqrt{2}$。",
+          "answer_md": "(1) $\\dfrac{\\sqrt{10}+\\sqrt{6}}{2}$；(2) $a=0$，$b=\\sqrt{5}-\\sqrt{2}$"
         },
         {
           "example_id": "ex-04",
           "title": "範例 4：分母有理化搭配對稱立方求值",
           "problem_md": "設 $x = \\frac{1}{\\sqrt{3} - \\sqrt{2}}$，求 $x^3 + \\frac{1}{x^3}$ 的值。",
           "hint_md": "先將 $x$ 分母有理化，觀察 $x$ 與 $\\frac{1}{x}$ 的和。",
-          "solution_md": "1. 分母有理化：$x = \\frac{\\sqrt{3} + \\sqrt{2}}{(\\sqrt{3}-\\sqrt{2})(\\sqrt{3}+\\sqrt{2})} = \\sqrt{3} + \\sqrt{2}$，且 $\\frac{1}{x} = \\sqrt{3} - \\sqrt{2}$。\n2. 計算 $x + \\frac{1}{x} = (\\sqrt{3}+\\sqrt{2}) + (\\sqrt{3}-\\sqrt{2}) = 2\\sqrt{3}$。\n3. 利用立方和公式：\n   $$x^3 + \\frac{1}{x^3} = \\left(x + \\frac{1}{x}\\right)^3 - 3 \\cdot x \\cdot \\frac{1}{x}\\left(x + \\frac{1}{x}\\right) = (2\\sqrt{3})^3 - 3(2\\sqrt{3}) = 24\\sqrt{3} - 6\\sqrt{3} = 18\\sqrt{3}$$"
+          "solution_md": "1. 分母有理化：$x = \\frac{\\sqrt{3} + \\sqrt{2}}{(\\sqrt{3}-\\sqrt{2})(\\sqrt{3}+\\sqrt{2})} = \\sqrt{3} + \\sqrt{2}$，且 $\\frac{1}{x} = \\sqrt{3} - \\sqrt{2}$。\n2. 計算 $x + \\frac{1}{x} = (\\sqrt{3}+\\sqrt{2}) + (\\sqrt{3}-\\sqrt{2}) = 2\\sqrt{3}$。\n3. 利用立方和公式：\n   $$x^3 + \\frac{1}{x^3} = \\left(x + \\frac{1}{x}\\right)^3 - 3 \\cdot x \\cdot \\frac{1}{x}\\left(x + \\frac{1}{x}\\right) = (2\\sqrt{3})^3 - 3(2\\sqrt{3}) = 24\\sqrt{3} - 6\\sqrt{3} = 18\\sqrt{3}$$",
+          "answer_md": "$18\\sqrt{3}$"
         }
       ]
     },
@@ -249,7 +253,8 @@
           "title": "範例 5：算幾不等式求極值與圍籬問題",
           "problem_md": "(1) 設 $x > 0$，求 $4x + \\frac{9}{x}$ 的最小值及此時 $x$ 的值。\n(2) 農夫欲用長 $60$ 公尺的圍欄，靠著一道長牆圍出一個矩形菜園（靠牆那側不須圍欄），求此菜園的最大面積。",
           "hint_md": "第 (1) 題直接令 $a=4x,\\ b=\\frac{9}{x}$；第 (2) 題設垂直牆邊長為 $x$，平行牆邊長為 $y$，依 $2x+y=60$ 配對使用算幾不等式。",
-          "solution_md": "1. **求 $4x + \\frac{9}{x}$ 的最小值**：\n   因為 $x > 0$，故 $4x > 0,\\ \\frac{9}{x} > 0$。由算幾不等式：\n   $$\\frac{4x + \\frac{9}{x}}{2} \\ge \\sqrt{4x \\cdot \\frac{9}{x}} = \\sqrt{36} = 6 \\implies 4x + \\frac{9}{x} \\ge 12$$\n   等號成立於 $4x = \\frac{9}{x} \\implies x^2 = \\frac{9}{4} \\implies x = \\frac{3}{2}$（負不合）。故最小值為 $12$，發生在 $x = \\frac{3}{2}$。\n2. **求矩形菜園最大面積**：\n   設垂直牆面的兩邊長各為 $x$ 公尺，平行牆面的邊長為 $y$ 公尺（$x, y > 0$），則總長 $2x + y = 60$，面積為 $xy$。\n   由算幾不等式：\n   $$\\frac{2x + y}{2} \\ge \\sqrt{2xy} \\implies \\frac{60}{2} \\ge \\sqrt{2xy} \\implies 30 \\ge \\sqrt{2xy}$$\n   兩邊平方得 $2xy \\le 900 \\implies xy \\le 450$。\n   等號成立於 $2x = y = 30$（即 $x = 15, y = 30$），故最大面積為 $450$ 平方公尺。"
+          "solution_md": "1. **求 $4x + \\frac{9}{x}$ 的最小值**：\n   因為 $x > 0$，故 $4x > 0,\\ \\frac{9}{x} > 0$。由算幾不等式：\n   $$\\frac{4x + \\frac{9}{x}}{2} \\ge \\sqrt{4x \\cdot \\frac{9}{x}} = \\sqrt{36} = 6 \\implies 4x + \\frac{9}{x} \\ge 12$$\n   等號成立於 $4x = \\frac{9}{x} \\implies x^2 = \\frac{9}{4} \\implies x = \\frac{3}{2}$（負不合）。故最小值為 $12$，發生在 $x = \\frac{3}{2}$。\n2. **求矩形菜園最大面積**：\n   設垂直牆面的兩邊長各為 $x$ 公尺，平行牆面的邊長為 $y$ 公尺（$x, y > 0$），則總長 $2x + y = 60$，面積為 $xy$。\n   由算幾不等式：\n   $$\\frac{2x + y}{2} \\ge \\sqrt{2xy} \\implies \\frac{60}{2} \\ge \\sqrt{2xy} \\implies 30 \\ge \\sqrt{2xy}$$\n   兩邊平方得 $2xy \\le 900 \\implies xy \\le 450$。\n   等號成立於 $2x = y = 30$（即 $x = 15, y = 30$），故最大面積為 $450$ 平方公尺。",
+          "answer_md": "(1) 最小值 $12$，$x=\\dfrac{3}{2}$；(2) $450$ 平方公尺"
         }
       ]
     }

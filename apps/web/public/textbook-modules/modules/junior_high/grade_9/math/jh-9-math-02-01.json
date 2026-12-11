@@ -88,7 +88,8 @@
           "title": "範例 1：切線與畢氏定理求切線段長",
           "problem_md": "已知圓 $O$ 的半徑為 $5$，直線 $L$ 與圓 $O$ 相切於 $A$ 點。若 $P$ 為直線 $L$ 上一點且 $\\overline{OP} = 13$，求切線段 $\\overline{AP}$ 的長度；又若另有一點 $Q$ 滿足 $\\overline{OQ} = 4$，請問點 $Q$ 在圓內、圓上或圓外？",
           "hint_md": "連接圓心 $O$ 與切點 $A$，構成直角 $\\triangle OAP$。",
-          "solution_md": "1. 因為 $L$ 切圓 $O$ 於 $A$，所以 $\\overline{OA} \\perp L$，即 $\\angle OAP = 90^\\circ$。\n2. 在直角 $\\triangle OAP$ 中，由畢氏定理：\n   $$\\overline{AP} = \\sqrt{\\overline{OP}^2 - \\overline{OA}^2} = \\sqrt{13^2 - 5^2} = \\sqrt{169 - 25} = 12$$\n3. 因為 $\\overline{OQ} = 4 < 5$（半徑），所以點 $Q$ 在**圓內**。"
+          "solution_md": "1. 因為 $L$ 切圓 $O$ 於 $A$，所以 $\\overline{OA} \\perp L$，即 $\\angle OAP = 90^\\circ$。\n2. 在直角 $\\triangle OAP$ 中，由畢氏定理：\n   $$\\overline{AP} = \\sqrt{\\overline{OP}^2 - \\overline{OA}^2} = \\sqrt{13^2 - 5^2} = \\sqrt{169 - 25} = 12$$\n3. 因為 $\\overline{OQ} = 4 < 5$（半徑），所以點 $Q$ 在**圓內**。",
+          "answer_md": "$\\overline{AP}=12$；$Q$ 在圓內"
         }
       ]
     },
@@ -157,14 +158,16 @@
           "title": "範例 2：弦心距與弦長互換計算",
           "problem_md": "圓 $O$ 中有一弦 $\\overline{AB} = 16$，其弦心距 $\\overline{OM} = 6$。若圓 $O$ 中另有一弦 $\\overline{CD}$ 的弦心距為 $8$，求圓 $O$ 的半徑與弦 $\\overline{CD}$ 的長度。",
           "hint_md": "先利用 $\\overline{AB}$ 與其弦心距算出半徑 $r$，再反推 $\\overline{CD}$ 的一半。",
-          "solution_md": "1. 半弦長 $\\overline{AM} = \\frac{16}{2} = 8$，在直角 $\\triangle OAM$ 中求半徑：\n   $$r = \\overline{OA} = \\sqrt{6^2 + 8^2} = 10$$\n2. 設 $\\overline{CD}$ 的中點為 $N$，弦心距 $\\overline{ON} = 8$，則：\n   $$\\overline{CN} = \\sqrt{r^2 - \\overline{ON}^2} = \\sqrt{10^2 - 8^2} = 6$$\n3. 故弦長 $\\overline{CD} = 2 \\times \\overline{CN} = 12$。"
+          "solution_md": "1. 半弦長 $\\overline{AM} = \\frac{16}{2} = 8$，在直角 $\\triangle OAM$ 中求半徑：\n   $$r = \\overline{OA} = \\sqrt{6^2 + 8^2} = 10$$\n2. 設 $\\overline{CD}$ 的中點為 $N$，弦心距 $\\overline{ON} = 8$，則：\n   $$\\overline{CN} = \\sqrt{r^2 - \\overline{ON}^2} = \\sqrt{10^2 - 8^2} = 6$$\n3. 故弦長 $\\overline{CD} = 2 \\times \\overline{CN} = 12$。",
+          "answer_md": "半徑 $10$，$\\overline{CD}=12$"
         },
         {
           "example_id": "ex-03",
           "title": "範例 3：圓外切四邊形對邊和",
           "problem_md": "四邊形 $ABCD$ 外切於圓 $O$，已知 $\\overline{AB} = 7$、$\\overline{BC} = 10$、$\\overline{CD} = 9$，求 $\\overline{AD}$ 的長度與四邊形 $ABCD$ 的周長。",
           "hint_md": "利用圓外切四邊形「兩組對邊長之和相等」。",
-          "solution_md": "1. 因為四邊形 $ABCD$ 外切於圓 $O$，故：\n   $$\\overline{AB} + \\overline{CD} = \\overline{AD} + \\overline{BC}$$\n2. 代入數值：$7 + 9 = \\overline{AD} + 10 \\implies \\overline{AD} = 6$。\n3. 周長 $= (\\overline{AB} + \\overline{CD}) + (\\overline{AD} + \\overline{BC}) = 16 + 16 = 32$。"
+          "solution_md": "1. 因為四邊形 $ABCD$ 外切於圓 $O$，故：\n   $$\\overline{AB} + \\overline{CD} = \\overline{AD} + \\overline{BC}$$\n2. 代入數值：$7 + 9 = \\overline{AD} + 10 \\implies \\overline{AD} = 6$。\n3. 周長 $= (\\overline{AB} + \\overline{CD}) + (\\overline{AD} + \\overline{BC}) = 16 + 16 = 32$。",
+          "answer_md": "$\\overline{AD}=6$，周長 $32$"
         }
       ]
     }

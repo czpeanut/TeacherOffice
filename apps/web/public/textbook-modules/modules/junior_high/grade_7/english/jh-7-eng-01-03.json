@@ -95,7 +95,8 @@
           "title": "範例 1：現在簡單式動詞變化應用",
           "problem_md": "請填入括號內動詞的正確形式：\n1. My brother ____ (have) breakfast at 7:00 every morning, and then he ____ (go) to school.\n2. Kevin and his sister ____ (watch) TV on weekends.",
           "hint_md": "先圈出主詞，判斷是否為「第三人稱單數」；第 2 題 `Kevin and his sister` 是兩個人（複數）。",
-          "solution_md": "1. `My brother` 與 `he` 皆為第三人稱單數，故 `have` 變 **has**，`go` 加 `es` 變 **goes**。\n2. `Kevin and his sister` 為複數主詞（等於 `they`），動詞保持原形 **watch**。"
+          "solution_md": "1. `My brother` 與 `he` 皆為第三人稱單數，故 `have` 變 **has**，`go` 加 `es` 變 **goes**。\n2. `Kevin and his sister` 為複數主詞（等於 `they`），動詞保持原形 **watch**。",
+          "answer_md": "1. has／goes；2. watch"
         }
       ]
     },
@@ -168,7 +169,8 @@
           "title": "範例 2：肯定句與疑問句改寫",
           "problem_md": "依提示改寫句子：\n1. `Eric studies math every night.`（改為否定句）\n2. `Does Mia like apples?`（請先否定簡答，再補充她喜歡香蕉）",
           "hint_md": "第 1 題 `studies` 在 `doesn't` 之後要還原為 `study`；第 2 題詳答時沒有助動詞，`like` 記得加 `s`。",
-          "solution_md": "1. **Eric doesn't study math every night.**\n2. **No, she doesn't. She likes bananas.**"
+          "solution_md": "1. **Eric doesn't study math every night.**\n2. **No, she doesn't. She likes bananas.**",
+          "answer_md": "1. Eric doesn't study math every night.；2. No, she doesn't. She likes bananas."
         }
       ]
     },
@@ -250,7 +252,8 @@
           "title": "範例 3：頻率副詞位置與簡答判斷",
           "problem_md": "請選出或寫出正確句子：\n1. 將 `always` 放入 `My sister is happy.` 中。\n2. 回答問題：`Do you often go to the movies?`（請用 `seldom` 做簡答）",
           "hint_md": "第 1 題找 Be 動詞 `is`；第 2 題是簡答句，頻率副詞放助動詞前面。",
-          "solution_md": "1. **My sister is always happy.**（Be 動詞之後）\n2. **No, I seldom do.**（簡答放助動詞 `do` 之前，且 `seldom` 表否定，開頭用 `No`）"
+          "solution_md": "1. **My sister is always happy.**（Be 動詞之後）\n2. **No, I seldom do.**（簡答放助動詞 `do` 之前，且 `seldom` 表否定，開頭用 `No`）",
+          "answer_md": "1. My sister is always happy.；2. No, I seldom do."
         }
       ]
     }

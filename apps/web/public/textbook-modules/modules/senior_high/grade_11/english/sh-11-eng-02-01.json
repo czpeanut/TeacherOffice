@@ -95,14 +95,16 @@
           "title": "範例 1：名詞子句與讓步副詞子句的判斷（`whatever` vs. `no matter what`）",
           "problem_md": "單選題：*______ happens during the experiment, researchers must record every single detail accurately.*\n(A) Whatever  (B) No matter  (C) However  (D) Whichever",
           "hint_md": "先遮住逗號前的子句，觀察主要子句 `researchers must record every single detail accurately` 是否已文法完整；再看空格後面緊接動詞 `happens`。",
-          "solution_md": "答案：**`(A)`**\n- 解析：逗號後主要子句主詞、動詞、受詞皆完整，故前方為讓步副詞子句。空格在子句中作 `happens` 的主詞（表「無論發生什麼事」），且無限定選項範圍，故選 `(A) Whatever`（此處可等價於 `No matter what`）。(B) 少了 `what`；(C) `however` 為副詞，不能當 `happens` 的主詞；(D) `whichever` 需有明確限定選擇範圍。"
+          "solution_md": "答案：**`(A)`**\n- 解析：逗號後主要子句主詞、動詞、受詞皆完整，故前方為讓步副詞子句。空格在子句中作 `happens` 的主詞（表「無論發生什麼事」），且無限定選項範圍，故選 `(A) Whatever`（此處可等價於 `No matter what`）。(B) 少了 `what`；(C) `however` 為副詞，不能當 `happens` 的主詞；(D) `whichever` 需有明確限定選擇範圍。",
+          "answer_md": "(A)"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：介系詞後方名詞子句的主格 / 受格陷阱",
           "problem_md": "單選題：*The scholarship will be awarded to ______ demonstrates the greatest improvement in community service.*\n(A) whomever  (B) whoever  (C) no matter who  (D) anyone",
           "hint_md": "1. 介系詞 `to` 後方需要一個名詞子句作受詞（因此排除不可引導名詞子句的 `no matter who`）。\n2. 檢查空格在後方子句 `______ demonstrates...` 中擔任主詞還是受詞。",
-          "solution_md": "答案：**`(B)`**\n- 解析：介系詞 `to` 的受詞是整個名詞子句。先排除不能當名詞子句的 `(C) no matter who`；`(D) anyone` 後方缺少關係代名詞 `who`；在子句中動詞為 `demonstrates`，故缺主詞，應選主格 `(B) whoever`（等同於 `anyone who`）。"
+          "solution_md": "答案：**`(B)`**\n- 解析：介系詞 `to` 的受詞是整個名詞子句。先排除不能當名詞子句的 `(C) no matter who`；`(D) anyone` 後方缺少關係代名詞 `who`；在子句中動詞為 `demonstrates`，故缺主詞，應選主格 `(B) whoever`（等同於 `anyone who`）。",
+          "answer_md": "(B)"
         }
       ]
     },
@@ -167,7 +169,8 @@
           "title": "範例 3：`however` 讓步子句語序與名詞修飾辨析",
           "problem_md": "單選題：*______ tempting the offer seemed, the experienced investor refused to sign the contract without checking the details.*\n(A) Whatever  (B) However  (C) No matter what  (D) Whichever",
           "hint_md": "觀察空格緊鄰的詞彙 `tempting`（誘人的）是什麼詞性，以及後面結構 `the offer seemed` 是否完整。",
-          "solution_md": "答案：**`(B)`**\n- 解析：空格後方緊接形容詞 `tempting`（作 `seemed` 的主詞補語，被提前至連接詞後），表達「無論這個提議看起來多麼誘人」，符合 `However + adj. + S + V` 的結構，故選 `(B) However`（等於 `No matter how`）。`Whatever` 與 `No matter what` 後方只能接名詞或直接充當主／受詞，不能單獨修飾形容詞 `tempting`。"
+          "solution_md": "答案：**`(B)`**\n- 解析：空格後方緊接形容詞 `tempting`（作 `seemed` 的主詞補語，被提前至連接詞後），表達「無論這個提議看起來多麼誘人」，符合 `However + adj. + S + V` 的結構，故選 `(B) However`（等於 `No matter how`）。`Whatever` 與 `No matter what` 後方只能接名詞或直接充當主／受詞，不能單獨修飾形容詞 `tempting`。",
+          "answer_md": "(B)"
         }
       ]
     },
@@ -240,14 +243,16 @@
           "title": "範例 4：克漏字綜合實戰（詞性＋轉折＋複合關係詞）",
           "problem_md": "請閱讀以下短文並選出最適當的答案：\n> Urban rooftop gardens are becoming increasingly popular in densely populated cities. __(1)__ limited space on the ground, city planners have turned flat rooftops into productive green zones. __(2)__ lives near these elevated parks can enjoy fresher air and locally grown vegetables.\n\n(1) (A) Although  (B) Despite  (C) However  (D) Because of\n(2) (A) Anyone  (B) No matter who  (C) Whoever  (D) Whomever",
           "hint_md": "(1) 觀察空格後方的 `limited space on the ground` 是名詞片語，不是完整子句；且語意上「空間有限」與「屋頂變成綠地」是讓步對比關係。\n(2) 觀察第二句的動詞是 `can enjoy`，空格必須擔任「整個主詞子句的複合連接詞」。",
-          "solution_md": "答案：**`(1) (B)`；`(2) (C)`**\n- 解析：\n  - **(1) `(B) Despite`**：空格後方僅有名詞片語 `limited space on the ground`（無動詞），須使用介系詞；且語意為「儘管地面空間有限，城市規劃者仍將屋頂轉為綠地」，屬讓步對比，故選 `(B) Despite`（`(A) Although` 後接完整子句；`(D) Because of` 語意因果不合）。\n  - **(2) `(C) Whoever`**：第二句需要「凡是住在這些空中公園附近的人」作為全句主詞（名詞子句），其中動詞為 `lives`，缺子句主詞。`(A) Anyone` 缺關係代名詞 `who`；`(B) No matter who` 不可引導名詞子句；`(D) Whomever` 為受格；故選主格 `(C) Whoever`。"
+          "solution_md": "答案：**`(1) (B)`；`(2) (C)`**\n- 解析：\n  - **(1) `(B) Despite`**：空格後方僅有名詞片語 `limited space on the ground`（無動詞），須使用介系詞；且語意為「儘管地面空間有限，城市規劃者仍將屋頂轉為綠地」，屬讓步對比，故選 `(B) Despite`（`(A) Although` 後接完整子句；`(D) Because of` 語意因果不合）。\n  - **(2) `(C) Whoever`**：第二句需要「凡是住在這些空中公園附近的人」作為全句主詞（名詞子句），其中動詞為 `lives`，缺子句主詞。`(A) Anyone` 缺關係代名詞 `who`；`(B) No matter who` 不可引導名詞子句；`(D) Whomever` 為受格；故選主格 `(C) Whoever`。",
+          "answer_md": "(1) (B)；(2) (C)"
         },
         {
           "example_id": "ex-05",
           "title": "範例 5：篇章結構「代名詞與邏輯詞」三明治定錨練習",
           "problem_md": "請為下列短文空格選出最適合的句子：\n> Microplastics have been detected in everything from deep-sea fish to bottled water. ____(1)____ Once inside the human bloodstream, these tiny particles may trigger chronic inflammation and disrupt hormone levels. Therefore, reducing single-use plastic is no longer merely an environmental slogan.\n\n選項：\n(A) In contrast, glass bottles are widely recycled around the world.\n(B) Recent studies even confirm that people unknowingly consume thousands of plastic fibers each week.\n(C) However, governments have already banned all plastic packaging.",
           "hint_md": "特別留意空格**後一句**的開頭：`Once inside the human bloodstream, these tiny particles...`（一旦進入人體血液，這些微粒……），思考空格必須先交代「微粒如何進入人體」。",
-          "solution_md": "答案：**`(B)`**\n- 解析：前一句只提到微塑膠存在於深海魚與瓶裝水中；但空格後一句直接說「一旦進入人體血液中（`Once inside the human bloodstream`）」。唯有 `(B)` 提到「人類每週在不知不覺中吃進數千條塑膠纖維」，才能完美橋接「環境中的微塑膠」與「進入人體血液」之間的斷層。(A) 與後句無關；(C) 與最後一句「因此減少一次性塑膠不再只是口號」邏輯矛盾。"
+          "solution_md": "答案：**`(B)`**\n- 解析：前一句只提到微塑膠存在於深海魚與瓶裝水中；但空格後一句直接說「一旦進入人體血液中（`Once inside the human bloodstream`）」。唯有 `(B)` 提到「人類每週在不知不覺中吃進數千條塑膠纖維」，才能完美橋接「環境中的微塑膠」與「進入人體血液」之間的斷層。(A) 與後句無關；(C) 與最後一句「因此減少一次性塑膠不再只是口號」邏輯矛盾。",
+          "answer_md": "(B)"
         }
       ]
     }

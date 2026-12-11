@@ -85,7 +85,8 @@
           "title": "範例 1：負分數的大小排列",
           "problem_md": "比較 $a = -\\frac{5}{6}$、$b = -\\frac{7}{8}$、$c = -\\frac{11}{12}$ 三數的大小關係。",
           "hint_md": "三個分數都差一點點到 $-1$，試試「與 $1$ 的距離」或「通分成同分母 $24$」。",
-          "solution_md": "通分至分母 $24$：\n- $a = -\\frac{20}{24}$\n- $b = -\\frac{21}{24}$\n- $c = -\\frac{22}{24}$\n因為 $-22 < -21 < -20$，所以 **$c < b < a$**（即 $-\\frac{11}{12} < -\\frac{7}{8} < -\\frac{5}{6}$）。"
+          "solution_md": "通分至分母 $24$：\n- $a = -\\frac{20}{24}$\n- $b = -\\frac{21}{24}$\n- $c = -\\frac{22}{24}$\n因為 $-22 < -21 < -20$，所以 **$c < b < a$**（即 $-\\frac{11}{12} < -\\frac{7}{8} < -\\frac{5}{6}$）。",
+          "answer_md": "$c < b < a$"
         }
       ]
     },
@@ -140,13 +141,15 @@
           "title": "範例 2：去括號拆解同分母加減",
           "problem_md": "計算 $\\left(-3\\frac{2}{5}\\right) - \\left(\\frac{4}{7} - 1\\frac{2}{5}\\right)$。",
           "hint_md": "先去括號，把分母為 $5$ 的兩個帶分數合併計算！",
-          "solution_md": "1. 去括號（括號前是負號要變號）：\n$$\\text{原式} = -3\\frac{2}{5} - \\frac{4}{7} + 1\\frac{2}{5}$$\n2. 合併同分母項：\n$$\\left(-3\\frac{2}{5} + 1\\frac{2}{5}\\right) - \\frac{4}{7} = -2 - \\frac{4}{7} = -2\\frac{4}{7} \\text{（或 } -\\frac{18}{7}\\text{）}$$"
+          "solution_md": "1. 去括號（括號前是負號要變號）：\n$$\\text{原式} = -3\\frac{2}{5} - \\frac{4}{7} + 1\\frac{2}{5}$$\n2. 合併同分母項：\n$$\\left(-3\\frac{2}{5} + 1\\frac{2}{5}\\right) - \\frac{4}{7} = -2 - \\frac{4}{7} = -2\\frac{4}{7} \\text{（或 } -\\frac{18}{7}\\text{）}$$",
+          "answer_md": "$-2\\frac{4}{7}$（或 $-\\frac{18}{7}$）"
         },
         {
           "example_id": "ex-03",
           "title": "範例 3：正負分數四則混合運算",
           "problem_md": "計算 $\\left(-1\\frac{1}{2}\\right) \\div \\frac{3}{4} + \\left(-\\frac{2}{3}\\right) \\times \\left(-\\frac{9}{4}\\right)$。",
-          "solution_md": "1. 先乘除、帶分數化假分數、除法改乘倒數：\n   - $\\left(-1\\frac{1}{2}\\right) \\div \\frac{3}{4} = \\left(-\\frac{3}{2}\\right) \\times \\frac{4}{3} = -2$\n   - $\\left(-\\frac{2}{3}\\right) \\times \\left(-\\frac{9}{4}\\right) = +\\frac{3}{2}$\n2. 再相加：\n$$-2 + \\frac{3}{2} = -\\frac{4}{2} + \\frac{3}{2} = -\\frac{1}{2}$$"
+          "solution_md": "1. 先乘除、帶分數化假分數、除法改乘倒數：\n   - $\\left(-1\\frac{1}{2}\\right) \\div \\frac{3}{4} = \\left(-\\frac{3}{2}\\right) \\times \\frac{4}{3} = -2$\n   - $\\left(-\\frac{2}{3}\\right) \\times \\left(-\\frac{9}{4}\\right) = +\\frac{3}{2}$\n2. 再相加：\n$$-2 + \\frac{3}{2} = -\\frac{4}{2} + \\frac{3}{2} = -\\frac{1}{2}$$",
+          "answer_md": "$-\\frac{1}{2}$"
         }
       ]
     }

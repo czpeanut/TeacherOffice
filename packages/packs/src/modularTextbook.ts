@@ -65,6 +65,8 @@ export interface TextbookWorkedExample {
   problem_md: string;
   hint_md?: string;
   solution_md: string;
+  /** 人工校訂的簡答；缺少時以 deriveShortAnswer 由詳解推導。 */
+  answer_md?: string;
   visual?: TextbookVisual;
 }
 
@@ -551,7 +553,7 @@ function moduleConceptsAndExamplesToBlocks(
         type: 'solution',
         attrs: {
           teacherOnly: true,
-          shortAnswer: deriveShortAnswer(ex.solution_md, ex.problem_md),
+          shortAnswer: ex.answer_md?.trim() || deriveShortAnswer(ex.solution_md, ex.problem_md),
           showDetail: false,
         },
         content: markdownToParagraphNodes(ex.solution_md),
@@ -834,7 +836,7 @@ export function extractScopedPickerQuestions(
           type: 'solution',
           attrs: {
             teacherOnly: true,
-            shortAnswer: deriveShortAnswer(wex.solution_md, wex.problem_md),
+            shortAnswer: wex.answer_md?.trim() || deriveShortAnswer(wex.solution_md, wex.problem_md),
             showDetail: false,
           },
           content: markdownToParagraphNodes(wex.solution_md),

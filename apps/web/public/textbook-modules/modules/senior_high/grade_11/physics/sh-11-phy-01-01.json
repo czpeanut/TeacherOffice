@@ -102,14 +102,16 @@
           "title": "範例 1：折返直線運動的位移與路徑長",
           "problem_md": "一車沿直線道路行駛，取向東為正方向，其初速度為 $v_0 = +12\\text{ m/s}$，並以等加速度 $a = -3\\text{ m/s}^2$ 運動。求在 $t = 0$ 至 $t = 6\\text{ s}$ 期間，車子的「位移」與「總路徑長」。",
           "hint_md": "先找出速度為零的折返時刻 $t_0$，確認該時刻是否落在 $[0, 6]$ 區間內，再分別計算向東與向西兩段的距離。",
-          "solution_md": "1. **判斷折返時刻**：令 $v = v_0 + at = 12 - 3t = 0$，得折返時刻 $t_0 = 4\\text{ s}$（落在 $0$ 到 $6\\text{ s}$ 之間）。\n2. **求總位移**：直接套用等加速度位移公式：\n   $$\\Delta x = v_0 t + \\frac{1}{2}at^2 = 12(6) + \\frac{1}{2}(-3)(6^2) = 72 - 54 = +18\\text{ m（向東）}$$\n3. **求總路徑長**：分段計算向東位移 $\\Delta x_1$（$0\\sim 4\\text{ s}$）與向西位移 $\\Delta x_2$（$4\\sim 6\\text{ s}$）：\n   - $\\Delta x_1 = \\frac{12 + 0}{2} \\times 4 = +24\\text{ m}$\n   - $t=4\\text{ s}$ 時速度為 $0$，至 $t=6\\text{ s}$ 時 $v(6) = 12 - 3(6) = -6\\text{ m/s}$，故 $\\Delta x_2 = \\frac{0 + (-6)}{2} \\times 2 = -6\\text{ m}$\n   - 總路徑長 $S = |\\Delta x_1| + |\\Delta x_2| = 24 + 6 = 30\\text{ m}$。"
+          "solution_md": "1. **判斷折返時刻**：令 $v = v_0 + at = 12 - 3t = 0$，得折返時刻 $t_0 = 4\\text{ s}$（落在 $0$ 到 $6\\text{ s}$ 之間）。\n2. **求總位移**：直接套用等加速度位移公式：\n   $$\\Delta x = v_0 t + \\frac{1}{2}at^2 = 12(6) + \\frac{1}{2}(-3)(6^2) = 72 - 54 = +18\\text{ m（向東）}$$\n3. **求總路徑長**：分段計算向東位移 $\\Delta x_1$（$0\\sim 4\\text{ s}$）與向西位移 $\\Delta x_2$（$4\\sim 6\\text{ s}$）：\n   - $\\Delta x_1 = \\frac{12 + 0}{2} \\times 4 = +24\\text{ m}$\n   - $t=4\\text{ s}$ 時速度為 $0$，至 $t=6\\text{ s}$ 時 $v(6) = 12 - 3(6) = -6\\text{ m/s}$，故 $\\Delta x_2 = \\frac{0 + (-6)}{2} \\times 2 = -6\\text{ m}$\n   - 總路徑長 $S = |\\Delta x_1| + |\\Delta x_2| = 24 + 6 = 30\\text{ m}$。",
+          "answer_md": "位移 $+18\\text{ m}$（向東），總路徑長 $30\\text{ m}$"
         },
         {
           "example_id": "ex-1-1-02",
           "title": "範例 2：利用相對運動解空中相遇問題",
           "problem_md": "從高 $H = 45\\text{ m}$ 的塔頂自由釋放一石塊 $A$，同時在塔底地面以初速率 $v_0 = 15\\text{ m/s}$ 鉛直上拋另一石塊 $B$（取 $g = 10\\text{ m/s}^2$，忽略空氣阻力）。求兩石塊經過幾秒在空中相遇？相遇時距離地面多高？",
           "hint_md": "兩石塊皆僅受重力作用，相對加速度為零，可用相對速度計算相遇時間。",
-          "solution_md": "1. **相對運動求相遇時間**：取向上為正，兩者加速度皆為 $a_A = a_B = -g$，故相對加速度 $a_{BA} = 0$。初相對速度 $v_{BA} = v_{B0} - v_{A0} = 15 - 0 = 15\\text{ m/s}$。\n   初始相對距離為 $45\\text{ m}$，故相遇時間：\n   $$t = \\frac{H}{v_{BA}} = \\frac{45}{15} = 3\\text{ s}$$\n2. **求相遇高度**：將 $t = 3\\text{ s}$ 代入石塊 $B$ 的高度公式：\n   $$y_B = v_0 t - \\frac{1}{2}gt^2 = 15(3) - \\frac{1}{2}(10)(3^2) = 45 - 45 = 0\\text{ m}$$\n   （意即兩石塊恰好在落地瞬間於地面相遇！）"
+          "solution_md": "1. **相對運動求相遇時間**：取向上為正，兩者加速度皆為 $a_A = a_B = -g$，故相對加速度 $a_{BA} = 0$。初相對速度 $v_{BA} = v_{B0} - v_{A0} = 15 - 0 = 15\\text{ m/s}$。\n   初始相對距離為 $45\\text{ m}$，故相遇時間：\n   $$t = \\frac{H}{v_{BA}} = \\frac{45}{15} = 3\\text{ s}$$\n2. **求相遇高度**：將 $t = 3\\text{ s}$ 代入石塊 $B$ 的高度公式：\n   $$y_B = v_0 t - \\frac{1}{2}gt^2 = 15(3) - \\frac{1}{2}(10)(3^2) = 45 - 45 = 0\\text{ m}$$\n   （意即兩石塊恰好在落地瞬間於地面相遇！）",
+          "answer_md": "$3\\text{ s}$ 後相遇，相遇高度 $0\\text{ m}$（恰在地面）"
         }
       ]
     },
@@ -183,14 +185,16 @@
           "title": "範例 3：水平拋射落於斜面上",
           "problem_md": "在傾角為 $\\theta = 37^\\circ$ 的長斜面頂端，以水平初速率 $v_0 = 20\\text{ m/s}$ 拋出一顆小球（已知 $\\sin 37^\\circ = 0.6,\\ \\cos 37^\\circ = 0.8,\\ g = 10\\text{ m/s}^2$）。求：\n(1) 小球經幾秒後落於斜面上？\n(2) 落於斜面上時，小球的速度量值為何？",
           "hint_md": "小球落回斜面時，其水平位移 $x$ 與鉛直下落距離 $h$ 滿足幾何關係 $\\frac{h}{x} = \\tan 37^\\circ$。",
-          "solution_md": "1. **利用位移幾何關係求時間 $t$**：\n   水平位移 $x = v_0 t = 20t$，鉛直下落高度 $h = \\frac{1}{2}gt^2 = 5t^2$。\n   因落點在傾角 $37^\\circ$ 斜面上，故：\n   $$\\tan 37^\\circ = \\frac{h}{x} = \\frac{5t^2}{20t} = \\frac{t}{4}$$\n   由 $\\tan 37^\\circ = \\frac{3}{4}$，解得 $t = 3\\text{ s}$。\n2. **求落地瞬時速率**：\n   $t = 3\\text{ s}$ 時，水平分速度 $v_x = 20\\text{ m/s}$，鉛直分速度量值 $v_y = gt = 10 \\times 3 = 30\\text{ m/s}$。\n   故合速度量值為：\n   $$v = \\sqrt{v_x^2 + v_y^2} = \\sqrt{20^2 + 30^2} = 10\\sqrt{13}\\text{ m/s}$$"
+          "solution_md": "1. **利用位移幾何關係求時間 $t$**：\n   水平位移 $x = v_0 t = 20t$，鉛直下落高度 $h = \\frac{1}{2}gt^2 = 5t^2$。\n   因落點在傾角 $37^\\circ$ 斜面上，故：\n   $$\\tan 37^\\circ = \\frac{h}{x} = \\frac{5t^2}{20t} = \\frac{t}{4}$$\n   由 $\\tan 37^\\circ = \\frac{3}{4}$，解得 $t = 3\\text{ s}$。\n2. **求落地瞬時速率**：\n   $t = 3\\text{ s}$ 時，水平分速度 $v_x = 20\\text{ m/s}$，鉛直分速度量值 $v_y = gt = 10 \\times 3 = 30\\text{ m/s}$。\n   故合速度量值為：\n   $$v = \\sqrt{v_x^2 + v_y^2} = \\sqrt{20^2 + 30^2} = 10\\sqrt{13}\\text{ m/s}$$",
+          "answer_md": "(1) $3\\text{ s}$；(2) $10\\sqrt{13}\\text{ m/s}$"
         },
         {
           "example_id": "ex-1-1-04",
           "title": "範例 4：斜向拋射的高與射程比值",
           "problem_md": "一砲彈從水平地面以仰角 $\\theta$ 斜向發射，若測得其最大高度 $H$ 恰好等於水平射程 $R$ 的 $\\frac{1}{4}$ 倍（即 $H = \\frac{1}{4}R$），則發射仰角 $\\theta$ 為何？",
           "hint_md": "列出斜拋的最大高度 $H$ 與水平射程 $R$ 公式，將兩式相除消去 $v_0$ 與 $g$。",
-          "solution_md": "由斜拋公式 $H = \\frac{v_0^2\\sin^2\\theta}{2g}$ 與 $R = \\frac{v_0^2\\sin 2\\theta}{g} = \\frac{2v_0^2\\sin\\theta\\cos\\theta}{g}$，兩式相除：\n$$\\frac{H}{R} = \\frac{\\frac{\\sin^2\\theta}{2}}{2\\sin\\theta\\cos\\theta} = \\frac{1}{4}\\tan\\theta$$\n題意給定 $\\frac{H}{R} = \\frac{1}{4}$，故 $\\tan\\theta = 1 \\implies \\theta = 45^\\circ$。"
+          "solution_md": "由斜拋公式 $H = \\frac{v_0^2\\sin^2\\theta}{2g}$ 與 $R = \\frac{v_0^2\\sin 2\\theta}{g} = \\frac{2v_0^2\\sin\\theta\\cos\\theta}{g}$，兩式相除：\n$$\\frac{H}{R} = \\frac{\\frac{\\sin^2\\theta}{2}}{2\\sin\\theta\\cos\\theta} = \\frac{1}{4}\\tan\\theta$$\n題意給定 $\\frac{H}{R} = \\frac{1}{4}$，故 $\\tan\\theta = 1 \\implies \\theta = 45^\\circ$。",
+          "answer_md": "$\\theta=45^\\circ$"
         }
       ]
     },
@@ -270,7 +274,8 @@
           "title": "範例 5：等速率圓周運動經四分之一週期的平均物理量",
           "problem_md": "一質點沿半徑 $R = 4\\text{ m}$ 的圓周作等速率逆時針運動，已知週期為 $T = 2\\text{ s}$。試求質點在經過 $\\frac{1}{4}$ 週期（$\\Delta t = 0.5\\text{ s}$）的過程中：\n(1) 切線速率 $v$ 與瞬時向心加速度量值 $a_c$。\n(2) 這段期間的「平均速度量值」與「平均加速度量值」。",
           "hint_md": "經 $T/4$ 圓心角為 $90^\\circ$，位移向量與速度變化向量分別構成等腰直角三角形的斜邊。",
-          "solution_md": "1. **切線速率與瞬時向心加速度**：\n   $$v = \\frac{2\\pi R}{T} = \\frac{2\\pi(4)}{2} = 4\\pi\\text{ m/s}$$\n   $$a_c = \\frac{v^2}{R} = \\frac{(4\\pi)^2}{4} = 4\\pi^2\\text{ m/s}^2$$\n2. **平均速度量值與平均加速度量值**（$\\Delta t = \\frac{T}{4} = 0.5\\text{ s}$）：\n   - 位移量值 $|\\Delta\\vec{r}| = \\sqrt{R^2 + R^2} = \\sqrt{2}R = 4\\sqrt{2}\\text{ m}$，故平均速度量值：\n     $$|\\vec{v}_{\\text{avg}}| = \\frac{|\\Delta\\vec{r}|}{\\Delta t} = \\frac{4\\sqrt{2}}{0.5} = 8\\sqrt{2}\\text{ m/s}$$\n   - 速度變化量量值 $|\\Delta\\vec{v}| = |\\vec{v}_2 - \\vec{v}_1| = \\sqrt{v^2 + v^2} = \\sqrt{2}v = 4\\sqrt{2}\\pi\\text{ m/s}$，故平均加速度量值：\n     $$|\\vec{a}_{\\text{avg}}| = \\frac{|\\Delta\\vec{v}|}{\\Delta t} = \\frac{4\\sqrt{2}\\pi}{0.5} = 8\\sqrt{2}\\pi\\text{ m/s}^2$$"
+          "solution_md": "1. **切線速率與瞬時向心加速度**：\n   $$v = \\frac{2\\pi R}{T} = \\frac{2\\pi(4)}{2} = 4\\pi\\text{ m/s}$$\n   $$a_c = \\frac{v^2}{R} = \\frac{(4\\pi)^2}{4} = 4\\pi^2\\text{ m/s}^2$$\n2. **平均速度量值與平均加速度量值**（$\\Delta t = \\frac{T}{4} = 0.5\\text{ s}$）：\n   - 位移量值 $|\\Delta\\vec{r}| = \\sqrt{R^2 + R^2} = \\sqrt{2}R = 4\\sqrt{2}\\text{ m}$，故平均速度量值：\n     $$|\\vec{v}_{\\text{avg}}| = \\frac{|\\Delta\\vec{r}|}{\\Delta t} = \\frac{4\\sqrt{2}}{0.5} = 8\\sqrt{2}\\text{ m/s}$$\n   - 速度變化量量值 $|\\Delta\\vec{v}| = |\\vec{v}_2 - \\vec{v}_1| = \\sqrt{v^2 + v^2} = \\sqrt{2}v = 4\\sqrt{2}\\pi\\text{ m/s}$，故平均加速度量值：\n     $$|\\vec{a}_{\\text{avg}}| = \\frac{|\\Delta\\vec{v}|}{\\Delta t} = \\frac{4\\sqrt{2}\\pi}{0.5} = 8\\sqrt{2}\\pi\\text{ m/s}^2$$",
+          "answer_md": "(1) $v=4\\pi\\text{ m/s}$，$a_c=4\\pi^2\\text{ m/s}^2$；(2) 平均速度 $8\\sqrt{2}\\text{ m/s}$，平均加速度 $8\\sqrt{2}\\pi\\text{ m/s}^2$"
         }
       ]
     }

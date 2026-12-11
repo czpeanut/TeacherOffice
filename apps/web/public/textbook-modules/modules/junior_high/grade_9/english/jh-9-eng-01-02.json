@@ -106,14 +106,16 @@
           "title": "範例 1：時態與被動語態綜合判別",
           "problem_md": "單選題：*Look! A new bridge ______ across the river right now, and it ______ next year.*\n(A) is building; will finish  (B) is being built; will be finished  (C) has built; finishes  (D) was built; is finished",
           "hint_md": "注意主詞「橋 (`bridge`)」是「被建造 / 被完成」，且前後有時間提示 `right now` 與 `next year`。",
-          "solution_md": "答案：**`(B)`**\n- 解析：橋無法自己建造或完成，兩格皆須用被動語態。第一格 `right now`（此刻）表示正在進行中，用現在進行式被動 `is being built`；第二格 `next year`（明年）用未來式被動 `will be finished`。"
+          "solution_md": "答案：**`(B)`**\n- 解析：橋無法自己建造或完成，兩格皆須用被動語態。第一格 `right now`（此刻）表示正在進行中，用現在進行式被動 `is being built`；第二格 `next year`（明年）用未來式被動 `will be finished`。",
+          "answer_md": "(B)"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：使役動詞被動還原 to",
           "problem_md": "改寫為被動語態：*The coach made the players run five kilometers every morning.*",
           "hint_md": "主動句中的使役動詞 `made` 後接原形動詞 `run`，改為被動時須將不定詞 `to` 還原。",
-          "solution_md": "答案：**The players were made to run five kilometers every morning (by the coach).**\n- 解析：原動詞 `made` 為過去式，新主詞 `The players` 為複數，故改為 `were made`，後面原形動詞 `run` 務必補上 `to` 成為 `to run`。"
+          "solution_md": "答案：**The players were made to run five kilometers every morning (by the coach).**\n- 解析：原動詞 `made` 為過去式，新主詞 `The players` 為複數，故改為 `were made`，後面原形動詞 `run` 務必補上 `to` 成為 `to run`。",
+          "answer_md": "The players were made to run five kilometers every morning (by the coach)."
         }
       ]
     },
@@ -180,14 +182,16 @@
           "title": "範例 3：間接問句語序與助動詞還原",
           "problem_md": "單選題：*Could you tell me ______?*\n(A) what time does the movie start  (B) what time the movie starts  (C) when will the movie start  (D) how did you get to the theater",
           "hint_md": "名詞子句必須符合「疑問詞 + 主詞 + 動詞」，不可保留問句助動詞 `does / did` 或將 `will` 置於主詞前。",
-          "solution_md": "答案：**`(B)`**\n- 解析：(A)、(D) 仍保留疑問句助動詞 `does / did`；(C) 將 `will` 放在主詞 `the movie` 前面，語序錯誤。只有 (B) `what time + the movie (S) + starts (V)` 符合直述句語序。"
+          "solution_md": "答案：**`(B)`**\n- 解析：(A)、(D) 仍保留疑問句助動詞 `does / did`；(C) 將 `will` 放在主詞 `the movie` 前面，語序錯誤。只有 (B) `what time + the movie (S) + starts (V)` 符合直述句語序。",
+          "answer_md": "(B)"
         },
         {
           "example_id": "ex-04",
           "title": "範例 4：雙重 `if` 辨析（是否 vs. 如果）",
           "problem_md": "單選題：*I am not sure if Jenny ______ to the party tonight. If she ______, I will tell you right away.*\n(A) comes; comes  (B) will come; will come  (C) will come; comes  (D) comes; will come",
           "hint_md": "第一個 `if` 在 `not sure` 之後，意為「是否」；第二個 `if` 在條件子句，意為「如果」。",
-          "solution_md": "答案：**`(C)`**\n- 解析：第一句 `if` 為名詞子句引導詞（意為「是否」），敘述今晚未來動作須用未來式 `will come`；第二句 `If` 為副詞子句連接詞（意為「如果」），須以現在簡單式代替未來式，故用 `comes`。"
+          "solution_md": "答案：**`(C)`**\n- 解析：第一句 `if` 為名詞子句引導詞（意為「是否」），敘述今晚未來動作須用未來式 `will come`；第二句 `If` 為副詞子句連接詞（意為「如果」），須以現在簡單式代替未來式，故用 `comes`。",
+          "answer_md": "(C)"
         }
       ]
     }

@@ -99,7 +99,8 @@
           "example_id": "ex-01",
           "title": "範例 1：空間柯西不等式求極值",
           "problem_md": "設實數 $x, y, z$ 滿足 $x^2 + y^2 + z^2 = 14$，求 $2x - y + 3z$ 的最大值與最小值，以及發生最大值時的 $(x, y, z)$。",
-          "solution_md": "令空間向量 $\\vec{u} = (x, y, z)$、$\\vec{v} = (2, -1, 3)$，由空間柯西不等式：\n$$(x^2 + y^2 + z^2)(2^2 + (-1)^2 + 3^2) \\ge (2x - y + 3z)^2$$\n代入 $x^2 + y^2 + z^2 = 14$ 且 $2^2 + (-1)^2 + 3^2 = 14$：\n$$14 \\times 14 \\ge (2x - y + 3z)^2 \\implies -14 \\le 2x - y + 3z \\le 14$$\n故**最大值為 $14$，最小值為 $-14$**。\n當最大值發生時，$\\vec{u}$ 與 $\\vec{v}$ 同向且 $|\\vec{u}| = |\\vec{v}| = \\sqrt{14}$，即 $(x, y, z) = (2, -1, 3)$。"
+          "solution_md": "令空間向量 $\\vec{u} = (x, y, z)$、$\\vec{v} = (2, -1, 3)$，由空間柯西不等式：\n$$(x^2 + y^2 + z^2)(2^2 + (-1)^2 + 3^2) \\ge (2x - y + 3z)^2$$\n代入 $x^2 + y^2 + z^2 = 14$ 且 $2^2 + (-1)^2 + 3^2 = 14$：\n$$14 \\times 14 \\ge (2x - y + 3z)^2 \\implies -14 \\le 2x - y + 3z \\le 14$$\n故**最大值為 $14$，最小值為 $-14$**。\n當最大值發生時，$\\vec{u}$ 與 $\\vec{v}$ 同向且 $|\\vec{u}| = |\\vec{v}| = \\sqrt{14}$，即 $(x, y, z) = (2, -1, 3)$。",
+          "answer_md": "最大值 $14$，最小值 $-14$；最大值時 $(x,y,z)=(2,-1,3)$"
         }
       ]
     },
@@ -163,7 +164,8 @@
           "example_id": "ex-02",
           "title": "範例 2：外積求空間三角形面積與公垂向量（數A）",
           "problem_md": "已知空間中三點 $A(1, 0, 2)$、$B(3, 1, 1)$、$C(2, -1, 4)$，試求：\n(1) 同時垂直於 $\\overrightarrow{AB}$ 與 $\\overrightarrow{AC}$ 的一個單位向量。\n(2) $\\triangle ABC$ 的面積。",
-          "solution_md": "1. 先寫出兩邊向量：\n   $$\\overrightarrow{AB} = (2, 1, -1), \\quad \\overrightarrow{AC} = (1, -1, 2)$$\n2. 計算外積 $\\overrightarrow{AB} \\times \\overrightarrow{AC}$：\n   - $x$ 分量：$1(2) - (-1)(-1) = 2 - 1 = 1$\n   - $y$ 分量：$(-1)(1) - 2(2) = -1 - 4 = -5$\n   - $z$ 分量：$2(-1) - 1(1) = -2 - 1 = -3$\n   得 $\\vec{n} = \\overrightarrow{AB} \\times \\overrightarrow{AC} = (1, -5, -3)$，長度 $|\\vec{n}| = \\sqrt{1^2 + (-5)^2 + (-3)^2} = \\sqrt{35}$。\n3. **(1) 單位公垂向量**：$\\pm \\frac{\\vec{n}}{|\\vec{n}|} = \\pm \\left(\\frac{1}{\\sqrt{35}}, -\\frac{5}{\\sqrt{35}}, -\\frac{3}{\\sqrt{35}}\\right)$。\n4. **(2) $\\triangle ABC$ 面積**：$\\frac{1}{2}|\\overrightarrow{AB} \\times \\overrightarrow{AC}| = \\frac{\\sqrt{35}}{2}$。"
+          "solution_md": "1. 先寫出兩邊向量：\n   $$\\overrightarrow{AB} = (2, 1, -1), \\quad \\overrightarrow{AC} = (1, -1, 2)$$\n2. 計算外積 $\\overrightarrow{AB} \\times \\overrightarrow{AC}$：\n   - $x$ 分量：$1(2) - (-1)(-1) = 2 - 1 = 1$\n   - $y$ 分量：$(-1)(1) - 2(2) = -1 - 4 = -5$\n   - $z$ 分量：$2(-1) - 1(1) = -2 - 1 = -3$\n   得 $\\vec{n} = \\overrightarrow{AB} \\times \\overrightarrow{AC} = (1, -5, -3)$，長度 $|\\vec{n}| = \\sqrt{1^2 + (-5)^2 + (-3)^2} = \\sqrt{35}$。\n3. **(1) 單位公垂向量**：$\\pm \\frac{\\vec{n}}{|\\vec{n}|} = \\pm \\left(\\frac{1}{\\sqrt{35}}, -\\frac{5}{\\sqrt{35}}, -\\frac{3}{\\sqrt{35}}\\right)$。\n4. **(2) $\\triangle ABC$ 面積**：$\\frac{1}{2}|\\overrightarrow{AB} \\times \\overrightarrow{AC}| = \\frac{\\sqrt{35}}{2}$。",
+          "answer_md": "(1) $\\pm\\dfrac{1}{\\sqrt{35}}(1,-5,-3)$；(2) $\\dfrac{\\sqrt{35}}{2}$"
         }
       ]
     },
@@ -226,7 +228,8 @@
           "example_id": "ex-03",
           "title": "範例 3：北緯 60° 緯圓周長與同經度球面距離（數B）",
           "problem_md": "將地球視為半徑為 $R$ 的正球體。已知 $A$ 點位於「北緯 $60^\\circ$、東經 $120^\\circ$」，$B$ 點位於「北緯 $60^\\circ$、西經 $60^\\circ$」（恰與 $A$ 點在同一經圓的兩側），試求：\n(1) 北緯 $60^\\circ$ 緯圓的圓周長。\n(2) 沿緯圓從 $A$ 到 $B$ 的距離，與沿大圓從 $A$ 到 $B$ 的最短球面距離各為何？",
-          "solution_md": "1. **(1) 北緯 $60^\\circ$ 緯圓半徑**：\n   $$r = R\\cos 60^\\circ = \\frac{1}{2}R$$\n   故緯圓圓周長 $= 2\\pi r = 2\\pi \\left(\\frac{1}{2}R\\right) = \\pi R$。\n2. **(2) 沿緯圓距離**：\n   東經 $120^\\circ$ 與西經 $60^\\circ$ 的經度差為 $120^\\circ + 60^\\circ = 180^\\circ$（半圓），故沿緯圓距離為 $\\frac{1}{2}(\\pi R) = \\frac{\\pi}{2}R$。\n3. **沿大圓最短距離**：\n   因兩點經度相差 $180^\\circ$，連同北極 $N$ 共在同一經圓上。北極 $N$ 到 $A$ 與到 $B$ 的緯度差皆為 $90^\\circ - 60^\\circ = 30^\\circ$，故 $\\angle AOB = 30^\\circ + 30^\\circ = 60^\\circ = \\frac{\\pi}{3}$ 弧度。\n   因此沿大圓（經過北極點！）的最短球面距離為：\n   $$R \\cdot \\frac{\\pi}{3} = \\frac{\\pi}{3}R$$\n   顯然 $\\frac{\\pi}{3}R < \\frac{\\pi}{2}R$，越極航線比沿緯線省距離！"
+          "solution_md": "1. **(1) 北緯 $60^\\circ$ 緯圓半徑**：\n   $$r = R\\cos 60^\\circ = \\frac{1}{2}R$$\n   故緯圓圓周長 $= 2\\pi r = 2\\pi \\left(\\frac{1}{2}R\\right) = \\pi R$。\n2. **(2) 沿緯圓距離**：\n   東經 $120^\\circ$ 與西經 $60^\\circ$ 的經度差為 $120^\\circ + 60^\\circ = 180^\\circ$（半圓），故沿緯圓距離為 $\\frac{1}{2}(\\pi R) = \\frac{\\pi}{2}R$。\n3. **沿大圓最短距離**：\n   因兩點經度相差 $180^\\circ$，連同北極 $N$ 共在同一經圓上。北極 $N$ 到 $A$ 與到 $B$ 的緯度差皆為 $90^\\circ - 60^\\circ = 30^\\circ$，故 $\\angle AOB = 30^\\circ + 30^\\circ = 60^\\circ = \\frac{\\pi}{3}$ 弧度。\n   因此沿大圓（經過北極點！）的最短球面距離為：\n   $$R \\cdot \\frac{\\pi}{3} = \\frac{\\pi}{3}R$$\n   顯然 $\\frac{\\pi}{3}R < \\frac{\\pi}{2}R$，越極航線比沿緯線省距離！",
+          "answer_md": "(1) $\\pi R$；(2) 沿緯圓 $\\dfrac{\\pi}{2}R$，沿大圓 $\\dfrac{\\pi}{3}R$"
         }
       ]
     }

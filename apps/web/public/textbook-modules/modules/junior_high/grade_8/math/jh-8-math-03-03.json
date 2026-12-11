@@ -96,13 +96,15 @@
           "example_id": "ex-01",
           "title": "範例 1：由兩點求線型函數解析式",
           "problem_md": "已知線型函數 $f(x) = ax + b$ 的圖形通過 $(1, 5)$ 與 $(-2, -4)$ 兩點，求 $f(x)$ 與 $f(3)$。",
-          "solution_md": "1. 代入兩點得聯立方程式：$a + b = 5$ 與 $-2a + b = -4$。\n2. 兩式相減得 $3a = 9 \\implies a = 3$，代回得 $b = 2$。\n3. 故 $f(x) = 3x + 2$，$f(3) = 3(3) + 2 = 11$。"
+          "solution_md": "1. 代入兩點得聯立方程式：$a + b = 5$ 與 $-2a + b = -4$。\n2. 兩式相減得 $3a = 9 \\implies a = 3$，代回得 $b = 2$。\n3. 故 $f(x) = 3x + 2$，$f(3) = 3(3) + 2 = 11$。",
+          "answer_md": "$f(x)=3x+2$，$f(3)=11$"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：彈簧伸長量線型函數模型",
           "problem_md": "一彈簧原長 $10\\ \\text{cm}$，在彈性限度內掛 $4\\ \\text{kg}$ 重物時全長為 $18\\ \\text{cm}$。寫出全長 $y$ 與掛重 $x$ 的線型函數關係，並求掛 $7\\ \\text{kg}$ 時的全長。",
-          "solution_md": "每 $1\\ \\text{kg}$ 伸長 $\\dfrac{18 - 10}{4} = 2\\ \\text{cm}$，故 $y = 2x + 10$；當 $x = 7$ 時，$y = 2(7) + 10 = 24\\ \\text{cm}$。"
+          "solution_md": "每 $1\\ \\text{kg}$ 伸長 $\\dfrac{18 - 10}{4} = 2\\ \\text{cm}$，故 $y = 2x + 10$；當 $x = 7$ 時，$y = 2(7) + 10 = 24\\ \\text{cm}$。",
+          "answer_md": "$y=2x+10$；$24\\ \\text{cm}$"
         }
       ]
     },
@@ -162,7 +164,8 @@
           "example_id": "ex-03",
           "title": "範例 3：線型函數與兩軸圍成三角形面積",
           "problem_md": "求一次函數 $f(x) = -2x + 6$ 的圖形與 $x$ 軸、$y$ 軸所圍成的三角形面積。",
-          "solution_md": "1. 令 $x = 0 \\implies y = 6$，交 $y$ 軸於 $(0, 6)$。\n2. 令 $y = 0 \\implies -2x + 6 = 0 \\implies x = 3$，交 $x$ 軸於 $(3, 0)$。\n3. 所圍三角形面積 $= \\dfrac{1}{2} \\times 3 \\times 6 = 9$。"
+          "solution_md": "1. 令 $x = 0 \\implies y = 6$，交 $y$ 軸於 $(0, 6)$。\n2. 令 $y = 0 \\implies -2x + 6 = 0 \\implies x = 3$，交 $x$ 軸於 $(3, 0)$。\n3. 所圍三角形面積 $= \\dfrac{1}{2} \\times 3 \\times 6 = 9$。",
+          "answer_md": "$9$"
         }
       ]
     }

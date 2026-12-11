@@ -93,7 +93,8 @@
           "example_id": "ex-01",
           "title": "範例 1：虎克定律求彈簧原長與未知物重",
           "problem_md": "某輕質彈簧下端懸掛 $20\\ \\text{gw}$ 砝碼時全長為 $14\\ \\text{cm}$；改掛 $50\\ \\text{gw}$ 砝碼時全長為 $20\\ \\text{cm}$（皆在彈性限度內）。試求：(1) 彈簧原長 $L_0$；(2) 若改掛某未知物體後彈簧全長變為 $17\\ \\text{cm}$，該物體重多少克重？",
-          "solution_md": "1. 利用力差與長度差求彈簧伸長比例：\n$$\\frac{\\Delta F}{\\Delta L} = \\frac{50 - 20}{20 - 14} = \\frac{30\\ \\text{gw}}{6\\ \\text{cm}} = 5\\ \\text{gw/cm}$$（每增加 $5\\ \\text{gw}$ 伸長 $1\\ \\text{cm}$）。\n2. 掛 $20\\ \\text{gw}$ 時伸長 $\\frac{20}{5} = 4\\ \\text{cm}$，故原長 $L_0 = 14 - 4 = \\mathbf{10\\ \\text{cm}}$。\n3. 全長 $17\\ \\text{cm}$ 時伸長量 $= 17 - 10 = 7\\ \\text{cm}$，故物重 $= 7 \\times 5 = \\mathbf{35\\ \\text{gw}}$。"
+          "solution_md": "1. 利用力差與長度差求彈簧伸長比例：\n$$\\frac{\\Delta F}{\\Delta L} = \\frac{50 - 20}{20 - 14} = \\frac{30\\ \\text{gw}}{6\\ \\text{cm}} = 5\\ \\text{gw/cm}$$（每增加 $5\\ \\text{gw}$ 伸長 $1\\ \\text{cm}$）。\n2. 掛 $20\\ \\text{gw}$ 時伸長 $\\frac{20}{5} = 4\\ \\text{cm}$，故原長 $L_0 = 14 - 4 = \\mathbf{10\\ \\text{cm}}$。\n3. 全長 $17\\ \\text{cm}$ 時伸長量 $= 17 - 10 = 7\\ \\text{cm}$，故物重 $= 7 \\times 5 = \\mathbf{35\\ \\text{gw}}$。",
+          "answer_md": "(1) $10\\ \\text{cm}$；(2) $35\\ \\text{gw}$"
         }
       ]
     },
@@ -156,7 +157,8 @@
           "example_id": "ex-02",
           "title": "範例 2：帕斯卡原理液壓機計算",
           "problem_md": "某液壓千斤頂的小活塞面積為 $5\\ \\text{cm}^2$，大活塞面積為 $250\\ \\text{cm}^2$。若想在大活塞上舉起一輛重 $1500\\ \\text{kgw}$ 的汽車，需要在小活塞上至少施加多少公斤重（$\\text{kgw}$）的向下推力？",
-          "solution_md": "1. 由帕斯卡原理 $\\frac{F_1}{A_1} = \\frac{F_2}{A_2}$ 列式：\n$$\\frac{F_1}{5} = \\frac{1500}{250}$$\n2. 化簡求解：\n$$\\frac{F_1}{5} = 6 \\implies F_1 = 30\\ \\text{kgw}$$"
+          "solution_md": "1. 由帕斯卡原理 $\\frac{F_1}{A_1} = \\frac{F_2}{A_2}$ 列式：\n$$\\frac{F_1}{5} = \\frac{1500}{250}$$\n2. 化簡求解：\n$$\\frac{F_1}{5} = 6 \\implies F_1 = 30\\ \\text{kgw}$$",
+          "answer_md": "$30\\ \\text{kgw}$"
         }
       ]
     },
@@ -226,7 +228,8 @@
           "example_id": "ex-03",
           "title": "範例 3：彈簧秤測沉體體積與密度",
           "problem_md": "一塊金屬塊掛在彈簧秤下，在空氣中測得重量為 $270\\ \\text{gw}$；將金屬塊完全浸入純水中（$D_{\\text{水}} = 1.0\\ \\text{g/cm}^3$）測得重量為 $170\\ \\text{gw}$；若改將此金屬塊完全浸入某未知液體中，測得重量為 $190\\ \\text{gw}$。試求：(1) 金屬塊在水中所受浮力與金屬塊體積；(2) 金屬塊密度；(3) 未知液體的密度。",
-          "solution_md": "1. **水中浮力與體積**：\n$$B_{\\text{水}} = W_{\\text{空}} - W_{\\text{水}} = 270 - 170 = 100\\ \\text{gw}$$\n因完全沒入水中，由 $B_{\\text{水}} = V_{\\text{物}} \\cdot D_{\\text{水}}$ 得 $100 = V_{\\text{物}} \\times 1.0 \\implies V_{\\text{物}} = \\mathbf{100\\ \\text{cm}^3}$。\n2. **金屬塊密度**：\n$$D_{\\text{物}} = \\frac{M_{\\text{物}}}{V_{\\text{物}}} = \\frac{270}{100} = \\mathbf{2.7\\ \\text{g/cm}^3}$$\n3. **未知液體密度**：\n$$B_{\\text{液}} = 270 - 190 = 80\\ \\text{gw} = V_{\\text{物}} \\cdot D_{\\text{液}} = 100 \\cdot D_{\\text{液}} \\implies D_{\\text{液}} = \\mathbf{0.8\\ \\text{g/cm}^3}$$"
+          "solution_md": "1. **水中浮力與體積**：\n$$B_{\\text{水}} = W_{\\text{空}} - W_{\\text{水}} = 270 - 170 = 100\\ \\text{gw}$$\n因完全沒入水中，由 $B_{\\text{水}} = V_{\\text{物}} \\cdot D_{\\text{水}}$ 得 $100 = V_{\\text{物}} \\times 1.0 \\implies V_{\\text{物}} = \\mathbf{100\\ \\text{cm}^3}$。\n2. **金屬塊密度**：\n$$D_{\\text{物}} = \\frac{M_{\\text{物}}}{V_{\\text{物}}} = \\frac{270}{100} = \\mathbf{2.7\\ \\text{g/cm}^3}$$\n3. **未知液體密度**：\n$$B_{\\text{液}} = 270 - 190 = 80\\ \\text{gw} = V_{\\text{物}} \\cdot D_{\\text{液}} = 100 \\cdot D_{\\text{液}} \\implies D_{\\text{液}} = \\mathbf{0.8\\ \\text{g/cm}^3}$$",
+          "answer_md": "(1) 浮力 $100\\ \\text{gw}$，體積 $100\\ \\text{cm}^3$；(2) $2.7\\ \\text{g/cm}^3$；(3) $0.8\\ \\text{g/cm}^3$"
         }
       ]
     }

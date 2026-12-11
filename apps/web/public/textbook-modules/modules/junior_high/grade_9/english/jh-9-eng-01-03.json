@@ -113,14 +113,16 @@
           "title": "範例 1：先行詞限制與動詞單複數判斷",
           "problem_md": "單選題：*Look at the old man and his dog ______ walking slowly along the river.*\n(A) who is  (B) which are  (C) that is  (D) that are",
           "hint_md": "先行詞為 `the old man and his dog`（人＋動物＝複數概念）。",
-          "solution_md": "答案：**`(D)`**\n- 解析：先行詞包含「人（`the old man`）＋動物（`his dog`）」，關係代名詞必須使用 **`that`**（排除 `who` 與 `which`）；且兩人為複數概念，動詞應搭配複數 `are`，故選 `(D)`。"
+          "solution_md": "答案：**`(D)`**\n- 解析：先行詞包含「人（`the old man`）＋動物（`his dog`）」，關係代名詞必須使用 **`that`**（排除 `who` 與 `which`）；且兩人為複數概念，動詞應搭配複數 `are`，故選 `(D)`。",
+          "answer_md": "(D)"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：逗點非限定用法與介系詞後關代",
           "problem_md": "單選題：*Mr. Wang, ______ son won the math contest, bought a house in ______ there is a big garden.*\n(A) whose; which  (B) who; that  (C) whose; that  (D) that; which",
           "hint_md": "第一格後方緊接名詞 `son`（Mr. Wang 的兒子）；第二格在介系詞 `in` 之後（禁用 `that`）。",
-          "solution_md": "答案：**`(A)`**\n- 解析：第一格表示「王先生的兒子」，接名詞須用所有格 `whose`；第二格前面有介系詞 `in`，且先行詞為物（`a house`），介系詞後不可用 `that`，故必須用 `which`（`in which` ＝ `where`）。"
+          "solution_md": "答案：**`(A)`**\n- 解析：第一格表示「王先生的兒子」，接名詞須用所有格 `whose`；第二格前面有介系詞 `in`，且先行詞為物（`a house`），介系詞後不可用 `that`，故必須用 `which`（`in which` ＝ `where`）。",
+          "answer_md": "(A)"
         }
       ]
     },
@@ -193,14 +195,16 @@
           "title": "範例 3：`which` 與 `where` 陷阱辨析",
           "problem_md": "單選題：\n1. *Taipei is the city ______ I was born and raised.*\n2. *Taipei is the city ______ attracts millions of visitors every year.*\n(A) where; where  (B) which; which  (C) where; which  (D) which; where",
           "hint_md": "分別檢查兩題空格後方的子句：`I was born and raised` 缺不缺受詞？`attracts millions of visitors` 缺不缺主詞？",
-          "solution_md": "答案：**`(C)`**\n- 解析：第 1 題 `I was born and raised` 為被動語態且主詞受詞概念已完整（只缺「在這個城市」的地點副詞），故填 `where`（＝ `in which`）。第 2 題動詞 `attracts` 前方缺少主詞，必須用主格關係代名詞 `which`（或 `that`）。"
+          "solution_md": "答案：**`(C)`**\n- 解析：第 1 題 `I was born and raised` 為被動語態且主詞受詞概念已完整（只缺「在這個城市」的地點副詞），故填 `where`（＝ `in which`）。第 2 題動詞 `attracts` 前方缺少主詞，必須用主格關係代名詞 `which`（或 `that`）。",
+          "answer_md": "(C)"
         },
         {
           "example_id": "ex-04",
           "title": "範例 4：介系詞片語與關係子句轉換",
           "problem_md": "單選題：*Who is the woman ______ a red dress talking to Mr. Chen?*\n(A) wears  (B) with  (C) in  (D) puts on",
           "hint_md": "句尾已有 `is` 作為主要動詞，此處需用介系詞表「穿著某件衣服或顏色」。",
-          "solution_md": "答案：**`(C)`**\n- 解析：本句主要動詞為 `is`，若要使用動詞 `wears` 或 `puts on`，前方必須有關係代名詞 `who`，因此排除 (A)、(D)；表達「穿著某顏色或衣物」要用介系詞 **`in`**（`with` 多接配件如眼鏡、帽子、長髮），故選 `(C)`。"
+          "solution_md": "答案：**`(C)`**\n- 解析：本句主要動詞為 `is`，若要使用動詞 `wears` 或 `puts on`，前方必須有關係代名詞 `who`，因此排除 (A)、(D)；表達「穿著某顏色或衣物」要用介系詞 **`in`**（`with` 多接配件如眼鏡、帽子、長髮），故選 `(C)`。",
+          "answer_md": "(C)"
         }
       ]
     }

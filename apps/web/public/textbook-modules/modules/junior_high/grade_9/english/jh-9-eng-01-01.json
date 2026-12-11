@@ -136,14 +136,16 @@
           "title": "範例 1：現在完成式與過去簡單式的時態判別",
           "problem_md": "填入適當的動詞形式：\n1. Amy ______ (be) to Japan three times, and she wants to go there again.\n2. Amy ______ (go) to Japan last summer with her family.",
           "hint_md": "觀察時間副詞或次數副詞：`three times` 表截至目前的「經驗」；`last summer` 為「明確過去時間」。",
-          "solution_md": "1. **has been**：`three times` 表示截至目前為止的累積經驗，應用現在完成式；Amy 為第三人稱單數，故填 `has been`。\n2. **went**：句尾有明確過去時間 `last summer`（去年夏天），必須使用過去簡單式 `went`。"
+          "solution_md": "1. **has been**：`three times` 表示截至目前為止的累積經驗，應用現在完成式；Amy 為第三人稱單數，故填 `has been`。\n2. **went**：句尾有明確過去時間 `last summer`（去年夏天），必須使用過去簡單式 `went`。",
+          "answer_md": "1. has been；2. went"
         },
         {
           "example_id": "ex-02",
           "title": "範例 2：since 引導的子句與主要子句時態搭配",
           "problem_md": "改寫句子：*Mr. Lin moved to Tainan in 2018. He still lives there now.*\n請用 `since` 合併為一句現在完成式：",
           "hint_md": "`since` 後方接「過去時間點」或「過去簡單式子句」，主要子句用現在完成式。",
-          "solution_md": "答案：**Mr. Lin has lived in Tainan since 2018.**（或 **Mr. Lin has lived in Tainan since he moved there in 2018.**）\n- 解析：從 2018 年搬家後一直居住至今，屬於「持續」語意，故主要子句動詞改為 `has lived`；而 `since` 後方則接過去時間點 `2018`。"
+          "solution_md": "答案：**Mr. Lin has lived in Tainan since 2018.**（或 **Mr. Lin has lived in Tainan since he moved there in 2018.**）\n- 解析：從 2018 年搬家後一直居住至今，屬於「持續」語意，故主要子句動詞改為 `has lived`；而 `since` 後方則接過去時間點 `2018`。",
+          "answer_md": "Mr. Lin has lived in Tainan since 2018."
         }
       ]
     },
@@ -233,14 +235,16 @@
           "title": "範例 3：have been to 與 have gone to 情境判斷",
           "problem_md": "對話填空：\nA: Where is Brian? I can't find him anywhere.\nB: He ______ the library. He said he needed to borrow some books.",
           "hint_md": "A 找不到 Brian，代表 Brian 目前「人不在現場，去了還沒回來」。",
-          "solution_md": "答案：**has gone to**\n- 解析：Brian 人現在不在現場，去了圖書館還沒回來，且主詞為第三人稱單數 `He`，故選用 `has gone to`。"
+          "solution_md": "答案：**has gone to**\n- 解析：Brian 人現在不在現場，去了圖書館還沒回來，且主詞為第三人稱單數 `He`，故選用 `has gone to`。",
+          "answer_md": "has gone to"
         },
         {
           "example_id": "ex-04",
           "title": "範例 4：瞬間動詞與持續時間轉換",
           "problem_md": "單選題：*How long ______ your brother ______ this new bike?*\n(A) has; bought  (B) did; buy  (C) has; had  (D) was; buying",
           "hint_md": "`How long` 詢問「持續多久」，`buy`（買）是瞬間動作，不能持續！",
-          "solution_md": "答案：**`(C)`**\n- 解析：`How long` 搭配現在完成式詢問狀態持續的時間長度；「買（buy）」是一瞬間的動作，無法與 `How long` 連用，須改為表「擁有」的持續動詞 `have`（過去分詞為 `had`），故選 `has; had`。"
+          "solution_md": "答案：**`(C)`**\n- 解析：`How long` 搭配現在完成式詢問狀態持續的時間長度；「買（buy）」是一瞬間的動作，無法與 `How long` 連用，須改為表「擁有」的持續動詞 `have`（過去分詞為 `had`），故選 `has; had`。",
+          "answer_md": "(C)"
         }
       ]
     }

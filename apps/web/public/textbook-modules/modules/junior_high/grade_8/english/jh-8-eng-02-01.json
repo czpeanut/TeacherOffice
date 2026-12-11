@@ -111,7 +111,8 @@
           "title": "範例 1：形容詞與副詞詞性及比較級綜合填空",
           "problem_md": "1. Jason plays basketball ______ (good) than anyone else in his class.\n2. Of all the students, Tina wrote the report ______ (careful).",
           "hint_md": "先判斷空格要修飾的是「動詞（用副詞）」還是「名詞（用形容詞）」，再看比較範圍是兩者還是三者以上。",
-          "solution_md": "1. 修飾動詞 `plays`，原級為副詞 `well`，遇到 `than` 用比較級：**better**。\n2. 修飾動詞 `wrote`，原級為情狀副詞 `carefully`；範圍為 `Of all the students`（三者以上），故用最高級：**the most carefully**（副詞最高級的 `the` 可省略，寫 `most carefully` 亦可）。"
+          "solution_md": "1. 修飾動詞 `plays`，原級為副詞 `well`，遇到 `than` 用比較級：**better**。\n2. 修飾動詞 `wrote`，原級為情狀副詞 `carefully`；範圍為 `Of all the students`（三者以上），故用最高級：**the most carefully**（副詞最高級的 `the` 可省略，寫 `most carefully` 亦可）。",
+          "answer_md": "1. better；2. the most carefully"
         }
       ]
     },
@@ -170,7 +171,8 @@
           "title": "範例 2：程度副詞與最高級範圍搭配",
           "problem_md": "1. Taking the high-speed rail is ______ faster than taking a bus.\n   (A) very  (B) much  (C) too  (D) more\n2. Which is ______ (heavy), an elephant or a hippo?",
           "hint_md": "第 1 題找能修飾比較級 `faster` 的程度副詞；第 2 題為「兩者擇一」的比較問句。",
-          "solution_md": "1. 答案為 **(B) much**。`very` 和 `too` 不能修飾比較級，`faster` 不可再加 `more`。\n2. 兩者比較使用比較級，故填：**heavier**（或 `the heavier`，二選一問句口語常省略 `the`）。"
+          "solution_md": "1. 答案為 **(B) much**。`very` 和 `too` 不能修飾比較級，`faster` 不可再加 `more`。\n2. 兩者比較使用比較級，故填：**heavier**（或 `the heavier`，二選一問句口語常省略 `the`）。",
+          "answer_md": "1. (B) much；2. heavier"
         }
       ]
     },
@@ -231,7 +233,8 @@
           "title": "範例 3：同義句轉換與比較對象對等",
           "problem_md": "1. Taipei is the biggest city in Taiwan.（用比較級改寫，保留原意）\n   Taipei is ______ than ______ ______ ______ in Taiwan.\n2. The ears of a rabbit are much longer than ______ of a cat.\n   (A) it  (B) that  (C) one  (D) those",
           "hint_md": "第 1 題注意 `city` 為單數；第 2 題比較的是複數名詞 `The ears`。",
-          "solution_md": "1. **bigger**；**any other city**（單數名詞搭配 `any other`）。\n2. 答案為 **(D) those**。句中比較的是「兔子的耳朵（複數 `The ears`）」與「貓的耳朵」，故用複數代名詞 `those` 代替 `the ears`。"
+          "solution_md": "1. **bigger**；**any other city**（單數名詞搭配 `any other`）。\n2. 答案為 **(D) those**。句中比較的是「兔子的耳朵（複數 `The ears`）」與「貓的耳朵」，故用複數代名詞 `those` 代替 `the ears`。",
+          "answer_md": "1. bigger／any other city；2. (D) those"
         }
       ]
     }

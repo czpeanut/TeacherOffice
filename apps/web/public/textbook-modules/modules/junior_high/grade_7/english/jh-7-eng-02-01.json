@@ -89,7 +89,8 @@
           "title": "範例 1：現在進行式拼字與句型填空",
           "problem_md": "請依提示填入正確的動詞形式：\n1. Listen! The girl ____ (sing) an English song in the room.\n2. Look! Two boys ____ (swim) and ____ (run) by the pool now.",
           "hint_md": "句首出現 `Listen!`、`Look!` 與 `now`，代表動作正在發生，需用「Be 動詞 + V-ing」。注意 `swim` 與 `run` 的字尾重複規則。",
-          "solution_md": "1. 主詞 `The girl` 為單數，填入 **is singing**。\n2. 主詞 `Two boys` 為複數，由 `and` 連接兩個動作共享一個 Be 動詞 `are`，填入 **are swimming** 和 **running**。"
+          "solution_md": "1. 主詞 `The girl` 為單數，填入 **is singing**。\n2. 主詞 `Two boys` 為複數，由 `and` 連接兩個動作共享一個 Be 動詞 `are`，填入 **are swimming** 和 **running**。",
+          "answer_md": "1. is singing；2. are swimming／running"
         }
       ]
     },
@@ -153,7 +154,8 @@
           "title": "範例 2：時態混搭辨析",
           "problem_md": "填入適當的動詞形式：\n1. Eric ____ (have) a new watch, and he ____ (have) lunch with his friend right now.\n2. My mom ____ (cook) dinner every evening, so she ____ (cook) in the kitchen now.",
           "hint_md": "注意 `have` 的兩種意思（擁有 vs. 吃），以及 `every evening` 與 `now` 的差別。",
-          "solution_md": "1. 第一個 `have` 表「擁有」，不可用進行式，填 **has**；第二個 `have lunch` 表「吃午餐」，搭配 `right now`，填 **is having**。\n2. `every evening` 表習慣，填 **cooks**；`now` 表此刻正在發生，填 **is cooking**。"
+          "solution_md": "1. 第一個 `have` 表「擁有」，不可用進行式，填 **has**；第二個 `have lunch` 表「吃午餐」，搭配 `right now`，填 **is having**。\n2. `every evening` 表習慣，填 **cooks**；`now` 表此刻正在發生，填 **is cooking**。",
+          "answer_md": "1. has／is having；2. cooks／is cooking"
         }
       ]
     },
@@ -224,7 +226,8 @@
           "title": "範例 3：祈使句標點與句型改寫",
           "problem_md": "依提示改寫句子：\n1. `You can't feed the animals at the zoo.`（改為否定祈使句，並加入 `please` 於句尾）\n2. `Let's go to the park.`（改為否定句，表示「咱們別去公園吧」）",
           "hint_md": "第 1 題省略主詞與助動詞，用 `Don't` 開頭，句尾 `please` 前加逗號；第 2 題直接在 `Let's` 後加 `not`。",
-          "solution_md": "1. **Don't feed the animals at the zoo, please.**\n2. **Let's not go to the park.**"
+          "solution_md": "1. **Don't feed the animals at the zoo, please.**\n2. **Let's not go to the park.**",
+          "answer_md": "1. Don't feed the animals at the zoo, please.；2. Let's not go to the park."
         }
       ]
     }

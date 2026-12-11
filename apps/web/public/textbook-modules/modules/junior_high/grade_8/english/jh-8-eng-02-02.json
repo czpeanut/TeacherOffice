@@ -91,7 +91,8 @@
           "title": "範例 1：感官動詞之主動與被動補語判斷",
           "problem_md": "1. Listen! Can you hear someone ______ (knock) at the door?\n2. When Mia arrived home, she noticed the front door ______ (leave) open.\n3. I watched the kids ______ (fly) kites in the park all afternoon.",
           "hint_md": "第 1 題 `Listen!` 提示動作正在進行；第 2 題門是「被留著」開著；第 3 題 `all afternoon` 強調全程看孩子放風箏。",
-          "solution_md": "1. 有 `Listen!` 提示當下正在發生的聲音，故填 **knocking**（寫 `knock` 語法上亦可，但進行感以 `knocking` 最佳）。\n2. `the front door`（前門）是「被留著」呈現開啟狀態（被動），故填過去分詞：**left**。\n3. `all afternoon` 強調觀看動作的整個過程，故填原形動詞：**fly**（若強調正在放的畫面用 `flying` 亦可）。"
+          "solution_md": "1. 有 `Listen!` 提示當下正在發生的聲音，故填 **knocking**（寫 `knock` 語法上亦可，但進行感以 `knocking` 最佳）。\n2. `the front door`（前門）是「被留著」呈現開啟狀態（被動），故填過去分詞：**left**。\n3. `all afternoon` 強調觀看動作的整個過程，故填原形動詞：**fly**（若強調正在放的畫面用 `flying` 亦可）。",
+          "answer_md": "1. knocking；2. left；3. fly"
         }
       ]
     },
@@ -169,7 +170,8 @@
           "title": "範例 2：使役動詞與一般動詞混合判別",
           "problem_md": "1. The funny story made all the students ______ (laugh) loudly.\n2. Mr. Wang had his computer ______ (fix) this morning because it didn't work.\n3. Please ask Tim ______ (turn) down the music; I am studying.",
           "hint_md": "先看動詞是 `made / had / ask`，再判斷受詞是主動還是被動。",
-          "solution_md": "1. `make` 為使役動詞，受詞 `all the students` 主動發出「笑」的動作，故填原形動詞：**laugh**。\n2. `had` 為使役動詞，但受詞 `his computer` 是「被修理」（被動關係），故填過去分詞：**fixed**。\n3. `ask` 並非使役動詞，受詞後接不定詞，故填：**to turn**。"
+          "solution_md": "1. `make` 為使役動詞，受詞 `all the students` 主動發出「笑」的動作，故填原形動詞：**laugh**。\n2. `had` 為使役動詞，但受詞 `his computer` 是「被修理」（被動關係），故填過去分詞：**fixed**。\n3. `ask` 並非使役動詞，受詞後接不定詞，故填：**to turn**。",
+          "answer_md": "1. laugh；2. fixed；3. to turn"
         }
       ]
     },
@@ -230,7 +232,8 @@
           "title": "範例 3：被動語態中的「還原 to」實戰",
           "problem_md": "1. The little girl was heard ______ (sing) happily in the bathroom just now.\n2. We were made ______ (stay) in the classroom until we finished the test.\n   (A) stay  (B) stayed  (C) to stay  (D) staying",
           "hint_md": "注意兩題的主要動詞皆為 `was heard` 與 `were made`（被動語態）。",
-          "solution_md": "1. 句中有 `happily` 與 `just now` 情境，被動感官動詞 `was heard` 後接進行中的分詞 **singing**，或還原不定詞 **to sing** 皆符合文法（視是否強調正在唱而定）。\n2. 答案為 **(C) to stay**。使役動詞 `make` 改為被動 `were made` 時，後方動詞必須還原 `to`，構成 `be made to V`。"
+          "solution_md": "1. 句中有 `happily` 與 `just now` 情境，被動感官動詞 `was heard` 後接進行中的分詞 **singing**，或還原不定詞 **to sing** 皆符合文法（視是否強調正在唱而定）。\n2. 答案為 **(C) to stay**。使役動詞 `make` 改為被動 `were made` 時，後方動詞必須還原 `to`，構成 `be made to V`。",
+          "answer_md": "1. singing（或 to sing）；2. (C) to stay"
         }
       ]
     }

@@ -84,7 +84,8 @@
           "title": "範例 1：過去進行式基本句型與時間點判斷",
           "problem_md": "根據句意填入適當的動詞形式：\n1. A: What ______ your brother ______ (do) at 10 p.m. last Sunday?\n   B: He ______ (take) a shower then.\n2. At that time, I ______ (know) the answer, so I raised my hand.",
           "hint_md": "第 1 題有明確過去時間點 `at 10 p.m. last Sunday` 與 `then`；第 2 題動詞 `know` 屬於認知狀態動詞。",
-          "solution_md": "1. 主詞 `your brother` 為第三人稱單數，搭配時間點 `at 10 p.m. last Sunday` 與 `then`，動作正在進行：\n   - A: What **was** your brother **doing** at 10 p.m. last Sunday?\n   - B: He **was taking** a shower then.（去 e 加 ing）\n2. `know` 為狀態動詞，不用進行式，故填過去簡單式：**knew**。"
+          "solution_md": "1. 主詞 `your brother` 為第三人稱單數，搭配時間點 `at 10 p.m. last Sunday` 與 `then`，動作正在進行：\n   - A: What **was** your brother **doing** at 10 p.m. last Sunday?\n   - B: He **was taking** a shower then.（去 e 加 ing）\n2. `know` 為狀態動詞，不用進行式，故填過去簡單式：**knew**。",
+          "answer_md": "1. was／doing；was taking；2. knew"
         }
       ]
     },
@@ -155,7 +156,8 @@
           "title": "範例 2：when 與 while 的句型轉換與時態填空",
           "problem_md": "請依提示完成句子：\n1. I was walking in the park when I met my old friend.（用 `While` 放句首改寫，句意不變）\n2. While my sister ______ (listen) to music, my brother ______ (play) video games.",
           "hint_md": "第 1 題注意 `While` 必須引導持續動作；第 2 題為兩個同時進行的動作。",
-          "solution_md": "1. **While** I **was walking** in the park**,** I **met** my old friend.（注意句首子句後需加逗號）\n2. 兩人同時各自進行持續性的動作，兩格皆用過去進行式：**was listening**；**was playing**。"
+          "solution_md": "1. **While** I **was walking** in the park**,** I **met** my old friend.（注意句首子句後需加逗號）\n2. 兩人同時各自進行持續性的動作，兩格皆用過去進行式：**was listening**；**was playing**。",
+          "answer_md": "1. While I was walking in the park, I met my old friend.；2. was listening／was playing"
         }
       ]
     },
@@ -211,7 +213,8 @@
           "title": "範例 3：對話情境中的時態判別",
           "problem_md": "A: I called you at eight last night, but nobody answered. Where were you?\nB: Sorry, I ______ in the kitchen, so I didn't hear the phone.\n(A) cook  (B) cooked  (C) was cooking  (D) am cooking",
           "hint_md": "A 問的是「昨晚八點打電話給你那瞬間」，B 正在做什麼才沒聽到電話。",
-          "solution_md": "答案為 **(C) was cooking**。\n解析：由前句 `called you at eight last night` 可知，昨晚八點電話響起的那一刻，B **正在廚房煮飯**，屬於過去特定時間點進行中的動作，故選過去進行式 `was cooking`。"
+          "solution_md": "答案為 **(C) was cooking**。\n解析：由前句 `called you at eight last night` 可知，昨晚八點電話響起的那一刻，B **正在廚房煮飯**，屬於過去特定時間點進行中的動作，故選過去進行式 `was cooking`。",
+          "answer_md": "(C) was cooking"
         }
       ]
     }
