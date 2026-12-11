@@ -19,6 +19,8 @@ export interface LayoutBlockInput {
   span?: boolean;
   /** Forced page break marker; occupies no space. */
   pageBreak?: boolean;
+  /** Chapter title bar: always starts at the top of a new page (unless the page is still empty). */
+  pageStart?: boolean;
   /** Heading-like block that must not be stranded at the bottom of a column. */
   keepWithNext?: boolean;
   /**
@@ -97,6 +99,8 @@ export function layoutBlocks(blocks: LayoutBlockInput[], opts: LayoutOptions): L
       placements.push(null);
       continue;
     }
+
+    if (b.pageStart && pageHasContent) newPage();
 
     const h = Math.max(0, b.h);
     let need = h;

@@ -6,10 +6,14 @@ import {
   type Subject,
   type SubjectPack,
 } from '@lectern/model';
-import { DOCUMENT_STYLE_THEME_LIST } from '@lectern/editor';
+import { DOCUMENT_STYLE_THEME_LIST, EXAM_STYLE_THEME_LIST } from '@lectern/editor';
 import {
+  EXAM_TYPE_ORDER,
+  EXAM_TYPE_TITLES,
+  countExercisesByType,
   fetchTextbookIndex,
   fetchTextbookModule,
+  type ExerciseType,
   type TextbookIndex,
   type TextbookModule,
 } from '@lectern/packs';
@@ -46,8 +50,14 @@ export interface CreateHandoutSubmitPayload {
   conceptIdsByModule?: Record<string, string[]>;
   includeExamples?: boolean;
   includeBasicExercises?: boolean;
+  /** 練習題／試題教師版附完整詳解（預設只給簡答） */
+  includeDetail?: boolean;
   /** 考卷：要放入的難度 */
   examLevels?: ExerciseLevel[];
+  /** 考卷：各題型題數（0 = 不放） */
+  examTypeCounts?: Partial<Record<ExerciseType, number>>;
+  /** 考卷：個別章節（模組 id）排除的題型 */
+  excludedTypesByModule?: Record<string, ExerciseType[]>;
   grade?: number;
   stage?: 'junior_high' | 'senior_high';
 }
@@ -70,7 +80,19 @@ const GRADE_SHORT_LABELS: Record<number, string> = {
 
 const ALL_PACKS: SubjectPack[] = ['math', 'science', 'chinese', 'english', 'social'];
 const HANDOUT_LAYOUTS: LayoutPreset[] = ['handout', 'booklet', 'worksheet'];
-const EXAM_LAYOUTS: LayoutPreset[] = ['exam-a4', 'exam-b4'];
+const EXAM_LAYOUTS: Array<{ id: LayoutPreset; label: string; desc: string }> = [
+  { id: 'exam-single', label: 'A4 單欄', desc: '隨堂小考、題目較長' },
+  { id: 'exam-a4', label: 'A4 雙欄', desc: '一般小考、複習卷' },
+  { id: 'exam-b4', label: 'B4 雙欄（橫式）', desc: '段考常用' },
+];
+
+const TYPE_SHORT: Record<ExerciseType, string> = {
+  single_choice: '單選',
+  multi_choice: '多選',
+  fill_in: '填充',
+  calculation: '計算',
+  short_answer: '問答',
+};
 
 const LEVEL_LABELS: Record<ExerciseLevel, string> = {
   basic: '基礎',
@@ -111,6 +133,11 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
   const [includeExamples, setIncludeExamples] = useState(true);
   const [includeBasicExercises, setIncludeBasicExercises] = useState(true);
   const [examLevels, setExamLevels] = useState<ExerciseLevel[]>(['basic', 'intermediate']);
+  const [includeDetail, setIncludeDetail] = useState(false);
+  /** 章節內排除的題型：key = 模組 id::題型 */
+  const [excludedTypes, setExcludedTypes] = useState<Record<string, true>>({});
+  /** 各題型想放的題數（null = 全部） */
+  const [typeWanted, setTypeWanted] = useState<Partial<Record<ExerciseType, number>>>({});
 
   const [styleTheme, setStyleTheme] = useState<DocumentStyleTheme>('buxiban');
   const [layout, setLayout] = useState<LayoutPreset>('handout');
@@ -123,7 +150,7 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
   useEffect(() => {
     if (!mode) return;
     setStep('mode');
-    setLayout(mode === 'exam' ? 'exam-a4' : 'handout');
+    setLayout(mode === 'exam' ? 'exam-single' : 'handout');
     setNameEdited(false);
     setSubmitting(false);
   }, [mode]);
@@ -226,7 +253,18 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
     },
     {} as Record<ExerciseLevel, number>,
   );
-  const examQuestionCount = examLevels.reduce((n, lv) => n + levelCounts[lv], 0);
+  const typeAvailable = EXAM_TYPE_ORDER.reduce(
+    (acc, t) => {
+      acc[t] = loadedChecked.reduce((n, { mod }) => {
+        if (excludedTypes[`${mod.id}::${t}`]) return n;
+        return n + countExercisesByType(mod, examLevels)[t];
+      }, 0);
+      return acc;
+    },
+    {} as Record<ExerciseType, number>,
+  );
+  const typeCount = (t: ExerciseType) => Math.min(typeWanted[t] ?? typeAvailable[t], typeAvailable[t]);
+  const examQuestionCount = EXAM_TYPE_ORDER.reduce((n, t) => n + typeCount(t), 0);
   const stillLoading = checkedSections.some((s) => modules[s.module_path] === 'loading');
 
   // 自動命名
@@ -267,7 +305,7 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
         name: `未命名${label}`,
         subject: 'general',
         enabledPacks: ALL_PACKS,
-        layout: isExam ? 'exam-a4' : 'handout',
+        layout: isExam ? 'exam-single' : 'handout',
         styleTheme: 'buxiban',
         authorCredit: '',
         docMode,
@@ -305,7 +343,12 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
         conceptIdsByModule,
         includeExamples,
         includeBasicExercises,
+        includeDetail,
         examLevels,
+        examTypeCounts: Object.fromEntries(EXAM_TYPE_ORDER.map((t) => [t, typeCount(t)])),
+        excludedTypesByModule: Object.fromEntries(
+          loadedChecked.map(({ mod }) => [mod.id, EXAM_TYPE_ORDER.filter((t) => excludedTypes[`${mod.id}::${t}`])]),
+        ),
         grade: gradeObj?.grade ?? selectedGrade,
         stage: gradeObj?.stage ?? (selectedGrade >= 10 ? 'senior_high' : 'junior_high'),
       });
@@ -322,7 +365,7 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
   const steps: Array<{ id: Step; label: string }> = [
     { id: 'mode', label: '建立方式' },
     { id: 'scope', label: isExam ? '範圍與難度' : '範圍與觀念' },
-    { id: 'style', label: isExam ? '紙張版型' : '講義樣式' },
+    { id: 'style', label: isExam ? '考卷樣式' : '講義樣式' },
   ];
   const stepIndex = steps.findIndex((s) => s.id === step);
 
@@ -525,12 +568,37 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
                               ) : m === 'error' ? (
                                 <div className="text-xs text-rose-600">載入失敗</div>
                               ) : isExam ? (
-                                <div className="flex flex-wrap gap-1.5 text-[11px] text-slate-600">
-                                  {(['basic', 'intermediate', 'advanced'] as ExerciseLevel[]).map((lv) => (
-                                    <span key={lv} className="border border-slate-200 px-1.5 py-0.5">
-                                      {LEVEL_LABELS[lv]} {m.exercises.filter((e) => e.level === lv).length} 題
-                                    </span>
-                                  ))}
+                                <div className="flex flex-wrap gap-1.5 text-[11px]">
+                                  {EXAM_TYPE_ORDER.map((t) => {
+                                    const n = countExercisesByType(m, examLevels)[t];
+                                    if (m.exercises.every((e) => e.type !== t)) return null;
+                                    const key = `${m.id}::${t}`;
+                                    const on = !excludedTypes[key];
+                                    return (
+                                      <label
+                                        key={t}
+                                        className={`flex items-center gap-1 border px-1.5 py-0.5 cursor-pointer ${
+                                          on && n > 0 ? 'border-[#12766e] bg-[#12766e]/10 text-slate-900' : 'border-slate-200 text-slate-400'
+                                        }`}
+                                      >
+                                        <input
+                                          type="checkbox"
+                                          checked={on}
+                                          onChange={() =>
+                                            setExcludedTypes((prev) => {
+                                              const next = { ...prev };
+                                              if (next[key]) delete next[key];
+                                              else next[key] = true;
+                                              return next;
+                                            })
+                                          }
+                                          className="h-3 w-3 accent-[#12766e]"
+                                          data-section-type={`${sec.section_code}:${t}`}
+                                        />
+                                        {TYPE_SHORT[t]} {n}
+                                      </label>
+                                    );
+                                  })}
                                 </div>
                               ) : (
                                 <div className="space-y-0.5">
@@ -583,9 +651,61 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
                               </label>
                             ))}
                           </div>
-                          <div className="text-xs text-slate-500">
-                            將放入 {examQuestionCount} 題，依單選、多選、填充、計算、問答分大題
+                          <div className="pt-1 text-xs font-bold text-slate-700">題型與題數</div>
+                          <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                            {EXAM_TYPE_ORDER.map((t) => {
+                              const avail = typeAvailable[t];
+                              const n = typeCount(t);
+                              const on = n > 0;
+                              return (
+                                <div
+                                  key={t}
+                                  className={`flex items-center gap-2 border px-2 py-1 text-xs ${
+                                    avail === 0 ? 'border-slate-200 text-slate-400' : on ? 'border-[#12766e]' : 'border-slate-300'
+                                  }`}
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={on}
+                                    disabled={avail === 0}
+                                    onChange={(e) =>
+                                      setTypeWanted((prev) => ({ ...prev, [t]: e.target.checked ? avail : 0 }))
+                                    }
+                                    className="h-3.5 w-3.5 accent-[#12766e]"
+                                    data-type-toggle={t}
+                                  />
+                                  <span className="flex-1">{EXAM_TYPE_TITLES[t]}</span>
+                                  <input
+                                    type="number"
+                                    min={0}
+                                    max={avail}
+                                    value={n}
+                                    disabled={avail === 0}
+                                    onChange={(e) =>
+                                      setTypeWanted((prev) => ({
+                                        ...prev,
+                                        [t]: Math.max(0, Math.min(avail, Number(e.target.value) || 0)),
+                                      }))
+                                    }
+                                    className="h-6 w-12 border border-slate-300 px-1 text-right focus:border-slate-900 focus:outline-none disabled:bg-slate-50"
+                                    data-type-count={t}
+                                  />
+                                  <span className="w-10 text-slate-400">/ {avail}</span>
+                                </div>
+                              );
+                            })}
                           </div>
+                          <label className="flex items-center gap-2 pt-1 text-xs cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={includeDetail}
+                              onChange={(e) => setIncludeDetail(e.target.checked)}
+                              className="h-4 w-4 accent-[#12766e]"
+                              data-include-detail=""
+                            />
+                            教師版附完整詳解（不勾選時教師版只顯示簡答）
+                          </label>
+                          <div className="text-xs font-bold text-[#12766e]">共 {examQuestionCount} 題</div>
                         </>
                       ) : (
                         <>
@@ -609,6 +729,18 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
                             />
                             加入基礎練習題（{basicCount} 題）
                           </label>
+                          {includeBasicExercises && (
+                            <label className="ml-6 flex items-center gap-2 text-xs cursor-pointer">
+                              <input
+                                type="checkbox"
+                                checked={includeDetail}
+                                onChange={(e) => setIncludeDetail(e.target.checked)}
+                                className="h-3.5 w-3.5 accent-[#12766e]"
+                                data-include-detail=""
+                              />
+                              練習題教師版附完整詳解（不勾選只顯示簡答）
+                            </label>
+                          )}
                           <div className="text-xs text-slate-500">已選 {selectedConceptCount} 個觀念</div>
                         </>
                       )}
@@ -621,19 +753,40 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
           {step === 'style' && (
             <div className="space-y-4">
               {isExam ? (
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-[2fr_3fr]">
-                  {EXAM_LAYOUTS.map((l) => (
-                    <PreviewCard
-                      key={l}
-                      active={layout === l}
-                      onClick={() => setLayout(l)}
-                      src={`${PREVIEW_BASE}/${l}.jpg`}
-                      title={LAYOUT_LABELS[l]}
-                      desc={l === 'exam-a4' ? '一般隨堂測驗、小考' : '段考常用，橫式兩欄'}
-                      dataId={l}
-                    />
-                  ))}
-                </div>
+                <>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-bold text-slate-700">紙張與欄數</span>
+                    {EXAM_LAYOUTS.map((l) => (
+                      <button
+                        key={l.id}
+                        type="button"
+                        onClick={() => setLayout(l.id)}
+                        data-exam-layout={l.id}
+                        className={`border px-3 py-1.5 text-left text-xs cursor-pointer ${
+                          layout === l.id
+                            ? 'border-[#12766e] bg-[#12766e] text-white'
+                            : 'border-slate-300 bg-white text-slate-700 hover:border-slate-600'
+                        }`}
+                      >
+                        <span className="font-bold">{l.label}</span>
+                        <span className={`ml-1.5 ${layout === l.id ? 'text-white/80' : 'text-slate-400'}`}>{l.desc}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                    {EXAM_STYLE_THEME_LIST.map((preset) => (
+                      <PreviewCard
+                        key={preset.id}
+                        active={styleTheme === preset.id}
+                        onClick={() => setStyleTheme(preset.id)}
+                        src={`${PREVIEW_BASE}/exam-${preset.id}.jpg`}
+                        title={preset.shortName}
+                        desc={preset.desc}
+                        dataId={preset.id}
+                      />
+                    ))}
+                  </div>
+                </>
               ) : (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                   {DOCUMENT_STYLE_THEME_LIST.map((preset) => (
@@ -706,7 +859,7 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
             </Button>
             {step === 'scope' ? (
               <Button type="button" disabled={!scopeReady} onClick={() => setStep('style')} data-create-next="">
-                下一步：{isExam ? '紙張版型' : '選擇樣式'} <ArrowRight className="h-4 w-4" />
+                下一步：{isExam ? '考卷樣式' : '選擇樣式'} <ArrowRight className="h-4 w-4" />
               </Button>
             ) : (
               <Button type="button" disabled={!name.trim() || submitting} onClick={submitAssisted} data-create-submit="">

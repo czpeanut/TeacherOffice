@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { LessonRecordingMetaSchema } from './lesson.js';
 
-export const CURRENT_SCHEMA_VERSION = 3;
+export const CURRENT_SCHEMA_VERSION = 4;
 
 export const SubjectSchema = z.enum([
   'general',
@@ -28,8 +28,20 @@ export const LayoutPresetSchema = z.enum([
   'exam-b4',
   'booklet',
   'worksheet',
+  /** A4 單欄考卷（v4 起） */
+  'exam-single',
 ]);
 export type LayoutPreset = z.infer<typeof LayoutPresetSchema>;
+
+/** 考卷版面：題目以考卷樣式（題號、作答括號、大題）呈現 */
+export function isExamLayout(layout: LayoutPreset | string | undefined): boolean {
+  return layout === 'exam-a4' || layout === 'exam-b4' || layout === 'exam-single';
+}
+
+/** 雙欄排版的版面 */
+export function isTwoColumnLayout(layout: LayoutPreset | string | undefined): boolean {
+  return layout === 'exam-a4' || layout === 'exam-b4';
+}
 
 export const PaperSizeSchema = z.enum(['A4', 'B4', 'A5']);
 export type PaperSize = z.infer<typeof PaperSizeSchema>;

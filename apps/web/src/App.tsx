@@ -2,11 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } f
 import {
   FileSystemStorageAdapter,
   IndexedDbStorageAdapter,
+  isExamLayout,
   isFileSystemAccessSupported,
+  isTwoColumnLayout,
   type ProjectMeta,
   type StorageAdapter,
 } from '@lectern/model';
-import { DOCUMENT_STYLE_THEMES } from '@lectern/editor';
+import { DOCUMENT_STYLE_THEMES, EXAM_STYLE_THEMES } from '@lectern/editor';
 import {
   buildAssistedExamContent,
   buildAssistedHandoutContent,
@@ -61,7 +63,7 @@ function buildBlankExamContent(title: string) {
         bindingLine: false,
       },
     },
-    { type: 'subtitleBar', attrs: { tag: '壹', title: '選擇題', note: '' } },
+    { type: 'subtitleBar', attrs: { tag: '一', title: '單一選擇題', note: '每題 4 分，共 40 分' } },
     { type: 'paragraph' },
   ];
 }
@@ -137,11 +139,16 @@ export function App() {
           ? payload.docMode === 'exam'
             ? buildAssistedExamContent(modules, payload.name, {
                 levels: payload.examLevels ?? ['basic'],
+                typeCounts: payload.examTypeCounts,
+                excludedTypesByModule: payload.excludedTypesByModule,
+                includeDetail: payload.includeDetail ?? false,
+                twoColumn: isTwoColumnLayout(payload.layout),
               })
             : buildAssistedHandoutContent(modules, {
                 conceptIdsByModule: payload.conceptIdsByModule,
                 includeExamples: payload.includeExamples ?? true,
                 includeBasicExercises: payload.includeBasicExercises ?? true,
+                includeExerciseDetail: payload.includeDetail ?? false,
               })
           : payload.docMode === 'exam'
             ? buildBlankExamContent(payload.name)
@@ -428,7 +435,9 @@ export function App() {
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {projects.map((proj) => {
-                const themePreset = DOCUMENT_STYLE_THEMES[proj.styleTheme ?? 'buxiban'];
+                const themePreset = (isExamLayout(proj.layout) ? EXAM_STYLE_THEMES : DOCUMENT_STYLE_THEMES)[
+                  proj.styleTheme ?? 'buxiban'
+                ];
                 const sectionCount = proj.selectedSectionIds?.length ?? 0;
                 return (
                   <Card

@@ -3,7 +3,7 @@ import { EditorContent, useEditor, type JSONContent } from '@tiptap/react';
 import type { ChoiceStyle, DocumentStyleTheme, PageSetup } from '@lectern/model';
 import { EditorContext, type EditionMode } from './EditorContext.js';
 import { createHandoutExtensions } from './handoutExtensions.js';
-import { DOCUMENT_STYLE_THEMES, resolveStyleTheme } from './themePresets.js';
+import { DOCUMENT_STYLE_THEMES, EXAM_STYLE_THEMES, resolveStyleTheme } from './themePresets.js';
 import { EDITOR_CONTENT_CLASS, PageStack, computePageGeometry, usePagedLayout } from './PagedDocument.js';
 
 export interface PagedChapterViewProps {
@@ -11,6 +11,7 @@ export interface PagedChapterViewProps {
   content: unknown[];
   pageSetup: PageSetup;
   twoColumns: boolean;
+  examMode?: boolean;
   edition: EditionMode;
   choiceStyle: ChoiceStyle;
   styleTheme: DocumentStyleTheme;
@@ -29,6 +30,7 @@ export function PagedChapterView({
   content,
   pageSetup,
   twoColumns,
+  examMode = false,
   edition,
   choiceStyle,
   styleTheme,
@@ -50,15 +52,15 @@ export function PagedChapterView({
   const contentRef = useRef<HTMLDivElement>(null);
   const geometry = computePageGeometry(pageSetup, twoColumns);
   const theme = resolveStyleTheme(styleTheme);
-  const pageCount = usePagedLayout(contentRef, geometry, scale, [edition, theme, editor], onPageCount);
+  const pageCount = usePagedLayout(contentRef, geometry, scale, [edition, theme, editor, examMode], onPageCount);
 
   return (
-    <EditorContext.Provider value={{ edition, choiceStyle, styleTheme: theme }}>
+    <EditorContext.Provider value={{ edition, choiceStyle, styleTheme: theme, examMode }}>
       <PageStack
         geometry={geometry}
         pageCount={pageCount}
         scale={scale}
-        paperClass={DOCUMENT_STYLE_THEMES[theme].paperClass}
+        paperClass={(examMode ? EXAM_STYLE_THEMES : DOCUMENT_STYLE_THEMES)[theme].paperClass}
         contentRef={contentRef}
         printMode
         headerText={pageSetup.headerText}

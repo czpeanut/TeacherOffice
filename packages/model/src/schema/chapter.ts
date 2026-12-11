@@ -121,6 +121,8 @@ export const FigureNodeSchema = z.object({
     kind: z.enum(['image', 'svg', 'solidSnapshot', 'geo', 'labeledMap']),
     assetRef: z.string().optional(),
     svgMarkup: z.string().optional(),
+    /** Mermaid 原始碼：有值時編輯器以最新排版重新繪製流程圖 */
+    mermaidCode: z.string().optional(),
     imageDataUrl: z.string().optional(),
     caption: z.string().optional(),
     widthPercent: z.number().min(10).max(100).default(60),
@@ -249,6 +251,8 @@ export const SolutionNodeSchema = z.object({
   attrs: z.object({
     teacherOnly: z.literal(true).default(true),
     shortAnswer: z.string().optional(),
+    /** false：教師版只顯示簡答；未設定（舊資料）時顯示完整詳解 */
+    showDetail: z.boolean().optional(),
   }),
   content: z.array(SolutionInnerBlockSchema).default([]),
 });

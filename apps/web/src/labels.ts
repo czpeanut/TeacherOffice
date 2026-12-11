@@ -21,6 +21,7 @@ export const LAYOUT_LABELS: Record<LayoutPreset, string> = {
   handout: '講義（A4）',
   'exam-a4': '考卷（A4 雙欄）',
   'exam-b4': '考卷（B4 雙欄）',
+  'exam-single': '考卷（A4 單欄）',
   booklet: '小冊子（A4 對折 A5）',
   worksheet: '學習單',
 };

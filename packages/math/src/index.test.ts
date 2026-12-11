@@ -40,3 +40,17 @@ describe('@lectern/math', () => {
     }
   });
 });
+
+describe('mermaidToSvg SOP layout', () => {
+  const code = 'flowchart TD\n Q["觀察"] --> A["甲"]\n Q --> B["乙"]\n A -->|"拆成整數"| C["丙"]';
+  it('lays flowcharts out left to right by default and strips edge-label quotes', async () => {
+    const { mermaidToSvg } = await import('./index.js');
+    const svg = mermaidToSvg(code);
+    const vb = svg.match(/viewBox="0 0 (\d+) (\d+)"/)!;
+    expect(Number(vb[1])).toBeGreaterThan(Number(vb[2]));
+    expect(svg).toContain('>拆成整數<');
+    expect(svg).not.toContain('&quot;拆成整數');
+    const td = mermaidToSvg(code, { direction: 'auto' }).match(/viewBox="0 0 (\d+) (\d+)"/)!;
+    expect(Number(td[1])).toBeLessThan(Number(vb[1]));
+  });
+});

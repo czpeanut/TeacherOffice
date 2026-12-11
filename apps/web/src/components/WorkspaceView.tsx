@@ -8,7 +8,13 @@ import type {
   ProjectMeta,
   StorageAdapter,
 } from '@lectern/model';
-import { LessonRecordingDataSchema, lessonAssetNames } from '@lectern/model';
+import {
+  LessonRecordingDataSchema,
+  isExamLayout,
+  isTwoColumnLayout,
+  lessonAssetNames,
+  type LayoutPreset,
+} from '@lectern/model';
 import {
   HandoutEditor,
   type EditionMode,
@@ -463,9 +469,16 @@ export function WorkspaceView({
     setPrintOpen(true);
   };
 
-  const isExamLayout = project.layout === 'exam-a4' || project.layout === 'exam-b4';
+  const examLayout = isExamLayout(project.layout);
+  const twoColumnLayout = isTwoColumnLayout(project.layout);
   const handleTwoColumnsChange = async (twoColumns: boolean) => {
-    const nextLayout = twoColumns ? (project.pageSetup.paperSize === 'B4' ? 'exam-b4' : 'exam-a4') : 'handout';
+    const nextLayout: LayoutPreset = twoColumns
+      ? project.pageSetup.paperSize === 'B4'
+        ? 'exam-b4'
+        : 'exam-a4'
+      : examLayout
+        ? 'exam-single'
+        : 'handout';
     if (nextLayout === project.layout) return;
     const updated = await storage.saveProjectMeta({ ...project, layout: nextLayout });
     setProject(updated);
@@ -475,10 +488,10 @@ export function WorkspaceView({
     // B4 exams are always printed landscape with two columns; switching paper keeps layout in sync.
     let nextSetup = pageSetup;
     let layout = project.layout;
-    if (pageSetup.paperSize === 'B4' && project.pageSetup.paperSize !== 'B4' && isExamLayout) {
+    if (pageSetup.paperSize === 'B4' && project.pageSetup.paperSize !== 'B4' && twoColumnLayout) {
       nextSetup = { ...pageSetup, orientation: 'landscape' };
     }
-    if (isExamLayout) layout = nextSetup.paperSize === 'B4' ? 'exam-b4' : 'exam-a4';
+    if (twoColumnLayout) layout = nextSetup.paperSize === 'B4' ? 'exam-b4' : 'exam-a4';
     const updated = await storage.saveProjectMeta({ ...project, pageSetup: nextSetup, layout });
     setProject(updated);
   };
@@ -1084,8 +1097,9 @@ export function WorkspaceView({
               onEditionChange={setEdition}
               choiceStyle={project.choiceStyle}
               styleTheme={project.styleTheme ?? 'buxiban'}
+              examMode={examLayout}
               onStyleThemeChange={handleStyleThemeChange}
-              twoColumns={isExamLayout}
+              twoColumns={twoColumnLayout}
               onTwoColumnsChange={handleTwoColumnsChange}
               pageSetup={project.pageSetup}
               onPageSetupChange={handlePageSetupChange}
@@ -1205,7 +1219,7 @@ export function WorkspaceView({
         onClose={() => setPrintOpen(false)}
         chapters={printChapters}
         pageSetup={project.pageSetup}
-        twoColumns={isExamLayout}
+        twoColumns={twoColumnLayout}
         styleTheme={project.styleTheme ?? 'buxiban'}
         choiceStyle={project.choiceStyle}
         footerLeft={project.authorCredit || project.name}

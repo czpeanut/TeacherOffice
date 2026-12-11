@@ -26,7 +26,7 @@ async function main() {
     console.log(`lectern CLI (schema v${CURRENT_SCHEMA_VERSION})`);
     console.log('Usage:');
     console.log(
-      '  lectern export <archive.lectern> [--edition student|teacher|answer-sheet] [--layout handout|exam-a4|exam-b4|booklet] [--out out.html]',
+      '  lectern export <archive.lectern> [--edition student|teacher|answer-sheet] [--layout handout|exam-a4|exam-b4|exam-single|booklet] [--out out.html]',
     );
     console.log('  lectern import <file.docx> [--out chapter.json]');
     process.exit(0);

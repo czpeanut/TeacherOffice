@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Columns2, FileText, Printer, X, ZoomIn, ZoomOut } from 'lucide-react';
 import type { ChapterDoc, ChoiceStyle, DocumentStyleTheme, LayoutPreset, PageSetup } from '@lectern/model';
+import { isExamLayout } from '@lectern/model';
 import { PAGE_GAP_PX, PagedChapterView, computePageGeometry, printPagedStacks } from '@lectern/editor';
 import { EXAM_COLUMN_GAP_PX as COLUMN_GAP_PX, layoutBlocks, type PrintEdition } from '@lectern/print';
 import { Button } from '@lectern/ui';
@@ -29,6 +30,7 @@ const PAPER_SPECS: Record<
   handout: { label: 'A4 直向 (210×297mm)', widthMm: 210, heightMm: 297, widthPx: 794, heightPx: 1123 },
   'exam-a4': { label: 'A4 雙欄考卷 (210×297mm)', widthMm: 210, heightMm: 297, widthPx: 794, heightPx: 1123 },
   'exam-b4': { label: 'B4 橫向雙欄 (364×257mm)', widthMm: 364, heightMm: 257, widthPx: 1376, heightPx: 971 },
+  'exam-single': { label: 'A4 單欄考卷 (210×297mm)', widthMm: 210, heightMm: 297, widthPx: 794, heightPx: 1123 },
   booklet: { label: 'A5 手冊 (148×210mm)', widthMm: 148, heightMm: 210, widthPx: 559, heightPx: 794 },
 };
 
@@ -736,6 +738,7 @@ export function PrintPreviewModal({
                   content={c.content}
                   pageSetup={pageSetup}
                   twoColumns={twoColumns}
+                  examMode={isExamLayout(layout)}
                   edition={edition === 'teacher' ? 'teacher' : 'student'}
                   choiceStyle={choiceStyle}
                   styleTheme={styleTheme}

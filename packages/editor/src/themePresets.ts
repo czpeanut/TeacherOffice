@@ -72,3 +72,52 @@ export function resolveStyleTheme(raw?: string): DocumentStyleTheme {
   }
   return 'buxiban';
 }
+
+/** 考卷版面下，五種樣式改以考卷設計呈現（共用同一個 styleTheme 值，不需改資料結構） */
+export interface ExamStylePreset {
+  id: DocumentStyleTheme;
+  shortName: string;
+  desc: string;
+  paperClass: string;
+}
+
+export const EXAM_STYLE_THEMES: Record<DocumentStyleTheme, ExamStylePreset> = {
+  buxiban: {
+    id: 'buxiban',
+    shortName: '段考標準',
+    desc: '置中校名標題＋底線座號列＋國字大題＋（　）作答括號',
+    paperClass: 'bg-white text-black',
+  },
+  textbook: {
+    id: 'textbook',
+    shortName: '表格抬頭',
+    desc: '格線表格抬頭＋灰底大題列＋粗體題號',
+    paperClass: 'bg-white text-black',
+  },
+  magazine: {
+    id: 'magazine',
+    shortName: '學測風格',
+    desc: '粗細雙線襯線抬頭＋左黑條部分標題＋黑底方形題號',
+    paperClass: 'bg-white text-black font-serif',
+  },
+  notebook: {
+    id: 'notebook',
+    shortName: '分大題計分',
+    desc: '大題右側得分欄＋方框題號＋（　）作答括號，方便閱卷',
+    paperClass: 'bg-white text-black',
+  },
+  academic: {
+    id: 'academic',
+    shortName: '簡約小考',
+    desc: '單行抬頭＋細線分隔＋精簡題號，適合隨堂小考',
+    paperClass: 'bg-white text-black',
+  },
+};
+
+export const EXAM_STYLE_THEME_LIST: ExamStylePreset[] = [
+  EXAM_STYLE_THEMES.buxiban,
+  EXAM_STYLE_THEMES.textbook,
+  EXAM_STYLE_THEMES.magazine,
+  EXAM_STYLE_THEMES.notebook,
+  EXAM_STYLE_THEMES.academic,
+];

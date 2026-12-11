@@ -23,6 +23,13 @@ import {
 import { looksLikeMermaidFlowchart, mermaidToSvg, renderMathToHtml } from '@lectern/math';
 import { useEditorContext } from '../EditorContext.js';
 import { resolveStyleTheme } from '../themePresets.js';
+import {
+  ExamHeaderBody,
+  ExamQuestionShell,
+  ExamSectionBar,
+  FloatTools,
+  ensureExamCss,
+} from './examViews.js';
 
 function escapeHtml(text: string): string {
   return text
@@ -213,97 +220,46 @@ function createBlankExerciseNode(): Record<string, unknown> {
 
 // 1. ExamHeader
 function ExamHeaderView({ node, updateAttributes, deleteNode }: NodeViewProps) {
-  const schoolName = (node.attrs.schoolName as string) ?? '';
-  const examTitle = (node.attrs.examTitle as string) ?? '';
-  const subjectLabel = (node.attrs.subjectLabel as string) ?? '';
+  const { styleTheme } = useEditorContext();
+  ensureExamCss();
   const showStudentFields = Boolean(node.attrs.showStudentFields);
   const showScoreBox = Boolean(node.attrs.showScoreBox);
-  const bindingLine = Boolean(node.attrs.bindingLine);
 
   return (
-    <NodeViewWrapper
-      className="my-3 rounded-xl border-2 border-slate-800 bg-white p-4 text-slate-900"
-      contentEditable={false}
-    >
-      <div data-lp-chrome="" className="mb-2 flex items-center justify-between text-xs text-slate-400">
-        <span>考卷標頭</span>
-        <div className="flex items-center gap-2">
-          <label className="flex items-center gap-1 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={showStudentFields}
-              onChange={(e) => updateAttributes({ showStudentFields: e.target.checked })}
-            />
-            班級座號欄
-          </label>
-          <label className="flex items-center gap-1 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={showScoreBox}
-              onChange={(e) => updateAttributes({ showScoreBox: e.target.checked })}
-            />
-            得分欄
-          </label>
-          <label className="flex items-center gap-1 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={bindingLine}
-              onChange={(e) => updateAttributes({ bindingLine: e.target.checked })}
-            />
-            裝訂線
-          </label>
-          <button
-            type="button"
-            onClick={deleteNode}
-            className="rounded p-1 text-rose-500 hover:bg-rose-50 cursor-pointer"
-            title="刪除標頭"
-          >
-            <Trash2 className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      </div>
-
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex-1 space-y-1.5 text-center">
+    <NodeViewWrapper className="lp-hover-scope relative my-2 text-slate-900" contentEditable={false}>
+      <FloatTools className="-top-6">
+        <span className="px-1 text-slate-400">考卷抬頭</span>
+        <label className="flex items-center gap-1 cursor-pointer">
           <input
-            type="text"
-            value={schoolName}
-            onChange={(e) => updateAttributes({ schoolName: e.target.value })}
-            placeholder="學校／補習班名稱（例：臺中市立臺中第一高級中等學校）"
-            className="w-full text-center text-base font-bold text-slate-900 focus:bg-slate-50 focus:outline-none"
+            type="checkbox"
+            checked={showStudentFields}
+            onChange={(e) => updateAttributes({ showStudentFields: e.target.checked })}
           />
-          <div className="flex items-center justify-center gap-2">
-            <input
-              type="text"
-              value={examTitle}
-              onChange={(e) => updateAttributes({ examTitle: e.target.value })}
-              placeholder="114學年度第1學期第一次段考"
-              className="w-64 text-center text-sm font-semibold text-slate-800 focus:bg-slate-50 focus:outline-none"
-            />
-            <input
-              type="text"
-              value={subjectLabel}
-              onChange={(e) => updateAttributes({ subjectLabel: e.target.value })}
-              placeholder="科目（如：數學）"
-              className="w-32 text-center text-sm font-semibold text-indigo-700 focus:bg-slate-50 focus:outline-none"
-            />
-          </div>
-        </div>
-        {showScoreBox && (
-          <div className="flex h-16 w-20 flex-col items-center justify-between rounded border border-slate-800 p-1 text-xs">
-            <span className="border-b border-slate-300 w-full text-center pb-0.5">總分</span>
-            <span className="text-slate-300">／100</span>
-          </div>
-        )}
-      </div>
-
-      {showStudentFields && (
-        <div className="mt-3 flex flex-wrap justify-between gap-4 border-t border-slate-300 pt-2 text-sm">
-          <span>____ 年 ____ 班</span>
-          <span>座號：________</span>
-          <span>姓名：________________</span>
-        </div>
-      )}
+          班級座號欄
+        </label>
+        <label className="flex items-center gap-1 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={showScoreBox}
+            onChange={(e) => updateAttributes({ showScoreBox: e.target.checked })}
+          />
+          得分欄
+        </label>
+        <button type="button" onClick={deleteNode} className="p-0.5 text-rose-500 cursor-pointer" title="刪除抬頭">
+          <Trash2 className="h-3.5 w-3.5" />
+        </button>
+      </FloatTools>
+      <ExamHeaderBody
+        theme={resolveStyleTheme(styleTheme)}
+        f={{
+          schoolName: (node.attrs.schoolName as string) ?? '',
+          examTitle: (node.attrs.examTitle as string) ?? '',
+          subjectLabel: (node.attrs.subjectLabel as string) ?? '',
+          showStudentFields,
+          showScoreBox,
+        }}
+        update={updateAttributes}
+      />
     </NodeViewWrapper>
   );
 }
@@ -570,8 +526,23 @@ export const TitleBarExtension = Node.create({
 
 // 1c. SubtitleBar (講義副標列 — 5 種美編結構風格)
 function SubtitleBarView({ node, updateAttributes, deleteNode }: NodeViewProps) {
-  const { styleTheme } = useEditorContext();
+  const { styleTheme, examMode } = useEditorContext();
   const st = resolveStyleTheme(styleTheme);
+  if (examMode) {
+    ensureExamCss();
+    return (
+      <ExamSectionBar
+        theme={st}
+        node={node}
+        updateAttributes={updateAttributes}
+        deleteButton={
+          <button type="button" onClick={deleteNode} className="p-0.5 text-rose-500 cursor-pointer" title="刪除大題列">
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+        }
+      />
+    );
+  }
   const tag = (node.attrs.tag as string) ?? '壹';
   const title = (node.attrs.title as string) ?? '';
   const note = (node.attrs.note as string) ?? '';
@@ -1040,6 +1011,7 @@ function getChoiceText(item: ChoiceItem): string {
 
 function ChoicesView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   const { edition, choiceStyle } = useEditorContext();
+  ensureExamCss();
   const columns = Number(node.attrs.columns ?? 2);
   const items = (node.attrs.items as ChoiceItem[]) ?? [
     { id: 'a', text: '選項一', isCorrect: true },
@@ -1056,71 +1028,65 @@ function ChoicesView({ node, updateAttributes, deleteNode }: NodeViewProps) {
     updateAttributes({ items: next });
   };
 
+  // 台灣考卷慣例：選項不加框，一列一個、兩個或四個
   return (
-    <NodeViewWrapper className="my-2 border border-slate-200 bg-slate-50/50 p-2.5" contentEditable={false}>
-      <div className="mb-2 flex items-center justify-between text-xs text-slate-500">
-        <span data-lp-chrome="">選擇題選項</span>
-        <div className="flex items-center gap-2">
-          <select
-            value={columns}
-            onChange={(e) => updateAttributes({ columns: Number(e.target.value) })}
-            className="border border-slate-200 bg-white px-1.5 py-0.5 text-xs"
-          >
-            <option value={1}>1 欄</option>
-            <option value={2}>2 欄</option>
-            <option value={4}>4 欄</option>
-          </select>
+    <NodeViewWrapper className="lp-hover-scope relative my-0.5" contentEditable={false} data-choices-columns={columns}>
+      <FloatTools className="-top-6">
+        <span className="px-1 text-slate-400">選項排法</span>
+        {[1, 2, 4].map((n) => (
           <button
+            key={n}
             type="button"
-            onClick={() =>
-              updateAttributes({
-                items: [...items, { id: genId('opt'), text: `選項 ${items.length + 1}`, isCorrect: false }],
-              })
-            }
-            className="inline-flex items-center gap-0.5 bg-white px-1.5 py-0.5 border border-slate-200 hover:bg-slate-100 cursor-pointer"
+            onClick={() => updateAttributes({ columns: n })}
+            className={`px-1.5 py-0.5 cursor-pointer ${columns === n ? 'bg-slate-900 text-white' : 'hover:bg-slate-100'}`}
+            title={n === 1 ? '一個選項一列' : n === 2 ? '一列兩個選項' : '四個選項同一列'}
           >
-            <Plus className="h-3 w-3" /> 選項
+            {n === 1 ? '一列一個' : n === 2 ? '一列兩個' : '一列四個'}
           </button>
-          <button type="button" onClick={deleteNode} className="text-rose-500 cursor-pointer">
-            <Trash2 className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      </div>
+        ))}
+        <button
+          type="button"
+          onClick={() =>
+            updateAttributes({
+              items: [...items, { id: genId('opt'), text: `選項 ${items.length + 1}`, isCorrect: false }],
+            })
+          }
+          className="inline-flex items-center gap-0.5 px-1.5 py-0.5 hover:bg-slate-100 cursor-pointer"
+        >
+          <Plus className="h-3 w-3" /> 選項
+        </button>
+        <button type="button" onClick={deleteNode} className="p-0.5 text-rose-500 cursor-pointer" title="刪除選項">
+          <Trash2 className="h-3.5 w-3.5" />
+        </button>
+      </FloatTools>
 
       <div
-        className={`grid gap-2 ${
-          columns === 4 ? 'grid-cols-2 sm:grid-cols-4' : columns === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
-        }`}
+        className="grid gap-x-4 gap-y-0.5"
+        style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
       >
-        {items.map((item, idx) => (
-          <div
-            key={item.id}
-            className={`flex items-center gap-1.5 border px-2 py-1 text-sm ${
-              edition === 'teacher' && item.isCorrect
-                ? 'border-emerald-400 bg-emerald-50/70'
-                : 'border-slate-200 bg-white'
-            }`}
-          >
-            <button
-              data-lp-content=""
-              type="button"
-              onClick={() => updateItem(idx, { isCorrect: !item.isCorrect })}
-              className={`font-semibold text-xs px-1 cursor-pointer ${
-                edition === 'teacher' && item.isCorrect ? 'text-emerald-700' : 'text-slate-600'
-              }`}
-              title="點擊設為正解"
-            >
-              {getLabel(idx)}
-            </button>
-            <MathEditableText
-              value={getChoiceText(item)}
-              onChange={(val) => updateItem(idx, { text: val, content: undefined })}
-              placeholder={`選項 ${idx + 1}`}
-              className="flex-1 text-sm text-slate-800"
-              inputClassName="flex-1 bg-transparent text-sm focus:outline-none"
-            />
-          </div>
-        ))}
+        {items.map((item, idx) => {
+          const markCorrect = edition === 'teacher' && item.isCorrect;
+          return (
+            <div key={item.id} className="flex min-w-0 items-baseline gap-1 leading-[1.75]">
+              <button
+                data-lp-content=""
+                type="button"
+                onClick={() => updateItem(idx, { isCorrect: !item.isCorrect })}
+                className={`shrink-0 cursor-pointer ${markCorrect ? 'font-bold text-[#12766e] underline underline-offset-2' : ''}`}
+                title="點擊設為正解"
+              >
+                {getLabel(idx)}
+              </button>
+              <MathEditableText
+                value={getChoiceText(item)}
+                onChange={(val) => updateItem(idx, { text: val, content: undefined })}
+                placeholder={`選項 ${idx + 1}`}
+                className="min-w-0 flex-1 hover:bg-slate-50"
+                inputClassName="min-w-0 flex-1 border-b border-slate-400 bg-transparent focus:outline-none"
+              />
+            </div>
+          );
+        })}
       </div>
     </NodeViewWrapper>
   );
@@ -1160,12 +1126,70 @@ function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   const { edition, styleTheme } = useEditorContext();
   const st = resolveStyleTheme(styleTheme);
   const shortAnswer = (node.attrs.shortAnswer as string) ?? '';
+  const showDetail = node.attrs.showDetail !== false;
   const [editingShort, setEditingShort] = useState(false);
 
   if (edition === 'student') {
     return (
       <NodeViewWrapper className="my-1 hidden" aria-hidden="true">
         <NodeViewContent />
+      </NodeViewWrapper>
+    );
+  }
+
+  const shortAnswerEditor = editingShort ? (
+    <input
+      type="text"
+      autoFocus
+      value={shortAnswer}
+      onChange={(e) => updateAttributes({ shortAnswer: e.target.value })}
+      onBlur={() => setEditingShort(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === 'Escape') setEditingShort(false);
+      }}
+      placeholder="簡答，如：(A)"
+      className="min-w-[160px] max-w-md flex-1 border-b border-[#12766e] bg-white px-1 focus:outline-none"
+    />
+  ) : (
+    <button
+      {...(shortAnswer ? { 'data-lp-content': '' } : { 'data-lp-chrome': '' })}
+      type="button"
+      onClick={() => setEditingShort(true)}
+      title="點擊編輯簡答（支援 $LaTeX$ 公式）"
+      className="text-left cursor-text hover:bg-slate-50"
+    >
+      {shortAnswer ? (
+        <span dangerouslySetInnerHTML={{ __html: renderInlineMathText(shortAnswer) }} />
+      ) : (
+        <span className="text-slate-400">（點擊輸入簡答）</span>
+      )}
+    </button>
+  );
+
+  // 預設只給簡答；詳解需教師自行開啟
+  if (!showDetail) {
+    ensureExamCss();
+    return (
+      <NodeViewWrapper className="lp-hover-scope relative my-0.5" data-solution-mode="short">
+        <FloatTools className="-top-6">
+          <button
+            type="button"
+            onClick={() => updateAttributes({ showDetail: true })}
+            className="inline-flex items-center gap-1 px-1.5 py-0.5 hover:bg-slate-100 cursor-pointer"
+          >
+            <Eye className="h-3 w-3" /> 顯示詳解
+          </button>
+          <button type="button" onClick={deleteNode} className="p-0.5 text-rose-500 cursor-pointer" title="刪除答案">
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+        </FloatTools>
+        <div className="flex items-baseline gap-1 text-[0.92em] text-[#12766e]" contentEditable={false}>
+          <span className="shrink-0 font-bold">答：</span>
+          {shortAnswerEditor}
+        </div>
+        <div className="hidden" aria-hidden="true">
+          <NodeViewContent />
+        </div>
       </NodeViewWrapper>
     );
   }
@@ -1233,9 +1257,19 @@ function SolutionView({ node, updateAttributes, deleteNode }: NodeViewProps) {
             </button>
           )}
         </div>
-        <button type="button" onClick={deleteNode} className="shrink-0 text-rose-500 cursor-pointer print:hidden">
-          <Trash2 className="h-3.5 w-3.5" />
-        </button>
+        <div className="flex shrink-0 items-center gap-1 print:hidden">
+          <button
+            type="button"
+            onClick={() => updateAttributes({ showDetail: false })}
+            className="inline-flex items-center gap-1 border border-slate-200 bg-white px-1.5 py-0.5 text-[11px] text-slate-600 hover:border-slate-400 cursor-pointer"
+            title="教師版只顯示簡答"
+          >
+            <EyeOff className="h-3 w-3" /> 只留簡答
+          </button>
+          <button type="button" onClick={deleteNode} className="text-rose-500 cursor-pointer">
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+        </div>
       </div>
       <NodeViewContent className="prose prose-sm max-w-none text-slate-900" />
     </NodeViewWrapper>
@@ -1250,6 +1284,13 @@ export const SolutionExtension = Node.create({
     return {
       teacherOnly: { default: true },
       shortAnswer: { default: '' },
+      /** false：教師版只顯示簡答（新建考題預設）；舊資料沒有此欄位時維持顯示詳解 */
+      showDetail: {
+        default: true,
+        parseHTML: (el: HTMLElement) => el.getAttribute('data-show-detail') !== 'false',
+        renderHTML: (attrs: Record<string, unknown>) =>
+          attrs.showDetail === false ? { 'data-show-detail': 'false' } : {},
+      },
     };
   },
   parseHTML() {
@@ -1271,7 +1312,7 @@ function QuestionBlockView({
   editor,
   getPos,
 }: NodeViewProps) {
-  const { edition, styleTheme, onSendToBoard, onSaveToBank, onOpenQuestionPicker } =
+  const { edition, styleTheme, examMode, onSendToBoard, onSaveToBank, onOpenQuestionPicker } =
     useEditorContext();
   const st = resolveStyleTheme(styleTheme);
   const isExample = node.type.name === 'example';
@@ -1305,7 +1346,7 @@ function QuestionBlockView({
       .focus()
       .insertContentAt(endInside, {
         type: 'solution',
-        attrs: { teacherOnly: true, shortAnswer: '' },
+        attrs: { teacherOnly: true, shortAnswer: '', showDetail: !examMode },
         content: [{ type: 'paragraph', content: [{ type: 'text', text: '（請輸入教師詳解）' }] }],
       })
       .run();
@@ -1325,6 +1366,69 @@ function QuestionBlockView({
       defaultAs,
     });
   };
+
+  if (examMode && !isExample && !isGroup) {
+    let isChoice = false;
+    node.forEach((child) => {
+      if (child.type.name === 'choices') isChoice = true;
+    });
+    const toolBtn = 'inline-flex items-center gap-0.5 px-1.5 py-0.5 hover:bg-slate-100 cursor-pointer';
+    return (
+      <ExamQuestionShell
+        theme={st}
+        isChoice={isChoice}
+        tools={
+          <>
+            <label className="flex items-center gap-1 px-1">
+              配分
+              <input
+                type="number"
+                min={0}
+                value={points ?? ''}
+                onChange={(e) => updateAttributes({ points: e.target.value ? Number(e.target.value) : undefined })}
+                className="w-10 border border-slate-300 px-1 text-[11px]"
+              />
+            </label>
+            <button type="button" onClick={() => moveTopLevelNode(editor, getPos, -1)} className={toolBtn} title="上移">
+              <ArrowUp className="h-3 w-3" />
+            </button>
+            <button type="button" onClick={() => moveTopLevelNode(editor, getPos, 1)} className={toolBtn} title="下移">
+              <ArrowDown className="h-3 w-3" />
+            </button>
+            {!hasSolution && (
+              <button type="button" onClick={handleAddSolution} className={toolBtn} title="新增答案">
+                <Plus className="h-3 w-3" /> 答案
+              </button>
+            )}
+            {onSendToBoard && (
+              <button type="button" onClick={() => onSendToBoard(node.toJSON(), label)} className={toolBtn} title="送到白板">
+                <Presentation className="h-3 w-3" />
+              </button>
+            )}
+            {onSaveToBank && (
+              <button type="button" onClick={() => onSaveToBank(node.toJSON())} className={toolBtn} title="收入個人題庫">
+                <BookmarkPlus className="h-3 w-3" />
+              </button>
+            )}
+            <button type="button" onClick={handleDuplicate} className={toolBtn} title="複製此題">
+              <Copy className="h-3 w-3" />
+            </button>
+            <button type="button" onClick={() => handleInsertAfterBlank('exercise')} className={toolBtn} title="在下方新增空白題">
+              <Plus className="h-3 w-3" /> 新題
+            </button>
+            {onOpenQuestionPicker && (
+              <button type="button" onClick={() => handleOpenPickerAfter('exercise')} className={toolBtn} title="從題庫插入">
+                <BookPlus className="h-3 w-3" /> 題庫
+              </button>
+            )}
+            <button type="button" onClick={deleteNode} className="p-0.5 text-rose-500 cursor-pointer" title="刪除此題">
+              <Trash2 className="h-3.5 w-3.5" />
+            </button>
+          </>
+        }
+      />
+    );
+  }
 
   const containerClass =
     st === 'buxiban'
@@ -1878,8 +1982,11 @@ export const CalloutExtension = Node.create({
 function FigureView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   const kind = (node.attrs.kind as string) ?? 'svg';
   const caption = (node.attrs.caption as string) ?? '';
-  const svgMarkup = (node.attrs.svgMarkup as string) ?? '';
+  const mermaidCode = (node.attrs.mermaidCode as string) ?? '';
+  // 流程圖保留原始碼，每次依最新排版（橫式 SOP）重新繪製
+  const svgMarkup = mermaidCode ? mermaidToSvg(mermaidCode) : ((node.attrs.svgMarkup as string) ?? '');
   const imageDataUrl = (node.attrs.imageDataUrl as string) ?? '';
+  const widthPercent = Number(node.attrs.widthPercent ?? 60);
 
   return (
     <NodeViewWrapper
@@ -1894,7 +2001,8 @@ function FigureView({ node, updateAttributes, deleteNode }: NodeViewProps) {
       </div>
       {svgMarkup ? (
         <div
-          className="mx-auto max-w-md flex justify-center"
+          className={`mx-auto flex justify-center [&>svg]:h-auto [&>svg]:w-full ${mermaidCode ? '' : 'max-w-md'}`}
+          style={mermaidCode ? { width: `${Math.min(100, Math.max(30, widthPercent))}%` } : undefined}
           dangerouslySetInnerHTML={{ __html: svgMarkup }}
         />
       ) : imageDataUrl ? (
@@ -1926,6 +2034,8 @@ export const FigureExtension = Node.create({
       kind: { default: 'svg' },
       caption: { default: '' },
       svgMarkup: { default: '' },
+      /** Mermaid 原始碼（有值時以此重新繪製 SVG） */
+      mermaidCode: { default: '' },
       imageDataUrl: { default: '' },
       widthPercent: { default: 60 },
     };
