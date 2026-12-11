@@ -269,6 +269,65 @@ function visualToNodes(
   return [];
 }
 
+function finalValueOf(part: string): string {
+  const maths = [...part.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g)].map((m) => (m[1] ?? m[2] ?? '').trim());
+  if (maths.length === 0) return '';
+  let last = maths[maths.length - 1]
+    .replace(/\\(?:begin|end)\{[a-z*]+\}/g, '')
+    .replace(/\\\\/g, ' ')
+    .replace(/&/g, '')
+    .trim();
+  const cut = Math.max(last.lastIndexOf('='), last.lastIndexOf('\\implies'), last.lastIndexOf('\\Rightarrow'));
+  if (cut >= 0) {
+    last = last.slice(cut).replace(/^(?:=|\\implies|\\Rightarrow)/, '').trim();
+  }
+  last = last.replace(/[。，,.\s]+$/, '');
+  if (!last || last.length > 40) return '';
+  // 只剩運算／關係符號（如「>」）時不是答案
+  if (/^(?:[<>=]|\\(?:le|ge|lt|gt|neq|leq|geq))+$/.test(last)) return '';
+  return `$${last}$`;
+}
+
+/** 文字型詳解：取最後一句短結論（去掉「故」「所以」等開頭） */
+function lastConclusion(md: string): string {
+  const plain = md.replace(/\$\$[\s\S]*?\$\$/g, '').replace(/[*#>]/g, '').trim();
+  const sentences = plain
+    .split(/[。！\n]/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+  const marked = plain.match(/答案(?:為|是|[:：])\s*([^。；\n]{1,30})/);
+  if (marked) return marked[1].trim();
+  const last = sentences[sentences.length - 1] ?? '';
+  if (!/^(?:故|所以|因此)/.test(last)) return '';
+  const cleaned = last.replace(/^(?:故|所以|因此)[，,]?\s*/, '').replace(/[，,；;]$/, '');
+  return cleaned.length >= 2 && cleaned.length <= 36 ? cleaned : '';
+}
+
+/**
+ * 從例題詳解推出簡答：取每個小題最後一個算式的結果（最後一個「=」右側）。
+ * 推不出來時回傳空字串，由老師自行填寫。
+ */
+export function deriveShortAnswer(solutionMd: string, problemMd = ''): string {
+  if (!solutionMd) return '';
+  // 題目以「1. 2.」分小題時，詳解也依同樣的編號拆開（避免把詳解步驟編號誤當小題）
+  const dotted = (problemMd.match(/(?:^|\n)\s*\d+\.\s/g) ?? []).length >= 2;
+  const marker = dotted ? /^(?:\(\d+\)|（\d+）|\d+\.)/ : /^(?:\(\d+\)|（\d+）)/;
+  const parts = solutionMd
+    .split(dotted ? /(?:^|\n)\s*(?=\(\d+\)|（\d+）|\d+\.\s)/ : /(?:^|\n)\s*(?=\(\d+\)|（\d+）)/)
+    .filter((p) => p.trim());
+  const labeled = parts.filter((p) => marker.test(p.trim()));
+  if (labeled.length >= 2) {
+    const answers = labeled.map((p) => {
+      const raw = (p.trim().match(marker) ?? [''])[0];
+      const label = /^\d+\.$/.test(raw) ? `(${raw.slice(0, -1)})` : raw;
+      const v = finalValueOf(p);
+      return v ? `${label} ${v}` : '';
+    });
+    return answers.every(Boolean) ? answers.join('；') : '';
+  }
+  return finalValueOf(solutionMd) || lastConclusion(solutionMd);
+}
+
 /** 估計選項在版面上的寬度（以中文字寬 em 計） */
 export function estimateOptionWidthEm(text: string): number {
   const plain = text
@@ -394,6 +453,7 @@ function textbookExerciseToTipTapExample(
     attrs: {
       teacherOnly: true,
       shortAnswer: ex.answer,
+      showDetail: false,
     },
     content: markdownToParagraphNodes(ex.explanation_md || `參考答案：${ex.answer}`),
   });
@@ -491,7 +551,8 @@ function moduleConceptsAndExamplesToBlocks(
         type: 'solution',
         attrs: {
           teacherOnly: true,
-          shortAnswer: ex.hint_md ?? '',
+          shortAnswer: deriveShortAnswer(ex.solution_md, ex.problem_md),
+          showDetail: false,
         },
         content: markdownToParagraphNodes(ex.solution_md),
       });
@@ -773,7 +834,8 @@ export function extractScopedPickerQuestions(
           type: 'solution',
           attrs: {
             teacherOnly: true,
-            shortAnswer: wex.hint_md ?? '',
+            shortAnswer: deriveShortAnswer(wex.solution_md, wex.problem_md),
+            showDetail: false,
           },
           content: markdownToParagraphNodes(wex.solution_md),
         });
@@ -840,7 +902,7 @@ export interface AssistedHandoutOptions {
   includeExamples: boolean;
   /** 是否放入基礎練習題 */
   includeBasicExercises: boolean;
-  /** 練習題教師版是否附完整詳解（預設只給簡答） */
+  /** 例題與練習題的教師版是否附完整詳解（預設只給簡答） */
   includeExerciseDetail?: boolean;
 }
 
@@ -872,7 +934,7 @@ export function buildAssistedHandoutContent(
   const blocks = buildMultiModuleChapterContent(filtered, baseUrl) as unknown as Array<Record<string, unknown>>;
   if (options.includeExerciseDetail) {
     for (const b of blocks) {
-      if (b.type !== 'exercise') continue;
+      if (b.type !== 'exercise' && b.type !== 'example') continue;
       for (const c of (b.content as Array<Record<string, unknown>>) ?? []) {
         if (c.type === 'solution') c.attrs = { ...(c.attrs as object), showDetail: true };
       }
