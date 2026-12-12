@@ -45,8 +45,7 @@ describe('OLE-QS 段考題庫', () => {
     expect(mod.exercises.map((e) => e.level)).toEqual(['basic', 'basic', 'intermediate']);
     const first = mod.exercises.find((e) => e.exercise_id.endsWith('s1_1'))!;
     expect(first.exercise_id).toBe('doc_111_台中_五權_數學_g8s1e1_s1_1');
-    expect(first.answer_verified).toBe(false);
-    expect(first.explanation_md).toContain('AI 判讀');
+    expect(first.explanation_md).not.toMatch(/AI|原卷/);
 
     const content = buildAssistedExamContent([mod], '測驗', {
       levels: ['basic', 'intermediate'],
@@ -56,7 +55,7 @@ describe('OLE-QS 段考題庫', () => {
     expect(exercises).toHaveLength(3);
     const tags = exercises.map((e) => e.attrs!.tags as string[]);
     expect(tags.every((t) => t.includes('歷屆段考'))).toBe(true);
-    expect(tags.some((t) => t.includes('原卷答案'))).toBe(true);
+    expect(tags.flat().some((t) => /AI|原卷答案/.test(t))).toBe(false);
 
     const underlined = find(content, (n) => n.type === 'text' && n.text === '錯誤');
     expect(underlined?.marks).toEqual([{ type: 'underline' }]);

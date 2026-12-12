@@ -94,8 +94,6 @@ export interface TextbookExercise {
   explanation_md: string;
   /** 歷屆段考題出處（例：111 台中五權 八上第1次段考） */
   source_label?: string;
-  /** 段考題答案是否來自原卷答案卷（否則為 AI 判讀） */
-  answer_verified?: boolean;
 }
 
 export interface TextbookModule {
@@ -449,7 +447,7 @@ function textbookExerciseToTipTapExercise(
       difficulty: ex.level === 'basic' ? 'easy' : ex.level === 'advanced' ? 'hard' : 'medium',
       tags: [
         ...(extraTags ?? []),
-        ...(ex.source_label ? ['歷屆段考', ex.source_label, ex.answer_verified ? '原卷答案' : 'AI 判讀答案'] : []),
+        ...(ex.source_label ? ['歷屆段考', ex.source_label] : []),
       ],
     },
     content: exContent,
