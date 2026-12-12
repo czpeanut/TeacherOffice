@@ -13,6 +13,7 @@
 #   auth-map.csv       teacher.auth_uid 與 email 對照，供新登入系統重新對應
 #   assets/            pageout-assets bucket 的全部檔案（依 pageout.asset 清單下載）
 #   counts.txt         各資料表筆數，搬完後核對
+# 段考題庫（bank_unit／bank_question／bank_grant／bank_meta）可由 OLE-QS 快照與 migration 重建，不匯出資料。
 #
 # 匯入新資料庫：
 #   for f in deploy/pageout/migrations/*.sql; do psql "$NEW_DB" -v ON_ERROR_STOP=1 -f "$f"; done
@@ -29,6 +30,7 @@ mkdir -p "$OUT/assets"
 
 echo "匯出資料 → $OUT/pageout-data.sql"
 pg_dump "$PAGEOUT_DATABASE_URL" --schema=pageout --data-only --exclude-table=pageout.schema_migrations \
+  --exclude-table=pageout.bank_unit --exclude-table=pageout.bank_question --exclude-table=pageout.bank_grant --exclude-table=pageout.bank_meta \
   -f "$OUT/pageout-data.sql"
 pg_dump "$PAGEOUT_DATABASE_URL" --schema=pageout --no-owner -f "$OUT/pageout-full.sql"
 

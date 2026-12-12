@@ -12,7 +12,6 @@ import {
   EXAM_TYPE_TITLES,
   countExercisesByType,
   countOleqsUnitByType,
-  fetchOleqsBankIndex,
   fetchTextbookIndex,
   fetchTextbookModule,
   type ExerciseType,
@@ -20,6 +19,7 @@ import {
   type TextbookIndex,
   type TextbookModule,
 } from '@lectern/packs';
+import type { BankAccess } from '../cloud/bankSource.js';
 import { Button, RollingTriangleLoader } from '@lectern/ui';
 import {
   ArrowLeft,
@@ -72,6 +72,8 @@ interface CreateProjectModalProps {
   mode: DocMode | null;
   onClose: () => void;
   onCreate: (input: CreateHandoutSubmitPayload) => Promise<void>;
+  /** 歷屆段考題庫（雲端，需登入） */
+  bank?: BankAccess;
 }
 
 const GRADE_SHORT_LABELS: Record<number, string> = {
@@ -151,7 +153,8 @@ function stripConceptPrefix(title: string): string {
 
 type Step = 'mode' | 'scope' | 'style';
 
-export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectModalProps) {
+export function CreateProjectModal({ mode, onClose, onCreate, bank }: CreateProjectModalProps) {
+  const bankReady = bank?.state === 'ready';
   const docMode: DocMode = mode ?? 'handout';
   const isExam = docMode === 'exam';
   const label = isExam ? '考卷' : '講義';
@@ -175,8 +178,12 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
   /** 各題型想放的題數（null = 全部） */
   const [typeWanted, setTypeWanted] = useState<Partial<Record<ExerciseType, number>>>({});
   /** 考卷題目來源分頁：歷屆段考題庫／課本練習題 */
-  const [examSource, setExamSource] = useState<'bank' | 'textbook'>('bank');
-  const [bankIndex, setBankIndex] = useState<Record<number, OleqsBankUnitMeta[] | 'loading' | 'error'>>({});
+  const [examSource, setExamSource] = useState<'bank' | 'textbook'>(bankReady ? 'bank' : 'textbook');
+  // 開啟精靈或登入狀態改變時，預設來源：可用時優先歷屆段考題
+  useEffect(() => {
+    if (mode) setExamSource(bankReady ? 'bank' : 'textbook');
+  }, [mode, bankReady]);
+  const [bankIndex, setBankIndex] = useState<Record<number, OleqsBankUnitMeta[] | 'loading' | { error: string }>>({});
   const [selectedPub, setSelectedPub] = useState('');
   const [selectedBankIds, setSelectedBankIds] = useState<string[]>([]);
 
@@ -222,12 +229,15 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
 
   // 考卷：載入該年級的歷屆段考題庫章節清單
   useEffect(() => {
-    if (!mode || !isExam || step !== 'scope' || !textbookIndex || bankIndex[currentGrade]) return;
+    if (!mode || !isExam || step !== 'scope' || !textbookIndex || !bank || !bankReady || bankIndex[currentGrade]) return;
     setBankIndex((prev) => ({ ...prev, [currentGrade]: 'loading' }));
-    fetchOleqsBankIndex(currentGrade)
+    bank.source
+      .index(currentGrade)
       .then((units) => setBankIndex((prev) => ({ ...prev, [currentGrade]: units })))
-      .catch(() => setBankIndex((prev) => ({ ...prev, [currentGrade]: 'error' })));
-  }, [mode, isExam, step, textbookIndex, bankIndex, currentGrade]);
+      .catch((err: unknown) =>
+        setBankIndex((prev) => ({ ...prev, [currentGrade]: { error: err instanceof Error ? err.message : String(err) } })),
+      );
+  }, [mode, isExam, step, textbookIndex, bank, bankReady, bankIndex, currentGrade]);
 
   const bankUnitsForGrade = useMemo(() => (Array.isArray(bankState) ? bankState : []), [bankState]);
 
@@ -288,9 +298,14 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
     () => bankUnits.filter((u) => selectedBankIds.includes(u.id)),
     [bankUnits, selectedBankIds],
   );
-  const bankLoading = isExam && (bankState === undefined || bankState === 'loading');
+  const bankLoading = isExam && bankReady && (bankState === undefined || bankState === 'loading');
+  const bankError = bankState && typeof bankState === 'object' && !Array.isArray(bankState) ? bankState.error : null;
   const activeSource: 'bank' | 'textbook' =
-    !isExam ? 'textbook' : examSource === 'bank' && (bankUnits.length > 0 || bankLoading || !subjectObj) ? 'bank' : 'textbook';
+    !isExam
+      ? 'textbook'
+      : examSource === 'bank' && (!bankReady || bankUnits.length > 0 || bankLoading || !subjectObj)
+        ? 'bank'
+        : 'textbook';
 
   const allSections = useMemo(() => subjectObj?.units.flatMap((u) => u.sections) ?? [], [subjectObj]);
   const checkedSections = useMemo(
@@ -624,7 +639,10 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
                     {isExam && (
                       <div className="grid grid-cols-2 border-b border-slate-300 text-xs font-bold">
                         {([
-                          ['bank', `歷屆段考題${checkedBank.length ? `（已選 ${checkedBank.length}）` : ''}`],
+                          [
+                            'bank',
+                            `歷屆段考題${!bankReady ? '（需登入）' : checkedBank.length ? `（已選 ${checkedBank.length}）` : ''}`,
+                          ],
                           ['textbook', `課本練習題${checkedSections.length ? `（已選 ${checkedSections.length}）` : ''}`],
                         ] as const).map(([id, text]) => (
                           <button
@@ -673,10 +691,30 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
                     </div>
                     {activeSource === 'bank' ? (
                       <div className="max-h-[46vh] overflow-y-auto divide-y divide-slate-100">
-                        {bankLoading ? (
+                        {!bankReady ? (
+                          <div className="space-y-3 p-6 text-center text-xs text-slate-600" data-bank-login="">
+                            <p className="font-bold text-slate-900">歷屆段考題需登入後使用</p>
+                            <p>
+                              題目與附圖存在雲端，登入並同意雲端條款後依所選章節抽題。
+                              {bank?.state === 'consent' ? '你已登入，請在雲端面板完成同意條款。' : ''}
+                            </p>
+                            {bank?.state === 'loading' ? (
+                              <RollingTriangleLoader compact label="確認登入狀態…" />
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => bank?.onLogin()}
+                                className="cursor-pointer bg-[#12766e] px-4 py-2 text-xs font-bold text-white hover:bg-[#0f5f59]"
+                              >
+                                {bank?.state === 'consent' ? '開啟雲端面板' : '登入（Google）'}
+                              </button>
+                            )}
+                            <p className="text-[10px] text-slate-400">也可以改用「課本練習題」，不需登入。</p>
+                          </div>
+                        ) : bankLoading ? (
                           <RollingTriangleLoader compact label="載入段考題庫…" />
-                        ) : bankState === 'error' ? (
-                          <div className="p-6 text-center text-xs text-slate-500">無法載入段考題庫，請確認網路後重試。</div>
+                        ) : bankError ? (
+                          <div className="p-6 text-center text-xs text-slate-500">{bankError}</div>
                         ) : bankGroups.length === 0 ? (
                           <div className="p-6 text-center text-xs text-slate-500">
                             {bankUnits.length === 0 ? '此年級科目尚無段考題。' : '沒有符合搜尋的章節。'}

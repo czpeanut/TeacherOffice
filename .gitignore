@@ -14,5 +14,5 @@ fonts/*.woff
 fonts/*.woff2
 *.tsbuildinfo
 
-# OLE-QS 附圖（由 scripts/oleqs/fetch-images.py 下載，部署時取自 GitHub Release）
-apps/web/public/oleqs-img/
+# OLE-QS 段考題庫建置產物（題目與附圖存在 Supabase，不進 git；見 scripts/oleqs/README.md）
+.oleqs-build/

@@ -1,0 +1,64 @@
+name: Sync OLE-QS bank
+
+# 手動執行：由 OLE-QS 公開快照整理段考題庫，下載附圖，寫入 Supabase（pageout.bank_*、bucket pageout-bank）。
+# 需要 repo Secrets：OLEQS_SITE_CODE（選題網站通行碼）、SUPABASE_SERVICE_ROLE_KEY。
+# 第一次執行前，需先在 Supabase 套用 deploy/pageout/migrations/002_bank.sql 與 policies.sql。
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '只整理與檢查，不寫入 Supabase'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oleqs-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      SUPABASE_URL: https://mpzegiilyxlluctqqunm.supabase.co
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: czpeanut/OLE-QS
+          path: .oleqs-src
+          sparse-checkout: |
+            data/export
+            data/export_senior
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Build bank (list figures)
+        run: node scripts/oleqs/build-bank.mjs .oleqs-src
+      - uses: actions/cache/restore@v4
+        with:
+          path: .oleqs-build/img
+          key: oleqs-img-${{ hashFiles('.oleqs-build/img/needed.json') }}
+          restore-keys: oleqs-img-
+      - name: Fetch figures
+        env:
+          OLEQS_SITE_CODE: ${{ secrets.OLEQS_SITE_CODE }}
+        run: python3 scripts/oleqs/fetch-images.py
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .oleqs-build/img
+          key: oleqs-img-${{ hashFiles('.oleqs-build/img/needed.json') }}-${{ github.run_id }}
+      - name: Build bank (with figures)
+        run: node scripts/oleqs/build-bank.mjs .oleqs-src
+      - name: Upload to Supabase
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/oleqs/upload-bank.mjs ${{ inputs.dry_run && '--dry-run' || '' }}

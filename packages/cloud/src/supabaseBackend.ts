@@ -12,6 +12,20 @@ import type {
 
 export const PAGEOUT_SCHEMA = 'pageout';
 export const PAGEOUT_BUCKET = 'pageout-assets';
+/** 段考題庫附圖（只能讀自己取過題目的圖） */
+export const PAGEOUT_BANK_BUCKET = 'pageout-bank';
+
+/** 伺服器函式錯誤；message 為函式丟出的代碼（例：bank_daily_limit） */
+export class CloudRpcError extends Error {
+  constructor(
+    message: string,
+    readonly code?: string,
+  ) {
+    super(message);
+    this.name = 'CloudRpcError';
+  }
+}
+
 
 export interface SupabaseConfig {
   url: string;
@@ -170,6 +184,21 @@ export class SupabaseBackend implements CloudBackend {
     const { error } = await this.client.storage.from(PAGEOUT_BUCKET).remove(paths);
     if (error) throw new Error(error.message);
   }
+
+  // ---------- 段考題庫（pageout.bank_* 函式） ----------
+
+  async rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
+    const { data, error } = await this.db.rpc(fn, args);
+    if (error) throw new CloudRpcError(error.message, error.code);
+    return data as T;
+  }
+
+  async downloadBankImage(path: string): Promise<Blob> {
+    const { data, error } = await this.client.storage.from(PAGEOUT_BANK_BUCKET).download(path);
+    if (error || !data) throw new CloudRpcError(error?.message ?? 'download failed');
+    return data;
+  }
+
 }
 
 function toUser(session: Session | null): AuthUser | null {

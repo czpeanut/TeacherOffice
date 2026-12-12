@@ -221,13 +221,28 @@ describe('zod schemas and migrations', () => {
   it('migrates v3 projects to v4 and accepts the single-column exam layout', () => {
     const base = { id: 'p', name: '段考', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
     const v3 = migrateProjectMeta({ ...base, schemaVersion: 3, layout: 'exam-a4', recordings: [] });
-    expect(v3.schemaVersion).toBe(4);
+    expect(v3.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
     expect(v3.layout).toBe('exam-a4');
     const single = migrateProjectMeta({ ...base, schemaVersion: 4, layout: 'exam-single' });
     expect(single.layout).toBe('exam-single');
     expect(isExamLayout('exam-single')).toBe(true);
     expect(isTwoColumnLayout('exam-single')).toBe(false);
     expect(isExamLayout('handout')).toBe(false);
+  });
+
+  it('migrates v4 projects to v5 and keeps figure imageWidth', () => {
+    const base = { id: 'p', name: '段考', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+    const v4 = migrateProjectMeta({ ...base, schemaVersion: 4, layout: 'exam-single', recordings: [] });
+    expect(v4.schemaVersion).toBe(5);
+    expect(v4.layout).toBe('exam-single');
+    const doc = ChapterDocSchema.parse({
+      schemaVersion: 1,
+      id: 'c',
+      title: 't',
+      type: 'doc',
+      content: [{ type: 'figure', attrs: { kind: 'image', imageDataUrl: 'data:image/webp;base64,AA', imageWidth: 23 } }],
+    });
+    expect(JSON.stringify(doc)).toContain('"imageWidth":23');
   });
 
   it('keeps solution showDetail and figure mermaidCode attributes', () => {

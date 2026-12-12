@@ -11,9 +11,8 @@ import {
 import { DOCUMENT_STYLE_THEMES, EXAM_STYLE_THEMES } from '@lectern/editor';
 import {
   buildAssistedExamContent,
-  fetchOleqsBankUnit,
   inlineOleqsFigures,
-  oleqsUnitToModule,
+  oleqsResultToModules,
   buildAssistedHandoutContent,
   fetchTextbookModule,
   describeWordImportReport,
@@ -41,6 +40,7 @@ import {
 import { WorkspaceView } from './components/WorkspaceView.js';
 import { CloudPanel } from './cloud/CloudPanel.js';
 import { useCloud } from './cloud/useCloud.js';
+import { createBankSource, type BankAccess } from './cloud/bankSource.js';
 import { LAYOUT_LABELS, PACK_LABELS, SUBJECT_LABELS } from './labels.js';
 
 function triggerDownload(bytes: Uint8Array, filename: string) {
@@ -84,6 +84,23 @@ export function App() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const cloud = useCloud();
   const [cloudOpen, setCloudOpen] = useState(false);
+  const { load: loadCloud } = cloud;
+  const bankSource = useMemo(() => createBankSource(async () => (await loadCloud()).backend), [loadCloud]);
+  const bankAccess: BankAccess = useMemo(
+    () => ({
+      source: bankSource,
+      state:
+        cloud.status === 'signedIn'
+          ? cloud.teacher
+            ? 'ready'
+            : 'consent'
+          : cloud.status === 'loading'
+            ? 'loading'
+            : 'signedOut',
+      onLogin: () => setCloudOpen(true),
+    }),
+    [bankSource, cloud.status, cloud.teacher],
+  );
   // 從 Google 登入回來時自動打開雲端面板
   useEffect(() => {
     if (new URLSearchParams(window.location.search).has('code')) setCloudOpen(true);
@@ -122,7 +139,18 @@ export function App() {
         payload.selectedModulePaths.length > 0
           ? Promise.all(payload.selectedModulePaths.map((p) => fetchTextbookModule(p)))
           : Promise.resolve([]),
-        Promise.all((payload.bankUnitIds ?? []).map((id) => fetchOleqsBankUnit(id).then((u) => oleqsUnitToModule(u)))),
+        payload.bankUnitIds?.length
+          ? bankSource
+              .pick({
+                unitIds: payload.bankUnitIds,
+                levels: payload.examLevels ?? ['basic'],
+                typeCounts: payload.examTypeCounts ?? {},
+                excluded: payload.bankUnitIds.flatMap((id) =>
+                  (payload.excludedTypesByModule?.[`oleqs-${id}`] ?? []).map((t) => `${id}::${t}`),
+                ),
+              })
+              .then((result) => oleqsResultToModules(result))
+          : Promise.resolve([]),
         new Promise<void>((resolve) => setTimeout(resolve, payload.manual ? 200 : 550)),
       ]);
       const modules = [...textbookModules, ...bankModules];
@@ -200,7 +228,7 @@ export function App() {
         id: 'ch-1',
         title: payload.name,
         type: 'doc',
-        content: (await inlineOleqsFigures(content)) as Parameters<typeof idbStorage.saveChapter>[1]['content'],
+        content: (await inlineOleqsFigures(content, bankSource.image)) as Parameters<typeof idbStorage.saveChapter>[1]['content'],
       });
       await refreshProjects();
       setActiveStorage(idbStorage);
@@ -291,6 +319,7 @@ export function App() {
 
   if (currentProject) {
     return (
+      <>
       <WorkspaceView
         project={currentProject}
         storage={activeStorage}
@@ -300,7 +329,18 @@ export function App() {
           refreshProjects();
         }}
         onExportZip={handleExportZip}
+        bank={bankAccess}
       />
+      {cloudOpen && (
+        <CloudPanel
+          cloud={cloud}
+          storage={idbStorage}
+          localProjects={projects}
+          onClose={() => setCloudOpen(false)}
+          onLocalChanged={refreshProjects}
+        />
+      )}
+      </>
     );
   }
 
@@ -510,6 +550,13 @@ export function App() {
         </section>
       </main>
 
+      <CreateProjectModal
+        mode={createMode}
+        onClose={() => setCreateMode(null)}
+        onCreate={handleCreateProject}
+        bank={bankAccess}
+      />
+
       {cloudOpen && (
         <CloudPanel
           cloud={cloud}
@@ -519,12 +566,6 @@ export function App() {
           onLocalChanged={refreshProjects}
         />
       )}
-
-      <CreateProjectModal
-        mode={createMode}
-        onClose={() => setCreateMode(null)}
-        onCreate={handleCreateProject}
-      />
 
       {layoutLoading && (
         <RollingTriangleLoader

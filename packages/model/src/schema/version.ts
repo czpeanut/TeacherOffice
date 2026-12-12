@@ -37,6 +37,8 @@ const projectMigrations: Record<number, MigrationFn> = {
   }),
   // v3 -> v4: 新增 'exam-single'（A4 單欄考卷）版面；既有資料不需轉換
   3: (raw) => ({ ...raw, schemaVersion: 4 }),
+  // v4 -> v5: 圖片 figure 新增選填 imageWidth（段考附圖依原圖寬度縮放）；既有資料不需轉換
+  4: (raw) => ({ ...raw, schemaVersion: 5 }),
 };
 
 export function migrateProjectMeta(rawInput: unknown): ProjectMeta {

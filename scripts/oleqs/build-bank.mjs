@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // 將 OLE-QS 匯出快照（data/export、data/export_senior）轉成課頁「依章節切分」的段考題庫。
 // 用法：node scripts/oleqs/build-bank.mjs <OLE-QS repo 路徑>
-// 輸出：apps/web/public/oleqs/{manifest.json, index/<J7|S10…>.json, units/<id>.json}
-// 附圖題：先跑本腳本產生 apps/web/public/oleqs-img/needed.json，再跑 fetch-images.py 下載，最後重跑本腳本。
-//        附圖不進 git（見 .gitignore），部署時由 GitHub Release「oleqs-img」下載；流程見 scripts/oleqs/README.md。
+// 輸出：.oleqs-build/bank/{manifest.json, units/<id>.json}（不進 git，由 upload-bank.mjs 寫入 Supabase）
+// 附圖題：先跑本腳本產生 .oleqs-build/img/needed.json，再跑 fetch-images.py 下載，最後重跑本腳本。
+// 流程見 scripts/oleqs/README.md。
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -13,8 +13,8 @@ import { gunzipSync } from 'node:zlib';
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '../..');
 const src = resolve(process.argv[2] ?? join(repoRoot, '../czpeanut/ole-qs'));
-const outDir = join(repoRoot, 'apps/web/public/oleqs');
-const imgDir = join(repoRoot, 'apps/web/public/oleqs-img');
+const outDir = join(repoRoot, '.oleqs-build/bank');
+const imgDir = join(repoRoot, '.oleqs-build/img');
 const imgSizes = existsSync(join(imgDir, 'sizes.json')) ? JSON.parse(readFileSync(join(imgDir, 'sizes.json'), 'utf8')) : {};
 const imagesNeeded = new Set();
 function imageKey(file) {
