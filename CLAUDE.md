@@ -28,6 +28,7 @@ pnpm typecheck      # 全 workspace TypeScript 型別檢查
 pnpm lint           # ESLint 檢查
 pnpm test           # 執行全 workspace Vitest 測試
 pnpm build          # 建置所有 packages 與 apps（含 PWA service worker）
+pnpm oleqs:build <OLE-QS 路徑>  # 由 OLE-QS 匯出快照重建 apps/web/public/oleqs 段考題庫（依章節切分）
 pnpm verify         # 完整驗收：先建置 packages（型別解析依賴 dist/）再 typecheck、lint、test、build
 ```
 

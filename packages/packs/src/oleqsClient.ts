@@ -168,7 +168,7 @@ export function oleqsQuestionToTipTapNode(q: OleqsQuestion): Record<string, unkn
         columns: q.options.every((o) => o.content.length < 18) ? 4 : 2,
         items: q.options.map((opt, idx) => ({
           id: `opt-${idx}`,
-          text: opt.content.replace(/\$/g, ''),
+          text: opt.content,
           isCorrect: answers.includes(opt.label),
         })),
       },

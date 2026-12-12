@@ -3,13 +3,14 @@ import type { ProjectMeta } from '@lectern/model';
 import { renderMathToHtml } from '@lectern/math';
 import {
   extractScopedPickerQuestions,
-  fetchOleqsBankDocument,
+  fetchOleqsBankIndex,
+  fetchOleqsBankUnit,
   fetchTextbookIndex,
   fetchTextbookModule,
-  listOleqsBankFiles,
-  oleqsQuestionToTipTapNode,
+  oleqsUnitToModule,
   parseStemWithInlineMath,
   QuestionBankStore,
+  type OleqsBankUnitMeta,
   type QuestionDifficultyLevel,
   type ScopedPickerQuestion,
   type TextbookIndex,
@@ -27,6 +28,20 @@ export interface ScopedQuestionPickerDrawerProps {
   onUpdateSelectedSections?: (sectionIds: string[]) => void;
   onClose: () => void;
 }
+
+const BANK_SUBJECT_NAMES: Record<string, string> = {
+  math: '數學',
+  english: '英語',
+  chinese: '國文',
+  history: '歷史',
+  geography: '地理',
+  civics: '公民',
+  biology: '生物',
+  science: '理化',
+  earth_science: '地科',
+  physics: '物理',
+  chemistry: '化學',
+};
 
 const DIFFICULTY_META: Array<{ id: 'all' | QuestionDifficultyLevel; label: string }> = [
   { id: 'all', label: '全部難度' },
@@ -59,7 +74,9 @@ function renderRichStemToHtml(raw: string): string {
             const latex = String((n.attrs as { latex?: string } | undefined)?.latex ?? '');
             return renderMathToHtml(latex, { displayMode: false });
           }
-          return escapeHtml(String(n.text ?? ''));
+          return escapeHtml(String(n.text ?? ''))
+            .replace(/&lt;(\/?)(u|ins|b|strong|i|em)&gt;/g, '<$1$2>')
+            .replace(/&lt;br\s*\/?&gt;/g, ' ');
         })
         .join('');
       return isBold ? `<strong class="font-bold text-slate-950">${html}</strong>` : html;
@@ -113,6 +130,13 @@ export function ScopedQuestionPickerDrawer({
   const [loadingOleqs, setLoadingOleqs] = useState(false);
   const [moduleQuestions, setModuleQuestions] = useState<ScopedPickerQuestion[]>([]);
   const [extraBankQuestions, setExtraBankQuestions] = useState<ScopedPickerQuestion[]>([]);
+  /** 歷屆段考題庫：該年級可選章節、勾選章節與其題目 */
+  const [bankUnits, setBankUnits] = useState<OleqsBankUnitMeta[]>([]);
+  const [bankPub, setBankPub] = useState('');
+  const [bankSubj, setBankSubj] = useState('');
+  const [activeBankIds, setActiveBankIds] = useState<string[]>([]);
+  const [bankQuestions, setBankQuestions] = useState<ScopedPickerQuestion[]>([]);
+  const [visibleCount, setVisibleCount] = useState(40);
 
   const [difficultyFilter, setDifficultyFilter] = useState<'all' | QuestionDifficultyLevel>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -276,74 +300,7 @@ export function ScopedQuestionPickerDrawer({
         // ignore IndexedDB error
       }
 
-      if (!cancelled) setExtraBankQuestions([...merged]);
-
-      // Background OLE-QS match (graceful offline fallback)
-      setLoadingOleqs(true);
-      try {
-        const files = await listOleqsBankFiles('czpeanut/OLE-QS');
-        const targetGradeStr = String(project.grade ?? 8);
-        const subjectKeywords =
-          project.subject === 'math'
-            ? ['數學']
-            : project.subject === 'english'
-              ? ['英文', '英語']
-              : project.subject === 'chinese'
-                ? ['國文']
-                : project.subject === 'science'
-                  ? ['自然', '理化', '生物']
-                  : project.subject === 'social'
-                    ? ['社會', '地理', '歷史', '公民']
-                    : ['數學'];
-
-        const matchingFiles = files
-          .filter((f) => subjectKeywords.some((kw) => f.subject.includes(kw)))
-          .sort((a, b) => {
-            const aGradeMatch = a.grade === targetGradeStr ? 0 : 1;
-            const bGradeMatch = b.grade === targetGradeStr ? 0 : 1;
-            return aGradeMatch - bGradeMatch;
-          })
-          .slice(0, 1);
-
-        for (const f of matchingFiles) {
-          const doc = await fetchOleqsBankDocument('czpeanut/OLE-QS', f.path);
-          for (const q of doc.questions.slice(0, 15)) {
-            const exNode = oleqsQuestionToTipTapNode(q);
-            const kp =
-              q.tags?.chapter?.title ||
-              q.tags?.chapter?.chapter ||
-              `${f.subject}段考精選`;
-            const inferredDiff: QuestionDifficultyLevel =
-              (q.number ?? 1) <= 8 ? 'basic' : (q.number ?? 1) <= 18 ? 'intermediate' : 'advanced';
-            merged.push({
-              id: `oleqs:${q.id}`,
-              source: 'oleqs',
-              sourceLabel: `段考題庫 ${f.school}`,
-              sectionId: `oleqs-${f.grade}`,
-              sectionLabel: `${f.yearRoc || ''} ${f.school}`.trim(),
-              difficulty: inferredDiff,
-              knowledgePoints: [kp],
-              questionTypeLabel: q.options?.length ? '歷屆單選' : '歷屆非選',
-              stemMarkdown: q.stem,
-              options: q.options?.map((o) => `(${o.label}) ${o.content}`),
-              answerLabel: q.answer?.join(', '),
-              exerciseNode: exNode,
-              exampleNode: {
-                type: 'example',
-                attrs: { id: `ex-${q.id}`, title: `${f.school} 精選例題` },
-                content: Array.isArray(exNode.content) ? exNode.content : [],
-              },
-            });
-          }
-        }
-      } catch {
-        // Offline or network restricted — modular 218 textbook pool works natively
-      } finally {
-        if (!cancelled) {
-          setExtraBankQuestions(merged);
-          setLoadingOleqs(false);
-        }
-      }
+      if (!cancelled) setExtraBankQuestions(merged);
     }
 
     loadSupplement();
@@ -352,9 +309,84 @@ export function ScopedQuestionPickerDrawer({
     };
   }, [project.subject, project.grade]);
 
+  // 4. 歷屆段考題庫章節清單（依專案年級與科目）
+  useEffect(() => {
+    let cancelled = false;
+    const grade = project.grade ?? (project.stage === 'senior_high' ? 10 : 8);
+    fetchOleqsBankIndex(grade)
+      .then((units) => {
+        if (!cancelled) setBankUnits(units.filter((u) => matchesProjectSubject(u.subj, project.subject)));
+      })
+      .catch(() => {
+        if (!cancelled) setBankUnits([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [project.grade, project.stage, project.subject]);
+
+  // 5. 載入勾選的段考題庫章節題目
+  useEffect(() => {
+    let cancelled = false;
+    setVisibleCount(40);
+    if (activeBankIds.length === 0) {
+      setBankQuestions([]);
+      return;
+    }
+    setLoadingOleqs(true);
+    Promise.all(activeBankIds.map((id) => fetchOleqsBankUnit(id)))
+      .then((units) => {
+        if (cancelled) return;
+        const out: ScopedPickerQuestion[] = [];
+        for (const unit of units) {
+          const mod = oleqsUnitToModule(unit);
+          const label = `${unit.pub ? `${unit.pub} ` : ''}${unit.code} ${unit.title}`;
+          const sourceById = new Map(mod.exercises.map((ex) => [`${mod.id}:${ex.exercise_id}`, ex.source_label ?? '']));
+          for (const q of extractScopedPickerQuestions([mod])) {
+            if (q.source !== 'module-exercise') continue;
+            out.push({
+              ...q,
+              source: 'oleqs',
+              sourceLabel: sourceById.get(q.id) || '歷屆段考',
+              sectionLabel: label,
+              knowledgePoints: [label],
+              questionTypeLabel: `段考${q.questionTypeLabel}`,
+            });
+          }
+        }
+        setBankQuestions(out);
+      })
+      .catch(() => {
+        if (!cancelled) setBankQuestions([]);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingOleqs(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeBankIds]);
+
+  /** 社會、自然等合科專案：依分科（歷史／地理／公民…）切換；預設取專案名稱提到的分科 */
+  const bankSubjects = useMemo(() => [...new Set(bankUnits.map((u) => u.subj))], [bankUnits]);
+  const effectiveBankSubj = bankSubjects.includes(bankSubj)
+    ? bankSubj
+    : (bankSubjects.find((k) => project.name.includes(BANK_SUBJECT_NAMES[k] ?? '\u0000')) ?? bankSubjects[0] ?? '');
+  const bankUnitsForSubj = useMemo(
+    () => bankUnits.filter((u) => u.subj === effectiveBankSubj),
+    [bankUnits, effectiveBankSubj],
+  );
+
+  const bankPubs = useMemo(() => {
+    const totals = new Map<string, number>();
+    for (const u of bankUnitsForSubj) totals.set(u.pub, (totals.get(u.pub) ?? 0) + u.total);
+    return [...totals.entries()].sort((x, y) => y[1] - x[1]).map(([p]) => p);
+  }, [bankUnitsForSubj]);
+  const effectiveBankPub = bankPubs.includes(bankPub) ? bankPub : (bankPubs[0] ?? '');
+
   const allQuestions = useMemo(
-    () => [...moduleQuestions, ...extraBankQuestions],
-    [moduleQuestions, extraBankQuestions],
+    () => [...moduleQuestions, ...bankQuestions, ...extraBankQuestions],
+    [moduleQuestions, bankQuestions, extraBankQuestions],
   );
 
   // Knowledge point stats across scoped questions
@@ -507,15 +539,69 @@ export function ScopedQuestionPickerDrawer({
             className="inline-flex items-center gap-1 border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-700 hover:border-slate-900 cursor-pointer"
           >
             <SlidersHorizontal className="h-3 w-3" />
-            章節範圍（{activeSectionIds.length} 節）
+            章節範圍（{activeSectionIds.length + activeBankIds.length} 節）
             {scopeEditorOpen ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
           </button>
         </div>
 
         {/* Collapsible Scope Adjuster */}
         {scopeEditorOpen && (
-          <div className="mt-2 max-h-36 overflow-y-auto border border-slate-300 bg-white p-2 space-y-1.5 text-xs">
-            <div className="font-bold text-slate-700">勾選要納入的章節範圍：</div>
+          <div className="mt-2 max-h-[45vh] overflow-y-auto border border-slate-300 bg-white p-2 space-y-1.5 text-xs">
+            {bankUnits.length > 0 && (
+              <div className="space-y-1 border-b border-slate-200 pb-2">
+                <div className="flex flex-wrap items-center gap-1">
+                  <span className="font-bold text-slate-700">歷屆段考題庫</span>
+                  {bankSubjects.length > 1 &&
+                    bankSubjects.map((k) => (
+                      <button
+                        key={k}
+                        type="button"
+                        onClick={() => setBankSubj(k)}
+                        className={`border px-1.5 py-0.5 text-[11px] font-bold cursor-pointer ${
+                          k === effectiveBankSubj ? 'border-[#12766e] bg-[#12766e] text-white' : 'border-slate-300 text-slate-600'
+                        }`}
+                      >
+                        {BANK_SUBJECT_NAMES[k] ?? k}
+                      </button>
+                    ))}
+                  {bankPubs.length > 1 &&
+                    bankPubs.map((p) => (
+                      <button
+                        key={p || 'std'}
+                        type="button"
+                        onClick={() => setBankPub(p)}
+                        className={`border px-1.5 py-0.5 text-[11px] font-bold cursor-pointer ${
+                          p === effectiveBankPub ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-300 text-slate-600'
+                        }`}
+                      >
+                        {p || '通用'}
+                      </button>
+                    ))}
+                </div>
+                <div className="grid grid-cols-1 gap-0.5 pl-1">
+                  {bankUnitsForSubj
+                    .filter((u) => u.pub === effectiveBankPub)
+                    .map((u) => (
+                      <label key={u.id} className="flex items-center gap-1.5 px-1 py-0.5 hover:bg-slate-100 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={activeBankIds.includes(u.id)}
+                          onChange={() =>
+                            setActiveBankIds((prev) =>
+                              prev.includes(u.id) ? prev.filter((x) => x !== u.id) : [...prev, u.id],
+                            )
+                          }
+                          data-drawer-bank-unit={u.code}
+                        />
+                        <span className="font-mono text-[11px] text-slate-500">{u.lv === 'J' ? (u.s === 2 ? '下' : '上') : ''}{u.code}</span>
+                        <span className="truncate text-slate-800">{u.title}</span>
+                        <span className="ml-auto shrink-0 text-[10px] text-slate-400">{u.total}</span>
+                      </label>
+                    ))}
+                </div>
+              </div>
+            )}
+            <div className="font-bold text-slate-700">課本模組章節：</div>
             {scopeSubjectsForGrade.map((sub) =>
               sub.units.map((u) => (
                 <div key={u.unit_code} className="space-y-0.5">
@@ -676,7 +762,7 @@ export function ScopedQuestionPickerDrawer({
             )}
           </div>
         ) : (
-          filteredQuestions.map((q) => {
+          filteredQuestions.slice(0, visibleCount).map((q) => {
             const isChecked = checkedIds.has(q.id);
             const nodeId = String((q.exerciseNode.attrs as { id?: string } | undefined)?.id ?? '');
             const alreadyInDoc =
@@ -779,6 +865,15 @@ export function ScopedQuestionPickerDrawer({
               </div>
             );
           })
+        )}
+        {filteredQuestions.length > visibleCount && (
+          <button
+            type="button"
+            onClick={() => setVisibleCount((n) => n + 40)}
+            className="w-full border border-slate-300 bg-white py-2 text-xs font-bold text-slate-700 hover:border-slate-900 cursor-pointer"
+          >
+            顯示更多（尚有 {filteredQuestions.length - visibleCount} 題）
+          </button>
         )}
       </div>
 
