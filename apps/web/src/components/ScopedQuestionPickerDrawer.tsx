@@ -5,6 +5,7 @@ import {
   extractScopedPickerQuestions,
   fetchOleqsBankIndex,
   fetchOleqsBankUnit,
+  inlineOleqsFigures,
   fetchTextbookIndex,
   fetchTextbookModule,
   oleqsUnitToModule,
@@ -458,7 +459,7 @@ export function ScopedQuestionPickerDrawer({
   const insertSingle = (q: ScopedPickerQuestion, asKind: 'exercise' | 'example') => {
     const rawNode = asKind === 'example' ? q.exampleNode : q.exerciseNode;
     const fresh = cloneNodeWithFreshId(rawNode, asKind === 'example' ? 'ex' : 'q');
-    onInsertNodes([fresh]);
+    void inlineOleqsFigures([fresh]).then(onInsertNodes);
     setRecentlyInsertedIds((prev) => new Set(prev).add(q.id));
   };
 
@@ -471,7 +472,7 @@ export function ScopedQuestionPickerDrawer({
         insertMode === 'example' ? 'ex' : 'q',
       ),
     );
-    onInsertNodes(nodes);
+    void inlineOleqsFigures(nodes).then(onInsertNodes);
     setRecentlyInsertedIds((prev) => {
       const next = new Set(prev);
       chosen.forEach((q) => next.add(q.id));
@@ -828,6 +829,13 @@ export function ScopedQuestionPickerDrawer({
                   className="text-xs leading-relaxed text-slate-900 [&_.katex]:text-[1em]"
                   dangerouslySetInnerHTML={{ __html: renderRichStemToHtml(q.stemMarkdown) }}
                 />
+                {q.figures && q.figures.length > 0 && (
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {q.figures.map((src) => (
+                      <img key={src} src={src} alt="附圖" loading="lazy" className="max-h-28 max-w-[60%] border border-slate-200 bg-white" />
+                    ))}
+                  </div>
+                )}
 
                 {Array.isArray(q.options) && q.options.length > 0 && (
                   <div className="mt-1.5 grid grid-cols-2 gap-1 border-t border-slate-100 pt-1 text-[11px] text-slate-600">

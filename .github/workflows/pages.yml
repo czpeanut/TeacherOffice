@@ -27,6 +27,19 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter "./packages/*" build
       - run: pnpm --filter @lectern/web build
+      # 段考題庫附圖不進 git，由 GitHub Release「oleqs-img」提供（scripts/oleqs/README.md）
+      - name: Add OLE-QS figure images
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view oleqs-img >/dev/null 2>&1; then
+            gh release download oleqs-img -p oleqs-img.tar -O "$RUNNER_TEMP/oleqs-img.tar"
+            mkdir -p apps/web/dist/oleqs-img
+            tar -xf "$RUNNER_TEMP/oleqs-img.tar" -C apps/web/dist/oleqs-img
+            ls apps/web/dist/oleqs-img | wc -l
+          else
+            echo "::warning::oleqs-img release not found; figure questions will show no image"
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/dist

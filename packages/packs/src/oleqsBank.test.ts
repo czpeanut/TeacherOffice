@@ -22,7 +22,7 @@ const unit: OleqsBankUnit = {
   questions: [
     { k: 's1_1', p: 0, t: 'single_choice', l: 'basic', q: '下列何者<u>錯誤</u>？', o: ['(A) $1$', '(B) $2$', '(C) $3$', '(D) $4$'], a: '(C)' },
     { k: 's1_2', p: 1, t: 'single_choice', l: 'intermediate', q: '比較如下：\n| 甲 | 乙 |\n| :--- | :--- |\n| $1$ | 2 |', o: ['(A) 甲', '(B) 乙'], a: '(B)', v: 1 },
-    { k: 's2_1', p: 1, t: 'fill_in', l: 'basic', q: '$204^2-196^2=$＿＿＿', a: '3200', v: 1 },
+    { k: 's2_1', p: 1, t: 'fill_in', l: 'basic', q: '$204^2-196^2=$＿＿＿', a: '3200', v: 1, im: [['abc123', 234, 210]] },
   ],
 };
 
@@ -38,6 +38,18 @@ function find(nodes: Node[], pred: (n: Node) => boolean): Node | undefined {
 }
 
 describe('OLE-QS 段考題庫', () => {
+  it('turns stem images into sized figure nodes', () => {
+    const mod = oleqsUnitToModule(unit, () => 0, 'https://x/img');
+    const ex = mod.exercises.find((e) => e.exercise_id.endsWith('s2_1'))!;
+    expect(ex.figures).toEqual([{ src: 'https://x/img/abc123.webp', width: 23 }]);
+    const content = buildAssistedExamContent([mod], '測驗', {
+      levels: ['basic'],
+      typeCounts: { fill_in: 1 },
+    }) as unknown as Node[];
+    const fig = find(content, (n) => n.type === 'figure');
+    expect(fig?.attrs).toMatchObject({ kind: 'image', imageDataUrl: 'https://x/img/abc123.webp', imageWidth: 23 });
+  });
+
   it('converts a unit into an exam-ready module with source tags', () => {
     const mod = oleqsUnitToModule(unit, () => 0);
     expect(mod.id).toBe('oleqs-J8-test');

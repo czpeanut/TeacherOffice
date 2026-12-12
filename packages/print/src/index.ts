@@ -508,10 +508,15 @@ export function renderNodeToHtml(
     case 'figure': {
       const svg = String(node.attrs?.svgMarkup ?? '');
       const imageUrl = String(node.attrs?.imageDataUrl ?? '');
+      const imageWidth = Number(node.attrs?.imageWidth ?? 0);
+      const imageStyle =
+        imageWidth > 0
+          ? `width:${Math.min(100, imageWidth)}%;height:auto;margin:0 auto;display:block;`
+          : 'max-width:100%;max-height:240px;margin:0 auto;display:block;';
       const media = svg
         ? svg
         : imageUrl
-          ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(String(node.attrs?.caption ?? 'figure'))}" style="max-width:100%;max-height:240px;margin:0 auto;display:block;" />`
+          ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(String(node.attrs?.caption ?? 'figure'))}" style="${imageStyle}" />`
           : '';
       const caption = node.attrs?.caption ? `<figcaption style="font-size:9pt;color:#475569;margin-top:4px;">${renderInlineMathInPrint(String(node.attrs.caption))}</figcaption>` : '';
       return `<figure style="text-align:center;margin:8px 0;break-inside:avoid;">${media}${caption}</figure>`;

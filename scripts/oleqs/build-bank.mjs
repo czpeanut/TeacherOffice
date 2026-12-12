@@ -2,6 +2,8 @@
 // 將 OLE-QS 匯出快照（data/export、data/export_senior）轉成課頁「依章節切分」的段考題庫。
 // 用法：node scripts/oleqs/build-bank.mjs <OLE-QS repo 路徑>
 // 輸出：apps/web/public/oleqs/{manifest.json, index/<J7|S10…>.json, units/<id>.json}
+// 附圖題：先跑本腳本產生 apps/web/public/oleqs-img/needed.json，再跑 fetch-images.py 下載，最後重跑本腳本。
+//        附圖不進 git（見 .gitignore），部署時由 GitHub Release「oleqs-img」下載；流程見 scripts/oleqs/README.md。
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -12,6 +14,12 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '../..');
 const src = resolve(process.argv[2] ?? join(repoRoot, '../czpeanut/ole-qs'));
 const outDir = join(repoRoot, 'apps/web/public/oleqs');
+const imgDir = join(repoRoot, 'apps/web/public/oleqs-img');
+const imgSizes = existsSync(join(imgDir, 'sizes.json')) ? JSON.parse(readFileSync(join(imgDir, 'sizes.json'), 'utf8')) : {};
+const imagesNeeded = new Set();
+function imageKey(file) {
+  return createHash('sha1').update(file.replace(/\\/g, '/').replace(/^\/+/, '')).digest('hex').slice(0, 16);
+}
 
 const SUBJECT_KEY = {
   數學: 'math',
@@ -53,14 +61,6 @@ function subjectKeyOf(q, level) {
   return SUBJECT_KEY[q.sub_subject ?? ''] ?? SUBJECT_KEY[q.subject] ?? null;
 }
 
-function hasImage(q) {
-  return (
-    (q.images?.length ?? 0) > 0 ||
-    (q.shared_images?.length ?? 0) > 0 ||
-    (q.options ?? []).some((o) => o.image)
-  );
-}
-
 /** 題幹清理：去掉原卷殘留的「(　) 10.」題號與作答括號 */
 function cleanStem(stem) {
   return stem
@@ -97,7 +97,7 @@ if (!existsSync(join(src, 'data/export/questions.jsonl.gz'))) {
 }
 
 const units = new Map();
-const stats = { read: 0, kept: 0, image: 0, group: 0, untrusted: 0, figureText: 0, noUnit: 0, type: 0, dup: 0, rejected: 0 };
+const stats = { read: 0, kept: 0, withImage: 0, imageMissing: 0, image: 0, group: 0, untrusted: 0, figureText: 0, noUnit: 0, type: 0, dup: 0, rejected: 0 };
 const manifestSrc = {};
 
 for (const [level, dir] of [
@@ -123,8 +123,10 @@ for (const [level, dir] of [
   for (const q of qs) {
     stats.read++;
     if (q.status === 'rejected' || q.status === 'held') { stats.rejected++; continue; }
-    if (hasImage(q)) { stats.image++; continue; }
     if (q.group_id) { stats.group++; continue; }
+    // 選項是圖的題目暫不收；題幹／共用附圖轉成 figure
+    if ((q.options ?? []).some((o) => o.image)) { stats.image++; continue; }
+    const stemImages = [...(q.shared_images ?? []), ...(q.images ?? [])].map((i) => i.file);
     if (!q.unit?.code || !q.unit?.title) { stats.noUnit++; continue; }
     const type = TYPE_KEY[q.type];
     if (!type) { stats.type++; continue; }
@@ -133,11 +135,21 @@ for (const [level, dir] of [
       continue;
     }
     // 題幹提到附圖但沒有圖（擷取時漏圖），不收
-    if (/如圖|附圖|下圖|右圖|左圖|上圖|圖中|圖\s*\(?[一二三四1-9]/.test(q.stem)) { stats.figureText++; continue; }
+    if (!stemImages.length && /如圖|附圖|下圖|右圖|左圖|上圖|圖中|圖\s*\(?[一二三四1-9]/.test(q.stem)) { stats.figureText++; continue; }
     const options = (q.options ?? []).map((o) => `(${o.label}) ${String(o.text ?? '').trim()}`);
     if ((type === 'single_choice' || type === 'multi_choice') && options.length < 2) { stats.type++; continue; }
     const subj = subjectKeyOf(q, level);
     if (!subj) { stats.type++; continue; }
+    let im;
+    if (stemImages.length) {
+      stemImages.forEach((f) => imagesNeeded.add(f));
+      im = stemImages.map((f) => {
+        const key = imageKey(f);
+        const size = imgSizes[key];
+        return size ? [key, size[0], size[1]] : null;
+      });
+      if (im.some((x) => !x)) { stats.imageMissing++; continue; }
+    }
 
     const u = q.unit;
     const key = [level, q.grade, level === 'J' ? q.semester : 0, subj, u.publisher ?? '', u.book ?? '', u.code, u.title].join('|');
@@ -188,6 +200,7 @@ for (const [level, dir] of [
     if (options.length) item.o = options;
     if (q.explanation) item.e = q.explanation;
     if (verified) item.v = 1;
+    if (im) { item.im = im; stats.withImage++; }
     unit.questions.push(item);
     stats.kept++;
   }
@@ -234,7 +247,8 @@ writeFileSync(
       questions: stats.kept,
       units: units.size,
       index: indexFiles,
-      filters: '排除附圖題、題組、品管剔除、爭議答案與非「答案卷／雙模型一致」答案',
+      images: stats.withImage,
+      filters: '排除選項附圖題、缺圖題、題組、品管剔除、爭議答案與非「答案卷／雙模型一致」答案',
     },
     null,
     1,
@@ -242,4 +256,6 @@ writeFileSync(
 );
 rmSync(outDir, { recursive: true, force: true });
 renameSync(tmp, outDir);
+mkdirSync(imgDir, { recursive: true });
+writeFileSync(join(imgDir, 'needed.json'), JSON.stringify([...imagesNeeded].sort()));
 console.log(JSON.stringify({ ...stats, units: units.size, indexFiles }, null, 1));

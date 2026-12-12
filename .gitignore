@@ -13,3 +13,6 @@ fonts/*.ttc
 fonts/*.woff
 fonts/*.woff2
 *.tsbuildinfo
+
+# OLE-QS 附圖（由 scripts/oleqs/fetch-images.py 下載，部署時取自 GitHub Release）
+apps/web/public/oleqs-img/
