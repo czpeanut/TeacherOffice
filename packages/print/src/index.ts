@@ -303,15 +303,22 @@ function escapeHtml(raw: string): string {
     .replace(/"/g, '&quot;');
 }
 
+/** 題庫文字常見的 <u>畫線</u>、<i>、<b>、<br> 保留為 HTML，其餘仍跳脫 */
+function allowInlineTags(html: string): string {
+  return html
+    .replace(/&lt;(\/?)(u|ins|b|strong|i|em)&gt;/g, '<$1$2>')
+    .replace(/&lt;br\s*\/?&gt;/g, '<br>');
+}
+
 function renderInlineMathInPrint(raw: string): string {
-  if (!raw.includes('$')) return escapeHtml(raw);
+  if (!raw.includes('$')) return allowInlineTags(escapeHtml(raw));
   const regex = /(\$\$[^$\n]+\$\$|\$[^$\n]+\$)/g;
   const tokens: string[] = [];
   let lastIdx = 0;
   let match: RegExpExecArray | null;
   while ((match = regex.exec(raw)) !== null) {
     if (match.index > lastIdx) {
-      tokens.push(escapeHtml(raw.slice(lastIdx, match.index)));
+      tokens.push(allowInlineTags(escapeHtml(raw.slice(lastIdx, match.index))));
     }
     const token = match[0];
     const latex = token.startsWith('$$') ? token.slice(2, -2).trim() : token.slice(1, -1).trim();
@@ -319,7 +326,7 @@ function renderInlineMathInPrint(raw: string): string {
     lastIdx = regex.lastIndex;
   }
   if (lastIdx < raw.length) {
-    tokens.push(escapeHtml(raw.slice(lastIdx)));
+    tokens.push(allowInlineTags(escapeHtml(raw.slice(lastIdx))));
   }
   return tokens.join('');
 }
@@ -334,6 +341,7 @@ export function renderNodeToHtml(
     for (const m of node.marks ?? []) {
       if (m.type === 'bold') text = `<strong>${text}</strong>`;
       else if (m.type === 'italic') text = `<em>${text}</em>`;
+      else if (m.type === 'underline') text = `<u>${text}</u>`;
       else if (m.type === 'code') text = `<code>${text}</code>`;
     }
     return text;

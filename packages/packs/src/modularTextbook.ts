@@ -92,6 +92,10 @@ export interface TextbookExercise {
   options?: string[];
   answer: string;
   explanation_md: string;
+  /** 歷屆段考題出處（例：111 台中五權 八上第1次段考） */
+  source_label?: string;
+  /** 段考題答案是否來自原卷答案卷（否則為 AI 判讀） */
+  answer_verified?: boolean;
 }
 
 export interface TextbookModule {
@@ -140,32 +144,49 @@ export async function fetchTextbookModule(
   return (await res.json()) as TextbookModule;
 }
 
-function parseRichInline(text: string): Array<Record<string, unknown>> {
-  const tokens = text.split(/(\*\*[^*]+\*\*)/g);
-  const nodes: Array<Record<string, unknown>> = [];
+const INLINE_TAG = /(\*\*|<\/?(?:u|ins|b|strong|i|em)>|<br\s*\/?>|<\/?[a-zA-Z][a-zA-Z0-9]*(?:\s[^<>]*)?>)/;
 
-  for (const token of tokens) {
-    if (!token) continue;
-    if (token.startsWith('**') && token.endsWith('**') && token.length > 4) {
-      const inner = token.slice(2, -2);
-      const parsed = parseStemWithInlineMath(inner);
-      for (const n of parsed) {
-        if (n.type === 'text') {
-          const existingMarks = Array.isArray(n.marks) ? (n.marks as Array<Record<string, unknown>>) : [];
-          nodes.push({
-            ...n,
-            marks: [...existingMarks, { type: 'bold' }],
-          });
-        } else {
-          nodes.push(n);
-        }
+/** 行內 Markdown／HTML：**粗體**、<u>畫線</u>、<i>斜體</i>、<br>；數學式以 $…$ 包住，其餘標籤去除 */
+function parseRichInline(text: string): Array<Record<string, unknown>> {
+  const nodes: Array<Record<string, unknown>> = [];
+  const active = { bold: false, italic: false, underline: false };
+  const boldPairs = (text.replace(/\$\$[^$\n]+\$\$|\$[^$\n]+\$/g, '').match(/\*\*/g) ?? []).length % 2 === 0;
+  const markList = () =>
+    (Object.keys(active) as Array<keyof typeof active>).filter((k) => active[k]).map((type) => ({ type }));
+  for (const part of text.split(/(\$\$[^$\n]+\$\$|\$[^$\n]+\$)/g)) {
+    if (!part) continue;
+    if (/^\$[\s\S]*\$$/.test(part) && part.length > 2) {
+      nodes.push(...parseStemWithInlineMath(part));
+      continue;
+    }
+    for (const tok of part.split(INLINE_TAG)) {
+      if (!tok) continue;
+      if (tok === '**' && boldPairs) {
+        active.bold = !active.bold;
+        continue;
       }
-    } else {
-      nodes.push(...parseStemWithInlineMath(token));
+      const tag = tok.match(/^<(\/?)([a-zA-Z][a-zA-Z0-9]*)/);
+      if (tag && tok.endsWith('>')) {
+        const name = tag[2].toLowerCase();
+        const on = tag[1] !== '/';
+        if (name === 'u' || name === 'ins') active.underline = on;
+        else if (name === 'b' || name === 'strong') active.bold = on;
+        else if (name === 'i' || name === 'em') active.italic = on;
+        else if (name === 'br') nodes.push({ type: 'hardBreak' });
+        continue;
+      }
+      const marks = markList();
+      nodes.push(marks.length ? { type: 'text', text: tok, marks } : { type: 'text', text: tok });
     }
   }
-
   return nodes.length > 0 ? nodes : [{ type: 'text', text: '' }];
+}
+
+const TABLE_SEPARATOR = /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$/;
+
+function splitTableRow(line: string): string[] {
+  const cells = line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|');
+  return cells.map((c) => c.trim());
 }
 
 function markdownToParagraphNodes(md: string): Array<Record<string, unknown>> {
@@ -175,8 +196,24 @@ function markdownToParagraphNodes(md: string): Array<Record<string, unknown>> {
     .filter((l) => l.trim().length > 0);
 
   const nodes: Array<Record<string, unknown>> = [];
-  for (const line of lines) {
-    const trimmed = line.trim();
+  for (let i = 0; i < lines.length; i++) {
+    const trimmed = lines[i].trim();
+    // Markdown 表格：連續以 | 開頭的列
+    if (trimmed.startsWith('|') && trimmed.indexOf('|', 1) > 0) {
+      const rows: string[][] = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) {
+        const row = lines[i].trim();
+        if (!TABLE_SEPARATOR.test(row)) rows.push(splitTableRow(row));
+        i++;
+      }
+      i--;
+      if (rows.length > 0) {
+        const width = Math.max(...rows.map((r) => r.length));
+        const pad = (r: string[]) => [...r, ...Array(width - r.length).fill('')];
+        nodes.push(makeTable(pad(rows[0]), rows.slice(1).map(pad)));
+        continue;
+      }
+    }
     if (trimmed.startsWith('$$') && trimmed.endsWith('$$') && trimmed.length > 4) {
       nodes.push({
         type: 'mathBlock',
@@ -410,7 +447,10 @@ function textbookExerciseToTipTapExercise(
       id: `${modId}-${ex.exercise_id}`,
       points: opts.points ?? 5,
       difficulty: ex.level === 'basic' ? 'easy' : ex.level === 'advanced' ? 'hard' : 'medium',
-      tags: extraTags ?? [],
+      tags: [
+        ...(extraTags ?? []),
+        ...(ex.source_label ? ['歷屆段考', ex.source_label, ex.answer_verified ? '原卷答案' : 'AI 判讀答案'] : []),
+      ],
     },
     content: exContent,
   };

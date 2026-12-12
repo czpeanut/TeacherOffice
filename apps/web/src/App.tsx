@@ -11,6 +11,8 @@ import {
 import { DOCUMENT_STYLE_THEMES, EXAM_STYLE_THEMES } from '@lectern/editor';
 import {
   buildAssistedExamContent,
+  fetchOleqsBankUnit,
+  oleqsUnitToModule,
   buildAssistedHandoutContent,
   fetchTextbookModule,
   describeWordImportReport,
@@ -113,14 +115,16 @@ export function App() {
   const handleCreateProject = async (payload: CreateHandoutSubmitPayload) => {
     setErrorMsg(null);
     setCreateMode(null);
-    setLayoutLoading(payload.manual ? `正在建立空白${payload.docMode === 'exam' ? '考卷' : '講義'}…` : '正在依所選範圍與樣式鋪排觀念與例題…');
+    setLayoutLoading(payload.manual ? `正在建立空白${payload.docMode === 'exam' ? '考卷' : '講義'}…` : payload.docMode === 'exam' ? '正在依所選範圍抽題組卷…' : '正在依所選範圍與樣式鋪排觀念與例題…');
     try {
-      const [modules] = await Promise.all([
+      const [textbookModules, bankModules] = await Promise.all([
         payload.selectedModulePaths.length > 0
           ? Promise.all(payload.selectedModulePaths.map((p) => fetchTextbookModule(p)))
           : Promise.resolve([]),
+        Promise.all((payload.bankUnitIds ?? []).map((id) => fetchOleqsBankUnit(id).then((u) => oleqsUnitToModule(u)))),
         new Promise<void>((resolve) => setTimeout(resolve, payload.manual ? 200 : 550)),
       ]);
+      const modules = [...textbookModules, ...bankModules];
 
       const created = await idbStorage.createProject({
         name: payload.name,

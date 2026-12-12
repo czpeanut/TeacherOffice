@@ -40,6 +40,13 @@ function escapeHtml(text: string): string {
     .replaceAll("'", '&#39;');
 }
 
+/** 題庫文字常見的 <u>畫線</u>、<i>、<b>、<br> 保留為 HTML，其餘仍跳脫 */
+function allowInlineTags(html: string): string {
+  return html
+    .replace(/&lt;(\/?)(u|ins|b|strong|i|em)&gt;/g, '<$1$2>')
+    .replace(/&lt;br\s*\/?&gt;/g, '<br>');
+}
+
 function renderInlineMathText(raw: string): string {
   const tokens: string[] = [];
   const regex = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
@@ -47,14 +54,14 @@ function renderInlineMathText(raw: string): string {
   let match: RegExpExecArray | null;
   while ((match = regex.exec(raw)) !== null) {
     if (match.index > lastIdx) {
-      tokens.push(escapeHtml(raw.slice(lastIdx, match.index)));
+      tokens.push(allowInlineTags(escapeHtml(raw.slice(lastIdx, match.index))));
     }
     const latex = (match[1] ?? match[2] ?? '').trim();
     tokens.push(renderMathToHtml(latex, { displayMode: false }));
     lastIdx = regex.lastIndex;
   }
   if (lastIdx < raw.length) {
-    tokens.push(escapeHtml(raw.slice(lastIdx)));
+    tokens.push(allowInlineTags(escapeHtml(raw.slice(lastIdx))));
   }
   return tokens.join('');
 }
