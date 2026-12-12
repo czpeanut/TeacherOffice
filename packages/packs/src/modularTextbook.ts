@@ -392,6 +392,11 @@ export interface ExerciseNodeOptions {
   points?: number;
 }
 
+/** 題目來源參照：段考題庫為 oleqs:<題號>，課本模組為 tb:<模組>:<題號> */
+export function exerciseSourceRef(modId: string, exerciseId: string): string {
+  return modId.startsWith('oleqs-') ? `oleqs:${exerciseId}` : `tb:${modId}:${exerciseId}`;
+}
+
 function textbookExerciseToTipTapExercise(
   modId: string,
   ex: TextbookExercise,
@@ -446,6 +451,8 @@ function textbookExerciseToTipTapExercise(
     type: 'exercise',
     attrs: {
       id: `${modId}-${ex.exercise_id}`,
+      sourceRef: exerciseSourceRef(modId, ex.exercise_id),
+      qtype: ex.type,
       points: opts.points ?? 5,
       difficulty: ex.level === 'basic' ? 'easy' : ex.level === 'advanced' ? 'hard' : 'medium',
       tags: [
@@ -516,6 +523,8 @@ function textbookExerciseToTipTapExample(
     attrs: {
       id: `${modId}-ex-${ex.exercise_id}`,
       title,
+      sourceRef: exerciseSourceRef(modId, ex.exercise_id),
+      qtype: ex.type,
     },
     content,
   };
@@ -763,6 +772,8 @@ export interface ScopedPickerQuestion {
   figures?: string[];
   options?: string[];
   answerLabel?: string;
+  /** 題目來源參照（班級練習紀錄比對用） */
+  sourceRef?: string;
   exerciseNode: Record<string, unknown>;
   exampleNode: Record<string, unknown>;
 }
@@ -871,6 +882,7 @@ export function extractScopedPickerQuestions(
         ...(ex.figures?.length ? { figures: ex.figures.map((f) => f.src) } : {}),
         options: ex.options,
         answerLabel: ex.answer,
+        sourceRef: exerciseSourceRef(mod.id, ex.exercise_id),
         exerciseNode: textbookExerciseToTipTapExercise(mod.id, ex, kps),
         exampleNode: textbookExerciseToTipTapExample(mod.id, ex, `${sectionLabel}｜經典演練`),
       });
@@ -907,10 +919,13 @@ export function extractScopedPickerQuestions(
           questionTypeLabel: '講解例題',
           stemMarkdown: wex.problem_md,
           answerLabel: wex.hint_md ? `提示：${wex.hint_md}` : undefined,
+          sourceRef: `tb:${mod.id}:wex:${wex.example_id}`,
           exerciseNode: {
             type: 'exercise',
             attrs: {
               id: `${mod.id}-wex-${wex.example_id}`,
+              sourceRef: `tb:${mod.id}:wex:${wex.example_id}`,
+              qtype: 'worked_example',
               points: 5,
               tags: kps,
             },
@@ -936,6 +951,8 @@ export function extractScopedPickerQuestions(
             attrs: {
               id: `${mod.id}-example-${wex.example_id}`,
               title: wex.title,
+              sourceRef: `tb:${mod.id}:wex:${wex.example_id}`,
+              qtype: 'worked_example',
             },
             content: exampleContent,
           },

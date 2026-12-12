@@ -167,6 +167,8 @@ export function App() {
         grade: payload.grade,
         stage: payload.stage,
         authorCredit: payload.authorCredit,
+        audience: payload.audience,
+        bankUnitIds: payload.bankUnitIds,
       });
 
       const content =
@@ -557,6 +559,7 @@ export function App() {
         onClose={() => setCreateMode(null)}
         onCreate={handleCreateProject}
         bank={bankAccess}
+        storage={idbStorage}
       />
 
       {cloudOpen && (

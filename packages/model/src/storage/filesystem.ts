@@ -91,6 +91,8 @@ export class FileSystemStorageAdapter implements StorageAdapter {
       grade: input.grade,
       stage: input.stage,
       authorCredit: input.authorCredit ?? '',
+      ...(input.audience?.trim() ? { audience: input.audience.trim() } : {}),
+      ...(input.bankUnitIds?.length ? { bankUnitIds: input.bankUnitIds } : {}),
       chapters: [{ id: 'ch-1', title: '第 1 章' }],
       boards: [{ id: 'board-1', title: '教學白板 1' }],
       createdAt: now,

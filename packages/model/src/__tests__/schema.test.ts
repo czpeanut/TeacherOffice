@@ -233,7 +233,7 @@ describe('zod schemas and migrations', () => {
   it('migrates v4 projects to v5 and keeps figure imageWidth', () => {
     const base = { id: 'p', name: '段考', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
     const v4 = migrateProjectMeta({ ...base, schemaVersion: 4, layout: 'exam-single', recordings: [] });
-    expect(v4.schemaVersion).toBe(5);
+    expect(v4.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
     expect(v4.layout).toBe('exam-single');
     const doc = ChapterDocSchema.parse({
       schemaVersion: 1,
@@ -243,6 +243,28 @@ describe('zod schemas and migrations', () => {
       content: [{ type: 'figure', attrs: { kind: 'image', imageDataUrl: 'data:image/webp;base64,AA', imageWidth: 23 } }],
     });
     expect(JSON.stringify(doc)).toContain('"imageWidth":23');
+  });
+
+  it('migrates v5 projects to v6 with audience and exercise sourceRef', () => {
+    const base = { id: 'p', name: '段考', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+    const v5 = migrateProjectMeta({ ...base, schemaVersion: 5, layout: 'exam-single', recordings: [] });
+    expect(v5.schemaVersion).toBe(6);
+    expect(v5.audience).toBeUndefined();
+    const v6 = migrateProjectMeta({ ...base, schemaVersion: 6, audience: ' 801 ', bankUnitIds: ['J8-a'] });
+    expect(v6.audience).toBe('801');
+    expect(v6.bankUnitIds).toEqual(['J8-a']);
+    const doc = ChapterDocSchema.parse({
+      schemaVersion: 1,
+      id: 'c',
+      title: 't',
+      type: 'doc',
+      content: [
+        { type: 'exercise', attrs: { id: 'q1', sourceRef: 'oleqs:abc', qtype: 'single_choice' }, content: [] },
+        { type: 'example', attrs: { id: 'e1', sourceRef: 'tb:m:1', qtype: 'fill_in' }, content: [] },
+      ],
+    });
+    expect(JSON.stringify(doc)).toContain('"sourceRef":"oleqs:abc"');
+    expect(JSON.stringify(doc)).toContain('"qtype":"fill_in"');
   });
 
   it('keeps solution showDetail and figure mermaidCode attributes', () => {

@@ -281,6 +281,10 @@ export const ExampleNodeSchema = z.object({
   attrs: z.object({
     id: z.string().min(1),
     title: z.string().optional(),
+    /** 題目來源（oleqs:<題號>／tb:<模組>:<題號>），供班級練習紀錄比對（v6 起） */
+    sourceRef: z.string().optional(),
+    /** 題型（single_choice、fill_in…）（v6 起） */
+    qtype: z.string().optional(),
   }),
   content: z.array(QuestionInnerBlockSchema).default([]),
 });
@@ -292,6 +296,8 @@ export const ExerciseNodeSchema = z.object({
     points: z.number().nonnegative().optional(),
     difficulty: z.enum(['easy', 'medium', 'hard']).optional(),
     tags: z.array(z.string()).optional(),
+    sourceRef: z.string().optional(),
+    qtype: z.string().optional(),
   }),
   content: z.array(QuestionInnerBlockSchema).default([]),
 });

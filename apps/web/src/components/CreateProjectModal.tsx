@@ -19,7 +19,9 @@ import {
   type TextbookIndex,
   type TextbookModule,
 } from '@lectern/packs';
-import type { BankAccess } from '../cloud/bankSource.js';
+import { readBankPub, rememberBankPub, type BankAccess } from '../cloud/bankSource.js';
+import type { StorageAdapter } from '@lectern/model';
+import { PRACTICE_TYPE_LABELS, usePracticeHistory } from '../practice/usePracticeHistory.js';
 import { Button, RollingTriangleLoader } from '@lectern/ui';
 import {
   ArrowLeft,
@@ -63,6 +65,8 @@ export interface CreateHandoutSubmitPayload {
   excludedTypesByModule?: Record<string, ExerciseType[]>;
   /** 考卷：勾選的歷屆段考題庫章節 id */
   bankUnitIds?: string[];
+  /** 施測對象（班級名稱） */
+  audience?: string;
   grade?: number;
   stage?: 'junior_high' | 'senior_high';
 }
@@ -74,6 +78,8 @@ interface CreateProjectModalProps {
   onCreate: (input: CreateHandoutSubmitPayload) => Promise<void>;
   /** 歷屆段考題庫（雲端，需登入） */
   bank?: BankAccess;
+  /** 本機儲存（讀取班級練習紀錄） */
+  storage?: StorageAdapter;
 }
 
 const GRADE_SHORT_LABELS: Record<number, string> = {
@@ -153,7 +159,13 @@ function stripConceptPrefix(title: string): string {
 
 type Step = 'mode' | 'scope' | 'style';
 
-export function CreateProjectModal({ mode, onClose, onCreate, bank }: CreateProjectModalProps) {
+/** 未提供儲存時的空實作（只供練習紀錄 hook 使用） */
+const NO_STORAGE = {
+  listProjects: async () => [],
+  loadChapter: async () => null,
+} as unknown as StorageAdapter;
+
+export function CreateProjectModal({ mode, onClose, onCreate, bank, storage }: CreateProjectModalProps) {
   const bankReady = bank?.state === 'ready';
   const docMode: DocMode = mode ?? 'handout';
   const isExam = docMode === 'exam';
@@ -192,6 +204,13 @@ export function CreateProjectModal({ mode, onClose, onCreate, bank }: CreateProj
   const [name, setName] = useState('');
   const [nameEdited, setNameEdited] = useState(false);
   const [authorCredit, setAuthorCredit] = useState('');
+  const [audience, setAudience] = useState('');
+  const [debouncedAudience, setDebouncedAudience] = useState('');
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedAudience(audience.trim()), 300);
+    return () => clearTimeout(t);
+  }, [audience]);
+  const practice = usePracticeHistory(storage ?? NO_STORAGE, storage && mode ? debouncedAudience : undefined);
   const [submitting, setSubmitting] = useState(false);
 
   // 每次開啟重設步驟
@@ -277,7 +296,12 @@ export function CreateProjectModal({ mode, onClose, onCreate, bank }: CreateProj
     for (const u of bankUnits) totals.set(u.pub, (totals.get(u.pub) ?? 0) + u.total);
     return [...totals.entries()].sort((a, b) => b[1] - a[1]).map(([p]) => p);
   }, [bankUnits]);
-  const effectivePub = bankPubs.includes(selectedPub) ? selectedPub : (bankPubs[0] ?? '');
+  const rememberedPub = readBankPub(subjectKey);
+  const effectivePub = bankPubs.includes(selectedPub)
+    ? selectedPub
+    : rememberedPub !== null && bankPubs.includes(rememberedPub)
+      ? rememberedPub
+      : (bankPubs[0] ?? '');
   const bankGroups = useMemo(() => {
     const q = sectionSearch.trim().toLowerCase();
     const groups: Array<{ label: string; units: OleqsBankUnitMeta[] }> = [];
@@ -481,6 +505,7 @@ export function CreateProjectModal({ mode, onClose, onCreate, bank }: CreateProj
           ]),
         ),
         bankUnitIds: isExam ? checkedBank.map((u) => u.id) : [],
+        audience: audience.trim() || undefined,
         grade: currentGrade,
         stage: gradeObj?.stage ?? (selectedGrade >= 10 ? 'senior_high' : 'junior_high'),
       });
@@ -666,7 +691,10 @@ export function CreateProjectModal({ mode, onClose, onCreate, bank }: CreateProj
                           <button
                             key={p || 'std'}
                             type="button"
-                            onClick={() => setSelectedPub(p)}
+                            onClick={() => {
+                              setSelectedPub(p);
+                              rememberBankPub(subjectKey, p);
+                            }}
                             data-bank-pub={p}
                             className={`border px-2 py-0.5 text-[11px] font-bold cursor-pointer ${
                               p === effectivePub
@@ -1139,6 +1167,37 @@ export function CreateProjectModal({ mode, onClose, onCreate, bank }: CreateProj
                     className="h-9 w-full border border-slate-300 px-3 text-sm focus:border-slate-900 focus:outline-none"
                   />
                 </div>
+              </div>
+
+              <div className="border border-slate-300 bg-slate-50 p-3" data-create-audience-block="">
+                <label className="mb-1 block text-xs font-bold text-slate-700">施測對象（選填）</label>
+                <input
+                  type="text"
+                  list="pageout-create-audience"
+                  value={audience}
+                  maxLength={40}
+                  onChange={(e) => setAudience(e.target.value)}
+                  placeholder="班級名稱，例如：801、九年三班"
+                  className="h-9 w-full border border-slate-300 bg-white px-3 text-sm focus:border-slate-900 focus:outline-none"
+                  data-create-audience=""
+                />
+                <datalist id="pageout-create-audience">
+                  {practice.audiences.map((a) => (
+                    <option key={a} value={a} />
+                  ))}
+                </datalist>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600" data-create-practice="">
+                  {practice.summary && practice.summary.documentCount > 0
+                    ? `${practice.summary.audience} 已寫過 ${practice.summary.documentCount} 份、${practice.summary.questionCount} 題（${Object.entries(
+                        practice.summary.typeCounts,
+                      )
+                        .sort((a, b) => b[1] - a[1])
+                        .map(([t, n]) => `${PRACTICE_TYPE_LABELS[t] ?? t} ${n}`)
+                        .join('、')}）；最近一次：${practice.summary.documents[0]?.projectName ?? ''}。建立後，右側題庫會標示此班寫過的題目，可篩選「未練習過」或「重複練習」。`
+                    : audience.trim()
+                      ? `${audience.trim()} 目前沒有練習紀錄，這份${label}會成為第一筆。`
+                      : '記錄班級寫過的題型與題目，下次出題時提示重複練習。只記班級，不記學生個資。'}
+                </p>
               </div>
             </div>
           )}

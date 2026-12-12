@@ -170,6 +170,43 @@ export function countOleqsUnitByType(unit: OleqsBankUnitMeta, levels: LevelName[
 }
 
 /** 依出版社分組顯示用的章節標籤，例如「翰林 1-1 乘法公式」 */
+function titleBigrams(raw: string): Set<string> {
+  const han = Array.from(raw).filter((c) => /[\u4e00-\u9fff]/.test(c));
+  const out = new Set<string>();
+  for (let i = 0; i < han.length - 1; i++) out.add(han[i] + han[i + 1]);
+  return out;
+}
+
+/**
+ * 依課本模組章節（標題、學期）推薦對應的段考題庫章節。
+ * 各版本章節編號與課綱模組不一致，改以標題雙字重疊度比對；國中限同學期。
+ */
+export function suggestOleqsUnitsForSections(
+  sections: Array<{ title: string; semester?: string }>,
+  units: OleqsBankUnitMeta[],
+): string[] {
+  const picked = new Set<string>();
+  for (const sec of sections) {
+    const a = titleBigrams(sec.title);
+    if (a.size === 0) continue;
+    const sem = sec.semester === '上' ? 1 : sec.semester === '下' ? 2 : 0;
+    const scored = units
+      .filter((u) => u.lv !== 'J' || sem === 0 || u.s === sem)
+      .map((u) => {
+        const b = titleBigrams(u.title);
+        let inter = 0;
+        for (const x of a) if (b.has(x)) inter++;
+        return { id: u.id, score: inter / Math.max(1, a.size + b.size - inter) };
+      })
+      .filter((x) => x.score > 0)
+      .sort((x, y) => y.score - x.score);
+    const best = scored[0]?.score ?? 0;
+    if (best < 0.1) continue;
+    for (const x of scored.slice(0, 3)) if (x.score >= best * 0.6) picked.add(x.id);
+  }
+  return [...picked];
+}
+
 export function oleqsUnitLabel(unit: Pick<OleqsBankUnitMeta, 'pub' | 'code' | 'title'>): string {
   return `${unit.code} ${unit.title}`.trim();
 }

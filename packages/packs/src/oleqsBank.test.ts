@@ -5,6 +5,7 @@ import {
   inlineOleqsFigures,
   oleqsResultToModules,
   oleqsUnitToModule,
+  suggestOleqsUnitsForSections,
   type OleqsBankQuestion,
   type OleqsBankUnitMeta,
 } from './oleqsBank.js';
@@ -122,5 +123,24 @@ describe('OLE-QS 段考題庫', () => {
     const meta: OleqsBankUnitMeta = { ...unit, n: { single_choice: [3, 2, 1], fill_in: [0, 4, 0] }, total: 10 };
     expect(countOleqsUnitByType(meta, ['basic'])).toMatchObject({ single_choice: 3, fill_in: 0 });
     expect(countOleqsUnitByType(meta, ['basic', 'intermediate', 'advanced'])).toMatchObject({ single_choice: 6, fill_in: 4 });
+  });
+
+  it('suggests bank units for textbook sections by title within the same semester', () => {
+    const units: OleqsBankUnitMeta[] = [
+      { ...unit, id: 'a', s: 1, code: '3-2', title: '利用十字交乘法因式分解' },
+      { ...unit, id: 'b', s: 2, code: '3-4', title: '中垂線與角平分線性質' },
+      { ...unit, id: 'c', s: 1, code: '3-4', title: '角平分線的作圖' },
+      { ...unit, id: 'd', s: 2, code: '2-1', title: '線型函數與其圖形' },
+    ];
+    expect(
+      suggestOleqsUnitsForSections(
+        [
+          { title: '十字交乘法因式分解', semester: '上' },
+          { title: '角平分線與中垂線性質', semester: '下' },
+        ],
+        units,
+      ).sort(),
+    ).toEqual(['a', 'b']);
+    expect(suggestOleqsUnitsForSections([{ title: '機率', semester: '下' }], units)).toEqual([]);
   });
 });

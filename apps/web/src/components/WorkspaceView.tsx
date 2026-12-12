@@ -49,6 +49,7 @@ import {
   ArrowUp,
   BookOpen,
   Bookmark,
+  Library,
   Box,
   Download,
   FileUp,
@@ -63,6 +64,7 @@ import { SUBJECT_LABELS } from '../labels.js';
 import { QuestionBankPanel } from './QuestionBankPanel.js';
 import type { BankAccess } from '../cloud/bankSource.js';
 import { ScopedQuestionPickerDrawer } from './ScopedQuestionPickerDrawer.js';
+import { usePracticeHistory } from '../practice/usePracticeHistory.js';
 
 interface WorkspaceViewProps {
   project: ProjectMeta;
@@ -961,6 +963,26 @@ export function WorkspaceView({
     [project, storage],
   );
 
+  const handleUpdateAudience = useCallback(
+    async (audience: string) => {
+      const { audience: _old, ...rest } = project;
+      void _old;
+      const updated = await storage.saveProjectMeta(audience ? { ...rest, audience } : rest);
+      setProject(updated);
+    },
+    [project, storage],
+  );
+
+  const handleUpdateBankUnits = useCallback(
+    async (bankUnitIds: string[]) => {
+      const updated = await storage.saveProjectMeta({ ...project, bankUnitIds });
+      setProject(updated);
+    },
+    [project, storage],
+  );
+
+  const practice = usePracticeHistory(storage, pickerOpen ? project.audience : undefined, project.id);
+
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-slate-100">
       {/* Full-width Flat App Title Bar (Fixed at top) */}
@@ -1050,12 +1072,26 @@ export function WorkspaceView({
             </button>
             <button
               type="button"
+              onClick={() => {
+                setActiveTab('editor');
+                setPickerReq({ defaultAs: 'exercise' });
+                setPickerOpen(true);
+              }}
+              className={`flex h-7 shrink-0 items-center gap-1 px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                activeTab === 'editor' && pickerOpen ? 'bg-indigo-700 text-white' : 'text-slate-300 hover:text-white'
+              }`}
+              data-top-bank-picker=""
+            >
+              <Bookmark className="h-3.5 w-3.5" /> 題庫抽題
+            </button>
+            <button
+              type="button"
               onClick={() => setActiveTab('bank')}
               className={`flex h-7 shrink-0 items-center gap-1 px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                 activeTab === 'bank' ? 'bg-indigo-700 text-white' : 'text-slate-300 hover:text-white'
               }`}
             >
-              <Bookmark className="h-3.5 w-3.5" /> 題庫抽題
+              <Library className="h-3.5 w-3.5" /> 個人題庫
             </button>
           </div>
 
@@ -1133,6 +1169,10 @@ export function WorkspaceView({
                     onUpdateSelectedSections={handleUpdateSelectedSections}
                     onClose={() => setPickerOpen(false)}
                     bank={bank}
+                    practice={practice.summary}
+                    audienceOptions={practice.audiences}
+                    onUpdateAudience={handleUpdateAudience}
+                    onUpdateBankUnits={handleUpdateBankUnits}
                   />
                 ) : undefined
               }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Node, mergeAttributes, type Editor } from '@tiptap/core';
 import {
   NodeViewContent,
@@ -1600,6 +1600,8 @@ export const ExampleExtension = Node.create({
     return {
       id: { default: () => genId('ex') },
       title: { default: '' },
+      sourceRef: { default: undefined },
+      qtype: { default: undefined },
     };
   },
   parseHTML() {
@@ -1623,6 +1625,8 @@ export const ExerciseExtension = Node.create({
       points: { default: undefined },
       difficulty: { default: undefined },
       tags: { default: [] },
+      sourceRef: { default: undefined },
+      qtype: { default: undefined },
     };
   },
   parseHTML() {
@@ -1964,6 +1968,121 @@ export const CalloutExtension = Node.create({
 });
 
 // 9. Figure (圖 / 3D 線稿)
+const FIGURE_WIDTH_PRESETS = [25, 40, 60, 80, 100];
+
+/** 可拖曳右下角或點選預設寬度調整大小的圖片（寬度以版面百分比存於 imageWidth） */
+function ResizableFigureImage({
+  src,
+  alt,
+  imageWidth,
+  onResize,
+}: {
+  src: string;
+  alt: string;
+  imageWidth: number;
+  onResize: (width: number) => void;
+}) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [dragWidth, setDragWidth] = useState<number | null>(null);
+  const shown = dragWidth ?? imageWidth;
+
+  const currentPercent = () => {
+    const box = boxRef.current?.clientWidth ?? 0;
+    const img = imgRef.current?.offsetWidth ?? 0;
+    return box > 0 ? Math.round((img / box) * 100) : 50;
+  };
+  const clamp = (v: number) => Math.min(100, Math.max(10, Math.round(v)));
+
+  const startDrag = (e: ReactPointerEvent<HTMLSpanElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const box = boxRef.current?.clientWidth ?? 0;
+    if (box <= 0) return;
+    const startX = e.clientX;
+    const startPercent = imageWidth > 0 ? imageWidth : currentPercent();
+    let latest = startPercent;
+    const handle = e.currentTarget;
+    handle.setPointerCapture(e.pointerId);
+    const move = (ev: PointerEvent) => {
+      // 圖片置中：拖動右緣時左右同時伸縮，位移乘 2 才跟手
+      latest = clamp(startPercent + ((ev.clientX - startX) * 2 * 100) / box);
+      setDragWidth(latest);
+    };
+    const up = () => {
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', up);
+      handle.removeEventListener('pointercancel', up);
+      setDragWidth(null);
+      if (latest !== imageWidth) onResize(latest);
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', up);
+    handle.addEventListener('pointercancel', up);
+  };
+
+  const step = (delta: number) => onResize(clamp((imageWidth > 0 ? imageWidth : currentPercent()) + delta));
+
+  return (
+    <div ref={boxRef} className="group/fig relative w-full" data-figure-resizable="">
+      <div className="relative mx-auto" style={shown > 0 ? { width: `${Math.min(100, shown)}%` } : { width: 'fit-content' }}>
+        <img
+          ref={imgRef}
+          src={src}
+          alt={alt}
+          draggable={false}
+          className={shown > 0 ? 'mx-auto block h-auto w-full' : 'mx-auto block max-h-64'}
+        />
+        <span
+          role="slider"
+          aria-label="拖曳調整圖片大小"
+          aria-valuenow={shown}
+          aria-valuemin={10}
+          aria-valuemax={100}
+          title="拖曳調整圖片大小"
+          onPointerDown={startDrag}
+          className="absolute -bottom-1 -right-1 hidden h-3 w-3 cursor-nwse-resize border border-white bg-[#12766e] group-hover/fig:block print:hidden"
+          data-figure-resize-handle=""
+        />
+        {dragWidth !== null && (
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-slate-900/80 px-1.5 py-0.5 text-[11px] font-bold text-white print:hidden">
+            {dragWidth}%
+          </span>
+        )}
+      </div>
+      <div
+        className="absolute left-0 top-0 hidden items-center border border-slate-300 bg-white text-[11px] text-slate-600 group-hover/fig:flex print:hidden"
+        data-figure-size-bar=""
+      >
+        <button type="button" onClick={() => step(-5)} className="px-1.5 py-0.5 hover:bg-slate-100 cursor-pointer" title="縮小">
+          −
+        </button>
+        {FIGURE_WIDTH_PRESETS.map((w) => (
+          <button
+            key={w}
+            type="button"
+            onClick={() => onResize(w)}
+            data-figure-width={w}
+            className={`border-l border-slate-200 px-1.5 py-0.5 cursor-pointer ${
+              imageWidth === w ? 'bg-[#12766e] font-bold text-white' : 'hover:bg-slate-100'
+            }`}
+          >
+            {w}%
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => step(5)}
+          className="border-l border-slate-200 px-1.5 py-0.5 hover:bg-slate-100 cursor-pointer"
+          title="放大"
+        >
+          ＋
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function FigureView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   const kind = (node.attrs.kind as string) ?? 'svg';
   const caption = (node.attrs.caption as string) ?? '';
@@ -2003,11 +2122,11 @@ function FigureView({ node, updateAttributes, deleteNode }: NodeViewProps) {
           dangerouslySetInnerHTML={{ __html: svgMarkup }}
         />
       ) : imageDataUrl ? (
-        <img
+        <ResizableFigureImage
           src={imageDataUrl}
           alt={caption || 'figure'}
-          className={imageWidth > 0 ? 'mx-auto h-auto' : 'mx-auto max-h-64'}
-          style={imageWidth > 0 ? { width: `${Math.min(100, imageWidth)}%` } : undefined}
+          imageWidth={imageWidth}
+          onResize={(w) => updateAttributes({ imageWidth: w })}
         />
       ) : (
         <div className="flex h-24 items-center justify-center border border-dashed border-slate-300 text-xs text-slate-400">
