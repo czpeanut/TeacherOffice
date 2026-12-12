@@ -3,6 +3,28 @@
 \set A '''aaaaaaaa-0000-4000-8000-000000000001'''
 \set B '''bbbbbbbb-0000-4000-8000-000000000002'''
 
+-- 內測白名單：甲、乙在名單內，丙不在
+\set C '''cccccccc-0000-4000-8000-000000000003'''
+insert into auth.users (id, email) values
+  (:A::uuid, 'A@example.com'), (:B::uuid, 'b@example.com'), (:C::uuid, 'c@example.com');
+insert into pageout.beta_allow (email) values ('a@example.com'), ('b@example.com');
+
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', :C, true);
+do $$ begin
+  if pageout.beta_status() then raise exception 'FAIL: 名單外帳號 beta_status 為 true'; end if;
+  begin
+    insert into pageout.teacher (id, auth_uid, email) values ('t-c', 'cccccccc-0000-4000-8000-000000000003', 'c@example.com');
+    raise exception 'FAIL: 名單外帳號可建立老師資料';
+  exception when insufficient_privilege then null; end;
+  begin
+    perform 1 from pageout.beta_allow;
+    raise exception 'FAIL: 可讀白名單';
+  exception when insufficient_privilege then null; end;
+end $$;
+commit;
+
 -- 甲老師註冊並建立資料
 begin;
 set local role authenticated;
@@ -201,8 +223,40 @@ set local role authenticated;
 select set_config('request.jwt.claim.sub', 'cccccccc-0000-4000-8000-000000000003', true);
 do $$ begin
   perform pageout.bank_index(8);
+  raise exception 'FAIL: 名單外帳號可取題';
+exception when sqlstate '42501' then null; end $$;
+commit;
+-- 名單內但未建立老師資料（未同意條款）
+begin;
+set local role service_role;
+insert into auth.users (id, email) values ('dddddddd-0000-4000-8000-000000000004', 'd@example.com');
+insert into pageout.beta_allow (email) values ('d@example.com');
+commit;
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', 'dddddddd-0000-4000-8000-000000000004', true);
+do $$ begin
+  if not pageout.beta_status() then raise exception 'FAIL: 名單內帳號 beta_status 為 false'; end if;
+  perform pageout.bank_index(8);
   raise exception 'FAIL: 未同意條款可取題';
 exception when sqlstate '28000' then null; end $$;
+commit;
+
+-- 從白名單移除後立即失去存取
+begin;
+set local role service_role;
+delete from pageout.beta_allow where email = 'b@example.com';
+commit;
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', :B, true);
+do $$ begin
+  if exists (select 1 from pageout.project) then raise exception 'FAIL: 移出名單後仍可讀專案'; end if;
+end $$;
+commit;
+begin;
+set local role service_role;
+insert into pageout.beta_allow (email) values ('b@example.com');
 commit;
 begin;
 set local role anon;

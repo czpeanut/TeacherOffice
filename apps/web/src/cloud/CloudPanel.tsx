@@ -212,6 +212,19 @@ export function CloudPanel({ cloud, storage, localProjects, onClose, onLocalChan
         </p>
       </div>
     );
+  } else if (cloud.beta === 'denied') {
+    body = (
+      <div className="space-y-4 py-4 text-sm text-slate-700" data-cloud-beta-denied="">
+        <p className="text-base font-bold text-slate-900">開發中，暫未開放</p>
+        <p>
+          課頁雲端功能（雲端備份、歷屆段考題庫）目前僅開放內測帳號，你登入的帳號 {cloud.user.email} 尚未開放。
+        </p>
+        <p className="text-slate-500">不登入仍可照常使用編輯器、白板與課本練習題，檔案存在這台裝置。</p>
+        <Button variant="ghost" onClick={() => void cloud.signOut()}>
+          登出
+        </Button>
+      </div>
+    );
   } else if (!cloud.teacher) {
     body = (
       <div className="space-y-4 py-2" data-cloud-consent="">

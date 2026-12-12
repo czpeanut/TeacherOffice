@@ -91,15 +91,17 @@ export function App() {
       source: bankSource,
       state:
         cloud.status === 'signedIn'
-          ? cloud.teacher
-            ? 'ready'
-            : 'consent'
+          ? cloud.beta === 'denied'
+            ? 'beta'
+            : cloud.teacher
+              ? 'ready'
+              : 'consent'
           : cloud.status === 'loading'
             ? 'loading'
             : 'signedOut',
       onLogin: () => setCloudOpen(true),
     }),
-    [bankSource, cloud.status, cloud.teacher],
+    [bankSource, cloud.status, cloud.teacher, cloud.beta],
   );
   // 從 Google 登入回來時自動打開雲端面板
   useEffect(() => {

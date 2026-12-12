@@ -37,3 +37,4 @@ grant usage on schema storage to anon, authenticated, service_role;
 grant select, insert, update, delete on storage.objects to authenticated;
 grant execute on function storage.foldername(text) to anon, authenticated;
 grant select, insert, update, delete on storage.objects, storage.buckets to service_role;
+grant select, insert, update, delete on auth.users to service_role;

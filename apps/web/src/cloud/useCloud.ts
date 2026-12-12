@@ -10,6 +10,8 @@ export const CLOUD_CONFIG = {
 const SESSION_KEY_PREFIX = 'sb-mpzegiilyxlluctqqunm-auth-token';
 
 export type CloudStatus = 'idle' | 'loading' | 'signedOut' | 'signedIn' | 'error';
+/** 內測白名單：unknown 尚未確認、allowed 已開放、denied 開發中暫未開放 */
+export type BetaStatus = 'unknown' | 'allowed' | 'denied';
 
 interface CloudHandles {
   backend: SupabaseBackend;
@@ -35,6 +37,7 @@ export function useCloud() {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [teacher, setTeacher] = useState<TeacherRow | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [beta, setBeta] = useState<BetaStatus>('unknown');
   const handles = useRef<CloudHandles | null>(null);
   const loading = useRef<Promise<CloudHandles> | null>(null);
 
@@ -44,6 +47,14 @@ export function useCloud() {
     const t = await h.sync.teacher();
     setTeacher(t);
     return t;
+  }, []);
+
+  /** 登入後先確認白名單；名單外帳號不讀取老師資料 */
+  const checkAccess = useCallback(async (h: CloudHandles) => {
+    // 白名單由伺服器強制；查詢失敗（離線、尚未套用 003_beta）時不在前端擋，交給伺服器權限判斷
+    const allowed = await h.backend.betaStatus().catch(() => true);
+    setBeta(allowed ? 'allowed' : 'denied');
+    setTeacher(allowed ? await h.sync.teacher() : null);
   }, []);
 
   const load = useCallback(async (): Promise<CloudHandles> => {
@@ -58,7 +69,10 @@ export function useCloud() {
         backend.onAuthChange((u) => {
           setUser(u);
           setStatus(u ? 'signedIn' : 'signedOut');
-          if (!u) setTeacher(null);
+          if (!u) {
+            setTeacher(null);
+            setBeta('unknown');
+          }
         });
         const params = new URLSearchParams(window.location.search);
         const oauthError = params.get('error_description');
@@ -72,9 +86,9 @@ export function useCloud() {
           window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
         }
         if (oauthError) setError(`Google 登入失敗：${oauthError}`);
+        if (u) await checkAccess(handles.current);
         setUser(u);
         setStatus(u ? 'signedIn' : 'signedOut');
-        if (u) setTeacher(await sync.teacher());
         return handles.current;
       })().catch((err: unknown) => {
         loading.current = null;
@@ -84,7 +98,7 @@ export function useCloud() {
       });
     }
     return loading.current;
-  }, []);
+  }, [checkAccess]);
 
   useEffect(() => {
     if (returnedFromOAuth() || hasStoredSession()) void load().catch(() => undefined);
@@ -100,9 +114,10 @@ export function useCloud() {
     const h = await load();
     await h.backend.signOut();
     setTeacher(null);
+    setBeta('unknown');
   }, [load]);
 
-  return { status, user, teacher, error, setError, load, signIn, signOut, refreshTeacher, handles };
+  return { status, user, teacher, beta, error, setError, load, signIn, signOut, refreshTeacher, handles };
 }
 
 export type CloudApi = ReturnType<typeof useCloud>;
