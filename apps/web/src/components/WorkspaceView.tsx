@@ -61,6 +61,7 @@ import {
 } from 'lucide-react';
 import { SUBJECT_LABELS } from '../labels.js';
 import { QuestionBankPanel } from './QuestionBankPanel.js';
+import type { BankAccess } from '../cloud/bankSource.js';
 import { ScopedQuestionPickerDrawer } from './ScopedQuestionPickerDrawer.js';
 
 interface WorkspaceViewProps {
@@ -68,6 +69,8 @@ interface WorkspaceViewProps {
   storage: StorageAdapter;
   onBack: () => void;
   onExportZip: (project: ProjectMeta) => Promise<void>;
+  /** 歷屆段考題庫（雲端，需登入） */
+  bank?: BankAccess;
 }
 
 type WorkspaceTab = 'editor' | 'board' | 'solid' | 'bank';
@@ -76,6 +79,7 @@ export function WorkspaceView({
   project: initialProject,
   storage,
   onBack,
+  bank,
   onExportZip,
 }: WorkspaceViewProps) {
   const [project, setProject] = useState<ProjectMeta>(initialProject);
@@ -1128,6 +1132,7 @@ export function WorkspaceView({
                     onInsertNodes={handleInsertScopedNodes}
                     onUpdateSelectedSections={handleUpdateSelectedSections}
                     onClose={() => setPickerOpen(false)}
+                    bank={bank}
                   />
                 ) : undefined
               }

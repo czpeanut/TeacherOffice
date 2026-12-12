@@ -114,6 +114,104 @@ do $$ begin
 end $$;
 commit;
 
+-- ---------- 段考題庫：只能經函式取用 ----------
+begin;
+set local role service_role;
+insert into pageout.bank_unit (id, lv, g, s, subj, pub, code, title, n, total, ord, batch)
+  values ('J8-u1', 'J', 8, 1, 'math', '翰林', '1-1', '乘法公式', '{"single_choice":[3,0,0]}', 4, 1, 'b1'),
+         ('S10-u2', 'S', 10, 0, 'math', '', 'MA-1', '數與式', '{}', 0, 1, 'b1');
+insert into pageout.bank_question (id, unit_id, t, l, src, q, o, a, v, im, batch) values
+  ('q-1', 'J8-u1', 'single_choice', 'basic', '111 甲校', '題一 50%', '["(A) 1","(B) 2"]', '(A)', true, null, 'b1'),
+  ('q-2', 'J8-u1', 'single_choice', 'basic', '111 甲校', '題二', '["(A) 1","(B) 2"]', '(B)', false, '[["k2",200,100]]', 'b1'),
+  ('q-3', 'J8-u1', 'single_choice', 'basic', '112 乙校', '題三', '["(A) 1","(B) 2"]', '(A)', false, null, 'b1'),
+  ('q-4', 'J8-u1', 'fill_in', 'basic', '112 乙校', '題四', null, '3', false, null, 'b1');
+insert into storage.objects (bucket_id, name) values ('pageout-bank', 'img/k2.webp');
+commit;
+
+-- 甲老師：目錄、抽題、瀏覽
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', :A, true);
+do $$ declare r jsonb; begin
+  -- 不能直接讀表
+  begin
+    perform 1 from pageout.bank_question;
+    raise exception 'FAIL: 可直接讀題庫表';
+  exception when insufficient_privilege then null; end;
+  r := pageout.bank_index(8);
+  if jsonb_array_length(r) <> 1 or r -> 0 ->> 'code' <> '1-1' then raise exception 'FAIL: bank_index %', r; end if;
+  if r -> 0 ? 'batch' then raise exception 'FAIL: 目錄外露 batch'; end if;
+
+  r := pageout.bank_pick(array['J8-u1'], array['basic'], '{"single_choice": 2, "fill_in": 5}', array['J8-u1::fill_in']);
+  if jsonb_array_length(r -> 'questions') <> 2 then raise exception 'FAIL: 抽題數 %', r; end if;
+  if exists (select 1 from jsonb_array_elements(r -> 'questions') x where x ->> 't' <> 'single_choice') then
+    raise exception 'FAIL: 排除題型仍被抽中';
+  end if;
+  if exists (select 1 from jsonb_array_elements(r -> 'questions') x where x ? 'v') then
+    raise exception 'FAIL: 回傳答案來源 v';
+  end if;
+  if (r ->> 'remaining')::int <> 1998 then raise exception 'FAIL: 用量 %', r ->> 'remaining'; end if;
+
+  r := pageout.bank_browse(array['J8-u1'], null, '50%', 0, 40);
+  if (r ->> 'total')::int <> 1 or r -> 'questions' -> 0 ->> 'id' <> 'q-1' then raise exception 'FAIL: 關鍵字跳脫 %', r; end if;
+  r := pageout.bank_browse(array['J8-u1'], 'basic', null, 0, 500);
+  if (r ->> 'total')::int <> 4 or jsonb_array_length(r -> 'questions') <> 4 then raise exception 'FAIL: 瀏覽 %', r; end if;
+  -- 瀏覽過 q-2 → 可讀附圖
+  if not exists (select 1 from storage.objects where bucket_id = 'pageout-bank' and name = 'img/k2.webp') then
+    raise exception 'FAIL: 取過的題目附圖不可讀';
+  end if;
+end $$;
+commit;
+
+-- 每日上限
+begin;
+set local role service_role;
+update pageout.bank_meta set v = '8' where k = 'daily_limit';
+commit;
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', :A, true);
+do $$ begin
+  perform pageout.bank_browse(array['J8-u1'], null, null, 0, 40);
+  raise exception 'FAIL: 超過每日上限仍可取題';
+exception when sqlstate '54000' then null; end $$;
+commit;
+begin;
+set local role service_role;
+update pageout.bank_meta set v = '2000' where k = 'daily_limit';
+do $$ begin
+  if (select n from pageout.bank_usage where teacher_id = 't-a') <> 7 then raise exception 'FAIL: 超限的取題未回滾'; end if;
+end $$;
+commit;
+
+-- 乙老師：讀不到甲取過的附圖
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', :B, true);
+do $$ begin
+  if exists (select 1 from storage.objects where bucket_id = 'pageout-bank') then
+    raise exception 'FAIL: 乙可讀未取過的附圖';
+  end if;
+end $$;
+commit;
+
+-- 未建立老師資料的登入者、未登入者都不能取題
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', 'cccccccc-0000-4000-8000-000000000003', true);
+do $$ begin
+  perform pageout.bank_index(8);
+  raise exception 'FAIL: 未同意條款可取題';
+exception when sqlstate '28000' then null; end $$;
+commit;
+begin;
+set local role anon;
+do $$ begin
+  perform pageout.bank_index(8);
+  raise exception 'FAIL: anon 可取題';
+exception when insufficient_privilege then null; end $$;
+commit;
+
 -- 不得有任何外鍵指向 pageout 以外（可搬出規則）
 do $$ begin
   if exists (

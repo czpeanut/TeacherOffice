@@ -126,6 +126,8 @@ export const FigureNodeSchema = z.object({
     imageDataUrl: z.string().optional(),
     caption: z.string().optional(),
     widthPercent: z.number().min(10).max(100).default(60),
+    /** 圖片固定寬度（版面百分比）；未設定時依原尺寸、最高 16rem */
+    imageWidth: z.number().min(0).max(100).optional(),
     labels: z
       .array(
         z.object({

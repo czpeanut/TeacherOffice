@@ -3,12 +3,11 @@ import type { ProjectMeta } from '@lectern/model';
 import { renderMathToHtml } from '@lectern/math';
 import {
   extractScopedPickerQuestions,
-  fetchOleqsBankIndex,
-  fetchOleqsBankUnit,
   inlineOleqsFigures,
+  OLEQS_IMAGE_SCHEME,
   fetchTextbookIndex,
   fetchTextbookModule,
-  oleqsUnitToModule,
+  oleqsResultToModules,
   parseStemWithInlineMath,
   QuestionBankStore,
   type OleqsBankUnitMeta,
@@ -20,6 +19,38 @@ import {
 import { Button, RollingTriangleLoader } from '@lectern/ui';
 import { BookPlus, Check, ChevronDown, ChevronUp, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
 import { SUBJECT_LABELS } from '../labels.js';
+import type { BankAccess } from '../cloud/bankSource.js';
+
+const BANK_PAGE = 40;
+
+/** 段考附圖縮圖：只在顯示時向雲端取圖 */
+function BankFigure({ src, bank }: { src: string; bank?: BankAccess }) {
+  const [url, setUrl] = useState<string | null>(src.startsWith(OLEQS_IMAGE_SCHEME) ? null : src);
+  useEffect(() => {
+    if (!src.startsWith(OLEQS_IMAGE_SCHEME) || !bank) return;
+    let objectUrl: string | null = null;
+    let cancelled = false;
+    bank.source
+      .image(src.slice(OLEQS_IMAGE_SCHEME.length))
+      .then((blob) => {
+        if (cancelled) return;
+        objectUrl = URL.createObjectURL(blob);
+        setUrl(objectUrl);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [src, bank]);
+  return url ? (
+    <img src={url} alt="附圖" className="max-h-28 max-w-[60%] border border-slate-200 bg-white" />
+  ) : (
+    <div className="flex h-16 w-24 items-center justify-center border border-dashed border-slate-300 text-[10px] text-slate-400">
+      附圖
+    </div>
+  );
+}
 
 export interface ScopedQuestionPickerDrawerProps {
   project: ProjectMeta;
@@ -28,6 +59,8 @@ export interface ScopedQuestionPickerDrawerProps {
   onInsertNodes: (nodes: Array<Record<string, unknown>>) => void;
   onUpdateSelectedSections?: (sectionIds: string[]) => void;
   onClose: () => void;
+  /** 歷屆段考題庫（雲端，需登入） */
+  bank?: BankAccess;
 }
 
 const BANK_SUBJECT_NAMES: Record<string, string> = {
@@ -117,7 +150,9 @@ export function ScopedQuestionPickerDrawer({
   onInsertNodes,
   onUpdateSelectedSections,
   onClose,
+  bank,
 }: ScopedQuestionPickerDrawerProps) {
+  const bankReady = bank?.state === 'ready';
   const [insertMode, setInsertMode] = useState<'exercise' | 'example'>(defaultAs);
   useEffect(() => {
     setInsertMode(defaultAs);
@@ -137,6 +172,10 @@ export function ScopedQuestionPickerDrawer({
   const [bankSubj, setBankSubj] = useState('');
   const [activeBankIds, setActiveBankIds] = useState<string[]>([]);
   const [bankQuestions, setBankQuestions] = useState<ScopedPickerQuestion[]>([]);
+  const [bankTotal, setBankTotal] = useState(0);
+  const [bankError, setBankError] = useState<string | null>(null);
+  const [bankPageLoading, setBankPageLoading] = useState(false);
+  const [debouncedQuery, setDebouncedQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(40);
 
   const [difficultyFilter, setDifficultyFilter] = useState<'all' | QuestionDifficultyLevel>('all');
@@ -314,59 +353,89 @@ export function ScopedQuestionPickerDrawer({
   useEffect(() => {
     let cancelled = false;
     const grade = project.grade ?? (project.stage === 'senior_high' ? 10 : 8);
-    fetchOleqsBankIndex(grade)
+    if (!bank || !bankReady) {
+      setBankUnits([]);
+      return;
+    }
+    bank.source
+      .index(grade)
       .then((units) => {
         if (!cancelled) setBankUnits(units.filter((u) => matchesProjectSubject(u.subj, project.subject)));
       })
-      .catch(() => {
-        if (!cancelled) setBankUnits([]);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [project.grade, project.stage, project.subject]);
-
-  // 5. 載入勾選的段考題庫章節題目
-  useEffect(() => {
-    let cancelled = false;
-    setVisibleCount(40);
-    if (activeBankIds.length === 0) {
-      setBankQuestions([]);
-      return;
-    }
-    setLoadingOleqs(true);
-    Promise.all(activeBankIds.map((id) => fetchOleqsBankUnit(id)))
-      .then((units) => {
+      .catch((err: unknown) => {
         if (cancelled) return;
-        const out: ScopedPickerQuestion[] = [];
-        for (const unit of units) {
-          const mod = oleqsUnitToModule(unit);
-          const label = `${unit.pub ? `${unit.pub} ` : ''}${unit.code} ${unit.title}`;
-          const sourceById = new Map(mod.exercises.map((ex) => [`${mod.id}:${ex.exercise_id}`, ex.source_label ?? '']));
-          for (const q of extractScopedPickerQuestions([mod])) {
-            if (q.source !== 'module-exercise') continue;
-            out.push({
-              ...q,
-              source: 'oleqs',
-              sourceLabel: sourceById.get(q.id) || '歷屆段考',
-              sectionLabel: label,
-              knowledgePoints: [label],
-              questionTypeLabel: `段考${q.questionTypeLabel}`,
-            });
-          }
-        }
-        setBankQuestions(out);
-      })
-      .catch(() => {
-        if (!cancelled) setBankQuestions([]);
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingOleqs(false);
+        setBankUnits([]);
+        setBankError(err instanceof Error ? err.message : String(err));
       });
     return () => {
       cancelled = true;
     };
-  }, [activeBankIds]);
+  }, [bank, bankReady, project.grade, project.stage, project.subject]);
+
+  // 5. 段考題庫：依勾選章節、難度、關鍵字向伺服器分頁取題（每頁 40 題，計入每日用量）
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedQuery(searchQuery.trim()), 400);
+    return () => clearTimeout(t);
+  }, [searchQuery]);
+
+  const toPickerQuestions = (result: Awaited<ReturnType<NonNullable<BankAccess>['source']['browse']>>) => {
+    const out: ScopedPickerQuestion[] = [];
+    const order = new Map(result.questions.map((q, idx) => [q.id, idx]));
+    for (const mod of oleqsResultToModules(result, () => 0)) {
+      const unitId = mod.id.slice('oleqs-'.length);
+      const unit = result.units.find((u) => u.id === unitId);
+      const label = unit ? `${unit.pub ? `${unit.pub} ` : ''}${unit.code} ${unit.title}` : mod.meta.section_title;
+      const sourceById = new Map(mod.exercises.map((ex) => [`${mod.id}:${ex.exercise_id}`, ex.source_label ?? '']));
+      for (const q of extractScopedPickerQuestions([mod])) {
+        if (q.source !== 'module-exercise') continue;
+        out.push({
+          ...q,
+          source: 'oleqs',
+          sourceLabel: sourceById.get(q.id) || '歷屆段考',
+          sectionLabel: label,
+          knowledgePoints: [label],
+          questionTypeLabel: `段考${q.questionTypeLabel}`,
+        });
+      }
+    }
+    // 依伺服器順序排列（分頁穩定）
+    return out.sort(
+      (a, b) => (order.get(a.id.split(':').pop() ?? '') ?? 0) - (order.get(b.id.split(':').pop() ?? '') ?? 0),
+    );
+  };
+
+  const loadBankPage = async (offset: number) => {
+    if (!bank || !bankReady || activeBankIds.length === 0) return;
+    setBankPageLoading(true);
+    setBankError(null);
+    try {
+      const result = await bank.source.browse({
+        unitIds: activeBankIds,
+        level: difficultyFilter === 'all' ? null : difficultyFilter,
+        query: debouncedQuery || null,
+        offset,
+        limit: BANK_PAGE,
+      });
+      const page = toPickerQuestions(result);
+      setBankTotal(result.total);
+      setBankQuestions((prev) => (offset === 0 ? page : [...prev, ...page]));
+    } catch (err) {
+      setBankError(err instanceof Error ? err.message : String(err));
+      if (offset === 0) setBankQuestions([]);
+    } finally {
+      setBankPageLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    setVisibleCount(BANK_PAGE);
+    setBankQuestions([]);
+    setBankTotal(0);
+    if (activeBankIds.length === 0) return;
+    setLoadingOleqs(true);
+    void loadBankPage(0).finally(() => setLoadingOleqs(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeBankIds, difficultyFilter, debouncedQuery, bankReady]);
 
   /** 社會、自然等合科專案：依分科（歷史／地理／公民…）切換；預設取專案名稱提到的分科 */
   const bankSubjects = useMemo(() => [...new Set(bankUnits.map((u) => u.subj))], [bankUnits]);
@@ -459,7 +528,7 @@ export function ScopedQuestionPickerDrawer({
   const insertSingle = (q: ScopedPickerQuestion, asKind: 'exercise' | 'example') => {
     const rawNode = asKind === 'example' ? q.exampleNode : q.exerciseNode;
     const fresh = cloneNodeWithFreshId(rawNode, asKind === 'example' ? 'ex' : 'q');
-    void inlineOleqsFigures([fresh]).then(onInsertNodes);
+    void inlineOleqsFigures([fresh], (key) => (bank ? bank.source.image(key) : Promise.reject(new Error('no bank')))).then(onInsertNodes);
     setRecentlyInsertedIds((prev) => new Set(prev).add(q.id));
   };
 
@@ -472,7 +541,7 @@ export function ScopedQuestionPickerDrawer({
         insertMode === 'example' ? 'ex' : 'q',
       ),
     );
-    void inlineOleqsFigures(nodes).then(onInsertNodes);
+    void inlineOleqsFigures(nodes, (key) => (bank ? bank.source.image(key) : Promise.reject(new Error('no bank')))).then(onInsertNodes);
     setRecentlyInsertedIds((prev) => {
       const next = new Set(prev);
       chosen.forEach((q) => next.add(q.id));
@@ -548,6 +617,23 @@ export function ScopedQuestionPickerDrawer({
         {/* Collapsible Scope Adjuster */}
         {scopeEditorOpen && (
           <div className="mt-2 max-h-[45vh] overflow-y-auto border border-slate-300 bg-white p-2 space-y-1.5 text-xs">
+            {!bankReady && (
+              <div className="space-y-1 border-b border-slate-200 pb-2" data-drawer-bank-login="">
+                <div className="font-bold text-slate-700">歷屆段考題庫</div>
+                <div className="flex items-center gap-2 text-[11px] text-slate-500">
+                  <span>{bank?.state === 'consent' ? '請在雲端面板完成同意條款後使用。' : '登入後可依章節挑選各校段考題。'}</span>
+                  {bank && bank.state !== 'loading' && (
+                    <button
+                      type="button"
+                      onClick={bank.onLogin}
+                      className="shrink-0 cursor-pointer bg-[#12766e] px-2 py-1 font-bold text-white"
+                    >
+                      {bank.state === 'consent' ? '開啟雲端面板' : '登入'}
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
             {bankUnits.length > 0 && (
               <div className="space-y-1 border-b border-slate-200 pb-2">
                 <div className="flex flex-wrap items-center gap-1">
@@ -832,7 +918,7 @@ export function ScopedQuestionPickerDrawer({
                 {q.figures && q.figures.length > 0 && (
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {q.figures.map((src) => (
-                      <img key={src} src={src} alt="附圖" loading="lazy" className="max-h-28 max-w-[60%] border border-slate-200 bg-white" />
+                      <BankFigure key={src} src={src} bank={bank} />
                     ))}
                   </div>
                 )}
@@ -874,15 +960,31 @@ export function ScopedQuestionPickerDrawer({
             );
           })
         )}
-        {filteredQuestions.length > visibleCount && (
+        {filteredQuestions.length > visibleCount ? (
           <button
             type="button"
-            onClick={() => setVisibleCount((n) => n + 40)}
+            onClick={() => setVisibleCount((n) => n + BANK_PAGE)}
             className="w-full border border-slate-300 bg-white py-2 text-xs font-bold text-slate-700 hover:border-slate-900 cursor-pointer"
           >
             顯示更多（尚有 {filteredQuestions.length - visibleCount} 題）
           </button>
+        ) : (
+          bankQuestions.length < bankTotal && (
+            <button
+              type="button"
+              disabled={bankPageLoading}
+              onClick={() => {
+                setVisibleCount((n) => n + BANK_PAGE);
+                void loadBankPage(bankQuestions.length);
+              }}
+              data-bank-more=""
+              className="w-full border border-slate-300 bg-white py-2 text-xs font-bold text-slate-700 hover:border-slate-900 cursor-pointer disabled:opacity-50"
+            >
+              {bankPageLoading ? '載入中…' : `載入更多段考題（尚有 ${bankTotal - bankQuestions.length} 題）`}
+            </button>
+          )
         )}
+        {bankError && <div className="border border-amber-300 bg-amber-50 p-2 text-[11px] text-amber-800">{bankError}</div>}
       </div>
 
       {/* Batch Insert Sticky Bar */}

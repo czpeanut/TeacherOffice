@@ -1,5 +1,5 @@
 /**
- * OLE-QS 歷屆段考題庫（依章節切分的靜態快照，由 scripts/oleqs/build-bank.mjs 產生）。
+ * OLE-QS 歷屆段考題庫（存在 Supabase，登入後經伺服器函式取用；見 scripts/oleqs/README.md）。
  * 題目轉成 TextbookModule，沿用考卷精靈既有的題型／難度／題數挑題流程。
  */
 import type { ExerciseType, TextbookExercise, TextbookModule } from './modularTextbook.js';
@@ -28,57 +28,101 @@ export interface OleqsBankUnitMeta {
 }
 
 export interface OleqsBankQuestion {
-  /** 題目在原卷中的鍵（id = 原卷 id + '_' + k） */
-  k: string;
-  /** papers 索引 */
-  p: number;
+  /** OLE-QS 題目 id */
+  id: string;
+  /** 章節 id */
+  u: string;
   t: ExerciseType;
   l: LevelName;
+  /** 出處（例：111 台中五權 八上第1次段考） */
+  src: string;
   q: string;
   o?: string[];
   a: string;
   e?: string;
-  /** 1 = 原卷附答案卷 */
-  v?: 1;
   /** 題幹附圖：[圖檔鍵, 寬 px, 高 px] */
   im?: Array<[string, number, number]>;
 }
 
-const PAGES_IMAGE_BASE = 'https://czpeanut.github.io/TeacherOffice/oleqs-img';
-
-/** 附圖網址根：網站同源讀取；桌面版（未打包附圖）改讀 GitHub Pages */
-export function oleqsImageBase(): string {
-  if (typeof location === 'undefined') return PAGES_IMAGE_BASE;
-  const web = /^https?:$/.test(location.protocol) && !location.hostname.endsWith('tauri.localhost');
-  return web ? new URL('./oleqs-img', location.href).href.replace(/\/$/, '') : PAGES_IMAGE_BASE;
+/** 伺服器回傳：所涉章節與抽中（或該頁）的題目 */
+export interface OleqsBankResult {
+  units: OleqsBankUnitMeta[];
+  questions: OleqsBankQuestion[];
+  /** 今日剩餘可取題數 */
+  remaining?: number;
 }
+
+export interface OleqsPickRequest {
+  unitIds: string[];
+  levels: LevelName[];
+  typeCounts: Partial<Record<ExerciseType, number>>;
+  /** 排除的「章節id::題型」 */
+  excluded?: string[];
+}
+
+export interface OleqsBrowseRequest {
+  unitIds: string[];
+  level?: LevelName | null;
+  query?: string | null;
+  offset: number;
+  limit?: number;
+}
+
+/**
+ * 段考題庫來源（雲端）：只能取章節目錄、伺服器抽題、分頁瀏覽與取過題目的附圖。
+ * 實作在 apps/web（經 @lectern/cloud 呼叫 Supabase 函式）。
+ */
+export interface OleqsBankSource {
+  index(grade: number): Promise<OleqsBankUnitMeta[]>;
+  pick(req: OleqsPickRequest): Promise<OleqsBankResult>;
+  browse(req: OleqsBrowseRequest): Promise<OleqsBankResult & { total: number }>;
+  /** 讀取附圖（只限取過的題目） */
+  image(key: string): Promise<Blob>;
+}
+
+export type OleqsBankErrorCode = 'login' | 'limit' | 'network';
+
+export class OleqsBankError extends Error {
+  constructor(
+    readonly code: OleqsBankErrorCode,
+    message: string,
+  ) {
+    super(message);
+    this.name = 'OleqsBankError';
+  }
+}
+
+/** 題目中的附圖先以此前綴標記，組卷或插入時再換成 data URL */
+export const OLEQS_IMAGE_SCHEME = 'oleqs-img:';
 
 /** 依原圖像素寬估算版面寬度百分比（掃描約 150 dpi，A4 內文寬約 1000 px） */
 export function oleqsFigureWidth(px: number): number {
   return Math.max(20, Math.min(85, Math.round(px / 10)));
 }
 
-function blobToDataUrl(blob: Blob): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(blob);
-  });
+async function blobToDataUrl(blob: Blob): Promise<string> {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return `data:${blob.type || 'application/octet-stream'};base64,${btoa(bin)}`;
 }
 
 /**
- * 把內容中段考附圖的網址換成 data URL，讓專案離線、匯出 .lectern 後仍可顯示。
- * 讀取失敗的圖保留原網址。
+ * 把內容中段考附圖（oleqs-img:<鍵>）換成 data URL，讓專案離線、匯出 .lectern 後仍可顯示。
+ * 讀取失敗的圖保留標記（之後可再補）。
  */
-export async function inlineOleqsFigures<T>(content: T, base = oleqsImageBase()): Promise<T> {
+export async function inlineOleqsFigures<T>(content: T, loadImage: (key: string) => Promise<Blob>): Promise<T> {
   const nodes: Array<Record<string, unknown>> = [];
   const walk = (n: unknown) => {
     if (Array.isArray(n)) n.forEach(walk);
     else if (n && typeof n === 'object') {
       const obj = n as Record<string, unknown>;
       const attrs = obj.attrs as Record<string, unknown> | undefined;
-      if (obj.type === 'figure' && typeof attrs?.imageDataUrl === 'string' && attrs.imageDataUrl.startsWith(base)) {
+      if (
+        obj.type === 'figure' &&
+        typeof attrs?.imageDataUrl === 'string' &&
+        attrs.imageDataUrl.startsWith(OLEQS_IMAGE_SCHEME)
+      ) {
         nodes.push(attrs);
       }
       walk(obj.content);
@@ -88,76 +132,26 @@ export async function inlineOleqsFigures<T>(content: T, base = oleqsImageBase())
   const cache = new Map<string, Promise<string>>();
   await Promise.all(
     nodes.map(async (attrs) => {
-      const url = attrs.imageDataUrl as string;
-      let p = cache.get(url);
+      const key = (attrs.imageDataUrl as string).slice(OLEQS_IMAGE_SCHEME.length);
+      let p = cache.get(key);
       if (!p) {
-        p = fetch(url).then((r) => {
-          if (!r.ok) throw new Error(String(r.status));
-          return r.blob().then(blobToDataUrl);
-        });
-        cache.set(url, p);
+        p = loadImage(key).then(blobToDataUrl);
+        cache.set(key, p);
       }
       try {
         attrs.imageDataUrl = await p;
       } catch {
-        /* 保留網址 */
+        /* 保留標記 */
       }
     }),
   );
   return content;
 }
 
-export interface OleqsBankUnit extends Omit<OleqsBankUnitMeta, 'n' | 'total'> {
-  papers: Array<[paperId: string, label: string]>;
-  questions: OleqsBankQuestion[];
-}
-
 const LEVEL_INDEX: Record<LevelName, number> = { basic: 0, intermediate: 1, advanced: 2 };
-const DEFAULT_BASE = './oleqs';
-
-const indexCache = new Map<string, Promise<OleqsBankUnitMeta[]>>();
-const unitCache = new Map<string, Promise<OleqsBankUnit>>();
 
 export function oleqsIndexKey(grade: number): string {
   return `${grade >= 10 ? 'S' : 'J'}${grade}`;
-}
-
-/** 某年級的段考題庫章節清單（含各題型、難度題數）；無資料時回傳空陣列 */
-export function fetchOleqsBankIndex(grade: number, baseUrl = DEFAULT_BASE): Promise<OleqsBankUnitMeta[]> {
-  const key = `${baseUrl}|${oleqsIndexKey(grade)}`;
-  let p = indexCache.get(key);
-  if (!p) {
-    p = fetch(`${baseUrl}/index/${oleqsIndexKey(grade)}.json`)
-      .then(async (res) => {
-        if (res.status === 404) return [];
-        if (!res.ok) throw new Error(`無法載入段考題庫索引：HTTP ${res.status}`);
-        return ((await res.json()) as { units: OleqsBankUnitMeta[] }).units;
-      })
-      .catch((err: unknown) => {
-        indexCache.delete(key);
-        throw err;
-      });
-    indexCache.set(key, p);
-  }
-  return p;
-}
-
-export function fetchOleqsBankUnit(id: string, baseUrl = DEFAULT_BASE): Promise<OleqsBankUnit> {
-  const key = `${baseUrl}|${id}`;
-  let p = unitCache.get(key);
-  if (!p) {
-    p = fetch(`${baseUrl}/units/${encodeURIComponent(id)}.json`)
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`無法載入段考題庫章節：HTTP ${res.status}`);
-        return (await res.json()) as OleqsBankUnit;
-      })
-      .catch((err: unknown) => {
-        unitCache.delete(key);
-        throw err;
-      });
-    unitCache.set(key, p);
-  }
-  return p;
 }
 
 /** 章節在指定難度下各題型可用題數 */
@@ -203,31 +197,30 @@ const SUBJECT_NAMES: Record<string, string> = {
   chemistry: '化學',
 };
 
-/**
- * 段考題庫章節 → TextbookModule（只有 exercises）。
- * 同難度內隨機排序，讓每次組卷抽到不同題目；random 可注入以利測試。
- */
+/** 伺服器題目 → 課本練習題格式 */
+export function oleqsQuestionToExercise(q: OleqsBankQuestion): TextbookExercise {
+  return {
+    exercise_id: q.id,
+    type: q.t,
+    level: q.l,
+    question_md: q.q,
+    options: q.o,
+    answer: q.a,
+    explanation_md: q.e ? q.e : `參考答案：${q.a}${q.src ? `（${q.src}）` : ''}`,
+    source_label: q.src,
+    ...(q.im?.length
+      ? { figures: q.im.map(([key, w]) => ({ src: `${OLEQS_IMAGE_SCHEME}${key}`, width: oleqsFigureWidth(w) })) }
+      : {}),
+  };
+}
+
+/** 章節 → TextbookModule（只有 exercises），id 為 oleqs-<章節id> */
 export function oleqsUnitToModule(
-  unit: OleqsBankUnit,
+  unit: OleqsBankUnitMeta,
+  questions: OleqsBankQuestion[],
   random: () => number = Math.random,
-  imageBase: string = oleqsImageBase(),
 ): TextbookModule {
-  const exercises: TextbookExercise[] = unit.questions.map((q) => {
-    const [paperId, label] = unit.papers[q.p] ?? ['', ''];
-    return {
-      exercise_id: paperId ? `${paperId}_${q.k}` : q.k,
-      type: q.t,
-      level: q.l,
-      question_md: q.q,
-      options: q.o,
-      answer: q.a,
-      explanation_md: q.e ? q.e : `參考答案：${q.a}（${label}）`,
-      source_label: label,
-      ...(q.im?.length
-        ? { figures: q.im.map(([key, w]) => ({ src: `${imageBase}/${key}.webp`, width: oleqsFigureWidth(w) })) }
-        : {}),
-    };
-  });
+  const exercises = questions.filter((q) => q.u === unit.id).map(oleqsQuestionToExercise);
   const byLevel = (['basic', 'intermediate', 'advanced'] as LevelName[]).flatMap((lv) =>
     shuffled(
       exercises.filter((e) => e.level === lv),
@@ -253,4 +246,11 @@ export function oleqsUnitToModule(
     concepts: [],
     exercises: byLevel,
   };
+}
+
+/** 伺服器結果 → 依章節分組的 TextbookModule（沒有題目的章節略過） */
+export function oleqsResultToModules(result: OleqsBankResult, random: () => number = Math.random): TextbookModule[] {
+  return result.units
+    .map((u) => oleqsUnitToModule(u, result.questions, random))
+    .filter((m) => m.exercises.length > 0);
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""下載段考題庫附圖並轉成灰階 WebP（apps/web/public/oleqs-img/<key>.webp）。
+"""下載段考題庫附圖並轉成灰階 WebP（.oleqs-build/img/<key>.webp）。
 
 需求：Pillow；環境變數或 repo 根目錄 .env.local 的 OLEQS_SITE_CODE（選題網站通行碼，勿提交）。
 清單來自 build-bank.mjs 產生的 needed.json；已下載的檔案會略過，可重複執行。
@@ -19,7 +19,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-IMG = ROOT / "apps/web/public/oleqs-img"
+IMG = ROOT / ".oleqs-build/img"
 SITE = os.environ.get("OLEQS_SITE_URL", "https://ole-qs.vercel.app")
 MAX_W = 900
 

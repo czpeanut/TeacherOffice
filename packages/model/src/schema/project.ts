@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { LessonRecordingMetaSchema } from './lesson.js';
 
-export const CURRENT_SCHEMA_VERSION = 4;
+export const CURRENT_SCHEMA_VERSION = 5;
 
 export const SubjectSchema = z.enum([
   'general',
