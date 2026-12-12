@@ -1972,14 +1972,26 @@ function FigureView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   const svgMarkup = mermaidCode ? mermaidToSvg(mermaidCode) : ((node.attrs.svgMarkup as string) ?? '');
   const imageDataUrl = (node.attrs.imageDataUrl as string) ?? '';
   const widthPercent = Number(node.attrs.widthPercent ?? 60);
+  /** 圖片固定寬度（版面百分比，0＝依原尺寸，最高 16rem） */
+  const imageWidth = Number(node.attrs.imageWidth ?? 0);
 
   return (
     <NodeViewWrapper
-      className="my-3 border border-slate-300 bg-white p-3 text-center"
+      className={
+        imageWidth > 0
+          ? 'group relative my-2 bg-white text-center'
+          : 'my-3 border border-slate-300 bg-white p-3 text-center'
+      }
       contentEditable={false}
     >
-      <div className="mb-2 flex items-center justify-between text-xs text-slate-400 print:hidden">
-        <span>圖表（{kind}）</span>
+      <div
+        className={
+          imageWidth > 0
+            ? 'absolute right-0 top-0 hidden text-xs group-hover:block print:hidden'
+            : 'mb-2 flex items-center justify-between text-xs text-slate-400 print:hidden'
+        }
+      >
+        {imageWidth > 0 ? null : <span>圖表（{kind}）</span>}
         <button type="button" onClick={deleteNode} className="text-rose-500 cursor-pointer">
           <Trash2 className="h-3.5 w-3.5" />
         </button>
@@ -1991,20 +2003,27 @@ function FigureView({ node, updateAttributes, deleteNode }: NodeViewProps) {
           dangerouslySetInnerHTML={{ __html: svgMarkup }}
         />
       ) : imageDataUrl ? (
-        <img src={imageDataUrl} alt={caption || 'figure'} className="mx-auto max-h-64" />
+        <img
+          src={imageDataUrl}
+          alt={caption || 'figure'}
+          className={imageWidth > 0 ? 'mx-auto h-auto' : 'mx-auto max-h-64'}
+          style={imageWidth > 0 ? { width: `${Math.min(100, imageWidth)}%` } : undefined}
+        />
       ) : (
         <div className="flex h-24 items-center justify-center border border-dashed border-slate-300 text-xs text-slate-400">
           可從「3D 立體模組」一鍵插入線稿，或貼上圖片
         </div>
       )}
-      <MathEditableText
-        value={caption}
-        onChange={(val) => updateAttributes({ caption: val })}
-        placeholder="輸入圖說（選填）"
-        align="center"
-        className="mt-2 inline-flex w-full justify-center text-xs text-slate-600"
-        inputClassName="mt-2 w-full text-center text-xs text-slate-600 focus:bg-slate-50 focus:outline-none"
-      />
+      {(imageWidth === 0 || caption) && (
+        <MathEditableText
+          value={caption}
+          onChange={(val) => updateAttributes({ caption: val })}
+          placeholder="輸入圖說（選填）"
+          align="center"
+          className="mt-2 inline-flex w-full justify-center text-xs text-slate-600"
+          inputClassName="mt-2 w-full text-center text-xs text-slate-600 focus:bg-slate-50 focus:outline-none"
+        />
+      )}
     </NodeViewWrapper>
   );
 }
@@ -2023,6 +2042,7 @@ export const FigureExtension = Node.create({
       mermaidCode: { default: '' },
       imageDataUrl: { default: '' },
       widthPercent: { default: 60 },
+      imageWidth: { default: 0 },
     };
   },
   parseHTML() {

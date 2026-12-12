@@ -94,6 +94,8 @@ export interface TextbookExercise {
   explanation_md: string;
   /** 歷屆段考題出處（例：111 台中五權 八上第1次段考） */
   source_label?: string;
+  /** 題幹附圖（src 可為網址或 data URL；width 為版面寬度百分比） */
+  figures?: Array<{ src: string; width: number }>;
 }
 
 export interface TextbookModule {
@@ -398,6 +400,7 @@ function textbookExerciseToTipTapExercise(
 ): Record<string, unknown> {
   const exContent: Array<Record<string, unknown>> = [
     ...markdownToParagraphNodes(ex.question_md),
+    ...exerciseFigureNodes(ex),
   ];
 
   if (
@@ -454,12 +457,22 @@ function textbookExerciseToTipTapExercise(
   };
 }
 
+function exerciseFigureNodes(ex: TextbookExercise): Array<Record<string, unknown>> {
+  return (ex.figures ?? []).map((fig) => ({
+    type: 'figure',
+    attrs: { kind: 'image', caption: '', imageDataUrl: fig.src, imageWidth: fig.width },
+  }));
+}
+
 function textbookExerciseToTipTapExample(
   modId: string,
   ex: TextbookExercise,
   title: string,
 ): Record<string, unknown> {
-  const content: Array<Record<string, unknown>> = [...markdownToParagraphNodes(ex.question_md)];
+  const content: Array<Record<string, unknown>> = [
+    ...markdownToParagraphNodes(ex.question_md),
+    ...exerciseFigureNodes(ex),
+  ];
   if (
     (ex.type === 'single_choice' || ex.type === 'multi_choice') &&
     Array.isArray(ex.options) &&
@@ -746,6 +759,8 @@ export interface ScopedPickerQuestion {
   knowledgePoints: string[];
   questionTypeLabel: string;
   stemMarkdown: string;
+  /** 題幹附圖網址（預覽用） */
+  figures?: string[];
   options?: string[];
   answerLabel?: string;
   exerciseNode: Record<string, unknown>;
@@ -853,6 +868,7 @@ export function extractScopedPickerQuestions(
         knowledgePoints: kps,
         questionTypeLabel: EXERCISE_TYPE_LABELS[ex.type] ?? '練習題',
         stemMarkdown: ex.question_md,
+        ...(ex.figures?.length ? { figures: ex.figures.map((f) => f.src) } : {}),
         options: ex.options,
         answerLabel: ex.answer,
         exerciseNode: textbookExerciseToTipTapExercise(mod.id, ex, kps),

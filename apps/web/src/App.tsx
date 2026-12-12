@@ -12,6 +12,7 @@ import { DOCUMENT_STYLE_THEMES, EXAM_STYLE_THEMES } from '@lectern/editor';
 import {
   buildAssistedExamContent,
   fetchOleqsBankUnit,
+  inlineOleqsFigures,
   oleqsUnitToModule,
   buildAssistedHandoutContent,
   fetchTextbookModule,
@@ -199,7 +200,7 @@ export function App() {
         id: 'ch-1',
         title: payload.name,
         type: 'doc',
-        content: content as Parameters<typeof idbStorage.saveChapter>[1]['content'],
+        content: (await inlineOleqsFigures(content)) as Parameters<typeof idbStorage.saveChapter>[1]['content'],
       });
       await refreshProjects();
       setActiveStorage(idbStorage);

@@ -40,6 +40,71 @@ export interface OleqsBankQuestion {
   e?: string;
   /** 1 = 原卷附答案卷 */
   v?: 1;
+  /** 題幹附圖：[圖檔鍵, 寬 px, 高 px] */
+  im?: Array<[string, number, number]>;
+}
+
+const PAGES_IMAGE_BASE = 'https://czpeanut.github.io/TeacherOffice/oleqs-img';
+
+/** 附圖網址根：網站同源讀取；桌面版（未打包附圖）改讀 GitHub Pages */
+export function oleqsImageBase(): string {
+  if (typeof location === 'undefined') return PAGES_IMAGE_BASE;
+  const web = /^https?:$/.test(location.protocol) && !location.hostname.endsWith('tauri.localhost');
+  return web ? new URL('./oleqs-img', location.href).href.replace(/\/$/, '') : PAGES_IMAGE_BASE;
+}
+
+/** 依原圖像素寬估算版面寬度百分比（掃描約 150 dpi，A4 內文寬約 1000 px） */
+export function oleqsFigureWidth(px: number): number {
+  return Math.max(20, Math.min(85, Math.round(px / 10)));
+}
+
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+}
+
+/**
+ * 把內容中段考附圖的網址換成 data URL，讓專案離線、匯出 .lectern 後仍可顯示。
+ * 讀取失敗的圖保留原網址。
+ */
+export async function inlineOleqsFigures<T>(content: T, base = oleqsImageBase()): Promise<T> {
+  const nodes: Array<Record<string, unknown>> = [];
+  const walk = (n: unknown) => {
+    if (Array.isArray(n)) n.forEach(walk);
+    else if (n && typeof n === 'object') {
+      const obj = n as Record<string, unknown>;
+      const attrs = obj.attrs as Record<string, unknown> | undefined;
+      if (obj.type === 'figure' && typeof attrs?.imageDataUrl === 'string' && attrs.imageDataUrl.startsWith(base)) {
+        nodes.push(attrs);
+      }
+      walk(obj.content);
+    }
+  };
+  walk(content);
+  const cache = new Map<string, Promise<string>>();
+  await Promise.all(
+    nodes.map(async (attrs) => {
+      const url = attrs.imageDataUrl as string;
+      let p = cache.get(url);
+      if (!p) {
+        p = fetch(url).then((r) => {
+          if (!r.ok) throw new Error(String(r.status));
+          return r.blob().then(blobToDataUrl);
+        });
+        cache.set(url, p);
+      }
+      try {
+        attrs.imageDataUrl = await p;
+      } catch {
+        /* 保留網址 */
+      }
+    }),
+  );
+  return content;
 }
 
 export interface OleqsBankUnit extends Omit<OleqsBankUnitMeta, 'n' | 'total'> {
@@ -142,7 +207,11 @@ const SUBJECT_NAMES: Record<string, string> = {
  * 段考題庫章節 → TextbookModule（只有 exercises）。
  * 同難度內隨機排序，讓每次組卷抽到不同題目；random 可注入以利測試。
  */
-export function oleqsUnitToModule(unit: OleqsBankUnit, random: () => number = Math.random): TextbookModule {
+export function oleqsUnitToModule(
+  unit: OleqsBankUnit,
+  random: () => number = Math.random,
+  imageBase: string = oleqsImageBase(),
+): TextbookModule {
   const exercises: TextbookExercise[] = unit.questions.map((q) => {
     const [paperId, label] = unit.papers[q.p] ?? ['', ''];
     return {
@@ -154,6 +223,9 @@ export function oleqsUnitToModule(unit: OleqsBankUnit, random: () => number = Ma
       answer: q.a,
       explanation_md: q.e ? q.e : `參考答案：${q.a}（${label}）`,
       source_label: label,
+      ...(q.im?.length
+        ? { figures: q.im.map(([key, w]) => ({ src: `${imageBase}/${key}.webp`, width: oleqsFigureWidth(w) })) }
+        : {}),
     };
   });
   const byLevel = (['basic', 'intermediate', 'advanced'] as LevelName[]).flatMap((lv) =>
