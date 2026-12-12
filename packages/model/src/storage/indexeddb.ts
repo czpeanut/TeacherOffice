@@ -105,6 +105,8 @@ export class IndexedDbStorageAdapter implements StorageAdapter {
       grade: input.grade,
       stage: input.stage,
       authorCredit: input.authorCredit ?? '',
+      ...(input.audience?.trim() ? { audience: input.audience.trim() } : {}),
+      ...(input.bankUnitIds?.length ? { bankUnitIds: input.bankUnitIds } : {}),
       chapters: [{ id: firstChapterId, title: '第 1 章' }],
       boards: [{ id: firstBoardId, title: '教學白板 1' }],
       createdAt: now,

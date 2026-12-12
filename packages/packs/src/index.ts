@@ -7,5 +7,6 @@ export * from './oleqsClient.js';
 export * from './oleqsBank.js';
 export * from './curriculumConcepts.js';
 export * from './modularTextbook.js';
+export * from './practiceHistory.js';
 export * from './ommlToLatex.js';
 export { mathTypeOleToLatex, mtefToLatex, equationNativeToMtef } from './mtefToLatex.js';

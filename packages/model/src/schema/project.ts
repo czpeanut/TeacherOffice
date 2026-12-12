@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { LessonRecordingMetaSchema } from './lesson.js';
 
-export const CURRENT_SCHEMA_VERSION = 5;
+export const CURRENT_SCHEMA_VERSION = 6;
 
 export const SubjectSchema = z.enum([
   'general',
@@ -108,6 +108,10 @@ export const ProjectMetaSchema = z.object({
   grade: z.number().int().min(7).max(12).optional(),
   stage: z.enum(['junior_high', 'senior_high']).optional(),
   authorCredit: z.string().default(''),
+  /** 施測對象（班級名稱，如「801」）；只記班級，不記學生個資（v6 起） */
+  audience: z.string().trim().max(40).optional(),
+  /** 建立時勾選的歷屆段考題庫章節 id（v6 起） */
+  bankUnitIds: z.array(z.string()).optional(),
   choiceStyle: ChoiceStyleSchema.default('alpha'),
   numbering: z
     .object({

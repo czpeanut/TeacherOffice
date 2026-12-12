@@ -78,3 +78,22 @@ export function createBankSource(getBackend: () => Promise<SupabaseBackend>): Ol
     },
   };
 }
+
+const BANK_PUB_KEY = 'pageout.bankPub.';
+
+/** 老師最近選用的段考題庫版本（依分科記憶，抽屜與精靈共用） */
+export function readBankPub(subj: string): string | null {
+  try {
+    return localStorage.getItem(BANK_PUB_KEY + subj);
+  } catch {
+    return null;
+  }
+}
+
+export function rememberBankPub(subj: string, pub: string): void {
+  try {
+    localStorage.setItem(BANK_PUB_KEY + subj, pub);
+  } catch {
+    /* 無痕模式等：忽略 */
+  }
+}

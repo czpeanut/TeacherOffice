@@ -9,6 +9,8 @@ import {
   fetchTextbookModule,
   oleqsResultToModules,
   parseStemWithInlineMath,
+  suggestOleqsUnitsForSections,
+  type PracticeSummary,
   QuestionBankStore,
   type OleqsBankUnitMeta,
   type QuestionDifficultyLevel,
@@ -19,7 +21,8 @@ import {
 import { Button, RollingTriangleLoader } from '@lectern/ui';
 import { BookPlus, Check, ChevronDown, ChevronUp, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
 import { SUBJECT_LABELS } from '../labels.js';
-import type { BankAccess } from '../cloud/bankSource.js';
+import { readBankPub, rememberBankPub, type BankAccess } from '../cloud/bankSource.js';
+import { PRACTICE_TYPE_LABELS, formatPracticeDate } from '../practice/usePracticeHistory.js';
 
 const BANK_PAGE = 40;
 
@@ -61,6 +64,14 @@ export interface ScopedQuestionPickerDrawerProps {
   onClose: () => void;
   /** 歷屆段考題庫（雲端，需登入） */
   bank?: BankAccess;
+  /** 施測對象（班級）過去寫過的題目彙整 */
+  practice?: PracticeSummary | null;
+  /** 修改施測對象（班級名稱） */
+  onUpdateAudience?: (audience: string) => void;
+  /** 段考題庫章節勾選變更時回存專案 */
+  onUpdateBankUnits?: (unitIds: string[]) => void;
+  /** 既有施測對象清單（供選單） */
+  audienceOptions?: string[];
 }
 
 const BANK_SUBJECT_NAMES: Record<string, string> = {
@@ -151,6 +162,10 @@ export function ScopedQuestionPickerDrawer({
   onUpdateSelectedSections,
   onClose,
   bank,
+  practice,
+  onUpdateAudience,
+  onUpdateBankUnits,
+  audienceOptions = [],
 }: ScopedQuestionPickerDrawerProps) {
   const bankReady = bank?.state === 'ready';
   const [insertMode, setInsertMode] = useState<'exercise' | 'example'>(defaultAs);
@@ -170,7 +185,12 @@ export function ScopedQuestionPickerDrawer({
   const [bankUnits, setBankUnits] = useState<OleqsBankUnitMeta[]>([]);
   const [bankPub, setBankPub] = useState('');
   const [bankSubj, setBankSubj] = useState('');
-  const [activeBankIds, setActiveBankIds] = useState<string[]>([]);
+  const [activeBankIds, setActiveBankIds] = useState<string[]>(project.bankUnitIds ?? []);
+  /** 老師手動勾選過段考章節後，不再依課本章節自動對應 */
+  const [bankTouched, setBankTouched] = useState((project.bankUnitIds?.length ?? 0) > 0);
+  const [practiceFilter, setPracticeFilter] = useState<'all' | 'fresh' | 'seen'>('all');
+  const [audienceDraft, setAudienceDraft] = useState(project.audience ?? '');
+  useEffect(() => setAudienceDraft(project.audience ?? ''), [project.audience]);
   const [bankQuestions, setBankQuestions] = useState<ScopedPickerQuestion[]>([]);
   const [bankTotal, setBankTotal] = useState(0);
   const [bankError, setBankError] = useState<string | null>(null);
@@ -232,7 +252,16 @@ export function ScopedQuestionPickerDrawer({
   const sectionIndexMap = useMemo(() => {
     const map = new Map<
       string,
-      { id: string; code: string; title: string; unitTitle: string; subjectName: string; gradeLabel: string; modulePath: string }
+      {
+        id: string;
+        code: string;
+        title: string;
+        unitTitle: string;
+        subjectName: string;
+        gradeLabel: string;
+        modulePath: string;
+        semester: string;
+      }
     >();
     if (!textbookIndex) return map;
     for (const g of textbookIndex.grades) {
@@ -251,6 +280,7 @@ export function ScopedQuestionPickerDrawer({
               subjectName: sub.subject_name,
               gradeLabel,
               modulePath: sec.module_path,
+              semester: unit.semester,
             });
           }
         }
@@ -452,7 +482,41 @@ export function ScopedQuestionPickerDrawer({
     for (const u of bankUnitsForSubj) totals.set(u.pub, (totals.get(u.pub) ?? 0) + u.total);
     return [...totals.entries()].sort((x, y) => y[1] - x[1]).map(([p]) => p);
   }, [bankUnitsForSubj]);
-  const effectiveBankPub = bankPubs.includes(bankPub) ? bankPub : (bankPubs[0] ?? '');
+  const rememberedPub = effectiveBankSubj ? readBankPub(effectiveBankSubj) : null;
+  const effectiveBankPub = bankPubs.includes(bankPub)
+    ? bankPub
+    : rememberedPub !== null && bankPubs.includes(rememberedPub)
+      ? rememberedPub
+      : (bankPubs[0] ?? '');
+
+  // 依目前的課本模組章節自動勾選對應的段考題庫章節（老師未手動調整前）
+  useEffect(() => {
+    if (bankTouched || !bankReady || bankUnitsForSubj.length === 0 || sectionIndexMap.size === 0) return;
+    const candidates = bankUnitsForSubj.filter((u) => u.pub === effectiveBankPub || u.pub === '');
+    const sections = activeSectionIds
+      .map((id) => sectionIndexMap.get(id))
+      .filter((x): x is NonNullable<typeof x> => Boolean(x))
+      .map((x) => ({ title: x.title, semester: x.semester }));
+    const next = suggestOleqsUnitsForSections(sections, candidates);
+    setActiveBankIds((prev) => (prev.length === next.length && prev.every((id, i) => id === next[i]) ? prev : next));
+  }, [bankTouched, bankReady, bankUnitsForSubj, effectiveBankPub, activeSectionIds, sectionIndexMap]);
+
+  const toggleBankUnit = (id: string) => {
+    setBankTouched(true);
+    const next = activeBankIds.includes(id) ? activeBankIds.filter((x) => x !== id) : [...activeBankIds, id];
+    setActiveBankIds(next);
+    onUpdateBankUnits?.(next);
+  };
+
+  const choosePub = (p: string) => {
+    setBankPub(p);
+    if (effectiveBankSubj) rememberBankPub(effectiveBankSubj, p);
+    // 換版本：清掉舊版本的勾選，重新依課本章節對應
+    setBankTouched(false);
+    onUpdateBankUnits?.([]);
+  };
+
+  const practiceSeenOf = (q: ScopedPickerQuestion) => (q.sourceRef ? practice?.seen.get(q.sourceRef) : undefined);
 
   const allQuestions = useMemo(
     () => [...moduleQuestions, ...bankQuestions, ...extraBankQuestions],
@@ -488,6 +552,10 @@ export function ScopedQuestionPickerDrawer({
 
     return allQuestions.filter((q) => {
       if (difficultyFilter !== 'all' && q.difficulty !== difficultyFilter) return false;
+      if (practiceFilter !== 'all' && practice) {
+        const seen = Boolean(q.sourceRef && practice.seen.has(q.sourceRef));
+        if (practiceFilter === 'seen' ? !seen : seen) return false;
+      }
       if (knowledgePointStats.length > 0) {
         if (activeKpCount === 0) return false;
         if (!q.knowledgePoints.some((kp) => !uncheckedKps.has(kp))) return false;
@@ -498,7 +566,7 @@ export function ScopedQuestionPickerDrawer({
       }
       return true;
     });
-  }, [allQuestions, difficultyFilter, uncheckedKps, knowledgePointStats.length, activeKpCount, searchQuery]);
+  }, [allQuestions, difficultyFilter, uncheckedKps, knowledgePointStats.length, activeKpCount, searchQuery, practiceFilter, practice]);
 
   const toggleKnowledgePoint = (kp: string) => {
     setUncheckedKps((prev) => {
@@ -662,7 +730,7 @@ export function ScopedQuestionPickerDrawer({
                       <button
                         key={p || 'std'}
                         type="button"
-                        onClick={() => setBankPub(p)}
+                        onClick={() => choosePub(p)}
                         className={`border px-1.5 py-0.5 text-[11px] font-bold cursor-pointer ${
                           p === effectiveBankPub ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-300 text-slate-600'
                         }`}
@@ -679,11 +747,7 @@ export function ScopedQuestionPickerDrawer({
                         <input
                           type="checkbox"
                           checked={activeBankIds.includes(u.id)}
-                          onChange={() =>
-                            setActiveBankIds((prev) =>
-                              prev.includes(u.id) ? prev.filter((x) => x !== u.id) : [...prev, u.id],
-                            )
-                          }
+                          onChange={() => toggleBankUnit(u.id)}
                           data-drawer-bank-unit={u.code}
                         />
                         <span className="font-mono text-[11px] text-slate-500">{u.lv === 'J' ? (u.s === 2 ? '下' : '上') : ''}{u.code}</span>
@@ -726,6 +790,72 @@ export function ScopedQuestionPickerDrawer({
           </div>
         )}
       </div>
+
+      {/* 施測對象與班級練習紀錄 */}
+      {onUpdateAudience && (
+        <div className="shrink-0 border-b border-slate-300 bg-white px-2.5 py-2 text-xs space-y-1.5" data-practice-panel="">
+          <div className="flex items-center gap-1.5">
+            <span className="shrink-0 font-bold text-slate-700">施測對象</span>
+            <input
+              type="text"
+              list="pageout-audience-options"
+              value={audienceDraft}
+              maxLength={40}
+              placeholder="班級，如 801"
+              onChange={(e) => setAudienceDraft(e.target.value)}
+              onBlur={() => {
+                if (audienceDraft.trim() !== (project.audience ?? '')) onUpdateAudience(audienceDraft.trim());
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
+              }}
+              className="h-7 min-w-0 flex-1 border border-slate-300 px-2 focus:border-slate-900 focus:outline-none"
+              data-audience-input=""
+            />
+            <datalist id="pageout-audience-options">
+              {audienceOptions.map((a) => (
+                <option key={a} value={a} />
+              ))}
+            </datalist>
+          </div>
+          {practice && practice.documentCount > 0 ? (
+            <>
+              <div className="text-[11px] text-slate-600" data-practice-summary="">
+                {practice.audience} 已寫過 {practice.documentCount} 份、{practice.questionCount} 題：
+                {Object.entries(practice.typeCounts)
+                  .sort((a, b) => b[1] - a[1])
+                  .map(([t, n]) => `${PRACTICE_TYPE_LABELS[t] ?? t} ${n}`)
+                  .join('、')}
+              </div>
+              <div className="grid grid-cols-3 border border-slate-300 bg-slate-50">
+                {(
+                  [
+                    ['all', '全部題目'],
+                    ['fresh', '未練習過'],
+                    ['seen', '重複練習'],
+                  ] as const
+                ).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setPracticeFilter(id)}
+                    data-practice-filter={id}
+                    className={`border-r last:border-r-0 border-slate-300 py-1 text-center font-semibold cursor-pointer ${
+                      practiceFilter === id ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-200/70'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : (
+            <div className="text-[11px] text-slate-500">
+              {project.audience ? `${project.audience} 尚無練習紀錄；之後出題會標示寫過的題目。` : '設定班級後，會標示此班寫過的題目與題型。'}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Filters: Difficulty + Knowledge Points (Default All Selected) + Search */}
       <div className="shrink-0 border-b border-slate-300 bg-white p-2.5 space-y-2">
@@ -835,6 +965,34 @@ export function ScopedQuestionPickerDrawer({
 
       {/* Question List */}
       <div className="flex-1 overflow-y-auto bg-slate-50 p-3 space-y-2.5">
+        {bank && !bankReady && bank.state !== 'loading' && (
+          <div className="flex items-center gap-2 border border-[#12766e] bg-white p-2 text-xs text-slate-700" data-drawer-bank-hint="">
+            <span className="flex-1">
+              {bank.state === 'beta'
+                ? '歷屆段考題庫：開發中，暫未開放。'
+                : bank.state === 'consent'
+                  ? '歷屆段考題庫：請先在雲端面板完成同意條款。'
+                  : '登入後即可在這裡挑選各校歷屆段考題。'}
+            </span>
+            {bank.state !== 'beta' && (
+              <button type="button" onClick={bank.onLogin} className="shrink-0 cursor-pointer bg-[#12766e] px-2 py-1 font-bold text-white">
+                {bank.state === 'consent' ? '開啟雲端面板' : '登入'}
+              </button>
+            )}
+          </div>
+        )}
+        {bankReady && bankUnits.length > 0 && activeBankIds.length === 0 && (
+          <div className="flex items-center gap-2 border border-[#12766e] bg-white p-2 text-xs text-slate-700" data-drawer-bank-hint="">
+            <span className="flex-1">目前的課本章節找不到對應的段考題庫章節，請手動選擇。</span>
+            <button
+              type="button"
+              onClick={() => setScopeEditorOpen(true)}
+              className="shrink-0 cursor-pointer bg-[#12766e] px-2 py-1 font-bold text-white"
+            >
+              選擇段考章節
+            </button>
+          </div>
+        )}
         {loading ? (
           <RollingTriangleLoader compact label="載入範圍題庫與知識點…" />
         ) : filteredQuestions.length === 0 ? (
@@ -860,6 +1018,7 @@ export function ScopedQuestionPickerDrawer({
             const nodeId = String((q.exerciseNode.attrs as { id?: string } | undefined)?.id ?? '');
             const alreadyInDoc =
               recentlyInsertedIds.has(q.id) || (nodeId !== '' && existingNodeIds.has(nodeId));
+            const seenInfo = practiceSeenOf(q);
             const diffBadgeClass =
               q.difficulty === 'basic'
                 ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
@@ -898,11 +1057,22 @@ export function ScopedQuestionPickerDrawer({
                     </span>
                     <span className="text-[11px] font-medium text-slate-500">{q.sectionLabel}</span>
                   </label>
-                  {alreadyInDoc && (
-                    <span className="inline-flex items-center gap-0.5 bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">
-                      <Check className="h-3 w-3" /> 已在講義
-                    </span>
-                  )}
+                  <div className="flex items-center gap-1">
+                    {seenInfo && (
+                      <span
+                        className="border border-amber-500 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-800"
+                        title={`最近一次：${seenInfo.lastProjectName}`}
+                        data-practice-seen=""
+                      >
+                        {practice?.audience} 已練習{seenInfo.times > 1 ? ` ${seenInfo.times} 次` : ''}・{formatPracticeDate(seenInfo.lastDate)}
+                      </span>
+                    )}
+                    {alreadyInDoc && (
+                      <span className="inline-flex items-center gap-0.5 bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">
+                        <Check className="h-3 w-3" /> 已在講義
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="mb-1.5 flex flex-wrap gap-1">

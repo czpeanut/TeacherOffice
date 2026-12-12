@@ -18,6 +18,8 @@ export interface CreateProjectInput {
   grade?: number;
   stage?: 'junior_high' | 'senior_high';
   authorCredit?: string;
+  audience?: string;
+  bankUnitIds?: string[];
 }
 
 export interface StorageAdapter {
