@@ -2,7 +2,8 @@ import type { SupabaseBackend } from '@lectern/cloud';
 import { OleqsBankError, type OleqsBankResult, type OleqsBankSource, type OleqsBankUnitMeta } from '@lectern/packs';
 
 /** 段考題庫可用狀態：需登入且已同意雲端條款 */
-export type BankAccessState = 'ready' | 'signedOut' | 'consent' | 'loading';
+/** beta：已登入但不在內測白名單（開發中，暫未開放） */
+export type BankAccessState = 'ready' | 'signedOut' | 'consent' | 'loading' | 'beta';
 
 export interface BankAccess {
   source: OleqsBankSource;
@@ -15,6 +16,7 @@ function toBankError(err: unknown): OleqsBankError {
   const msg = err instanceof Error ? err.message : String(err);
   if (msg.includes('bank_login_required'))
     return new OleqsBankError('login', '請先登入並同意雲端條款，才能使用歷屆段考題。');
+  if (msg.includes('beta_not_allowed')) return new OleqsBankError('login', '開發中，暫未開放。');
   if (msg.includes('bank_daily_limit')) return new OleqsBankError('limit', '今日取題數已達上限，請明天再試。');
   return new OleqsBankError('network', `段考題庫連線失敗：${msg}`);
 }

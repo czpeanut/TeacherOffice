@@ -5,10 +5,30 @@
 
 begin;
 
--- 目前登入老師的 id（security definer：避免 teacher 表的 RLS 自我遞迴）
+-- 內測白名單（migrations/003_beta.sql）：登入帳號的 email 必須在名單內
+create or replace function pageout.beta_allowed() returns boolean
+  language sql stable security definer set search_path = pageout, pg_temp as $$
+  select exists (select 1 from pageout.beta_allow a join auth.users u on lower(u.email) = a.email
+                 where u.id = auth.uid())
+$$;
+revoke all on function pageout.beta_allowed() from public, anon;
+grant execute on function pageout.beta_allowed() to authenticated;
+
+-- 前端查詢：目前帳號是否開放內測
+create or replace function pageout.beta_status() returns boolean
+  language sql stable security definer set search_path = pageout, pg_temp as $$
+  select pageout.beta_allowed()
+$$;
+revoke all on function pageout.beta_status() from public, anon;
+grant execute on function pageout.beta_status() to authenticated;
+
+alter table pageout.beta_allow enable row level security;
+revoke all on pageout.beta_allow from authenticated;
+
+-- 目前登入老師的 id（security definer：避免 teacher 表的 RLS 自我遞迴）；不在白名單時為 null
 create or replace function pageout.current_teacher_id() returns text
   language sql stable security definer set search_path = pageout, pg_temp as $$
-  select id from pageout.teacher where auth_uid = auth.uid() and deleted_at is null
+  select id from pageout.teacher where auth_uid = auth.uid() and deleted_at is null and pageout.beta_allowed()
 $$;
 revoke all on function pageout.current_teacher_id() from public;
 grant execute on function pageout.current_teacher_id() to authenticated;
@@ -38,8 +58,8 @@ alter table pageout.schema_migrations enable row level security;
 -- teacher：只能看到、建立、修改自己那一列
 drop policy if exists own_teacher on pageout.teacher;
 create policy own_teacher on pageout.teacher for all to authenticated
-  using (auth_uid = auth.uid())
-  with check (auth_uid = auth.uid());
+  using (auth_uid = auth.uid() and pageout.beta_allowed())
+  with check (auth_uid = auth.uid() and pageout.beta_allowed());
 
 -- 直接屬於老師的資料表
 do $$
@@ -122,6 +142,9 @@ create or replace function pageout.bank_teacher() returns text
   language plpgsql stable security definer set search_path = pageout, pg_temp as $$
 declare tid text := pageout.current_teacher_id();
 begin
+  if not pageout.beta_allowed() then
+    raise exception 'beta_not_allowed' using errcode = '42501';
+  end if;
   if tid is null then
     raise exception 'bank_login_required' using errcode = '28000';
   end if;

@@ -621,8 +621,14 @@ export function ScopedQuestionPickerDrawer({
               <div className="space-y-1 border-b border-slate-200 pb-2" data-drawer-bank-login="">
                 <div className="font-bold text-slate-700">歷屆段考題庫</div>
                 <div className="flex items-center gap-2 text-[11px] text-slate-500">
-                  <span>{bank?.state === 'consent' ? '請在雲端面板完成同意條款後使用。' : '登入後可依章節挑選各校段考題。'}</span>
-                  {bank && bank.state !== 'loading' && (
+                  <span>
+                    {bank?.state === 'beta'
+                      ? '開發中，暫未開放。'
+                      : bank?.state === 'consent'
+                        ? '請在雲端面板完成同意條款後使用。'
+                        : '登入後可依章節挑選各校段考題。'}
+                  </span>
+                  {bank && bank.state !== 'loading' && bank.state !== 'beta' && (
                     <button
                       type="button"
                       onClick={bank.onLogin}

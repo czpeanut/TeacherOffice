@@ -185,6 +185,13 @@ export class SupabaseBackend implements CloudBackend {
     if (error) throw new Error(error.message);
   }
 
+  // ---------- 內測白名單 ----------
+
+  /** 目前登入帳號是否在內測白名單（pageout.beta_status） */
+  async betaStatus(): Promise<boolean> {
+    return (await this.rpc<boolean>('beta_status', {})) === true;
+  }
+
   // ---------- 段考題庫（pageout.bank_* 函式） ----------
 
   async rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {

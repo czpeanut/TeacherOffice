@@ -641,7 +641,7 @@ export function CreateProjectModal({ mode, onClose, onCreate, bank }: CreateProj
                         {([
                           [
                             'bank',
-                            `歷屆段考題${!bankReady ? '（需登入）' : checkedBank.length ? `（已選 ${checkedBank.length}）` : ''}`,
+                            `歷屆段考題${bank?.state === 'beta' ? '（暫未開放）' : !bankReady ? '（需登入）' : checkedBank.length ? `（已選 ${checkedBank.length}）` : ''}`,
                           ],
                           ['textbook', `課本練習題${checkedSections.length ? `（已選 ${checkedSections.length}）` : ''}`],
                         ] as const).map(([id, text]) => (
@@ -691,7 +691,13 @@ export function CreateProjectModal({ mode, onClose, onCreate, bank }: CreateProj
                     </div>
                     {activeSource === 'bank' ? (
                       <div className="max-h-[46vh] overflow-y-auto divide-y divide-slate-100">
-                        {!bankReady ? (
+                        {bank?.state === 'beta' ? (
+                          <div className="space-y-2 p-6 text-center text-xs text-slate-600" data-bank-beta="">
+                            <p className="font-bold text-slate-900">開發中，暫未開放</p>
+                            <p>歷屆段考題目前僅開放內測帳號。</p>
+                            <p className="text-[10px] text-slate-400">可以改用「課本練習題」組卷。</p>
+                          </div>
+                        ) : !bankReady ? (
                           <div className="space-y-3 p-6 text-center text-xs text-slate-600" data-bank-login="">
                             <p className="font-bold text-slate-900">歷屆段考題需登入後使用</p>
                             <p>
