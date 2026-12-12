@@ -751,7 +751,7 @@ export function CreateProjectModal({ mode, onClose, onCreate }: CreateProjectMod
                     )}
                     {activeSource === 'bank' && bankUnits.length > 0 && (
                       <div className="border-t border-slate-200 bg-slate-50 px-2 py-1.5 text-[10px] leading-snug text-slate-500">
-                        各校段考題（OLE-QS），已排除附圖題與題組。答案多由 AI 判讀，組卷後請核對。
+                        各校歷屆段考題，已排除附圖題與題組。
                       </div>
                     )}
                   </div>

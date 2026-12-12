@@ -145,8 +145,6 @@ const SUBJECT_NAMES: Record<string, string> = {
 export function oleqsUnitToModule(unit: OleqsBankUnit, random: () => number = Math.random): TextbookModule {
   const exercises: TextbookExercise[] = unit.questions.map((q) => {
     const [paperId, label] = unit.papers[q.p] ?? ['', ''];
-    const verified = q.v === 1;
-    const note = verified ? '原卷答案' : '答案經 AI 判讀，請核對';
     return {
       exercise_id: paperId ? `${paperId}_${q.k}` : q.k,
       type: q.t,
@@ -154,9 +152,8 @@ export function oleqsUnitToModule(unit: OleqsBankUnit, random: () => number = Ma
       question_md: q.q,
       options: q.o,
       answer: q.a,
-      explanation_md: q.e ? q.e : `參考答案：${q.a}（${label}；${note}）`,
+      explanation_md: q.e ? q.e : `參考答案：${q.a}（${label}）`,
       source_label: label,
-      answer_verified: verified,
     };
   });
   const byLevel = (['basic', 'intermediate', 'advanced'] as LevelName[]).flatMap((lv) =>
