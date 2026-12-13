@@ -1,0 +1,304 @@
+{
+  "id": "ext-phy-special-relativity",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "下",
+    "course_type": "延伸補充",
+    "subject": "physics",
+    "subject_name": "物理",
+    "unit_code": "ext",
+    "unit_title": "課外補充：近代物理與相對論專題",
+    "section_code": "EXT-P4",
+    "section_title": "【課外補充】狹義相對論基礎：時間膨脹、長度收縮與相對論動量能量",
+    "module_type": "extension",
+    "parent_section_id": "sh-12-phy-02-03",
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "課外補充",
+      "物理奧林匹亞",
+      "狹義相對論",
+      "時間膨脹",
+      "長度收縮",
+      "質能互換",
+      "勞倫茲因子"
+    ],
+    "estimated_minutes": 50
+  },
+  "learning_objectives": [
+    "理解愛因斯坦狹義相對論兩大基本假設及勞倫茲因子 $\\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}$ 的物理意義",
+    "熟練原時與原長的判別，計算時間膨脹 $\\Delta t = \\gamma \\Delta t_0$ 與長度收縮 $L = L_0 / \\gamma$",
+    "掌握相對論總能量 $E = \\gamma m_0 c^2$、動能 $K = (\\gamma - 1)m_0 c^2$ 與能量動量關係式 $E^2 = (pc)^2 + (m_0 c^2)^2$"
+  ],
+  "prerequisites": [
+    "sh-12-phy-02-03",
+    "sh-11-phy-01-01"
+  ],
+  "prerequisite_notes": [
+    "光速不變實驗背景",
+    "古典動能與動量守恆"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：狹義相對論兩大假設、原時與時間膨脹",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **勞倫茲因子**：$\\gamma = \\dfrac{1}{\\sqrt{1 - \\beta^2}} \\ge 1$（$\\beta = v/c$）。\n2. **時間膨脹**：$\\Delta t = \\gamma \\Delta t_0$（$\\Delta t_0$ 為兩事件發生於同一地點之原時）。"
+      },
+      "markdown_content": "### 一、狹義相對論兩大基本假設\n1. **相對性原理**：所有物理定律在一切慣性參考系中具有相同數學形式。\n2. **光速不變原理**：真空光速 $c \\approx 3.0 \\times 10^8\\ \\text{m/s}$ 在任何慣性系中測量皆為定值。",
+      "tables": [
+        {
+          "caption": "常見高速比率 β = v/c 與對應勞倫茲因子 γ 速查表",
+          "headers": [
+            "速率比 $\\beta = v/c$",
+            "$\\sqrt{1 - \\beta^2}$",
+            "勞倫茲因子 $\\gamma$",
+            "時間膨脹倍數"
+          ],
+          "rows": [
+            [
+              "$0.60c$",
+              "$0.80$",
+              "$1.25$",
+              "$1.25$ 倍"
+            ],
+            [
+              "$0.80c$",
+              "$0.60$",
+              "$1.67$（$5/3$）",
+              "$1.67$ 倍"
+            ],
+            [
+              "$0.866c$",
+              "$0.50$",
+              "$2.00$",
+              "$2.00$ 倍"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 EXT-P4-1：光鐘垂直往返路徑與時間膨脹幾何推導圖",
+          "alt_text": "靜止與高速移動光鐘內光子斜向折返路徑形成直角三角形",
+          "code": "<svg viewBox=\"0 0 540 175\" width=\"540\" height=\"175\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect width=\"540\" height=\"175\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"70\" y1=\"35\" x2=\"130\" y2=\"35\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"70\" y1=\"140\" x2=\"130\" y2=\"140\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"100\" y1=\"35\" x2=\"100\" y2=\"140\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">靜止系：原時 Δt0</text><line x1=\"240\" y1=\"140\" x2=\"340\" y2=\"35\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><line x1=\"340\" y1=\"35\" x2=\"440\" y2=\"140\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><line x1=\"340\" y1=\"35\" x2=\"340\" y2=\"140\" stroke=\"#94a3b8\" stroke-dasharray=\"3,3\"/><text x=\"340\" y=\"160\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">運動系：斜路徑更長 → Δt = γΔt0</text></svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "分不清哪個觀察者測得原時 $\\Delta t_0$。",
+          "correction": "只有與時鐘一起運動（兩事件同地點發生）的觀察者測得的才是原時 $\\Delta t_0$，其值為所有慣性系中最短。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：高空宇宙射線渺子壽命延長計算",
+          "problem_md": "渺子靜止壽命 $\\Delta t_0 = 2.2\\ \\mu\\text{s}$，以 $v = 0.995c$（$\\gamma \\approx 10$）飛行，求地面測得壽命與飛行距離。",
+          "hint_md": "$\\Delta t = \\gamma \\Delta t_0$，$d = v\\Delta t$。",
+          "solution_md": "$\\Delta t = 22\\ \\mu\\text{s}$，$d \\approx 6.6\\ \\text{km}$。",
+          "answer_md": "$\\Delta t = 22\\ \\mu\\text{s}$，$d \\approx 6.6\\ \\text{km}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：長度收縮（Length Contraction）與同時性的相對性",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **長度收縮公式**：$L = \\dfrac{L_0}{\\gamma}$（僅沿運動方向收縮，垂直方向不變）。\n2. **相對論速度疊加**：$u = \\dfrac{u' + v}{1 + u'v/c^2}$。"
+      },
+      "markdown_content": "### 一、渺子視角的互補解釋\n從地面系看，渺子因時間膨脹飛越 $6.6\\ \\text{km}$ 大氣層；從渺子靜止系看，大氣層厚度收縮為 $6.6 / 10 = 0.66\\ \\text{km}$，兩者物理結果完全一致。",
+      "tables": [
+        {
+          "caption": "原時 Δt0 與原長 L0 判別規則對照表",
+          "headers": [
+            "物理量",
+            "基準參考系定義",
+            "其他慣性系測量結果"
+          ],
+          "rows": [
+            [
+              "原時 $\\Delta t_0$",
+              "兩事件同地點發生的慣性系",
+              "時間膨脹：$\\Delta t = \\gamma \\Delta t_0$"
+            ],
+            [
+              "原長 $L_0$",
+              "待測物體靜止的慣性系",
+              "沿運動方向收縮：$L = L_0 / \\gamma$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-P4-2：高空渺子穿越地球大氣層的雙重視角互補圖",
+          "alt_text": "對比地面系時間膨脹與渺子系長度收縮的等價性",
+          "code": "flowchart TD\n    A[高空渺子抵達地表] --> B[地面系：大氣 6.6 km，渺子壽命 22 μs]\n    A --> C[渺子系：壽命 2.2 μs，大氣收縮為 0.66 km]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "以為高速飛行物體在三維空間等比例縮小。",
+          "correction": "長度收縮僅發生在平行於速度的方向，橫截面積不變。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 2：高速太空船的長度收縮計算",
+          "problem_md": "靜止全長 $L_0 = 100\\ \\text{m}$ 的太空船以 $v = 0.80c$ 飛過太空站，求太空站測得船長。",
+          "hint_md": "$v = 0.80c$ 時 $\\gamma = \\frac{5}{3}$。",
+          "solution_md": "$L = \\frac{100}{5/3} = 60\\ \\text{m}$。",
+          "answer_md": "$L = 60\\ \\text{m}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：相對論動量、總能量與質能互換 $E = mc^2$",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **總能量與動能**：$E = \\gamma m_0 c^2$，$K = (\\gamma - 1)m_0 c^2$。\n2. **能量—動量關係**：$E^2 = (pc)^2 + (m_0 c^2)^2$。"
+      },
+      "markdown_content": "### 一、光速極限的能量根源\n當 $v \\to c$ 時，$\\gamma \\to \\infty$，粒子動能趨於無窮大，故有靜止質量的粒子速率恆小於 $c$。",
+      "tables": [
+        {
+          "caption": "古典力學與狹義相對論動力學公式對照表",
+          "headers": [
+            "物理量",
+            "低速古典極限",
+            "狹義相對論精確公式"
+          ],
+          "rows": [
+            [
+              "動量 $p$",
+              "$m_0 v$",
+              "$\\gamma m_0 v$"
+            ],
+            [
+              "動能 $K$",
+              "$\\frac{1}{2}m_0 v^2$",
+              "$(\\gamma - 1)m_0 c^2$"
+            ],
+            [
+              "總能量 $E$",
+              "（古典力學無靜止能量概念）",
+              "$\\gamma m_0 c^2$"
+            ],
+            [
+              "動能與動量的關係",
+              "$K = \\dfrac{p^2}{2m_0}$",
+              "$E^2 = (pc)^2 + (m_0 c^2)^2$，$K = E - m_0c^2$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-P4-3：相對論能量、動量與靜止質量關係圖",
+          "alt_text": "流程圖展示總能量由靜止能量與動量項共同構成",
+          "code": "flowchart TD\n    A[\"靜止能量 m₀c²\"] --> C[\"總能量<br/>E = √((pc)² + (m₀c²)²)\"]\n    B[\"動量項 pc\"] --> C\n    C --> D[\"動能<br/>K = (γ − 1)m₀c²\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算高速動能仍套用 $K = \\frac{1}{2}(\\gamma m_0)v^2$。",
+          "correction": "必須使用 $K = (\\gamma - 1)m_0 c^2$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 3：質子動能等於靜止能量時的速率",
+          "problem_md": "質子動能 $K = m_0 c^2$ 時，求勞倫茲因子 $\\gamma$ 與速率 $v$。",
+          "hint_md": "由 $(\\gamma - 1)m_0 c^2 = m_0 c^2$ 得 $\\gamma = 2$。",
+          "solution_md": "$\\gamma = 2 \\implies v = \\frac{\\sqrt{3}}{2}c \\approx 0.866c$。",
+          "answer_md": "$\\gamma = 2$，$v = \\dfrac{\\sqrt{3}}{2}c \\approx 0.866c$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "太空船以 $v = 0.60c$ 飛行時，其勞倫茲因子 $\\gamma$ 為何？",
+      "options": [
+        "(A) $1.20$",
+        "(B) $1.25$",
+        "(C) $1.60$",
+        "(D) $1.67$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "$\\gamma = 1 / \\sqrt{1 - 0.36} = 1.25$，故選 (B)。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "某粒子靜止壽命 $3.0\\ \\mu\\text{s}$，以 $v = 0.80c$ 運動時實驗室測得壽命為何？",
+      "options": [
+        "(A) $1.8\\ \\mu\\text{s}$",
+        "(B) $3.0\\ \\mu\\text{s}$",
+        "(C) $4.8\\ \\mu\\text{s}$",
+        "(D) $5.0\\ \\mu\\text{s}$"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "$\\gamma = 5/3$，$\\Delta t = \\frac{5}{3} \\times 3.0 = 5.0\\ \\mu\\text{s}$，故選 (D)。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "某粒子總能量 $E = 3m_0 c^2$，其動量大小 $p$ 為何？",
+      "options": [
+        "(A) $2m_0 c$",
+        "(B) $\\sqrt{8}\\,m_0 c$",
+        "(C) $3m_0 c$",
+        "(D) $\\sqrt{10}\\,m_0 c$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "$(pc)^2 = (3m_0 c^2)^2 - (m_0 c^2)^2 = 8(m_0 c^2)^2 \\implies p = \\sqrt{8}\\,m_0 c$，故選 (B)。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "multi_choice",
+      "level": "advanced",
+      "question_md": "關於狹義相對論，下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 真空光速在所有慣性系中相同",
+        "(B) 高速物體在垂直運動方向也會收縮",
+        "(C) 光子能量與動量滿足 $E = pc$",
+        "(D) 同時性具有相對性",
+        "(E) 有質量粒子可被加速超越光速"
+      ],
+      "answer": "(A)(C)(D)",
+      "answer_display": "(A)(C)(D)",
+      "explanation_md": "垂直方向不收縮，有質量粒子速率恆小於 $c$，故選 (A)(C)(D)。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "電子靜止能量為 $0.511\\ \\text{MeV}$，加速至 $\\gamma = 5.0$ 時動能 $K$ 為何（取三位有效數字）？",
+      "answer": "2.04",
+      "answer_display": "$2.04\\ \\text{MeV}$",
+      "explanation_md": "$K = (5.0 - 1) \\times 0.511 = 2.044 \\approx 2.04\\ \\text{MeV}$。"
+    }
+  ]
+}

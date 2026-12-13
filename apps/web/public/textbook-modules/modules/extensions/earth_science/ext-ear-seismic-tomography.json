@@ -1,0 +1,312 @@
+{
+  "id": "ext-ear-seismic-tomography",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "全",
+    "course_type": "延伸補充",
+    "subject": "earth_science",
+    "subject_name": "地球科學",
+    "unit_code": "ext",
+    "unit_title": "課外補充：固體地球物理與地震波反演專題",
+    "section_code": "EXT-E1",
+    "section_title": "【課外補充】地震波走時反演、陰影帶與地球內部不連續面探測",
+    "module_type": "extension",
+    "parent_section_id": "sh-12-ear-01-01",
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "課外補充",
+      "地科奧林匹亞",
+      "地震波反演",
+      "P波與S波陰影帶",
+      "莫氏不連續面",
+      "古氏不連續面",
+      "海嘯波速"
+    ],
+    "estimated_minutes": 50
+  },
+  "learning_objectives": [
+    "能利用 P 波與 S 波走時差計算震源距離，並理解三測站交會定位法",
+    "掌握 P 波陰影帶（$103^\\circ\\sim 142^\\circ$）與 S 波陰影帶（$>103^\\circ$）如何揭示液態外核與固態內核",
+    "熟練莫氏、古氏、雷氏三大不連續面的深度與波速變化，以及矩震級與海嘯淺水波速計算"
+  ],
+  "prerequisites": [
+    "sh-12-ear-01-01",
+    "sh-10-ear-01-01"
+  ],
+  "prerequisite_notes": [
+    "板塊構造與地震成因",
+    "波動折射定律（司乃耳定律）基礎"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：地震波走時曲線（Travel-Time Curve）與震央距離反演",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **單測站震央距估算（大森公式）**：設 P 波波速 $v_P$、S 波波速 $v_S$，測站測得 S-P 到時差為 $\\Delta t = t_S - t_P$，則震源距離為：\n   $$d = \\frac{v_P \\cdot v_S}{v_P - v_S} \\cdot \\Delta t$$\n2. **三測站交會定位法**：分別以三座測站為圓心、反演之震央距為半徑畫圓，三圓共同交點即為震央位置。"
+      },
+      "markdown_content": "### 一、為何遠震觀測站會出現「P 波與 S 波陰影帶」？\n1. **S 波陰影帶（震央角 $103^\\circ \\sim 180^\\circ$）**：S 波為橫波無法通過液態物質，證明**外地核為液態**。\n2. **P 波陰影帶（震央角 $103^\\circ \\sim 142^\\circ$）**：P 波進入液態外地核時波速驟降並向法線大幅折射偏折，導致 $103^\\circ \\sim 142^\\circ$ 之間幾乎收不到直射 P 波；而在 $142^\\circ \\sim 180^\\circ$ 收到微弱快速 P 波（PKIKP），進一步證實**內地核為固態**。",
+      "tables": [
+        {
+          "caption": "地震波（P 波、S 波、表面波）物理特性與地球分層探測總表",
+          "headers": [
+            "波型分類",
+            "質點振動與傳播方向",
+            "可通過介質",
+            "典型地殼波速",
+            "地球內部探測貢獻"
+          ],
+          "rows": [
+            [
+              "P 波（縱波／初達波）",
+              "平行於波傳播方向（壓縮膨脹）",
+              "固態、液態、氣態",
+              "$6.0\\sim 8.0\\ \\text{km/s}$",
+              "P 波陰影帶（$103^\\circ\\sim 142^\\circ$）證實液態外核與固態內核"
+            ],
+            [
+              "S 波（橫波／次達波）",
+              "垂直於波傳播方向（剪切變形）",
+              "**僅限固態**",
+              "$3.5\\sim 4.5\\ \\text{km/s}$",
+              "震央角 $> 103^\\circ$ 完全消失，直接證明外地核為液態"
+            ],
+            [
+              "表面波（洛夫波／雷利波）",
+              "沿地表水平剪切或橢圓滾動",
+              "僅沿地表傳播",
+              "$2.5\\sim 3.5\\ \\text{km/s}$",
+              "振幅最大、週期長，為造成建築物倒塌破壞主因"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 EXT-E1-1：地球內部 P 波與 S 波陰影帶（103°–142° 與 >103°）折射路徑剖面圖",
+          "alt_text": "地球剖面圖展示 S 波受液態外核阻擋形成 103° 以上陰影帶，P 波經外核折射形成 103° 至 142° 陰影帶",
+          "code": "<svg viewBox=\"0 0 540 200\" width=\"540\" height=\"200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect width=\"540\" height=\"200\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><circle cx=\"170\" cy=\"100\" r=\"82\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"100\" r=\"44\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><circle cx=\"170\" cy=\"100\" r=\"18\" fill=\"#fca5a5\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><circle cx=\"170\" cy=\"18\" r=\"4.5\" fill=\"#dc2626\"/><text x=\"170\" y=\"12\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">震源 0°</text><path d=\"M 170 18 Q 115 65 92 124\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M 170 18 Q 225 65 248 124\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"395\" y=\"55\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">遠震波陰影帶判讀</text><text x=\"395\" y=\"82\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">• S 波陰影帶：&gt; 103°（液態外核阻擋）</text><text x=\"395\" y=\"106\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1d4ed8\">• P 波陰影帶：103°–142°（外核折射偏折）</text><text x=\"395\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#15803d\">• &gt; 142° 收到微弱 P 波（固態內核存在）</text></svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "以為 P 波陰影帶（$103^\\circ \\sim 142^\\circ$）是因為 P 波無法通過液態外地核。",
+          "correction": "P 波**可以**通過液態外地核，只是在核幔邊界（古氏不連續面）因波速驟降而向法線大幅折射，導致 $103^\\circ \\sim 142^\\circ$ 區域成為直射波盲區。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：利用 S-P 到時差計算震源距離",
+          "problem_md": "某測站記錄到一次地震，P 波於 14:20:10 抵達，S 波於 14:20:35 抵達。已知該區地殼平均 $v_P = 6.0\\ \\text{km/s}$、$v_S = 3.5\\ \\text{km/s}$，求測站至震源的距離。",
+          "hint_md": "到時差 $\\Delta t = 25\\ \\text{s}$，代入 $d = \\frac{v_P v_S}{v_P - v_S}\\Delta t$。",
+          "solution_md": "$$d = \\frac{6.0 \\times 3.5}{6.0 - 3.5} \\times 25 = \\frac{21.0}{2.5} \\times 25 = 210\\ \\text{km}$$",
+          "answer_md": "$d = 210\\ \\text{km}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：地球內部三大不連續面與軟流圈低速帶反演",
+      "highlight_box": {
+        "label": "核心原理",
+        "content_md": "1. **莫氏不連續面（Moho）**：地殼與地函交界（大陸下約 $35\\ \\text{km}$，海洋下約 $7\\ \\text{km}$），P 波波速由約 $6.5\\ \\text{km/s}$ 躍升至 $8.1\\ \\text{km/s}$（因橄欖岩剛性與密度大增）。\n2. **古氏不連續面（Gutenberg，深度約 $2900\\ \\text{km}$）**：地函與外地核交界，P 波波速由 $13.7\\ \\text{km/s}$ 驟降至 $8.0\\ \\text{km/s}$，且 S 波完全消失。\n3. **雷氏不連續面（Lehmann，深度約 $5150\\ \\text{km}$）**：液態外地核與固態內地核交界，P 波波速再次明顯上升。"
+      },
+      "markdown_content": "### 一、上部地函「低速帶（LVZ）」與軟流圈\n在深度約 $100\\sim 250\\ \\text{km}$ 處，因高溫接近岩石熔點（約 $1\\%\\sim 5\\%$ 部分熔融），岩石剛性下降使 P 波與 S 波波速略微降低，此即**軟流圈（Asthenosphere）**，為岩石圈板塊得以水平滑動與對流的關鍵力學層。",
+      "tables": [
+        {
+          "caption": "地球內部三大不連續面深度與地震波速變化總表",
+          "headers": [
+            "不連續面名稱",
+            "深度",
+            "分隔圈層",
+            "P 波與 S 波速度變化特徵"
+          ],
+          "rows": [
+            [
+              "莫氏不連續面（Moho）",
+              "大陸約 $35\\ \\text{km}$；海洋約 $7\\ \\text{km}$",
+              "地殼 / 地函",
+              "P 波由 $6.5 \\to 8.1\\ \\text{km/s}$ 驟升（折射首波早於直達波）"
+            ],
+            [
+              "古氏不連續面（Gutenberg）",
+              "約 $2900\\ \\text{km}$",
+              "下部地函 / 外地核",
+              "P 波由 $13.7 \\to 8.0\\ \\text{km/s}$ 驟降；**S 波完全消失**"
+            ],
+            [
+              "雷氏不連續面（Lehmann）",
+              "約 $5150\\ \\text{km}$",
+              "外地核 / 內地核",
+              "P 波波速由 $10.3 \\to 11.2\\ \\text{km/s}$ 再次躍升"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-E1-2：地震波速隨深度變化反演地球圈層結構邏輯圖",
+          "alt_text": "流程圖展示利用波速躍升、低速帶與 S 波消失定位莫氏面、軟流圈、古氏面與雷氏面",
+          "code": "flowchart TD\n    A[地表地震波<br/>速剖面反演] --> B[7–35 km<br/>波速躍升 →<br/>莫氏面（地殼/<br/>地函）]\n    A --> C[100–250 km<br/>波速微降 →<br/>軟流圈低速帶<br/>（部分熔融）]\n    A --> D[2900 km<br/>P波驟降、<br/>S波消失<br/>→ 古氏面<br/>（液態外核）]\n    A --> E[5150 km<br/>P波再躍升 →<br/>雷氏面<br/>（固態內核）]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "誤以為地函深度越深溫度越高，所以地函全部都是液態岩漿。",
+          "correction": "隨深度增加，**圍壓（Confining Pressure）急遽上升使岩石熔點大幅提高**，因此地函絕大部分仍為高溫高壓下的**固態**（故 S 波可順利穿透整個地函直至 $2900\\ \\text{km}$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 2：人工爆破折射波（首波）測定地殼厚度原理",
+          "problem_md": "在大陸地殼進行人工震源實驗，距離震源近處直達 P 波（$v_1 = 6.0\\ \\text{km/s}$）先到；當測站距離超過臨界距離 $x_c$ 後，沿莫氏面下方地函頂部滑行的折射首波（$v_2 = 8.0\\ \\text{km/s}$）反而比直達波更早抵達。請解釋此現象的物理原因。",
+          "hint_md": "折射波雖然路徑較長（先向下斜射至莫氏面再水平滑行返回地表），但在地函中的水平傳播速度遠快於地殼。",
+          "solution_md": "當測站距離夠遠時，折射波在高速地函層（$8.0\\ \\text{km/s}$）省下的時間超過往返地殼的額外路徑時間，因而「後發先至」，莫霍洛維奇正是藉此發現地殼與地函交界面。",
+          "answer_md": "折射波在高速地函層省下的時間超過額外路徑時間，故後發先至"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：地震規模（Mw 與 ML）、震度階級與海嘯波速傳播",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **矩震級（Moment Magnitude, $M_w$）**：由地震矩 $M_0 = \\mu A D$（岩石剛性模數 $\\mu \\times$ 斷層破裂面積 $A \\times$ 平均錯動量 $D$）定義，$M_w = \\frac{2}{3}\\log_{10} M_0 - 6.07$（$M_0$ 單位 $\\text{N}\\cdot\\text{m}$），解決大地震芮氏規模飽和問題。\n2. **地震能量關係**：規模每增加 $1.0$，釋放總能量約增為 **$31.6$ 倍（$10^{1.5}$）**，最大振幅增為 **$10$ 倍**。\n3. **深水海嘯波速（淺水重力波近似）**：$v = \\sqrt{g H}$（$H$ 為水深，因海嘯波長達數百公里遠大於大洋水深 $4\\ \\text{km}$）。"
+      },
+      "markdown_content": "### 一、海嘯進入大陸棚淺水區時的波長與波高變化\n在大洋深處（$H = 4000\\ \\text{m}$），海嘯波速 $v = \\sqrt{9.8 \\times 4000} \\approx 198\\ \\text{m/s} \\approx 713\\ \\text{km/h}$（相當於噴射客機速度），但波高僅約 $0.5\\sim 1\\ \\text{m}$；當海嘯逼近淺海大陸棚（$H$ 驟減），波速與波長急遽縮短，能量高度集中使波高暴增為數十公尺破壞性巨浪。",
+      "tables": [
+        {
+          "caption": "地震規模（Scale）與震度（Intensity）核心差異比較表",
+          "headers": [
+            "比較維度",
+            "地震規模（$M_L$ / $M_w$）",
+            "地震震度（臺灣 0–7 級，含 5弱/5強/6弱/6強）"
+          ],
+          "rows": [
+            [
+              "物理意義",
+              "地震釋放總能量的客觀度量（單一數值）",
+              "各地區地表搖晃程度與破壞感受（隨地點改變）"
+            ],
+            [
+              "影響因素",
+              "斷層破裂面積、錯動量與岩石剛性",
+              "震央距、震源深度、地盤放大效應（軟弱沖積層震度較大）"
+            ],
+            [
+              "能量倍數規律",
+              "規模差 $1$ 能量差 $31.6$ 倍；規模差 $2$ 能量差 $1000$ 倍",
+              "依據最大地動加速度（PGA）與最大地動速度（PGV）分級"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-E1-3：大地震斷層錯動參數（M0 = μAD）與海嘯淺水波高放大機制圖",
+          "alt_text": "因果圖展示斷層面積與錯動量決定矩震級 Mw，以及海嘯由深海進入淺海時波速減慢、波高劇增的物理過程",
+          "code": "flowchart TD\n    A[斷層面積 A ×<br/>錯動量 D × 剛性 μ] --> B[地震矩 M0 → 矩震級 Mw]\n    B --> C[海底垂直錯動引發海嘯]\n    C --> D[深海 H=4000m：高速<br/>v≈710km/h、低波高]\n    D --> E[淺海大陸棚 H 驟減：<br/>波速減慢、波高劇增成巨浪]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "認為規模 $8.0$ 地震釋放的能量是規模 $6.0$ 地震的 $2$ 倍或 $100$ 倍。",
+          "correction": "規模是對數尺度，規模每增加 $1$，能量增加 $10^{1.5} \\approx 31.6$ 倍；規模相差 $2$，釋放能量相差 $10^3 = 1000$ 倍。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 3：大洋海嘯波速與跨洋抵達時間估算",
+          "problem_md": "某太平洋海底發生大地震引發海嘯，已知太平洋平均水深 $H = 4000\\ \\text{m}$，取 $g = 10\\ \\text{m/s}^2$，求海嘯在大洋中的傳播速率（以 $\\text{km/h}$ 表示）及傳播 $3600\\ \\text{km}$ 所需時間。",
+          "hint_md": "先算 $v = \\sqrt{gH}$（單位 $\\text{m/s}$），再乘以 $3.6$ 換算為 $\\text{km/h}$。",
+          "solution_md": "$v = \\sqrt{10 \\times 4000} = 200\\ \\text{m/s} = 720\\ \\text{km/h}$；傳播 $3600\\ \\text{km}$ 需時 $\\frac{3600}{720} = 5.0\\ \\text{小時}$。",
+          "answer_md": "$v = 720\\ \\text{km/h}$，需時 $5.0$ 小時"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "遠震觀測站於震央角大於 $103^\\circ$ 的區域完全無法接收到直射的 S 波，這項觀測事實直接證明地球內部的哪一項結構特徵？",
+      "options": [
+        "(A) 軟流圈為完全液態岩漿海",
+        "(B) 外地核為液態",
+        "(C) 內地核為氣態",
+        "(D) 大陸地殼比海洋地殼厚"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "S 波為橫波無法穿透液體，$>103^\\circ$ 的 S 波陰影帶直接證實外地核為液態，故選 (B)。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "某次矩震級 $M_w = 8.2$ 的強震與另一次 $M_w = 6.2$ 的地震相比，兩者釋放的總能量大約相差多少倍？",
+      "options": [
+        "(A) $2$ 倍",
+        "(B) $20$ 倍",
+        "(C) $100$ 倍",
+        "(D) $1000$ 倍"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "規模相差 $2.0$，能量相差 $(10^{1.5})^2 = 10^3 = 1000$ 倍，故選 (D)。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "地震波傳播至深度約 $2900\\ \\text{km}$ 處時，P 波波速由 $13.7\\ \\text{km/s}$ 驟降至 $8.0\\ \\text{km/s}$ 且 S 波消失。此界面稱為何者？",
+      "options": [
+        "(A) 莫氏不連續面",
+        "(B) 康拉德不連續面",
+        "(C) 古氏不連續面",
+        "(D) 雷氏不連續面"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "地函與外地核交界（深度約 $2900\\ \\text{km}$）稱為古氏不連續面（Gutenberg Discontinuity），故選 (C)。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "multi_choice",
+      "level": "advanced",
+      "question_md": "關於地震波與地球內部構造探測，下列敘述哪些正確？（應選四項）",
+      "options": [
+        "(A) 震央角 $103^\\circ\\sim 142^\\circ$ 之間形成 P 波陰影帶，主因是 P 波進入外地核時發生大幅折射偏折",
+        "(B) 在震央角 $150^\\circ$ 處仍能接收到微弱且提早抵達的 P 波，證實固態內地核的存在",
+        "(C) 地函深處因溫度極高，岩石全數呈液態熔融狀態",
+        "(D) 大洋海嘯在深水區波速可達數百公里每小時，進入淺水大陸棚後波速減慢但波高劇增",
+        "(E) 矩震級 $M_w$ 考量了斷層破裂面積與平均錯動量，比傳統芮氏規模更能準確衡量特大地震"
+      ],
+      "answer": "(A)(B)(D)(E)",
+      "answer_display": "(A)(B)(D)(E)",
+      "explanation_md": "地函因高圍壓使熔點大幅升高，絕大部分為固態，(C) 錯；其餘四項皆正確。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "某地震測站測得 P 波與 S 波的抵達時間差 $\\Delta t = 15\\ \\text{s}$。假設地殼平均 P 波速 $v_P = 6.0\\ \\text{km/s}$、S 波速 $v_S = 3.6\\ \\text{km/s}$，求該測站距離震源多少公里？",
+      "answer": "135",
+      "answer_display": "$135\\ \\text{km}$",
+      "explanation_md": "$d = \\frac{6.0 \\times 3.6}{6.0 - 3.6} \\times 15 = \\frac{21.6}{2.4} \\times 15 = 9.0 \\times 15 = 135\\ \\text{km}$。"
+    }
+  ]
+}

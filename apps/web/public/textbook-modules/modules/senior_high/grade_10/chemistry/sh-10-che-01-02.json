@@ -14,67 +14,72 @@
     "section_title": "化學鍵、化學式與化學計量",
     "module_type": "core",
     "parent_section_id": null,
-    "difficulty": 4,
+    "difficulty": 3,
     "tags": [
+      "108課綱",
+      "必修化學",
       "化學鍵",
-      "八隅體規則",
-      "路易斯結構",
-      "化學式與莫耳",
-      "化學反應計量",
-      "限量試劑",
-      "108課綱"
+      "路易斯電子點式",
+      "化學式",
+      "莫耳數",
+      "限量試劑"
     ],
-    "estimated_minutes": 65
+    "estimated_minutes": 50
   },
+  "learning_objectives": [
+    "區分離子鍵、共價鍵與金屬鍵的形成機制，並比較離子晶體、分子物質、共價網狀固體與金屬晶體的性質",
+    "能辨別實驗式、分子式、結構式與示性式，並從元素質量百分組成推求化合物的實驗式與分子式",
+    "熟練莫耳數、質量、粒子數與 STP 氣體體積之間的換算關係",
+    "能正確平衡化學反應方程式，並運用限量試劑概念進行反應物消耗、產物生成量與產率計算"
+  ],
   "prerequisites": [],
-  "prerequisite_notes": [],
   "concepts": [
     {
-      "concept_id": "c-01",
-      "title": "觀念一：化學鍵類型、八隅體規則與路易斯電子點式",
+      "concept_id": "c1",
+      "title": "觀念一：化學鍵類型與物質晶體性質比較",
       "highlight_box": {
-        "label": "三大化學鍵核心口訣",
-        "content_md": "1. **八隅體規則**：原子傾向藉由轉移或共用價電子，使最外層達 $8$ 個電子（$\\text{H}$、$\\text{Li}$、$\\text{Be}$ 等小原子則趨近 $\\text{He}$ 的 $2$ 個電子）之安定組態。\n2. **化學鍵三大類型**：\n   - **離子鍵（電子轉移）**：典型為「金屬＋非金屬」，陰陽離子間的靜電引力，無方向性（形成三維離子晶體）。\n   - **共價鍵（電子共用）**：典型為「非金屬＋非金屬」，兩原子共用電子對形成分子或網狀固體，具方向性。\n   - **金屬鍵（自由電子海）**：金屬陽離子浸於自由移動的價電子海中，具無方向性、導電導熱與延展性。"
+        "label": "核心觀念",
+        "content_md": "1. **離子鍵**：金屬與非金屬間透過**電子轉移**形成陰陽離子，靠靜電引力結合（如 $\\text{NaCl}$、$\\text{CaCl}_2$），**無獨立分子**，僅能以簡式表示。\n2. **共價鍵**：非金屬與非金屬間透過**共用價電子對**結合（如 $\\text{H}_2\\text{O}$、$\\text{CO}_2$），多形成獨立分子；少數如鑽石、$\\text{SiO}_2$ 形成連續**共價網狀固體**。\n3. **金屬鍵**：金屬陽離子與自由流動的**電子海**之間的靜電引力，賦予金屬延展性與固態導電性。"
       },
-      "markdown_content": "當兩個原子接近並形成**化學鍵**時，系統的總位能會降低而趨於穩定。依原子吸引電子能力（電負度）的差異，形成三種主要化學鍵與四類常見晶體：\n\n- **離子鍵與離子化合物**：金屬原子失去價電子成為陽離子，非金屬原子獲得電子成為陰離子（例：$\\text{Na}^+$ 與 $\\text{Cl}^-$、$\\text{NH}_4^+$ 與 $\\text{Cl}^-$）。離子晶體常溫皆為固體、熔沸點高；受到外力撞擊時，同號離子滑動相對產生強烈排斥而碎裂（**脆性**）；**固態不導電，但熔融態或溶於水後可導電**。\n- **共價鍵與路易斯（Lewis）電子點式**：\n  - 非金屬原子彼此共用 $1$ 對、$2$ 對或 $3$ 對電子，分別形成**單鍵**（如 $\\text{H}-\\text{H}$）、**雙鍵**（如 $\\text{O}=\\text{O}$）與**參鍵**（如 $\\text{N}\\equiv\\text{N}$）。\n  - **路易斯結構標準畫法**：(1) 加總所有原子的價電子數（陰離子加電荷、陽離子減電荷）；(2) 以單鍵連接中心原子與外圍原子；(3) 先將外圍原子補滿八隅體（$\\text{H}$ 只補 $2$ 個）；(4) 剩餘電子放於中心原子；(5) 若中心原子仍不足 $8$ 個電子，則由外圍原子的孤對電子轉成**雙鍵或參鍵**。\n- **分子化合物 vs 共價網狀固體**：一般分子化合物（如 $\\text{CO}_2$、$\\text{H}_2\\text{O}$、蔗糖）內部雖為共價鍵，但分子之間靠較弱的分子間作用力結合，因此熔沸點低；而**共價網狀固體**（如金剛石 $\\text{C}$、石墨、二氧化矽 $\\text{SiO}_2$）整個晶體全由共價鍵相連，熔點極高且極堅硬（石墨因含可移動電子而能導電）。",
+      "markdown_content": "### 一、三大化學鍵與路易斯電子點式\n原子形成化學鍵的主要驅動力是使最外層電子達到安定組態（**八隅體法則**，氫與氦為 $2$ 個電子）：\n1. **離子鍵與離子晶體**：\n   - 金屬原子失去價電子成為陽離子，非金屬原子獲得電子成為陰離子。\n   - 離子晶體質硬而**脆**（外力敲擊使同性離子錯位排斥而碎裂），熔點高；**固態時離子無法自由移動故不導電，但熔融態或水溶液可導電**。\n2. **共價鍵與分子物質／網狀固體**：\n   - 兩原子共用 $1$ 對、$2$ 對或 $3$ 對電子，分別形成單鍵（如 $\\text{H}-\\text{H}$）、雙鍵（如 $\\text{O}=\\text{O}$）與參鍵（如 $\\text{N}\\equiv\\text{N}$）。\n   - **分子化合物**熔沸點通常較低（破壞的是分子間作用力而非共價鍵），大多不導電（酸類溶於水會解離出離子而導電）。\n   - **共價網狀固體**（如鑽石、石墨、石英 $\\text{SiO}_2$）原子間以共價鍵無限延伸，故**熔點極高、硬度大**（石墨因含離域 $\\pi$ 電子可導電，屬特例）。\n3. **金屬鍵與金屬晶體**：\n   - 自由電子海可隨金屬陽離子層滑動而重新分布，故金屬具有**良好的延展性**與**固態／液態導電導熱性**。",
       "tables": [
         {
-          "caption": "四大類晶體（離子、分子、網狀、金屬）性質綜合比較表",
+          "caption": "四種常見物質晶體類型與物理性質對照表",
           "headers": [
             "晶體類型",
-            "組成微粒與主要作用力",
-            "常溫狀態與熔沸點",
-            "機械性質",
-            "導電性（固態 / 熔融態 / 水溶液）"
+            "作用力",
+            "代表實例",
+            "熔點與機械性質",
+            "導電性（固態／液態／水溶液）"
           ],
           "rows": [
             [
-              "離子晶體（如 $\\text{NaCl}$、$\\text{CaCO}_3$）",
-              "陰陽離子；離子鍵",
-              "皆固態；熔沸點**高**",
-              "硬而**脆**（無延展性）",
-              "固態**不導電** / 熔融態**可** / 水溶液（可溶者）**可**"
+              "離子晶體",
+              "離子鍵",
+              "$\\text{NaCl}, \\text{MgO}, \\text{CaCO}_3$",
+              "高熔點、硬而脆",
+              "固態不導電；熔融態與水溶液導電"
             ],
             [
-              "分子晶體（如 $\\text{H}_2\\text{O}$、$\\text{CO}_2$、$\\text{I}_2$）",
-              "分子；分子間作用力（分子內為共價鍵）",
-              "氣、液、固皆有；熔沸點**低**",
-              "固態軟而易碎",
-              "固、液態皆**不導電** / 水溶液視是否解離（如 $\\text{HCl}$ 可，蔗糖不可）"
+              "分子晶體",
+              "分子間作用力（內含共價鍵）",
+              "$\\text{H}_2\\text{O}, \\text{CO}_2, \\text{C}_{12}\\text{H}_{22}\\text{O}_{11}$",
+              "熔沸點較低",
+              "固態、液態皆不導電（少數溶於水解離）"
             ],
             [
-              "共價網狀固體（如鑽石、$\\text{SiO}_2$、石墨）",
-              "原子；全晶體共價鍵",
-              "皆固態；熔沸點**極高**",
-              "極硬且脆（石墨層狀可滑動）",
-              "大多**不導電**（僅石墨可導電）"
+              "共價網狀固體",
+              "共價鍵",
+              "鑽石、石墨、$\\text{SiO}_2$",
+              "熔點極高、極硬（石墨軟）",
+              "大多不導電（**石墨可導電**）"
             ],
             [
-              "金屬晶體（如 $\\text{Fe}$、$\\text{Cu}$、$\\text{Na}$）",
-              "金屬陽離子與自由電子；金屬鍵",
-              "多為固態（$\\text{Hg}$ 為液態）；熔沸點差異大",
-              "具光澤、富**延展性**",
-              "固態與熔融態皆**良導體**"
+              "金屬晶體",
+              "金屬鍵",
+              "$\\text{Fe}, \\text{Cu}, \\text{Al}, \\text{Na}$",
+              "熔點範圍廣、具**延展性**",
+              "固態與液態皆能導電（自由電子）"
             ]
           ]
         }
@@ -82,84 +87,74 @@
       "visuals": [
         {
           "visual_id": "v1-1",
-          "kind": "svg",
-          "caption": "圖 1-2-1：離子鍵、共價鍵與金屬鍵微觀電子分布示意圖",
-          "alt_text": "左欄顯示 Na+ 與 Cl- 透過電子轉移排列成正負交替離子晶格；中欄顯示水分子共用電子對形成共價鍵；右欄顯示金屬陽離子浸於自由電子海中",
-          "code": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Panel 1: Ionic Bond -->\n  <rect x=\"10\" y=\"10\" width=\"185\" height=\"200\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#fca5a5\" stroke-width=\"1.5\"/>\n  <text x=\"102\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#991b1b\">離子鍵（電子轉移）</text>\n  <circle cx=\"75\" cy=\"82\" r=\"16\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"1.5\"/>\n  <text x=\"75\" y=\"87\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">Na+</text>\n  <circle cx=\"125\" cy=\"82\" r=\"20\" fill=\"#10b981\" stroke=\"#047857\" stroke-width=\"1.5\"/>\n  <text x=\"125\" y=\"87\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">Cl-</text>\n  <circle cx=\"75\" cy=\"130\" r=\"20\" fill=\"#10b981\" stroke=\"#047857\" stroke-width=\"1.5\"/>\n  <text x=\"75\" y=\"135\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">Cl-</text>\n  <circle cx=\"125\" cy=\"130\" r=\"16\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"1.5\"/>\n  <text x=\"125\" y=\"135\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">Na+</text>\n  <text x=\"102\" y=\"174\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7f1d1d\">正負離子靜電排列</text>\n  <text x=\"102\" y=\"192\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7f1d1d\">無獨立分子（NaCl 簡式）</text>\n  <!-- Panel 2: Covalent Bond -->\n  <rect x=\"207\" y=\"10\" width=\"186\" height=\"200\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\">共價鍵（電子共用）</text>\n  <circle cx=\"300\" cy=\"92\" r=\"26\" fill=\"#60a5fa\" fill-opacity=\"0.35\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"96\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">O</text>\n  <circle cx=\"266\" cy=\"126\" r=\"17\" fill=\"#93c5fd\" fill-opacity=\"0.4\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"262\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">H</text>\n  <circle cx=\"334\" cy=\"126\" r=\"17\" fill=\"#93c5fd\" fill-opacity=\"0.4\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"338\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">H</text>\n  <!-- Shared electron dots -->\n  <circle cx=\"278\" cy=\"107\" r=\"2.8\" fill=\"#dc2626\"/>\n  <circle cx=\"284\" cy=\"113\" r=\"2.8\" fill=\"#dc2626\"/>\n  <circle cx=\"322\" cy=\"107\" r=\"2.8\" fill=\"#dc2626\"/>\n  <circle cx=\"316\" cy=\"113\" r=\"2.8\" fill=\"#dc2626\"/>\n  <text x=\"300\" y=\"174\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">共用電子對（紅點）</text>\n  <text x=\"300\" y=\"192\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">具方向性，形成分子</text>\n  <!-- Panel 3: Metallic Bond -->\n  <rect x=\"405\" y=\"10\" width=\"185\" height=\"200\" rx=\"8\" fill=\"#f5f3ff\" stroke=\"#c4b5fd\" stroke-width=\"1.5\"/>\n  <text x=\"497\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#5b21b6\">金屬鍵（電子海）</text>\n  <!-- Positive metal ions -->\n  <circle cx=\"452\" cy=\"80\" r=\"14\" fill=\"#a78bfa\" stroke=\"#6d28d9\" stroke-width=\"1.5\"/>\n  <text x=\"452\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">+</text>\n  <circle cx=\"497\" cy=\"80\" r=\"14\" fill=\"#a78bfa\" stroke=\"#6d28d9\" stroke-width=\"1.5\"/>\n  <text x=\"497\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">+</text>\n  <circle cx=\"542\" cy=\"80\" r=\"14\" fill=\"#a78bfa\" stroke=\"#6d28d9\" stroke-width=\"1.5\"/>\n  <text x=\"542\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">+</text>\n  <circle cx=\"452\" cy=\"130\" r=\"14\" fill=\"#a78bfa\" stroke=\"#6d28d9\" stroke-width=\"1.5\"/>\n  <text x=\"452\" y=\"135\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">+</text>\n  <circle cx=\"497\" cy=\"130\" r=\"14\" fill=\"#a78bfa\" stroke=\"#6d28d9\" stroke-width=\"1.5\"/>\n  <text x=\"497\" y=\"135\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">+</text>\n  <circle cx=\"542\" cy=\"130\" r=\"14\" fill=\"#a78bfa\" stroke=\"#6d28d9\" stroke-width=\"1.5\"/>\n  <text x=\"542\" y=\"135\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">+</text>\n  <!-- Free electrons -->\n  <circle cx=\"474\" cy=\"62\" r=\"3.2\" fill=\"#eab308\"/>\n  <circle cx=\"520\" cy=\"105\" r=\"3.2\" fill=\"#eab308\"/>\n  <circle cx=\"474\" cy=\"108\" r=\"3.2\" fill=\"#eab308\"/>\n  <circle cx=\"522\" cy=\"148\" r=\"3.2\" fill=\"#eab308\"/>\n  <circle cx=\"430\" cy=\"105\" r=\"3.2\" fill=\"#eab308\"/>\n  <circle cx=\"564\" cy=\"105\" r=\"3.2\" fill=\"#eab308\"/>\n  <text x=\"497\" y=\"174\" text-anchor=\"middle\" font-size=\"11\" fill=\"#4c1d95\">自由電子（黃點）流動</text>\n  <text x=\"497\" y=\"192\" text-anchor=\"middle\" font-size=\"11\" fill=\"#4c1d95\">富延展性、良導體</text>\n</svg>"
+          "kind": "mermaid",
+          "caption": "圖 1-2-1：由元素組成與導電性判別物質鍵結類型流程圖",
+          "code": "flowchart TD\n  A[未知純物質] --> B{固態時是否<br/>具備良好導電性？}\n  B -->|是| C{是否具延展性<br/>且為金屬元素？}\n  C -->|是| D[金屬晶體<br/>如銅、鐵]\n  C -->|否| E[石墨<br/>特例：共價網狀固體]\n  B -->|否| F{組成中是否同時含<br/>金屬與非金屬？}\n  F -->|是| G[離子晶體<br/>熔融態可導電]\n  F -->|否：皆為非金屬| H{熔點是否極高<br/>且質地極硬？}\n  H -->|是| I[共價網狀固體<br/>如鑽石、二氧化矽]\n  H -->|否| J[分子物質<br/>如水、二氧化碳]",
+          "alt_text": "圖 1-2-1：由元素組成與導電性判別物質鍵結類型流程圖"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "食鹽（$\\text{NaCl}$）是由一個鈉離子與一個氯離子結合而成的「氯化鈉分子」。",
-          "correction": "錯！離子化合物會形成無限延伸的三維晶格，**不存在獨立的分子**。$\\text{NaCl}$ 只是表示鈉離子與氯離子數目最簡整數比為 $1:1$ 的**簡式（實驗式）**。"
+          "myth": "水煮沸變成水蒸氣時，是打斷了水分子內部的 O-H 共價鍵。",
+          "correction": "錯！水的汽化屬於物理變化，克服的是水分子之間的「**分子間作用力（氫鍵）**」，水分子內部的 $\\text{O}-\\text{H}$ 共價鍵並沒有斷裂。"
         },
         {
-          "myth": "只要化學式全部由非金屬元素組成，就一定是共價分子化合物；有金屬就一定是離子化合物。",
-          "correction": "錯！全由非金屬組成的銨鹽如氯化銨（$\\text{NH}_4\\text{Cl}$）、硝酸銨（$\\text{NH}_4\\text{NO}_3$）內部同時含有共價鍵與離子鍵，屬於**離子化合物**；而石英（$\\text{SiO}_2$）雖全為非金屬，卻屬於高熔點的**共價網狀固體**。"
-        },
-        {
-          "myth": "含有共價鍵的物質，熔點一定都很低。",
-          "correction": "錯！分子晶體熔化時只破壞分子間作用力，因此熔點低；但**共價網狀固體**（如鑽石、碳化矽 $\\text{SiC}$、二氧化矽 $\\text{SiO}_2$）熔化須斷裂強大的共價鍵，故熔點極高。"
+          "myth": "NaCl 晶體是由一個個獨立的 NaCl 分子所堆疊而成的。",
+          "correction": "錯！離子化合物沒有獨立分子，在 $\\text{NaCl}$ 晶體中每個 $\\text{Na}^+$ 周圍被 6 個 $\\text{Cl}^-$ 包圍，化學式 $\\text{NaCl}$ 僅代表陰陽離子數目的最簡整數比（實驗式）。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e1-1",
-          "title": "範例 1：路易斯結構與共用／未共用電子對計算",
-          "problem_md": "畫出二氧化碳（$\\text{CO}_2$）與氮氣（$\\text{N}_2$）的路易斯結構，並分別計算兩分子中「共用電子對數（鍵結電子對）」與「孤對電子對數（未共用電子對）」各為多少？",
-          "solution_md": "1. **二氧化碳（$\\text{CO}_2$）**：\n   - 總價電子數 $= 4 + 2 \\times 6 = 16$ 個（即 $8$ 對電子）。\n   - 以 $\\text{C}$ 為中心接兩個 $\\text{O}$：$O - C - O$ 消耗 $2$ 對；若將剩下 $6$ 對全給兩個 $\\text{O}$，則 $\\text{C}$ 只有 $4$ 個價電子（未達八隅體）。\n   - 將兩側 $\\text{O}$ 各一對孤對電子移入形成雙鍵，得結構式 $\\ddot{\\text{O}}=\\text{C}=\\ddot{\\text{O}}$（每個 $\\text{O}$ 仍有 $2$ 對孤對電子）。\n   - 故 $\\text{CO}_2$ 含 **共用電子對 $4$ 對**（兩組雙鍵）、**孤對電子 $4$ 對**。\n2. **氮氣（$\\text{N}_2$）**：\n   - 總價電子數 $= 2 \\times 5 = 10$ 個（即 $5$ 對電子）。\n   - 兩 $\\text{N}$ 原子間須共用 $3$ 對電子形成參鍵 $: \\text{N} \\equiv \\text{N} :$，每個 $\\text{N}$ 原子才能各自擁有 $8$ 個價電子。\n   - 故 $\\text{N}_2$ 含 **共用電子對 $3$ 對**、**孤對電子 $2$ 對**。",
-          "answer_md": "$\\text{CO}_2$：共用 $4$ 對、孤對 $4$ 對；$\\text{N}_2$：共用 $3$ 對、孤對 $2$ 對"
-        },
-        {
-          "example_id": "e1-2",
-          "title": "範例 2：由物理性質判斷晶體類型",
-          "problem_md": "下表列出甲、乙、丙、丁四種純物質的熔點與導電性實測結果，試判斷它們最可能分別屬於哪一種晶體（離子、分子、網狀、金屬）？\n\n| 物質 | 熔點 ($^\\circ\\text{C}$) | 固態導電性 | 熔融態導電性 | 備註 |\n| :--- | :---: | :---: | :---: | :--- |\n| 甲 | $801$ | 不導電 | 導電 | 硬而脆，易溶於水且水溶液導電 |\n| 乙 | $-78.5$（昇華） | 不導電 | 不導電 | 常溫為無色氣體 |\n| 丙 | $1710$ | 不導電 | 不導電 | 極堅硬，不溶於水 |\n| 丁 | $1085$ | 導電 | 導電 | 具紅色金屬光澤與良好延展性 |",
-          "solution_md": "- **甲**：高熔點、固態不導電而熔融態與水溶液皆導電，且硬而脆 $\\rightarrow$ **離子晶體**（例：$\\text{NaCl}$）。\n- **乙**：熔點極低且常溫為氣體，固液態皆不導電 $\\rightarrow$ **分子晶體**（例：$\\text{CO}_2$）。\n- **丙**：熔點極高（$1710{}^\\circ\\text{C}$）且固態與熔融態皆不導電、極堅硬 $\\rightarrow$ **共價網狀固體**（例：$\\text{SiO}_2$）。\n- **丁**：固態與熔融態皆能導電，具光澤與延展性 $\\rightarrow$ **金屬晶體**（例：$\\text{Cu}$）。",
-          "answer_md": "甲：離子晶體；乙：分子晶體；丙：共價網狀固體；丁：金屬晶體"
+          "title": "範例 1：根據物理性質表格判別未知物質的鍵結與晶體類型",
+          "problem_md": "某實驗室測得甲、乙、丙、丁四種純物質的性質如下：\n- 甲：熔點 $801^\\circ\\text{C}$，固態不導電，但熔融態與水溶液皆可導電。\n- 乙：熔點 $-78^\\circ\\text{C}$（一大氣壓下昇華），固態與液態皆不導電。\n- 丙：熔點 $1710^\\circ\\text{C}$，極硬，固態與熔融態皆不導電，且不溶於水。\n- 丁：熔點 $1085^\\circ\\text{C}$，具延展性，固態與液態皆可導電。\n試判別甲、乙、丙、丁各屬於何種晶體類型，並舉出可能的對應物質。",
+          "hint_md": "依序檢視「固態導電與延展性（金屬）」、「熔融導電且固態不導電（離子）」、「熔點極高不導電（網狀）」與「低熔點不導電（分子）」。",
+          "solution_md": "1. **甲**：固態不導電、熔融與水溶液導電 $\\implies$ **離子晶體**（例如氯化鈉 $\\text{NaCl}$）。\n2. **乙**：低熔沸點且不導電 $\\implies$ **分子物質**（例如二氧化碳 $\\text{CO}_2$）。\n3. **丙**：高熔點、極硬且液態仍不導電 $\\implies$ **共價網狀固體**（例如二氧化矽 $\\text{SiO}_2$）。\n4. **丁**：具延展性且固液態皆導電 $\\implies$ **金屬晶體**（例如銅 $\\text{Cu}$）。",
+          "answer_md": "甲：離子晶體；乙：分子物質；丙：共價網狀固體；丁：金屬晶體"
         }
       ]
     },
     {
-      "concept_id": "c-02",
-      "title": "觀念二：化學式表示法、莫耳數與氣體體積定律",
+      "concept_id": "c2",
+      "title": "觀念二：化學式種類與莫耳數核心換算",
       "highlight_box": {
-        "label": "莫耳核心轉換三角公式",
-        "content_md": "1. **莫耳數（$n$）萬用橋樑**：\n$$n\\ (\\text{mol}) = \\frac{W\\ (\\text{質量 g})}{M\\ (\\text{原子量或分子量})} = \\frac{N\\ (\\text{粒子數})}{6.02 \\times 10^{23}} = \\frac{V_{\\text{STP}}\\ (0{}^\\circ\\text{C}, 1\\ \\text{atm 氣體體積 L})}{22.4}$$\n   （註：常溫常壓 NTP $25{}^\\circ\\text{C}, 1\\ \\text{atm}$ 下，$1\\ \\text{mol}$ 氣體體積約為 $24.5\\ \\text{L}$）。\n2. **亞佛加厥定律**：同溫同壓下，氣體的**體積比 $=$ 莫耳數比 $=$ 分子數比**（與氣體種類無關）。\n3. **實驗式與分子式關係**：$\\text{分子式} = (\\text{實驗式})_k$，其中 $k = \\frac{\\text{分子量}}{\\text{實驗式量}}$（正整數）。"
+        "label": "核心公式",
+        "content_md": "莫耳數（$n$，單位 $\\text{mol}$）是連結微觀粒子數與巨觀質量的橋樑：\n$$n = \\frac{\\text{質量 } m\\ (\\text{g})}{\\text{莫耳質量 } M\\ (\\text{g/mol})} = \\frac{\\text{粒子數 } N}{N_A} = \\frac{\\text{氣體體積 } V\\ (\\text{L, STP})}{22.4}$$\n其中亞佛加厥數 $N_A = 6.02 \\times 10^{23}\\ \\text{mol}^{-1}$；STP（$0^\\circ\\text{C}, 1\\ \\text{atm}$）下 $1\\ \\text{mol}$ 任何理想氣體體積約為 $22.4\\ \\text{L}$。"
       },
-      "markdown_content": "化學式用來精確表達物質的組成，依據資訊豐富程度可分為實驗式（簡式）、分子式、示性式與結構式四種。而在微觀原子世界與宏觀克重之間進行定量換算的標準單位則是**莫耳（$\\text{mol}$）**。\n\n- **化學式四大類型辨析**：\n  - **實驗式（簡式）**：僅表達構成元素的原子**最簡整數比**。離子化合物（如 $\\text{NaCl}$）、金屬與網狀固體（如 $\\text{SiO}_2$）因無獨立分子，皆以實驗式表示其化學式。\n  - **分子式**：呈現單一分子內各原子的**實際數目**，如葡萄糖為 $\\text{C}_6\\text{H}_{12}\\text{O}_6$、醋酸為 $\\text{C}_2\\text{H}_4\\text{O}_2$，兩者的實驗式皆為 $\\text{CH}_2\\text{O}$。\n  - **示性式**：把分子式中的**官能基**特別寫出，以彰顯化學性質（如乙醇寫為 $\\text{C}_2\\text{H}_5\\text{OH}$、乙酸寫為 $\\text{CH}_3\\text{COOH}$），能區分同分異構物。\n  - **結構式**：以短線標示原子間的共價鍵結方式與空間連接順序。\n- **莫耳（$\\text{mol}$）與亞佛加厥數（$N_A$）**：$1\\ \\text{mol}$ 任何物質均含有 $6.02 \\times 10^{23}$ 個該基本微粒；$1\\ \\text{mol}$ 物質的質量（以克為單位）在數值上恰好等於其原子量、分子量或式量，稱為**莫耳質量**（單位：$\\text{g/mol}$）。\n- **氣體體積定律**：給呂薩克發現同溫同壓下，參與反應的氣體體積呈簡單整數比；亞佛加厥進一步提出「同溫同壓下，同體積的任何氣體含有相同數目的分子」，完美結合了原子說與氣體反應體積關係。",
+      "markdown_content": "### 一、化學式的四種表示法\n1. **實驗式（簡式）**：僅表示化合物中各元素原子數的**最簡整數比**（離子晶體與網狀固體常用，如 $\\text{NaCl}$、$\\text{SiO}_2$）。\n2. **分子式**：表示單一分子內各元素的**實際原子數目**（如葡萄糖分子式 $\\text{C}_6\\text{H}_{12}\\text{O}_6$，實驗式為 $\\text{CH}_2\\text{O}$）。分子式 $= (\\text{實驗式})_k$，其中 $k = \\dfrac{\\text{分子量}}{\\text{實驗式式量}}$。\n3. **示性式**：將分子中的特定**官能基**標示出來以展現化學性質，例如乙醇 $\\text{C}_2\\text{H}_5\\text{OH}$、乙酸 $\\text{CH}_3\\text{COOH}$。\n4. **結構式**：以短線代表共價鍵，表示分子內原子的連接方式與空間排列。\n\n### 二、原子量基準與莫耳概念\n國際規定以 $^{12}\\text{C}$ 原子的質量為恰好 $12$（無單位的相對數值）作為原子量標準；$1\\ \\text{mol}$ 代表含有與 $12\\ \\text{g}$ 的 $^{12}\\text{C}$ 相同原子數目（即 $6.02 \\times 10^{23}$ 個）的粒子集合。因此，某物質的**莫耳質量（$\\text{g/mol}$）在數值上恰等於其原子量或分子量**。",
       "tables": [
         {
-          "caption": "四種化學式表示法之意義與實例比較表",
+          "caption": "常見化合物的實驗式、分子式與示性式對照表",
           "headers": [
-            "化學式種類",
-            "表示意義",
-            "適用物質類型",
-            "舉例（以乙醇、葡萄糖、氯化鈉為例）"
+            "物質名稱",
+            "實驗式（簡式）",
+            "分子式",
+            "示性式"
           ],
           "rows": [
             [
-              "實驗式（簡式）",
-              "原子數目的最簡整數比",
-              "所有純物質（離子與網狀晶體只能寫簡式）",
-              "乙醇 $\\text{C}_2\\text{H}_6\\text{O}$、葡萄糖 $\\text{CH}_2\\text{O}$、食鹽 $\\text{NaCl}$"
+              "過氧化氫（雙氧水）",
+              "$\\text{HO}$",
+              "$\\text{H}_2\\text{O}_2$",
+              "$\\text{H}_2\\text{O}_2$"
             ],
             [
-              "分子式",
-              "一個分子中各原子的實際數目",
-              "分子化合物與單質分子",
-              "乙醇 $\\text{C}_2\\text{H}_6\\text{O}$、葡萄糖 $\\text{C}_6\\text{H}_{12}\\text{O}_6$"
+              "乙酸（醋酸）",
+              "$\\text{CH}_2\\text{O}$",
+              "$\\text{C}_2\\text{H}_4\\text{O}_2$",
+              "$\\text{CH}_3\\text{COOH}$"
             ],
             [
-              "示性式",
-              "顯示代表性官能基的分子寫法",
-              "有機化合物、含氧酸等",
-              "乙醇 $\\text{C}_2\\text{H}_5\\text{OH}$（與甲醚 $\\text{CH}_3\\text{OCH}_3$ 區別）"
+              "葡萄糖",
+              "$\\text{CH}_2\\text{O}$",
+              "$\\text{C}_6\\text{H}_{12}\\text{O}_6$",
+              "$\\text{CH}_2\\text{OH}(\\text{CHOH})_4\\text{CHO}$"
             ],
             [
-              "結構式",
-              "完整繪出原子間鍵結連接方式",
-              "分子物質（常用於有機化學）",
-              "乙烷 $\\text{H}_3\\text{C}-\\text{CH}_3$、二氧化碳 $\\text{O}=\\text{C}=\\text{O}$"
+              "氯化鈉",
+              "$\\text{NaCl}$",
+              "無（離子晶體）",
+              "無"
             ]
           ]
         }
@@ -167,103 +162,100 @@
       "visuals": [
         {
           "visual_id": "v2-1",
-          "kind": "mermaid",
-          "caption": "圖 1-2-2：以「莫耳數 n」為核心的質量、粒子數與氣體體積換算橋樑",
-          "alt_text": "展示質量 W 除以莫耳質量 M 得莫耳數 n，n 乘以亞佛加厥數得粒子數 N，n 乘以 22.4 L 得 STP 氣體體積",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 18, 'rankSpacing': 40, 'padding': 10}}}%%\nflowchart TD\n  W[物質質量 W g] -->|÷ 莫耳質量 M| N_MOL[莫耳數 n mol]\n  N_MOL -->|× 莫耳質量 M| W\n  N_MOL -->|× 6.02×10²³| P[粒子數 N 個]\n  P -->|÷ 6.02×10²³| N_MOL\n  N_MOL -->|× 22.4 L/mol（STP 氣體）| V[氣體體積 V L]\n  V -->|÷ 22.4 L/mol（STP 氣體）| N_MOL"
+          "kind": "svg",
+          "caption": "圖 1-2-2：以莫耳數 (n) 為核心的化學計量換算橋樑圖",
+          "alt_text": "中央為莫耳數 n，左側連接質量 m 除以莫耳質量 M，右側連接粒子數 N 除以 NA，下方連接 STP 氣體體積 V 除以 22.4 L",
+          "code": "<svg viewBox=\"0 0 560 210\" width=\"560\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrM\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#2563eb\"/>\n    </marker>\n  </defs>\n  <rect x=\"10\" y=\"10\" width=\"540\" height=\"190\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <rect x=\"215\" y=\"42\" width=\"130\" height=\"50\" rx=\"10\" fill=\"#1d4ed8\"/>\n  <text x=\"280\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#ffffff\">莫耳數 n</text>\n  <text x=\"280\" y=\"83\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dbeafe\">（單位：mol）</text>\n  <rect x=\"28\" y=\"45\" width=\"115\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <text x=\"85\" y=\"65\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#047857\">質量 m (g)</text>\n  <text x=\"85\" y=\"81\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">巨觀秤重</text>\n  <rect x=\"417\" y=\"45\" width=\"115\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <text x=\"474\" y=\"65\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">粒子數 N (個)</text>\n  <text x=\"474\" y=\"81\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">微觀計數</text>\n  <rect x=\"195\" y=\"138\" width=\"170\" height=\"46\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <text x=\"280\" y=\"158\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b45309\">氣體體積 V (L)</text>\n  <text x=\"280\" y=\"175\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">限 STP（0°C, 1 atm）</text>\n  <line x1=\"145\" y1=\"58\" x2=\"210\" y2=\"58\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrM)\"/>\n  <text x=\"178\" y=\"51\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">÷ M</text>\n  <line x1=\"213\" y1=\"76\" x2=\"148\" y2=\"76\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrM)\"/>\n  <text x=\"178\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">× M</text>\n  <line x1=\"414\" y1=\"58\" x2=\"350\" y2=\"58\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrM)\"/>\n  <text x=\"382\" y=\"51\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">÷ N<tspan dy=\"3\" font-size=\"80%\">A</tspan><tspan dy=\"-3\"></tspan></text>\n  <line x1=\"347\" y1=\"76\" x2=\"412\" y2=\"76\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrM)\"/>\n  <text x=\"382\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">× N<tspan dy=\"3\" font-size=\"80%\">A</tspan><tspan dy=\"-3\"></tspan></text>\n  <line x1=\"268\" y1=\"136\" x2=\"268\" y2=\"96\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrM)\"/>\n  <text x=\"240\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">÷ 22.4</text>\n  <line x1=\"292\" y1=\"94\" x2=\"292\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrM)\"/>\n  <text x=\"322\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">× 22.4</text>\n</svg>"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "在標準狀況（STP，$0{}^\\circ\\text{C}, 1\\ \\text{atm}$）下，$1\\ \\text{mol}$ 任何物質的體積都是 $22.4\\ \\text{L}$。",
-          "correction": "錯！$22.4\\ \\text{L/mol}$ **僅限於氣態物質**！在 $0{}^\\circ\\text{C}, 1\\ \\text{atm}$ 時水為液態（或固態冰），$1\\ \\text{mol}$ 液態水質量 $18\\ \\text{g}$，體積僅約 $18\\ \\text{mL} = 0.018\\ \\text{L}$。"
+          "myth": "在標準狀況（STP）下，1 莫耳的水（H2O）體積也是 22.4 公升。",
+          "correction": "錯！$22.4\\ \\text{L/mol}$ 的莫耳體積**僅適用於氣體**。在 STP（$0^\\circ\\text{C}, 1\\ \\text{atm}$）下水是液態（或冰），$1\\ \\text{mol}$ 水為 $18\\ \\text{g}$，體積僅約 $18\\ \\text{mL}$！"
         },
         {
-          "myth": "同溫同壓下，體積相同的氧氣（$\\text{O}_2$）與臭氧（$\\text{O}_3$），所含的原子總數相同。",
-          "correction": "錯！依亞佛加厥定律，同溫同壓同體積表示兩者**分子數相同**（設皆為 $n\\ \\text{mol}$ 分子）；但每個 $\\text{O}_2$ 含 $2$ 個原子，每個 $\\text{O}_3$ 含 $3$ 個原子，故氧原子數比為 $2n : 3n = 2 : 3$，並不相同。"
+          "myth": "實驗式相同的兩種化合物，其分子量與化學性質一定相同。",
+          "correction": "錯！例如乙炔（$\\text{C}_2\\text{H}_2$）與苯（$\\text{C}_6\\text{H}_6$）實驗式都是 $\\text{CH}$，乙酸（$\\text{CH}_3\\text{COOH}$）與葡萄糖（$\\text{C}_6\\text{H}_{12}\\text{O}_6$）實驗式都是 $\\text{CH}_2\\text{O}$，但它們的分子量與性質完全不同。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e2-1",
-          "title": "範例 3：等質量氣體的莫耳數、分子數與原子總數比較",
-          "problem_md": "在同溫同壓下，現有等質量（均為 $22\\ \\text{g}$）的甲烷（$\\text{CH}_4$，分子量 $16$）與二氧化碳（$\\text{CO}_2$，分子量 $44$）兩氣體，試求：\n1. 兩者的莫耳數比與體積比為何？\n2. 兩者所含的總原子數比為何？",
-          "solution_md": "1. **計算莫耳數**：\n   - $n_{\\text{CH}_4} = \\frac{22}{16} = \\frac{11}{8} = 1.375\\ \\text{mol}$\n   - $n_{\\text{CO}_2} = \\frac{22}{44} = 0.5\\ \\text{mol}$\n   - 莫耳數比 $= \\frac{11}{8} : \\frac{1}{2} = \\mathbf{11 : 4}$。\n   - 依亞佛加厥定律，同溫同壓下氣體**體積比 $=$ 莫耳數比** $= \\mathbf{11 : 4}$。\n2. **計算總原子數比**：\n   - $1$ 個 $\\text{CH}_4$ 分子含 $1 + 4 = 5$ 個原子；$1$ 個 $\\text{CO}_2$ 分子含 $1 + 2 = 3$ 個原子。\n   - 總原子數比 $= (11 \\times 5) : (4 \\times 3) = \\mathbf{55 : 12}$。",
-          "answer_md": "1. 莫耳數比、體積比皆 $11:4$；2. $55:12$"
-        },
-        {
-          "example_id": "e2-2",
-          "title": "範例 4：元素重量百分組成推求實驗式與分子式",
-          "problem_md": "某有機化合物經元素分析測得其質量組成為：碳 $40.0\\%$、氫 $6.7\\%$、氧 $53.3\\%$，且測得其分子量為 $180$。試求此化合物的實驗式與分子式。（原子量：$\\text{C}=12, \\text{H}=1, \\text{O}=16$）",
-          "solution_md": "1. 假設取 $100\\ \\text{g}$ 該化合物，則含 $\\text{C}: 40.0\\ \\text{g}$、$\\text{H}: 6.7\\ \\text{g}$、$\\text{O}: 53.3\\ \\text{g}$。\n2. 求各元素莫耳數比：\n$$n_{\\text{C}} : n_{\\text{H}} : n_{\\text{O}} = \\frac{40.0}{12} : \\frac{6.7}{1} : \\frac{53.3}{16} \\approx 3.33 : 6.7 : 3.33 \\approx 1 : 2 : 1$$\n   故**實驗式為 $\\text{CH}_2\\text{O}$**（實驗式量 $= 12 + 2\\times 1 + 16 = 30$）。\n3. 計算倍數 $k$：\n$$k = \\frac{\\text{分子量}}{\\text{實驗式量}} = \\frac{180}{30} = 6$$\n   故**分子式為 $\\text{C}_6\\text{H}_{12}\\text{O}_6$**。",
-          "answer_md": "實驗式 $\\text{CH}_2\\text{O}$；分子式 $\\text{C}_6\\text{H}_{12}\\text{O}_6$"
+          "title": "範例 1：由元素重量百分組成推求實驗式與分子式",
+          "problem_md": "已知維生素 C 由碳、氫、氧三種元素組成，其質量百分組成為 $\\text{C}: 40.9\\%$、$\\text{H}: 4.55\\%$、$\\text{O}: 54.55\\%$，且測得維生素 C 的分子量為 $176$。試求維生素 C 的實驗式與分子式。（原子量：$\\text{C}=12, \\text{H}=1, \\text{O}=16$）",
+          "hint_md": "假設取 $100\\ \\text{g}$ 化合物，將各元素質量除以原子量求得莫耳數比，化為最簡整數比即為實驗式。",
+          "solution_md": "1. **計算莫耳數比**：假設取 $100\\ \\text{g}$ 維生素 C，各元素莫耳數為：\n   $$n_{\\text{C}} : n_{\\text{H}} : n_{\\text{O}} = \\frac{40.9}{12} : \\frac{4.55}{1} : \\frac{54.55}{16} \\approx 3.41 : 4.55 : 3.41$$\n2. **化為最簡整數比**：同除以最小數 $3.41$ 得 $1 : 1.33 : 1 = 3 : 4 : 3$，故**實驗式為 $\\text{C}_3\\text{H}_4\\text{O}_3$**。\n3. **推求分子式**：\n   - 實驗式式量 $= 12 \\times 3 + 1 \\times 4 + 16 \\times 3 = 88$。\n   - 倍數 $k = \\dfrac{\\text{分子量}}{\\text{式量}} = \\dfrac{176}{88} = 2$。\n   故維生素 C 的**分子式為 $\\text{C}_6\\text{H}_8\\text{O}_6$**。",
+          "answer_md": "實驗式 $\\text{C}_3\\text{H}_4\\text{O}_3$，分子式 $\\text{C}_6\\text{H}_8\\text{O}_6$"
         }
       ]
     },
     {
-      "concept_id": "c-03",
-      "title": "觀念三：化學反應式平衡、化學計量與限量試劑",
+      "concept_id": "c3",
+      "title": "觀念三：化學方程式平衡與限量試劑計量",
       "highlight_box": {
-        "label": "化學計量解題四步驟",
-        "content_md": "1. **寫並平衡反應式**：利用「反應前後各類原子數目不滅」與「電荷守恆」，將係數化為最簡整數比（係數 $1$ 省略）。\n2. **全換算為莫耳數**：將題目所給反應物的質量、氣體體積或溶液濃度體積，一律先轉為莫耳數（$n$）。\n3. **判斷限量試劑**：比較各反應物的 $\\frac{\\text{現有莫耳數}}{\\text{反應式係數}}$，**比值較小者**為限量試劑，完全反應消耗完畢。\n4. **係數比＝莫耳數變化比（$|\\Delta n|$）**：以限量試劑的反應量為基準，依係數比求其他消耗量與生成量，最後換算成題目所求單位。"
+        "label": "核心步驟",
+        "content_md": "化學計量三步驟：\n1. **寫出並平衡方程式**（係數比 $=$ 參與反應的分子數比 $=$ **莫耳數變化量 $\\Delta n$ 比** $=$ 同溫同壓氣體體積比）。\n2. **判別限量試劑**：將各反應物的初始莫耳數除以各自係數（$\\dfrac{n_{\\text{初}}}{\\text{係數}}$），**比值最小者即為限量試劑**（會完全耗盡，並決定產物的最大理論生成量）。\n3. **計算產率**：$\\text{產率} = \\dfrac{\\text{實際產量}}{\\text{理論產量}} \\times 100\\%$。"
       },
-      "markdown_content": "化學反應式不僅定性描述了反應物與生成物的種類及物理狀態（如固態 $(s)$、液態 $(l)$、氣態 $(g)$、水溶液 $(aq)$），更透過係數精確傳達了微觀粒子反應的定量比例。\n\n- **反應式平衡技巧（定一法／觀察法）**：\n  1. 找出反應式中組成原子數較多且複雜的分子，暫定其係數為 $1$。\n  2. 先平衡只出現於左右各一次的元素（最後再平衡單質如 $\\text{O}_2$、$\\text{H}_2$）。\n  3. 若出現分數係數，將整條反應式同乘分母最小公倍數，化為最簡整數比。\n- **限量試劑與過量反應物**：工業生產與實驗中，反應物往往不會恰好按化學計量比投入。最先耗盡、因而限制產物最大生成量的反應物稱為**限量試劑**；反應結束後仍有剩餘者則為**過量反應物**。產物生成量完全由**限量試劑**決定。\n- **理論產量與產率（Percent Yield）**：依反應式計算可得的最大產物量稱為**理論產量**；實際實驗因副反應或損失而得到的量稱為**實際產量**：\n$$\\text{產率} = \\frac{\\text{實際產量}}{\\text{理論產量}} \\times 100\\%$$",
+      "markdown_content": "### 一、化學方程式的平衡原則\n化學反應只是原子的重新排列組合，因此平衡方程式時必須遵守：\n1. **質量守恆（原子不滅）**：箭號兩側每種元素的原子總數必須相等。\n2. **電荷守恆**（針對離子反應式）：兩側淨電荷總和必須相等。\n3. **係數不可任意改動下標數字**（更改下標會變成另一種物質）。\n\n### 二、限量試劑與過量試劑\n當兩種以上反應物混合時，反應會在其中一種反應物完全用完時停止，該反應物稱為**限量試劑（Limiting Reagent）**，其餘未用完的稱為**過量試劑**。所有反應消耗量與產物生成量，**必須一律以限量試劑的莫耳數為基準**按係數比推算。",
       "tables": [
         {
-          "caption": "化學反應式係數比與各項物理量關係檢核表（以 $\\text{N}_{2(g)} + 3\\text{H}_{2(g)} \\rightarrow 2\\text{NH}_{3(g)}$ 為例）",
+          "caption": "化學反應方程式係數比在計量上的物理意義",
           "headers": [
-            "物理量關係",
-            "是否等於係數比 $1 : 3 : 2$？",
-            "說明與數值範例"
+            "計量項目",
+            "是否等於方程式係數比？",
+            "說明與限制條件"
           ],
           "rows": [
             [
-              "反應前後**分子數變化量比**",
+              "反應微粒（分子）數變化比",
               "**是**",
-              "$1$ 個 $\\text{N}_2$ 分子與 $3$ 個 $\\text{H}_2$ 分子反應生成 $2$ 個 $\\text{NH}_3$ 分子"
+              "微觀反應的基本比例"
             ],
             [
-              "反應前後**莫耳數變化量比**",
+              "反應**莫耳數變化量 $\\Delta n$ 比**",
               "**是**",
-              "消耗 $1\\ \\text{mol}\\ \\text{N}_2$ 與 $3\\ \\text{mol}\\ \\text{H}_2$，生成 $2\\ \\text{mol}\\ \\text{NH}_3$"
+              "所有固、液、氣態皆通用（核心橋樑）"
             ],
             [
-              "同溫同壓下**氣體體積變化量比**",
-              "**是**（僅限氣體）",
-              "消耗 $10\\ \\text{L}\\ \\text{N}_2$ 與 $30\\ \\text{L}\\ \\text{H}_2$，生成 $20\\ \\text{L}\\ \\text{NH}_3$"
+              "氣體體積變化比",
+              "**是**（限同溫同壓氣體）",
+              "依亞佛加厥定律 $V \\propto n$"
             ],
             [
-              "反應物與生成物**質量比**",
-              "**否**（不可直接代係數！）",
-              "質量關係須乘以莫耳質量：$28\\ \\text{g}\\ \\text{N}_2 + 6\\ \\text{g}\\ \\text{H}_2 \\rightarrow 34\\ \\text{g}\\ \\text{NH}_3$（總質量守恆）"
+              "物質**質量變化比**",
+              "**否**",
+              "質量比須乘上各自的莫耳質量 $M$"
             ]
           ]
         }
       ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 1-2-3：氫氣與氧氣合成水之限量試劑反應前後莫耳數變化圖",
+          "alt_text": "顯示 4 mol H2 與 3 mol O2 反應，H2 為限量試劑完全消耗，消耗 2 mol O2，生成 4 mol H2O 並剩餘 1 mol O2",
+          "code": "<svg viewBox=\"0 0 560 190\" width=\"560\" height=\"190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <rect x=\"10\" y=\"10\" width=\"540\" height=\"170\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"280\" y=\"34\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">反應式：2H<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">(g) + O</tspan><tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">(g) → 2H</tspan><tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">O(g)</tspan></text>\n  <rect x=\"30\" y=\"52\" width=\"150\" height=\"110\" rx=\"6\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <text x=\"105\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">反應前（初始）</text>\n  <text x=\"105\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e293b\">H<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">：4 mol（4÷2 = 2）</tspan></text>\n  <text x=\"105\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e293b\">O<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">：3 mol（3÷1 = 3）</tspan></text>\n  <text x=\"105\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">H<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"> 比值較小 → 限量</tspan></text>\n  <text x=\"198\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#2563eb\">→</text>\n  <rect x=\"216\" y=\"52\" width=\"136\" height=\"110\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/>\n  <text x=\"284\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">反應變化量（2:1:2）</text>\n  <text x=\"284\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"#dc2626\">消耗 H<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">：-4 mol</tspan></text>\n  <text x=\"284\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" fill=\"#dc2626\">消耗 O<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">：-2 mol</tspan></text>\n  <text x=\"284\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">生成 H<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">O：+4 mol</tspan></text>\n  <text x=\"370\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#2563eb\">→</text>\n  <rect x=\"388\" y=\"52\" width=\"142\" height=\"110\" rx=\"6\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"1.5\"/>\n  <text x=\"459\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#047857\">反應後（最終）</text>\n  <text x=\"459\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">H<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">：0 mol（耗盡）</tspan></text>\n  <text x=\"459\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e293b\">O<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">：剩餘 1 mol</tspan></text>\n  <text x=\"459\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#047857\">H<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">O：生成 4 mol</tspan></text>\n</svg>"
+        }
+      ],
       "common_mistakes": [
         {
-          "myth": "看見反應式 $2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$，代表 $2\\ \\text{g}$ 氫氣與 $1\\ \\text{g}$ 氧氣反應會產生 $2\\ \\text{g}$ 水。",
-          "correction": "錯！反應式係數比是**莫耳數（或分子數）比**，不是質量比。正確質量關係為 $2 \\times 2\\ \\text{g}\\ \\text{H}_2$（$4\\ \\text{g}$）與 $1 \\times 32\\ \\text{g}\\ \\text{O}_2$（$32\\ \\text{g}$）反應，生成 $2 \\times 18\\ \\text{g}\\ \\text{H}_2\\text{O}$（$36\\ \\text{g}$）。"
+          "myth": "反應前質量較少的反應物，一定是這個反應的限量試劑。",
+          "correction": "錯！限量試劑必須比較「**莫耳數除以方程式係數**」的大小，不能直接比質量或直接比莫耳數。"
         },
         {
-          "myth": "把 $10\\ \\text{g}$ 甲物質與 $20\\ \\text{g}$ 乙物質混合反應，質量較少的甲一定是限量試劑。",
-          "correction": "錯！限量試劑不能只比質量或只比莫耳數，必須比較各自「**現有莫耳數 $\\div$ 反應係數**」的商數，商數較小者才會先用完。"
+          "myth": "化學反應方程式的係數比，等於反應物之間消耗的質量比。",
+          "correction": "錯！方程式係數比等於**莫耳數變化比**（或分子數比），若要計算質量比，必須將各莫耳數乘上對應的莫耳質量。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e3-1",
-          "title": "範例 5：限量試劑判斷與反應後剩餘質量計算",
-          "problem_md": "將 $12.0\\ \\text{g}$ 的鎂帶置於裝有 $16.0\\ \\text{g}$ 氧氣的密閉容器中完全燃燒生成氧化鎂（$\\text{MgO}$）。試求：\n1. 何者為限量試劑？\n2. 最多可生成多少克氧化鎂？反應後另一種反應物還剩餘多少克？（原子量：$\\text{Mg}=24, \\text{O}=16$）",
-          "solution_md": "1. **平衡反應式**：$2\\text{Mg}_{(s)} + \\text{O}_{2(g)} \\rightarrow 2\\text{MgO}_{(s)}$。\n2. **換算莫耳數**：\n   - $n_{\\text{Mg}} = \\frac{12.0}{24} = 0.50\\ \\text{mol}$\n   - $n_{\\text{O}_2} = \\frac{16.0}{32} = 0.50\\ \\text{mol}$\n3. **判斷限量試劑**：\n   - $\\text{Mg}$：$\\frac{0.50}{2} = 0.25$\n   - $\\text{O}_2$：$\\frac{0.50}{1} = 0.50$\n   - 因為 $0.25 < 0.50$，故 **$\\text{Mg}$ 為限量試劑**（完全耗盡）。\n4. **依限量試劑求變化量（$\\text{Mg}:\\text{O}_2:\\text{MgO} = 2:1:2$）**：\n   - 消耗 $\\text{Mg} = 0.50\\ \\text{mol}$；消耗 $\\text{O}_2 = 0.25\\ \\text{mol}$；生成 $\\text{MgO} = 0.50\\ \\text{mol}$。\n   - **氧化鎂產量** $= 0.50 \\times (24 + 16) = 0.50 \\times 40 = \\mathbf{20.0\\ \\text{g}}$。\n   - **剩餘氧氣質量** $= (0.50 - 0.25) \\times 32 = 0.25 \\times 32 = \\mathbf{8.0\\ \\text{g}}$（檢驗質量守恆：$12.0 + 16.0 = 20.0 + 8.0$，正確）。",
-          "answer_md": "1. $\\text{Mg}$；2. $\\text{MgO}$ $20.0\\ \\text{g}$，剩氧氣 $8.0\\ \\text{g}$"
-        },
-        {
-          "example_id": "e3-2",
-          "title": "範例 6：化學計量結合氣體體積與產率計算",
-          "problem_md": "工業上煆燒含雜質的石灰石（主成分為 $\\text{CaCO}_3$，式量 $100$，假設雜質不參與反應）：\n$$\\text{CaCO}_{3(s)} \\xrightarrow{\\Delta} \\text{CaO}_{(s)} + \\text{CO}_{2(g)}$$\n今取 $250\\ \\text{g}$ 石灰石樣品充分加熱，在 STP（$0{}^\\circ\\text{C}, 1\\ \\text{atm}$）下收集到 $44.8\\ \\text{L}$ 的二氧化碳氣體。若假設該熱分解反應的產率為 $100\\%$，試求此石灰石樣品中碳酸鈣的純度（重量百分率）為何？",
-          "solution_md": "1. **計算收集到的 $\\text{CO}_2$ 莫耳數**：\n   $$n_{\\text{CO}_2} = \\frac{44.8\\ \\text{L}}{22.4\\ \\text{L/mol}} = 2.0\\ \\text{mol}$$\n2. **由反應式係數比 $1:1$ 求實際參與反應的 $\\text{CaCO}_3$ 莫耳數與質量**：\n   - $n_{\\text{CaCO}_3} = 2.0\\ \\text{mol}$\n   - $W_{\\text{CaCO}_3} = 2.0 \\times 100 = 200\\ \\text{g}$\n3. **求碳酸鈣純度**：\n   $$\\text{純度} = \\frac{200\\ \\text{g}}{250\\ \\text{g}} \\times 100\\% = \\mathbf{80\\%}$$",
-          "answer_md": "$80\\%$"
+          "title": "範例 1：燃燒反應方程式平衡與限量試劑計算",
+          "problem_md": "甲烷（$\\text{CH}_4$）在氧氣中完全燃燒會生成二氧化碳與水蒸氣。今將 $32\\ \\text{g}$ 甲烷與 $96\\ \\text{g}$ 氧氣置於密閉容器中點火完全反應，試求：\n(1) 寫出平衡後的化學反應方程式。\n(2) 反應後哪一種氣體會有剩餘？剩餘多少公克？\n(3) 理論上可生成多少公克的二氧化碳？（原子量：$\\text{H}=1, \\text{C}=12, \\text{O}=16$）",
+          "hint_md": "先平衡方程式 $\\text{CH}_4 + 2\\text{O}_2 \\to \\text{CO}_2 + 2\\text{H}_2\\text{O}$，再將質量換算為莫耳數比對限量試劑。",
+          "solution_md": "1. **平衡方程式**：\n   $$\\text{CH}_4(g) + 2\\text{O}_2(g) \\to \\text{CO}_2(g) + 2\\text{H}_2\\text{O}(g)$$\n2. **換算初始莫耳數與找限量試劑**：\n   - $n_{\\text{CH}_4} = \\dfrac{32}{16} = 2.0\\ \\text{mol}$（比值 $2.0 \\div 1 = 2.0$）\n   - $n_{\\text{O}_2} = \\dfrac{96}{32} = 3.0\\ \\text{mol}$（比值 $3.0 \\div 2 = 1.5$）\n   因 $1.5 < 2.0$，故 **$\\text{O}_2$ 為限量試劑**。\n3. **計算剩餘量與產物**：\n   - 消耗 $\\text{CH}_4 = \\dfrac{3.0}{2} = 1.5\\ \\text{mol}$，剩餘 $\\text{CH}_4 = 2.0 - 1.5 = 0.5\\ \\text{mol}$，質量 $= 0.5 \\times 16 = 8.0\\ \\text{g}$。\n   - 生成 $\\text{CO}_2 = 1.5\\ \\text{mol}$，質量 $= 1.5 \\times 44 = 66\\ \\text{g}$。",
+          "answer_md": "(1) $\\text{CH}_4 + 2\\text{O}_2 \\to \\text{CO}_2 + 2\\text{H}_2\\text{O}$；(2) $\\text{CH}_4$ 剩 $8.0\\ \\text{g}$；(3) $66\\ \\text{g}$"
         }
       ]
     }
@@ -273,72 +265,69 @@
       "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "關於化學鍵與物質性質的敘述，下列何者**正確**？",
+      "question_md": "下列關於化學鍵與晶體性質的敘述，何者正確？",
       "options": [
-        "(A) 金屬具良好延展性，是因為金屬陽離子層滑動時仍有自由電子海維繫金屬鍵",
-        "(B) 離子化合物在固態與水溶液中皆能自由導電",
-        "(C) 二氧化矽（$\\text{SiO}_2$）是由非金屬元素構成的分子晶體，故熔點很低",
-        "(D) 氯化銨（$\\text{NH}_4\\text{Cl}$）全由非金屬元素組成，因此完全不含離子鍵"
+        "(A) 離子晶體在固態時不導電，但熔融態或溶於水後可導電",
+        "(B) 金屬晶體導電是依靠晶體內部的金屬陽離子自由移動",
+        "(C) 二氧化矽（$\\text{SiO}_2$）是由一個個獨立的 $\\text{SiO}_2$ 分子構成，因此熔點很低",
+        "(D) 食鹽水導電是因為水分子與氯化鈉發生化學反應產生電子海"
       ],
       "answer": "(A)",
-      "explanation_md": "(B) 離子化合物固態時離子無法自由移動，**不能導電**；(A) 正確；(C) $\\text{SiO}_2$ 為共價網狀固體，熔點極高；(D) $\\text{NH}_4^+$ 與 $\\text{Cl}^-$ 之間為離子鍵。",
-      "answer_type": "single_choice"
+      "answer_display": "(A)",
+      "explanation_md": "(A) 正確，離子晶體熔融或溶於水後陰陽離子可自由移動而導電。(B) 錯誤，金屬導電依靠的是自由電子（電子海）。(C) 錯誤，$\\text{SiO}_2$ 為共價網狀固體，熔點極高。(D) 錯誤，食鹽水導電是因離子移動而非電子海。故選 (A)。"
     },
     {
       "exercise_id": "ex2",
       "type": "single_choice",
-      "level": "basic",
-      "question_md": "下列各分子的路易斯結構中，何者中心原子**同時具有雙鍵且不含有孤對電子**？",
+      "level": "intermediate",
+      "question_md": "某碳氫化合物（烴類）經元素分析測得含碳 $80\\%$、含氫 $20\\%$（質量百分比），且測知其莫耳質量為 $30\\ \\text{g/mol}$。則此碳氫化合物的**分子式**為何？（原子量：$\\text{H}=1, \\text{C}=12$）",
       "options": [
-        "(A) $\\text{H}_2\\text{O}$",
-        "(B) $\\text{CO}_2$",
-        "(C) $\\text{NH}_3$",
-        "(D) $\\text{N}_2$"
+        "(A) $\\text{CH}_3$",
+        "(B) $\\text{CH}_4$",
+        "(C) $\\text{C}_2\\text{H}_4$",
+        "(D) $\\text{C}_2\\text{H}_6$"
       ],
-      "answer": "(B)",
-      "explanation_md": "$\\text{CO}_2$ 的結構為 $\\ddot{\\text{O}}=\\text{C}=\\ddot{\\text{O}}$，中心碳原子形成兩組雙鍵且本身無孤對電子；$\\text{H}_2\\text{O}$ 與 $\\text{NH}_3$ 只有單鍵且中心原子各有孤對電子；$\\text{N}_2$ 為參鍵。",
-      "answer_type": "single_choice"
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "假設取 $100\\ \\text{g}$ 化合物，碳與氫的莫耳數比 $n_{\\text{C}} : n_{\\text{H}} = \\dfrac{80}{12} : \\dfrac{20}{1} = 6.67 : 20 = 1 : 3$，故實驗式為 $\\text{CH}_3$（式量 $= 12 + 3 = 15$）。因分子量為 $30$，倍數 $k = \\dfrac{30}{15} = 2$，故分子式為 $\\text{C}_2\\text{H}_6$（乙烷）。故選 (D)。"
     },
     {
       "exercise_id": "ex3",
-      "type": "single_choice",
-      "level": "basic",
-      "question_md": "在同溫同壓下，某容器裝滿 $0.5\\ \\text{mol}$ 氧氣（$\\text{O}_2$）時，所佔體積為 $12\\ \\text{L}$。若在相同溫度與壓力下，將該容器改裝入 $36\\ \\text{L}$ 的甲烷（$\\text{CH}_4$），則此甲烷中共含有多少莫耳的氫原子？",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "在標準狀況（STP，$0^\\circ\\text{C}, 1\\ \\text{atm}$）下，關於 $1\\ \\text{mol}$ 二氧化碳（$\\text{CO}_2$）氣體的敘述，下列哪些正確？（應選三項，原子量：$\\text{C}=12, \\text{O}=16$）",
       "options": [
-        "(A) $1.5\\ \\text{mol}$",
-        "(B) $3.0\\ \\text{mol}$",
-        "(C) $6.0\\ \\text{mol}$",
-        "(D) $12.0\\ \\text{mol}$"
+        "(A) 體積約為 $22.4\\ \\text{L}$",
+        "(B) 含有 $2\\ \\text{mol}$ 的氧原子",
+        "(C) 含有 $6.02 \\times 10^{23}$ 個原子",
+        "(D) 與同溫同壓下 $2\\ \\text{mol}$ 氫氣（$\\text{H}_2$）的體積相同",
+        "(E) 質量為 $44\\ \\text{g}$"
       ],
-      "answer": "(C)",
-      "explanation_md": "同溫同壓下，氣體莫耳數與體積成正比。$36\\ \\text{L}$ 是 $12\\ \\text{L}$ 的 $3$ 倍，故 $\\text{CH}_4$ 分子數為 $0.5 \\times 3 = 1.5\\ \\text{mol}$。每個 $\\text{CH}_4$ 含 $4$ 個氫原子，故氫原子莫耳數 $= 1.5 \\times 4 = 6.0\\ \\text{mol}$。",
-      "answer_type": "single_choice"
+      "answer": "(A)(B)(E)",
+      "answer_display": "(A)(B)(E)",
+      "explanation_md": "(E) 正確，$\\text{CO}_2$ 分子量 $= 12 + 16 \\times 2 = 44$。(A) 正確，STP 下 $1\\ \\text{mol}$ 氣體體積約 $22.4\\ \\text{L}$。(C) 錯誤，含有 $6.02 \\times 10^{23}$ 個**分子**，但每個分子有 3 個原子，故含 $3 \\times 6.02 \\times 10^{23}$ 個原子。(B) 正確，$1\\ \\text{mol}$ $\\text{CO}_2$ 含 $2\\ \\text{mol}$ $\\text{O}$ 原子。(D) 錯誤，同溫同壓下氣體體積與莫耳數成正比，$2\\ \\text{mol}$ $\\text{H}_2$ 體積應為 $44.8\\ \\text{L}$。故選 (E)(A)(B)。"
     },
     {
       "exercise_id": "ex4",
-      "type": "multi_choice",
-      "level": "intermediate",
-      "question_md": "關於蔗糖（$\\text{C}_{12}\\text{H}_{22}\\text{O}_{11}$，分子量 $342$）與醋酸（$\\text{CH}_3\\text{COOH}$，分子量 $60$）的比較，下列敘述哪些**正確**？（多選）",
-      "options": [
-        "(A) 兩者的實驗式皆為 $\\text{CH}_2\\text{O}$",
-        "(B) 取相同莫耳數的兩種物質，兩者分子數相等",
-        "(C) 取 $60\\ \\text{g}$ 醋酸與 $180\\ \\text{g}$ 葡萄糖（$\\text{C}_6\\text{H}_{12}\\text{O}_6$），兩者所含碳原子數比為 $1 : 3$",
-        "(D) 兩者在固態與水溶液中皆為優良的電解質",
-        "(E) $1\\ \\text{mol}$ 醋酸在常溫常壓下體積約為 $24.5\\ \\text{L}$"
-      ],
-      "answer": "(B)(C)",
-      "explanation_md": "(A) 蔗糖 $\\text{C}_{12}\\text{H}_{22}\\text{O}_{11}$ 已是最簡整數比，實驗式並非 $\\text{CH}_2\\text{O}$；(B) 同莫耳數必含相同分子數，正確；(C) $60\\ \\text{g}$ 醋酸為 $1\\ \\text{mol}$（含 $2\\ \\text{mol}$ 碳），$180\\ \\text{g}$ 葡萄糖為 $1\\ \\text{mol}$（含 $6\\ \\text{mol}$ 碳），比為 $2:6 = 1:3$，正確；(D) 蔗糖為非電解質；(E) 常溫常壓醋酸為**液態**，不適用氣體莫耳體積 $24.5\\ \\text{L}$。",
-      "answer_type": "multi_choice"
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "在 $9.0\\ \\text{g}$ 的純水（$\\text{H}_2\\text{O}$）中，總共含有多少**莫耳的原子**？（原子量：$\\text{H}=1, \\text{O}=16$）",
+      "answer": "1.5",
+      "answer_display": "$1.5\\ \\text{mol}$",
+      "explanation_md": "水的分子量為 $18$，故 $9.0\\ \\text{g}$ 水的分子莫耳數 $n = \\dfrac{9.0}{18} = 0.50\\ \\text{mol}$。因為每 $1$ 個水分子（$\\text{H}_2\\text{O}$）含有 $2 + 1 = 3$ 個原子，故原子總莫耳數 $= 0.50 \\times 3 = 1.5\\ \\text{mol}$。"
     },
     {
       "exercise_id": "ex5",
       "type": "calculation",
-      "level": "intermediate",
-      "question_md": "平衡反應式：$\\text{Fe}_2\\text{O}_{3(s)} + 3\\text{CO}_{(g)} \\rightarrow 2\\text{Fe}_{(s)} + 3\\text{CO}_{2(g)}$。若將 $320\\ \\text{g}$ 的氧化鐵（$\\text{Fe}_2\\text{O}_3$，式量 $160$）與 $140\\ \\text{g}$ 的一氧化碳（$\\text{CO}$，分子量 $28$）充分反應，試求最多可煉得純鐵（$\\text{Fe}$，原子量 $56$）多少克？",
-      "answer": "186.7",
-      "explanation_md": "1. 計算莫耳數：$n_{\\text{Fe}_2\\text{O}_3} = \\frac{320}{160} = 2.0\\ \\text{mol}$；$n_{\\text{CO}} = \\frac{140}{28} = 5.0\\ \\text{mol}$。\n2. 判別限量試劑：$\\frac{n_{\\text{Fe}_2\\text{O}_3}}{1} = 2.0$，而 $\\frac{n_{\\text{CO}}}{3} = \\frac{5.0}{3} \\approx 1.67 < 2.0$，故 **$\\text{CO}$ 為限量試劑**。\n3. 依係數比 $\\text{CO}:\\text{Fe} = 3:2$，生成純鐵莫耳數 $= 5.0 \\times \\frac{2}{3} = \\frac{10}{3}\\ \\text{mol}$。\n4. 純鐵質量 $= \\frac{10}{3} \\times 56 = \\frac{560}{3} \\approx 186.7\\ \\text{g}$。",
-      "answer_type": "calculation"
+      "level": "advanced",
+      "question_md": "工業上利用哈伯法合成氨氣，平衡反應式為 $\\text{N}_2(g) + 3\\text{H}_2(g) \\to 2\\text{NH}_3(g)$。今將 $14.0\\ \\text{g}$ 氮氣與 $6.0\\ \\text{g}$ 氫氣放入反應器中進行反應，若該反應的實際**產率為 $80\\%$**，試求實際可生成多少公克的氨氣（$\\text{NH}_3$）？（原子量：$\\text{H}=1, \\text{N}=14$）",
+      "answer": "13.6",
+      "answer_display": "$13.6\\ \\text{g}$",
+      "explanation_md": "1. **計算反應物莫耳數與限量試劑**：\n   - $n_{\\text{N}_2} = \\dfrac{14.0}{28} = 0.50\\ \\text{mol}$（比值 $0.50 \\div 1 = 0.50$）\n   - $n_{\\text{H}_2} = \\dfrac{6.0}{2} = 3.0\\ \\text{mol}$（比值 $3.0 \\div 3 = 1.0$）\n   因 $0.50 < 1.0$，故 $\\text{N}_2$ 為限量試劑。\n2. **計算理論產量**：依係數比 $\\text{N}_2 : \\text{NH}_3 = 1 : 2$，理論生成 $\\text{NH}_3 = 0.50 \\times 2 = 1.0\\ \\text{mol}$，質量為 $1.0 \\times 17 = 17.0\\ \\text{g}$。\n3. **計算實際產量**：\n   $$\\text{實際產量} = 17.0 \\times 80\\% = 13.6\\ \\text{g}$$"
     }
   ],
-  "extensions": []
+  "prerequisite_notes": [
+    "高一必修化學 1-1：價電子數、八隅體法則與週期表",
+    "比例運算與基本四則運算"
+  ]
 }

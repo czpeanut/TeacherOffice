@@ -16,61 +16,56 @@
     "parent_section_id": null,
     "difficulty": 3,
     "tags": [
+      "108課綱",
+      "高一數學",
+      "數與式",
       "指數律",
-      "分數指數",
-      "科學記號",
       "常用對數",
-      "首數與尾數",
-      "108課綱"
+      "科學記號",
+      "首數與尾數"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 50
   },
+  "learning_objectives": [
+    "理解整數與有理數指數律，並能將根式與分數指數互相轉換進行化簡",
+    "掌握常用對數 log x 的定義、基本運算性質與科學記號表示法",
+    "能運用常用對數的首數與尾數判定極大數的位數、最高位數字，以及極小數的小數點後第幾位出現非零數字"
+  ],
   "prerequisites": [
     "sh-10-math-01-01"
   ],
-  "prerequisite_notes": [],
   "concepts": [
     {
-      "concept_id": "c-01",
-      "title": "觀念一：實數指數律與根式轉指數",
+      "concept_id": "c1",
+      "title": "觀念一：有理數指數律與指數運算",
       "highlight_box": {
-        "label": "核心公式",
-        "content_md": "1. **指數定義擴充**（規定底數 $a > 0$，$m \\in \\mathbb{Z},\\ n \\in \\mathbb{N}$ 且 $n \\ge 2$）：\n   - $a^0 = 1$，$a^{-n} = \\frac{1}{a^n}$\n   - $a^{\\frac{1}{n}} = \\sqrt[n]{a}$，$a^{\\frac{m}{n}} = \\sqrt[n]{a^m} = (\\sqrt[n]{a})^m$\n2. **實數指數律**（$a, b > 0$，$r, s \\in \\mathbb{R}$）：\n   - $a^r \\cdot a^s = a^{r+s}$，$\\frac{a^r}{a^s} = a^{r-s}$\n   - $(a^r)^s = a^{rs}$，$(ab)^r = a^r b^r$"
+        "label": "有理數指數律核心公式",
+        "content_md": "設 $a > 0, b > 0$ 且 $r, s \\in \\mathbb{Q}$：\n1. **分數指數定義**：$a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$（$n \\in \\mathbb{N}, n \\ge 2$），$a^{-r} = \\dfrac{1}{a^r}$，$a^0 = 1$。\n2. **五大指數律**：\n   - $a^r \\cdot a^s = a^{r+s}$， $\\dfrac{a^r}{a^s} = a^{r-s}$\n   - $(a^r)^s = a^{rs}$， $(ab)^r = a^r b^r$"
       },
-      "markdown_content": "國中學過的指數僅限於正整數次方，高中則透過「維持指數律成立」的精神，一步步將指數擴充到零、負整數、分數（有理數）乃至無理數（實數）。\n\n### 1. 為何分數指數規定底數 $a > 0$？\n若容許負底數套用分數指數律，會出現數學矛盾。例如：\n$$-2 = (-8)^{\\frac{1}{3}} \\stackrel{?}{=} (-8)^{\\frac{2}{6}} = \\sqrt[6]{(-8)^2} = \\sqrt[6]{64} = +2$$\n為避免 $a^{\\frac{m}{n}}$ 隨約分結果而產生不同數值，108 課綱明確規定：**討論有理數或實數指數 $a^r$ 時，底數必須為正數（$a > 0$）**。\n\n### 2. 指數求值與對稱式技巧\n面對多重根式相乘除（如 $\\sqrt{a\\sqrt{a}}$），將所有根式改寫為分數指數再合併次方，是最不易出錯的方法；若出現 $a^x + a^{-x}$，則常搭配平方或立方公式求 $a^{2x}+a^{-2x}$ 與 $a^{3x}+a^{-3x}$。",
+      "markdown_content": "高中將國中學過的整數次方擴充至**有理數次方**（乃至實數次方）。當指數為分數或負數時，為了確保 $(a^r)^s = a^{rs}$ 等運算律不產生矛盾（例如避免 $(-1)^{\\frac{1}{2}}$ 出現非實數），規定底數必須滿足 **$a > 0$**。\n\n### 一、根式轉指數的標準做法\n遇到多重根號或乘方根式混合運算時，建議一律將根號改寫為**分數指數**，再依同底數合併指數：\n- 例如 $\\sqrt{a\\sqrt[3]{a}} = \\left(a \\cdot a^{\\frac{1}{3}}\\right)^{\\frac{1}{2}} = \\left(a^{\\frac{4}{3}}\\right)^{\\frac{1}{2}} = a^{\\frac{2}{3}}$。\n\n### 二、指數對稱式求值\n若已知 $a^x + a^{-x} = k$，常利用乘法公式求 $a^{2x} + a^{-2x}$ 或 $a^{3x} + a^{-3x}$：\n- $a^{2x} + a^{-2x} = (a^x + a^{-x})^2 - 2 = k^2 - 2$\n- $a^{3x} + a^{-3x} = (a^x + a^{-x})^3 - 3(a^x + a^{-x}) = k^3 - 3k$",
       "tables": [
         {
-          "caption": "指數概念擴充與底數限制總整理",
+          "caption": "指數擴充與底數限制對照表",
           "headers": [
             "指數類型",
-            "代表例子",
-            "底數 a 的限制",
-            "意義與提醒"
+            "底數條件",
+            "定義與意義"
           ],
           "rows": [
             [
-              "正整數 $n \\in \\mathbb{N}$",
-              "$a^3 = a \\cdot a \\cdot a$",
-              "任意實數 $a \\in \\mathbb{R}$",
-              "連乘 $n$ 次，底數可正可負可為 $0$"
+              "正整數指數 $a^n$",
+              "$a \\in \\mathbb{R}$",
+              "$n$ 個 $a$ 相乘"
             ],
             [
-              "零與負整數",
-              "$a^0 = 1,\\ a^{-2} = \\frac{1}{a^2}$",
+              "零指數與負整數指數",
               "$a \\neq 0$",
-              "$0^0$ 與 $0^{-n}$ 皆**無意義**"
+              "$a^0 = 1$，$a^{-n} = \\dfrac{1}{a^n}$"
             ],
             [
-              "有理數 $\\frac{m}{n}$",
-              "$a^{\\frac{2}{3}} = \\sqrt[3]{a^2}$",
-              "$a > 0$",
-              "確保分母約分與擴分時不產生正負矛盾"
-            ],
-            [
-              "實數 $r \\in \\mathbb{R}$",
-              "$2^{\\sqrt{2}}$",
-              "$a > 0$",
-              "以有理數逼近無理數次方，滿足實數指數律"
+              "有理數指數 $a^{\\frac{m}{n}}$",
+              "$a > 0$（必須為正）",
+              "$\\sqrt[n]{a^m} = (\\sqrt[n]{a})^m$"
             ]
           ]
         }
@@ -79,77 +74,69 @@
         {
           "visual_id": "v1-1",
           "kind": "mermaid",
-          "caption": "圖 1-3-1：指數從正整數擴充至實數的演進與底數限制",
-          "alt_text": "正整數指數（任意實數底）擴充至零與負整數（非零底），再擴充至有理數與實數（正實數底）",
-          "code": "flowchart TD\n  A[\"正整數指數 n∈N<br/>（底數 a∈R）\"] -->|定義 a⁰=1, a⁻ⁿ=1/aⁿ| B[\"整數指數 n∈Z<br/>（底數 a≠0）\"]\n  B -->|定義 a^(m/n)=ⁿ√(a^m)| C[\"有理數指數 r∈Q<br/>（規定底數 a>0）\"]\n  C -->|有理數逼近| D[\"實數指數 r∈R<br/>（底數 a>0）\"]"
+          "caption": "圖 1-3-1：根式與分數指數化簡標準流程圖",
+          "code": "flowchart TD\n  A[\"觀察指數與根式運算式\"] --> B[\"將所有根式改寫為<br/>分數指數 a 的 m/n 次方\"]\n  B --> C[\"將合數底數進行<br/>質因數分解\"]\n  C --> D[\"套用指數律合併<br/>同底數之次方\"]\n  D --> E[\"負指數轉倒數或<br/>依題意整理結果\"]",
+          "alt_text": "圖 1-3-1：根式與分數指數化簡標準流程圖"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「看到 $(-2)^2$ 的 $\\frac{1}{2}$ 次方，直接把次方相乘：$[(-2)^2]^{\\frac{1}{2}} = (-2)^{2 \\times \\frac{1}{2}} = -2$。」",
-          "correction": "不能直接對負底數套用 $(a^r)^s = a^{rs}$！必須先算出括號內 $(-2)^2 = 4$，再求 $4^{\\frac{1}{2}} = \\sqrt{4} = 2$。一般地，$(a^2)^{\\frac{1}{2}} = |a|$。"
+          "myth": "認為 $((-2)^2)^{\\frac{1}{2}} = (-2)^{2 \\times \\frac{1}{2}} = -2$。",
+          "correction": "錯！有理數指數律 $(a^r)^s = a^{rs}$ 僅在底數 $a > 0$ 時成立。正確應先算括號內：$(4)^{\\frac{1}{2}} = \\sqrt{4} = 2$。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e1-1",
-          "title": "範例 1：分數指數與根式混合運算",
-          "problem_md": "化簡並計算：$\\left(27^{\\frac{2}{3}} \\times 9^{-\\frac{1}{2}}\\right) \\div \\left(\\frac{1}{3}\\right)^{-2} + \\sqrt[3]{2\\sqrt{2}}$。",
-          "hint_md": "全部統一化成以 $3$ 或 $2$ 為底的指數再進行次方加減。",
-          "solution_md": "1. 前項統一化為底數 $3$：\n   $$27^{\\frac{2}{3}} = (3^3)^{\\frac{2}{3}} = 3^2,\\quad 9^{-\\frac{1}{2}} = (3^2)^{-\\frac{1}{2}} = 3^{-1},\\quad \\left(\\frac{1}{3}\\right)^{-2} = (3^{-1})^{-2} = 3^2$$\n   故前項 $= (3^2 \\times 3^{-1}) \\div 3^2 = 3^{2-1-2} = 3^{-1} = \\frac{1}{3}$。\n2. 後項統一化為底數 $2$：\n   $$\\sqrt[3]{2\\sqrt{2}} = \\left(2^1 \\cdot 2^{\\frac{1}{2}}\\right)^{\\frac{1}{3}} = \\left(2^{\\frac{3}{2}}\\right)^{\\frac{1}{3}} = 2^{\\frac{1}{2}} = \\sqrt{2}$$\n3. 總和為 $\\frac{1}{3} + \\sqrt{2}$。",
-          "answer_md": "$\\dfrac{1}{3}+\\sqrt{2}$"
-        },
-        {
-          "example_id": "e1-2",
-          "title": "範例 2：指數對稱式求值",
-          "problem_md": "已知 $a > 0$ 且 $a^{\\frac{1}{2}} + a^{-\\frac{1}{2}} = 3$，求 $a + a^{-1}$ 與 $a^2 + a^{-2}$ 的值。",
-          "hint_md": "利用 $(u + u^{-1})^2 = u^2 + u^{-2} + 2$ 逐層平方。",
-          "solution_md": "1. 將已知式兩邊平方：\n   $$\\left(a^{\\frac{1}{2}} + a^{-\\frac{1}{2}}\\right)^2 = 3^2 \\implies a + 2 \\cdot a^{\\frac{1}{2}} a^{-\\frac{1}{2}} + a^{-1} = 9$$\n   因為 $a^{\\frac{1}{2}} a^{-\\frac{1}{2}} = a^0 = 1$，故 $a + a^{-1} = 9 - 2 = 7$。\n2. 再將 $a + a^{-1} = 7$ 兩邊平方：\n   $$(a + a^{-1})^2 = 7^2 \\implies a^2 + 2 + a^{-2} = 49 \\implies a^2 + a^{-2} = 47$$",
-          "answer_md": "$a+a^{-1}=7$，$a^2+a^{-2}=47$"
+          "title": "範例 1：分數指數與對稱式化簡",
+          "problem_md": "設 $x > 0$ 且 $x^{\\frac{1}{2}} + x^{-\\frac{1}{2}} = 3$，試求：\n(1) $x + x^{-1}$\n(2) $\\dfrac{x^{\\frac{3}{2}} + x^{-\\frac{3}{2}}}{x + x^{-1} + 1}$",
+          "hint_md": "將已知條件兩邊平方求 $x + x^{-1}$，再用立方和公式求 $x^{\\frac{3}{2}} + x^{-\\frac{3}{2}}$。",
+          "solution_md": "1. **求 $x + x^{-1}$**：\n   將 $x^{\\frac{1}{2}} + x^{-\\frac{1}{2}} = 3$ 兩邊平方：\n   $$x + 2 + x^{-1} = 9 \\implies x + x^{-1} = 7$$\n2. **求 $x^{\\frac{3}{2}} + x^{-\\frac{3}{2}}$**：\n   令 $t = x^{\\frac{1}{2}}$，則 $t + t^{-1} = 3$：\n   $$t^3 + t^{-3} = (t + t^{-1})^3 - 3(t + t^{-1}) = 3^3 - 3(3) = 18$$\n3. **代入原分式**：\n   $$\\dfrac{x^{\\frac{3}{2}} + x^{-\\frac{3}{2}}}{x + x^{-1} + 1} = \\dfrac{18}{7 + 1} = \\dfrac{18}{8} = \\dfrac{9}{4}$$",
+          "answer_md": "(1) $7$；(2) $\\dfrac{9}{4}$"
         }
       ]
     },
     {
-      "concept_id": "c-02",
-      "title": "觀念二：常用對數、科學記號與首數／尾數應用",
+      "concept_id": "c2",
+      "title": "觀念二：常用對數與科學記號",
       "highlight_box": {
-        "label": "核心定義與公式",
-        "content_md": "1. **常用對數定義**：對任意正實數 $x > 0$，若 $10^k = x$，則稱 $k$ 為 $x$ 的常用對數，記為 **$k = \\log x$**（108 課綱簡寫 $\\log_{10} x$ 為 $\\log x$）。\n   - 恆等式：$10^{\\log x} = x$（$x > 0$），且 $\\log 10^k = k$。\n   - 運算性質：$\\log(xy) = \\log x + \\log y$、$\\log\\left(\\frac{x}{y}\\right) = \\log x - \\log y$、$\\log(x^r) = r\\log x$。\n2. **首數與尾數**：將正數 $x$ 寫成科學記號 $x = a \\times 10^n$（$1 \\le a < 10,\\ n \\in \\mathbb{Z}$），取對數得：\n   $$\\log x = n + \\log a$$\n   其中整數 $n$ 稱為**首數**，小數 $\\log a \\in [0, 1)$ 稱為**尾數**。\n   - 若 $n \\ge 0$：$x$ 的整數部分為 **$n + 1$ 位數**。\n   - 若 $n < 0$（設 $n = -m$）：$x$ 在小數點後**第 $m$ 位開始出現不為 $0$ 的數字**。\n   - **尾數 $\\log a$** 決定科學記號的係數 $a$（即**最高位數字**）。"
+        "label": "常用對數（Common Logarithm）",
+        "content_md": "設 $a > 0$，若 $10^x = a$，則稱 $x$ 為以 $10$ 為底 $a$ 的**常用對數**，記為：\n$$x = \\log a \\quad (\\text{省略底數 } 10)$$\n- **核心互換關係**：$10^{\\log a} = a$ 且 $\\log(10^x) = x$。\n- **常用近似值**：$\\log 2 \\approx 0.3010$、$\\log 3 \\approx 0.4771$、$\\log 7 \\approx 0.8451$。"
       },
-      "markdown_content": "108 課綱將一般對數移至高二，高一上冊先聚焦於以 $10$ 為底的**常用對數 $\\log x$**，目的是直接銜接**科學記號**，用來估算天文級大數（例如 $6^{20}$ 是幾位數）或微觀小數（例如 $(0.2)^{15}$ 在小數點後第幾位始不為 $0$）。\n\n### 1. 必背常用對數近似值\n考試通常會提供以下基準值，熟記能大幅提升估算速度：\n$$\\log 2 \\approx 0.3010,\\quad \\log 3 \\approx 0.4771,\\quad \\log 7 \\approx 0.8451$$\n由此可立刻推得：\n- $\\log 4 = 2\\log 2 \\approx 0.6020$\n- $\\log 5 = \\log\\frac{10}{2} = 1 - \\log 2 \\approx 0.6990$\n- $\\log 6 = \\log 2 + \\log 3 \\approx 0.7781$\n- $\\log 8 = 3\\log 2 \\approx 0.9030$，$\\log 9 = 2\\log 3 \\approx 0.9542$\n\n### 2. 利用尾數判斷最高位數字\n若算得尾數 $b = \\log a$ 滿足 $\\log k \\le b < \\log(k+1)$（$k \\in \\{1,2,\\dots,9\\}$），則 $k \\le a < k+1$，故 $x$ 的最高位（或小數首位非零）數字必為 $k$。",
+      "markdown_content": "在 108 課綱高一數學中，我們優先學習以 $10$ 為底的**常用對數 $\\log a$**，它的本質就是「將任意正數表為 $10$ 的次方時的指數」。\n\n### 一、常用對數的運算性質\n由指數律 $10^x \\cdot 10^y = 10^{x+y}$ 與科學記號可推導常用對數性質（設 $a > 0, b > 0$）：\n1. **積化為和**：$\\log(ab) = \\log a + \\log b$\n2. **商化為差**：$\\log\\left(\\dfrac{a}{b}\\right) = \\log a - \\log b$\n3. **次方提出**：$\\log(a^k) = k\\log a$\n\n### 二、常用對數與科學記號的橋樑\n任意正實數 $a$ 皆可唯一寫成科學記號：$a = b \\times 10^n$，其中 $1 \\le b < 10$ 且 $n \\in \\mathbb{Z}$。\n兩邊同時取常用對數：\n$$\\log a = \\log(b \\times 10^n) = n + \\log b$$\n其中整數 $n$ 即為**首數**，而 $0 \\le \\log b < 1$ 即為**尾數**。",
       "tables": [
         {
-          "caption": "科學記號 x = a × 10^n 與常用對數 log x = n + log a 對照表",
+          "caption": "常用對數重要數值與推導速查表",
           "headers": [
-            "項目",
-            "科學記號 $x = a \\times 10^n$",
-            "常用對數 $\\log x = n + \\log a$",
-            "實際應用意義"
+            "對數式",
+            "拆解推導方式",
+            "近似值（取四位小數）"
           ],
           "rows": [
             [
-              "整體架構",
-              "$1 \\le a < 10,\\ n \\in \\mathbb{Z}$",
-              "首數 $n \\in \\mathbb{Z}$，尾數 $0 \\le \\log a < 1$",
-              "兩者一一對應，$x = 10^{\\log x}$"
+              "$\\log 4$",
+              "$\\log(2^2) = 2\\log 2$",
+              "$0.6020$"
             ],
             [
-              "當 $n \\ge 0$ 時",
-              "$x$ 為 $n+1$ 位數（如 $2.5 \\times 10^3 = 2500$）",
-              "首數 $n \\ge 0$",
-              "整數部分共 **$n + 1$** 位"
+              "$\\log 5$",
+              "$\\log\\left(\\dfrac{10}{2}\\right) = 1 - \\log 2$",
+              "$0.6990$"
             ],
             [
-              "當 $n = -m < 0$ 時",
-              "小數點後第 $m$ 位始非零（如 $2.5 \\times 10^{-3} = 0.0025$）",
-              "首數 $n = -m < 0$",
-              "小數點後第 **$m$** 位始不為 $0$"
+              "$\\log 6$",
+              "$\\log(2 \\times 3) = \\log 2 + \\log 3$",
+              "$0.7781$"
             ],
             [
-              "尾數 $\\log a$ 大小",
-              "決定首位有效數字 $a$ 的範圍",
-              "與整數 $1\\sim 9$ 之對數比大小",
-              "判斷最高位數字（如 $\\log 3 < 0.52 < \\log 4 \\implies 3$）"
+              "$\\log 8$",
+              "$\\log(2^3) = 3\\log 2$",
+              "$0.9030$"
+            ],
+            [
+              "$\\log 9$",
+              "$\\log(3^2) = 2\\log 3$",
+              "$0.9542$"
             ]
           ]
         }
@@ -158,33 +145,83 @@
         {
           "visual_id": "v2-1",
           "kind": "svg",
-          "caption": "圖 1-3-2：常用對數首數 n 與尾數 log a 的轉換與判讀架構",
-          "alt_text": "展示 log x = n + log a 如何對應科學記號 a × 10^n，分別由首數 n 決定位數/小數位，由尾數 log a 決定最高位數字",
-          "code": "<svg viewBox=\"0 0 460 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Formula box -->\n  <rect x=\"115\" y=\"14\" width=\"230\" height=\"42\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"230\" y=\"40\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">log x = n + log a</text>\n  <!-- Arrows -->\n  <line x1=\"185\" y1=\"56\" x2=\"115\" y2=\"95\" stroke=\"#0369a1\" stroke-width=\"2\"/>\n  <polygon points=\"112,90 110,98 119,96\" fill=\"#0369a1\"/>\n  <line x1=\"275\" y1=\"56\" x2=\"345\" y2=\"95\" stroke=\"#15803d\" stroke-width=\"2\"/>\n  <polygon points=\"341,96 350,98 348,90\" fill=\"#15803d\"/>\n  <!-- Left box: n -->\n  <rect x=\"20\" y=\"98\" width=\"195\" height=\"76\" rx=\"8\" fill=\"#f0f9ff\" stroke=\"#0369a1\" stroke-width=\"1.8\"/>\n  <text x=\"117\" y=\"120\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#0369a1\">首數 n（必為整數）</text>\n  <text x=\"117\" y=\"142\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• n ≥ 0：共 (n+1) 位數</text>\n  <text x=\"117\" y=\"161\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• n = -m：小數點後第 m 位非 0</text>\n  <!-- Right box: log a -->\n  <rect x=\"245\" y=\"98\" width=\"195\" height=\"76\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"1.8\"/>\n  <text x=\"342\" y=\"120\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#15803d\">尾數 log a ∈ [0, 1)</text>\n  <text x=\"342\" y=\"142\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• 必為大於等於 0 的小數</text>\n  <text x=\"342\" y=\"161\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• 比對 log1~log9 定首位數字</text>\n</svg>"
+          "caption": "圖 1-3-2：指數 x ↦ 10ˣ 與常用對數 a ↦ log a 的互逆對應示意圖",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 175\" width=\"500\" height=\"175\">\n  <defs>\n    <marker id=\"arrow-132\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2563eb\"/>\n    </marker>\n    <marker id=\"arrow-132-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <rect width=\"500\" height=\"175\" fill=\"#ffffff\"/>\n  <!-- 左框：指數 -->\n  <rect x=\"45\" y=\"40\" width=\"130\" height=\"95\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <text x=\"68\" y=\"68\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\" font-family=\"sans-serif\">指數值 x</text>\n  <text x=\"75\" y=\"94\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">x = 2</text>\n  <text x=\"68\" y=\"116\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">x = 0.3010</text>\n  <!-- 右框：真數 -->\n  <rect x=\"325\" y=\"40\" width=\"130\" height=\"95\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"346\" y=\"68\" font-size=\"13\" font-weight=\"bold\" fill=\"#991b1b\" font-family=\"sans-serif\">正實數 a</text>\n  <text x=\"355\" y=\"94\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">a = 100</text>\n  <text x=\"358\" y=\"116\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">a ≈ 2</text>\n  <!-- 上方箭頭：指數運算 -->\n  <path d=\"M 185 65 Q 250 30 315 65\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrow-132)\"/>\n  <text x=\"222\" y=\"38\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\" font-family=\"sans-serif\">a = 10<tspan dy=\"-4\" font-size=\"80%\">x</tspan><tspan dy=\"4\"></tspan></text>\n  <!-- 下方箭頭：對數運算 -->\n  <path d=\"M 315 110 Q 250 145 185 110\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#arrow-132-r)\"/>\n  <text x=\"218\" y=\"152\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">x = log a</text>\n</svg>",
+          "alt_text": "圖 1-3-2：指數 x ↦ 10ˣ 與常用對數 a ↦ log a 的互逆對應示意圖"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「算得 $\\log x = -2.3010$，直接說首數是 $-2$、尾數是 $-0.3010$。」",
-          "correction": "大錯特錯！尾數 $\\log a$ 必須滿足 **$0 \\le \\log a < 1$（非負）**！正確改寫法為：$\\log x = -2.3010 = -3 + 0.6990$，因此首數是 $-3$（小數點後第 $3$ 位開始不為 $0$），尾數是 $0.6990 = \\log 5$（該數字為 $5$）。"
+          "myth": "誤以為 $\\log(a + b) = \\log a + \\log b$ 或 $\\dfrac{\\log a}{\\log b} = \\log(a - b)$。",
+          "correction": "錯！只有「真數相乘」才能拆成「對數相加」；「對數相減」來自於「真數相除」。對數內部的加減法無法拆解！"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e2-1",
-          "title": "範例 3：常用對數估算大數的位數與最高位數字",
-          "problem_md": "已知 $\\log 2 \\approx 0.3010$，$\\log 3 \\approx 0.4771$，試求 $6^{20}$ 是幾位數？且其最高位數字為何？",
-          "hint_md": "先求 $\\log(6^{20}) = 20(\\log 2 + \\log 3)$，拆出整數首數與非負小數尾數。",
-          "solution_md": "1. 取常用對數：\n   $$\\log(6^{20}) = 20\\log 6 = 20(\\log 2 + \\log 3) \\approx 20(0.3010 + 0.4771) = 20 \\times 0.7781 = 15.562$$\n2. 拆解為首數與尾數：$15.562 = 15 + 0.562$。\n   - 首數為 $15 \\implies 6^{20}$ 是 $15 + 1 = 16$ 位數。\n   - 尾數為 $0.562$，因為 $\\log 3 \\approx 0.4771 < 0.562 < \\log 4 = 2\\log 2 \\approx 0.6020$，所以科學記號係數 $a$ 介於 $3$ 與 $4$ 之間。\n3. 故 $6^{20}$ 為 **$16$ 位數**，最高位數字為 **$3$**。",
-          "answer_md": "$16$ 位數，最高位數字 $3$"
-        },
+          "title": "範例 1：利用已知常用對數求算複合真數之對數值",
+          "problem_md": "已知 $\\log 2 \\approx 0.3010$、$\\log 3 \\approx 0.4771$，試求 $\\log 180 - \\log 5$ 的近似值。",
+          "hint_md": "將 $180$ 與 $5$ 用 $2, 3, 10$ 的乘除表示，或先合併為 $\\log\\left(\\dfrac{180}{5}\\right)$。",
+          "solution_md": "1. **先合併對數（商化為差之逆用）**：\n   $$\\log 180 - \\log 5 = \\log\\left(\\dfrac{180}{5}\\right) = \\log 36$$\n2. **質因數分解並展開**：\n   $$\\log 36 = \\log(2^2 \\times 3^2) = 2\\log 2 + 2\\log 3$$\n   $$\\approx 2(0.3010) + 2(0.4771) = 0.6020 + 0.9542 = 1.5562$$",
+          "answer_md": "$\\approx 1.5562$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：首數與尾數的應用",
+      "highlight_box": {
+        "label": "首數與尾數的標準定義",
+        "content_md": "對任意正數 $A$，將 $\\log A$ 寫為 $\\log A = n + \\alpha$，其中：\n- **首數 $n$**：必為**整數**（$n \\in \\mathbb{Z}$）。\n- **尾數 $\\alpha$**：必須滿足 **$0 \\le \\alpha < 1$**（非負純小數）。\n1. 若 $n \\ge 0$，則 $A$ 的整數部分為 **$(n + 1)$ 位數**。\n2. 若 $n < 0$，則 $A$ 在小數點後第 **$|n|$ 位**開始出現不為 $0$ 的數字。\n3. 尾數 $\\alpha = \\log b$（$1 \\le b < 10$）決定 $A$ 的**最高位（首位）數字**。"
+      },
+      "markdown_content": "當數字極大（如 $2^{100}$）或極小（如 $0.3^{20}$）時，透過取常用對數並分離出**首數**與**尾數**，即可精準掌握該數的數量級與有效數字。\n\n### 一、負對數的首數與尾數修正（極重要！）\n若計算得到 $\\log A = -3.42$，**切記首數不是 $-3$、尾數也不是 $-0.42$**！因為尾數必須是非負小數（$0 \\le \\alpha < 1$），必須進行「借 $1$ 還 $1$」：\n$$-3.42 = -4 + (1 - 0.42) = -4 + 0.58$$\n此時首數為 $-4$（小數點後第 $4$ 位出現非零數字），尾數為 $0.58$。\n\n### 二、最高位數字的判別法\n若尾數為 $\\alpha$，只要將 $\\alpha$ 夾在連續兩個整數的常用對數之間：\n$$\\log k \\le \\alpha < \\log(k+1) \\quad (k \\in \\{1, 2, \\dots, 9\\})$$\n即得科學記號中的有效數字 $b$ 滿足 $k \\le b < k + 1$，因此 $A$ 的最高位（或小數點後第一位非零）數字必為 **$k$**。",
+      "tables": [
         {
-          "example_id": "e2-2",
-          "title": "範例 4：負對數（純小數）的首數與尾數轉換",
-          "problem_md": "已知 $\\log 2 \\approx 0.3010$，$\\log 3 \\approx 0.4771$，求 $\\left(\\frac{1}{5}\\right)^{15}$ 在小數點後第幾位開始出現不為 $0$ 的數字？且該數字為何？",
-          "hint_md": "注意 $\\log 5 = 1 - \\log 2 \\approx 0.6990$，負數小數務必借位把尾數變成正數！",
-          "solution_md": "1. 取常用對數：\n   $$\\log\\left(\\frac{1}{5}\\right)^{15} = -15\\log 5 = -15(1 - \\log 2) \\approx -15 \\times 0.6990 = -10.485$$\n2. 調整為標準「整數首數 $+$ 非負尾數」形式：\n   $$-10.485 = -11 + (1 - 0.485) = -11 + 0.515$$\n3. 判讀結果：\n   - 首數為 $-11 \\implies$ 在小數點後**第 $11$ 位**開始出現不為 $0$ 的數字。\n   - 尾數為 $0.515$，因為 $\\log 3 \\approx 0.4771 < 0.515 < \\log 4 \\approx 0.6020$，故該首位非零數字為 **$3$**。",
-          "answer_md": "小數點後第 $11$ 位，數字 $3$"
+          "caption": "首數 n 與小數點位置對照表",
+          "headers": [
+            "首數 n",
+            "科學記號形式",
+            "位數或非零位置結論"
+          ],
+          "rows": [
+            [
+              "$n = 0$",
+              "$b \\times 10^0$",
+              "整數部分為 $1$ 位數（$1 \\le A < 10$）"
+            ],
+            [
+              "$n = 5$",
+              "$b \\times 10^5$",
+              "整數部分為 $6$ 位數"
+            ],
+            [
+              "$n = -1$",
+              "$b \\times 10^{-1}$",
+              "小數點後第 $1$ 位即為非零數字（$0.1 \\le A < 1$）"
+            ],
+            [
+              "$n = -4$",
+              "$b \\times 10^{-4}$",
+              "小數點後第 $4$ 位開始出現不為 $0$ 的數字"
+            ]
+          ]
+        }
+      ],
+      "visuals": [],
+      "common_mistakes": [
+        {
+          "myth": "算出 $\\log x = -4.2$，就直接回答「首數是 $-4$，小數點後第 $4$ 位出現非零數字」。",
+          "correction": "錯！$-4.2 = -5 + 0.8$，首數應為 $-5$，尾數為 $0.8$，故從小數點後第 $5$ 位才開始出現非零數字！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：利用首數與尾數判斷大數的位數與首位數字",
+          "problem_md": "已知 $\\log 2 \\approx 0.3010$、$\\log 3 \\approx 0.4771$，試問 $12^{10}$ 是幾位數？其最高位數字為何？",
+          "hint_md": "計算 $\\log(12^{10}) = 10(2\\log 2 + \\log 3)$，再分離首數與尾數。",
+          "solution_md": "1. **取常用對數**：\n   $$\\log(12^{10}) = 10\\log(2^2 \\times 3) = 10(2\\log 2 + \\log 3)$$\n   $$\\approx 10(2 \\times 0.3010 + 0.4771) = 10(1.0791) = 10.791$$\n2. **分離首數與尾數**：\n   首數 $n = 10$，尾數 $\\alpha = 0.791$。\n   由首數 $10$ 可知 $12^{10}$ 為 $10 + 1 = 11$ 位數。\n3. **判斷最高位數字**：\n   計算 $\\log 6 = \\log 2 + \\log 3 \\approx 0.7781$，$\\log 7 \\approx 0.8451$。\n   因為 $\\log 6 < 0.791 < \\log 7$，故最高位數字為 $6$。",
+          "answer_md": "$11$ 位數，最高位數字為 $6$"
         }
       ]
     }
@@ -194,51 +231,68 @@
       "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "計算 $\\left(\\frac{8}{27}\\right)^{-\\frac{2}{3}} \\times \\left(2\\frac{1}{4}\\right)^{\\frac{1}{2}}$ 的值為何？",
+      "question_md": "化簡 $\\left(\\dfrac{8}{27}\\right)^{-\\frac{2}{3}} \\times \\left(\\dfrac{9}{4}\\right)^{\\frac{1}{2}}$ 的值為何？",
       "options": [
-        "(A) $\\frac{27}{8}$",
-        "(B) $\\frac{8}{27}$",
-        "(C) $\\frac{2}{3}$",
-        "(D) $\\frac{3}{2}$"
+        "(A) $\\dfrac{9}{4}$",
+        "(B) $\\dfrac{27}{8}$",
+        "(C) $\\dfrac{3}{2}$",
+        "(D) $\\dfrac{4}{9}$"
       ],
-      "answer": "(A)",
-      "explanation_md": "將各數改寫為分數的次方：$\\left(\\frac{8}{27}\\right)^{-\\frac{2}{3}} = \\left(\\left(\\frac{2}{3}\\right)^3\\right)^{-\\frac{2}{3}} = \\left(\\frac{2}{3}\\right)^{-2} = \\frac{9}{4}$；$\\left(\\frac{9}{4}\\right)^{\\frac{1}{2}} = \\frac{3}{2}$。兩者相乘得 $\\frac{9}{4} \\times \\frac{3}{2} = \\frac{27}{8}$。",
-      "answer_type": "single_choice"
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "利用負指數取倒數與分數指數律化簡：\n$$\\left(\\dfrac{8}{27}\\right)^{-\\frac{2}{3}} \\times \\left(\\dfrac{9}{4}\\right)^{\\frac{1}{2}} = \\left(\\dfrac{27}{8}\\right)^{\\frac{2}{3}} \\times \\dfrac{3}{2} = \\left(\\left(\\dfrac{3}{2}\\right)^3\\right)^{\\frac{2}{3}} \\times \\dfrac{3}{2} = \\dfrac{9}{4} \\times \\dfrac{3}{2} = \\dfrac{27}{8}$$"
     },
     {
       "exercise_id": "ex2",
-      "type": "fill_in",
+      "type": "single_choice",
       "level": "basic",
-      "question_md": "已知 $a > 0$，化簡 $\\sqrt{a\\sqrt[3]{a\\sqrt{a}}} = a^k$，則有理數 $k = $？",
-      "answer": "3/4",
-      "explanation_md": "由內而外寫成分數指數：$\\sqrt{a \\cdot (a \\cdot a^{1/2})^{1/3}} = \\sqrt{a \\cdot (a^{3/2})^{1/3}} = \\sqrt{a \\cdot a^{1/2}} = (a^{3/2})^{1/2} = a^{3/4}$，故 $k = \\frac{3}{4}$。",
-      "answer_type": "fill_in",
-      "answer_display": "$\\dfrac{3}{4}$"
+      "question_md": "已知 $\\log 2 \\approx 0.3010$、$\\log 3 \\approx 0.4771$，則 $\\log 15$ 的近似值為何？",
+      "options": [
+        "(A) $1.0791$",
+        "(B) $1.1461$",
+        "(C) $1.1761$",
+        "(D) $1.2041$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "將 $15$ 改寫為 $\\dfrac{30}{2}$：\n$$\\log 15 = \\log\\left(\\dfrac{3 \\times 10}{2}\\right) = \\log 3 + 1 - \\log 2 \\approx 0.4771 + 1 - 0.3010 = 1.1761$$"
     },
     {
       "exercise_id": "ex3",
-      "type": "single_choice",
+      "type": "multi_choice",
       "level": "intermediate",
-      "question_md": "設正實數 $x$ 滿足 $\\log x = -3.1549$，已知 $\\log 7 \\approx 0.8451$，則 $x$ 的科學記號表示法最接近下列何者？",
+      "question_md": "設 $x = 6^{20}$，已知 $\\log 2 \\approx 0.3010$、$\\log 3 \\approx 0.4771$，下列關於 $x$ 的敘述哪些正確？（應選三項）",
       "options": [
-        "(A) $7 \\times 10^{-3}$",
-        "(B) $7 \\times 10^{-4}$",
-        "(C) $3 \\times 10^{-3}$",
-        "(D) $3 \\times 10^{-4}$"
+        "(A) $\\log x$ 的首數為 $16$",
+        "(B) $x$ 是一個 $16$ 位數",
+        "(C) $x$ 的最高位數字為 $5$",
+        "(D) $x$ 的最高位數字為 $3$",
+        "(E) $x$ 的個位數字為 $6$"
       ],
-      "answer": "(B)",
-      "explanation_md": "將負對數改寫為首數加非負尾數：$-3.1549 = -4 + (1 - 0.1549) = -4 + 0.8451$。首數為 $-4$，尾數為 $0.8451 \\approx \\log 7$，故 $x \\approx 7 \\times 10^{-4}$。",
-      "answer_type": "single_choice"
+      "answer": "(B)(D)(E)",
+      "answer_display": "(B)(D)(E)",
+      "explanation_md": "計算 $\\log x = 20(\\log 2 + \\log 3) \\approx 20(0.7781) = 15.562$。\n(A) 錯誤：首數為 $15$，尾數為 $0.562$。\n(B) 正確：首數 $15$ 代表 $x$ 為 $15 + 1 = 16$ 位數。\n(C) 錯誤、(D) 正確：因 $\\log 3 \\approx 0.4771 < 0.562 < 0.6020 \\approx \\log 4$，故最高位數字為 $3$。\n(E) 正確：$6$ 的任意正整數次方個位數字恆為 $6$。"
     },
     {
       "exercise_id": "ex4",
-      "type": "calculation",
+      "type": "fill_in",
       "level": "intermediate",
-      "question_md": "設 $3^{100}$ 為 $a$ 位數，已知 $\\log 3 \\approx 0.4771$，$\\log 5 \\approx 0.6990$，求 $a$ 的值，並問 $3^{100}$ 的最高位數字為何？",
-      "answer": "48 位數，最高位數字為 5",
-      "explanation_md": "$\\log(3^{100}) = 100 \\log 3 \\approx 47.71 = 47 + 0.71$。\n1. 首數為 $47$，故 $a = 47 + 1 = 48$ 位數。\n2. 尾數為 $0.71$，因 $\\log 5 \\approx 0.6990 < 0.71 < \\log 6 = \\log 2 + \\log 3 \\approx 0.7781$，故最高位數字為 $5$。",
-      "answer_type": "calculation"
+      "question_md": "若實數 $x, y$ 滿足 $2^x = 5$ 且 $5^y = 8$，則 $xy$ 的值為$\\underline{\\hspace{2cm}}$。",
+      "answer": "3",
+      "answer_display": "$3$",
+      "explanation_md": "將 $5 = 2^x$ 代入 $5^y = 8$ 中：\n$$(2^x)^y = 8 \\implies 2^{xy} = 2^3 \\implies xy = 3$$"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "已知 $\\log 2 \\approx 0.3010$、$\\log 3 \\approx 0.4771$，試求 $\\left(\\dfrac{1}{3}\\right)^{20}$ 化為小數後，從小數點後第幾位開始出現不為 $0$ 的數字？且該數字為何？",
+      "answer": "小數點後第 10 位，該數字為 2",
+      "answer_display": "小數點後第 $10$ 位，該數字為 $2$",
+      "explanation_md": "1. **取常用對數**：\n   $$\\log\\left(\\dfrac{1}{3}\\right)^{20} = -20\\log 3 \\approx -20 \\times 0.4771 = -9.542$$\n2. **化為標準首數與尾數**：\n   $$-9.542 = -10 + (1 - 0.542) = -10 + 0.458$$\n   故首數為 $-10$，尾數為 $0.458$。\n3. **判定位置與首位非零數字**：\n   - 由首數 $-10$ 可知，從小數點後第 $10$ 位開始出現不為 $0$ 的數字。\n   - 因為 $\\log 2 \\approx 0.3010 < 0.458 < 0.4771 \\approx \\log 3$，故該非零數字為 $2$。"
     }
   ],
-  "extensions": []
+  "prerequisite_notes": [
+    "科學記號與指數基本概念"
+  ]
 }

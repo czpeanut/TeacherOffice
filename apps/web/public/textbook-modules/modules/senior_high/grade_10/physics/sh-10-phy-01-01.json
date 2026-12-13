@@ -17,94 +17,81 @@
     "difficulty": 2,
     "tags": [
       "108課綱",
-      "科學態度與方法",
-      "SI制單位",
-      "數量級估算",
-      "物質組成",
+      "必修物理",
+      "SI基本單位",
+      "因次分析",
+      "夸克模型",
       "四大基本交互作用力"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 50
   },
+  "learning_objectives": [
+    "認識科學探究的基本步驟與客觀、可重複驗證的科學態度",
+    "熟記國際單位制（SI）七個基本物理量與單位，並能運用因次分析檢驗公式及進行數量級估算",
+    "了解物質的微觀組成層級（原子、原子核、質子、中子與夸克）",
+    "比較重力、電磁力、強核力與弱核力的作用範圍、相對強度與自然現象對應"
+  ],
   "prerequisites": [],
-  "prerequisite_notes": [],
   "concepts": [
     {
-      "concept_id": "sh-10-phy-01-01-c-01",
-      "title": "觀念一：科學態度、物理量、SI 制單位與數量級估算",
+      "concept_id": "c1",
+      "title": "觀念一：科學方法、國際單位制（SI）與因次分析",
       "highlight_box": {
-        "label": "核心整理（SI 基本量與數量級判定口訣）",
-        "content_md": "- **SI 制七大基本物理量**：長度（公尺 $\\text{m}$）、質量（公斤 $\\text{kg}$）、時間（秒 $\\text{s}$）、電流（安培 $\\text{A}$）、熱力學溫度（克耳文 $\\text{K}$）、物質的量（莫耳 $\\text{mol}$）、發光強度（燭光 $\\text{cd}$）。\n- **因次分析原則**：物理方程式等號兩側不僅數值要相等，**因次（單位）也必須完全一致**。\n- **數量級判定口訣**：將數值寫為科學記號 $a \\times 10^n$（$1 \\le a < 10$），以 $\\sqrt{10} \\approx 3.162$ 為分界：\n  - 若 $a < 3.162$，數量級為 $10^n$\n  - 若 $a \\ge 3.162$，數量級為 $10^{n+1}$"
+        "label": "核心公式與原則",
+        "content_md": "1. **SI 七個基本物理量**：長度（$\\text{m}$）、質量（$\\text{kg}$）、時間（$\\text{s}$）、電流（$\\text{A}$）、熱力學溫度（$\\text{K}$）、物質的量（$\\text{mol}$）、發光強度（$\\text{cd}$）。\n2. **因次一致性原則**：任何正確的物理方程式，等號兩側與加減項的**因次（Dimension）必須完全相同**。力學常以 $[L]$、$[M]$、$[T]$ 表示長度、質量與時間的因次。"
       },
-      "markdown_content": "### 1. 科學的態度與方法\n物理學是一門以**實驗與觀察**為基礎、以**數學語言**描述自然規律的實證科學。科學家在面對未知現象時，須具備**客觀、實事求是、勇於質疑與修正**的科學態度：\n- **可證偽性（Falsifiability）**：科學假說必須能設計實驗來檢驗其真偽；若實驗結果與假說矛盾，即使理論再優美也必須修正或捨棄。\n- **科學方法的循環**：觀察並發現問題 $\\to$ 提出可檢驗的假說 $\\to$ 設計實驗並控制變因蒐集數據 $\\to$ 分析數據並歸納出定律或建立模型 $\\to$ 接受同儕檢驗與新實驗挑戰。\n\n### 2. 物理量與國際單位制（SI 制）\n任何物理量都包含**數值**與**單位**兩部分，缺一不可。1960 年起國際計量大會制定 **國際單位制（SI 制）**，定義七個彼此獨立的**基本物理量**；其餘如速度（$\\text{m/s}$）、力（$\\text{N} = \\text{kg}\\cdot\\text{m/s}^2$）、能量（$\\text{J} = \\text{kg}\\cdot\\text{m}^2/\\text{s}^2$）皆可由基本量組合而成，稱為**導出物理量**。\n\n### 3. 常見十進位詞頭（Prefix）與數量級（Order of Magnitude）\n物理探討的尺度橫跨極微觀到極宏觀，因此常搭配詞頭與科學記號表示：\n- 常用放大詞頭：$\\text{k}$（千，$10^3$）、$\\text{M}$（百萬，$10^6$）、$\\text{G}$（十億，$10^9$）、$\\text{T}$（兆，$10^{12}$）。\n- 常用縮小詞頭：$\\text{c}$（厘，$10^{-2}$）、$\\text{m}$（毫，$10^{-3}$）、$\\mu$（微，$10^{-6}$）、$\\text{n}$（奈，$10^{-9}$）、$\\text{p}$（皮，$10^{-12}$）、$\\text{f}$（飛，$10^{-15}$）。\n- **數量級估算（費米問題）**：利用合理假設與已知常數，快速估算物理量的 $10$ 的次方數級距。因 $10^{0.5} = \\sqrt{10} \\approx 3.162$，故在對數尺度上以 $3.162$（而非 $5$）作為進位分界點。",
+      "markdown_content": "### 一、科學態度與科學方法\n物理學是一門以實驗為基礎的實證科學。科學探究通常包含「**觀察與提問 $\\rightarrow$ 提出假說 $\\rightarrow$ 實驗驗證 $\\rightarrow$ 分析歸納與建立理論**」的循環過程。當新實驗證據與既有理論矛盾時，科學家必須修正甚至推翻舊理論（例如相對論與量子力學修正了古典力學在高速與微觀尺度的限制），這正是科學可證偽與自我修正的核心態度。\n\n### 二、國際單位制（SI）與導出量\n為了讓全球科學量測有一致標準，國際度量衡大會訂定了**七個基本物理量**，其餘物理量（如速度、加速度、力、能量）皆可由基本量透過乘除組合而成，稱為**導出量**。例如：\n1. 速度的因次為 $[L][T]^{-1}$，單位為 $\\text{m/s}$。\n2. 力的定義為 $F = ma$，故因次為 $[M][L][T]^{-2}$，單位 $1\\ \\text{N} = 1\\ \\text{kg}\\cdot\\text{m/s}^2$。\n3. 功與能量的定義為 $W = Fs$，故因次為 $[M][L]^2[T]^{-2}$，單位 $1\\ \\text{J} = 1\\ \\text{kg}\\cdot\\text{m}^2/\\text{s}^2$。\n\n### 三、數量級估算（費米問題）\n當我們只需掌握物理量的約略大小時，可將數值化為科學記號 $a \\times 10^n$（$1 \\le a < 10$）：\n1. 若 $a < \\sqrt{10} \\approx 3.16$，其數量級為 $10^n$。\n2. 若 $a \\ge \\sqrt{10} \\approx 3.16$，其數量級進位為 $10^{n+1}$。\n   $$\\text{例：} 2.8 \\times 10^5 \\rightarrow \\text{數量級為 } 10^5；\\quad 5.0 \\times 10^5 \\rightarrow \\text{數量級為 } 10^6$$",
       "tables": [
         {
-          "caption": "SI 制七大基本物理量與常見導出量對照表",
+          "caption": "國際單位制（SI）七個基本物理量與常見詞頭倍率",
           "headers": [
-            "分類",
-            "物理量名稱",
-            "SI 單位中文與符號",
-            "因次符號 / 基本單位表示"
+            "基本物理量",
+            "單位名稱與符號",
+            "因次符號",
+            "常見詞頭與倍率"
           ],
           "rows": [
             [
-              "基本量",
               "長度",
-              "公尺（$\\text{m}$）",
-              "$L$ / $\\text{m}$"
+              "公尺 ($\\text{m}$)",
+              "$[L]$",
+              "$\\text{k}$ ($10^3$)、$\\text{c}$ ($10^{-2}$)、$\\text{m}$ ($10^{-3}$)"
             ],
             [
-              "基本量",
               "質量",
-              "公斤（$\\text{kg}$）",
-              "$M$ / $\\text{kg}$"
+              "公斤 ($\\text{kg}$)",
+              "$[M]$",
+              "$\\mu$ ($10^{-6}$)、$\\text{n}$ ($10^{-9}$)、$\\text{p}$ ($10^{-12}$)"
             ],
             [
-              "基本量",
               "時間",
-              "秒（$\\text{s}$）",
-              "$T$ / $\\text{s}$"
+              "秒 ($\\text{s}$)",
+              "$[T]$",
+              "$\\text{f}$ ($10^{-15}$)、$\\text{M}$ ($10^6$)、$\\text{G}$ ($10^9$)"
             ],
             [
-              "基本量",
               "電流",
-              "安培（$\\text{A}$）",
-              "$I$ / $\\text{A}$"
+              "安培 ($\\text{A}$)",
+              "$[I]$",
+              "微安 $\\mu\\text{A}$ ($10^{-6}\\ \\text{A}$)"
             ],
             [
-              "基本量",
               "熱力學溫度",
-              "克耳文（$\\text{K}$）",
-              "$\\Theta$ / $\\text{K}$"
+              "克耳文 ($\\text{K}$)",
+              "$[\\Theta]$",
+              "$T(\\text{K}) = t(^\\circ\\text{C}) + 273.15$"
             ],
             [
-              "基本量",
               "物質的量",
-              "莫耳（$\\text{mol}$）",
-              "$N$ / $\\text{mol}$"
+              "莫耳 ($\\text{mol}$)",
+              "$[N]$",
+              "$1\\ \\text{mol} \\approx 6.02 \\times 10^{23}$ 個粒子"
             ],
             [
-              "基本量",
               "發光強度",
-              "燭光（$\\text{cd}$）",
-              "$J$ / $\\text{cd}$"
-            ],
-            [
-              "導出量",
-              "力",
-              "牛頓（$\\text{N}$）",
-              "$M L T^{-2}$ / $\\text{kg}\\cdot\\text{m/s}^2$"
-            ],
-            [
-              "導出量",
-              "功與能量",
-              "焦耳（$\\text{J}$）",
-              "$M L^2 T^{-2}$ / $\\text{kg}\\cdot\\text{m}^2/\\text{s}^2$"
-            ],
-            [
-              "導出量",
-              "功率",
-              "瓦特（$\\text{W}$）",
-              "$M L^2 T^{-3}$ / $\\text{kg}\\cdot\\text{m}^2/\\text{s}^3$"
+              "燭光 ($\\text{cd}$)",
+              "$[J]$",
+              "光度學基準單位"
             ]
           ]
         }
@@ -112,120 +99,79 @@
       "visuals": [
         {
           "visual_id": "v1-1",
-          "kind": "mermaid",
-          "caption": "圖 1-1-1：科學探究與理論修正循環流程圖",
-          "alt_text": "觀察現象到提出假說、設計實驗、數據分析與建立修正理論的循環流程圖",
-          "code": "flowchart TD\n  A[觀察自然現象] --> B[提出問題與假說]\n  B --> C[設計與執行實驗]\n  C --> D[數據分析與驗證]\n  D -->|符合假說| E[建立定律與理論]\n  D -->|與實驗矛盾| F[修正或捨棄假說]\n  F --> B\n  E -->|新觀測挑戰| A"
-        },
-        {
-          "visual_id": "v1-2",
-          "kind": "timeline",
-          "caption": "圖 1-1-2：物理學發展與科學方法演進重要里程碑",
-          "events": [
-            {
-              "date": "西元前 4 世紀",
-              "title": "亞里斯多德自然哲學",
-              "description": "以日常直觀與邏輯推演解釋物體運動，認為重物下落較快且運動需力持續維持，缺乏系統性實驗驗證。"
-            },
-            {
-              "date": "16–17 世紀初",
-              "title": "伽利略開創實驗科學",
-              "description": "設計斜面實驗結合數學量化分析，提出慣性概念與自由落體等加速規律，奠定現代物理實驗方法。"
-            },
-            {
-              "date": "1687 年",
-              "title": "牛頓《自然哲學的數學原理》",
-              "description": "提出三大運動定律與萬有引力定律，將天體運行與地面力學統一於古典力學架構。"
-            },
-            {
-              "date": "19 世紀中葉",
-              "title": "法拉第與馬克士威電磁理論",
-              "description": "引入「場」的概念並統一電、磁與光學，預言電磁波的存在。"
-            },
-            {
-              "date": "20 世紀初",
-              "title": "相對論與量子力學革命",
-              "description": "愛因斯坦與普朗克等人突破古典物理限制，揭示高速（接近光速）與微觀（原子尺度）世界的新規律。"
-            }
-          ],
-          "alt_text": "物理學發展與科學方法演進重要里程碑"
+          "kind": "svg",
+          "caption": "圖 1-1-1：自然界的空間尺度光譜（從次原子粒子到可觀測宇宙）",
+          "alt_text": "展示從 10 的負 18 次方公尺的夸克到 10 的 26 次方公尺的可觀測宇宙的空間尺度對數軸",
+          "code": "<svg viewBox=\"0 0 600 180\" width=\"600\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <rect x=\"10\" y=\"10\" width=\"580\" height=\"160\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"34\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">自然界空間尺度對數軸（單位：公尺 m）</text>\n  <line x1=\"45\" y1=\"95\" x2=\"555\" y2=\"95\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <circle cx=\"65\" cy=\"95\" r=\"5\" fill=\"#dc2626\"/>\n  <text x=\"65\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">10<tspan dy=\"-5\" font-size=\"80%\">-18</tspan><tspan dy=\"5\"></tspan></text>\n  <text x=\"65\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">夸克尺度</text>\n  <circle cx=\"140\" cy=\"95\" r=\"5\" fill=\"#ea580c\"/>\n  <text x=\"140\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ea580c\">10<tspan dy=\"-5\" font-size=\"80%\">-15</tspan><tspan dy=\"5\"></tspan></text>\n  <text x=\"140\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">原子核</text>\n  <circle cx=\"215\" cy=\"95\" r=\"5\" fill=\"#d97706\"/>\n  <text x=\"215\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#d97706\">10<tspan dy=\"-5\" font-size=\"80%\">-10</tspan><tspan dy=\"5\"></tspan></text>\n  <text x=\"215\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">原子</text>\n  <circle cx=\"300\" cy=\"95\" r=\"5\" fill=\"#059669\"/>\n  <text x=\"300\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">10<tspan dy=\"-5\" font-size=\"80%\">0</tspan><tspan dy=\"5\"></tspan></text>\n  <text x=\"300\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">人類尺度</text>\n  <circle cx=\"385\" cy=\"95\" r=\"5\" fill=\"#0284c7\"/>\n  <text x=\"385\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0284c7\">10<tspan dy=\"-5\" font-size=\"80%\">7</tspan><tspan dy=\"5\"></tspan></text>\n  <text x=\"385\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">地球直徑</text>\n  <circle cx=\"465\" cy=\"95\" r=\"5\" fill=\"#2563eb\"/>\n  <text x=\"465\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">10<tspan dy=\"-5\" font-size=\"80%\">21</tspan><tspan dy=\"5\"></tspan></text>\n  <text x=\"465\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">銀河系</text>\n  <circle cx=\"540\" cy=\"95\" r=\"5\" fill=\"#7c3aed\"/>\n  <text x=\"540\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#7c3aed\">10<tspan dy=\"-5\" font-size=\"80%\">26</tspan><tspan dy=\"5\"></tspan></text>\n  <text x=\"540\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">可觀測宇宙</text>\n  <text x=\"140\" y=\"152\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">微觀世界（量子力學主導）</text>\n  <text x=\"460\" y=\"152\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">巨觀宇宙（廣義相對論主導）</text>\n</svg>"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「$4.2 \\times 10^5$ 的數量級因為 $4.2 < 5$，所以四捨五入是 $10^5$。」",
-          "correction": "錯！數量級是看科學記號在**對數尺度**上的距離，分界點是 $10^{0.5} = \\sqrt{10} \\approx 3.162$，不是 $5$！因為 $\\log_{10}(4.2) \\approx 0.623 > 0.5$，$4.2 \\times 10^5$ 其實比較接近 $10^6$，故數量級為 $10^6$。"
+          "myth": "公克（g）與攝氏溫度（°C）是國際單位制（SI）的基本單位。",
+          "correction": "錯！SI 質量的基本單位是**公斤（$\\text{kg}$）**而非公克（$\\text{g}$）；溫度的基本單位是**克耳文（$\\text{K}$）**而非攝氏溫度（$^\\circ\\text{C}$）。"
         },
         {
-          "myth": "「『公斤重（$\\text{kgw}$）』與『公斤（$\\text{kg}$）』都是質量的基本單位，且『克（$\\text{g}$）』才是 SI 制質量基本單位。」",
-          "correction": "錯！SI 制質量的基本單位是帶有字首 $\\text{k}$ 的**公斤（$\\text{kg}$）**，而非公克（$\\text{g}$）；此外，公斤重（$\\text{kgw}$）是「力」的單位（地球表面質量 $1\\text{ kg}$ 物體所受重力大小，約 $9.8\\text{ N}$），與質量不可混為一談。"
+          "myth": "$3.5 \\times 10^4$ 的數量級是 $10^4$。",
+          "correction": "錯！對數尺度的中點為 $\\sqrt{10} \\approx 3.16$。因為 $3.5 > 3.16$，所以 $3.5 \\times 10^4$ 更接近 $10^5$，數量級應為 $10^5$。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e1-1",
-          "title": "範例 1：因次分析檢驗物理公式",
-          "problem_md": "某同學背誦單擺週期 $T$ 與擺長 $L$、重力加速度 $g$、擺錘質量 $m$ 的公式時，寫出下列四個式子，請利用「因次分析」判斷哪一個才可能是正確的：\n(A) $T = 2\\pi\\sqrt{\\frac{g}{L}}$　(B) $T = 2\\pi\\sqrt{\\frac{L}{g}}$　(C) $T = 2\\pi\\frac{L}{g}$　(D) $T = 2\\pi\\sqrt{\\frac{mL}{g}}$",
-          "hint_md": "週期 $T$ 的因次為時間 $T$（單位 $\\text{s}$），$L$ 的單位為 $\\text{m}$，$g$ 的單位為 $\\text{m/s}^2$，常數 $2\\pi$ 無單位。",
-          "solution_md": "檢查各選項等號右側的單位是否為秒（$\\text{s}$）：\n- **(A)** $\\sqrt{\\frac{g}{L}}$ 的單位為 $\\sqrt{\\frac{\\text{m/s}^2}{\\text{m}}} = \\sqrt{\\text{s}^{-2}} = \\text{s}^{-1}$（頻率單位），不合。\n- **(B)** $\\sqrt{\\frac{L}{g}}$ 的單位為 $\\sqrt{\\frac{\\text{m}}{\\text{m/s}^2}} = \\sqrt{\\text{s}^2} = \\text{s}$，與週期單位完全一致！\n- **(C)** $\\frac{L}{g}$ 的單位為 $\\frac{\\text{m}}{\\text{m/s}^2} = \\text{s}^2$，不合。\n- **(D)** $\\sqrt{\\frac{mL}{g}}$ 的單位為 $\\sqrt{\\text{kg}\\cdot\\text{s}^2} = \\text{kg}^{1/2}\\cdot\\text{s}$，多出質量因次，不合。\n\n故只有 **(B)** 符合因次一致性。",
-          "answer_md": "(B)"
-        },
-        {
-          "example_id": "e1-2",
-          "title": "範例 2：數量級估算（費米問題）",
-          "problem_md": "已知水分子的分子量為 $18$（即 $1\\text{ mol}$ 水的質量為 $18\\text{ g}$），水的密度約為 $1.0\\text{ g/cm}^3$，亞佛加厥數 $N_A \\approx 6.02 \\times 10^{23}\\text{ mol}^{-1}$。試估算 $1$ 個水分子所佔體積的「直徑（線性尺度）」數量級約為多少公尺？",
-          "hint_md": "先求 $1\\text{ mol}$ 水的體積，除以 $N_A$ 得到單個水分子的體積 $V$，再開立方根（$d \\approx V^{1/3}$）換算成公尺。",
-          "solution_md": "1. $1\\text{ mol}$ 水的體積：\n   $$V_{\\text{mol}} = \\frac{18\\text{ g}}{1.0\\text{ g/cm}^3} = 18\\text{ cm}^3 = 1.8 \\times 10^{-5}\\text{ m}^3$$\n2. 單個水分子平均佔有體積：\n   $$V_1 = \\frac{1.8 \\times 10^{-5}}{6.02 \\times 10^{23}} \\approx 3.0 \\times 10^{-29}\\text{ m}^3 = 30 \\times 10^{-30}\\text{ m}^3$$\n3. 估算線性尺度 $d$：\n   $$d \\approx \\sqrt[3]{30 \\times 10^{-30}} \\approx 3.1 \\times 10^{-10}\\text{ m}$$\n4. 判斷數量級：因 $3.1 < 3.162$，故數量級為 **$10^{-10}\\text{ m}$**（即埃 $\\text{\\AA}$ 的尺度）。",
-          "answer_md": "$10^{-10}\\text{ m}$"
+          "title": "範例 1：利用因次分析推求物理公式的未知指數",
+          "problem_md": "單擺在小角度擺動時，其週期 $T$ 可能與擺長 $L$、擺錘質量 $m$ 以及重力加速度 $g$ 有關，假設關係式為 $T = k\\,L^a m^b g^c$（其中 $k$ 為無因次常數）。試利用因次分析求出 $a$、$b$、$c$ 之值。",
+          "hint_md": "寫出等號兩側的 $[L]$、$[M]$、$[T]$ 因次，令兩側相同基本量的指數相等即可解出。",
+          "solution_md": "1. **寫出各物理量的因次**：\n   - 週期 $[T] = [T]^1$\n   - 擺長 $[L] = [L]^1$\n   - 質量 $[m] = [M]^1$\n   - 重力加速度 $[g] = [L]^1[T]^{-2}$\n2. **比較等號兩側因次**：\n   $$[T]^1 = [L]^a [M]^b ([L][T]^{-2})^c = [L]^{a+c} [M]^b [T]^{-2c}$$\n3. **聯立求解指數**：\n   - $[M]$ 指數：$b = 0$（表示週期與擺錘質量無關）\n   - $[T]$ 指數：$-2c = 1 \\implies c = -\\dfrac{1}{2}$\n   - $[L]$ 指數：$a + c = 0 \\implies a = \\dfrac{1}{2}$\n   故 $a = \\dfrac{1}{2}$、$b = 0$、$c = -\\dfrac{1}{2}$（對應公式 $T = 2\\pi\\sqrt{\\dfrac{L}{g}}$）。",
+          "answer_md": "$a = \\dfrac{1}{2}$，$b = 0$，$c = -\\dfrac{1}{2}$"
         }
       ]
     },
     {
-      "concept_id": "sh-10-phy-01-01-c-02",
-      "title": "觀念二：物質的微觀組成與四大基本交互作用力",
+      "concept_id": "c2",
+      "title": "觀念二：物質的微觀結構與夸克模型",
       "highlight_box": {
-        "label": "核心觀念（微觀結構與四大基本力口訣）",
-        "content_md": "- **物質組成階層**：物體 $\\to$ 分子 $\\to$ 原子（$\\sim 10^{-10}\\text{ m}$）$\\to$ 原子核（$\\sim 10^{-15}\\text{ m}$）＋ 電子 $\\to$ 質子與中子（強子）$\\to$ **夸克**（$< 10^{-18}\\text{ m}$）。\n- **核子夸克組成**：質子 $p = uud$（電量 $+\\frac{2}{3} + \\frac{2}{3} - \\frac{1}{3} = +1\\,e$）；中子 $n = udd$（電量 $+\\frac{2}{3} - \\frac{1}{3} - \\frac{1}{3} = 0$）。\n- **四大基本交互作用力（由強到弱）**：**強核力 $>$ 電磁力 $>$ 弱核力 $>$ 重力（萬有引力）**。"
+        "label": "重點整理",
+        "content_md": "1. **物質層級**：物質 $\\rightarrow$ 分子 $\\rightarrow$ 原子（$\\sim 10^{-10}\\ \\text{m}$）$\\rightarrow$ 原子核（$\\sim 10^{-15}\\ \\text{m}$）$\\rightarrow$ 質子／中子 $\\rightarrow$ **夸克**（$< 10^{-18}\\ \\text{m}$）。\n2. **質子與中子的夸克組成**：\n   - 質子（$p$）：$uud$（電荷 $= +\\dfrac{2}{3}e + \\dfrac{2}{3}e - \\dfrac{1}{3}e = +1e$）\n   - 中子（$n$）：$udd$（電荷 $= +\\dfrac{2}{3}e - \\dfrac{1}{3}e - \\dfrac{1}{3}e = 0$）"
       },
-      "markdown_content": "### 1. 物質的組成與基本粒子（標準模型入門）\n現代粒子物理指出，構成日常可見物質的基本粒子主要分為**夸克（Quark）**與**輕子（Lepton）**兩大家族：\n- **電子**屬於**輕子**，帶電量 $-1\\,e$，在現今實驗精度下仍無法分割。\n- **質子**與**中子**並非基本粒子，而是由三個夸克透過強核力結合而成的複合粒子（強子）。常見的**上夸克（$u$）**帶電 $+\\frac{2}{3}e$，**下夸克（$d$）**帶電 $-\\frac{1}{3}e$。\n\n### 2. 自然界四大基本交互作用力\n表面上我們在生活中看到推力、拉力、摩擦力、彈力、浮力、靜電力、磁力、地球重力等形形色色的力，但深入微觀本質後，全宇宙的交互作用皆可歸納為**四種基本交互作用力**：\n1. **強核力（Strong Nuclear Force）**：作用於夸克與核子（質子、中子）之間，力程極短（約 $10^{-15}\\text{ m}$，相當於原子核尺度）。它是四種基本力中最強者，能克服質子間巨大的靜電排斥力，將質子與中子緊密束縛在原子核內。\n2. **電磁力（Electromagnetic Force）**：作用於帶有電荷（或磁矩）的粒子之間，力程為無窮遠（遵守平方反比定律）。生活中絕大多數的巨觀接觸力——包含**正向力、摩擦力、張力、彈力、空氣阻力，以及化學鍵與生物體內交互作用**——微觀本質全都是原子外圍電子雲之間的電磁力！\n3. **弱核力（Weak Nuclear Force）**：力程比強核力更短（約 $10^{-18}\\text{ m}$），能改變夸克的種類（味變），是原子核發生 **$\\beta$ 衰變**（中子轉變成質子、電子與反微中子：$n \\to p + e^- + \\bar{\\nu}_e$）及太陽核融合初始反應不可或缺的機制。\n4. **重力／萬有引力（Gravitational Force）**：作用於任何具有**質量（或能量）**的物體之間，力程為無窮遠。雖然在微觀尺度下它比電磁力弱了約 $10^{36}$ 倍以上，但因為重力永遠是**吸引力**、不會像正負電荷互相抵銷，因此在行星、恆星與星系等大尺度天體運行中扮演主導角色。",
+      "markdown_content": "### 一、原子模型的演進\n1. **湯姆森（1897）**：透過陰極射線管實驗發現**電子**，測得電子的荷質比，提出「葡萄乾布丁模型」，打破原子不可分割的傳統觀念。\n2. **拉塞福（1911）**：利用 $\\alpha$ 粒子撞擊極薄金箔的散射實驗，發現絕大多數 $\\alpha$ 粒子直接穿透，僅極少數發生大角度偏折，進而推論原子內絕大部分為真空，正電荷與幾乎全部質量集中於體積極小的**原子核**（半徑約 $10^{-15}\\ \\text{m}$，僅為原子半徑的十萬分之一）。\n3. **查兌克（1932）**：發現不帶電的**中子**，完成原子核由質子與中子組成的圖像。\n\n### 二、基本粒子：輕子與夸克\n現代粒子物理學的標準模型認為，**電子**屬於**輕子（Lepton）**，目前實驗尚未發現其內部結構，可視為基本粒子；而質子與中子則是由更小的**夸克（Quark）**所組成。自然界共有六味夸克，其中組成一般物質的穩定核子僅由**上夸克（$u$，帶電 $+\\dfrac{2}{3}e$）**與**下夸克（$d$，帶電 $-\\dfrac{1}{3}e$）**構成，由於強核力作用，夸克無法單獨存在（稱為夸克禁閉）。",
       "tables": [
         {
-          "caption": "自然界四大基本交互作用力比較表",
+          "caption": "構成一般物質的四種微觀粒子特性對照表",
           "headers": [
-            "基本力名稱",
-            "主要作用對象",
-            "作用力程",
-            "相對強度（以強核力為 1）",
-            "典型物理現象與實例"
+            "粒子名稱",
+            "符號",
+            "電荷（以基本電荷 $e$ 計）",
+            "內部組成",
+            "發現者／提出者"
           ],
           "rows": [
             [
-              "強核力",
-              "夸克、核子（質子與中子）",
-              "極短程（$\\sim 10^{-15}\\text{ m}$）",
-              "$1$",
-              "將核子束縛於原子核內、核融合／核分裂釋放核能"
+              "電子",
+              "$e^-$",
+              "$-1$",
+              "基本粒子（輕子）",
+              "湯姆森（1897）"
             ],
             [
-              "電磁力",
-              "帶電粒子、具磁矩粒子",
-              "無窮遠（$\\propto 1/r^2$）",
-              "$\\sim 10^{-2}$",
-              "庫侖力、磁力、化學鍵、正向力、摩擦力、彈力、張力"
+              "質子",
+              "$p$",
+              "$+1$",
+              "$uud$（2 上 1 下）",
+              "拉塞福（1919 命名）"
             ],
             [
-              "弱核力",
-              "夸克與輕子（含微中子）",
-              "超短程（$\\sim 10^{-18}\\text{ m}$）",
-              "$\\sim 10^{-6}$～$10^{-13}$",
-              "放射性元素 $\\beta$ 衰變、太陽氫融合成氘之關鍵步驟"
+              "中子",
+              "$n$",
+              "$0$",
+              "$udd$（1 上 2 下）",
+              "查兌克（1932）"
             ],
             [
-              "重力（萬有引力）",
-              "一切具質量與能量的物體",
-              "無窮遠（$\\propto 1/r^2$）",
-              "$\\sim 10^{-39}$",
-              "蘋果落地、潮汐、行星繞日、星系演化"
+              "上／下夸克",
+              "$u / d$",
+              "$+\\dfrac{2}{3} \\ / \\ -\\dfrac{1}{3}$",
+              "基本粒子（夸克）",
+              "蓋爾曼、茨威格（1964）"
             ]
           ]
         }
@@ -233,45 +179,110 @@
       "visuals": [
         {
           "visual_id": "v2-1",
-          "kind": "svg",
-          "caption": "圖 1-1-3：微觀到宏觀的空間尺度對數階梯圖（10⁻¹⁸ m 至 10⁷ m）",
-          "alt_text": "從夸克 10 的負 18 次方公尺、原子核負 15 次方、原子負 10 次方、人類 1 公尺到地球 10 的 7 次方公尺的尺度對比圖",
-          "code": "<svg viewBox=\"0 0 640 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"620\" height=\"190\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <!-- Horizontal scale axis -->\n  <line x1=\"45\" y1=\"112\" x2=\"595\" y2=\"112\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <polygon points=\"595,107 608,112 595,117\" fill=\"#334155\"/>\n  <text x=\"320\" y=\"32\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">自然界物質空間尺度（對數尺度，單位：公尺 m）</text>\n  <!-- Ticks and nodes -->\n  <!-- 1. Quark 10^-18 -->\n  <circle cx=\"75\" cy=\"112\" r=\"6\" fill=\"#dc2626\"/>\n  <line x1=\"75\" y1=\"112\" x2=\"75\" y2=\"78\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n  <text x=\"75\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">夸克 / 電子</text>\n  <text x=\"75\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">&lt; 10⁻¹⁸ m</text>\n  <!-- 2. Nucleus 10^-15 -->\n  <circle cx=\"175\" cy=\"112\" r=\"6\" fill=\"#ea580c\"/>\n  <line x1=\"175\" y1=\"112\" x2=\"175\" y2=\"148\" stroke=\"#ea580c\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n  <text x=\"175\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">~ 10⁻¹⁵ m</text>\n  <text x=\"175\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ea580c\">原子核 (1 fm)</text>\n  <!-- 3. Atom 10^-10 -->\n  <circle cx=\"285\" cy=\"112\" r=\"6\" fill=\"#2563eb\"/>\n  <line x1=\"285\" y1=\"112\" x2=\"285\" y2=\"78\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n  <text x=\"285\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">原子 (1 Å)</text>\n  <text x=\"285\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">~ 10⁻¹⁰ m</text>\n  <!-- 4. Cell/Virus 10^-6 -->\n  <circle cx=\"390\" cy=\"112\" r=\"6\" fill=\"#0d9488\"/>\n  <line x1=\"390\" y1=\"112\" x2=\"390\" y2=\"148\" stroke=\"#0d9488\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n  <text x=\"390\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">~ 10⁻⁶ m</text>\n  <text x=\"390\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0d9488\">細胞 (1 μm)</text>\n  <!-- 5. Human 10^0 -->\n  <circle cx=\"485\" cy=\"112\" r=\"6\" fill=\"#16a34a\"/>\n  <line x1=\"485\" y1=\"112\" x2=\"485\" y2=\"78\" stroke=\"#16a34a\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n  <text x=\"485\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">人類尺度</text>\n  <text x=\"485\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">~ 10⁰ m</text>\n  <!-- 6. Earth 10^7 -->\n  <circle cx=\"570\" cy=\"112\" r=\"6\" fill=\"#7c3aed\"/>\n  <line x1=\"570\" y1=\"112\" x2=\"570\" y2=\"148\" stroke=\"#7c3aed\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n  <text x=\"570\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">~ 10⁷ m</text>\n  <text x=\"570\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#7c3aed\">地球直徑</text>\n</svg>"
-        },
-        {
-          "visual_id": "v2-2",
-          "kind": "svg",
-          "caption": "圖 1-1-4：質子 (uud) 與中子 (udd) 的夸克組成及 β 衰變微觀機制",
-          "alt_text": "左側為質子由兩個上夸克與一個下夸克組成，中間為中子由一個上夸克與兩個下夸克組成，右側顯示弱核力使中子內的下夸克轉變為上夸克並放出電子與反微中子",
-          "code": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"580\" height=\"200\" rx=\"10\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/>\n  <!-- Proton -->\n  <circle cx=\"105\" cy=\"105\" r=\"62\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <circle cx=\"85\" cy=\"88\" r=\"16\" fill=\"#ef4444\"/>\n  <text x=\"85\" y=\"93\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">u</text>\n  <circle cx=\"125\" cy=\"88\" r=\"16\" fill=\"#ef4444\"/>\n  <text x=\"125\" y=\"93\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">u</text>\n  <circle cx=\"105\" cy=\"126\" r=\"16\" fill=\"#3b82f6\"/>\n  <text x=\"105\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">d</text>\n  <text x=\"105\" y=\"188\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#991b1b\">質子 p (uud, +1e)</text>\n  <!-- Neutron -->\n  <circle cx=\"295\" cy=\"105\" r=\"62\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <circle cx=\"295\" cy=\"82\" r=\"16\" fill=\"#ef4444\"/>\n  <text x=\"295\" y=\"87\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">u</text>\n  <circle cx=\"274\" cy=\"122\" r=\"16\" fill=\"#3b82f6\"/>\n  <text x=\"274\" y=\"127\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">d</text>\n  <circle cx=\"316\" cy=\"122\" r=\"16\" fill=\"#3b82f6\"/>\n  <text x=\"316\" y=\"127\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">d</text>\n  <text x=\"295\" y=\"188\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\">中子 n (udd, 0)</text>\n  <!-- Beta decay arrow & products -->\n  <line x1=\"370\" y1=\"105\" x2=\"445\" y2=\"105\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/>\n  <polygon points=\"445,100 457,105 445,110\" fill=\"#7c3aed\"/>\n  <text x=\"410\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#7c3aed\">弱核力</text>\n  <text x=\"410\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#5b21b6\">d → u</text>\n  <rect x=\"466\" y=\"52\" width=\"108\" height=\"106\" rx=\"8\" fill=\"#f5f3ff\" stroke=\"#8b5cf6\" stroke-width=\"1.8\"/>\n  <text x=\"520\" y=\"76\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#4c1d95\">β⁻ 衰變產物</text>\n  <text x=\"520\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f2937\">質子 p (+1e)</text>\n  <text x=\"520\" y=\"122\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f2937\">+ 電子 e⁻ (-1e)</text>\n  <text x=\"520\" y=\"144\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f2937\">+ 反微中子 ν̄</text>\n</svg>"
+          "kind": "mermaid",
+          "caption": "圖 1-1-2：物質組成的微觀層級架構圖",
+          "code": "flowchart TD\n  A[巨觀物質] --> B[分子與晶體]\n  B --> C[原子<br/>尺度約 0.1 nm]\n  C --> D[核外電子<br/>輕子，無法再分]\n  C --> E[原子核<br/>尺度約 1 fm]\n  E --> F[質子<br/>由 u, u, d 組成]\n  E --> G[中子<br/>由 u, d, d 組成]\n  F --> H[夸克<br/>基本粒子]\n  G --> H",
+          "alt_text": "圖 1-1-2：物質組成的微觀層級架構圖"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「桌面支撐書本的正向力、繩子的張力與彈簧的彈力，屬於重力或一種獨立的接觸基本力。」",
-          "correction": "錯！書本受到地球的**重力**往下拉，而桌面給予書本的**正向力**之所以能撐住書本，微觀上是桌面原子與書本原子最外層電子雲互相排斥的結果，因此所有巨觀接觸力（正向力、摩擦力、張力、彈力）本質上都是**電磁力**！"
+          "myth": "拉塞福以 α 粒子撞擊金箔時，大多數粒子發生大角度反彈。",
+          "correction": "錯！**絕大多數** $\\alpha$ 粒子幾乎不偏折直接穿透金箔，只有**極少數**（約八千分之一）發生大角度偏折，這才證明原子核體積極小、原子內部非常空曠。"
         },
         {
-          "myth": "「弱核力既然叫『弱』核力，代表它比重力還要微弱。」",
-          "correction": "錯！四大基本力由強至弱依序為：**強核力 $>$ 電磁力 $>$ 弱核力 $>$ 重力**。重力才是四者中最弱的，弱核力之所以「弱」是相對於強核力與電磁力而言，且其力程極短（$\\sim 10^{-18}\\text{ m}$）。"
+          "myth": "電子與質子都是由夸克組成的。",
+          "correction": "錯！質子與中子是由夸克組成的（屬於強子），但**電子屬於輕子**，本身就是基本粒子，內部沒有夸克。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e2-1",
-          "title": "範例 3：四大基本交互作用力與接觸力本質判別",
-          "problem_md": "下列各種物理現象或作用力中，請分類指出其主要涉及的「基本交互作用力」為何：\n(1) 彈簧拉長後產生回復力。\n(2) 碳-14（$^{14}_{6}\\text{C}$）衰變為氮-14（$^{14}_{7}\\text{N}$）並放出高速電子。\n(3) 氦-4（$^{4}_{2}\\text{He}$）原子核內的兩個質子雖然帶同性正電卻能緊密結合在一起。\n(4) 月球繞地球公轉。",
-          "hint_md": "區分接觸力（微觀電子交互作用）、核子束縛、$\\beta$ 衰變（改變核子種類）與天體運動。",
-          "solution_md": "1. **彈簧回復力**：屬於巨觀接觸力與分子鍵結形變，微觀本質為**電磁力**。\n2. **碳-14 進行 $\\beta^-$ 衰變**：核內中子轉變為質子並釋放電子與反微中子，屬於**弱核力**主導的過程。\n3. **質子緊密束縛於原子核內**：克服靜電斥力的極短程強力束縛，為**強核力**。\n4. **月球繞地球公轉**：大尺度天體間因質量而吸引，為**重力（萬有引力）**。",
-          "answer_md": "(1) 電磁力；(2) 弱核力；(3) 強核力；(4) 重力"
+          "title": "範例 1：計算原子核內的夸克總數",
+          "problem_md": "已知碳-12 原子（$^{12}_{6}\\text{C}$）的原子核內含有 6 個質子與 6 個中子。試求一個碳-12 原子核內共含有多少個上夸克（$u$）與下夸克（$d$）？",
+          "hint_md": "質子為 $uud$，中子為 $udd$，分別計算質子與中子貢獻的 $u$、$d$ 數目再加總。",
+          "solution_md": "1. **質子貢獻（6 個 $uud$）**：\n   - 上夸克：$6 \\times 2 = 12$ 個\n   - 下夸克：$6 \\times 1 = 6$ 個\n2. **中子貢獻（6 個 $udd$）**：\n   - 上夸克：$6 \\times 1 = 6$ 個\n   - 下夸克：$6 \\times 2 = 12$ 個\n3. **加總**：\n   - 上夸克總數 $= 12 + 6 = 18$ 個\n   - 下夸克總數 $= 6 + 12 = 18$ 個",
+          "answer_md": "上夸克 $18$ 個、下夸克 $18$ 個"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：自然界的四大基本交互作用力",
+      "highlight_box": {
+        "label": "核心觀念",
+        "content_md": "自然界所有看似繁雜的力（如摩擦力、彈力、正向力、浮力、核衰變力），最終皆可歸納為**四大基本交互作用力**，依相對強度由強至弱依序為：**強核力 $>$ 電磁力 $>$ 弱核力 $>$ 重力**。"
+      },
+      "markdown_content": "### 一、四大基本交互作用力特性\n1. **強核力（強交互作用）**：存在於核子（質子、中子）與夸克之間。作用範圍極短（約 $10^{-15}\\ \\text{m}$），但強度最大，能克服質子間強大的靜電斥力而將原子核緊緊束縛在一起。\n2. **電磁力（電磁交互作用）**：存在於所有帶電粒子或磁性物質之間，作用範圍為無窮遠（遵守平方反比定律）。原子與分子間的化學鍵結，以及日常生活中的**正向力、摩擦力、張力、彈力**，微觀上皆源自電子雲與原子核之間的電磁交互作用。\n3. **弱核力（弱交互作用）**：作用範圍極短（約 $10^{-18}\\ \\text{m}$），強度遠小於電磁力，主要負責引發原子核的 $\\beta$ 衰變（使中子轉變為質子、電子與反微中子），是太陽核融合反應中不可或缺的關鍵步驟。\n4. **重力（萬有引力）**：存在於所有具質量或能量的物體之間，作用範圍為無窮遠，且**只有吸引力沒有排斥力**。雖然在微觀尺度下重力最微弱，但因天體質量龐大且電荷多呈現電中性（正負抵銷），故重力主導了行星運轉與宇宙星系結構。",
+      "tables": [
+        {
+          "caption": "自然界四大基本交互作用力比較表",
+          "headers": [
+            "交互作用力",
+            "相對強度（以強核力為 1）",
+            "有效作用範圍",
+            "作用對象",
+            "代表現象與實例"
+          ],
+          "rows": [
+            [
+              "強核力",
+              "$1$",
+              "$\\sim 10^{-15}\\ \\text{m}$",
+              "夸克、質子、中子",
+              "穩定原子核、核融合與核分裂釋能"
+            ],
+            [
+              "電磁力",
+              "$\\sim 10^{-2}$",
+              "無窮遠（$\\propto 1/r^2$）",
+              "帶電粒子、磁極",
+              "化學鍵、摩擦力、彈力、光與電磁波"
+            ],
+            [
+              "弱核力",
+              "$\\sim 10^{-6}$",
+              "$\\sim 10^{-18}\\ \\text{m}$",
+              "夸克與輕子",
+              "放射性 $\\beta$ 衰變、碳-14 定年法"
+            ],
+            [
+              "重力",
+              "$\\sim 10^{-39}$",
+              "無窮遠（$\\propto 1/r^2$）",
+              "所有具質量物體",
+              "自由落體、潮汐、行星繞日運行"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 1-1-3：原子核尺度下的強核力與靜電斥力抗衡示意圖",
+          "alt_text": "展示原子核內兩個質子之間同時存在向內的強核力吸引與向外的靜電斥力排斥，以及弱核力引起的衰變",
+          "code": "<svg viewBox=\"0 0 560 200\" width=\"560\" height=\"200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrIn\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#059669\"/>\n    </marker>\n    <marker id=\"arrOut\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <rect x=\"15\" y=\"15\" width=\"530\" height=\"170\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <circle cx=\"180\" cy=\"100\" r=\"58\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <text x=\"180\" y=\"34\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">原子核（直徑約 10<tspan dy=\"-4\" font-size=\"80%\">-15</tspan><tspan dy=\"4\"> m）</tspan></text>\n  <circle cx=\"150\" cy=\"100\" r=\"16\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"1.5\"/>\n  <text x=\"150\" y=\"105\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\">p+</text>\n  <circle cx=\"210\" cy=\"100\" r=\"16\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"1.5\"/>\n  <text x=\"210\" y=\"105\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\">p+</text>\n  <line x1=\"150\" y1=\"76\" x2=\"175\" y2=\"76\" stroke=\"#059669\" stroke-width=\"2.5\" marker-end=\"url(#arrIn)\"/>\n  <line x1=\"210\" y1=\"76\" x2=\"185\" y2=\"76\" stroke=\"#059669\" stroke-width=\"2.5\" marker-end=\"url(#arrIn)\"/>\n  <text x=\"180\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">強核力（吸引）</text>\n  <line x1=\"130\" y1=\"100\" x2=\"100\" y2=\"100\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#arrOut)\"/>\n  <line x1=\"230\" y1=\"100\" x2=\"260\" y2=\"100\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#arrOut)\"/>\n  <text x=\"180\" y=\"138\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">靜電斥力（排斥）</text>\n  <rect x=\"295\" y=\"36\" width=\"230\" height=\"128\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/>\n  <text x=\"310\" y=\"60\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\">交互作用力小結</text>\n  <text x=\"310\" y=\"84\" font-size=\"12\" fill=\"#1e293b\">• 核內：強核力 &gt; 靜電斥力，核穩定</text>\n  <text x=\"310\" y=\"106\" font-size=\"12\" fill=\"#1e293b\">• β 衰變：由弱核力主導中子變質子</text>\n  <text x=\"310\" y=\"128\" font-size=\"12\" fill=\"#1e293b\">• 日常接觸力：皆屬微觀電磁力</text>\n  <text x=\"310\" y=\"150\" font-size=\"12\" fill=\"#1e293b\">• 天體運行：由重力（萬有引力）主導</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "桌面對書本的正向力與地面給鞋底的摩擦力，都是「接觸力」，與四大基本力無關。",
+          "correction": "錯！宏觀世界的接觸力（正向力、摩擦力、張力、彈力）在微觀尺度下都是物體表面原子外圍電子雲互相排斥或吸引的結果，本質上全部屬於**電磁力**。"
         },
         {
-          "example_id": "e2-2",
-          "title": "範例 4：夸克電量組合計算",
-          "problem_md": "已知上夸克（$u$）帶電量為 $+\\frac{2}{3}e$，下夸克（$d$）帶電量為 $-\\frac{1}{3}e$。科學家在高能對撞機中發現一種由三個 $u$ 或 $d$ 夸克組成的不穩定粒子 $\\Delta^{++}$（帶電量為 $+2e$）與另一種由兩個夸克（一個夸克與一個反夸克）組成的 $\\pi^+$ 介子（帶電量為 $+1e$，反上夸克 $\\bar{u}$ 帶電 $-\\frac{2}{3}e$，反下夸克 $\\bar{d}$ 帶電 $+\\frac{1}{3}e$）。試寫出 $\\Delta^{++}$ 與 $\\pi^+$ 各自的夸克組成。",
-          "hint_md": "利用電荷守恆將夸克電量相加，檢查是否等於總電量。",
-          "solution_md": "1. **$\\Delta^{++}$ 粒子**（3 個夸克，總電量 $+2e$）：\n   唯有 $3$ 個上夸克相組：$(+\\frac{2}{3}e) + (+\\frac{2}{3}e) + (+\\frac{2}{3}e) = +2e$，故組成為 **$uuu$**。\n2. **$\\pi^+$ 介子**（1 夸克 + 1 反夸克，總電量 $+1e$）：\n   取上夸克 $u$（$+\\frac{2}{3}e$）搭配反下夸克 $\\bar{d}$（$+\\frac{1}{3}e$），總電量為 $+\\frac{2}{3}e + \\frac{1}{3}e = +1e$，故組成為 **$u\\bar{d}$**。",
-          "answer_md": "$\\Delta^{++}$：$uuu$；$\\pi^+$：$u\\bar{d}$"
+          "myth": "因為重力可以讓龐大的地球繞太陽公轉，所以重力是四大基本力中最強的。",
+          "correction": "錯！重力反而是四大基本力中**最微弱**的（在質子尺度下約僅為強核力的 $10^{-39}$ 倍）。重力之所以主導天體運行，是因為它只具吸引力且可無限遠作用，而大質量天體通常呈現電中性使電磁力相互抵銷。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：日常生活現象與基本交互作用力的對應判別",
+          "problem_md": "下列五種現象分別主要由哪一種基本交互作用力所主導？\n(1) 磁鐵吸引鐵釘\n(2) 人造衛星繞地球運行\n(3) 木塊在粗糙斜面上靜止不動\n(4) 碳-14 原子核發生 $\\beta$ 衰變放出電子\n(5) 原子核內質子與中子緊密結合",
+          "hint_md": "區分接觸力與磁力（電磁力）、天體引力（重力）、核衰變（弱核力）及核子束縛（強核力）。",
+          "solution_md": "1. 磁鐵吸引鐵釘：**電磁力**。\n2. 人造衛星繞地球運行：**重力**（萬有引力）。\n3. 木塊在斜面靜止靠靜摩擦力與正向力平衡，本質皆為：**電磁力**。\n4. $\\beta$ 衰變為核內中子轉變為質子的過程，主導力量為：**弱核力**。\n5. 克服質子靜電斥力使核子束縛在一起的力量為：**強核力**。",
+          "answer_md": "(1) 電磁力；(2) 重力；(3) 電磁力；(4) 弱核力；(5) 強核力"
         }
       ]
     }
@@ -281,52 +292,69 @@
       "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "下列哪一組物理量的單位「全部」屬於國際單位制（SI 制）的七大基本單位？",
+      "question_md": "下列哪一組物理量的單位**全部**屬於國際單位制（SI）的七個基本單位？",
       "options": [
-        "(A) 公尺、公克、秒",
-        "(B) 公尺、公斤、牛頓",
-        "(C) 秒、焦耳、莫耳",
-        "(D) 公斤、安培、克耳文"
+        "(A) 公斤（$\\text{kg}$）、克耳文（$\\text{K}$）、莫耳（$\\text{mol}$）",
+        "(B) 公克（$\\text{g}$）、秒（$\\text{s}$）、安培（$\\text{A}$）",
+        "(C) 公尺（$\\text{m}$）、牛頓（$\\text{N}$）、庫侖（$\\text{C}$）",
+        "(D) 攝氏度（$^\\circ\\text{C}$）、焦耳（$\\text{J}$）、燭光（$\\text{cd}$）"
       ],
-      "answer": "(D)",
-      "explanation_md": "SI 制七大基本單位為公尺（$\\text{m}$）、公斤（$\\text{kg}$）、秒（$\\text{s}$）、安培（$\\text{A}$）、克耳文（$\\text{K}$）、莫耳（$\\text{mol}$）、燭光（$\\text{cd}$）。(A) 的公克為衍生字首單位（非基本單位公斤）；(B) 的牛頓與 (C) 的焦耳皆為導出單位。",
-      "answer_type": "single_choice"
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "SI 七個基本單位為：公尺（$\\text{m}$）、公斤（$\\text{kg}$）、秒（$\\text{s}$）、安培（$\\text{A}$）、克耳文（$\\text{K}$）、莫耳（$\\text{mol}$）、燭光（$\\text{cd}$）。選項 (B) 中的公克（$\\text{g}$）非基本單位；(C) 中的牛頓、庫侖為導出單位；(D) 中的攝氏度與焦耳非基本單位。故選 (A)。"
     },
     {
       "exercise_id": "ex2",
-      "type": "multi_choice",
+      "type": "single_choice",
       "level": "intermediate",
-      "question_md": "關於自然界四大基本交互作用力的敘述，下列哪些正確？（應選兩項）",
+      "question_md": "已知萬有引力定律為 $F = \\dfrac{GMm}{r^2}$，其中 $F$ 為引力、$M$ 與 $m$ 為質量、$r$ 為距離。試問萬有引力常數 $G$ 的 SI 導出單位應為何者？",
       "options": [
-        "(A) 靜置在水平桌面的書本所受之桌面正向力，其微觀本質為重力",
-        "(B) 強核力是四種基本力中強度最強者，作用範圍僅約原子核尺度（$\\sim 10^{-15}\\text{ m}$）",
-        "(C) 原子核發生 $\\beta$ 衰變的過程中，主要由弱核力主導夸克種類的轉變",
-        "(D) 重力的作用範圍極短，因此只有在地球表面附近才顯著",
-        "(E) 四大基本交互作用力之中，只有重力與強核力的力程為無窮遠"
+        "(A) $\\text{kg}\\cdot\\text{m}^2/\\text{s}^2$",
+        "(B) $\\text{m}^2/(\\text{kg}\\cdot\\text{s}^2)$",
+        "(C) $\\text{m}^3/(\\text{kg}\\cdot\\text{s}^2)$",
+        "(D) $\\text{kg}\\cdot\\text{m}^3/\\text{s}^2$"
       ],
-      "answer": "(B)(C)",
-      "explanation_md": "(A) 正向力、摩擦力與彈力等接觸力，微觀本質皆為原子電子雲之間的**電磁力**；(D)(E) 力程為無窮遠者是**重力與電磁力**，強核力與弱核力皆為極短程力。",
-      "answer_type": "multi_choice"
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "將公式改寫為 $G = \\dfrac{Fr^2}{Mm}$。力的單位 $1\\ \\text{N} = 1\\ \\text{kg}\\cdot\\text{m}/\\text{s}^2$，代入各物理量單位得：$[G] = \\dfrac{(\\text{kg}\\cdot\\text{m}/\\text{s}^2)\\cdot\\text{m}^2}{\\text{kg}\\cdot\\text{kg}} = \\dfrac{\\text{m}^3}{\\text{kg}\\cdot\\text{s}^2}$。故選 (C)。"
     },
     {
       "exercise_id": "ex3",
-      "type": "fill_in",
-      "level": "basic",
-      "question_md": "已知光在真空中的速率為 $c \\approx 3.0 \\times 10^8\\text{ m/s}$，若 $1$ 年約等於 $3.15 \\times 10^7\\text{ s}$，試求「$1$ 光年」距離的數量級為多少公尺？（請以 $10^n$ 形式作答）",
-      "answer": "10^16 m",
-      "explanation_md": "$1\\text{ 光年} = c \\cdot t \\approx (3.0 \\times 10^8) \\times (3.15 \\times 10^7) = 9.45 \\times 10^{15}\\text{ m}$。因係數 $9.45 \\ge \\sqrt{10} \\approx 3.162$，進位後數量級為 $10^{16}\\text{ m}$。",
-      "answer_type": "fill_in",
-      "answer_display": "$10^{16}\\ \\text{m}$"
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於物質的微觀組成與四大基本交互作用力，下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 原子核的半徑約為原子半徑的十萬分之一，集中了原子絕大部分的質量",
+        "(B) 四大基本交互作用力中，有效作用範圍皆可達無窮遠的只有重力與電磁力",
+        "(C) 核反應中的 $\\beta$ 衰變主要是由強核力所引發",
+        "(D) 彈性繩的張力與物體間的摩擦力，在微觀本質上皆屬於電磁力",
+        "(E) 質子與中子皆屬於不可再分割的基本粒子"
+      ],
+      "answer": "(A)(B)(D)",
+      "answer_display": "(A)(B)(D)",
+      "explanation_md": "(A) 正確，原子半徑約 $10^{-10}\\ \\text{m}$，原子核約 $10^{-15}\\ \\text{m}$。(E) 錯誤，質子與中子內部由夸克組成，電子才是基本粒子（輕子）。(D) 正確，日常接觸力皆源自原子間的電磁交互作用。(B) 正確，強核力與弱核力僅在次原子尺度有效。(C) 錯誤，$\\beta$ 衰變是由**弱核力**所主導。故選 (A)(D)(B)。"
     },
     {
       "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "已知氦原子核（$^4_2\\text{He}$）由 2 個質子與 2 個中子組成，試問 1 個氦原子核內總共含有幾個上夸克（$u$）？",
+      "answer": "6",
+      "answer_display": "$6$",
+      "explanation_md": "1 個質子為 $uud$（含 2 個上夸克），1 個中子為 $udd$（含 1 個上夸克）。因此 2 個質子與 2 個中子共含有 $2 \\times 2 + 2 \\times 1 = 6$ 個上夸克。"
+    },
+    {
+      "exercise_id": "ex5",
       "type": "calculation",
-      "level": "intermediate",
-      "question_md": "在流體力學中，物體在流體中高速運動時所受的空氣阻力 $f$ 可表示為 $f = \\frac{1}{2} C_d \\rho A v^2$，其中 $C_d$ 為無單位的阻力係數、$\\rho$ 為流體密度（單位 $\\text{kg/m}^3$）、$A$ 為迎風截面積（單位 $\\text{m}^2$）、$v$ 為速率（單位 $\\text{m/s}$）。請利用 SI 制基本單位推導此公式右側的單位，並驗證其是否與「力（牛頓 $\\text{N}$）」的單位一致。",
-      "answer": "右側單位為 kg·m/s²，與力（N）的單位完全一致",
-      "explanation_md": "1. 將右側各物理量單位代入（$1/2$ 與 $C_d$ 無單位）：\n   $$[\\rho][A][v]^2 = \\left(\\frac{\\text{kg}}{\\text{m}^3}\\right) \\cdot (\\text{m}^2) \\cdot \\left(\\frac{\\text{m}}{\\text{s}}\\right)^2 = \\frac{\\text{kg}}{\\text{m}^3} \\cdot \\text{m}^2 \\cdot \\frac{\\text{m}^2}{\\text{s}^2} = \\frac{\\text{kg}\\cdot\\text{m}}{\\text{s}^2}$$\n2. 依牛頓第二運動定律 $F = ma$，力的單位 $1\\text{ N} = 1\\text{ kg}\\cdot\\text{m/s}^2$。\n3. 兩側基本單位皆為 $\\text{kg}\\cdot\\text{m/s}^2$，故此公式通過因次檢驗。",
-      "answer_type": "calculation"
+      "level": "advanced",
+      "question_md": "已知水的密度約為 $1.0\\ \\text{g/cm}^3$，莫耳質量為 $18\\ \\text{g/mol}$，亞佛加厥數 $N_A = 6.0 \\times 10^{23}\\ \\text{mol}^{-1}$。若一滴水（可視為純水）的體積約為 $0.050\\ \\text{cm}^3$，試計算這滴水中約含有多少個水分子，並指出其**數量級**為何？",
+      "answer": "10²¹",
+      "answer_display": "$10^{21}$",
+      "explanation_md": "1. 一滴水的質量：$m = \\rho V = 1.0 \\times 0.050 = 0.050\\ \\text{g}$。\n2. 水的莫耳數：$n = \\dfrac{0.050}{18} \\approx 2.78 \\times 10^{-3}\\ \\text{mol}$。\n3. 水分子個數：$N = n \\cdot N_A = \\dfrac{0.050}{18} \\times 6.0 \\times 10^{23} = \\dfrac{1}{6} \\times 10^{22} \\approx 1.67 \\times 10^{21}$ 個。\n4. 因為係數 $1.67 < \\sqrt{10} \\approx 3.16$，故其數量級為 $10^{21}$。"
     }
   ],
-  "extensions": []
+  "prerequisite_notes": [
+    "國中理化：基本測量、質量與密度的概念",
+    "科學記號與指數律運算"
+  ]
 }

@@ -16,66 +16,57 @@
     "parent_section_id": null,
     "difficulty": 4,
     "tags": [
+      "108課綱",
+      "高三數學",
+      "選修數甲",
+      "圓錐曲線",
       "拋物線",
       "橢圓",
       "雙曲線",
-      "二次曲線",
-      "正焦弦長",
-      "漸近線",
-      "選修數學甲",
-      "108課綱"
+      "漸近線"
     ],
-    "estimated_minutes": 35
+    "estimated_minutes": 65
   },
+  "learning_objectives": [
+    "理解拋物線的幾何定義（到焦點與準線等距），能寫出四種開口方向之標準式與正焦弦長",
+    "掌握橢圓的幾何定義與 a² = b² + c² 關係，能由一般式配方化為標準式並求焦點與焦點三角形",
+    "掌握雙曲線的幾何定義、c² = a² + b² 關係與漸近線方程式，能由漸近線反求雙曲線標準式",
+    "能綜合比較拋物線、橢圓與雙曲線的標準式結構、退化條件與幾何要素"
+  ],
   "prerequisites": [],
-  "prerequisite_notes": [],
   "concepts": [
     {
-      "concept_id": "sh-12-math-02-02-c-01",
-      "title": "觀念一：拋物線的幾何定義、標準式與正焦弦",
+      "concept_id": "c1",
+      "title": "觀念一：拋物線的定義、標準式與幾何性質",
       "highlight_box": {
-        "label": "核心公式",
-        "content_md": "- **幾何定義**：平面上與一固定點 $F$（**焦點**）及一不通過 $F$ 的定直線 $L$（**準線**）**等距離**之所有點 $P$ 所成軌跡：$\\overline{PF} = d(P, L)$。\n- **頂點在 $(h, k)$ 之四大標準式**（設焦距為 $|c|$，$c \\ne 0$，**頂點到焦點距離 $=$ 頂點到準線距離 $= |c|$**）：\n  - **上下開口（對稱軸 $x = h$）**：$(x - h)^2 = 4c(y - k)$（$c > 0$ 開口向上；$c < 0$ 開口向下）\n  - **左右開口（對稱軸 $y = k$）**：$(y - k)^2 = 4c(x - h)$（$c > 0$ 開口向右；$c < 0$ 開口向左）\n- **正焦弦長**：通過焦點且垂直於對稱軸的弦稱為正焦弦，其長度恆為 **$4|c|$**。"
+        "label": "拋物線標準式與要素",
+        "content_md": "平面上與定點 $F$（焦點）及不過 $F$ 的定直線 $L$（準線）**等距離**的動點 $P$ 所成圖形為拋物線（$\\overline{PF} = d(P, L)$）。設頂點為 $V(h, k)$，有向焦距為 $c$（$c \\neq 0$）：\n1. **開口上下**：$(x - h)^2 = 4c(y - k)$（$c > 0$ 開口向上；$c < 0$ 開口向下）。\n2. **開口左右**：$(y - k)^2 = 4c(x - h)$（$c > 0$ 開口向右；$c < 0$ 開口向左）。\n3. **正焦弦長**：過焦點且垂直對稱軸的弦長恆為 $4|c|$。"
       },
-      "markdown_content": "在平面幾何中，拋物線、橢圓與雙曲線合稱為**圓錐曲線（二次曲線）**。掌握拋物線的關鍵在於緊扣「**動點到焦點距離等於到準線距離**」的定義，許多看似複雜的最值或軌跡問題皆可直接由定義秒殺。\n\n### 1. 標準式特徵與快速判別\n1. **看一次項定對稱軸與開口**：\n   - 平方項為 $x^2$（一次項是 $y$）$\\implies$ 對稱軸平行 $y$ 軸（上下開口），係數 $4c > 0$ 向上、$4c < 0$ 向下。\n   - 平方項為 $y^2$（一次項是 $x$）$\\implies$ 對稱軸平行 $x$ 軸（左右開口），係數 $4c > 0$ 向右、$4c < 0$ 向左。\n2. **光學反射性質**：從拋物線焦點 $F$ 發出的光線，經拋物線鏡面反射後，必**平行對稱軸**射出；反之，平行對稱軸射入的光線反射後必匯聚於焦點 $F$。\n\n### 2. 定義求極值技巧\n若題目要求拋物線上一點 $P$ 到焦點 $F$ 與到某定點 $A$ 的距離和 $\\overline{PF} + \\overline{PA}$ 的最小值，立刻將 $\\overline{PF}$ 替換為「**$P$ 到準線 $L$ 的距離 $d(P, L)$**」，再利用兩點之間垂線最短求解！",
+      "markdown_content": "拋物線是唯一只有一個焦點與一條準線的圓錐曲線。掌握「頂點位於焦點與準線正中央」、「焦點在拋物線開口內部」兩大幾何原則，即可避免死背公式。\n\n### 焦距 $|c|$ 與幾何要素關係\n- **頂點到焦點距離** $= $ **頂點到準線距離** $= |c|$。\n- **焦點到準線距離** $= 2|c|$。\n- **光學性質**：平行於對稱軸入射拋物線內壁的光線，反射後必通過焦點 $F$（手電筒與衛星天線原理）。",
       "tables": [
         {
-          "caption": "頂點在原點 (0, 0) 之四種拋物線標準式要素對照表（c > 0）",
+          "caption": "拋物線四種開口方向之標準式與幾何要素對照表（頂點 V(h, k)）",
           "headers": [
             "標準式",
             "開口方向",
             "焦點 $F$",
             "準線 $L$",
-            "對稱軸與正焦弦長"
+            "正焦弦長"
           ],
           "rows": [
             [
-              "$x^2 = 4cy$",
-              "向上",
-              "$(0, c)$",
-              "$y = -c$",
-              "對稱軸 $x = 0$，正焦弦長 $4c$"
+              "$(x - h)^2 = 4c(y - k)$",
+              "$c > 0$ 向上 / $c < 0$ 向下",
+              "$(h,\\ k + c)$",
+              "$y = k - c$",
+              "$4|c|$"
             ],
             [
-              "$x^2 = -4cy$",
-              "向下",
-              "$(0, -c)$",
-              "$y = c$",
-              "對稱軸 $x = 0$，正焦弦長 $4c$"
-            ],
-            [
-              "$y^2 = 4cx$",
-              "向右",
-              "$(c, 0)$",
-              "$x = -c$",
-              "對稱軸 $y = 0$，正焦弦長 $4c$"
-            ],
-            [
-              "$y^2 = -4cx$",
-              "向左",
-              "$(-c, 0)$",
-              "$x = c$",
-              "對稱軸 $y = 0$，正焦弦長 $4c$"
+              "$(y - k)^2 = 4c(x - h)$",
+              "$c > 0$ 向右 / $c < 0$ 向左",
+              "$(h + c,\\ k)$",
+              "$x = h - c$",
+              "$4|c|$"
             ]
           ]
         }
@@ -84,85 +75,76 @@
         {
           "visual_id": "v1-1",
           "kind": "svg",
-          "caption": "圖 2-2-1：向右開口拋物線 y² = 4cx 之焦點 F(c,0)、準線 x = -c、正焦弦長 4c 與定義 PF = d(P, L)",
-          "alt_text": "坐標平面上頂點在原點的向右開口拋物線，標示左側準線 x = -c、焦點 F(c,0)、過 F 垂直軸的正焦弦 AB 以及動點 P 到 F 與到準線的等長線段",
-          "code": "<svg viewBox=\"0 0 460 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Axes: vertex at (160, 125), c = 35 -> F=(195,125), directrix x=125 -->\n  <line x1=\"45\" y1=\"125\" x2=\"420\" y2=\"125\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <line x1=\"160\" y1=\"238\" x2=\"160\" y2=\"15\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <polygon points=\"420,121 429,125 420,129\" fill=\"#64748b\"/>\n  <polygon points=\"156,15 160,6 164,15\" fill=\"#64748b\"/>\n  <text x=\"434\" y=\"129\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">x</text>\n  <text x=\"167\" y=\"18\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">y</text>\n\n  <!-- Directrix x = -c (x=125) -->\n  <line x1=\"125\" y1=\"20\" x2=\"125\" y2=\"230\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n  <text x=\"118\" y=\"34\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">準線 L: x = -c</text>\n\n  <!-- Parabola x = 160 + (y-125)^2 / 140 -->\n  <polyline points=\"238.8,20 217.9,35 195.0,55 177.9,75 166.4,95 161.6,110 160.0,125 161.6,140 166.4,155 177.9,175 195.0,195 217.9,215 238.8,230\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n\n  <!-- Latus rectum at x=195 (y from 55 to 195) -->\n  <line x1=\"195\" y1=\"55\" x2=\"195\" y2=\"195\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"195\" cy=\"125\" r=\"4.5\" fill=\"#dc2626\"/>\n  <text x=\"203\" y=\"141\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">F(c, 0)</text>\n  <text x=\"202\" y=\"182\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">正焦弦長 4c</text>\n\n  <!-- Point P(210.4, 41) and equal distances to F(195,125) and L(125,41) -->\n  <line x1=\"125\" y1=\"41\" x2=\"210.4\" y2=\"41\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <line x1=\"210.4\" y1=\"41\" x2=\"195\" y2=\"125\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <rect x=\"125\" y=\"41\" width=\"8\" height=\"8\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"1.3\"/>\n  <circle cx=\"210.4\" cy=\"41\" r=\"4.2\" fill=\"#d97706\"/>\n  <text x=\"218\" y=\"40\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">P(x, y)</text>\n  <text x=\"166\" y=\"34\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">d(P, L) = PF</text>\n</svg>"
+          "caption": "圖 2-2-1：拋物線的頂點 V、焦點 F、準線 L 與定義 PF = d(P, L) 示意圖",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 280\" width=\"500\" height=\"280\">\n  <defs>\n    <marker id=\"arr221\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"500\" height=\"280\" fill=\"#ffffff\"/>\n  <!-- 對稱軸 -->\n  <line x1=\"40\" y1=\"140\" x2=\"470\" y2=\"140\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"5,4\" marker-end=\"url(#arr221)\"/>\n  <!-- 準線 L: x = 110 -->\n  <line x1=\"110\" y1=\"25\" x2=\"110\" y2=\"255\" stroke=\"#16a34a\" stroke-width=\"2\"/>\n  <text x=\"92\" y=\"22\" font-size=\"13\" font-weight=\"bold\" fill=\"#16a34a\" font-family=\"sans-serif\">準線 L</text>\n  <!-- 拋物線: 頂點 (170, 140), 焦點 (230, 140), c = 60, y^2 = 240(x-170) -->\n  <!-- x=320 時 y = 140 ± 189 (超出), 取 x=280 時 y = 140 ± sqrt(240*110)=140±162; 取 c=40 頂點(150,140) 焦點(190,140) 準線(110) -->\n  <!-- 重算: 頂點(150,140), 準線x=110, 焦點(190,140) -> 4c=160 -> x = 150 + (y-140)^2/160 -->\n  <!-- y=140±100 時 x = 150 + 10000/160 = 212.5; y=140±110 時 x = 225.6; 用二次貝茲精準繪製: 控制點(150 - (290-150)=10)? 不, 對 y^2=160(x-150), 端點(290, 290)? 選 c=45: 準線x=105, 頂點(150,140), 焦點(195,140), x_max=330 -> (y-140)^2=180*180 -> y=140±180; 取 x_max=250 -> dy=sqrt(180*100)=134 -> y=6, 274 (出界). 取 dy=105 -> x=150+11025/180=211? 太窄. 直接設開口較寬 c=30: 準線 x=120, 頂點 V(150,140), 焦點 F(180,140), 4c=120 -> dy=108 -> x=150+11664/120=247; dy=120 -> x=270! 貝茲控制點: 兩切線交於 x = 150 - 120 = 30, y = 140! -->\n  <path d=\"M 270 20 Q 30 140, 270 260\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <!-- 其實對稱拋物線 y^2=120(x-150) 在 y=20(dy=-120) 處切線斜率 dy/dx = 60/(-120)=-0.5, 切線過 (270, 20) 交軸於 (30, 140)! 數學精準！ -->\n  <!-- 驗證 P 點在 (210, 140 - sqrt(120*60)=140-84.85=55.15) 不如取 x=225 -> 120*75=9000, 取 x=203.3? 取 x=180(正焦弦): y=140±60=80, 200! -->\n  <line x1=\"180\" y1=\"80\" x2=\"180\" y2=\"200\" stroke=\"#9333ea\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <!-- 動點 P(247.2, 32)? 取 dy=-96 -> x=150+9216/120=226.8, y=44 -->\n  <line x1=\"120\" y1=\"44\" x2=\"227\" y2=\"44\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <line x1=\"227\" y1=\"44\" x2=\"180\" y2=\"140\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <!-- 關鍵點 -->\n  <circle cx=\"150\" cy=\"140\" r=\"4\" fill=\"#0f172a\"/>\n  <circle cx=\"180\" cy=\"140\" r=\"4.5\" fill=\"#dc2626\"/>\n  <circle cx=\"227\" cy=\"44\" r=\"4.5\" fill=\"#2563eb\"/>\n  <circle cx=\"120\" cy=\"44\" r=\"3.5\" fill=\"#16a34a\"/>\n  <!-- 標籤 -->\n  <text x=\"136\" y=\"158\" font-size=\"13\" fill=\"#0f172a\" font-family=\"sans-serif\">V</text>\n  <text x=\"184\" y=\"158\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">F</text>\n  <text x=\"235\" y=\"42\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\" font-family=\"sans-serif\">P</text>\n  <text x=\"124\" y=\"36\" font-size=\"12\" fill=\"#dc2626\" font-family=\"sans-serif\">d(P, L) = PF</text>\n  <text x=\"190\" y=\"204\" font-size=\"12\" fill=\"#9333ea\" font-family=\"sans-serif\">正焦弦長 4|c|</text>\n  <text x=\"300\" y=\"115\" font-size=\"13\" fill=\"#334155\" font-family=\"sans-serif\">頂點到焦點距離 = |c|</text>\n  <text x=\"300\" y=\"145\" font-size=\"13\" fill=\"#334155\" font-family=\"sans-serif\">頂點到準線距離 = |c|</text>\n</svg>",
+          "alt_text": "圖 2-2-1：拋物線的頂點 V、焦點 F、準線 L 與定義 PF = d(P, L) 示意圖"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「拋物線方程式 $y = 2x^2$ 的焦距 $c$ 等於 $2$，正焦弦長為 $8$。」",
-          "correction": "大錯特錯！必須先將二次項係數化為 $1$，寫成標準式 $x^2 = \\frac{1}{2}y = 4\\left(\\frac{1}{8}\\right)y$，才能讀出 $4c = \\frac{1}{2} \\implies c = \\frac{1}{8}$！因此正焦弦長為 $4|c| = \\frac{1}{2}$，而非 $8$。"
+          "myth": "看到拋物線標準式 $y^2 = 12x$，直接以為焦距 $c = 12$。",
+          "correction": "錯！一次項係數等於 $4c$ 而非 $c$！因此 $4c = 12 \\implies c = 3$，焦點為 $(3, 0)$。"
         },
         {
-          "myth": "「過焦點的弦就是正焦弦，長度一定是 $4|c|$。」",
-          "correction": "錯！「焦弦」是過焦點的任意弦，長度隨傾斜角變化（$AB = \\frac{4|c|}{\\sin^2\\theta}$）；只有**垂直於對稱軸**的那條焦弦才叫「正焦弦」，正焦弦是所有焦弦中**最短**的一條，長度恆為 $4|c|$。"
+          "myth": "已知頂點 $(0, 0)$ 與焦點到頂點距離為 $2$，就直接寫 $x^2 = 8y$。",
+          "correction": "不完整！若題目未指定開口方向（向上、向下、向左或向右），共有四條可能的拋物線。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e1-1",
-          "title": "範例 1：拋物線標準式化簡與定義求最小距離和",
-          "problem_md": "已知拋物線 $\\Gamma: y^2 - 4y - 8x + 20 = 0$。\n(1) 求 $\\Gamma$ 的頂點坐標、焦點坐標、準線方程式與正焦弦長。\n(2) 若 $P$ 為 $\\Gamma$ 上任意動點，定點 $A(7, 5)$，求 $\\overline{PF} + \\overline{PA}$ 的最小值。",
-          "hint_md": "(1) 先對 $y$ 配方法化為 $(y-k)^2 = 4c(x-h)$；(2) 利用拋物線定義 $\\overline{PF} = d(P, L)$ 將折線距離轉化為點 $A$ 到準線的垂距。",
-          "solution_md": "1. **配方法化為標準式**：\n   $$(y^2 - 4y + 4) = 8x - 20 + 4 \\implies (y - 2)^2 = 8(x - 2) = 4(2)(x - 2)$$\n   - 開口向右（$4c = 8 \\implies c = 2 > 0$）\n   - **頂點**：$V(2, 2)$\n   - **焦點**：$F(2 + 2, 2) = (4, 2)$\n   - **準線**：$L: x = 2 - 2 \\implies x = 0$\n   - **正焦弦長**：$4|c| = 8$\n2. **利用定義求 $\\overline{PF} + \\overline{PA}$ 最小值**：\n   - 檢查點 $A(7, 5)$ 與拋物線的相對位置：代入 $(5 - 2)^2 = 9 < 8(7 - 2) = 40$，可知 $A$ 在拋物線內部（焦點側）。\n   - 由拋物線定義 $\\overline{PF} = d(P, L)$，故：\n     $$\\overline{PF} + \\overline{PA} = d(P, L) + \\overline{PA} \\ge d(A, L)$$\n   - 當 $P$ 位於過 $A$ 垂直準線 $L(x=0)$ 的水平線（$y = 5$）與拋物線之交點時等號成立，故最小值即為 $A(7, 5)$ 到準線 $x = 0$ 的距離：**$7$**。",
-          "answer_md": "(1) 頂點 $(2,2)$，焦點 $(4,2)$，準線 $x=0$，正焦弦長 $8$；(2) $7$"
+          "title": "範例 1：由焦點與準線求拋物線標準式",
+          "problem_md": "已知拋物線的焦點為 $F(3, 2)$，準線為直線 $L: x = -1$。試求此拋物線的頂點坐標、標準式與正焦弦長。",
+          "hint_md": "焦點在準線右側，故開口向右；頂點為焦點與準線垂足的中點。",
+          "solution_md": "1. **判斷開口方向與頂點**：\n   準線 $x = -1$ 為鉛直線，焦點 $F(3, 2)$ 在準線右側，故拋物線**開口向右**。\n   準線上的垂足為 $H(-1, 2)$，頂點 $V$ 為 $\\overline{FH}$ 的中點：\n   $$V = \\left(\\dfrac{3 + (-1)}{2},\\ \\dfrac{2 + 2}{2}\\right) = (1, 2)$$\n2. **求焦距 $c$ 與標準式**：\n   有向焦距 $c = 3 - 1 = 2 > 0$，代入開口向右標準式 $(y - k)^2 = 4c(x - h)$：\n   $$(y - 2)^2 = 8(x - 1)$$\n   正焦弦長為 $4|c| = 4(2) = 8$。",
+          "answer_md": "頂點 $(1, 2)$，$(y - 2)^2 = 8(x - 1)$，正焦弦長 $8$"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：拋物線定義與焦半徑計算",
+          "problem_md": "已知拋物線 $y^2 = 12x$ 上有一點 $P(x_0, y_0)$ 到焦點 $F$ 的距離為 $8$，試求點 $P$ 的坐標。",
+          "hint_md": "利用拋物線定義 $\\overline{PF} = d(P, L)$ 先求 $x_0$，再代回拋物線方程式求 $y_0$。",
+          "solution_md": "1. **求焦點與準線**：\n   由 $4c = 12$ 得 $c = 3$，故焦點 $F(3, 0)$，準線 $L: x = -3$。\n2. **利用定義求 $x_0$**：\n   由 $\\overline{PF} = d(P, L)$ 得：\n   $$x_0 - (-3) = 8 \\implies x_0 + 3 = 8 \\implies x_0 = 5$$\n3. **求 $y_0$**：\n   代回 $y_0^2 = 12(5) = 60 \\implies y_0 = \\pm 2\\sqrt{15}$。\n   故點 $P$ 坐標為 $(5, 2\\sqrt{15})$ 與 $(5, -2\\sqrt{15})$。",
+          "answer_md": "$(5, 2\\sqrt{15})$ 或 $(5, -2\\sqrt{15})$"
         }
       ]
     },
     {
-      "concept_id": "sh-12-math-02-02-c-02",
-      "title": "觀念二：橢圓與雙曲線的定義、標準式與漸近線",
+      "concept_id": "c2",
+      "title": "觀念二：橢圓的定義、標準式與幾何性質",
       "highlight_box": {
-        "label": "核心公式",
-        "content_md": "1. **橢圓（Ellipse）**：平面上到兩定點 $F_1, F_2$（距離 $2c$）的**距離和為定值 $2a$**（$2a > 2c$）之點軌跡：$\\overline{PF_1} + \\overline{PF_2} = 2a$。\n   - 標準式（中心 $(h, k)$）：\n     - 水平長軸：$\\frac{(x-h)^2}{a^2} + \\frac{(y-k)^2}{b^2} = 1$；鉛直長軸：$\\frac{(x-h)^2}{b^2} + \\frac{(y-k)^2}{a^2} = 1$\n   - 係數關係：**$a^2 = b^2 + c^2$**（$a$ 最大，$a > b > 0,\\ a > c > 0$）；正焦弦長 $= \\frac{2b^2}{a}$。\n2. **雙曲線（Hyperbola）**：平面上到兩定點 $F_1, F_2$（距離 $2c$）的**距離差的絕對值為定值 $2a$**（$0 < 2a < 2c$）之點軌跡：$|\\overline{PF_1} - \\overline{PF_2}| = 2a$。\n   - 標準式（中心 $(h, k)$）：\n     - 水平貫軸：$\\frac{(x-h)^2}{a^2} - \\frac{(y-k)^2}{b^2} = 1$；鉛直貫軸：$\\frac{(y-k)^2}{a^2} - \\frac{(x-h)^2}{b^2} = 1$\n   - 係數關係：**$c^2 = a^2 + b^2$**（$c$ 最大，$c > a > 0,\\ c > b > 0$）；正焦弦長 $= \\frac{2b^2}{a}$。\n   - **漸近線求法**：直接將標準式右邊的 $1$ 改為 $0$（如 $\\frac{(x-h)^2}{a^2} - \\frac{(y-k)^2}{b^2} = 0$），因式分解即得兩條漸近線！"
+        "label": "橢圓標準式與核心關係",
+        "content_md": "平面上與兩定點 $F_1, F_2$（焦點，距離 $2c$）的**距離和為定值 $2a$**（$2a > 2c$）的動點軌跡為橢圓，滿足 $a^2 = b^2 + c^2$（$a > b > 0$）：\n1. **水平型（長軸水平）**：$\\dfrac{(x - h)^2}{a^2} + \\dfrac{(y - k)^2}{b^2} = 1$\n2. **鉛直型（長軸鉛直）**：$\\dfrac{(x - h)^2}{b^2} + \\dfrac{(y - k)^2}{a^2} = 1$\n3. **核心指標**：長軸長 $= 2a$、短軸長 $= 2b$、正焦弦長 $= \\dfrac{2b^2}{a}$、離心率 $e = \\dfrac{c}{a} \\in (0, 1)$。"
       },
-      "markdown_content": "橢圓與雙曲線在代數形式上極為相似，差異僅在於標準式中「相加」或「相減」，卻導致了幾何封閉性與 $a, b, c$ 大小關係的根本不同。\n\n### 1. 判別軸向的黃金法則\n- **橢圓看分母大小**：$\\frac{x^2}{A} + \\frac{y^2}{B} = 1$ 中，誰的分母**比較大**，那個數就是 $a^2$，長軸（與焦點）就落在該變數軸上！\n- **雙曲線看正負號**：$\\frac{x^2}{A} - \\frac{y^2}{B} = 1$ 中，誰的係數是**正的**，那個分母就是 $a^2$（**不管 $A, B$ 誰大誰小**），貫軸（與焦點）就落在該正項變數軸上！\n\n### 2. 共漸近線雙曲線與等軸雙曲線\n- 與雙曲線 $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ 擁有**相同漸近線**的雙曲線族可設為 $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = k$（$k \\ne 0$，$k > 0$ 與 $k < 0$ 分別代表與原雙曲線相同貫軸或共軛雙曲線）。\n- 當 $a = b$ 時，兩漸近線互相垂直（斜率乘積 $-1$），稱為**等軸雙曲線**（例如 $x^2 - y^2 = a^2$ 或 $xy = k$）。",
+      "markdown_content": "判斷橢圓為水平型或鉛直型的唯一依據是「**分母大小**」：標準式中正項分母較大者即為 $a^2$，其對應變數決定長軸方向。\n\n### 橢圓定義的退化情形\n若平面上動點 $P$ 滿足 $\\overline{PF_1} + \\overline{PF_2} = k$，且 $\\overline{F_1F_2} = 2c$：\n- 當 $k > 2c$ 時：軌跡為**橢圓**。\n- 當 $k = 2c$ 時：軌跡退化為**線段 $\\overline{F_1F_2}$**。\n- 當 $k < 2c$ 時：由三角不等式兩邊和必大於第三邊，**無圖形（空集合）**。",
       "tables": [
         {
-          "caption": "拋物線、橢圓與雙曲線之核心性質完全比較表（以中心/頂點在原點為例）",
+          "caption": "橢圓水平型與鉛直型標準式要素比較表（中心 O(h, k)，a > b > 0）",
           "headers": [
-            "比較項目",
-            "拋物線",
-            "橢圓（水平長軸）",
-            "雙曲線（水平貫軸）"
+            "幾何要素",
+            "水平型 $\\dfrac{(x-h)^2}{a^2} + \\dfrac{(y-k)^2}{b^2} = 1$",
+            "鉛直型 $\\dfrac{(x-h)^2}{b^2} + \\dfrac{(y-k)^2}{a^2} = 1$"
           ],
           "rows": [
             [
-              "幾何定義",
-              "$\\overline{PF} = d(P, L)$",
-              "$\\overline{PF_1} + \\overline{PF_2} = 2a$",
-              "$|\\overline{PF_1} - \\overline{PF_2}| = 2a$"
+              "焦點坐標",
+              "$(h \\pm c,\\ k)$",
+              "$(h,\\ k \\pm c)$"
             ],
             [
-              "標準式",
-              "$y^2 = 4cx$",
-              "$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$",
-              "$\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$"
+              "長軸頂點",
+              "$(h \\pm a,\\ k)$",
+              "$(h,\\ k \\pm a)$"
             ],
             [
-              "$a, b, c$ 關係與大小",
-              "僅有焦距 $|c|$",
-              "$a^2 = b^2 + c^2$（$a$ 最大）",
-              "$c^2 = a^2 + b^2$（$c$ 最大）"
+              "短軸頂點",
+              "$(h,\\ k \\pm b)$",
+              "$(h \\pm b,\\ k)$"
             ],
             [
-              "離心率 $e = \\frac{c}{a}$",
-              "$e = 1$",
-              "$0 < e < 1$（愈小愈圓）",
-              "$e > 1$（愈大開口愈闊）"
-            ],
-            [
-              "正焦弦長",
-              "$4|c|$",
-              "$\\frac{2b^2}{a}$",
-              "$\\frac{2b^2}{a}$"
-            ],
-            [
-              "漸近線",
-              "無",
-              "無",
-              "$\\frac{x}{a} \\pm \\frac{y}{b} = 0$"
+              "對稱軸",
+              "長軸 $y = k$，短軸 $x = h$",
+              "長軸 $x = h$，短軸 $y = k$"
             ]
           ]
         }
@@ -171,29 +153,118 @@
         {
           "visual_id": "v2-1",
           "kind": "svg",
-          "caption": "圖 2-2-2：(a) 橢圓中 a² = b² + c² 的直角三角形幾何關係；(b) 雙曲線中 c² = a² + b² 與漸近線 y = ±(b/a)x",
-          "alt_text": "左圖為水平橢圓，標示長半軸 a、短半軸 b、焦距 c 構成直角三角形；右圖為水平雙曲線與兩條交叉漸近線，標示矩形對角線半長 c",
-          "code": "<svg viewBox=\"0 0 540 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Ellipse centered at (130, 125), a=95, b=57, c=76 -->\n  <line x1=\"20\" y1=\"125\" x2=\"242\" y2=\"125\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/>\n  <line x1=\"130\" y1=\"215\" x2=\"130\" y2=\"35\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/>\n  <ellipse cx=\"130\" cy=\"125\" rx=\"95\" ry=\"57\" fill=\"#eff6ff\" fill-opacity=\"0.45\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <!-- Right triangle O-F2-B: O(130,125), F2(206,125), B(130,68) -->\n  <line x1=\"130\" y1=\"68\" x2=\"206\" y2=\"125\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <line x1=\"130\" y1=\"125\" x2=\"130\" y2=\"68\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <line x1=\"130\" y1=\"125\" x2=\"206\" y2=\"125\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <circle cx=\"54\" cy=\"125\" r=\"3.8\" fill=\"#dc2626\"/>\n  <circle cx=\"206\" cy=\"125\" r=\"3.8\" fill=\"#dc2626\"/>\n  <circle cx=\"130\" cy=\"68\" r=\"3.5\" fill=\"#059669\"/>\n  <text x=\"50\" y=\"141\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">F₁</text>\n  <text x=\"208\" y=\"141\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">F₂</text>\n  <text x=\"175\" y=\"92\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">a</text>\n  <text x=\"117\" y=\"100\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">b</text>\n  <text x=\"168\" y=\"139\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">c</text>\n  <text x=\"130\" y=\"233\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">(a) 橢圓：a² = b² + c²</text>\n\n  <!-- Divider -->\n  <line x1=\"268\" y1=\"18\" x2=\"268\" y2=\"230\" stroke=\"#cbd5e1\" stroke-width=\"1.4\" stroke-dasharray=\"4,4\"/>\n\n  <!-- Right: Hyperbola centered at (405, 125), a=45, b=36, c=57.6 -->\n  <line x1=\"285\" y1=\"125\" x2=\"525\" y2=\"125\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/>\n  <line x1=\"405\" y1=\"215\" x2=\"405\" y2=\"35\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/>\n  <!-- Asymptotes y-125 = +- 0.8 (x-405): x=295 -> dy=+-88; x=515 -> dy=+-88 -->\n  <line x1=\"295\" y1=\"213\" x2=\"515\" y2=\"37\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"295\" y1=\"37\" x2=\"515\" y2=\"213\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <!-- Central box x: 405+-45 (360..450), y: 125+-36 (89..161) -->\n  <rect x=\"360\" y=\"89\" width=\"90\" height=\"72\" fill=\"none\" stroke=\"#059669\" stroke-width=\"1.4\" stroke-dasharray=\"3,3\"/>\n  <!-- Right branch: x = 405 + 45*sqrt(1+(dy/36)^2), dy=-75,-60,-45,-30,-15,0,15,30,45,60,75 -->\n  <!-- dy=0->450; dy=15->453.7; dy=30->463.5; dy=45->477.1; dy=60->492.9; dy=75->510.1 -->\n  <polyline points=\"510.1,50 492.9,65 477.1,80 463.5,95 453.7,110 450,125 453.7,140 463.5,155 477.1,170 492.9,185 510.1,200\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <polyline points=\"299.9,50 317.1,65 332.9,80 346.5,95 356.3,110 360,125 356.3,140 346.5,155 332.9,170 317.1,185 299.9,200\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <!-- Foci at 405 +- 57.6 -> 347.4 and 462.6 -->\n  <circle cx=\"347.4\" cy=\"125\" r=\"3.8\" fill=\"#dc2626\"/>\n  <circle cx=\"462.6\" cy=\"125\" r=\"3.8\" fill=\"#dc2626\"/>\n  <text x=\"344\" y=\"141\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">F₁</text>\n  <text x=\"465\" y=\"141\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">F₂</text>\n  <text x=\"428\" y=\"119\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">a</text>\n  <text x=\"455\" y=\"109\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">b</text>\n  <text x=\"424\" y=\"101\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">c</text>\n  <text x=\"405\" y=\"233\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">(b) 雙曲線：c² = a² + b²</text>\n</svg>"
+          "caption": "圖 2-2-2：橢圓的中心 O、焦點 F₁, F₂ 與直角三角形關係 a² = b² + c²",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 280\" width=\"500\" height=\"280\">\n  <defs>\n    <marker id=\"arr222\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"500\" height=\"280\" fill=\"#ffffff\"/>\n  <!-- 坐標軸 -->\n  <line x1=\"40\" y1=\"140\" x2=\"460\" y2=\"140\" stroke=\"#94a3b8\" stroke-width=\"1.3\" marker-end=\"url(#arr222)\"/>\n  <line x1=\"250\" y1=\"260\" x2=\"250\" y2=\"20\" stroke=\"#94a3b8\" stroke-width=\"1.3\" marker-end=\"url(#arr222)\"/>\n  <!-- 橢圓: 中心(250,140), a=170, b=95, c=sqrt(170^2-95^2)=141 -->\n  <ellipse cx=\"250\" cy=\"140\" rx=\"170\" ry=\"95\" fill=\"#eff6ff\" fill-opacity=\"0.5\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <!-- 直角三角形 OF2B: (250,140) -> (391,140) -> (250,45) -->\n  <line x1=\"391\" y1=\"140\" x2=\"250\" y2=\"45\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <line x1=\"250\" y1=\"140\" x2=\"391\" y2=\"140\" stroke=\"#16a34a\" stroke-width=\"2\"/>\n  <line x1=\"250\" y1=\"140\" x2=\"250\" y2=\"45\" stroke=\"#9333ea\" stroke-width=\"2\"/>\n  <!-- 關鍵點 -->\n  <circle cx=\"250\" cy=\"140\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"109\" cy=\"140\" r=\"4.5\" fill=\"#dc2626\"/>\n  <circle cx=\"391\" cy=\"140\" r=\"4.5\" fill=\"#dc2626\"/>\n  <circle cx=\"250\" cy=\"45\" r=\"4\" fill=\"#9333ea\"/>\n  <circle cx=\"420\" cy=\"140\" r=\"4\" fill=\"#2563eb\"/>\n  <circle cx=\"80\" cy=\"140\" r=\"4\" fill=\"#2563eb\"/>\n  <!-- 標籤 -->\n  <text x=\"234\" y=\"156\" font-size=\"13\" fill=\"#0f172a\" font-family=\"sans-serif\">O</text>\n  <text x=\"96\" y=\"160\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">F<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"385\" y=\"160\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">F<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"325\" y=\"88\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">a</text>\n  <text x=\"232\" y=\"95\" font-size=\"14\" font-weight=\"bold\" fill=\"#9333ea\" font-family=\"sans-serif\">b</text>\n  <text x=\"315\" y=\"156\" font-size=\"14\" font-weight=\"bold\" fill=\"#16a34a\" font-family=\"sans-serif\">c</text>\n  <text x=\"424\" y=\"135\" font-size=\"12\" fill=\"#2563eb\" font-family=\"sans-serif\">長軸頂點</text>\n  <text x=\"256\" y=\"38\" font-size=\"12\" fill=\"#9333ea\" font-family=\"sans-serif\">短軸頂點</text>\n</svg>",
+          "alt_text": "圖 2-2-2：橢圓的中心 O、焦點 F₁, F₂ 與直角三角形關係 a² = b² + c²"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「看到雙曲線 $\\frac{y^2}{9} - \\frac{x^2}{16} = 1$，因為 $16 > 9$，所以 $a = 4, b = 3$，貫軸平行 $x$ 軸。」",
-          "correction": "錯！那是橢圓的規則！雙曲線是「**正項分母為 $a^2$，負項分母為 $b^2$**」，與數值大小完全無關！本題 $y^2$ 項為正，故 $a^2 = 9 \\implies a = 3$，$b^2 = 16 \\implies b = 4$，貫軸為 $y$ 軸，焦點在 $(0, \\pm 5)$。"
+          "myth": "橢圓中永遠滿足 $c^2 = a^2 + b^2$。",
+          "correction": "錯！在橢圓中半長軸 $a$ 是最大邊，故 $a^2 = b^2 + c^2$；唯有雙曲線才是焦距 $c$ 最大（$c^2 = a^2 + b^2$）。"
         },
         {
-          "myth": "「平面上到兩定點 $F_1, F_2$ 的距離差等於 $2a$ 的所有點，會構成雙曲線的兩支。」",
-          "correction": "不完全正確！若沒有加上「**絕對值**」，僅寫 $\\overline{PF_1} - \\overline{PF_2} = 2a > 0$，代表 $\\overline{PF_1} > \\overline{PF_2}$，點 $P$ 只會落在靠近 $F_2$ 的**那一支（單支）**；且若 $2a = \\overline{F_1 F_2}$，圖形是兩射線而非雙曲線；若 $2a > \\overline{F_1 F_2}$ 則無圖形！"
+          "myth": "看到 $\\dfrac{x^2}{4} + \\dfrac{y^2}{9} = 1$ 時，認為 $x^2$ 下方一定是 $a^2$，所以 $a = 2$。",
+          "correction": "錯！橢圓必滿足 $a > b > 0$，因此 $9 > 4$ 表示 $a^2 = 9$、$b^2 = 4$，此橢圓為長軸鉛直的橢圓。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e2-1",
-          "title": "範例 2：橢圓與雙曲線的焦點三角形與正弦/餘弦定理應用",
-          "problem_md": "已知雙曲線 $\\Gamma: \\frac{x^2}{9} - \\frac{y^2}{16} = 1$ 的兩焦點為 $F_1, F_2$，點 $P$ 為雙曲線右支上一點且滿足 $\\angle F_1 P F_2 = 60^\\circ$。求：\n(1) $\\Gamma$ 的兩條漸近線方程式；\n(2) $\\triangle PF_1F_2$ 的面積。",
-          "hint_md": "(1) 將標準式常數項 $1$ 改為 $0$ 因式分解；(2) 設 $\\overline{PF_1} = m, \\overline{PF_2} = n$，利用雙曲線定義 $m - n = 2a$ 與餘弦定理列出 $m^2 + n^2 - 2mn\\cos 60^\\circ = (2c)^2$，搭配配方即可直接求出 $mn$！",
-          "solution_md": "1. **求漸近線方程式**：\n   由 $\\frac{x^2}{9} - \\frac{y^2}{16} = 1$ 得 $a = 3, b = 4$，故 $c = \\sqrt{a^2 + b^2} = \\sqrt{9 + 16} = 5$，焦距 $\\overline{F_1 F_2} = 2c = 10$。\n   將標準式右邊改為 $0$：$\\frac{x^2}{9} - \\frac{y^2}{16} = 0 \\implies \\left(\\frac{x}{3} - \\frac{y}{4}\\right)\\left(\\frac{x}{3} + \\frac{y}{4}\\right) = 0$，得兩條漸近線為：\n   $$4x - 3y = 0 \\quad \\text{與} \\quad 4x + 3y = 0$$\n2. **求 $\\triangle PF_1F_2$ 面積**：\n   設 $\\overline{PF_1} = m, \\overline{PF_2} = n$，因 $P$ 在右支，由定義知：\n   $$m - n = 2a = 6$$\n   在 $\\triangle PF_1 F_2$ 中，由餘弦定理：\n   $$\\overline{F_1 F_2}^2 = m^2 + n^2 - 2mn\\cos 60^\\circ \\implies 10^2 = (m - n)^2 + 2mn - mn$$\n   代入 $m - n = 6$：\n   $$100 = 6^2 + mn \\implies mn = 100 - 36 = 64$$\n   因此 $\\triangle PF_1F_2$ 的面積為：\n   $$\\text{面積} = \\frac{1}{2}mn\\sin 60^\\circ = \\frac{1}{2} \\times 64 \\times \\frac{\\sqrt{3}}{2} = 16\\sqrt{3}$$\n   （速算結論：雙曲線焦點三角形面積為 $\\frac{b^2}{\\tan(\\theta/2)} = \\frac{16}{\\tan 30^\\circ} = 16\\sqrt{3}$，完全吻合！）",
-          "answer_md": "(1) $y=\\pm\\dfrac{4}{3}x$；(2) $16\\sqrt{3}$"
+          "title": "範例 1：橢圓一般式配方化為標準式",
+          "problem_md": "將橢圓方程式 $9x^2 + 4y^2 - 18x + 16y - 11 = 0$ 化為標準式，並求其中心坐標、兩焦點坐標與正焦弦長。",
+          "hint_md": "分別對 $x$ 與 $y$ 配方，再將右式常數項除至 $1$。",
+          "solution_md": "1. **配方化為標準式**：\n   $$9(x^2 - 2x + 1) + 4(y^2 + 4y + 4) = 11 + 9 + 16 = 36$$\n   兩邊同除以 $36$：\n   $$\\dfrac{(x - 1)^2}{4} + \\dfrac{(y + 2)^2}{9} = 1$$\n2. **求幾何要素**：\n   因 $9 > 4$，為鉛直型橢圓，中心為 $(1, -2)$。\n   $a = 3$、$b = 2$、$c = \\sqrt{a^2 - b^2} = \\sqrt{9 - 4} = \\sqrt{5}$。\n   - 兩焦點坐標：$(1, -2 + \\sqrt{5})$ 與 $(1, -2 - \\sqrt{5})$。\n   - 正焦弦長：$\\dfrac{2b^2}{a} = \\dfrac{2(4)}{3} = \\dfrac{8}{3}$。",
+          "answer_md": "$\\dfrac{(x - 1)^2}{4} + \\dfrac{(y + 2)^2}{9} = 1$；中心 $(1, -2)$；焦點 $(1, -2 \\pm \\sqrt{5})$；正焦弦長 $\\dfrac{8}{3}$"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：橢圓焦點三角形面積計算",
+          "problem_md": "已知橢圓 $\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$ 的兩焦點為 $F_1, F_2$，點 $P$ 為橢圓上一點且 $\\angle F_1 P F_2 = 60^\\circ$，試求 $\\triangle PF_1 F_2$ 的面積。",
+          "hint_md": "設 $\\overline{PF_1} = m$、$\\overline{PF_2} = n$，利用定義 $m + n = 2a$ 與餘弦定理求出 $mn$。",
+          "solution_md": "1. **求 $a, b, c$**：\n   $a = 5$、$b = 3$、$c = \\sqrt{25 - 9} = 4$，故焦距 $\\overline{F_1 F_2} = 2c = 8$。\n2. **聯立定義與餘弦定理**：\n   設 $\\overline{PF_1} = m$、$\\overline{PF_2} = n$，由定義得 $m + n = 2a = 10$。\n   在 $\\triangle PF_1 F_2$ 中套用餘弦定理：\n   $$8^2 = m^2 + n^2 - 2mn\\cos 60^\\circ = (m + n)^2 - 3mn$$\n   $$64 = 100 - 3mn \\implies 3mn = 36 \\implies mn = 12$$\n3. **計算面積**：\n   $$\\triangle PF_1 F_2 \\text{ 面積} = \\dfrac{1}{2} mn\\sin 60^\\circ = \\dfrac{1}{2}(12)\\left(\\dfrac{\\sqrt{3}}{2}\\right) = 3\\sqrt{3}$$",
+          "answer_md": "$3\\sqrt{3}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：雙曲線的定義、標準式與漸近線",
+      "highlight_box": {
+        "label": "雙曲線標準式與漸近線",
+        "content_md": "平面上與兩定點 $F_1, F_2$（焦點，距離 $2c$）的**距離差的絕對值為定值 $2a$**（$0 < 2a < 2c$）的動點軌跡為雙曲線，滿足 $c^2 = a^2 + b^2$：\n1. **左右型（貫軸水平）**：$\\dfrac{(x - h)^2}{a^2} - \\dfrac{(y - k)^2}{b^2} = 1$\n2. **上下型（貫軸鉛直）**：$\\dfrac{(y - k)^2}{a^2} - \\dfrac{(x - h)^2}{b^2} = 1$\n3. **漸近線求法**：將標準式右邊的 $1$ 改為 $0$ 並因式分解，即得兩條漸近線（例如左右型為 $\\dfrac{x - h}{a} \\pm \\dfrac{y - k}{b} = 0$）。"
+      },
+      "markdown_content": "雙曲線與橢圓最大的差別在於：**標準式右邊為 $1$ 時，由正項變數決定貫軸方向（焦點所在軸），而非比較 $a, b$ 大小**；事實上 $a, b$ 大小不受限制，唯一最大的是 $c$。\n\n### 漸近線與共軛雙曲線\n- 雙曲線向無窮遠處延伸時，會無限趨近但永不相交於兩條**漸近線**。\n- 若將雙曲線 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 右邊改為 $-1$（即 $\\dfrac{y^2}{b^2} - \\dfrac{x^2}{a^2} = 1$），兩者共有相同的中心與漸近線，互稱**共軛雙曲線**。\n- 當 $a = b$ 時，兩漸近線互相垂直，稱為**等軸雙曲線**。",
+      "tables": [
+        {
+          "caption": "拋物線、橢圓與雙曲線核心要素總整理表",
+          "headers": [
+            "曲線類型",
+            "幾何定義",
+            "$a, b, c$ 關係",
+            "正焦弦長",
+            "特別要素"
+          ],
+          "rows": [
+            [
+              "拋物線",
+              "$\\overline{PF} = d(P, L)$",
+              "單一焦距 $|c|$",
+              "$4|c|$",
+              "準線與對稱軸"
+            ],
+            [
+              "橢圓",
+              "$\\overline{PF_1} + \\overline{PF_2} = 2a$",
+              "$a^2 = b^2 + c^2$（$a$ 最大）",
+              "$\\dfrac{2b^2}{a}$",
+              "長軸 $2a$、短軸 $2b$"
+            ],
+            [
+              "雙曲線",
+              "$|\\overline{PF_1} - \\overline{PF_2}| = 2a$",
+              "$c^2 = a^2 + b^2$（$c$ 最大）",
+              "$\\dfrac{2b^2}{a}$",
+              "兩條漸近線、貫軸 $2a$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 2-2-3：左右型雙曲線、貫軸頂點、焦點、輔助矩形與漸近線關係圖",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 280\" width=\"500\" height=\"280\">\n  <defs>\n    <marker id=\"arr223\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"500\" height=\"280\" fill=\"#ffffff\"/>\n  <!-- 坐標軸 -->\n  <line x1=\"30\" y1=\"140\" x2=\"470\" y2=\"140\" stroke=\"#94a3b8\" stroke-width=\"1.3\" marker-end=\"url(#arr223)\"/>\n  <line x1=\"250\" y1=\"265\" x2=\"250\" y2=\"15\" stroke=\"#94a3b8\" stroke-width=\"1.3\" marker-end=\"url(#arr223)\"/>\n  <!-- 參數: 中心(250,140), a=80, b=60, c=100 -->\n  <!-- 輔助矩形: x從170到330, y從80到200 -->\n  <rect x=\"170\" y=\"80\" width=\"160\" height=\"120\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <!-- 漸近線: 斜率 ±3/4 -> x=70 時 y=140∓135=(5, 275); 取 x=90 時 y=140∓120=(20, 260) -->\n  <line x1=\"90\" y1=\"260\" x2=\"410\" y2=\"20\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-dasharray=\"6,4\"/>\n  <line x1=\"90\" y1=\"20\" x2=\"410\" y2=\"260\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-dasharray=\"6,4\"/>\n  <!-- 雙曲線右支與左支 (頂點330,140與170,140) -->\n  <path d=\"M 405 32 Q 330 90, 330 140 Q 330 190, 405 248\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <path d=\"M 95 32 Q 170 90, 170 140 Q 170 190, 95 248\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <!-- 關鍵點 -->\n  <circle cx=\"250\" cy=\"140\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"330\" cy=\"140\" r=\"4\" fill=\"#2563eb\"/>\n  <circle cx=\"170\" cy=\"140\" r=\"4\" fill=\"#2563eb\"/>\n  <circle cx=\"350\" cy=\"140\" r=\"4.5\" fill=\"#dc2626\"/>\n  <circle cx=\"150\" cy=\"140\" r=\"4.5\" fill=\"#dc2626\"/>\n  <!-- 標籤 -->\n  <text x=\"236\" y=\"156\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">O</text>\n  <text x=\"315\" y=\"156\" font-size=\"12\" fill=\"#2563eb\" font-family=\"sans-serif\">a</text>\n  <text x=\"352\" y=\"156\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">F<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"136\" y=\"156\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">F<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"256\" y=\"110\" font-size=\"12\" fill=\"#475569\" font-family=\"sans-serif\">b</text>\n  <text x=\"368\" y=\"32\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\" font-family=\"sans-serif\">漸近線</text>\n</svg>",
+          "alt_text": "圖 2-2-3：左右型雙曲線、貫軸頂點、焦點、輔助矩形與漸近線關係圖"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "雙曲線 $\\dfrac{x^2}{4} - \\dfrac{y^2}{9} = 1$ 中，因為 $9 > 4$，所以 $a = 3$、$b = 2$。",
+          "correction": "錯！雙曲線不分 $a, b$ 大小，而是由「正項」決定貫軸與 $a^2$！此處 $x^2$ 項為正，故 $a^2 = 4$（$a = 2$）、$b^2 = 9$（$b = 3$）。"
+        },
+        {
+          "myth": "平面上滿足 $\\overline{PF_1} - \\overline{PF_2} = 2a$（沒加絕對值）的軌跡是完整的雙曲線。",
+          "correction": "錯！沒有加絕對值時，僅代表距離 $F_2$ 較近的**單一支**雙曲線；加上絕對值才包含左右（或上下）兩支。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：已知漸近線反求雙曲線標準式與焦點",
+          "problem_md": "已知雙曲線的兩條漸近線方程式為 $3x \\pm 2y = 0$，且圖形通過點 $(4, 3)$，試求此雙曲線的標準式與兩焦點坐標。",
+          "hint_md": "利用漸近線乘積等於常數 $k$ 的設法：$(3x - 2y)(3x + 2y) = k$。",
+          "solution_md": "1. **假設雙曲線方程式**：\n   因漸近線為 $3x - 2y = 0$ 與 $3x + 2y = 0$，可設雙曲線為：\n   $$(3x - 2y)(3x + 2y) = k \\implies 9x^2 - 4y^2 = k \\quad (k \\neq 0)$$\n2. **代入通過點求 $k$**：\n   將 $(4, 3)$ 代入得 $9(16) - 4(9) = 144 - 36 = 108 = k$。\n   兩邊同除以 $108$ 得標準式：\n   $$\\dfrac{x^2}{12} - \\dfrac{y^2}{27} = 1$$\n3. **求焦點坐標**：\n   $a^2 = 12$、$b^2 = 27$，故 $c = \\sqrt{a^2 + b^2} = \\sqrt{12 + 27} = \\sqrt{39}$。\n   因 $x^2$ 為正項，貫軸在 $x$ 軸上，兩焦點坐標為 $(\\sqrt{39}, 0)$ 與 $(-\\sqrt{39}, 0)$。",
+          "answer_md": "$\\dfrac{x^2}{12} - \\dfrac{y^2}{27} = 1$；焦點 $(\\pm\\sqrt{39}, 0)$"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：雙曲線直角焦點三角形面積",
+          "problem_md": "設雙曲線 $\\dfrac{x^2}{16} - \\dfrac{y^2}{9} = 1$ 的兩焦點為 $F_1, F_2$，點 $P$ 為雙曲線上一點，且滿足 $\\overline{PF_1} \\perp \\overline{PF_2}$，試求 $\\triangle PF_1 F_2$ 的面積。",
+          "hint_md": "利用雙曲線定義 $|m - n| = 2a$ 與畢氏定理 $m^2 + n^2 = (2c)^2$ 聯立求 $mn$。",
+          "solution_md": "1. **求 $a, b, c$**：\n   $a = 4$、$b = 3$、$c = \\sqrt{16 + 9} = 5$，故 $\\overline{F_1 F_2} = 2c = 10$。\n2. **聯立定義與畢氏定理**：\n   設 $\\overline{PF_1} = m$、$\\overline{PF_2} = n$，則 $|m - n| = 2a = 8$，且 $m^2 + n^2 = 10^2 = 100$。\n   將 $|m - n| = 8$ 兩邊平方：\n   $$m^2 + n^2 - 2mn = 64 \\implies 100 - 2mn = 64 \\implies mn = 18$$\n3. **求面積**：\n   $$\\triangle PF_1 F_2 \\text{ 面積} = \\dfrac{1}{2} mn = \\dfrac{1}{2}(18) = 9$$",
+          "answer_md": "$9$"
         }
       ]
     }
@@ -203,36 +274,69 @@
       "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "拋物線 $x^2 = -12y$ 的焦點坐標與準線方程式分別為何？",
+      "question_md": "拋物線 $(x - 2)^2 = -12(y + 1)$ 的焦點坐標為何？",
       "options": [
-        "(A) 焦點 $(0, -3)$，準線 $y = 3$",
-        "(B) 焦點 $(0, 3)$，準線 $y = -3$",
-        "(C) 焦點 $(-3, 0)$，準線 $x = 3$",
-        "(D) 焦點 $(0, -12)$，準線 $y = 12$"
+        "(A) $(2, -4)$",
+        "(B) $(2, 2)$",
+        "(C) $(-1, -1)$",
+        "(D) $(5, -1)$"
       ],
       "answer": "(A)",
-      "explanation_md": "將方程式對照 $x^2 = 4cy$，得 $4c = -12 \\implies c = -3 < 0$，頂點在 $(0, 0)$ 且開口向下，因此焦點為 $(0, -3)$，準線為 $y = 3$。",
-      "answer_type": "single_choice"
+      "answer_display": "$(A)$",
+      "explanation_md": "由標準式 $(x - 2)^2 = 4(-3)(y + 1)$ 可知頂點為 $(2, -1)$，有向焦距 $c = -3$（開口向下）。\n故焦點坐標為 $(2,\\ -1 + (-3)) = (2, -4)$。"
     },
     {
       "exercise_id": "ex2",
-      "type": "fill_in",
-      "level": "intermediate",
-      "question_md": "已知橢圓 $\\frac{x^2}{25} + \\frac{y^2}{k} = 1$（$k > 0$）的一焦點為 $(3, 0)$，求此橢圓的正焦弦長。（填最簡分數或小數）",
-      "answer": "32/5",
-      "explanation_md": "因焦點 $(3, 0)$ 在 $x$ 軸上，故水平軸為長軸，$a^2 = 25$、$b^2 = k$ 且 $c = 3$。由 $a^2 = b^2 + c^2$ 得 $25 = k + 9 \\implies k = 16$，即 $b^2 = 16, a = 5$。正焦弦長 $= \\frac{2b^2}{a} = \\frac{2 \\times 16}{5} = \\frac{32}{5}$（或 $6.4$）。",
-      "answer_type": "fill_in",
-      "answer_display": "$\\dfrac{32}{5}$"
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "雙曲線 $\\dfrac{y^2}{9} - \\dfrac{x^2}{16} = 1$ 的兩條漸近線方程式為何？",
+      "options": [
+        "(A) $4x \\pm 3y = 0$",
+        "(B) $9x \\pm 16y = 0$",
+        "(C) $16x \\pm 9y = 0$",
+        "(D) $3x \\pm 4y = 0$"
+      ],
+      "answer": "(D)",
+      "answer_display": "$(D)$",
+      "explanation_md": "將標準式右邊的 $1$ 改為 $0$：\n$$\\dfrac{y^2}{9} - \\dfrac{x^2}{16} = 0 \\implies \\left(\\dfrac{y}{3} - \\dfrac{x}{4}\\right)\\left(\\dfrac{y}{3} + \\dfrac{x}{4}\\right) = 0$$\n通分整理得漸近線方程式為 $3x \\pm 4y = 0$。"
     },
     {
       "exercise_id": "ex3",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "已知橢圓方程式為 $\\dfrac{(x - 2)^2}{16} + \\dfrac{(y + 1)^2}{25} = 1$，則下列敘述哪些是正確的？（多選）",
+      "options": [
+        "(A) 正焦弦長為 $\\dfrac{32}{5}$",
+        "(B) 離心率為 $\\dfrac{4}{5}$",
+        "(C) 橢圓中心坐標為 $(2, -1)$",
+        "(D) 兩焦點坐標為 $(2, 2)$ 與 $(2, -4)$",
+        "(E) 長軸長為 $10$"
+      ],
+      "answer": "(A)(C)(D)(E)",
+      "answer_display": "(A)(C)(D)(E)",
+      "explanation_md": "因 $25 > 16$，此為長軸鉛直型橢圓，$a = 5$、$b = 4$、$c = \\sqrt{25 - 16} = 3$：\n- **(C) 正確**：中心為 $(2, -1)$。\n- **(E) 正確**：長軸長 $2a = 10$。\n- **(D) 正確**：焦點為 $(2, -1 \\pm 3)$，即 $(2, 2)$ 與 $(2, -4)$。\n- **(A) 正確**：正焦弦長為 $\\dfrac{2b^2}{a} = \\dfrac{2(16)}{5} = \\dfrac{32}{5}$。\n- **(B) 錯誤**：離心率 $e = \\dfrac{c}{a} = \\dfrac{3}{5}$。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "雙曲線 $\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$ 的兩條漸近線與鉛直線 $x = 6$ 所圍成的三角形面積為 $\\underline{\\hspace{2cm}}$。",
+      "answer": "48",
+      "answer_display": "$48$",
+      "explanation_md": "兩條漸近線為 $y = \\pm \\dfrac{4}{3}x$。\n與直線 $x = 6$ 的交點為 $(6, 8)$ 與 $(6, -8)$。\n三角形底邊長為 $8 - (-8) = 16$，高為原點到 $x = 6$ 的距離 $6$，故面積為 $\\dfrac{1}{2} \\times 16 \\times 6 = 48$。"
+    },
+    {
+      "exercise_id": "ex5",
       "type": "calculation",
       "level": "advanced",
-      "question_md": "一雙曲線與雙曲線 $\\frac{x^2}{9} - \\frac{y^2}{16} = 1$ 有相同的漸近線，且通過點 $(3, 4\\sqrt{2})$，求此雙曲線的焦距長（兩焦點距離 $2c$）。",
-      "answer": "10",
-      "explanation_md": "設共漸近線雙曲線為 $\\frac{x^2}{9} - \\frac{y^2}{16} = k$（$k \\ne 0$）。將點 $(3, 4\\sqrt{2})$ 代入：$\\frac{9}{9} - \\frac{32}{16} = 1 - 2 = -1$，故 $k = -1$。方程式化為 $\\frac{y^2}{16} - \\frac{x^2}{9} = 1$，為鉛直貫軸雙曲線，其中 $a^2 = 16, b^2 = 9$，則 $c = \\sqrt{16 + 9} = 5$，兩焦點距離為 $2c = 10$。",
-      "answer_type": "calculation"
+      "question_md": "坐標平面上有兩定點 $F_1(-5, 0)$ 與 $F_2(5, 0)$，動點 $P(x, y)$ 滿足 $|\\overline{PF_1} - \\overline{PF_2}| = 6$。\n(1) 試求動點 $P$ 的軌跡方程式；\n(2) 若過焦點 $F_2$ 且垂直於 $x$ 軸的直線與此軌跡交於 $A, B$ 兩點，試求 $\\triangle ABF_1$ 的周長。",
+      "answer": "(1) x²/9 - y²/16 = 1；(2) 100/3",
+      "answer_display": "(1) $\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$；(2) $\\dfrac{100}{3}$",
+      "explanation_md": "1. **求軌跡方程式**：\n   由雙曲線定義，$2a = 6 \\implies a = 3$；兩焦點距離 $2c = 10 \\implies c = 5$。\n   故 $b^2 = c^2 - a^2 = 25 - 9 = 16$，中心在原點、貫軸在 $x$ 軸上：\n   $$\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$$\n2. **求 $\\triangle ABF_1$ 的周長**：\n   線段 $AB$ 為過右焦點 $F_2$ 的正焦弦，長度 $\\overline{AB} = \\dfrac{2b^2}{a} = \\dfrac{2(16)}{3} = \\dfrac{32}{3}$。\n   因 $A, B$ 皆在雙曲線右支上，由定義得 $\\overline{AF_1} - \\overline{AF_2} = 6$ 且 $\\overline{BF_1} - \\overline{BF_2} = 6$。\n   相加得 $\\overline{AF_1} + \\overline{BF_1} = (\\overline{AF_2} + \\overline{BF_2}) + 12 = \\overline{AB} + 12$。\n   故 $\\triangle ABF_1$ 的周長為：\n   $$\\overline{AF_1} + \\overline{BF_1} + \\overline{AB} = 2\\overline{AB} + 12 = \\dfrac{64}{3} + 12 = \\dfrac{100}{3}$$"
     }
   ],
-  "extensions": []
+  "prerequisite_notes": [
+    "高一二次函數與配方法",
+    "高二平面向量與直線方程式"
+  ]
 }

@@ -32,10 +32,6 @@
     "能正確寫出並辨析含虛受詞 it 的「S + V + it + OC + to V / that...」構句與高頻動名詞慣用語"
   ],
   "prerequisites": [],
-  "prerequisite_notes": [
-    "英文五大基本句型（尤其 S + V + O + OC 不完全及物動詞句型）",
-    "現在分詞（V-ing）表主動／進行、過去分詞（p.p.）表被動／完成概念"
-  ],
   "concepts": [
     {
       "concept_id": "c1",
@@ -93,8 +89,8 @@
           "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-2-1：感官／使役動詞主被動補語選用流程圖",
-          "alt_text": "感官／使役動詞主被動補語選用流程圖",
-          "code": "flowchart TD\n  A[遇到感官動詞或 make] --> B{主要動詞為主動或被動？}\n  B -->|主動語態| C{O 與 OC 之關係？}\n  C -->|O 主動做| D[接原形 V 或 V-ing]\n  C -->|O 被動承受| E[接過去分詞 p.p.]\n  B -->|被動語態 be seen/made| F{動作性質？}\n  F -->|一般事實／強迫| G[必須還原 to V]\n  F -->|強調當下進行| H[維持 V-ing]"
+          "code": "flowchart TD\n  A[遇到感官動詞或 make] --> B{主要動詞為主動或被動？}\n  B -->|主動語態| C{O 與 OC 之關係？}\n  C -->|O 主動做| D[接原形 V 或 V-ing]\n  C -->|O 被動承受| E[接過去分詞 p.p.]\n  B -->|被動語態 be seen/made| F{動作性質？}\n  F -->|一般事實／強迫| G[必須還原 to V]\n  F -->|強調當下進行| H[維持 V-ing]",
+          "alt_text": "圖 2-2-1：感官／使役動詞主被動補語選用流程圖"
         }
       ],
       "common_mistakes": [
@@ -182,8 +178,8 @@
           "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 2-2-2：with + O + OC 與受詞補語主被動判斷圖",
-          "alt_text": "with + O + OC 與受詞補語主被動判斷圖",
-          "code": "flowchart TD\n  A[with +<br/>受詞 O + 補語 OC] --> B{O 與動作的關係？}\n  B -->|O 主動發出動作| C[使用現在分詞 V-ing<br/>with tears flowing]\n  B -->|O 被動承受或已完成| D[使用過去分詞 p.p.<br/>with eyes closed]\n  B -->|單純靜態位置或性質| E[使用形容詞或介系詞片語<br/>with the light on]"
+          "code": "flowchart TD\n  A[with +<br/>受詞 O + 補語 OC] --> B{O 與動作的關係？}\n  B -->|O 主動發出動作| C[使用現在分詞 V-ing<br/>with tears flowing]\n  B -->|O 被動承受或已完成| D[使用過去分詞 p.p.<br/>with eyes closed]\n  B -->|單純靜態位置或性質| E[使用形容詞或介系詞片語<br/>with the light on]",
+          "alt_text": "圖 2-2-2：with + O + OC 與受詞補語主被動判斷圖"
         }
       ],
       "common_mistakes": [
@@ -271,8 +267,8 @@
           "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 2-2-3：虛受詞 it 構句結構拆解圖",
-          "alt_text": "虛受詞 it 構句結構拆解圖",
-          "code": "flowchart TD\n  A[主詞 S +<br/>find/make/consider] --> B[虛受詞 it<br/>固定不可省] --> C[受詞補語 OC<br/>adj. 或 N] --> D[真受詞<br/>to V 或 that 子句]"
+          "code": "flowchart TD\n  A[主詞 S +<br/>find/make/consider] --> B[虛受詞 it<br/>固定不可省] --> C[受詞補語 OC<br/>adj. 或 N] --> D[真受詞<br/>to V 或 that 子句]",
+          "alt_text": "圖 2-2-3：虛受詞 it 構句結構拆解圖"
         }
       ],
       "common_mistakes": [
@@ -375,5 +371,9 @@
       "answer_display": "to climb",
       "explanation_md": "感官動詞 `saw` 在主動句後接原形動詞 `climb`；轉為被動語態 `was seen` 時，原形動詞必須還原不定詞 `to`，故填入 `to climb`。"
     }
+  ],
+  "prerequisite_notes": [
+    "英文五大基本句型（尤其 S + V + O + OC 不完全及物動詞句型）",
+    "現在分詞（V-ing）表主動／進行、過去分詞（p.p.）表被動／完成概念"
   ]
 }

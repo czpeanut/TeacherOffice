@@ -1,0 +1,299 @@
+{
+  "id": "ext-math-inequalities-cauchy-jensen",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "上",
+    "course_type": "延伸補充",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "ext",
+    "unit_title": "課外補充：不等式專題與數學競賽技巧",
+    "section_code": "EXT-M6",
+    "section_title": "【課外補充】柯西不等式進階配湊、排序不等式與琴生（Jensen）凹凸不等式",
+    "module_type": "extension",
+    "parent_section_id": "sh-11-math-01-03",
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "課外補充",
+      "數學競賽",
+      "柯西不等式",
+      "排序不等式",
+      "琴生不等式"
+    ],
+    "estimated_minutes": 50
+  },
+  "learning_objectives": [
+    "精通柯西不等式分式型（Titu's Lemma / 權方和不等式）$\\sum \\frac{a_i^2}{b_i} \\ge \\frac{(\\sum a_i)^2}{\\sum b_i}$ 的結構配湊技巧",
+    "理解排序不等式「順序和 $\\ge$ 亂序和 $\\ge$ 逆序和」的證明邏輯，並能推導切比雪夫不等式",
+    "掌握函數凹凸性與琴生不等式（Jensen's Inequality）在三角函數與對數函數極值問題中的應用"
+  ],
+  "prerequisites": [
+    "sh-10-math-01-01",
+    "sh-11-math-01-03",
+    "sh-12-math-01-02"
+  ],
+  "prerequisite_notes": [
+    "算幾不等式與等號成立條件",
+    "平面向量內積與柯西不等式",
+    "二階導數與函數凹凸性"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：柯西不等式分式型（Titu's Lemma）與配湊技巧",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "對任意實數 $a_1, \\dots, a_n$ 與**正實數** $b_1, \\dots, b_n > 0$，恆有：\n$$\\frac{a_1^2}{b_1} + \\frac{a_2^2}{b_2} + \\cdots + \\frac{a_n^2}{b_n} \\ge \\frac{(a_1 + a_2 + \\cdots + a_n)^2}{b_1 + b_2 + \\cdots + b_n}$$\n等號成立若且唯若 $\\dfrac{a_1}{b_1} = \\dfrac{a_2}{b_2} = \\cdots = \\dfrac{a_n}{b_n}$。"
+      },
+      "markdown_content": "### 一、為何 Titu's Lemma 是競賽分式極值神器？\n直接對 $\\left(\\frac{a_1}{\\sqrt{b_1}}, \\dots, \\frac{a_n}{\\sqrt{b_n}}\\right)$ 與 $(\\sqrt{b_1}, \\dots, \\sqrt{b_n})$ 套用柯西不等式即得上式。使用時常透過**分子同乘變形**（例如 $\\frac{1}{x} = \\frac{y}{xy}$ 或 $\\frac{x}{y+z} = \\frac{x^2}{xy+xz}$）將一次分子轉為平方形式。",
+      "tables": [
+        {
+          "caption": "分式不等式常見分子配湊技巧速查表",
+          "headers": [
+            "原始分式形式",
+            "分子分母同乘配湊",
+            "套用 Titu's Lemma 結果"
+          ],
+          "rows": [
+            [
+              "$\\dfrac{1}{x} + \\dfrac{4}{y}$",
+              "$\\dfrac{1^2}{x} + \\dfrac{2^2}{y}$",
+              "$\\ge \\dfrac{(1+2)^2}{x+y} = \\dfrac{9}{x+y}$"
+            ],
+            [
+              "$\\dfrac{x}{y+z} + \\dfrac{y}{z+x} + \\dfrac{z}{x+y}$",
+              "$\\dfrac{x^2}{xy+xz} + \\dfrac{y^2}{yz+yx} + \\dfrac{z^2}{zx+zy}$",
+              "$\\ge \\dfrac{(x+y+z)^2}{2(xy+yz+zx)} \\ge \\dfrac{3}{2}$（內斯比特不等式）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-M6-1：分式極值問題使用 Titu's Lemma 的標準配湊路徑",
+          "alt_text": "流程圖展示檢查分母為正、分子化為完全平方、套用分式柯西不等式並驗證等號成立條件",
+          "code": "flowchart TD\n    A[\"目標：求 ∑ fᵢ / gᵢ 最小值\"] --> B[\"確認所有分母 gᵢ > 0\"]\n    B --> C[\"分子分母同乘<br/>使分子成為完全平方 aᵢ²\"]\n    C --> D[\"套用<br/>∑ aᵢ²/bᵢ ≥ (∑ aᵢ)² / ∑ bᵢ\"]\n    D --> E[\"檢驗等號條件<br/>a₁/b₁ = a₂/b₂ = … 是否可達\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "忽略分母 $b_i > 0$ 的限制，在分母可能為負數時直接套用 Titu's Lemma。",
+          "correction": "因為推導過程對分母開根號 $\\sqrt{b_i}$，所以**所有分母必須嚴格大於零**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：利用 Titu's Lemma 證明內斯比特（Nesbitt）不等式",
+          "problem_md": "設 $a, b, c > 0$，試證：$\\dfrac{a}{b+c} + \\dfrac{b}{c+a} + \\dfrac{c}{a+b} \\ge \\dfrac{3}{2}$。",
+          "hint_md": "分子分母分別同乘 $a, b, c$，再配合 $(a+b+c)^2 \\ge 3(ab+bc+ca)$。",
+          "solution_md": "$$\\frac{a^2}{ab+ac} + \\frac{b^2}{bc+ba} + \\frac{c^2}{ca+cb} \\ge \\frac{(a+b+c)^2}{2(ab+bc+ca)}$$\n由 $(a-b)^2+(b-c)^2+(c-a)^2 \\ge 0$ 得 $(a+b+c)^2 \\ge 3(ab+bc+ca)$，代入即得原式 $\\ge \\frac{3}{2}$。",
+          "answer_md": "得證：原式 $\\ge \\dfrac{3}{2}$，等號成立於 $a = b = c$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：排序不等式（Rearrangement Inequality）與切比雪夫不等式",
+      "highlight_box": {
+        "label": "核心定理",
+        "content_md": "設有兩組實數序列滿足 $a_1 \\le a_2 \\le \\cdots \\le a_n$ 且 $b_1 \\le b_2 \\le \\cdots \\le b_n$，則對任意排列 $(j_1, j_2, \\dots, j_n)$，恆有：\n$$a_1 b_n + a_2 b_{n-1} + \\cdots + a_n b_1 \\le a_1 b_{j_1} + a_2 b_{j_2} + \\cdots + a_n b_{j_n} \\le a_1 b_1 + a_2 b_2 + \\cdots + a_n b_n$$\n即：**逆序和 $\\le$ 亂序和 $\\le$ 順序和**。"
+      },
+      "markdown_content": "### 一、直觀理解與切比雪夫推論\n欲使總金額最大，應將最大面額鈔票配最多張數（順序和）；欲使總金額最小，應將最大面額配最少張數（逆序和）。將 $n$ 個輪換排列的亂序和相加除以 $n$，立即得到**切比雪夫不等式（Chebyshev's Inequality）**：同序兩數列對應項乘積的平均大於等於各自平均的乘積。",
+      "tables": [
+        {
+          "caption": "排序不等式與切比雪夫不等式比較表",
+          "headers": [
+            "不等式名稱",
+            "適用條件",
+            "核心不等式方向"
+          ],
+          "rows": [
+            [
+              "排序不等式",
+              "兩組實數單調性已知",
+              "逆序和 $\\le$ 亂序和 $\\le$ 順序和"
+            ],
+            [
+              "切比雪夫不等式（同序）",
+              "$a_1 \\le \\dots \\le a_n$ 且 $b_1 \\le \\dots \\le b_n$",
+              "$\\frac{1}{n}\\sum a_i b_i \\ge \\left(\\frac{1}{n}\\sum a_i\\right)\\left(\\frac{1}{n}\\sum b_i\\right)$"
+            ],
+            [
+              "切比雪夫不等式（反序）",
+              "$a_1 \\le \\dots \\le a_n$ 且 $b_1 \\ge \\dots \\ge b_n$",
+              "$\\frac{1}{n}\\sum a_i b_i \\le \\left(\\frac{1}{n}\\sum a_i\\right)\\left(\\frac{1}{n}\\sum b_i\\right)$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 EXT-M6-2：排序不等式「順序配對積最大、逆序配對積最小」幾何面積示意圖",
+          "alt_text": "矩形面積拼圖顯示長邊配高寬的順序積總面積大於長邊配矮寬的逆序積總面積",
+          "code": "<svg viewBox=\"0 0 540 160\" width=\"540\" height=\"160\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect width=\"540\" height=\"160\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"40\" y=\"85\" width=\"50\" height=\"50\" fill=\"#93c5fd\" stroke=\"#1d4ed8\"/><rect x=\"90\" y=\"35\" width=\"90\" height=\"100\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><text x=\"110\" y=\"152\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">順序和 a1b1 + a2b2（最大）</text><rect x=\"310\" y=\"35\" width=\"50\" height=\"100\" fill=\"#fca5a5\" stroke=\"#dc2626\"/><rect x=\"360\" y=\"85\" width=\"90\" height=\"50\" fill=\"#f87171\" stroke=\"#dc2626\"/><text x=\"380\" y=\"152\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#991b1b\">逆序和 a1b2 + a2b1（最小）</text></svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "題目並未給定變數大小順序時，忘記先假設「不失一般性設 $a \\ge b \\ge c$」。",
+          "correction": "對於對稱不等式，必須先聲明「不妨設 $a \\ge b \\ge c$」，再據此判斷另一組式子（如 $\\frac{1}{a}, \\frac{1}{b}, \\frac{1}{c}$）的單調方向。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 2：利用排序不等式證明 $a^3+b^3+c^3 \\ge a^2b+b^2c+c^2a$",
+          "problem_md": "設 $a, b, c > 0$，利用排序不等式證明：$a^3 + b^3 + c^3 \\ge a^2 b + b^2 c + c^2 a$。",
+          "hint_md": "不妨設 $a \\ge b \\ge c > 0$，則 $a^2 \\ge b^2 \\ge c^2$ 同序。",
+          "solution_md": "不妨設 $a \\ge b \\ge c > 0$，則 $a^2 \\ge b^2 \\ge c^2 > 0$。兩序列同序，由排序不等式「順序和 $\\ge$ 亂序和」得：\n$$a^2 \\cdot a + b^2 \\cdot b + c^2 \\cdot c \\ge a^2 \\cdot b + b^2 \\cdot c + c^2 \\cdot a$$\n即 $a^3 + b^3 + c^3 \\ge a^2 b + b^2 c + c^2 a$，等號成立於 $a = b = c$。",
+          "answer_md": "得證：$a^3 + b^3 + c^3 \\ge a^2 b + b^2 c + c^2 a$，等號成立於 $a = b = c$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：函數凹凸性與琴生不等式（Jensen's Inequality）",
+      "highlight_box": {
+        "label": "核心定理",
+        "content_md": "1. **凹向上函數（Convex，$f''(x) \\ge 0$）**：割線在函數圖形上方，對任意 $x_1, \\dots, x_n$ 恆有：\n   $$\\frac{f(x_1) + f(x_2) + \\cdots + f(x_n)}{n} \\ge f\\left(\\frac{x_1 + x_2 + \\cdots + x_n}{n}\\right)$$\n2. **凹向下函數（Concave，$f''(x) \\le 0$，如 $\\sin x$ 於 $(0,\\pi)$、$\\ln x$ 於 $(0,\\infty)$）**：不等號方向**相反**（$\\le$）。"
+      },
+      "markdown_content": "### 一、三角形內角極值必殺技\n在 $\\triangle ABC$ 中，$A, B, C \\in (0, \\pi)$ 且 $A + B + C = \\pi$。由於 $f(x) = \\sin x$ 在 $(0, \\pi)$ 上 $f''(x) = -\\sin x < 0$（嚴格凹向下），由琴生不等式立得：\n$$\\frac{\\sin A + \\sin B + \\sin C}{3} \\le \\sin\\left(\\frac{A+B+C}{3}\\right) = \\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2} \\implies \\sin A + \\sin B + \\sin C \\le \\frac{3\\sqrt{3}}{2}$$",
+      "tables": [
+        {
+          "caption": "常見初等函數在指定區間的凹凸性與琴生不等式方向表",
+          "headers": [
+            "函數 $f(x)$",
+            "定義區間",
+            "二階導數 $f''(x)$",
+            "琴生不等式方向"
+          ],
+          "rows": [
+            [
+              "$x^2, e^x, |x|$",
+              "$(-\\infty, \\infty)$",
+              "$\\ge 0$（凹向上）",
+              "$\\frac{1}{n}\\sum f(x_i) \\ge f(\\bar{x})$"
+            ],
+            [
+              "$\\ln x, \\sqrt{x}$",
+              "$(0, \\infty)$",
+              "$< 0$（凹向下）",
+              "$\\frac{1}{n}\\sum f(x_i) \\le f(\\bar{x})$"
+            ],
+            [
+              "$\\sin x$",
+              "$(0, \\pi)$",
+              "$-\\sin x < 0$（凹向下）",
+              "$\\frac{1}{n}\\sum \\sin x_i \\le \\sin(\\bar{x})$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 EXT-M6-3：凹向上函數中點弦高大於中點函數值 f((x1+x2)/2) ≤ (f(x1)+f(x2))/2 示意圖",
+          "alt_text": "曲線圖顯示凹向上拋物線兩點連線中點位於曲線上對應點的正上方",
+          "code": "<svg viewBox=\"0 0 520 190\" width=\"520\" height=\"190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect width=\"520\" height=\"190\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><path d=\"M 90 40 Q 260 210 430 40\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"130\" y1=\"76\" x2=\"390\" y2=\"76\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><circle cx=\"260\" cy=\"76\" r=\"4.5\" fill=\"#dc2626\"/><text x=\"260\" y=\"63\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">中點弦高 [f(x1)+f(x2)]/2</text><circle cx=\"260\" cy=\"125\" r=\"4.5\" fill=\"#16a34a\"/><text x=\"260\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">函數值 f((x1+x2)/2)</text></svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "未確認函數在整個定義域是否保持單一凹凸性就套用琴生不等式。",
+          "correction": "例如 $\\sin x$ 在 $(0, \\pi)$ 凹向下，但在 $(\\pi, 2\\pi)$ 凹向上；若變數跨越反曲點，琴生不等式可能失效。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 3：利用琴生不等式求對數平均極大值",
+          "problem_md": "已知正實數 $x, y, z$ 滿足 $x + y + z = 12$，求 $\\ln x + \\ln y + \\ln z$ 的最大值。",
+          "hint_md": "$f(t) = \\ln t$ 在 $(0, \\infty)$ 上 $f''(t) = -1/t^2 < 0$（凹向下）。",
+          "solution_md": "因 $f(t) = \\ln t$ 凹向下，由琴生不等式：\n$$\\frac{\\ln x + \\ln y + \\ln z}{3} \\le \\ln\\left(\\frac{x+y+z}{3}\\right) = \\ln 4$$\n故最大值為 $3\\ln 4 = \\ln 64$（當 $x = y = z = 4$ 時成立）。",
+          "answer_md": "最大值 $3\\ln 4 = \\ln 64$（$x = y = z = 4$）"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "已知正實數 $x, y$ 滿足 $x + y = 6$，利用 Titu's Lemma 求 $\\dfrac{1}{x} + \\dfrac{4}{y}$ 的最小值為何？",
+      "options": [
+        "(A) $\\dfrac{5}{6}$",
+        "(B) $\\dfrac{3}{2}$",
+        "(C) $\\dfrac{5}{2}$",
+        "(D) $3$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "$\\frac{1^2}{x} + \\frac{2^2}{y} \\ge \\frac{(1+2)^2}{x+y} = \\frac{9}{6} = \\frac{3}{2}$（當 $x=2, y=4$ 時成立），故選 (B)。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "設 $a, b, c$ 為正實數且 $a + b + c = 1$，則 $\\dfrac{a^2}{b+c} + \\dfrac{b^2}{c+a} + \\dfrac{c^2}{a+b}$ 的最小值為何？",
+      "options": [
+        "(A) $\\dfrac{1}{3}$",
+        "(B) $\\dfrac{1}{2}$",
+        "(C) $\\dfrac{2}{3}$",
+        "(D) $1$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "由 Titu's Lemma：原式 $\\ge \\dfrac{(a+b+c)^2}{2(a+b+c)} = \\dfrac{1}{2}$，故選 (B)。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "在銳角三角形 $ABC$ 中，$\\cos A + \\cos B + \\cos C$ 的最大值為何？",
+      "options": [
+        "(A) $1$",
+        "(B) $\\dfrac{\\sqrt{3}}{2}$",
+        "(C) $\\dfrac{3}{2}$",
+        "(D) $\\dfrac{3\\sqrt{3}}{2}$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "在 $(0, \\frac{\\pi}{2})$ 上 $(\\cos x)'' = -\\cos x < 0$（凹向下），由琴生不等式得 $\\cos A + \\cos B + \\cos C \\le 3\\cos\\frac{\\pi}{3} = \\frac{3}{2}$，故選 (C)。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "multi_choice",
+      "level": "advanced",
+      "question_md": "設 $x, y, z > 0$ 且 $x + y + z = 3$，下列不等式哪些恆成立？（應選四項）",
+      "options": [
+        "(A) $x^2 + y^2 + z^2 \\ge 3$",
+        "(B) $\\sqrt{x} + \\sqrt{y} + \\sqrt{z} \\le 3$",
+        "(C) $\\dfrac{1}{x} + \\dfrac{1}{y} + \\dfrac{1}{z} \\ge 3$",
+        "(D) $e^x + e^y + e^z \\le 3e$",
+        "(E) $x^3 + y^3 + z^3 \\ge x^2y + y^2z + z^2x$"
+      ],
+      "answer": "(A)(B)(C)(E)",
+      "answer_display": "(A)(B)(C)(E)",
+      "explanation_md": "(A) $x^2$ 凹向上 $\\ge 3(1)^2=3$；(B) $\\sqrt{x}$ 凹向下 $\\le 3\\sqrt{1}=3$；(C) $1/x$ 凹向上 $\\ge 3/1=3$；(D) 錯誤，$e^x$ 凹向上應為 $\\ge 3e$；(E) 排序不等式成立。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "已知正實數 $a, b, c$ 滿足 $2a + 3b + 4c = 24$，求 $\\dfrac{2}{a} + \\dfrac{3}{b} + \\dfrac{4}{c}$ 的最小值。",
+      "answer": "27/8",
+      "answer_display": "$\\dfrac{27}{8}$",
+      "explanation_md": "將原式配湊為 $\\dfrac{2^2}{2a} + \\dfrac{3^2}{3b} + \\dfrac{4^2}{4c}$，由 Titu's Lemma 得最小值為 $\\dfrac{(2+3+4)^2}{2a+3b+4c} = \\dfrac{81}{24} = \\dfrac{27}{8}$。"
+    }
+  ]
+}

@@ -16,55 +16,59 @@
     "parent_section_id": null,
     "difficulty": 3,
     "tags": [
+      "108課綱",
+      "必修化學",
       "溶液濃度",
-      "莫耳濃度",
-      "溶解度",
       "酸鹼中和",
       "pH值",
       "氧化還原",
-      "生活中的化學",
-      "108課綱"
+      "生活中的化學"
     ],
-    "estimated_minutes": 40
+    "estimated_minutes": 50
   },
+  "learning_objectives": [
+    "熟練體積莫耳濃度（M）、重量百分率濃度與 ppm 的換算，並能應用稀釋定律計算混合溶液濃度",
+    "理解電解質解離、水的離子積與 pH 值定義，並能計算強酸與強鹼完全中和的計量關係",
+    "掌握氧化與還原反應的電子轉移與氧化數變化本質，正確辨識氧化劑與還原劑",
+    "了解界面活性劑去污原理、常見聚合物與能源永續等生活中的化學應用"
+  ],
   "prerequisites": [],
-  "prerequisite_notes": [],
   "concepts": [
     {
-      "concept_id": "c-01",
-      "title": "觀念一：溶液的組成、溶解度與常用濃度換算",
+      "concept_id": "c1",
+      "title": "觀念一：溶液濃度表示法、稀釋與溶解度",
       "highlight_box": {
         "label": "核心公式",
-        "content_md": "1. **重量百分率濃度（$P\\%$）**：\n   $$P\\% = \\frac{\\text{溶質質量}}{\\text{溶液總質量}} \\times 100\\% = \\frac{W_{\\text{溶質}}}{W_{\\text{溶質}} + W_{\\text{溶劑}}} \\times 100\\%$$\n2. **百萬分點濃度（$\\text{ppm}$）**：\n   $$\\text{ppm} = \\frac{\\text{溶質質量}}{\\text{溶液總質量}} \\times 10^6 = \\frac{\\text{溶質毫克數 (mg)}}{\\text{溶液公斤數 (kg)}} \\approx \\frac{\\text{mg}}{\\text{L}}\\ (\\text{稀薄水溶液})$$\n3. **體積莫耳濃度（$M$，單位 $\\text{mol/L}$）**：\n   $$M = \\frac{n_{\\text{溶質}}\\ (\\text{mol})}{V_{\\text{溶液}}\\ (\\text{L})}, \\qquad n_{\\text{溶質}} = M \\times V_{\\text{L}}$$\n4. **稀釋與濃溶液換算**：\n   - **稀釋前後溶質莫耳數守恆**：$M_1 V_1 = M_2 V_2$。\n   - **重量百分率 $P\\%$ 轉莫耳濃度 $M$**（溶液密度 $d\\ \\text{g/cm}^3$、溶質莫耳質量 $M_w$）：$M = \\frac{10 \\times d \\times P}{M_w}$。"
+        "content_md": "1. **體積莫耳濃度（$C_M$，單位 $\\text{M}$ 或 $\\text{mol/L}$）**：\n   $$C_M = \\frac{\\text{溶質莫耳數 } n\\ (\\text{mol})}{\\text{溶液總體積 } V\\ (\\text{L})}$$\n2. **重量百分率濃度（$P\\%$）**：$P\\% = \\dfrac{w_{\\text{溶質}}}{w_{\\text{溶液}}} \\times 100\\%$。\n3. **百萬分點濃度（$\\text{ppm}$）**：稀薄水溶液中 $1\\ \\text{ppm} \\approx 1\\ \\text{mg/kg} \\approx 1\\ \\text{mg/L}$。\n4. **稀釋與混合定律**（溶質總莫耳數不變）：$M_1 V_1 = M_2 V_2$；$M_1 V_1 + M_2 V_2 = M_{\\text{混}} V_{\\text{混}}$。"
       },
-      "markdown_content": "**溶液**是由一種或多種**溶質**均勻分散於**溶劑**中所形成的均勻混合物（例：空氣是氣態溶液、食鹽水是液態溶液、黃銅合金是固態溶液）。水溶液中最常見的定量指標為**溶解度**與**濃度**。\n\n### 1. 溶解度與溫度、壓力的關係\n- **溶解度定義**：定溫下，每 $100\\ \\text{g}$ 溶劑（通常是水）中最多能溶解的溶質最大克數，記為 $S\\ (\\text{g}/100\\ \\text{g 水})$。達最大溶解量且建立溶解＝結晶動態平衡者為**飽和溶液**。\n- **溫度影響**：大多數固體溶質（如 $\\text{KNO}_3$、蔗糖）的溶解度隨溫度升高而增大，可藉「加熱溶解、降溫結晶」進行**再結晶**純化；但**氣體溶質**（如 $\\text{O}_2$、$\\text{CO}_2$）的溶解度卻隨溫度升高而**降低**，且隨該氣體分壓升高而**增大**（打開汽水瓶蓋時壓力驟降、$\\text{CO}_2$ 氣泡大量冒出）。\n\n### 2. 配製定量莫耳濃度溶液的標準操作\n配製 $1.0\\ \\text{M}$ 食鹽水 $500\\ \\text{mL}$ 時，必須先將精秤的 $0.5\\ \\text{mol}$ 食鹽以少量蒸餾水完全溶解，倒入 **$500\\ \\text{mL}$ 容量瓶**中，最後再加水稀釋至頸部刻度線搖勻（**絕不能直接將溶質加入 $500\\ \\text{mL}$ 水中**，因為溶質體積會使總體積偏離 $500\\ \\text{mL}$）。",
+      "markdown_content": "### 一、溶液的組成與濃度換算\n溶液由**溶質**與**溶劑**均勻混合而成（質量必有相加性 $w_{\\text{溶液}} = w_{\\text{溶質}} + w_{\\text{溶劑}}$，但體積不一定具相加性）。在實驗室配製標準體積莫耳濃度溶液時，需使用精確刻度的**容量瓶**定容。\n\n### 二、溶解度與結晶析出\n**溶解度**通常定義為定溫下「每 $100\\ \\text{g}$ 溶劑（如水）最多能溶解的溶質公克數」。\n1. 多數固體溶質（如 $\\text{KNO}_3$）的溶解度隨溫度升高而**增大**；少數固體（如 $\\text{Ca(OH)}_2$）及所有**氣體**的溶解度則隨溫度升高而**減小**。\n2. 氣體在液體中的溶解度與該氣體的分壓成正比（**亨利定律**），例如開啟汽水瓶蓋時壓力驟降，溶解的 $\\text{CO}_2$ 便大量冒出。",
       "tables": [
         {
-          "caption": "常用濃度表示法定義、單位與適用情境比較表",
+          "caption": "三種常用溶液濃度表示法定義與適用情境對照表",
           "headers": [
-            "濃度名稱",
-            "定義式與常用單位",
-            "是否隨溫度改變",
+            "濃度表示法",
+            "定義公式",
+            "是否受溫度影響？",
             "常見應用情境"
           ],
           "rows": [
             [
-              "重量百分率濃度 ($P\\%$)",
-              "$\\frac{W_{\\text{溶質}}}{W_{\\text{溶液}}}\\times 100\\%$（無因次，\\%）",
-              "**否**（質量不隨溫度變化）",
-              "市售藥品、雙氧水、濃酸濃鹼標籤"
+              "體積莫耳濃度（$M$）",
+              "$n_{\\text{溶質}} / V_{\\text{溶液}}(\\text{L})$",
+              "**是**（體積隨溫度熱脹冷縮）",
+              "酸鹼滴定、化學反應計量"
             ],
             [
-              "百萬分點 ($\\text{ppm}$)",
-              "$\\frac{W_{\\text{溶質}}(\\text{mg})}{W_{\\text{溶液}}(\\text{kg})}$（百萬分之一）",
-              "**否**（若用質量比）",
-              "水質重金屬、空氣污染物、微量殘留檢測"
+              "重量百分率（$P\\%$）",
+              "$(w_{\\text{溶質}} / w_{\\text{溶液}}) \\times 100\\%$",
+              "否（質量不受溫度影響）",
+              "市售食醋、雙氧水、酒精標示"
             ],
             [
-              "體積莫耳濃度 ($M$)",
-              "$\\frac{n_{\\text{溶質}}(\\text{mol})}{V_{\\text{溶液}}(\\text{L})}$（$\\text{mol/L}$ 或 $\\text{M}$）",
-              "**是**（液體熱脹冷縮會改變體積 $V$）",
-              "化學反應計量、酸鹼滴定、實驗室配藥"
+              "百萬分點（$\\text{ppm}$）",
+              "$w_{\\text{溶質}}(\\text{mg}) / w_{\\text{溶液}}(\\text{kg})$",
+              "否",
+              "飲用水重金屬、空氣污染物濃度"
             ]
           ]
         }
@@ -73,75 +77,68 @@
         {
           "visual_id": "v1-1",
           "kind": "svg",
-          "caption": "圖 1-3-1：常見固體（KNO₃、NaCl）與氣體（O₂）之溶解度隨溫度變化曲線比較圖",
-          "alt_text": "溶解度對溫度曲線圖，顯示 KNO3 隨溫度陡升、NaCl 平緩上升、O2 氣體則隨溫度上升而下降，並標出飽和曲線上下方對應過飽和與未飽和區",
-          "code": "<svg viewBox=\"0 0 420 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"8\" width=\"400\" height=\"204\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <!-- Axes -->\n  <line x1=\"62\" y1=\"172\" x2=\"368\" y2=\"172\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"62\" y1=\"28\" x2=\"62\" y2=\"172\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"350\" y=\"192\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">溫度 (°C)</text>\n  <text x=\"22\" y=\"24\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#334155\">溶解度 (g/100g 水)</text>\n  <!-- KNO3 steep upward curve -->\n  <path d=\"M 62,158 Q 180,140 275,40\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.8\"/>\n  <text x=\"282\" y=\"44\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">KNO₃ (固體吸熱溶解)</text>\n  <!-- NaCl flat upward line -->\n  <path d=\"M 62,132 L 340,122\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.6\"/>\n  <text x=\"344\" y=\"126\" font-size=\"12\" font-weight=\"bold\" fill=\"#0284c7\">NaCl</text>\n  <!-- O2 downward curve -->\n  <path d=\"M 62,92 Q 170,145 340,164\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.4\" stroke-dasharray=\"5,3\"/>\n  <text x=\"255\" y=\"152\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f766e\">O₂ (氣體隨升溫下降)</text>\n  <!-- Regions annotation -->\n  <circle cx=\"170\" cy=\"82\" r=\"3.5\" fill=\"#9333ea\"/>\n  <text x=\"102\" y=\"76\" font-size=\"11\" font-weight=\"bold\" fill=\"#9333ea\">曲線上方：過飽和/析出</text>\n  <circle cx=\"235\" cy=\"144\" r=\"3.5\" fill=\"#475569\"/>\n  <text x=\"208\" y=\"192\" font-size=\"11\" fill=\"#475569\">曲線下方：未飽和溶液</text>\n</svg>"
+          "caption": "圖 1-3-1：典型固體溶質（KNO3）溶解度曲線與降溫結晶析出示意圖",
+          "alt_text": "展示溶解度隨溫度上升的曲線，高溫未飽和溶液冷卻跨越飽和曲線進入過飽和區並析出晶體",
+          "code": "<svg viewBox=\"0 0 540 210\" width=\"540\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"axS\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect x=\"10\" y=\"10\" width=\"520\" height=\"190\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <line x1=\"60\" y1=\"170\" x2=\"310\" y2=\"170\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#axS)\"/>\n  <line x1=\"70\" y1=\"182\" x2=\"70\" y2=\"28\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#axS)\"/>\n  <text x=\"316\" y=\"174\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">溫度 (°C)</text>\n  <text x=\"70\" y=\"22\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">溶解度 (g/100g 水)</text>\n  <path d=\"M 80 155 Q 190 135 280 42\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <text x=\"265\" y=\"36\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">飽和曲線</text>\n  <circle cx=\"245\" cy=\"105\" r=\"5\" fill=\"#059669\"/>\n  <text x=\"255\" y=\"109\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">A（未飽和）</text>\n  <line x1=\"240\" y1=\"105\" x2=\"135\" y2=\"105\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"4,3\" marker-end=\"url(#axS)\"/>\n  <circle cx=\"130\" cy=\"105\" r=\"5\" fill=\"#dc2626\"/>\n  <text x=\"125\" y=\"94\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">B（過飽和）</text>\n  <circle cx=\"130\" cy=\"141\" r=\"4.5\" fill=\"#2563eb\"/>\n  <line x1=\"130\" y1=\"111\" x2=\"130\" y2=\"135\" stroke=\"#0f766e\" stroke-width=\"2\" marker-end=\"url(#axS)\"/>\n  <text x=\"180\" y=\"128\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">析出結晶量</text>\n  <rect x=\"340\" y=\"38\" width=\"175\" height=\"135\" rx=\"8\" fill=\"#ffffff\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/>\n  <text x=\"353\" y=\"62\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\">區域判讀</text>\n  <text x=\"353\" y=\"88\" font-size=\"12\" fill=\"#1e293b\">• 曲線上：飽和溶液</text>\n  <text x=\"353\" y=\"112\" font-size=\"12\" fill=\"#059669\">• 曲線下：未飽和溶液</text>\n  <text x=\"353\" y=\"136\" font-size=\"12\" fill=\"#dc2626\">• 曲線左上方：過飽和</text>\n  <text x=\"353\" y=\"158\" font-size=\"11\" fill=\"#475569\">（降溫可析出純晶體）</text>\n</svg>"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「將 $20\\ \\text{g}$ 蔗糖溶於 $100\\ \\text{g}$ 水中，其重量百分率濃度為 $\\frac{20}{100} \\times 100\\% = 20\\%$。」",
-          "correction": "錯！重量百分率的分母是「**溶液總重（溶質＋溶劑）**」而非溶劑重！正確計算應為 $\\frac{20}{20 + 100} \\times 100\\% = \\frac{20}{120} \\times 100\\% \\approx 16.7\\%$。"
+          "myth": "配製 1.0 M 的食鹽水 1.0 L，只要把 1.0 mol 的 NaCl 加入恰好 1.0 L 的純水中即可。",
+          "correction": "錯！體積莫耳濃度的分母是「**溶液總體積**」，而非溶劑水的體積。正確做法是先以少量水溶解 $1.0\\ \\text{mol}$ 食鹽，再放入 $1.0\\ \\text{L}$ 容量瓶中加水至刻度線。"
         },
         {
-          "myth": "「市售濃鹽酸標示重量百分率 $36.5\\%$，只要假設 $1\\ \\text{L}$ 溶液重 $1000\\ \\text{g}$，就能算出其體積莫耳濃度為 $10\\ \\text{M}$。」",
-          "correction": "錯！濃酸濃鹼與食鹽水的密度均**不等於純水密度 $1.0\\ \\text{g/cm}^3$**！例如濃鹽酸密度約 $1.18\\ \\text{g/cm}^3$，$1\\ \\text{L}$ 溶液重 $1180\\ \\text{g}$，故實際莫耳濃度為 $M = \\frac{10 \\times 1.18 \\times 36.5}{36.5} = 11.8\\ \\text{M}$。"
+          "myth": "溶液稀釋時，溶液的體積增加，所以溶質的莫耳數也會跟著改變。",
+          "correction": "錯！加水稀釋只會增加溶劑量，並不會增減溶質，因此**稀釋前後溶質的莫耳數維持不變**（$n_{\\text{前}} = n_{\\text{後}}$）。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e1-1",
-          "title": "範例 1：濃溶液換算體積莫耳濃度與稀釋計算",
-          "problem_md": "實驗室有一瓶標示為 $98\\%$（重量百分率）、密度為 $1.84\\ \\text{g/cm}^3$ 的濃硫酸（$\\text{H}_2\\text{SO}_4$ 分子量為 $98$）。\n1. 求此濃硫酸的體積莫耳濃度 $M$。\n2. 若欲利用此濃硫酸配製 $2.0\\ \\text{M}$ 的稀硫酸 $460\\ \\text{mL}$，應取濃硫酸多少 $\\text{mL}$？",
-          "hint_md": "先利用公式 $M = \\frac{10 \\times d \\times P}{M_w}$ 算出原液濃度，再套用稀釋前後溶質莫耳數守恆 $M_1 V_1 = M_2 V_2$。",
-          "solution_md": "1. **求濃硫酸體積莫耳濃度**：\n   $$M_1 = \\frac{10 \\times 1.84 \\times 98}{98} = 18.4\\ \\text{M}$$\n2. **稀釋計算**：\n   設需取濃硫酸 $V_1\\ \\text{mL}$，由溶質莫耳數不變（$M_1 V_1 = M_2 V_2$）：\n   $$18.4 \\times V_1 = 2.0 \\times 460 \\implies V_1 = \\frac{920}{18.4} = 50\\ \\text{mL}$$（操作時務必將「濃硫酸緩緩沿玻棒倒入裝有水的燒杯中」並攪拌散熱，切勿將水倒入濃硫酸！）",
-          "answer_md": "1. $18.4\\ \\text{M}$；2. $50\\ \\text{mL}$"
-        },
-        {
-          "example_id": "e1-2",
-          "title": "範例 2：溶解度與降溫結晶析出計算",
-          "problem_md": "已知硝酸鉀（$\\text{KNO}_3$）在 $60{}^\\circ\\text{C}$ 的溶解度為 $110\\ \\text{g}/100\\ \\text{g 水}$，在 $20{}^\\circ\\text{C}$ 的溶解度為 $30\\ \\text{g}/100\\ \\text{g 水}$。今在 $60{}^\\circ\\text{C}$ 配製了 $420\\ \\text{g}$ 的硝酸鉀飽和水溶液，將其降溫冷卻至 $20{}^\\circ\\text{C}$ 後，最多可析出多少克 $\\text{KNO}_3$ 晶體？",
-          "hint_md": "先利用 $60{}^\\circ\\text{C}$ 飽和溶液的組成比例（溶質 $110\\ \\text{g}$ ：水 $100\\ \\text{g}$ ：溶液 $210\\ \\text{g}$），算出該溶液中「水的質量」與「原有溶質質量」。",
-          "solution_md": "1. **計算原本所含的水與溶質**：\n   $60{}^\\circ\\text{C}$ 時每 $100\\ \\text{g}$ 水可溶 $110\\ \\text{g}$ $\\text{KNO}_3$，飽和溶液總重 $210\\ \\text{g}$。\n   題給 $420\\ \\text{g}$ 飽和溶液恰好為兩倍，故含 **水 $200\\ \\text{g}$** 與 **$\\text{KNO}_3$ $220\\ \\text{g}$**。\n2. **計算 $20{}^\\circ\\text{C}$ 時最多可溶解的溶質**：\n   $200\\ \\text{g}$ 水在 $20{}^\\circ\\text{C}$ 最多可溶 $30 \\times 2 = 60\\ \\text{g}$ $\\text{KNO}_3$。\n3. **求析出晶體質量**：\n   $$220 - 60 = 160\\ \\text{g}$$",
-          "answer_md": "$160\\ \\text{g}$"
+          "title": "範例 1：重量百分率與體積莫耳濃度換算及稀釋計算",
+          "problem_md": "已知某瓶市售濃硫酸的密度為 $1.84\\ \\text{g/cm}^3$，重量百分率濃度為 $98\\%$（$\\text{H}_2\\text{SO}_4$ 分子量 $= 98$）。試求：\n(1) 此濃硫酸的體積莫耳濃度 $M$ 為多少？\n(2) 若欲配製 $2.0\\ \\text{M}$ 的稀硫酸 $500\\ \\text{mL}$，需取用多少 $\\text{mL}$ 的上述濃硫酸？（計算至小數點後一位）",
+          "hint_md": "先取 $1\\ \\text{L}$（$1000\\ \\text{cm}^3$）溶液計算其總質量與溶質莫耳數；第二小題再套用稀釋定律 $M_1 V_1 = M_2 V_2$。",
+          "solution_md": "1. **計算濃硫酸體積莫耳濃度**：\n   取 $1.0\\ \\text{L} = 1000\\ \\text{cm}^3$ 濃硫酸，溶液總質量 $= 1000 \\times 1.84 = 1840\\ \\text{g}$。\n   其中純 $\\text{H}_2\\text{SO}_4$ 質量 $= 1840 \\times 98\\% = 1803.2\\ \\text{g}$。\n   莫耳數 $n = \\dfrac{1803.2}{98} = 18.4\\ \\text{mol}$，故濃度 $M_1 = \\dfrac{18.4\\ \\text{mol}}{1.0\\ \\text{L}} = 18.4\\ \\text{M}$。\n2. **稀釋計算**：由 $M_1 V_1 = M_2 V_2$ 得：\n   $$18.4 \\times V_1 = 2.0 \\times 500 \\implies V_1 = \\frac{1000}{18.4} \\approx 54.3\\ \\text{mL}$$",
+          "answer_md": "(1) $18.4\\ \\text{M}$；(2) 約 $54.3\\ \\text{mL}$"
         }
       ]
     },
     {
-      "concept_id": "c-02",
-      "title": "觀念二：酸鹼反應、氧化還原與生活中的化學",
+      "concept_id": "c2",
+      "title": "觀念二：酸鹼反應、pH 值與氧化還原反應",
       "highlight_box": {
-        "label": "核心概念與反應口訣",
-        "content_md": "1. **水的離子積與 $\\text{pH}$ 值（$25{}^\\circ\\text{C}$）**：\n   $$K_w = [\\text{H}^+][\\text{OH}^-] = 1.0 \\times 10^{-14},\\qquad \\text{pH} = -\\log_{10}[\\text{H}^+],\\qquad \\text{pH} + \\text{pOH} = 14$$\n   （中性 $[\\text{H}^+]=[\\text{OH}^-]=10^{-7}\\ \\text{M},\\ \\text{pH}=7$；酸性 $\\text{pH}<7$；鹼性 $\\text{pH}>7$）。\n2. **酸鹼中和反應**：淨離子反應式為 $\\text{H}^+_{(aq)} + \\text{OH}^-_{(aq)} \\rightarrow \\text{H}_2\\text{O}_{(l)}$；完全中和當量點滿足 **$n_{\\text{H}^+} = n_{\\text{OH}^-}$**。\n3. **氧化還原（Redox）記憶口訣**：「**失電子、氧化數升 $\\rightarrow$ 氧化（當還原劑）；得電子、氧化數降 $\\rightarrow$ 還原（當氧化劑）**」，兩者必同時發生且**總失電子數 $=$ 總得電子數**。\n4. **生活中的化學**：肥皂與清潔劑皆屬**界面活性劑**（一端親油、一端親水），藉**乳化作用**將油汙包覆形成微胞帶入水中。"
+        "label": "核心公式",
+        "content_md": "1. **水的離子積（$25^\\circ\\text{C}$）**：$K_w = [\\text{H}^+][\\text{OH}^-] = 1.0 \\times 10^{-14}$。\n2. **pH 值定義**：$\\text{pH} = -\\log_{10}[\\text{H}^+]$（$25^\\circ\\text{C}$ 時，$\\text{pH} < 7$ 為酸性、$\\text{pH} = 7$ 為中性、$\\text{pH} > 7$ 為鹼性）。\n3. **酸鹼完全中和條件**：$n_{\\text{H}^+} = n_{\\text{OH}^-}$。\n4. **氧化還原核心口訣**：**升失氧（還原劑）、降得還（氧化劑）**。"
       },
-      "markdown_content": "水溶液中的酸鹼反應與氧化還原反應是高中化學最核心的兩大反應類別，也深深融入日常食品、清潔與能源應用中。\n\n### 1. 酸鹼學說與中和滴定\n- **阿瑞尼斯學說**：水溶液中能解離出 $\\text{H}^+$（即水合質子 $\\text{H}_3\\text{O}^+$）者為酸、解離出 $\\text{OH}^-$ 者為鹼。\n- **布朗斯特—洛瑞質子說**：能提供質子（$\\text{H}^+$）者為酸、能接受質子者為鹼，可解釋氨氣（$\\text{NH}_3$）溶於水呈鹼性的原因：$\\text{NH}_3 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{NH}_4^+ + \\text{OH}^-$。\n- **$\\text{pH}$ 值的數量級意義**：$\\text{pH}$ 值每減少 $1$，$[\\text{H}^+]$ 濃度變為原本的 **$10$ 倍**（酸性增強 $10$ 倍）。強酸與強鹼混合時，先計算 $n_{\\text{H}^+}$ 與 $n_{\\text{OH}^-}$，扣抵剩餘者再除以「**混合後總體積**」求得剩餘離子濃度與 $\\text{pH}$ 值。\n\n### 2. 氧化還原反應與生活化學應用\n- **氧化數判斷**：元素單質為 $0$；化合物中 $\\text{H}$ 多為 $+1$、$\\text{O}$ 多為 $-2$（過氧化物如 $\\text{H}_2\\text{O}_2$ 為 $-1$）；中性分子各原子氧化數總和為 $0$。反應前後若有元素氧化數升降，必為氧化還原反應（而酸鹼中和與複分解沉澱反應均無氧化數變化）。\n- **生活中的氧化還原**：鐵生鏽、電池放電（化學能轉電能）、呼吸作用、漂白水（$\\text{NaClO}$ 強氧化殺菌漂白）、維生素 C 抗氧化（當還原劑保護食品）。\n- **清潔劑與硬水軟化**：肥皂（脂肪酸鈉）遇含 $\\text{Ca}^{2+}$、$\\text{Mg}^{2+}$ 的硬水易生成不溶性鈣鎂皂（皂垢）而降低洗淨力；合成清潔劑（如烷基苯磺酸鈉）則不易與鈣鎂離子沉澱，可在硬水中維持良好乳化洗淨力。",
+      "markdown_content": "### 一、電解質與酸鹼中和\n1. **阿瑞尼士酸鹼學說**：溶於水能解離出 $\\text{H}^+$（或 $\\text{H}_3\\text{O}^+$）者為酸；解離出 $\\text{OH}^-$ 者為鹼。強酸（$\\text{HCl}, \\text{HNO}_3, \\text{H}_2\\text{SO}_4$）與強鹼（$\\text{NaOH}, \\text{KOH}$）在水中幾乎 $100\\%$ 解離。\n2. **酸鹼中和反應**：酸與鹼反應生成鹽類與水（淨離子反應式：$\\text{H}^+(aq) + \\text{OH}^-(aq) \\to \\text{H}_2\\text{O}(l)$，為放熱反應）。\n\n### 二、氧化還原反應\n1. **電子轉移觀點**：失去電子的過程稱為**氧化**，該物質為**還原劑**（氧化數上升）；獲得電子的過程稱為**還原**，該物質為**氧化劑**（氧化數下降）。\n2. **常見氧化劑與還原劑**：氯氣、過錳酸鉀（$\\text{KMnO}_4$）、雙氧水常作強氧化劑；活性金屬（$\\text{Na}, \\text{Zn}, \\text{Fe}$）、碳與一氧化碳（高爐煉鐵）常作還原劑。氧化與還原**必同時發生**，且得失電子總數必相等。",
       "tables": [
         {
-          "caption": "酸鹼反應與氧化還原反應核心特徵與常見代表物質對照表",
+          "caption": "酸鹼反應與氧化還原反應的核心特徵比較表",
           "headers": [
-            "反應類型",
-            "微觀本質",
-            "判別關鍵",
-            "生活與實驗室常見實例"
+            "比較項目",
+            "酸鹼中和反應",
+            "氧化還原反應"
           ],
           "rows": [
             [
-              "酸鹼反應",
-              "質子（$\\text{H}^+$）轉移",
-              "無氧化數改變；$\\text{H}^+ + \\text{OH}^- \\rightarrow \\text{H}_2\\text{O}$",
-              "胃藥（$\\text{Mg(OH)}_2$、$\\text{NaHCO}_3$）中和胃酸；酚酞指示劑（酸無色、鹼紅色）"
+              "微觀轉移粒子",
+              "**質子（$\\text{H}^+$）**轉移",
+              "**電子（$e^-$）**轉移"
             ],
             [
-              "氧化反應",
-              "失去電子",
-              "元素氧化數**升高**（該反應物作**還原劑**）",
-              "金屬冶煉還原劑（$\\text{C}$、$\\text{CO}$）、抗氧化劑（維生素 C）"
+              "氧化數是否改變？",
+              "不變",
+              "**必然改變**（一方上升、另一方下降）"
             ],
             [
-              "還原反應",
-              "獲得電子",
-              "元素氧化數**降低**（該反應物作**氧化劑**）",
-              "漂白殺菌（$\\text{NaClO}$、$\\text{O}_3$、$\\text{H}_2\\text{O}_2$）、高錳酸鉀（$\\text{KMnO}_4$）"
+              "計量守恆關鍵",
+              "釋出 $\\text{H}^+$ 莫耳數 $=$ 釋出 $\\text{OH}^-$ 莫耳數",
+              "失去電子總莫耳數 $=$ 得到電子總莫耳數"
+            ],
+            [
+              "常見代表反應",
+              "$\\text{HCl} + \\text{NaOH} \\to \\text{NaCl} + \\text{H}_2\\text{O}$",
+              "$\\text{Zn} + \\text{Cu}^{2+} \\to \\text{Zn}^{2+} + \\text{Cu}$"
             ]
           ]
         }
@@ -149,38 +146,100 @@
       "visuals": [
         {
           "visual_id": "v2-1",
-          "kind": "svg",
-          "caption": "圖 1-3-2：25 °C 水溶液 pH 量表與界面活性劑乳化油汙微胞示意圖",
-          "alt_text": "上方顯示從 pH 0 到 14 的酸鹼量表與常見物質位置；下方顯示界面活性劑分子以親油端插入油滴、親水端朝向水形成微胞",
-          "code": "<svg viewBox=\"0 0 460 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Top: pH Scale -->\n  <rect x=\"10\" y=\"8\" width=\"440\" height=\"92\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"230\" y=\"26\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0f172a\">25 °C 水溶液 pH 量表（pH = -log[H⁺]）</text>\n  <defs>\n    <linearGradient id=\"phGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n      <stop offset=\"0%\" stop-color=\"#ef4444\"/>\n      <stop offset=\"50%\" stop-color=\"#22c55e\"/>\n      <stop offset=\"100%\" stop-color=\"#3b82f6\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"30\" y=\"38\" width=\"400\" height=\"16\" rx=\"4\" fill=\"url(#phGrad)\"/>\n  <text x=\"30\" y=\"70\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">0 (胃酸/強酸)</text>\n  <text x=\"125\" y=\"70\" font-size=\"11\" fill=\"#ea580c\">3 (食醋)</text>\n  <text x=\"230\" y=\"70\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#15803d\">7 (純水 中性)</text>\n  <text x=\"325\" y=\"70\" font-size=\"11\" fill=\"#0284c7\">10 (小蘇打水)</text>\n  <text x=\"430\" y=\"70\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">14 (強鹼)</text>\n  <text x=\"230\" y=\"90\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">[H⁺] 越高 → pH 越小，酸性越強；[H⁺][OH⁻] = 10⁻¹⁴</text>\n\n  <!-- Bottom: Surfactant Micelle -->\n  <rect x=\"10\" y=\"110\" width=\"440\" height=\"102\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"230\" y=\"128\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0f172a\">界面活性劑乳化油汙機制（微胞）</text>\n  <!-- Oil droplet -->\n  <circle cx=\"150\" cy=\"166\" r=\"18\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/>\n  <text x=\"150\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#713f12\">油汙</text>\n  <!-- Surfactant molecules around oil -->\n  <line x1=\"150\" y1=\"148\" x2=\"150\" y2=\"136\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <circle cx=\"150\" cy=\"134\" r=\"4\" fill=\"#0284c7\"/>\n  <line x1=\"150\" y1=\"184\" x2=\"150\" y2=\"196\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <circle cx=\"150\" cy=\"198\" r=\"4\" fill=\"#0284c7\"/>\n  <line x1=\"132\" y1=\"166\" x2=\"120\" y2=\"166\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <circle cx=\"118\" cy=\"166\" r=\"4\" fill=\"#0284c7\"/>\n  <line x1=\"168\" y1=\"166\" x2=\"180\" y2=\"166\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <circle cx=\"182\" cy=\"166\" r=\"4\" fill=\"#0284c7\"/>\n  <!-- Legend -->\n  <circle cx=\"235\" cy=\"152\" r=\"5\" fill=\"#0284c7\"/>\n  <text x=\"246\" y=\"156\" font-size=\"11.5\" fill=\"#0369a1\">親水端（離子基，朝向水）</text>\n  <line x1=\"230\" y1=\"176\" x2=\"244\" y2=\"176\" stroke=\"#475569\" stroke-width=\"2.5\"/>\n  <text x=\"250\" y=\"180\" font-size=\"11.5\" fill=\"#334155\">親油端（長碳鏈，插入油汙）</text>\n  <text x=\"330\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f766e\">將油汙包覆懸浮沖走（物理乳化）</text>\n</svg>"
+          "kind": "mermaid",
+          "caption": "圖 1-3-2：化學反應類型（酸鹼中和 vs. 氧化還原）快速判別流程圖",
+          "code": "flowchart TD\n  A[觀察化學<br/>反應方程式] --> B{反應前後各元素的<br/>氧化數是否有變化？}\n  B -->|有變化| C[氧化還原反應]\n  C --> D[氧化數上升<br/>失電子、為還原劑]\n  C --> E[氧化數下降<br/>得電子、為氧化劑]\n  B -->|無變化| F{是否有質子轉移<br/>生成鹽與水？}\n  F -->|是| G[酸鹼中和反應<br/>H⁺ 與 OH⁻<br/>莫耳數相等]\n  F -->|否| H[一般複分解<br/>或沉澱反應]",
+          "alt_text": "化學反應類型（酸鹼中和 vs. 氧化還原）快速判別流程圖"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「將 $\\text{pH} = 3$ 的鹽酸加水稀釋 $10000$ 倍後，溶液會變成 $\\text{pH} = 7$，甚至稀釋更多倍會變成 $\\text{pH} = 8$ 的鹼性溶液。」",
-          "correction": "錯！酸溶液無論怎麼加水稀釋都不會變成鹼性！在 $25{}^\\circ\\text{C}$ 下，當外加酸的濃度低於 $10^{-6}\\ \\text{M}$ 時，**不能忽略純水本身解離出的 $[\\text{H}^+] = 10^{-7}\\ \\text{M}$**，因此稀釋極限只能無限趨近於中性 $\\text{pH} = 7$（略小於 $7$）。"
+          "myth": "只要把酸性溶液不斷加水稀釋，它的 pH 值就會一直上升並超過 7 變成鹼性。",
+          "correction": "錯！無論將酸液稀釋多少倍，溶液中的 $\\text{H}^+$ 都不可能低於純水本身解離的 $10^{-7}\\ \\text{M}$，因此 $25^\\circ\\text{C}$ 下酸性溶液無限稀釋後，pH 值只會**趨近於 7** 而不會超過 7。"
         },
         {
-          "myth": "「在反應 $\\text{Zn} + \\text{Cu}^{2+} \\rightarrow \\text{Zn}^{2+} + \\text{Cu}$ 中，因為 $\\text{Zn}$ 被氧化了，所以 $\\text{Zn}$ 是氧化劑。」",
-          "correction": "正好相反！**發生氧化反應（失去電子）的物質是『還原劑』**（把電子送給別人使對方還原）；因此 $\\text{Zn}$ 氧化數由 $0$ 升至 $+2$，自身被氧化，扮演的是**還原劑**；$\\text{Cu}^{2+}$ 氧化數由 $+2$ 降至 $0$，自身被還原，才是**氧化劑**。"
+          "myth": "「還原劑」是在反應中進行還原反應的物質。",
+          "correction": "錯！還原劑的功能是「**使別人還原**」，因此它自己必須**提供（失去）電子**，本身發生**氧化反應**！"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e2-1",
-          "title": "範例 3：強酸與強鹼混合後的 pH 值計算",
-          "problem_md": "在 $25{}^\\circ\\text{C}$ 下，將 $0.20\\ \\text{M}$ 的鹽酸（$\\text{HCl}$）$300\\ \\text{mL}$ 與 $0.15\\ \\text{M}$ 的氫氧化鈉（$\\text{NaOH}$）$200\\ \\text{mL}$ 均勻混合，假設混合後體積具加成性，求混合溶液的 $\\text{pH}$ 值。（$\\log 2 \\approx 0.3$）",
-          "hint_md": "先分別算出 $n_{\\text{H}^+}$ 與 $n_{\\text{OH}^-}$，扣抵中和後用「剩餘莫耳數除以混合總體積 $0.5\\ \\text{L}$」求濃度。",
-          "solution_md": "1. **計算酸與鹼的莫耳數**：\n   - $n_{\\text{H}^+} = 0.20\\ \\text{M} \\times 0.30\\ \\text{L} = 0.060\\ \\text{mol}$\n   - $n_{\\text{OH}^-} = 0.15\\ \\text{M} \\times 0.20\\ \\text{L} = 0.030\\ \\text{mol}$\n2. **酸鹼中和扣抵**：\n   $\\text{H}^+$ 過量，剩餘 $n_{\\text{H}^+} = 0.060 - 0.030 = 0.030\\ \\text{mol}$。\n3. **求混合後濃度與 $\\text{pH}$ 值**：\n   混合總體積 $V_{\\text{總}} = 0.30 + 0.20 = 0.50\\ \\text{L}$：\n   $$[\\text{H}^+] = \\frac{0.030\\ \\text{mol}}{0.50\\ \\text{L}} = 0.060\\ \\text{M} = 6 \\times 10^{-2}\\ \\text{M}$$\n   取對數（已知 $\\log 2 \\approx 0.3,\\ \\log 3 \\approx 0.48$；若精簡考題常設最後濃度為 $10^{-2}\\ \\text{M}$ 或考範圍，此處得 $\\text{pH} = 2 - \\log 6 \\approx 2 - 0.78 = 1.22$）。",
-          "answer_md": "$\\text{pH}\\approx1.22$"
+          "title": "範例 1：酸鹼混合後的 pH 值計算",
+          "problem_md": "在 $25^\\circ\\text{C}$ 下，將 $0.20\\ \\text{M}$ 的鹽酸（$\\text{HCl}$）溶液 $60\\ \\text{mL}$ 與 $0.10\\ \\text{M}$ 的氫氧化鈉（$\\text{NaOH}$）溶液 $40\\ \\text{mL}$ 均勻混合，試求混合後溶液的 $[\\text{H}^+]$ 與 $\\text{pH}$ 值各為何？（已知 $\\log_{10} 2 \\approx 0.30$）",
+          "hint_md": "先分別算出 $\\text{H}^+$ 與 $\\text{OH}^-$ 的毫莫耳數，相減找出過量者，再除以混合後的總體積 $100\\ \\text{mL}$。",
+          "solution_md": "1. **計算 $\\text{H}^+$ 與 $\\text{OH}^-$ 毫莫耳數**：\n   - $n_{\\text{H}^+} = 0.20\\ \\text{M} \\times 60\\ \\text{mL} = 12.0\\ \\text{mmol}$\n   - $n_{\\text{OH}^-} = 0.10\\ \\text{M} \\times 40\\ \\text{mL} = 4.0\\ \\text{mmol}$\n2. **求過量離子濃度**：$\\text{H}^+$ 過量 $12.0 - 4.0 = 8.0\\ \\text{mmol}$，總體積 $= 60 + 40 = 100\\ \\text{mL}$：\n   $$[\\text{H}^+] = \\frac{8.0\\ \\text{mmol}}{100\\ \\text{mL}} = 0.080 = 8.0 \\times 10^{-2}\\ \\text{M}$$\n3. **計算 $\\text{pH}$ 值**：\n   $$\\text{pH} = -\\log_{10}(8 \\times 10^{-2}) = 2 - \\log_{10} 2^3 = 2 - 3(0.30) = 1.1$$",
+          "answer_md": "$[\\text{H}^+] = 0.080\\ \\text{M}$，$\\text{pH} \\approx 1.1$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：生活中的化學（清潔劑、聚合物與綠色化學）",
+      "highlight_box": {
+        "label": "重點整理",
+        "content_md": "1. **界面活性劑（肥皂與合成清潔劑）**：分子同時具有**親油端**（長碳鏈烷基）與**親水端**（如 $-\\text{COO}^-$ 或 $-\\text{SO}_3^-$），能包覆油污形成**微胞（Micelle）**而乳化去污。\n2. **綠色化學核心精神**：從源頭減少或消除有害物質的使用與產生（追求**原子經濟**最大化），而非事後污染處理。"
+      },
+      "markdown_content": "### 一、肥皂與合成清潔劑的比較\n1. **肥皂（脂肪酸鈉）**：由動植物油脂與強鹼（$\\text{NaOH}$）經**皂化反應**製得。優點為易被微生物分解（環保）；缺點是在含 $\\text{Ca}^{2+}$、$\\text{Mg}^{2+}$ 的**硬水**中會形成不溶性沉澱（**皂垢**），且在酸性水中會還原為脂肪酸而失去去污力。\n2. **合成清潔劑（如烷基苯磺酸鈉）**：由石油化學原料製成，在硬水與弱酸性環境中**不會產生沉澱**，去污力強；但若含支鏈結構則不易被微生物分解，易造成河川優養化（含磷助劑所致）。\n\n### 二、聚合物、能源與環境永續\n1. **常見合成聚合物**：\n   - **加成聚合**：聚乙烯（PE，塑膠袋）、聚氯乙烯（PVC，水管）、聚苯乙烯（PS，保麗龍）。\n   - **縮合聚合**：聚對苯二甲酸乙二酯（PET，寶特瓶）、耐綸（Nylon，尼龍纖維）。\n2. **綠色化學與永續能源**：提倡高原子經濟反應、無毒溶劑與可再生原料；發展太陽能電池、風力發電與氫氧燃料電池（產物僅為水，零碳排）以減緩全球暖化與酸雨問題。",
+      "tables": [
+        {
+          "caption": "傳統肥皂與現代合成清潔劑特性比較表",
+          "headers": [
+            "比較項目",
+            "肥皂（脂肪酸鈉）",
+            "合成清潔劑（如烷基苯磺酸鈉）"
+          ],
+          "rows": [
+            [
+              "主要原料",
+              "天然動植物油脂＋$\\text{NaOH}$",
+              "石油裂解產物＋硫酸＋$\\text{NaOH}$"
+            ],
+            [
+              "親水端官能基",
+              "羧酸根（$-\\text{COO}^-$）",
+              "磺酸根（$-\\text{SO}_3^-$）"
+            ],
+            [
+              "在硬水中表現",
+              "與 $\\text{Ca}^{2+}, \\text{Mg}^{2+}$ 產生**白色皂垢**",
+              "**不產生沉澱**，仍具良好去污力"
+            ],
+            [
+              "水溶液酸鹼性",
+              "弱鹼性",
+              "通常接近中性"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 1-3-3：界面活性劑分子結構與包覆油污形成微胞示意圖",
+          "alt_text": "界面活性劑分子具有親油長碳鏈尾端與親水帶電頭端，多個分子將油滴包圍形成微胞分散於水中",
+          "code": "<svg viewBox=\"0 0 540 200\" width=\"540\" height=\"200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <rect x=\"10\" y=\"10\" width=\"520\" height=\"180\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/>\n  <rect x=\"26\" y=\"30\" width=\"190\" height=\"140\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"121\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">界面活性劑分子結構</text>\n  <circle cx=\"62\" cy=\"92\" r=\"11\" fill=\"#2563eb\"/>\n  <text x=\"62\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">-</text>\n  <path d=\"M 73 92 Q 88 82 103 92 T 133 92 T 163 92 T 190 92\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"3\"/>\n  <text x=\"62\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">親水端</text>\n  <text x=\"140\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">親油端（長碳鏈）</text>\n  <text x=\"121\" y=\"152\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">具兩親性（降低表面張力）</text>\n  <g transform=\"translate(380,105)\">\n    <circle cx=\"0\" cy=\"0\" r=\"26\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/>\n    <text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#854d0e\">油污</text>\n    <line x1=\"26\" y1=\"0\" x2=\"52\" y2=\"0\" stroke=\"#d97706\" stroke-width=\"2.5\"/><circle cx=\"56\" cy=\"0\" r=\"6\" fill=\"#2563eb\"/>\n    <line x1=\"-26\" y1=\"0\" x2=\"-52\" y2=\"0\" stroke=\"#d97706\" stroke-width=\"2.5\"/><circle cx=\"-56\" cy=\"0\" r=\"6\" fill=\"#2563eb\"/>\n    <line x1=\"0\" y1=\"26\" x2=\"0\" y2=\"52\" stroke=\"#d97706\" stroke-width=\"2.5\"/><circle cx=\"0\" cy=\"56\" r=\"6\" fill=\"#2563eb\"/>\n    <line x1=\"0\" y1=\"-26\" x2=\"0\" y2=\"-52\" stroke=\"#d97706\" stroke-width=\"2.5\"/><circle cx=\"0\" cy=\"-56\" r=\"6\" fill=\"#2563eb\"/>\n    <line x1=\"18\" y1=\"18\" x2=\"37\" y2=\"37\" stroke=\"#d97706\" stroke-width=\"2.5\"/><circle cx=\"40\" cy=\"40\" r=\"6\" fill=\"#2563eb\"/>\n    <line x1=\"-18\" y1=\"18\" x2=\"-37\" y2=\"37\" stroke=\"#d97706\" stroke-width=\"2.5\"/><circle cx=\"-40\" cy=\"40\" r=\"6\" fill=\"#2563eb\"/>\n    <line x1=\"18\" y1=\"-18\" x2=\"37\" y2=\"-37\" stroke=\"#d97706\" stroke-width=\"2.5\"/><circle cx=\"40\" cy=\"-40\" r=\"6\" fill=\"#2563eb\"/>\n    <line x1=\"-18\" y1=\"-18\" x2=\"-37\" y2=\"-37\" stroke=\"#d97706\" stroke-width=\"2.5\"/><circle cx=\"-40\" cy=\"-40\" r=\"6\" fill=\"#2563eb\"/>\n    <text x=\"0\" y=\"-74\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">微胞（Micelle）分散於水中</text>\n  </g>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "肥皂與清潔劑是靠強烈的化學反應把衣服上的油污直接分解掉。",
+          "correction": "錯！界面活性劑的去污主要是**物理乳化作用**：親油端插入油污中、親水端朝向水，將大油滴分散包覆成微小微胞隨水流帶走，過程中並沒有破壞油污的化學鍵。"
         },
         {
-          "example_id": "e2-2",
-          "title": "範例 4：氧化數變化與氧化劑／還原劑判別",
-          "problem_md": "次氯酸鈉漂白水不可與鹽酸潔廁劑混用，否則會產生劇毒氯氣，其未平衡反應式為：\n$$\\text{NaClO} + \\text{HCl} \\rightarrow \\text{NaCl} + \\text{Cl}_2 + \\text{H}_2\\text{O}$$\n試標出各含氯物質中 $\\text{Cl}$ 的氧化數，並指出何者為氧化劑、何者為還原劑？",
-          "hint_md": "依 $\\text{Na}$ 為 $+1$、$\\text{H}$ 為 $+1$、$\\text{O}$ 為 $-2$ 推算 $\\text{Cl}$ 的氧化數。",
-          "solution_md": "1. **計算 $\\text{Cl}$ 的氧化數**：\n   - $\\text{NaClO}$：$+1 + x + (-2) = 0 \\implies \\text{Cl}$ 為 **$+1$**。\n   - $\\text{HCl}$：$+1 + y = 0 \\implies \\text{Cl}$ 為 **$-1$**。\n   - $\\text{Cl}_2$（元素單質）：$\\text{Cl}$ 為 **$0$**；$\\text{NaCl}$ 中 $\\text{Cl}$ 仍為 $-1$。\n2. **判別氧化劑與還原劑**：\n   - $\\text{NaClO}$ 中的 $\\text{Cl}$ 氧化數由 $+1 \\rightarrow 0$（**下降、得電子被還原**），故 $\\text{NaClO}$ 為**氧化劑**。\n   - 參與變化的 $\\text{HCl}$ 中 $\\text{Cl}$ 氧化數由 $-1 \\rightarrow 0$（**上升、失電子被氧化**），故 $\\text{HCl}$ 為**還原劑**。",
-          "answer_md": "$\\text{NaClO}$ 中 $+1$、$\\text{HCl}$ 與 $\\text{NaCl}$ 中 $-1$、$\\text{Cl}_2$ 為 $0$；$\\text{NaClO}$ 為氧化劑，$\\text{HCl}$ 為還原劑"
+          "myth": "在硬水中用肥皂洗衣服產生白色沉澱，是因為肥皂本身不溶於水。",
+          "correction": "錯！肥皂（脂肪酸鈉）可溶於水，但硬水中的鈣離子（$\\text{Ca}^{2+}$）與鎂離子（$\\text{Mg}^{2+}$）會與脂肪酸根結合生成不溶性的脂肪酸鈣／鎂沉澱（皂垢）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：水質硬度與界面活性劑去污機制的應用判別",
+          "problem_md": "某地區地下水含有較高濃度的 $\\text{Ca}^{2+}$ 與 $\\text{Mg}^{2+}$。試回答下列問題：\n(1) 若居民直接使用傳統肥皂洗衣，為何會發現起泡效果差且衣物出現白色沉澱物？請寫出相關的簡要離子反應原理。\n(2) 改用合成清潔劑（如十二烷基苯磺酸鈉）是否能改善此現象？為什麼？",
+          "hint_md": "比較脂肪酸根（$-\\text{COO}^-$）與磺酸根（$-\\text{SO}_3^-$）遇見 $\\text{Ca}^{2+}$、$\\text{Mg}^{2+}$ 時的溶解度差異。",
+          "solution_md": "1. **傳統肥皂的問題**：傳統肥皂的成分為脂肪酸鈉（$\\text{RCOONa}$），在硬水中其脂肪酸根（$\\text{RCOO}^-$）會與 $\\text{Ca}^{2+}$ 或 $\\text{Mg}^{2+}$ 結合生成難溶於水的白色沉澱（皂垢）：\n   $$2\\text{RCOO}^-(aq) + \\text{Ca}^{2+}(aq) \\to (\\text{RCOO})_2\\text{Ca}(s)$$\n   導致界面活性劑濃度大幅下降、起泡與去污力變差。\n2. **改用合成清潔劑**：**可以改善**。因為合成清潔劑的親水端為磺酸根（$-\\text{SO}_3^-$），與 $\\text{Ca}^{2+}$、$\\text{Mg}^{2+}$ 結合後仍可溶於水，不會產生沉澱，因此在硬水中依然能發揮正常洗淨力。",
+          "answer_md": "(1) 生成難溶皂垢 $(\\text{RCOO})_2\\text{Ca}$；(2) 可以，磺酸鈣鹽可溶不沉澱"
         }
       ]
     }
@@ -190,35 +249,69 @@
       "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "根據現行飲用水水質標準，鉛（$\\text{Pb}$）的含量上限為 $0.01\\ \\text{mg/L}$（相當於 $0.01\\ \\text{ppm}$）。若某水塔蓄水 $2000\\ \\text{kg}$ 經檢測恰含鉛 $10\\ \\text{mg}$，則該水塔水中鉛的濃度為多少 $\\text{ppm}$？是否符合標準？",
+      "question_md": "某瓶礦泉水標示其「鈣離子」含量為 $50\\ \\text{ppm}$。若此礦泉水密度約為 $1.0\\ \\text{g/mL}$，則飲用一瓶 $600\\ \\text{mL}$ 的該礦泉水，共攝取了多少毫克（$\\text{mg}$）的鈣離子？",
       "options": [
-        "(A) $5\\ \\text{ppm}$，不符合標準",
-        "(B) $0.005\\ \\text{ppm}$，不符合標準",
-        "(C) $0.05\\ \\text{ppm}$，不符合標準",
-        "(D) $0.005\\ \\text{ppm}$，符合標準"
+        "(A) $5.0\\ \\text{mg}$",
+        "(B) $30\\ \\text{mg}$",
+        "(C) $50\\ \\text{mg}$",
+        "(D) $300\\ \\text{mg}$"
       ],
-      "answer": "(D)",
-      "explanation_md": "依百萬分點定義 $\\text{ppm} = \\frac{\\text{溶質毫克數 (mg)}}{\\text{溶液公斤數 (kg)}}$，代入數值：$\\frac{10\\ \\text{mg}}{2000\\ \\text{kg}} = 0.005\\ \\text{ppm}$。因 $0.005\\ \\text{ppm} < 0.01\\ \\text{ppm}$，故符合飲用水標準。",
-      "answer_type": "single_choice"
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "$1\\ \\text{ppm}$ 在稀薄水溶液中約等於 $1\\ \\text{mg/L}$（或 $1\\ \\text{mg/kg}$）。故 $50\\ \\text{ppm} = 50\\ \\text{mg/L}$。一瓶 $600\\ \\text{mL} = 0.60\\ \\text{L}$ 礦泉水所含鈣離子質量 $= 50\\ \\text{mg/L} \\times 0.60\\ \\text{L} = 30\\ \\text{mg}$。故選 (B)。"
     },
     {
       "exercise_id": "ex2",
-      "type": "fill_in",
+      "type": "single_choice",
       "level": "intermediate",
-      "question_md": "欲將 $2.5\\ \\text{M}$ 的氫氧化鈉水溶液 $40\\ \\text{mL}$ 加蒸餾水稀釋成 $\\text{pH} = 13$ 的溶液（在 $25{}^\\circ\\text{C}$ 下），則最終稀釋後的溶液總體積應為 ______ $\\text{mL}$。",
-      "answer": "1000",
-      "explanation_md": "在 $25{}^\\circ\\text{C}$ 下，$\\text{pH} = 13 \\implies \\text{pOH} = 14 - 13 = 1$，故稀釋後的 $[\\text{OH}^-] = 10^{-1} = 0.1\\ \\text{M}$（即 $\\text{NaOH}$ 為 $0.1\\ \\text{M}$）。由稀釋公式 $M_1 V_1 = M_2 V_2$ 得 $2.5 \\times 40 = 0.1 \\times V_2 \\implies V_2 = 1000\\ \\text{mL}$。",
-      "answer_type": "fill_in"
+      "question_md": "將鋅片放入硫酸銅水溶液中會發生反應：$\\text{Zn}(s) + \\text{Cu}^{2+}(aq) \\to \\text{Zn}^{2+}(aq) + \\text{Cu}(s)$。關於此反應的敘述，何者正確？",
+      "options": [
+        "(A) $\\text{Zn}$ 得到電子被氧化，作為還原劑",
+        "(B) $\\text{Cu}^{2+}$ 失去電子被還原，作為氧化劑",
+        "(C) $\\text{Cu}^{2+}$ 得到電子被還原，作為氧化劑",
+        "(D) 此反應前後各元素氧化數並未改變，屬於複分解反應"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "反應中 $\\text{Zn}$ 氧化數由 $0$ 升至 $+2$，**失去電子**被氧化，作為**還原劑**；$\\text{Cu}^{2+}$ 氧化數由 $+2$ 降至 $0$，**得到電子**被還原，作為**氧化劑**。故選 (C)。"
     },
     {
       "exercise_id": "ex3",
-      "type": "short_answer",
+      "type": "multi_choice",
       "level": "intermediate",
-      "question_md": "下列化學反應或生活現象中，何者屬於「氧化還原反應」？請選出所有正確代號並說明判斷依據：\n(甲) 碳酸鈣受熱分解為氧化鈣與二氧化碳\n(乙) 鐵釘在潮溼空氣中生鏽\n(丙) 胃藥中的碳酸氫鈉中和過多胃酸\n(丁) 含氟牙膏預防蛀牙之離子交換\n(戊) 雙氧水清洗傷口時分解產生氧氣泡",
-      "answer": "(乙)、(戊)",
-      "explanation_md": "- **(甲)** $\\text{CaCO}_3 \\rightarrow \\text{CaO} + \\text{CO}_2$：各元素氧化數均無變化（$\\text{Ca}: +2, \\text{C}: +4, \\text{O}: -2$），非氧化還原。\n- **(乙)** 鐵生鏽：$\\text{Fe}$ 氧化數由 $0$ 升為 $+3$、$\\text{O}_2$ 中氧由 $0$ 降為 $-2$，屬於**氧化還原反應**。\n- **(丙)** 酸鹼中和反應：各原子氧化數均未改變，非氧化還原。\n- **(丁)** 離子交換形成氟磷灰石：無電子轉移，非氧化還原。\n- **(戊)** $2\\text{H}_2\\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O} + \\text{O}_2$：$\\text{H}_2\\text{O}_2$ 中氧氧化數為 $-1$，分別變為 $\\text{H}_2\\text{O}$ 的 $-2$ 與 $\\text{O}_2$ 的 $0$（自身氧化還原／歧化反應），屬於**氧化還原反應**。",
-      "answer_type": "short_answer"
+      "question_md": "關於生活中的化學與永續發展，下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 氫氧燃料電池發電時會排放大量二氧化碳，加劇溫室效應",
+        "(B) 綠色化學強調從反應源頭設計減少有害物質產生，提高原子經濟",
+        "(C) 傳統肥皂在硬水中容易與鈣、鎂離子產生皂垢而降低去污效果",
+        "(D) 肥皂分子具有親水端與親油端，能將油污乳化形成微胞分散於水中",
+        "(E) 聚乙烯（PE）塑膠袋是由乙烯單體經由縮合聚合反應製得"
+      ],
+      "answer": "(B)(C)(D)",
+      "answer_display": "(B)(C)(D)",
+      "explanation_md": "(D) 正確。(C) 正確。(E) 錯誤，聚乙烯（PE）是由乙烯（$\\text{CH}_2=\\text{CH}_2$）經由**加成聚合**反應製得。(B) 正確。(A) 錯誤，氫氧燃料電池總反應為 $2\\text{H}_2 + \\text{O}_2 \\to 2\\text{H}_2\\text{O}$，產物只有水，不排放二氧化碳。故選 (D)(C)(B)。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "在 $25^\\circ\\text{C}$ 下，取 $0.10\\ \\text{M}$ 的鹽酸（$\\text{HCl}$）水溶液 $10\\ \\text{mL}$，加入純水稀釋至總體積為 $1000\\ \\text{mL}$。試問稀釋後此鹽酸溶液的 $\\text{pH}$ 值為何？",
+      "answer": "3",
+      "answer_display": "$3$",
+      "explanation_md": "1. 由稀釋定律 $M_1 V_1 = M_2 V_2$：$0.10 \\times 10 = M_2 \\times 1000 \\implies M_2 = 1.0 \\times 10^{-3}\\ \\text{M}$。\n2. 鹽酸為強酸完全解離，故 $[\\text{H}^+] = 1.0 \\times 10^{-3}\\ \\text{M}$。\n3. $\\text{pH} = -\\log_{10}(1.0 \\times 10^{-3}) = 3$。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "取未知濃度的硫酸（$\\text{H}_2\\text{SO}_4$）水溶液 $20.0\\ \\text{mL}$，以 $0.20\\ \\text{M}$ 的氫氧化鈉（$\\text{NaOH}$）標準溶液進行酸鹼滴定，當消耗了 $25.0\\ \\text{mL}$ 的氫氧化鈉溶液時恰好達到完全中和（當量點）。試計算此硫酸水溶液的體積莫耳濃度為多少 $\\text{M}$？",
+      "answer": "0.125",
+      "answer_display": "$0.125\\ \\text{M}$",
+      "explanation_md": "1. **寫出中和反應方程式**：$\\text{H}_2\\text{SO}_4 + 2\\text{NaOH} \\to \\text{Na}_2\\text{SO}_4 + 2\\text{H}_2\\text{O}$。\n2. **酸鹼完全中和條件（$n_{\\text{H}^+} = n_{\\text{OH}^-}$）**：\n   每 $1\\ \\text{mol}$ $\\text{H}_2\\text{SO}_4$ 可提供 $2\\ \\text{mol}$ $\\text{H}^+$，每 $1\\ \\text{mol}$ $\\text{NaOH}$ 提供 $1\\ \\text{mol}$ $\\text{OH}^-$。\n   $$2 \\times C_a \\times 20.0\\ \\text{mL} = 1 \\times 0.20\\ \\text{M} \\times 25.0\\ \\text{mL}$$\n   $$40.0\\,C_a = 5.0 \\implies C_a = \\frac{5.0}{40.0} = 0.125\\ \\text{M}$$"
     }
   ],
-  "extensions": []
+  "prerequisite_notes": [
+    "高一必修化學 1-2：莫耳數換算與化學反應計量",
+    "對數（log10）基本運算概念"
+  ]
 }

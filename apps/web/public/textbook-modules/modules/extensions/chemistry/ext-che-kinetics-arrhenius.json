@@ -1,0 +1,303 @@
+{
+  "id": "ext-che-kinetics-arrhenius",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "下",
+    "course_type": "延伸補充",
+    "subject": "chemistry",
+    "subject_name": "化學",
+    "unit_code": "ext",
+    "unit_title": "課外補充：化學動力學與反應機構專題",
+    "section_code": "EXT-C2",
+    "section_title": "【課外補充】積分速率定律、半生期、阿瑞尼士方程式與穩態近似法",
+    "module_type": "extension",
+    "parent_section_id": "sh-11-che-02-01",
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "課外補充",
+      "化學奧林匹亞",
+      "化學動力學",
+      "積分速率定律",
+      "半生期",
+      "阿瑞尼士方程式",
+      "穩態近似法"
+    ],
+    "estimated_minutes": 50
+  },
+  "learning_objectives": [
+    "掌握零級、一級與二級反應的積分速率方程式、線性作圖判別法與半生期公式",
+    "熟練阿瑞尼士方程式 $\\ln(k_2/k_1) = \\frac{E_a}{R}(\\frac{1}{T_1} - \\frac{1}{T_2})$ 求算反應活化能",
+    "能區分反應中間體與催化劑，並運用前平衡與穩態近似法由反應機構推導表觀速率定律"
+  ],
+  "prerequisites": [
+    "sh-11-che-02-01"
+  ],
+  "prerequisite_notes": [
+    "反應級數與速率定律式基礎",
+    "自然對數 ln 運算"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：零級、一級與二級反應之積分速率定律與半生期",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **一級反應（First-Order）**：$\\ln[\\text{A}]_t = \\ln[\\text{A}]_0 - kt$，半生期 $t_{1/2} = \\dfrac{\\ln 2}{k} = \\dfrac{0.693}{k}$（與初濃度無關）。\n2. **二級反應（Second-Order）**：$\\dfrac{1}{[\\text{A}]_t} = \\dfrac{1}{[\\text{A}]_0} + kt$，半生期 $t_{1/2} = \\dfrac{1}{k[\\text{A}]_0}$（與初濃度成反比）。"
+      },
+      "markdown_content": "### 一、線性作圖法判別反應級數\n實驗測量濃度隨時間變化後，透過繪製不同函數對時間 $t$ 的直線關係即可精準判斷級數：\n- $[\\text{A}]_t$ 對 $t$ 成直線（斜率 $-k$）$\\implies$ 零級反應。\n- $\\ln[\\text{A}]_t$ 對 $t$ 成直線（斜率 $-k$）$\\implies$ 一級反應。\n- $\\dfrac{1}{[\\text{A}]_t}$ 對 $t$ 成直線（斜率 $+k$）$\\implies$ 二級反應。",
+      "tables": [
+        {
+          "caption": "零級、一級與二級反應積分式、線性作圖與半生期總表",
+          "headers": [
+            "反應級數",
+            "速率定律式",
+            "積分線性方程式",
+            "直線作圖座標",
+            "半生期 $t_{1/2}$"
+          ],
+          "rows": [
+            [
+              "零級",
+              "$r = k$",
+              "$[\\text{A}]_t = [\\text{A}]_0 - kt$",
+              "$[\\text{A}]_t$ vs. $t$",
+              "$\\dfrac{[\\text{A}]_0}{2k}$"
+            ],
+            [
+              "一級",
+              "$r = k[\\text{A}]$",
+              "$\\ln[\\text{A}]_t = \\ln[\\text{A}]_0 - kt$",
+              "$\\ln[\\text{A}]_t$ vs. $t$",
+              "$\\dfrac{0.693}{k}$（定值）"
+            ],
+            [
+              "二級",
+              "$r = k[\\text{A}]^2$",
+              "$\\frac{1}{[\\text{A}]_t} = \\frac{1}{[\\text{A}]_0} + kt$",
+              "$\\frac{1}{[\\text{A}]_t}$ vs. $t$",
+              "$\\dfrac{1}{k[\\text{A}]_0}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 EXT-C2-1：一級反應 ln[A] 對時間 t 與二級反應 1/[A] 對時間 t 的直線斜率判別圖",
+          "alt_text": "兩張並排座標圖顯示一級反應斜率為 -k、二級反應斜率為 +k",
+          "code": "<svg viewBox=\"0 0 540 165\" width=\"540\" height=\"165\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect width=\"540\" height=\"165\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"45\" y1=\"135\" x2=\"230\" y2=\"135\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"45\" y1=\"135\" x2=\"45\" y2=\"25\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"45\" y1=\"40\" x2=\"215\" y2=\"120\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"135\" y=\"153\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">一級：ln[A] vs t（斜率 = -k）</text><line x1=\"305\" y1=\"135\" x2=\"490\" y2=\"135\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"305\" y1=\"135\" x2=\"305\" y2=\"25\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"305\" y1=\"115\" x2=\"475\" y2=\"35\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"395\" y=\"153\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">二級：1/[A] vs t（斜率 = +k）</text></svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "以為所有化學反應的半生期都像放射性衰變一樣是固定常數。",
+          "correction": "只有**一級反應**的半生期 $t_{1/2} = \\frac{0.693}{k}$ 與初始濃度無關；零級反應半生期隨濃度下降而縮短，二級反應半生期則隨濃度下降而倍增。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：利用連續半生期變化判別反應級數",
+          "problem_md": "某氣體分解實驗測得初濃度 $0.80\\ \\text{M}$ 降至 $0.40\\ \\text{M}$ 需時 $20\\ \\text{min}$，再由 $0.40\\ \\text{M}$ 降至 $0.20\\ \\text{M}$ 需時 $40\\ \\text{min}$，求反應級數與速率常數 $k$。",
+          "hint_md": "半生期由 $20\\ \\text{min}$ 變為 $40\\ \\text{min}$（濃度減半、半生期加倍），符合 $t_{1/2} \\propto \\frac{1}{[\\text{A}]_0}$。",
+          "solution_md": "此為**二級反應**，由 $t_{1/2} = \\frac{1}{k[\\text{A}]_0}$ 得 $k = \\frac{1}{20 \\times 0.80} = 0.0625\\ \\text{M}^{-1}\\cdot\\text{min}^{-1}$。",
+          "answer_md": "二級反應，$k = 0.0625\\ \\text{M}^{-1}\\cdot\\text{min}^{-1}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：阿瑞尼士方程式（Arrhenius Equation）與活化能定量計算",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **阿瑞尼士方程式**：$k = A e^{-E_a / (RT)}$。\n2. **兩溫度速率常數比較式**：\n   $$\\ln\\left(\\frac{k_2}{k_1}\\right) = -\\frac{E_a}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right) = \\frac{E_a}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$$"
+      },
+      "markdown_content": "### 一、阿瑞尼士作圖與催化劑效應\n將方程式取自然對數得 $\\ln k = -\\frac{E_a}{R}\\left(\\frac{1}{T}\\right) + \\ln A$，故以 $\\ln k$ 對 $\\frac{1}{T}$ 作圖可得斜率為 $-\\frac{E_a}{R}$ 的直線。加入催化劑會降低活化能 $E_a$（直線斜率變平緩），使速率常數 $k$ 大幅上升。",
+      "tables": [
+        {
+          "caption": "阿瑞尼士方程式與凡特何夫方程式對照表",
+          "headers": [
+            "方程式名稱",
+            "核心公式",
+            "作圖斜率",
+            "物理意義"
+          ],
+          "rows": [
+            [
+              "阿瑞尼士方程式（動力學）",
+              "$\\ln k = -\\frac{E_a}{R}\\frac{1}{T} + \\ln A$",
+              "$-\\dfrac{E_a}{R}$（恆負）",
+              "求算反應活化能 $E_a$"
+            ],
+            [
+              "凡特何夫方程式（熱力學）",
+              "$\\ln K = -\\frac{\\Delta H^\\circ}{R}\\frac{1}{T} + \\frac{\\Delta S^\\circ}{R}$",
+              "$-\\dfrac{\\Delta H^\\circ}{R}$（可正可負）",
+              "求算標準反應焓 $\\Delta H^\\circ$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-C2-2：溫度升高與催化劑降低活化能對速率常數 k 的影響路徑",
+          "alt_text": "因果圖展示升高溫度 T 或降低活化能 Ea 皆使指數因子 exp(-Ea/RT) 增大",
+          "code": "flowchart TD\n    A[\"阿瑞尼士因子<br/>exp(−Eₐ / RT)\"] --> B[\"升高溫度 T<br/>指數負值變小 → k 增大\"]\n    A --> C[\"加入催化劑降低 Eₐ<br/>指數負值變小 → k 增大\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算活化能時將攝氏溫度直接代入 $T_1, T_2$，或把 $R$ 代入 $0.082$。",
+          "correction": "溫度必須換算為**絕對溫度 K**（$T = t^\\circ\\text{C} + 273.15$），氣體常數 $R$ 必須代入 **$8.314\\ \\text{J/(mol}\\cdot\\text{K)}$**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 2：由兩溫度下的速率常數求活化能 Ea",
+          "problem_md": "某反應在 $300\\ \\text{K}$ 時速率常數為 $k_1$，在 $310\\ \\text{K}$ 時速率常數增為 $2k_1$。求此反應的活化能 $E_a$（已知 $\\ln 2 \\approx 0.693$，$R = 8.314\\ \\text{J/(mol}\\cdot\\text{K)}$）。",
+          "hint_md": "代入 $\\ln(2) = \\frac{E_a}{8.314}\\left(\\frac{1}{300} - \\frac{1}{310}\\right)$。",
+          "solution_md": "$$E_a = \\frac{0.693 \\times 8.314 \\times 300 \\times 310}{10} \\approx 53.6\\ \\text{kJ/mol}$$",
+          "answer_md": "$E_a \\approx 53.6\\ \\text{kJ/mol}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：反應機構、基元反應與穩態近似法（Steady-State Approximation）",
+      "highlight_box": {
+        "label": "核心原理",
+        "content_md": "1. **基元反應（Elementary Step）**：單一步驟直接碰撞完成的反應，其速率定律指數**直接等於反應物係數**（分子數 Molecularity）。\n2. **穩態近似法**：高活性反應中間體（Intermediate）濃度極低且生成速率等於消耗速率，即 $\\dfrac{d[\\text{I}]}{dt} \\approx 0$，藉此消去中間體濃度得到表觀速率定律。"
+      },
+      "markdown_content": "### 一、前平衡近似 vs. 穩態近似\n當反應機構包含「快可逆平衡（步驟 1）」接續「慢速速率決定步驟（步驟 2）」時，可用步驟 1 的平衡常數 $K_1 = \\frac{k_1}{k_{-1}}$ 表達中間體濃度；若步驟 2 並非極慢，則統一使用穩態近似法 $\\frac{d[\\text{I}]}{dt} = 0$ 推導。",
+      "tables": [
+        {
+          "caption": "反應中間體與催化劑在反應機構中的特徵比較表",
+          "headers": [
+            "物種角色",
+            "出現順序",
+            "淨反應方程式是否出現",
+            "實驗速率定律是否允許出現"
+          ],
+          "rows": [
+            [
+              "反應中間體（Intermediate）",
+              "先在早期步驟**生成**，後在後續步驟**消耗**",
+              "不出現（互相消去）",
+              "**不可出現**（須用反應物濃度替換）"
+            ],
+            [
+              "催化劑（Catalyst）",
+              "先在早期步驟**消耗**，後在後續步驟**再生**",
+              "不出現（可寫在箭頭上方）",
+              "**可以出現**（參與速率決定步驟）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-C2-3：多步驟反應機構推導表觀速率定律流程圖",
+          "alt_text": "流程圖展示寫出速率決定步驟速率式、利用穩態近似替換中間體濃度、驗證實驗速率式",
+          "code": "flowchart TD\n    A[\"提出多步驟<br/>基元反應機構\"] --> B[\"寫出慢步驟（RDS）<br/>速率式\"]\n    B --> C{\"速率式是否含有<br/>反應中間體？\"}\n    C -- 否 --> D[\"直接比對<br/>實驗速率定律\"]\n    C -- 是 --> E[\"利用穩態近似<br/>d[I]/dt = 0 解出 [I]\"]\n    E --> F[\"代回慢步驟消去中間體<br/>並比對實驗\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "直接把總化學反應方程式的計量係數當作實驗速率定律的反應級數。",
+          "correction": "只有**單一步驟的基元反應**才能由係數直接寫出速率定律；多步驟反應的級數必須由實驗測定或透過穩態近似推導。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 3：臭氧分解反應機構的速率定律推導",
+          "problem_md": "臭氧分解 $2\\text{O}_3(g) \\to 3\\text{O}_2(g)$ 的機構為：\n步驟 1（快平衡）：$\\text{O}_3 \\underset{k_{-1}}{\\overset{k_1}{\\rightleftharpoons}} \\text{O}_2 + \\text{O}$\n步驟 2（慢步驟）：$\\text{O}_3 + \\text{O} \\overset{k_2}{\\longrightarrow} 2\\text{O}_2$\n試推導表觀反應速率定律式。",
+          "hint_md": "由慢步驟 $r = k_2[\\text{O}_3][\\text{O}]$，並用步驟 1 平衡關係消去中間體 $[\\text{O}]$。",
+          "solution_md": "由步驟 1 快平衡 $k_1[\\text{O}_3] = k_{-1}[\\text{O}_2][\\text{O}] \\implies [\\text{O}] = \\frac{k_1[\\text{O}_3]}{k_{-1}[\\text{O}_2]}$。代回慢步驟得 $r = \\frac{k_1 k_2}{k_{-1}}\\frac{[\\text{O}_3]^2}{[\\text{O}_2]}$（對 $\\text{O}_3$ 為二級、對 $\\text{O}_2$ 為 $-1$ 級）。",
+          "answer_md": "$r = \\dfrac{k_1 k_2}{k_{-1}}\\dfrac{[\\text{O}_3]^2}{[\\text{O}_2]}$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "某放射性同位素衰變遵循一級反應動力學，其速率常數 $k = 0.03465\\ \\text{day}^{-1}$，則該同位素的半生期約為多少天？（$\\ln 2 \\approx 0.693$）",
+      "options": [
+        "(A) $10$ 天",
+        "(B) $20$ 天",
+        "(C) $28.9$ 天",
+        "(D) $50$ 天"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "$t_{1/2} = \\frac{0.693}{0.03465} = 20$ 天，故選 (B)。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "實驗測定某化學反應在不同時間的反應物濃度 $[\\text{A}]$，發現以 $\\frac{1}{[\\text{A}]}$ 為縱軸、時間 $t$ 為橫軸作圖可得一條斜率為 $+0.050\\ \\text{M}^{-1}\\cdot\\text{s}^{-1}$ 的直線。若 $[\\text{A}]_0 = 0.40\\ \\text{M}$，則第一個半生期為何？",
+      "options": [
+        "(A) $10\\ \\text{s}$",
+        "(B) $20\\ \\text{s}$",
+        "(C) $50\\ \\text{s}$",
+        "(D) $100\\ \\text{s}$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "$1/[\\text{A}]$ 對 $t$ 成直線為二級反應，$k = 0.050$，故 $t_{1/2} = \\frac{1}{0.050 \\times 0.40} = 50\\ \\text{s}$，故選 (C)。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "以 $\\ln k$ 為縱軸、$\\frac{1}{T}$ 為橫軸繪製阿瑞尼士作圖，所得直線斜率為 $-6000\\ \\text{K}$，則該反應的活化能 $E_a$ 約為多少？（$R = 8.314\\ \\text{J/(mol}\\cdot\\text{K)}$）",
+      "options": [
+        "(A) $6.0\\ \\text{kJ/mol}$",
+        "(B) $25.0\\ \\text{kJ/mol}$",
+        "(C) $49.9\\ \\text{kJ/mol}$",
+        "(D) $72.2\\ \\text{kJ/mol}$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "斜率 $-\\frac{E_a}{R} = -6000 \\implies E_a = 6000 \\times 8.314 = 49884\\ \\text{J/mol} \\approx 49.9\\ \\text{kJ/mol}$，故選 (C)。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "multi_choice",
+      "level": "advanced",
+      "question_md": "關於化學動力學與反應機構，下列敘述哪些正確？（應選四項）",
+      "options": [
+        "(A) 一級反應的半生期不隨反應物初始濃度改變",
+        "(B) 二級反應的反應物濃度每減半一次，所需的時間為前一次的 $2$ 倍",
+        "(C) 加入催化劑會使阿瑞尼士作圖的直線斜率絕對值變大",
+        "(D) 在反應機構中先被消耗、後續步驟又再生的物種稱為催化劑",
+        "(E) 單一步驟基元反應的反應級數必定等於其反應物計量係數之和"
+      ],
+      "answer": "(A)(B)(D)(E)",
+      "answer_display": "(A)(B)(D)(E)",
+      "explanation_md": "催化劑降低活化能 $E_a$，使斜率 $-E_a/R$ 的絕對值變小（直線變平緩），(C) 錯；其餘四項皆正確。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "某分解反應為一級反應，在定溫下反應 $30$ 分鐘後反應物濃度降至初始濃度的 $25\\%$。求此反應的速率常數 $k$（以 $\\text{min}^{-1}$ 表示，取三位有效數字，$\\ln 2 \\approx 0.693$）。",
+      "answer": "0.0462",
+      "answer_display": "$0.0462\\ \\text{min}^{-1}$",
+      "explanation_md": "濃度降至 $25\\% = (\\frac{1}{2})^2$ 歷經 $2$ 個半生期，故 $t_{1/2} = \\frac{30}{2} = 15$ 分鐘，$k = \\frac{0.693}{15} = 0.0462\\ \\text{min}^{-1}$。"
+    }
+  ]
+}

@@ -34,11 +34,6 @@
     "結合電場能量密度、磁場能量密度與表面應力（靜電壓與磁壓）觀念，解決物理奧林匹亞等級之靜電能、拉力與自感係數計算"
   ],
   "prerequisites": [],
-  "prerequisite_notes": [
-    "庫侖定律與靜電場疊加原理",
-    "必歐－沙伐定律（Biot-Savart Law）與載流導線磁場方向判別",
-    "微積分基礎（球殼、圓柱殼面積分與體積分概念）"
-  ],
   "concepts": [
     {
       "concept_id": "c1",
@@ -331,9 +326,14 @@
       "type": "calculation",
       "level": "advanced",
       "question_md": "一半徑為 $R$ 的均勻帶電實心絕緣球，總電荷量為 $Q$。試利用高斯定律求出球內外的電場 $E(r)$ 後，再藉由電場能量密度 $u_E = \\frac{1}{2}\\varepsilon_0 E^2$ 積分計算此實心帶電球的**總靜電自能** $U_E$（以 $Q, R, \\varepsilon_0$ 表示）。",
-      "answer": "3Q^2/(20*pi*epsilon_0*R)",
+      "answer": "3Q²/(20*pi*epsilon_0*R)",
       "answer_display": "$\\dfrac{3Q^2}{20\\pi\\varepsilon_0 R}$",
       "explanation_md": "1. **求球內外電場**：\n由高斯定律，均勻帶電實心球內外電場分別為：\n- 球內（$r < R$）：$E_{\\text{in}}(r) = \\frac{Q r}{4\\pi\\varepsilon_0 R^3}$\n- 球外（$r > R$）：$E_{\\text{out}}(r) = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$\n\n2. **對全空間積分電場能量密度**：\n將空間分為球內與球外兩部分積分（體積微元 $dV = 4\\pi r^2\\,dr$）：\n- 球內能量：\n   $$U_{\\text{in}} = \\int_0^R \\frac{1}{2}\\varepsilon_0 \\left(\\frac{Qr}{4\\pi\\varepsilon_0 R^3}\\right)^2 (4\\pi r^2\\,dr) = \\frac{Q^2}{8\\pi\\varepsilon_0 R^6}\\int_0^R r^4\\,dr = \\frac{Q^2}{40\\pi\\varepsilon_0 R}$$\n- 球外能量：\n   $$U_{\\text{out}} = \\int_R^\\infty \\frac{1}{2}\\varepsilon_0 \\left(\\frac{Q}{4\\pi\\varepsilon_0 r^2}\\right)^2 (4\\pi r^2\\,dr) = \\frac{Q^2}{8\\pi\\varepsilon_0}\\int_R^\\infty \\frac{dr}{r^2} = \\frac{Q^2}{8\\pi\\varepsilon_0 R}$$\n\n3. **總靜電能**：\n   $$U_E = U_{\\text{in}} + U_{\\text{out}} = \\frac{Q^2}{40\\pi\\varepsilon_0 R} + \\frac{5Q^2}{40\\pi\\varepsilon_0 R} = \\frac{6Q^2}{40\\pi\\varepsilon_0 R} = \\frac{3Q^2}{20\\pi\\varepsilon_0 R}$$"
     }
+  ],
+  "prerequisite_notes": [
+    "庫侖定律與靜電場疊加原理",
+    "必歐－沙伐定律（Biot-Savart Law）與載流導線磁場方向判別",
+    "微積分基礎（球殼、圓柱殼面積分與體積分概念）"
   ]
 }

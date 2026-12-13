@@ -39,7 +39,7 @@ describe('textbook worked-example answers', () => {
         }
       }
     }
-    expect(count).toBeGreaterThanOrEqual(827);
+    expect(count).toBeGreaterThanOrEqual(951);
     expect(missing).toEqual([]);
   });
 

@@ -16,66 +16,64 @@
     "parent_section_id": null,
     "difficulty": 4,
     "tags": [
+      "108課綱",
+      "選修物理IV",
       "庫侖定律",
       "電場與電位",
-      "等位面",
-      "平行板電場",
-      "必歐-沙伐定律",
+      "電流磁效應",
       "安培定律",
-      "選修物理IV",
-      "108課綱"
+      "勞侖茲力"
     ],
-    "estimated_minutes": 35
+    "estimated_minutes": 50
   },
+  "learning_objectives": [
+    "區分電場（向量）與電位（純量）的定義與疊加原則，並能計算點電荷與平行板間的電位能變化",
+    "熟練運用必歐－沙伐定律與安培右手定則計算長直導線、圓形線圈與長螺線管的磁場大小與方向",
+    "掌握勞侖茲磁力公式與載流導線在磁場中的受力，能分析帶電粒子在均勻磁場作圓周運動的半徑與週期"
+  ],
   "prerequisites": [],
-  "prerequisite_notes": [],
   "concepts": [
     {
-      "concept_id": "sh-12-phy-02-01-c-01",
-      "title": "觀念一：庫侖定律、電場、電位能與等位面",
+      "concept_id": "c1",
+      "title": "觀念一：庫侖定律、電場強度與電位／電位能",
       "highlight_box": {
         "label": "核心公式",
-        "content_md": "1. **庫侖靜電力**（真空常數 $k \\approx 9 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$）：\n   $$F = \\frac{k|q_1 q_2|}{r^2}$$\n   多電荷作用時，總靜電力為各靜電力的**向量和（合力 $F$）**。\n2. **電場 $\\vec{E}$**（單位正電荷所受靜電力，$\\vec{F} = q\\vec{E}$）：\n   - 點電荷電場量值：$E = \\frac{k|Q|}{r^2}$（正電荷輻射向外，負電荷輻射向內）。\n3. **電位能 $U$ 與電位 $V$**（設無窮遠處 $U(\\infty) = 0,\\ V(\\infty) = 0$）：\n   - 兩點電荷電位能：$U = \\frac{k q_1 q_2}{r}$（純量，**正負號須代入**）。\n   - 點電荷建立的電位：$V = \\frac{kQ}{r}$，試探電荷電位能 $U = qV$。\n4. **靜電力作功與均勻電場**：\n   - 靜電力作功：$W_E = -\\Delta U = q(V_A - V_B)$（與路徑無關）。\n   - 兩平行金屬板間（距 $d$、電位差 $\\Delta V$）之均勻電場：**$E = \\frac{\\Delta V}{d}$**（單位：$\\text{N/C} = \\text{V/m}$）。"
+        "content_md": "（靜電常數 $k = \\dfrac{1}{4\\pi\\varepsilon_0} \\approx 9.0 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$）\n\n1. **點電荷電場（向量）**：$\\vec{E} = \\dfrac{\\vec{F}}{q} \\implies E = \\dfrac{k|Q|}{r^2}$（正電荷輻射向外，負電荷指向內）。\n2. **點電荷電位（純量）**：$V = \\dfrac{U}{q} = \\dfrac{kQ}{r}$（無窮遠處 $V(\\infty) = 0$，計算時**須代正負號**）。\n3. **均勻電場與電位差**：$E = \\dfrac{\\Delta V}{d}$（$1\\ \\text{V/m} = 1\\ \\text{N/C}$）。\n4. **靜電力作功**：$W_{A\\to B} = -\\Delta U = q(V_A - V_B)$。"
       },
-      "markdown_content": "靜電學的研究核心，是以「**場**」與「**能量**」兩種視角描述電荷間的超距交互作用：力與電場屬於**向量**（需考慮方向並依平行四邊形法求合力），電位能與電位屬於**純量**（直接代數相加，須保留電荷正負號）。\n\n### 1. 電力線與等位面的四大黃金法則\n1. **電力線起於正電荷（或無窮遠），止於負電荷（或無窮遠）**，永不相交；切線方向代表該處電場 $\\vec{E}$ 方向，疏密程度代表電場強弱。\n2. **沿著電力線方向，電位 $V$ 必定下降**（口訣：正電荷順著電力線受電場推動，往低電位移動）。\n3. **電力線與等位面處處互相垂直**；沿等位面移動電荷，靜電力作功為零（$W = -q\\Delta V = 0$）。\n4. **靜電平衡導體**：導體內部電場 $\\vec{E}_{\\text{內}} = 0$，整個導體（含內部與表面）為一**等位體**，淨電荷只分布於導體外表面（曲率半徑越小的尖端處電荷密度越大）。\n\n### 2. 點電荷系統的總電位能\n由多個點電荷 $q_1, q_2, q_3$ 構成的系統，總電位能等於所有「**兩兩成對**」交互作用電位能的代數和（$N$ 個點電荷共有 $C_2^N$ 對）：\n$$U_{\\text{總}} = \\frac{k q_1 q_2}{r_{12}} + \\frac{k q_2 q_3}{r_{23}} + \\frac{k q_1 q_3}{r_{13}}$$",
+      "markdown_content": "### 一、電力線與等位面的幾何關係\n1. **電力線**：切線方向即為該點電場方向，線條越密集代表電場越強；電力線永不相交，由正電荷出發並終止於負電荷（或無窮遠）。\n2. **等位面**：電位相等的點連成的曲面，**電力線永遠垂直於等位面**，且沿電力線方向電位必逐漸降低。\n\n### 二、導體靜電平衡的三大性質\n當金屬導體達到靜電平衡時：\n1. 導體**內部電場處處為零**（$E_{\\text{內}} = 0$）。\n2. 整個導體為一**等位體**（內部與表面電位處處相等，但不一定為零）。\n3. 淨電荷僅分布於導體的**外表面**（尖端曲率半徑小處電荷密度大，形成尖端放電）。",
       "tables": [
         {
-          "caption": "靜電學四大核心物理量（F, E, U, V）性質與公式比較表",
+          "caption": "靜電學四大核心物理量（力、電場、位能、電位）對照表",
           "headers": [
             "物理量",
-            "定義與點電荷公式",
-            "向量／純量",
-            "常用 SI 單位",
-            "核心物理意義"
+            "點電荷公式",
+            "純量 / 向量",
+            "疊加運算方式"
           ],
           "rows": [
             [
               "靜電力 $\\vec{F}$",
-              "$F = \\frac{k|Qq|}{r^2}$",
-              "向量（求合力）",
-              "$\\text{N}$",
-              "電荷間直接的推力或拉力"
+              "$\\dfrac{kQq}{r^2}$",
+              "向量",
+              "平行四邊形向量合成"
             ],
             [
-              "電場 $\\vec{E}$",
-              "$\\vec{E} = \\frac{\\vec{F}}{q}$，$E = \\frac{k|Q|}{r^2}$",
-              "向量（依方向疊加）",
-              "$\\text{N/C}$ 或 $\\text{V/m}$",
-              "空間某處單位正電荷所受靜電力"
+              "電場強度 $\\vec{E}$",
+              "$\\dfrac{kQ}{r^2}$",
+              "向量",
+              "平行四邊形向量合成"
             ],
             [
               "電位能 $U$",
-              "$U = \\frac{kQq}{r} = qV$",
-              "純量（帶正負號相加）",
-              "$\\text{J}$ 或 $\\text{eV}$",
-              "電荷在電場中因位置具有的能量"
+              "$\\dfrac{kQq}{r}$",
+              "純量（含正負號）",
+              "代數直接相加"
             ],
             [
               "電位 $V$",
-              "$V = \\frac{U}{q} = \\frac{kQ}{r}$",
-              "純量（帶正負號相加）",
-              "$\\text{V}$（$\\text{J/C}$）",
-              "空間某處單位正電荷具有的電位能"
+              "$\\dfrac{kQ}{r}$",
+              "純量（含正負號）",
+              "代數直接相加"
             ]
           ]
         }
@@ -84,73 +82,67 @@
         {
           "visual_id": "v1-1",
           "kind": "svg",
-          "caption": "圖 2-1-1：正點電荷的輻射電力線（實線箭頭）與同心圓等位面（虛線）——電力線與等位面處處垂直，沿電力線方向電位遞減",
-          "alt_text": "中央為正電荷 +Q，向外畫出八條輻射狀電力線箭頭與三個同心圓虛線等位面，標示等位面 V₁ > V₂ > V₃ 與垂直符號",
-          "code": "<svg viewBox=\"0 0 420 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Concentric equipotential circles centered at (175, 125) -->\n  <circle cx=\"175\" cy=\"125\" r=\"38\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>\n  <circle cx=\"175\" cy=\"125\" r=\"72\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>\n  <circle cx=\"175\" cy=\"125\" r=\"106\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>\n\n  <!-- 8 Radial Electric Field Lines -->\n  <line x1=\"175\" y1=\"125\" x2=\"295\" y2=\"125\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <polygon points=\"295,121 304,125 295,129\" fill=\"#2563eb\"/>\n  <line x1=\"175\" y1=\"125\" x2=\"55\" y2=\"125\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <polygon points=\"55,121 46,125 55,129\" fill=\"#2563eb\"/>\n  <line x1=\"175\" y1=\"125\" x2=\"175\" y2=\"15\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <polygon points=\"171,15 175,6 179,15\" fill=\"#2563eb\"/>\n  <line x1=\"175\" y1=\"125\" x2=\"175\" y2=\"235\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <polygon points=\"171,235 175,244 179,235\" fill=\"#2563eb\"/>\n\n  <!-- Diagonal lines (45 deg, length 112 -> dx=79, dy=79) -->\n  <line x1=\"175\" y1=\"125\" x2=\"254\" y2=\"46\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <polygon points=\"249,45 259,41 255,51\" fill=\"#2563eb\"/>\n  <line x1=\"175\" y1=\"125\" x2=\"96\" y2=\"46\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <polygon points=\"101,45 91,41 95,51\" fill=\"#2563eb\"/>\n  <line x1=\"175\" y1=\"125\" x2=\"254\" y2=\"204\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <polygon points=\"255,199 259,209 249,205\" fill=\"#2563eb\"/>\n  <line x1=\"175\" y1=\"125\" x2=\"96\" y2=\"204\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <polygon points=\"95,199 91,209 101,205\" fill=\"#2563eb\"/>\n\n  <!-- Center charge +Q -->\n  <circle cx=\"175\" cy=\"125\" r=\"14\" fill=\"#dc2626\"/>\n  <text x=\"175\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\">+Q</text>\n\n  <!-- Right angle mark on horizontal line & r=72 circle -->\n  <rect x=\"247\" y=\"117\" width=\"7\" height=\"8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.3\"/>\n\n  <!-- Labels -->\n  <text x=\"212\" y=\"97\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">V₁</text>\n  <text x=\"242\" y=\"75\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">V₂</text>\n  <text x=\"272\" y=\"52\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">V₃</text>\n  <text x=\"316\" y=\"118\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">電力線 E</text>\n  <text x=\"316\" y=\"136\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">電位遞減：V₁ &gt; V₂ &gt; V₃</text>\n</svg>"
+          "caption": "圖 2-1-1：等量異性點電荷（電偶極）電力線與垂直等位面示意圖",
+          "alt_text": "正電荷 +Q 與負電荷 -Q 之間的電力線由正指向負，中垂線為電位 V=0 的等位面",
+          "code": "<svg viewBox=\"0 0 560 220\" width=\"560\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrE\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#dc2626\"/></marker>\n  </defs>\n  <line x1=\"280\" y1=\"20\" x2=\"280\" y2=\"200\" stroke=\"#059669\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <text x=\"290\" y=\"34\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">V = 0 等位面</text>\n  <line x1=\"168\" y1=\"110\" x2=\"392\" y2=\"110\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#arrE)\"/>\n  <path d=\"M 165,98 Q 280,25 395,98\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" marker-end=\"url(#arrE)\"/>\n  <path d=\"M 165,122 Q 280,195 395,122\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" marker-end=\"url(#arrE)\"/>\n  <path d=\"M 155,95 Q 280,-10 405,95\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.5\" marker-end=\"url(#arrE)\"/>\n  <path d=\"M 155,125 Q 280,230 405,125\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.5\" marker-end=\"url(#arrE)\"/>\n  <circle cx=\"155\" cy=\"110\" r=\"16\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/>\n  <text x=\"155\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\">+Q</text>\n  <circle cx=\"405\" cy=\"110\" r=\"16\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/>\n  <text x=\"405\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\">-Q</text>\n</svg>"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「空間某點的電場 $E = 0$，代表該點的電位 $V$ 也一定等於 $0$；反之 $V = 0$ 處電場 $E$ 也必為 $0$。」",
-          "correction": "完全無關！電場是**向量**，電位是**純量**。例如兩等量同號正電荷 $+Q$ 連線的中點，電場向量互相抵銷使 $E = 0$，但兩者貢獻的電位皆為正，故總電位 $V > 0$；反之，電偶極（$+Q$ 與 $-Q$）連線中點處電位相加為 $V = 0$，但兩電場同向相加，$E \\ne 0$！"
+          "myth": "空間中某一點的電場為零，該點的電位就一定也等於零。",
+          "correction": "錯！電場是向量，電位是純量。例如兩個等量同性正電荷連線的中點，電場互相抵消為零，但電位為兩正電位之和（$V = 2\\dfrac{kQ}{r} > 0$）。"
         },
         {
-          "myth": "「將一個負電荷 $-q$ 沿著電力線方向移動，因為是順著電力線，所以電位能 $U$ 會減少。」",
-          "correction": "錯！沿電力線方向移動時，「電位 $V$」一定下降（$\\Delta V < 0$）；但電位能變化為 $\\Delta U = q\\Delta V$。對負電荷（$q < 0$）而言，$\\Delta U = (-|q|)(\\Delta V) > 0$，電位能反而**增加**（靜電力作負功）！"
+          "myth": "帶負電的電子在靜電力作用下，會自動從高電位移動到低電位。",
+          "correction": "錯！無論正負電荷，自由移動時皆向「電位能較低」處移動。正電荷往低電位移動；**負電荷則會自動往高電位移動**。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e1-1",
-          "title": "範例 1：兩點電荷的零電場點、零電位點與電場疊加",
-          "problem_md": "在直線坐標軸（$x$ 軸）上，原點 $x = 0$ 處固定一點電荷 $q_1 = +4Q$（$Q > 0$），在 $x = 6\\text{ m}$ 處固定另一點電荷 $q_2 = -Q$。試求：\n(1) 在 $x$ 軸上哪個位置的合電場 $E = 0$？\n(2) 在兩電荷之間（$0 < x < 6$）哪個位置的總電位 $V = 0$？",
-          "hint_md": "(1) 異號電荷的零電場點必落在「電量較小者外側」；(2) 電位為純量，直接令 $V_1 + V_2 = 0$ 求解。",
-          "solution_md": "1. **求合電場 $E = 0$ 的位置**：\n   - 在 $0 < x < 6$ 區間內，$+4Q$ 向右推、$-Q$ 向右拉，兩電場同向，不可能抵銷。\n   - 在 $x < 0$ 區間，距離電量大的 $+4Q$ 更近，其電場永遠大於 $-Q$ 的電場，亦不可能抵銷。\n   - 故合電場為零處必在電量較小者外側，即 **$x > 6$**。設位置為 $x$，兩電場量值相等、方向相反：\n     $$\\frac{k(4Q)}{x^2} = \\frac{kQ}{(x - 6)^2} \\implies \\frac{2}{x} = \\frac{1}{x - 6} \\implies 2x - 12 = x \\implies x = 12\\text{ m}$$\n2. **求 $0 < x < 6$ 區間總電位 $V = 0$ 的位置**：\n   電位為純量，帶正負號直接相加：\n   $$V = \\frac{k(+4Q)}{x} + \\frac{k(-Q)}{6 - x} = 0 \\implies \\frac{4}{x} = \\frac{1}{6 - x}$$\n   交叉相乘得 $24 - 4x = x \\implies 5x = 24 \\implies x = 4.8\\text{ m}$。",
-          "answer_md": "(1) $x=12\\text{ m}$；(2) $x=4.8\\text{ m}$"
+          "title": "範例 1：兩點電荷連線上電位為零與電場為零之位置",
+          "problem_md": "在 $x$ 軸上，$x = 0$ 處固定一電量為 $+4Q$ 的點電荷，$x = 6\\ \\text{m}$ 處固定一電量為 $-Q$ 的點電荷（$Q > 0$）。試求在兩電荷之間的線段上（$0 < x < 6$），電位 $V = 0$ 的位置 $x$ 為何？",
+          "hint_md": "電位為純量，直接將兩點電荷產生的電位代數相加令其等於 $0$，注意距離分別為 $x$ 與 $6 - x$。",
+          "solution_md": "1. **列出電位疊加方程式**：\n   在 $0 < x < 6$ 區間內，設距 $+4Q$ 為 $x$，距 $-Q$ 為 $6 - x$：\n   $$V = \\frac{k(+4Q)}{x} + \\frac{k(-Q)}{6 - x} = 0$$\n2. **消去 $kQ$ 求解 $x$**：\n   $$\\frac{4}{x} = \\frac{1}{6 - x} \\implies 4(6 - x) = x \\implies 24 - 4x = x \\implies x = 4.8\\ \\text{m}$$",
+          "answer_md": "$x = 4.8\\ \\text{m}$"
         }
       ]
     },
     {
-      "concept_id": "sh-12-phy-02-01-c-02",
-      "title": "觀念二：電流磁效應、必歐-沙伐定律與安培定律",
+      "concept_id": "c2",
+      "title": "觀念二：電流磁效應與安培定律",
       "highlight_box": {
         "label": "核心公式",
-        "content_md": "1. **真空磁導率**：$\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{T}\\cdot\\text{m/A}$。\n2. **必歐-沙伐定律（電流元磁場）**：$d\\vec{B} = \\frac{\\mu_0 I}{4\\pi}\\frac{d\\vec{\\ell} \\times \\hat{r}}{r^2}$（方向由右手定則決定，垂直於 $d\\vec{\\ell}$ 與 $\\hat{r}$ 所張平面）。\n3. **安培定律（Ampère's Law）**：對任意封閉迴路，$\\oint \\vec{B} \\cdot d\\vec{\\ell} = \\mu_0 I_{\\text{穿}}$（僅計入**穿過迴路所圍曲面**的淨電流，並依右手定則決定正負號）。\n4. **三大標準幾何載流磁場公式**：\n   - **無窮長直導線**（距導線垂直距離 $r$）：$$B = \\frac{\\mu_0 I}{2\\pi r}$$\n   - **圓形線圈圓心**（半徑 $R$、$N$ 匝、圓心角 $\\theta$ 弧度）：$$B = N\\frac{\\mu_0 I}{2R}\\cdot\\frac{\\theta}{2\\pi}$$\n   - **無窮長（理想）螺線管內部**（總長 $L$、總匝數 $N$、單位長度匝數 $n = \\frac{N}{L}$）：$$B = \\mu_0 n I$$"
+        "content_md": "（真空磁導率 $\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{T}\\cdot\\text{m/A}$）\n\n1. **無限長直載流導線**（垂直距離 $r$）：$B = \\dfrac{\\mu_0 I}{2\\pi r}$\n2. **半徑 $R$ 單匝圓形線圈圓心**：$B = \\dfrac{\\mu_0 I}{2R}$（若 $N$ 匝則乘以 $N$）\n3. **理想長螺線管內部均勻磁場**：$B = \\mu_0 n I$（$n = \\dfrac{N}{L}$ 為單位長度匝數）\n4. **兩平行長直導線每單位長度磁力**：$\\dfrac{F}{L} = \\dfrac{\\mu_0 I_1 I_2}{2\\pi d}$（**同向電流相吸，反向電流相斥**）。"
       },
-      "markdown_content": "1820 年奧斯特發現電流會使磁針偏轉，開啟了電與磁統一的時代。計算電流建立的磁場，主要有兩大工具：適用於任意形狀的**必歐-沙伐定律**，以及針對高度對稱系統的**安培定律**。\n\n### 1. 右手安培定則（方向判別）\n- **長直導線**：右手**大拇指**指向電流 $I$ 方向，四指彎曲方向即為同心圓磁力線（$\\vec{B}$ 切線）方向。\n- **圓形線圈與螺線管**：右手**四指**沿著線圈電流方向彎曲，**大拇指**所指方向即為線圈中心軸上的磁場 $\\vec{B}$ 方向（亦即等效小磁鐵的 $\\text{N}$ 極方向）。\n\n### 2. 安培定律的典型對稱應用\n利用安培定律求磁場時，需選取與磁場平行或垂直的高對稱安培迴路：\n- **無限長實心圓柱導線（半徑 $R$、電流 $I$ 均勻分布截面積）**：\n  - **導線外部（$r \\ge R$）**：迴路包圍全部電流 $I$，$B(2\\pi r) = \\mu_0 I \\implies B = \\frac{\\mu_0 I}{2\\pi r}$（反比於 $r$）。\n  - **導線內部（$r < R$）**：迴路僅包圍面積比例 $\\frac{\\pi r^2}{\\pi R^2}$ 的電流 $I_{\\text{穿}} = I\\frac{r^2}{R^2}$，故 $B(2\\pi r) = \\mu_0 I\\frac{r^2}{R^2} \\implies B = \\frac{\\mu_0 I}{2\\pi R^2}r$（**正比於 $r$**，圓心處 $B = 0$）。\n- **理想長直螺線管**：外部磁場趨近於 $0$，內部為**均勻磁場** $B = \\mu_0 n I$（與半徑大小無關，且螺線管兩端開口處磁場約為中央內部的一半，即 $\\frac{1}{2}\\mu_0 n I$）。",
+      "markdown_content": "### 一、安培右手定則（判別磁場方向）\n- **長直導線**：右手大拇指指向電流方向，其餘四指環繞方向即為磁力線（磁場）方向（以同心圓切線表示）。\n- **圓形線圈與螺線管**：右手四指順著線圈電流方向彎曲，伸直的大拇指所指方向即為線圈內部磁場（N 極）方向。\n\n### 二、安培環路定律的應用\n安培定律 $\\oint \\vec{B}\\cdot d\\vec{\\ell} = \\mu_0 I_{\\text{穿入}}$ 揭示了電流與周圍環繞磁場的幾何關係，由此可直接推導出無限長直導線外磁場與 $1/r$ 成正比、均勻載流實心圓柱導線內部磁場與 $r$ 成正比，以及理想螺線管內部磁場為均勻定值 $B = \\mu_0 n I$（管外磁場幾乎為零）。",
       "tables": [
         {
-          "caption": "高中物理常見載流導線磁場大小與距離關係總整理",
+          "caption": "三種典型載流幾何結構的磁場公式與空間分布表",
           "headers": [
-            "載流幾何模型",
-            "磁場公式",
-            "與距離/半徑關係",
-            "方向判別（右手定則）"
+            "載流導線幾何",
+            "磁場強度公式",
+            "距離相依性",
+            "磁場方向判別"
           ],
           "rows": [
             [
-              "無窮長直導線（外部距 $r$）",
-              "$B = \\frac{\\mu_0 I}{2\\pi r}$",
-              "$B \\propto \\frac{1}{r}$",
-              "拇指順電流，四指繞出同心圓切線"
+              "無限長直導線",
+              "$B = \\dfrac{\\mu_0 I}{2\\pi r}$",
+              "與垂直距離 $r$ 成反比",
+              "右手定則（同心圓切線）"
             ],
             [
-              "粗圓柱導線內部（距軸 $r < R$）",
-              "$B = \\frac{\\mu_0 I r}{2\\pi R^2}$",
-              "$B \\propto r$（線性遞增）",
-              "同心圓切線方向"
+              "圓形線圈（圓心）",
+              "$B = \\dfrac{\\mu_0 N I}{2R}$",
+              "與線圈半徑 $R$ 成反比",
+              "四指順電流、拇指指軸線"
             ],
             [
-              "圓形線圈圓心（$N$ 匝、半徑 $R$）",
-              "$B = \\frac{\\mu_0 N I}{2R}$",
-              "$B \\propto \\frac{1}{R}$",
-              "四指順電流，拇指為圓心磁場方向"
-            ],
-            [
-              "理想長螺線管內部（$n = N/L$）",
+              "理想長螺線管（內部）",
               "$B = \\mu_0 n I$",
-              "均勻磁場（與截面積半徑無關）",
-              "四指順線圈電流，拇指指向內部 $\\vec{B}$"
+              "內部均勻（與半徑無關）",
+              "四指順電流、拇指指管軸"
             ]
           ]
         }
@@ -158,30 +150,95 @@
       "visuals": [
         {
           "visual_id": "v2-1",
-          "kind": "svg",
-          "caption": "圖 2-1-2：(a) 半徑為 R 之均勻載流長直圓柱導線內外部磁場量值 B 隨距離 r 變化圖；(b) 螺線管內部均勻磁場與安培迴路",
-          "alt_text": "左圖為磁場 B 對半徑 r 作圖，在 r 小於 R 時呈過原點斜直線上升，在 r 等於 R 達最大值，r 大於 R 後反比曲線下降；右圖為長螺線管剖面與矩形安培迴路",
-          "code": "<svg viewBox=\"0 0 540 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: B vs r for thick cylindrical wire -->\n  <line x1=\"45\" y1=\"190\" x2=\"240\" y2=\"190\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"45\" y1=\"190\" x2=\"45\" y2=\"28\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"240,186 249,190 240,194\" fill=\"#1f2937\"/>\n  <polygon points=\"41,28 45,19 49,28\" fill=\"#1f2937\"/>\n  <text x=\"253\" y=\"194\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">r</text>\n  <text x=\"54\" y=\"26\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">B</text>\n\n  <!-- Peak at r = R -> x = 115, y = 60 (height 130) -->\n  <line x1=\"115\" y1=\"60\" x2=\"115\" y2=\"190\" stroke=\"#dc2626\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <text x=\"115\" y=\"206\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">R</text>\n  <text x=\"38\" y=\"64\" text-anchor=\"end\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">B<tspan baseline-shift=\"sub\" font-size=\"70%\">max</tspan></text>\n\n  <!-- Linear internal (45,190) to (115,60) -->\n  <line x1=\"45\" y1=\"190\" x2=\"115\" y2=\"60\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <!-- 1/r external: y = 190 - 130*(70/(x-45)), x=115->60, 130->82.9, 150->103.3, 175->120, 205->133.1, 235->142.1 -->\n  <polyline points=\"115,60 130,82.9 150,103.3 175,120 205,133.1 235,142.1\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <text x=\"80\" y=\"118\" text-anchor=\"end\" font-size=\"10\" font-weight=\"bold\" fill=\"#1d4ed8\">B ∝ r</text>\n  <text x=\"185\" y=\"96\" font-size=\"10\" font-weight=\"bold\" fill=\"#1d4ed8\">B ∝ 1/r</text>\n  <text x=\"140\" y=\"230\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">(a) 粗導線內外磁場分布</text>\n\n  <!-- Divider -->\n  <line x1=\"272\" y1=\"18\" x2=\"272\" y2=\"228\" stroke=\"#cbd5e1\" stroke-width=\"1.4\" stroke-dasharray=\"4,4\"/>\n\n  <!-- Right: Solenoid cross section & Amperian loop -->\n  <!-- Top row currents (out of page: dot) -->\n  <circle cx=\"315\" cy=\"80\" r=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><circle cx=\"315\" cy=\"80\" r=\"2\" fill=\"#dc2626\"/>\n  <circle cx=\"345\" cy=\"80\" r=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><circle cx=\"345\" cy=\"80\" r=\"2\" fill=\"#dc2626\"/>\n  <circle cx=\"375\" cy=\"80\" r=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><circle cx=\"375\" cy=\"80\" r=\"2\" fill=\"#dc2626\"/>\n  <circle cx=\"405\" cy=\"80\" r=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><circle cx=\"405\" cy=\"80\" r=\"2\" fill=\"#dc2626\"/>\n  <circle cx=\"435\" cy=\"80\" r=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><circle cx=\"435\" cy=\"80\" r=\"2\" fill=\"#dc2626\"/>\n  <circle cx=\"465\" cy=\"80\" r=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><circle cx=\"465\" cy=\"80\" r=\"2\" fill=\"#dc2626\"/>\n  <!-- Bottom row currents (into page: cross) -->\n  <circle cx=\"315\" cy=\"165\" r=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"315\" y=\"169\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">×</text>\n  <circle cx=\"345\" cy=\"165\" r=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"345\" y=\"169\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">×</text>\n  <circle cx=\"375\" cy=\"165\" r=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"375\" y=\"169\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">×</text>\n  <circle cx=\"405\" cy=\"165\" r=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"405\" y=\"169\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">×</text>\n  <circle cx=\"435\" cy=\"165\" r=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"435\" y=\"169\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">×</text>\n  <circle cx=\"465\" cy=\"165\" r=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"465\" y=\"169\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">×</text>\n\n  <!-- Magnetic field lines inside: top dot (out) + bottom cross (in) -> right-hand rule gives B pointing RIGHT -->\n  <line x1=\"295\" y1=\"122\" x2=\"480\" y2=\"122\" stroke=\"#059669\" stroke-width=\"2.2\"/>\n  <polygon points=\"480,118 489,122 480,126\" fill=\"#059669\"/>\n  <text x=\"390\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">B = μ₀nI (均勻向右)</text>\n\n  <!-- Amperian rectangular loop -->\n  <rect x=\"330\" y=\"48\" width=\"120\" height=\"82\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <text x=\"390\" y=\"41\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">安培迴路 (外部 B ≈ 0)</text>\n  <text x=\"390\" y=\"230\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">(b) 螺線管剖面與安培迴路</text>\n</svg>"
+          "kind": "mermaid",
+          "caption": "圖 2-1-2：多條載流導線合成磁場計算流程圖",
+          "alt_text": "依導線幾何選用磁場公式，以右手定則確定各向量方向後再進行向量合成",
+          "code": "flowchart TD\n  A[\"空間某點合成磁場問題\"] --> B{\"判斷電流幾何形狀\"}\n  B -->|\"長直導線\"| C[\"B = μ0 I / (2πr)\"]\n  B -->|\"圓形線圈圓心\"| D[\"B = μ0 N I / (2R)\"]\n  B -->|\"長螺線管內部\"| E[\"B = μ0 n I\"]\n  C --> F[\"安培右手定則定方向<br/>同向相加 反向相減 垂直用畢氏定理\"]\n  D --> F\n  E --> F"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「用安培定律求某條安培迴路上的磁場時，迴路外的電流對迴路上的磁場 $\\vec{B}$ 沒有貢獻。」",
-          "correction": "大錯特錯！安培定律 $\\oint \\vec{B} \\cdot d\\vec{\\ell} = \\mu_0 I_{\\text{穿}}$ 中的 $\\vec{B}$ 是**空間所有電流（包含迴路內與迴路外）共同產生的總磁場**；迴路外電流之所以不影響等式右邊的「線積分總和」，是因為它在閉合迴路繞行一圈上的正負貢獻剛好互相抵銷，不代表它沒有產生磁場！"
+          "myth": "兩條平行長直導線通以同方向電流時，因為磁場同向會互相排斥。",
+          "correction": "錯！由右手定則與右手開掌定則推演可知，**同向電流互相吸引**，**反向電流互相排斥**（正好與靜電學同性相斥相反）。"
         },
         {
-          "myth": "「將一條長直螺線管拉長（總匝數 $N$ 不變，總長度 $L$ 變為 $2$ 倍）並保持電流 $I$ 不變，內部磁場強度會維持不變。」",
-          "correction": "錯！公式 $B = \\mu_0 n I$ 中的 $n = \\frac{N}{L}$ 是「**單位長度的匝數（匝密度）**」，而非總匝數 $N$！長度 $L$ 變為 $2$ 倍時，單位長度匝數 $n$ 減半，因此內部磁場 $B$ 會變為原來的一半。"
+          "myth": "螺線管只要總匝數 $N$ 不變，拉長螺線管不會改變內部的磁場強度。",
+          "correction": "錯！公式 $B = \\mu_0 n I$ 中的 $n = \\dfrac{N}{L}$ 是「單位長度匝數」。拉長螺線管會使 $n$ 變小，內部磁場強度隨之減弱。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e2-1",
-          "title": "範例 2：長直導線與圓弧導線組合的磁場向量疊加",
-          "problem_md": "如圖觀念所示，空間中有一垂直穿出紙面的無窮長直導線 $A$ 位於圓心 $O$ 上方距離 $d = 2R$ 處，載有電流 $I_1 = 4I$（垂直穿出紙面）。另有一個半徑為 $R$ 的四分之一圓弧導線（圓心在 $O$，圓弧位於第一象限，電流 $I_2 = I$ 逆時針方向流動，兩端沿半徑方向延伸為無窮長直導線，但延長線皆通過圓心 $O$）。試求圓心 $O$ 處的總磁場量值與方向。",
-          "hint_md": "圓弧兩端的直線段延長線通過 $O$ 點，對 $O$ 點夾角為 $0^\\circ$ 或 $180^\\circ$，依必歐-沙伐定律磁場貢獻為 $0$；再分別用右手定則判斷 $I_1$（長直導線）與 $I_2$（四分之一圓弧）在 $O$ 點產生的磁場方向後作向量疊加。",
-          "solution_md": "1. **計算長直導線 $I_1$ 在 $O$ 點的磁場 $\\vec{B}_1$**：\n   - $O$ 點在導線 $A$ 正下方距離 $d = 2R$ 處，電流 $I_1 = 4I$ 垂直穿出紙面。\n   - 依右手安培定則，大拇指穿出紙面，四指逆時針繞行，在正下方的 $O$ 點磁場方向**向右（$+x$ 方向）**。\n   - 量值：$B_1 = \\frac{\\mu_0 (4I)}{2\\pi (2R)} = \\frac{\\mu_0 I}{\\pi R}$。\n2. **計算四分之一圓弧導線 $I_2$ 在 $O$ 點的磁場 $\\vec{B}_2$**：\n   - 兩端沿半徑延伸的直線段，其電流方向與至 $O$ 點的距離向量 $\\vec{r}$ 平行（$d\\vec{\\ell} // \\vec{r}$），故對 $O$ 點磁場貢獻為 $0$。\n   - 四分之一圓弧（圓心角 $\\theta = \\frac{\\pi}{2}$）電流逆時針流動，由右手定則四指逆時針，大拇指**垂直穿出紙面（$+z$ 方向）**。\n   - 量值：$B_2 = \\frac{\\mu_0 I}{2R} \\times \\frac{1}{4} = \\frac{\\mu_0 I}{8R}$。\n3. **向量疊加求總磁場**：\n   因為 $\\vec{B}_1$ 向右（$+x$）與 $\\vec{B}_2$ 穿出紙面（$+z$）**互相垂直**，總磁場量值為：\n   $$B_{\\text{總}} = \\sqrt{B_1^2 + B_2^2} = \\frac{\\mu_0 I}{R}\\sqrt{\\frac{1}{\\pi^2} + \\frac{1}{64}}$$\n   方向位於 $xz$ 平面內，偏離 $+x$ 軸向 $+z$ 方向夾角 $\\phi = \\arctan\\left(\\frac{\\pi}{8}\\right)$。",
-          "answer_md": "$B=\\dfrac{\\mu_0I}{R}\\sqrt{\\dfrac{1}{\\pi^2}+\\dfrac{1}{64}}$，方向在 $xz$ 平面內，由 $+x$ 軸偏向 $+z$ 夾角 $\\arctan\\dfrac{\\pi}{8}$"
+          "title": "範例 1：兩平行長直載流導線之間某點的合成磁場",
+          "problem_md": "兩條相距 $10\\ \\text{cm}$ 的平行長直導線垂直穿過紙面，分別載有電流 $I_1 = 4.0\\ \\text{A}$（穿出紙面）與 $I_2 = 6.0\\ \\text{A}$（穿入紙面）。試求在兩導線連線上中點處的合成磁場強度大小為何？（已知 $\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{T}\\cdot\\text{m/A}$）",
+          "hint_md": "中點距兩導線皆為 $r = 0.05\\ \\text{m}$；先用安培右手定則判斷兩導線在中點產生的磁場方向是否相同，再決定相加或相減。",
+          "solution_md": "1. **判斷方向**：\n   $I_1$ 穿出紙面（逆時針繞），在中點右側產生向**上**的磁場；$I_2$ 穿入紙面（順時針繞），在中點左側同樣產生向**上**的磁場。兩者**同向相加**！\n2. **計算量值**：\n   $$B_1 = \\frac{\\mu_0 I_1}{2\\pi r} = \\frac{4\\pi \\times 10^{-7} \\times 4.0}{2\\pi \\times 0.05} = 1.6 \\times 10^{-5}\\ \\text{T}$$\n   $$B_2 = \\frac{\\mu_0 I_2}{2\\pi r} = \\frac{4\\pi \\times 10^{-7} \\times 6.0}{2\\pi \\times 0.05} = 2.4 \\times 10^{-5}\\ \\text{T}$$\n   $$B_{\\text{總}} = B_1 + B_2 = 4.0 \\times 10^{-5}\\ \\text{T}$$",
+          "answer_md": "$4.0 \\times 10^{-5}\\ \\text{T}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：勞侖茲力與帶電粒子在磁場中的圓周運動",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **勞侖茲磁力**：$\\vec{F}_B = q(\\vec{v} \\times \\vec{B})$，大小 $F_B = qvB\\sin\\theta$（$q$ 為帶電量）。\n2. **載流導線在磁場中所受磁力**：$\\vec{F} = I(\\vec{L} \\times \\vec{B})$，大小 $F = I L B \\sin\\theta$。\n3. **帶電粒子垂直射入均勻磁場作等速率圓周運動**：\n   $$qvB = m\\frac{v^2}{R} \\implies R = \\frac{mv}{qB} = \\frac{\\sqrt{2mE_k}}{qB}, \\qquad T = \\frac{2\\pi R}{v} = \\frac{2\\pi m}{qB}$$"
+      },
+      "markdown_content": "### 一、右手開掌定則與磁力作功特性\n- **右手開掌定則**：四指指向磁場 $\\vec{B}$ 方向，大拇指指向正電荷速度 $\\vec{v}$（或電流 $I$）方向，則掌心所指方向即為磁力 $\\vec{F}$ 方向（**負電荷受力與掌心相反**）。\n- **磁力永遠不作功**：因為磁力 $\\vec{F}_B = q(\\vec{v} \\times \\vec{B})$ 始終垂直於速度 $\\vec{v}$，故磁力只能改變粒子的運動方向，**不能改變粒子的速率與動能**。\n\n### 二、迴旋週期的獨立性\n帶電粒子在均勻磁場作圓周運動時，其週期 $T = \\dfrac{2\\pi m}{qB}$ 與粒子的**速率 $v$ 及軌道半徑 $R$ 無關**（此即勞倫斯發明「迴旋加速器」的物理基礎）。",
+      "tables": [
+        {
+          "caption": "帶電粒子在均勻電場與均勻磁場中之運動特性比較表",
+          "headers": [
+            "比較項目",
+            "均勻電場 $\\vec{E}$",
+            "均勻磁場 $\\vec{B}$"
+          ],
+          "rows": [
+            [
+              "作用力公式",
+              "$\\vec{F}_E = q\\vec{E}$（與速度無關）",
+              "$\\vec{F}_B = q(\\vec{v} \\times \\vec{B})$（需運動且不平行）"
+            ],
+            [
+              "是否對粒子作功",
+              "會作功（改變動能與速率）",
+              "永不作功（僅改變方向，速率不變）"
+            ],
+            [
+              "垂直射入時軌跡",
+              "拋物線（類平拋運動）",
+              "等速率圓周運動（$R = \\dfrac{mv}{qB}$）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 2-1-3：正電荷垂直射入穿入紙面之均勻磁場作逆時針圓周運動示意圖",
+          "alt_text": "均勻磁場 B 垂直穿入紙面，正電荷 +q 以速率 v 向上射入後受向左磁力 F 而作逆時針圓周運動",
+          "code": "<svg viewBox=\"0 0 560 220\" width=\"560\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrV3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#059669\"/></marker>\n    <marker id=\"arrF3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#dc2626\"/></marker>\n  </defs>\n  <rect x=\"40\" y=\"20\" width=\"280\" height=\"180\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"65\" y=\"48\" font-size=\"14\" fill=\"#94a3b8\">×    ×    ×    ×    ×    ×</text>\n  <text x=\"65\" y=\"92\" font-size=\"14\" fill=\"#94a3b8\">×    ×    ×    ×    ×    ×</text>\n  <text x=\"65\" y=\"136\" font-size=\"14\" fill=\"#94a3b8\">×    ×    ×    ×    ×    ×</text>\n  <text x=\"65\" y=\"180\" font-size=\"14\" fill=\"#94a3b8\">×    ×    ×    ×    ×    ×</text>\n  <circle cx=\"180\" cy=\"110\" r=\"62\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <circle cx=\"180\" cy=\"110\" r=\"3.5\" fill=\"#1e293b\"/>\n  <circle cx=\"242\" cy=\"110\" r=\"9\" fill=\"#dc2626\"/>\n  <text x=\"242\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">+</text>\n  <line x1=\"242\" y1=\"98\" x2=\"242\" y2=\"52\" stroke=\"#059669\" stroke-width=\"2.2\" marker-end=\"url(#arrV3)\"/>\n  <text x=\"252\" y=\"64\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">v</text>\n  <line x1=\"230\" y1=\"110\" x2=\"188\" y2=\"110\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#arrF3)\"/>\n  <text x=\"205\" y=\"102\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">F<tspan dy=\"3\" font-size=\"80%\">B</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"165\" y=\"130\" font-size=\"12\" fill=\"#1d4ed8\">R = mv/(qB)</text>\n  <rect x=\"345\" y=\"38\" width=\"200\" height=\"145\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#93c5fd\"/>\n  <text x=\"360\" y=\"65\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">磁場圓周運動重點</text>\n  <text x=\"360\" y=\"92\" font-size=\"12\" fill=\"#1e293b\">1. 磁場 B 穿入紙面 (×)</text>\n  <text x=\"360\" y=\"116\" font-size=\"12\" fill=\"#1e293b\">2. 正電荷受向心力逆時針繞</text>\n  <text x=\"360\" y=\"140\" font-size=\"12\" fill=\"#059669\">3. 磁力 ⊥ 速度 (不作功)</text>\n  <text x=\"360\" y=\"164\" font-size=\"12\" fill=\"#dc2626\">4. 週期 T = 2πm/(qB)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "帶電粒子在均勻磁場中的速率越大，繞行一圈所需的週期越短。",
+          "correction": "錯！由 $T = \\dfrac{2\\pi m}{qB}$ 可知，速率越大雖然繞行得快，但軌道半徑 $R = \\dfrac{mv}{qB}$ 也等比例變大，因此繞行一圈的週期保持不變。"
+        },
+        {
+          "myth": "電子與質子以相同速度垂直射入同一磁場時，偏向方向相同。",
+          "correction": "錯！質子帶正電、電子帶負電，以右手開掌定則判別時，電子受力與掌心方向相反，兩者會朝相反方向偏轉。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：質子與 α 粒子以相同動能射入磁場之半徑與週期比",
+          "problem_md": "已知質子（${}^1_1\\text{H}$）的質量為 $m$、電量為 $+e$；$\\alpha$ 粒子（${}^4_2\\text{He}$ 原子核）的質量為 $4m$、電量為 $+2e$。若兩者以**相同的動能 $E_k$** 垂直射入同一均勻磁場中作圓周運動，試求：\n(1) 兩者軌道半徑比 $R_p : R_\\alpha$；\n(2) 兩者迴旋週期比 $T_p : T_\\alpha$。",
+          "hint_md": "動能相同時，優先使用 $R = \\dfrac{\\sqrt{2m E_k}}{qB}$ 與 $T = \\dfrac{2\\pi m}{qB}$ 進行比例計算。",
+          "solution_md": "1. **軌道半徑比 $R_p : R_\\alpha$**：\n   由 $R = \\dfrac{\\sqrt{2mE_k}}{qB}$，在相同 $E_k$ 與 $B$ 下，$R \\propto \\dfrac{\\sqrt{m}}{q}$：\n   $$R_p : R_\\alpha = \\frac{\\sqrt{1}}{1} : \\frac{\\sqrt{4}}{2} = 1 : 1$$\n2. **迴旋週期比 $T_p : T_\\alpha$**：\n   由 $T = \\dfrac{2\\pi m}{qB} \\propto \\dfrac{m}{q}$：\n   $$T_p : T_\\alpha = \\frac{1}{1} : \\frac{4}{2} = 1 : 2$$",
+          "answer_md": "(1) $R_p : R_\\alpha = 1 : 1$；(2) $T_p : T_\\alpha = 1 : 2$"
         }
       ]
     }
@@ -191,36 +248,70 @@
       "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "兩平行金屬板相距 $4.0\\text{ cm}$，接上電壓為 $200\\text{ V}$ 的直流電源後，板間形成均勻電場。若一帶電量為 $+2.0 \\times 10^{-6}\\text{ C}$ 的微粒靜止置於正極板附近，不計重力，則此微粒在板間所受的靜電力量值為多少牛頓？",
+      "question_md": "兩塊相距 $2.0\\ \\text{cm}$ 的平行金屬板間維持 $400\\ \\text{V}$ 的電位差（形成均勻電場）。試問兩板之間的電場強度大小為何？",
       "options": [
-        "(A) $1.0 \\times 10^{-2}\\text{ N}$",
-        "(B) $1.0 \\times 10^{-4}\\text{ N}$",
-        "(C) $4.0 \\times 10^{-4}\\text{ N}$",
-        "(D) $5.0 \\times 10^{3}\\text{ N}$"
+        "(A) $200\\ \\text{V/m}$",
+        "(B) $800\\ \\text{V/m}$",
+        "(C) $2000\\ \\text{V/m}$",
+        "(D) $20000\\ \\text{V/m}$"
       ],
-      "answer": "(A)",
-      "explanation_md": "板間距 $d = 4.0\\text{ cm} = 0.04\\text{ m}$，均勻電場強度 $E = \\frac{\\Delta V}{d} = \\frac{200}{0.04} = 5.0 \\times 10^3\\text{ V/m}$。微粒所受靜電力 $F = qE = (2.0 \\times 10^{-6})(5.0 \\times 10^3) = 1.0 \\times 10^{-2}\\text{ N}$。",
-      "answer_type": "single_choice"
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "板間距 $d = 2.0\\ \\text{cm} = 0.02\\ \\text{m}$，電場強度 $E = \\dfrac{\\Delta V}{d} = \\dfrac{400}{0.02} = 20000\\ \\text{V/m}$。"
     },
     {
       "exercise_id": "ex2",
-      "type": "fill_in",
+      "type": "single_choice",
       "level": "intermediate",
-      "question_md": "兩條相距 $20\\text{ cm}$ 的無窮長直平行導線，分別通有同方向的電流 $I_1 = 6.0\\text{ A}$ 與 $I_2 = 4.0\\text{ A}$。在兩導線連線之間，總磁場為零的位置距離導線 $I_1$ 多少公分？",
-      "answer": "12",
-      "explanation_md": "因兩平行導線電流同向，依右手定則，在兩導線之間產生的磁場方向相反。設總磁場為零的位置距離 $I_1$ 為 $x\\text{ cm}$，則距離 $I_2$ 為 $(20 - x)\\text{ cm}$。令量值相等：$\\frac{\\mu_0 I_1}{2\\pi x} = \\frac{\\mu_0 I_2}{2\\pi (20 - x)} \\implies \\frac{6}{x} = \\frac{4}{20 - x} \\implies 120 - 6x = 4x \\implies x = 12\\text{ cm}$。",
-      "answer_type": "fill_in"
+      "question_md": "兩條相距 $d$ 的無限長平行直導線，分別通以同方向的電流 $I_1$ 與 $I_2$。關於兩導線之間磁力的交互作用，下列敘述何者正確？",
+      "options": [
+        "(A) 彼此互相排斥，每單位長度受力與 $d^2$ 成反比",
+        "(B) 彼此互相吸引，每單位長度受力與 $d$ 成反比",
+        "(C) 彼此互相吸引，每單位長度受力與 $d^2$ 成反比",
+        "(D) 彼此互相排斥，每單位長度受力與 $d$ 成反比"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "同向電流互相吸引，且每單位長度作用力 $\\dfrac{F}{L} = \\dfrac{\\mu_0 I_1 I_2}{2\\pi d}$ 與距離 $d$ 成反比。"
     },
     {
       "exercise_id": "ex3",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於靜電場、電位以及帶電粒子在均勻磁場中的運動，下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 帶電粒子在均勻磁場中的迴旋週期與粒子的速率無關",
+        "(B) 在靜電平衡的金屬導體內部，電場為零且電位必為零",
+        "(C) 帶負電的粒子在靜電力作用下會自動從高電位移動到低電位",
+        "(D) 電力線永遠垂直於等位面，且指向電位降低的方向",
+        "(E) 帶電粒子垂直射入均勻磁場作圓周運動時，磁力對粒子不作功"
+      ],
+      "answer": "(A)(D)(E)",
+      "answer_display": "(A)(D)(E)",
+      "explanation_md": "(D)(E)(A) 皆正確。(B) 錯誤，導體內部電場為零、電位處處相等（等位體），但電位不一定為零。(C) 錯誤，負電荷在電場中受靜電力作用會往電位較高處移動（電位能降低）。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "一長螺線管總長 $0.50\\ \\text{m}$、均勻密繞 $1000$ 匝導線，通以 $5.0\\ \\text{A}$ 的穩定電流。已知 $\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{T}\\cdot\\text{m/A}$，試求螺線管中心軸附近的磁場強度大小為何（以 $\\pi$ 表示）？",
+      "answer": "4pi x 10⁻³ T",
+      "answer_display": "$4\\pi \\times 10^{-3}\\ \\text{T}$",
+      "explanation_md": "單位長度匝數 $n = \\dfrac{1000}{0.50} = 2000\\ \\text{m}^{-1}$。內部磁場 $B = \\mu_0 n I = (4\\pi \\times 10^{-7}) \\times 2000 \\times 5.0 = 4\\pi \\times 10^{-3}\\ \\text{T}$。"
+    },
+    {
+      "exercise_id": "ex5",
       "type": "calculation",
       "level": "advanced",
-      "question_md": "一長為 $50\\text{ cm}$ 的均勻長直螺線管，總共密繞了 $1000$ 匝導線，通以 $2.0\\text{ A}$ 的穩定電流。求此螺線管中央內部的磁場強度為多少特斯拉？（已知 $\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{T}\\cdot\\text{m/A}$，答案以 $\\pi$ 表示或取小數至有效位數）",
-      "answer": "1.6π×10^-3 T（約 5.03×10^-3 T）",
-      "explanation_md": "螺線管單位長度匝數 $n = \\frac{N}{L} = \\frac{1000}{0.50\\text{ m}} = 2000\\text{ 匝/m}$。由安培定律推導之螺線管內部磁場公式：$B = \\mu_0 n I = (4\\pi \\times 10^{-7}) \\times 2000 \\times 2.0 = 1.6\\pi \\times 10^{-3}\\text{ T} \\approx 5.03 \\times 10^{-3}\\text{ T}$。",
-      "answer_type": "calculation",
-      "answer_display": "$1.6\\pi  \\times 10^{-3} T（約 5.03 \\times 10^{-3} T）$"
+      "question_md": "在真空中固定一點電荷 $Q = +2.0 \\times 10^{-6}\\ \\text{C}$。今將另一點電荷 $q = +1.0 \\times 10^{-6}\\ \\text{C}$ 從距 $Q$ 為 $0.20\\ \\text{m}$ 處移動至距 $Q$ 為 $0.60\\ \\text{m}$ 處（已知 $k = 9.0 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$）。試求此過程中靜電力對 $q$ 所作的功為多少焦耳？",
+      "answer": "0.06 J",
+      "answer_display": "$0.06\\ \\text{J}$",
+      "explanation_md": "靜電力作功等於電位能的減少量 $W = U_{\\text{初}} - U_{\\text{末}} = kQq\\left(\\dfrac{1}{r_1} - \\dfrac{1}{r_2}\\right)$：\n$$W = (9.0 \\times 10^9)(2.0 \\times 10^{-6})(1.0 \\times 10^{-6})\\left(\\frac{1}{0.20} - \\frac{1}{0.60}\\right) = 0.018 \\times \\frac{10}{3} = 0.06\\ \\text{J}$$"
     }
   ],
-  "extensions": []
+  "prerequisite_notes": [
+    "等速率圓周運動與向心力",
+    "向量合成與右手螺旋定則（外積方向）",
+    "功與位能的保守力概念"
+  ]
 }

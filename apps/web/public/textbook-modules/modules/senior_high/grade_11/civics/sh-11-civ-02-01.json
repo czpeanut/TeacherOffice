@@ -33,10 +33,8 @@
     "區辨社會保險、社會救助與社會福利／津貼的運作原理與財源差異，並分析高齡少子化對我國社會安全網的挑戰"
   ],
   "prerequisites": [
-    "jh-9-civ-02-01",
-    "sh-11-civ-01-01"
+    "jh-9-civ-02-01"
   ],
-  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c1",
@@ -88,8 +86,8 @@
           "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-1-1：勞動三權運作與勞資爭議處理流程",
-          "alt_text": "勞動三權運作與勞資爭議處理流程",
-          "code": "flowchart TD\n  A[團結權<br/>勞工依法組成工會] --> B[團體協商權<br/>與資方談判勞動條件]\n  B -->|協商達成共識| C[簽訂團體協約]\n  B -->|協商破裂| D[勞資爭議調解]\n  D -->|調解不成立且<br/>投票過半| E[爭議權：合法罷工]"
+          "code": "flowchart TD\n  A[團結權<br/>勞工依法組成工會] --> B[團體協商權<br/>與資方談判勞動條件]\n  B -->|協商達成共識| C[簽訂團體協約]\n  B -->|協商破裂| D[勞資爭議調解]\n  D -->|調解不成立且<br/>投票過半| E[爭議權：合法罷工]",
+          "alt_text": "圖 2-1-1：勞動三權運作與勞資爭議處理流程"
         }
       ],
       "common_mistakes": [
@@ -153,8 +151,8 @@
           "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-1-2：羅倫茲曲線（Lorenz Curve）與吉尼係數面積示意圖",
-          "alt_text": "羅倫茲曲線（Lorenz Curve）與吉尼係數面積示意圖",
-          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 340\" width=\"420\" height=\"340\">\n  <rect x=\"0\" y=\"0\" width=\"420\" height=\"340\" fill=\"#ffffff\"/>\n  <!-- Grid & Axes -->\n  <line x1=\"60\" y1=\"280\" x2=\"360\" y2=\"280\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"280\" x2=\"60\" y2=\"30\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <line x1=\"360\" y1=\"280\" x2=\"360\" y2=\"30\" stroke=\"#cbd5e1\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"60\" y1=\"30\" x2=\"360\" y2=\"30\" stroke=\"#cbd5e1\" stroke-dasharray=\"4,4\"/>\n  <!-- Perfect Equality Line -->\n  <line x1=\"60\" y1=\"280\" x2=\"360\" y2=\"30\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <!-- Lorenz Curve -->\n  <path d=\"M 60 280 Q 220 265 360 30\" fill=\"#dbeafe\" fill-opacity=\"0.55\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <!-- Labels -->\n  <text x=\"210\" y=\"315\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">家戶／人口累積百分比（由低所得至高所得）</text>\n  <text x=\"22\" y=\"155\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\" transform=\"rotate(-90 22 155)\">所得累積百分比</text>\n  <text x=\"175\" y=\"135\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\" transform=\"rotate(-39 175 135)\">完全均等線（45°）</text>\n  <text x=\"215\" y=\"190\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e40af\">面積 A</text>\n  <text x=\"295\" y=\"250\" font-size=\"14\" font-weight=\"bold\" fill=\"#475569\">面積 B</text>\n  <text x=\"250\" y=\"218\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">羅倫茲曲線</text>\n  <text x=\"52\" y=\"295\" font-size=\"11\" fill=\"#475569\">0%</text>\n  <text x=\"350\" y=\"295\" font-size=\"11\" fill=\"#475569\">100%</text>\n  <text x=\"32\" y=\"35\" font-size=\"11\" fill=\"#475569\">100%</text>\n</svg>"
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 340\" width=\"420\" height=\"340\">\n  <rect x=\"0\" y=\"0\" width=\"420\" height=\"340\" fill=\"#ffffff\"/>\n  <!-- Grid & Axes -->\n  <line x1=\"60\" y1=\"280\" x2=\"360\" y2=\"280\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"280\" x2=\"60\" y2=\"30\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <line x1=\"360\" y1=\"280\" x2=\"360\" y2=\"30\" stroke=\"#cbd5e1\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"60\" y1=\"30\" x2=\"360\" y2=\"30\" stroke=\"#cbd5e1\" stroke-dasharray=\"4,4\"/>\n  <!-- Perfect Equality Line -->\n  <line x1=\"60\" y1=\"280\" x2=\"360\" y2=\"30\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <!-- Lorenz Curve -->\n  <path d=\"M 60 280 Q 220 265 360 30\" fill=\"#dbeafe\" fill-opacity=\"0.55\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <!-- Labels -->\n  <text x=\"210\" y=\"315\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">家戶／人口累積百分比（由低所得至高所得）</text>\n  <text x=\"22\" y=\"155\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\" transform=\"rotate(-90 22 155)\">所得累積百分比</text>\n  <text x=\"175\" y=\"135\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\" transform=\"rotate(-39 175 135)\">完全均等線（45°）</text>\n  <text x=\"215\" y=\"190\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e40af\">面積 A</text>\n  <text x=\"295\" y=\"250\" font-size=\"14\" font-weight=\"bold\" fill=\"#475569\">面積 B</text>\n  <text x=\"250\" y=\"218\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">羅倫茲曲線</text>\n  <text x=\"52\" y=\"295\" font-size=\"11\" fill=\"#475569\">0%</text>\n  <text x=\"350\" y=\"295\" font-size=\"11\" fill=\"#475569\">100%</text>\n  <text x=\"32\" y=\"35\" font-size=\"11\" fill=\"#475569\">100%</text>\n</svg>",
+          "alt_text": "圖 2-1-2：羅倫茲曲線（Lorenz Curve）與吉尼係數面積示意圖"
         }
       ],
       "common_mistakes": [
@@ -218,8 +216,8 @@
           "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 2-1-3：我國社會安全網的三道防線架構",
-          "alt_text": "我國社會安全網的三道防線架構",
-          "code": "flowchart TD\n  A[個人與家庭面臨生活風險<br/>疾病、失業、老化、貧窮] --> B[第一道防線：社會保險<br/>健保、勞保、就保、國保]\n  B --> C[第二道防線：社會福利服務<br/>長照2.0、育兒與身障支持]\n  C -->|仍無法維持基本生活| D[最後防線：社會救助<br/>低收入戶補助與急難救助]"
+          "code": "flowchart TD\n  A[個人與家庭面臨生活風險<br/>疾病、失業、老化、貧窮] --> B[第一道防線：社會保險<br/>健保、勞保、就保、國保]\n  B --> C[第二道防線：社會福利服務<br/>長照2.0、育兒與身障支持]\n  C -->|仍無法維持基本生活| D[最後防線：社會救助<br/>低收入戶補助與急難救助]",
+          "alt_text": "圖 2-1-3：我國社會安全網的三道防線架構"
         }
       ],
       "common_mistakes": [
@@ -304,5 +302,6 @@
       "answer_display": "1. 提高費率／延後請領：增加勞資保費負擔並衝擊勞工退休預期；2. 政府預算撥補：以全體稅收支應特定職業保險，易產生排擠其他公共預算與跨族群公平性爭議。",
       "explanation_md": "年金改革本質上是「繳費者（在職世代）、領取者（退休世代）與納稅人（全體國民）」之間的資源與風險重新分配，不存在零代價的完美方案。"
     }
-  ]
+  ],
+  "prerequisite_notes": []
 }

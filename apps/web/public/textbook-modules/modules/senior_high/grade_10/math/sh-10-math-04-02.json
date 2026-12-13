@@ -16,78 +16,71 @@
     "parent_section_id": null,
     "difficulty": 3,
     "tags": [
+      "108課綱",
+      "高一數學",
+      "三角比",
       "廣義角",
       "同界角",
-      "三角比化簡",
       "極坐標",
-      "坐標轉換",
-      "108課綱"
+      "參考角"
     ],
-    "estimated_minutes": 40
+    "estimated_minutes": 50
   },
-  "prerequisites": [],
-  "prerequisite_notes": [],
+  "learning_objectives": [
+    "理解標準位置角與同界角的意義，並能利用終邊坐標 (x, y) 計算任意廣義角的三角比",
+    "熟練四象限三角比的正負號判別，並掌握「奇變偶不變，正負看象限」的廣義角化簡口訣",
+    "理解極坐標 [r, θ] 的表示法，並能熟練進行極坐標與直角坐標 (x, y) 的雙向轉換與距離計算"
+  ],
+  "prerequisites": [
+    "sh-10-math-04-01"
+  ],
   "concepts": [
     {
-      "concept_id": "c-01",
-      "title": "觀念一：廣義角、同界角與廣義角三角比定義及化簡",
+      "concept_id": "c1",
+      "title": "觀念一：廣義角定義、同界角與四象限正負號",
       "highlight_box": {
-        "label": "核心公式",
-        "content_md": "1. **同界角**：在標準位置角下，具相同終邊的兩角 $\\theta_1, \\theta_2$ 滿足 $\\theta_1 - \\theta_2 = 360^\\circ \\cdot k$（$k \\in \\mathbb{Z}$）。最小正同界角介於 $[0^\\circ, 360^\\circ)$。\n2. **廣義角三角比定義**：設 $\\theta$ 終邊上一異於原點之點 $P(x, y)$，令 $r = \\sqrt{x^2 + y^2} > 0$，則：\n   $$\\sin\\theta = \\frac{y}{r},\\qquad \\cos\\theta = \\frac{x}{r},\\qquad \\tan\\theta = \\frac{y}{x}\\ (x \\neq 0)$$\n3. **平方與商數恆等式**：$\\sin^2\\theta + \\cos^2\\theta = 1$；$\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$（$\\cos\\theta \\neq 0$）。\n4. **三角比化簡總口訣（將 $\\theta$ 暫視為銳角）**：「**奇變偶不變，正負看象限**」\n   - 遇 $90^\\circ \\cdot (\\text{奇數}) \\pm \\theta$：$\\sin \\leftrightarrow \\cos$（正餘互換）。\n   - 遇 $180^\\circ \\cdot k \\pm \\theta$：函數名稱不變。\n   - 負角性質：$\\sin(-\\theta) = -\\sin\\theta$、$\\cos(-\\theta) = \\cos\\theta$、$\\tan(-\\theta) = -\\tan\\theta$。"
+        "label": "廣義角三角比定義",
+        "content_md": "在坐標平面上，設標準位置角 $\\theta$ 的終邊上任取異於原點的一點 $P(x, y)$，且 $r = \\overline{OP} = \\sqrt{x^2 + y^2} > 0$，則：\n$$\\sin\\theta = \\dfrac{y}{r}, \\qquad \\cos\\theta = \\dfrac{x}{r}, \\qquad \\tan\\theta = \\dfrac{y}{x} \\ (x \\neq 0)$$\n- **同界角**：兩角 $\\alpha, \\beta$ 終邊相同 $\\iff \\alpha - \\beta = 360^\\circ k$（$k \\in \\mathbb{Z}$），其三角比完全相等。"
       },
-      "markdown_content": "將角的始邊固定在直角坐標平面的 **$x$ 軸正向**、頂點置於原點 $O$，逆時針旋轉為正角、順時針旋轉為負角，稱為**標準位置角**。這讓我們擺脫直角三角形銳角 $0^\\circ < \\theta < 90^\\circ$ 的限制，將三角比推廣到任意實數角度。\n\n### 1. 各象限正負與象限角（軸上角）\n因為距離 $r = \\sqrt{x^2+y^2}$ 恆為正數，所以 $\\sin\\theta$ 的正負完全取決於 $y$ 坐標、$\\cos\\theta$ 取決於 $x$ 坐標、$\\tan\\theta$ 取決於 $\\frac{y}{x}$。記憶口訣為「**一全正、二 $\\sin$ 正、三 $\\tan$ 正、四 $\\cos$ 正**」（依序為：全 $\\rightarrow \\sin \\rightarrow \\tan \\rightarrow \\cos$）。\n\n### 2. 利用參考角快速求值\n計算任何非軸上角 $\\theta$ 的三角比時，可先透過同界角化為 $[0^\\circ, 360^\\circ)$ 內的角，再看其終邊與 **$x$ 軸**所夾的銳角（稱為**參考角** $\\alpha$）：數值大小等於 $\\alpha$ 的三角比，再依 $\\theta$ 所在象限冠上正負號即可！例如 $\\sin 240^\\circ$ 在第三象限為負，參考角為 $240^\\circ - 180^\\circ = 60^\\circ$，故 $\\sin 240^\\circ = -\\sin 60^\\circ = -\\frac{\\sqrt{3}}{2}$。",
+      "markdown_content": "為了處理鈍角、平角、負角與超過 $360^\\circ$ 的旋轉角，我們將角的頂點固定在原點 $O$、始邊固定在 $+x$ 軸，逆時針旋轉為正角、順時針為負角，稱為**標準位置角**。\n\n### 一、四象限正負號規律（ASTC 口訣）\n因為 $r > 0$，所以 $\\sin\\theta$ 的正負看 $y$、$\\cos\\theta$ 的正負看 $x$、$\\tan\\theta$ 的正負看 $x, y$ 是否同號：\n- **第一象限（A: All）**：$\\sin, \\cos, \\tan$ 皆正。\n- **第二象限（S: Sin）**：僅 $\\sin > 0$。\n- **第三象限（T: Tan）**：僅 $\\tan > 0$。\n- **第四象限（C: Cos）**：僅 $\\cos > 0$。\n\n### 二、象限角的三角比（$0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$）\n直接在單位圓上取點 $(1, 0), (0, 1), (-1, 0), (0, -1)$ 代入 $\\dfrac{y}{r}, \\dfrac{x}{r}, \\dfrac{y}{x}$ 即可立即讀出，切勿死背。",
       "tables": [
         {
-          "caption": "象限角與各象限三角比正負符號總整理",
+          "caption": "象限角三角比速查表（r = 1）",
           "headers": [
-            "角度位置／象限",
-            "代表角度／範圍",
-            "$\\sin\\theta = \\frac{y}{r}$",
-            "$\\cos\\theta = \\frac{x}{r}$",
-            "$\\tan\\theta = \\frac{y}{x}$"
+            "角度 θ",
+            "單位圓上終邊點",
+            "sin θ",
+            "cos θ",
+            "tan θ"
           ],
           "rows": [
             [
-              "第一象限",
-              "$0^\\circ < \\theta < 90^\\circ$",
-              "$+$",
-              "$+$",
-              "$+$"
+              "$0^\\circ$（或 $360^\\circ$）",
+              "$(1, 0)$",
+              "$0$",
+              "$1$",
+              "$0$"
             ],
             [
-              "第二象限",
-              "$90^\\circ < \\theta < 180^\\circ$",
-              "$+$",
-              "$-$",
-              "$-$"
+              "$90^\\circ$",
+              "$(0, 1)$",
+              "$1$",
+              "$0$",
+              "無意義（分母為 $0$）"
             ],
             [
-              "第三象限",
-              "$180^\\circ < \\theta < 270^\\circ$",
-              "$-$",
-              "$-$",
-              "$+$"
+              "$180^\\circ$",
+              "$(-1, 0)$",
+              "$0$",
+              "$-1$",
+              "$0$"
             ],
             [
-              "第四象限",
-              "$270^\\circ < \\theta < 360^\\circ$",
-              "$-$",
-              "$+$",
-              "$-$"
-            ],
-            [
-              "正 $x$ 軸 / 正 $y$ 軸",
-              "$0^\\circ$ / $90^\\circ$",
-              "$0$ / $1$",
-              "$1$ / $0$",
-              "$0$ / 無意義"
-            ],
-            [
-              "負 $x$ 軸 / 負 $y$ 軸",
-              "$180^\\circ$ / $270^\\circ$",
-              "$0$ / $-1$",
-              "$-1$ / $0$",
-              "$0$ / 無意義"
+              "$270^\\circ$",
+              "$(0, -1)$",
+              "$-1$",
+              "$0$",
+              "無意義（分母為 $0$）"
             ]
           ]
         }
@@ -96,86 +89,69 @@
         {
           "visual_id": "v1-1",
           "kind": "svg",
-          "caption": "圖 4-2-1：標準位置角終邊點 P(x, y) 定義與四象限三角比正負口訣示意圖",
-          "alt_text": "左圖顯示第二象限標準位置角 θ 與終邊點 P(x, y) 及距離 r；右圖顯示一全正、二 sin 正、三 tan 正、四 cos 正的象限口訣",
-          "code": "<svg viewBox=\"0 0 460 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left: Standard position angle in Q2 -->\n  <rect x=\"10\" y=\"10\" width=\"220\" height=\"175\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <line x1=\"25\" y1=\"125\" x2=\"215\" y2=\"125\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <line x1=\"130\" y1=\"25\" x2=\"130\" y2=\"175\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text x=\"208\" y=\"120\" font-size=\"11\" fill=\"#475569\">x</text>\n  <text x=\"135\" y=\"33\" font-size=\"11\" fill=\"#475569\">y</text>\n  <!-- Terminal ray to P(-3,4) -> (70, 45) -->\n  <line x1=\"130\" y1=\"125\" x2=\"70\" y2=\"45\" stroke=\"#0284c7\" stroke-width=\"2.5\"/>\n  <line x1=\"70\" y1=\"45\" x2=\"70\" y2=\"125\" stroke=\"#94a3b8\" stroke-width=\"1.4\" stroke-dasharray=\"3,3\"/>\n  <path d=\"M 155,125 A 25,25 0 0,0 115,105\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <text x=\"142\" y=\"98\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">θ</text>\n  <circle cx=\"70\" cy=\"45\" r=\"4\" fill=\"#0284c7\"/>\n  <text x=\"65\" y=\"36\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">P(x, y)</text>\n  <text x=\"108\" y=\"80\" font-size=\"12\" font-weight=\"bold\" fill=\"#0284c7\">r</text>\n  <text x=\"120\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">r = √(x²+y²) &gt; 0</text>\n\n  <!-- Right: Quadrant Signs -->\n  <rect x=\"240\" y=\"10\" width=\"210\" height=\"175\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"345\" y=\"29\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0f172a\">各象限為正的三角比</text>\n  <line x1=\"255\" y1=\"105\" x2=\"435\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <line x1=\"345\" y1=\"38\" x2=\"345\" y2=\"172\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <!-- Q1 -->\n  <text x=\"390\" y=\"68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f766e\">I：全正</text>\n  <text x=\"390\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">sin, cos, tan (+)</text>\n  <!-- Q2 -->\n  <text x=\"300\" y=\"68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0284c7\">II：sin 正</text>\n  <text x=\"300\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">x&lt;0, y&gt;0</text>\n  <!-- Q3 -->\n  <text x=\"300\" y=\"135\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#9333ea\">III：tan 正</text>\n  <text x=\"300\" y=\"153\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">x&lt;0, y&lt;0</text>\n  <!-- Q4 -->\n  <text x=\"390\" y=\"135\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ea580c\">IV：cos 正</text>\n  <text x=\"390\" y=\"153\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">x&gt;0, y&lt;0</text>\n</svg>"
+          "caption": "圖 4-2-1：標準位置角終邊點 P(x, y) 與四象限三角比正負號 (ASTC) 示意圖",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 250\" width=\"460\" height=\"250\">\n  <defs>\n    <marker id=\"arrow-421\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"460\" height=\"250\" fill=\"#ffffff\"/>\n  <!-- 坐標軸 原點 (230, 125) -->\n  <line x1=\"50\" y1=\"125\" x2=\"410\" y2=\"125\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#arrow-421)\"/>\n  <line x1=\"230\" y1=\"230\" x2=\"230\" y2=\"20\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#arrow-421)\"/>\n  <circle cx=\"230\" cy=\"125\" r=\"82\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <!-- 第二象限終邊 P(x, y) -> (165, 74) -->\n  <line x1=\"230\" y1=\"125\" x2=\"165\" y2=\"74\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <circle cx=\"165\" cy=\"74\" r=\"4\" fill=\"#2563eb\"/>\n  <path d=\"M 258 125 A 28 28 0 0 0 208 107\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n  <text x=\"246\" y=\"100\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">θ</text>\n  <text x=\"102\" y=\"68\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\" font-family=\"sans-serif\">P(x, y)</text>\n  <!-- ASTC 標籤 -->\n  <text x=\"318\" y=\"58\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\" font-family=\"sans-serif\">I: All (+)</text>\n  <text x=\"65\" y=\"52\" font-size=\"12\" font-weight=\"bold\" fill=\"#0284c7\" font-family=\"sans-serif\">II: sin (+)</text>\n  <text x=\"65\" y=\"205\" font-size=\"12\" font-weight=\"bold\" fill=\"#9333ea\" font-family=\"sans-serif\">III: tan (+)</text>\n  <text x=\"318\" y=\"205\" font-size=\"12\" font-weight=\"bold\" fill=\"#ea580c\" font-family=\"sans-serif\">IV: cos (+)</text>\n  <text x=\"414\" y=\"129\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">x</text>\n  <text x=\"225\" y=\"14\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">y</text>\n</svg>",
+          "alt_text": "圖 4-2-1：標準位置角終邊點 P(x, y) 與四象限三角比正負號 (ASTC) 示意圖"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「已知 $\\theta$ 是第二象限角，化簡 $\\cos(90^\\circ + \\theta)$ 時，因為 $90^\\circ + \\theta$ 跑到第三象限，所以 $\\cos(90^\\circ + \\theta)$ 等於 $-\\sin\\theta$ 還是 $+\\sin\\theta$？」",
-          "correction": "使用『奇變偶不變，正負看象限』口訣時，**務必一律假設 $\\theta$ 為第一象限銳角**！因為恆等式對所有角度都成立，若將 $\\theta$ 當銳角，則 $90^\\circ + \\theta$ 落於第二象限，此時原函數 $\\cos$ 在第二象限為負，且遇 $90^\\circ$（奇數倍）須變換為 $\\sin$，因此恆得 $\\cos(90^\\circ + \\theta) = -\\sin\\theta$。"
-        },
-        {
-          "myth": "「$\\tan 90^\\circ = 0$，因為 $90^\\circ$ 在 $y$ 軸上。」",
-          "correction": "錯！在 $90^\\circ$ 終邊上任取點 $(0, 1)$，由於 $\\tan 90^\\circ = \\frac{y}{x} = \\frac{1}{0}$ 分母為 $0$，因此 $\\tan 90^\\circ$ 與 $\\tan 270^\\circ$ 皆為**無意義**；反而是 $\\tan 0^\\circ = \\tan 180^\\circ = \\frac{0}{\\pm 1} = 0$。"
+          "myth": "知道 $\\theta$ 的終邊在直線 $y = -2x$ 上，就直接取點 $(1, -2)$ 算三角比。",
+          "correction": "錯！直線 $y = -2x$ 穿過第二與第四象限！若未限定 $\\theta$ 在哪一象限，必須分兩種情況討論：第四象限取 $(1, -2)$，第二象限取 $(-1, 2)$。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e1-1",
-          "title": "範例 1：已知三角比值與象限求其他三角比",
-          "problem_md": "已知 $\\theta$ 為第三象限角，且 $\\cos\\theta = -\\frac{5}{13}$，求 $\\sin\\theta$ 與 $\\tan\\theta$ 的值。",
-          "hint_md": "由定義 $\\cos\\theta = \\frac{x}{r} = \\frac{-5}{13}$ 可設 $x=-5, r=13$，再依第三象限 $y<0$ 求出 $y$。",
-          "solution_md": "1. 由廣義角定義 $\\cos\\theta = \\frac{x}{r} = -\\frac{5}{13}$，因 $r > 0$ 且 $\\theta$ 在第三象限（$x < 0, y < 0$），取終邊上一點 $P(x, y)$ 令 $x = -5,\\ r = 13$。\n2. 由 $x^2 + y^2 = r^2$ 得：\n   $$y = -\\sqrt{13^2 - (-5)^2} = -\\sqrt{144} = -12$$\n3. 代入定義求值：\n   $$\\sin\\theta = \\frac{y}{r} = -\\frac{12}{13}, \\qquad \\tan\\theta = \\frac{y}{x} = \\frac{-12}{-5} = \\frac{12}{5}$$",
-          "answer_md": "$\\sin\\theta=-\\dfrac{12}{13}$，$\\tan\\theta=\\dfrac{12}{5}$"
-        },
-        {
-          "example_id": "e1-2",
-          "title": "範例 2：廣義角三角比與轉換公式化簡",
-          "problem_md": "計算 $\\sin 210^\\circ \\cdot \\cos(-300^\\circ) + \\tan 135^\\circ \\cdot \\sin 90^\\circ$ 的值。",
-          "hint_md": "分別利用負角性質與同界角／參考角算出每一項的三角比值。",
-          "solution_md": "1. **逐項求值**：\n   - $\\sin 210^\\circ = \\sin(180^\\circ + 30^\\circ) = -\\sin 30^\\circ = -\\frac{1}{2}$。\n   - $\\cos(-300^\\circ) = \\cos 300^\\circ = \\cos(360^\\circ - 60^\\circ) = \\cos 60^\\circ = \\frac{1}{2}$。\n   - $\\tan 135^\\circ = \\tan(180^\\circ - 45^\\circ) = -\\tan 45^\\circ = -1$。\n   - $\\sin 90^\\circ = 1$。\n2. **代回計算**：\n   $$\\left(-\\frac{1}{2}\\right) \\times \\frac{1}{2} + (-1) \\times 1 = -\\frac{1}{4} - 1 = -\\frac{5}{4}$$",
-          "answer_md": "$-\\dfrac{5}{4}$"
+          "title": "範例 1：已知象限角單一三角比求其餘三角比",
+          "problem_md": "設 $\\theta$ 為第三象限角，且 $\\cos\\theta = -\\dfrac{4}{5}$，試求 $\\sin\\theta$ 與 $\\tan\\theta$ 的值。",
+          "hint_md": "設終邊上一點 $P(x, y)$ 滿足 $x = -4, r = 5$，依第三象限特徵決定 $y$ 的負號。",
+          "solution_md": "1. **求終邊坐標 $(x, y)$**：\n   由 $\\cos\\theta = \\dfrac{x}{r} = -\\dfrac{4}{5}$，可取 $r = 5, x = -4$。\n   因 $\\theta$ 在第三象限，故 $y < 0$，由 $x^2 + y^2 = r^2$ 得：\n   $$y = -\\sqrt{5^2 - (-4)^2} = -3$$\n2. **代入定義求值**：\n   $$\\sin\\theta = \\dfrac{y}{r} = -\\dfrac{3}{5}, \\qquad \\tan\\theta = \\dfrac{y}{x} = \\dfrac{-3}{-4} = \\dfrac{3}{4}$$",
+          "answer_md": "$\\sin\\theta = -\\dfrac{3}{5}$，$\\tan\\theta = \\dfrac{3}{4}$"
         }
       ]
     },
     {
-      "concept_id": "c-02",
-      "title": "觀念二：極坐標與直角坐標的互換",
+      "concept_id": "c2",
+      "title": "觀念二：廣義角化為銳角（奇變偶不變，正負看象限）",
       "highlight_box": {
-        "label": "核心公式",
-        "content_md": "設平面上極點 $O$ 對應直角坐標原點 $(0,0)$，極軸對應正 $x$ 軸：\n1. **極坐標 $[r, \\theta]$ $\\rightarrow$ 直角坐標 $(x, y)$**（$r \\ge 0$）：\n   $$x = r\\cos\\theta,\\qquad y = r\\sin\\theta$$\n2. **直角坐標 $(x, y)$ $\\rightarrow$ 極坐標 $[r, \\theta]$**（取 $0^\\circ \\le \\theta < 360^\\circ$）：\n   $$r = \\sqrt{x^2 + y^2},\\qquad \\cos\\theta = \\frac{x}{r},\\quad \\sin\\theta = \\frac{y}{r}$$\n3. **極坐標兩點幾何應用**：若 $A[r_1, \\theta_1]$、$B[r_2, \\theta_2]$，則 $\\angle AOB$ 夾角為 $\\Delta\\theta = |\\theta_1 - \\theta_2|$，且 $\\triangle OAB$ 面積為 $\\frac{1}{2}r_1 r_2 \\sin\\Delta\\theta$（兩邊夾一角）。"
+        "label": "廣義角化簡口訣",
+        "content_md": "將任意角寫成 $90^\\circ \\cdot k \\pm \\theta$（視 $\\theta$ 為銳角）的形式：\n1. **函數名稱（奇變偶不變）**：\n   - 若 $k$ 為**偶數**（$0^\\circ, 180^\\circ, 360^\\circ$）：函數名稱**不變**（$\\sin \\to \\sin$、$\\cos \\to \\cos$）。\n   - 若 $k$ 為**奇數**（$90^\\circ, 270^\\circ$）：正餘互換（$\\sin \\leftrightarrow \\cos$）。\n2. **正負符號（正負看象限）**：\n   將 $\\theta$ 視為銳角，判斷**原角**所在的象限，取**原函數**在該象限的正負號。"
       },
-      "markdown_content": "除了用水平與鉛直距離 $(x, y)$ 定位平面上的點外，雷達、航空與航海常採用「**極徑 $r$（離原點距離）＋極角 $\\theta$（與基準方向逆時針夾角）**」的極坐標表示法，記為 **$[r, \\theta]$**（注意使用中括號與直角坐標的小括號區分）。\n\n### 1. 極坐標的表示非唯一性\n極點（原點）的極徑為 $0$，其角度可為任意值，即 $[0, \\theta]$ 皆代表原點。對於非原點之點，由於 $\\theta$ 的同界角無限多，因此 $[r, \\theta]$ 與 $[r, \\theta + 360^\\circ k]$（$k \\in \\mathbb{Z}$）代表平面上同一個點；高中課綱通常約定極徑 $r \\ge 0$ 且主極角 $\\theta \\in [0^\\circ, 360^\\circ)$。\n\n### 2. 由直角坐標反推極角的步驟\n先算出極徑 $r = \\sqrt{x^2 + y^2}$，再根據 $(x, y)$ 所在的**象限**（或坐標軸）配合特殊角三角比精確定位 $\\theta$。千萬不要只算 $\\tan\\theta = \\frac{y}{x}$ 就下判斷，因為第一、三象限的 $\\tan$ 值同為正，第二、四象限同為負。",
+      "markdown_content": "除了直接用「奇變偶不變，正負看象限」進行代數化簡外，常見的具體角度（如 $120^\\circ, 210^\\circ, 315^\\circ$）也可以用「**參考角法**」秒殺：\n1. 先將角度利用同界角加減 $360^\\circ$ 調整到 $[0^\\circ, 360^\\circ)$ 之間。\n2. 找出終邊與 **$x$ 軸**所夾的銳角 $\\alpha$（即參考角）：\n   - 第二象限：$\\alpha = 180^\\circ - \\theta$\n   - 第三象限：$\\alpha = \\theta - 180^\\circ$\n   - 第四象限：$\\alpha = 360^\\circ - \\theta$\n3. 數值大小等於該參考角 $\\alpha$ 的三角比，再依原角象限補上正負號即可。",
       "tables": [
         {
-          "caption": "常見直角坐標與極坐標轉換範例對照表",
+          "caption": "常見廣義角化簡對照表（視 θ 為銳角）",
           "headers": [
-            "直角坐標 $(x, y)$",
-            "所在象限／軸",
-            "極徑 $r$",
-            "極角 $\\theta$（$[0^\\circ, 360^\\circ)$）",
-            "極坐標 $[r, \\theta]$"
+            "原三角比",
+            "原角所在象限",
+            "奇變偶不變結果"
           ],
           "rows": [
             [
-              "$(2, 2\\sqrt{3})$",
-              "第一象限",
-              "$4$",
-              "$60^\\circ$",
-              "$[4, 60^\\circ]$"
+              "$\\sin(180^\\circ - \\theta)$",
+              "第二象限（$\\sin > 0$）",
+              "$+\\sin\\theta$"
             ],
             [
-              "$(-3, 3)$",
-              "第二象限",
-              "$3\\sqrt{2}$",
-              "$135^\\circ$",
-              "$[3\\sqrt{2}, 135^\\circ]$"
+              "$\\cos(180^\\circ - \\theta)$",
+              "第二象限（$\\cos < 0$）",
+              "$-\\cos\\theta$"
             ],
             [
-              "$(-\\sqrt{3}, -1)$",
-              "第三象限",
-              "$2$",
-              "$210^\\circ$",
-              "$[2, 210^\\circ]$"
+              "$\\sin(180^\\circ + \\theta)$",
+              "第三象限（$\\sin < 0$）",
+              "$-\\sin\\theta$"
             ],
             [
-              "$(0, -5)$",
-              "負 $y$ 軸",
-              "$5$",
-              "$270^\\circ$",
-              "$[5, 270^\\circ]$"
+              "$\\cos(90^\\circ + \\theta)$",
+              "第二象限（$\\cos < 0$）",
+              "$-\\sin\\theta$"
+            ],
+            [
+              "$\\sin(270^\\circ + \\theta)$",
+              "第四象限（$\\sin < 0$）",
+              "$-\\cos\\theta$"
             ]
           ]
         }
@@ -183,30 +159,61 @@
       "visuals": [
         {
           "visual_id": "v2-1",
-          "kind": "svg",
-          "caption": "圖 4-2-2：極坐標 P[r, θ] 與直角坐標 P(x, y) 幾何轉換關係圖",
-          "alt_text": "展示極點 O、極軸與點 P 的距離 r 及極角 θ，並虛線標示 x = r cosθ 與 y = r sinθ",
-          "code": "<svg viewBox=\"0 0 380 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"360\" height=\"170\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <!-- Axes -->\n  <line x1=\"60\" y1=\"145\" x2=\"340\" y2=\"145\" stroke=\"#64748b\" stroke-width=\"1.8\"/>\n  <line x1=\"90\" y1=\"25\" x2=\"90\" y2=\"165\" stroke=\"#94a3b8\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <!-- Polar ray to P(250, 55) -->\n  <line x1=\"90\" y1=\"145\" x2=\"250\" y2=\"55\" stroke=\"#0284c7\" stroke-width=\"2.6\"/>\n  <!-- Projections -->\n  <line x1=\"250\" y1=\"55\" x2=\"250\" y2=\"145\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"90\" y1=\"55\" x2=\"250\" y2=\"55\" stroke=\"#0f766e\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <!-- Angle arc -->\n  <path d=\"M 135,145 A 45,45 0 0,0 129,123\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2\"/>\n  <text x=\"148\" y=\"133\" font-size=\"13\" font-weight=\"bold\" fill=\"#ea580c\">θ</text>\n  <!-- Points and Labels -->\n  <circle cx=\"90\" cy=\"145\" r=\"4\" fill=\"#0f172a\"/>\n  <text x=\"74\" y=\"160\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">O(極點)</text>\n  <text x=\"330\" y=\"160\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#475569\">極軸 (x軸正向)</text>\n  <circle cx=\"250\" cy=\"55\" r=\"4.5\" fill=\"#0284c7\"/>\n  <text x=\"260\" y=\"48\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0369a1\">P[r, θ] = (x, y)</text>\n  <text x=\"162\" y=\"92\" font-size=\"13\" font-weight=\"bold\" fill=\"#0284c7\">r</text>\n  <text x=\"170\" y=\"162\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">x = r cosθ</text>\n  <text x=\"260\" y=\"104\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">y = r sinθ</text>\n</svg>"
+          "kind": "mermaid",
+          "caption": "圖 4-2-2：廣義角三角比化簡標準流程圖",
+          "code": "flowchart TD\n  A[\"讀取三角比 f(90°·k ± θ)\"] --> B[\"視 θ 為銳角<br/>判定 90°·k ± θ 所在象限\"]\n  B --> C[\"決定正負號：<br/>看原函數 f 在該象限之符號\"]\n  C --> D{\"k 為奇數或偶數\"}\n  D -- k 為偶數 --> E[\"函數名稱不變\"]\n  D -- k 為奇數 --> F[\"sin 與 cos 互換\"]",
+          "alt_text": "圖 4-2-2：廣義角三角比化簡標準流程圖"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「將直角坐標 $(-2, -2)$ 化為極坐標時，因為 $\\tan\\theta = \\frac{-2}{-2} = 1$，所以 $\\theta = 45^\\circ$，極坐標為 $[2\\sqrt{2}, 45^\\circ]$。」",
-          "correction": "錯！$(-2, -2)$ 位於**第三象限**，而 $45^\\circ$ 位於第一象限！必須加上 $180^\\circ$ 取第三象限角 $\\theta = 180^\\circ + 45^\\circ = 225^\\circ$，正確極坐標為 $[2\\sqrt{2}, 225^\\circ]$。"
-        },
-        {
-          "myth": "「平面上兩點 $A[3, 40^\\circ]$ 與 $B[5, 40^\\circ]$ 的距離可直接相減得 $2$，那 $C[3, 20^\\circ]$ 與 $D[5, 80^\\circ]$ 的距離也是看比例或直接算直角座標差。」",
-          "correction": "僅當兩點在「同射線」或「反方向射線」上才能直接加減極徑；一般情況須先轉回直角坐標，或結合下一節的餘弦定理 $\\overline{CD}^2 = 3^2 + 5^2 - 2(3)(5)\\cos(80^\\circ - 20^\\circ)$ 求解。"
+          "myth": "化簡 $\\cos(90^\\circ + \\theta)$ 時，因為變成了 $\\sin\\theta$，就看第二象限的 $\\sin$ 是正的而寫成 $+\\sin\\theta$。",
+          "correction": "錯！正負號永遠看「**原函數**」在原角象限的符號！原函數是 $\\cos$，第二象限的 $\\cos$ 為負，故 $\\cos(90^\\circ + \\theta) = -\\sin\\theta$。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e2-1",
-          "title": "範例 3：極坐標與直角坐標的雙向轉換",
-          "problem_md": "(1) 將極坐標 $A[6, 150^\\circ]$ 轉換為直角坐標 $(x, y)$。\n(2) 將直角坐標 $B(2\\sqrt{3}, -2)$ 轉換為極坐標 $[r, \\theta]$（其中 $r > 0,\\ 0^\\circ \\le \\theta < 360^\\circ$）。",
-          "hint_md": "(1) 直接代入 $x=r\\cos\\theta, y=r\\sin\\theta$；(2) 先算 $r$，再依點 $B$ 在第四象限求極角。",
-          "solution_md": "1. **極坐標轉直角坐標**：\n   - $x = 6\\cos 150^\\circ = 6 \\times \\left(-\\frac{\\sqrt{3}}{2}\\right) = -3\\sqrt{3}$\n   - $y = 6\\sin 150^\\circ = 6 \\times \\frac{1}{2} = 3$\n   - 故 $A$ 的直角坐標為 $(-3\\sqrt{3}, 3)$。\n2. **直角坐標轉極坐標**：\n   - $r = \\sqrt{(2\\sqrt{3})^2 + (-2)^2} = \\sqrt{12 + 4} = \\sqrt{16} = 4$。\n   - 因 $\\cos\\theta = \\frac{2\\sqrt{3}}{4} = \\frac{\\sqrt{3}}{2}$ 且 $\\sin\\theta = \\frac{-2}{4} = -\\frac{1}{2}$，點 $B$ 在第四象限，故參考角為 $30^\\circ$，得 $\\theta = 360^\\circ - 30^\\circ = 330^\\circ$。\n   - 故 $B$ 的極坐標為 $[4, 330^\\circ]$。",
-          "answer_md": "(1) $(-3\\sqrt{3},3)$；(2) $[4,330^\\circ]$"
+          "title": "範例 1：特殊廣義角混合求值",
+          "problem_md": "計算 $\\sin 150^\\circ \\cdot \\cos 240^\\circ + \\tan 135^\\circ \\cdot \\cos(-300^\\circ)$ 的值。",
+          "hint_md": "先處理負角同界角 $-300^\\circ + 360^\\circ = 60^\\circ$，再將各角化為參考銳角求值。",
+          "solution_md": "1. **逐項化簡求值**：\n   - $\\sin 150^\\circ = \\sin(180^\\circ - 30^\\circ) = \\sin 30^\\circ = \\dfrac{1}{2}$\n   - $\\cos 240^\\circ = \\cos(180^\\circ + 60^\\circ) = -\\cos 60^\\circ = -\\dfrac{1}{2}$\n   - $\\tan 135^\\circ = \\tan(180^\\circ - 45^\\circ) = -\\tan 45^\\circ = -1$\n   - $\\cos(-300^\\circ) = \\cos 60^\\circ = \\dfrac{1}{2}$\n2. **代入計算**：\n   $$\\text{原式} = \\left(\\dfrac{1}{2}\\right)\\left(-\\dfrac{1}{2}\\right) + (-1)\\left(\\dfrac{1}{2}\\right) = -\\dfrac{1}{4} - \\dfrac{1}{2} = -\\dfrac{3}{4}$$",
+          "answer_md": "$-\\dfrac{3}{4}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：極坐標 $[r, \\theta]$ 與直角坐標互換",
+      "highlight_box": {
+        "label": "極坐標與直角坐標轉換公式",
+        "content_md": "設點 $P$ 的直角坐標為 $(x, y)$，極坐標為 $[r, \\theta]$（$r \\ge 0$）：\n1. **極坐標 $\\to$ 直角坐標**：\n   $$x = r\\cos\\theta, \\qquad y = r\\sin\\theta$$\n2. **直角坐標 $\\to$ 極坐標**：\n   $$r = \\sqrt{x^2 + y^2}, \\qquad \\cos\\theta = \\dfrac{x}{r}, \\ \\sin\\theta = \\dfrac{y}{r}$$"
+      },
+      "markdown_content": "極坐標以原點為極點、$+x$ 軸為極軸，用「距離 $r$」與「方向角 $\\theta$」來定位平面上的點 $[r, \\theta]$。\n\n### 極坐標下的旋轉與兩點距離\n- **旋轉變換**：若將極坐標 $[r, \\theta]$ 繞原點逆時針旋轉 $\\alpha$ 角，新坐標直接為 $[r, \\theta + \\alpha]$（不需繁瑣的三角計算）。\n- **兩點距離公式**：若兩點極坐標為 $A[r_1, \\theta_1]$ 與 $B[r_2, \\theta_2]$，其夾角為 $|\\theta_1 - \\theta_2|$，由餘弦定理可得距離平方為 $\\overline{AB}^2 = r_1^2 + r_2^2 - 2r_1 r_2\\cos(\\theta_1 - \\theta_2)$；特別當 $|\\theta_1 - \\theta_2| = 90^\\circ$ 時，直接用畢氏定理 $\\sqrt{r_1^2 + r_2^2}$。",
+      "tables": [],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 4-2-3：極坐標 [r, θ] 與直角坐標 (r cos θ, r sin θ) 幾何對應圖",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 220\" width=\"420\" height=\"220\">\n  <defs>\n    <marker id=\"arrow-423\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"420\" height=\"220\" fill=\"#ffffff\"/>\n  <line x1=\"40\" y1=\"175\" x2=\"380\" y2=\"175\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#arrow-423)\"/>\n  <line x1=\"90\" y1=\"205\" x2=\"90\" y2=\"20\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#arrow-423)\"/>\n  <!-- 點 P(290, 65) -->\n  <line x1=\"90\" y1=\"175\" x2=\"290\" y2=\"65\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <line x1=\"290\" y1=\"65\" x2=\"290\" y2=\"175\" stroke=\"#94a3b8\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <rect x=\"278\" y=\"163\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  <path d=\"M 135 175 A 45 45 0 0 0 129 154\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <circle cx=\"290\" cy=\"65\" r=\"4.5\" fill=\"#2563eb\"/>\n  <text x=\"384\" y=\"179\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">x（極軸）</text>\n  <text x=\"85\" y=\"14\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">y</text>\n  <text x=\"74\" y=\"190\" font-size=\"11\" fill=\"#334155\" font-family=\"sans-serif\">O</text>\n  <text x=\"142\" y=\"165\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">θ</text>\n  <text x=\"180\" y=\"110\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\" font-family=\"sans-serif\">r</text>\n  <text x=\"265\" y=\"52\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\" font-family=\"sans-serif\">P[r, θ] = (r cos θ, r sin θ)</text>\n  <text x=\"175\" y=\"193\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">x = r cos θ</text>\n  <text x=\"298\" y=\"125\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">y = r sin θ</text>\n</svg>",
+          "alt_text": "圖 4-2-3：極坐標 [r, θ] 與直角坐標 (r cos θ, r sin θ) 幾何對應圖"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "將點 $(-1, -\\sqrt{3})$ 轉為極坐標時，因為 $\\tan\\theta = \\dfrac{-\\sqrt{3}}{-1} = \\sqrt{3}$，就直接寫成 $\\theta = 60^\\circ$。",
+          "correction": "錯！$\\tan 60^\\circ$ 與 $\\tan 240^\\circ$ 都等於 $\\sqrt{3}$。點 $(-1, -\\sqrt{3})$ 位於第三象限，因此極角應為 $180^\\circ + 60^\\circ = 240^\\circ$，極坐標為 $[2, 240^\\circ]$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：直角坐標與極坐標轉換及旋轉",
+          "problem_md": "已知點 $A$ 的直角坐標為 $(3, -3\\sqrt{3})$：\n(1) 求點 $A$ 的極坐標 $[r, \\theta]$（其中 $r > 0, 0^\\circ \\le \\theta < 360^\\circ$）。\n(2) 若將點 $A$ 繞原點 $O$ 逆時針旋轉 $120^\\circ$ 得到點 $B$，求點 $B$ 的直角坐標。",
+          "hint_md": "先算 $r = \\sqrt{x^2 + y^2}$，再由點在第四象限判定 $\\theta$；旋轉後極角加 $120^\\circ$，再轉回直角坐標。",
+          "solution_md": "1. **求極坐標 $[r, \\theta]$**：\n   $$r = \\sqrt{3^2 + (-3\\sqrt{3})^2} = \\sqrt{9 + 27} = 6$$\n   由 $\\cos\\theta = \\dfrac{3}{6} = \\dfrac{1}{2}$ 且 $\\sin\\theta = \\dfrac{-3\\sqrt{3}}{6} = -\\dfrac{\\sqrt{3}}{2}$，得知 $\\theta$ 在第四象限，故 $\\theta = 300^\\circ$。\n   點 $A$ 的極坐標為 $[6, 300^\\circ]$。\n2. **旋轉並轉回直角坐標**：\n   逆時針旋轉 $120^\\circ$ 後，點 $B$ 的極角為 $300^\\circ + 120^\\circ = 420^\\circ$（同界角 $60^\\circ$），故 $B[6, 60^\\circ]$。\n   轉回直角坐標：\n   $$B = (6\\cos 60^\\circ, 6\\sin 60^\\circ) = (3, 3\\sqrt{3})$$",
+          "answer_md": "(1) $[6, 300^\\circ]$；(2) $B(3, 3\\sqrt{3})$"
         }
       ]
     }
@@ -216,37 +223,68 @@
       "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "若廣義角 $\\theta$ 滿足 $\\sin\\theta < 0$ 且 $\\tan\\theta > 0$，則 $\\theta$ 為第幾象限角？",
+      "question_md": "已知標準位置角 $\\theta$ 的終邊通過點 $P(-8, 15)$，則 $\\sin\\theta + \\cos\\theta$ 的值為何？",
       "options": [
-        "(A) 第一象限角",
-        "(B) 第三象限角",
-        "(C) 第二象限角",
-        "(D) 第四象限角"
+        "(A) $-\\dfrac{23}{17}$",
+        "(B) $\\dfrac{23}{17}$",
+        "(C) $\\dfrac{7}{17}$",
+        "(D) $-\\dfrac{7}{17}$"
       ],
-      "answer": "(B)",
-      "explanation_md": "因為 $\\sin\\theta = \\frac{y}{r} < 0$ 表示 $y < 0$（位於第三或第四象限），而 $\\tan\\theta = \\frac{y}{x} > 0$ 表示 $x, y$ 同號（位於第一或第三象限），取交集即知 $\\theta$ 為第三象限角。",
-      "answer_type": "single_choice"
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "計算 $r = \\sqrt{(-8)^2 + 15^2} = \\sqrt{64 + 225} = 17$。\n由廣義角定義得 $\\sin\\theta = \\dfrac{15}{17}$、$\\cos\\theta = -\\dfrac{8}{17}$，故：\n$$\\sin\\theta + \\cos\\theta = \\dfrac{15}{17} - \\dfrac{8}{17} = \\dfrac{7}{17}$$"
     },
     {
       "exercise_id": "ex2",
-      "type": "fill_in",
-      "level": "intermediate",
-      "question_md": "化簡並求值：$\\cos^2 25^\\circ + \\cos^2 65^\\circ + \\sin 150^\\circ + \\cos 180^\\circ = $ ______。（以最簡分數作答）",
-      "answer": "1/2",
-      "explanation_md": "利用餘角關係 $\\cos 65^\\circ = \\sin(90^\\circ - 65^\\circ) = \\sin 25^\\circ$，故 $\\cos^2 25^\\circ + \\cos^2 65^\\circ = \\cos^2 25^\\circ + \\sin^2 25^\\circ = 1$。再代入 $\\sin 150^\\circ = \\frac{1}{2}$ 與 $\\cos 180^\\circ = -1$，總和為 $1 + \\frac{1}{2} + (-1) = \\frac{1}{2}$。",
-      "answer_type": "fill_in",
-      "answer_display": "$\\dfrac{1}{2}$"
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "計算 $\\cos 120^\\circ + \\sin 210^\\circ + \\tan 315^\\circ$ 的值為何？",
+      "options": [
+        "(A) $-2$",
+        "(B) $-1$",
+        "(C) $0$",
+        "(D) $1$"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "各角化為參考角求值：\n$$\\cos 120^\\circ = -\\dfrac{1}{2}, \\qquad \\sin 210^\\circ = -\\dfrac{1}{2}, \\qquad \\tan 315^\\circ = -1$$\n相加得 $-\\dfrac{1}{2} - \\dfrac{1}{2} - 1 = -2$。"
     },
     {
       "exercise_id": "ex3",
-      "type": "calculation",
+      "type": "multi_choice",
       "level": "intermediate",
-      "question_md": "在極坐標平面上，極點為 $O$，已知兩點 $P[4, 30^\\circ]$ 與 $Q[6, 150^\\circ]$。\n(1) 試求 $\\triangle OPQ$ 的面積。\n(2) 將點 $Q$ 化為直角坐標 $(x, y)$。",
-      "answer": "(1) 6√3；(2) (-3√3, 3)",
-      "explanation_md": "1. **求 $\\triangle OPQ$ 面積**：\n   $O$ 為極點，故 $\\overline{OP} = 4$、$\\overline{OQ} = 6$，且夾角 $\\angle POQ = 150^\\circ - 30^\\circ = 120^\\circ$。\n   由面積公式得 $\\triangle OPQ = \\frac{1}{2} \\times 4 \\times 6 \\times \\sin 120^\\circ = 12 \\times \\frac{\\sqrt{3}}{2} = 6\\sqrt{3}$。\n2. **求 $Q$ 的直角坐標**：\n   $x = 6\\cos 150^\\circ = 6 \\times \\left(-\\frac{\\sqrt{3}}{2}\\right) = -3\\sqrt{3}$，$y = 6\\sin 150^\\circ = 6 \\times \\frac{1}{2} = 3$，故 $Q(-3\\sqrt{3}, 3)$。",
-      "answer_type": "calculation",
-      "answer_display": "$(1)\\ 6\\sqrt{3}$；$(2)\\ (-3\\sqrt{3}, 3)$"
+      "question_md": "坐標平面上有一點 $P$ 的直角坐標為 $(-2\\sqrt{3}, 2)$，下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 點 $P$ 的極坐標亦可表示為 $[4, -150^\\circ]$",
+        "(B) 若另一點 $Q$ 的極坐標為 $[3, 60^\\circ]$，則線段 $\\overline{PQ} = 5$",
+        "(C) 點 $P$ 的極坐標 $[r, \\theta]$（$r > 0, 0^\\circ \\le \\theta < 360^\\circ$）為 $[4, 120^\\circ]$",
+        "(D) 點 $P$ 到原點 $O$ 的距離 $r = 4$",
+        "(E) 將點 $P$ 繞原點逆時針旋轉 $90^\\circ$ 後，新點的極坐標可表示為 $[4, 240^\\circ]$"
+      ],
+      "answer": "(B)(D)(E)",
+      "answer_display": "(B)(D)(E)",
+      "explanation_md": "(D) 正確：$r = \\sqrt{(-2\\sqrt{3})^2 + 2^2} = \\sqrt{12 + 4} = 4$。\n(C) 錯誤：$\\cos\\theta = -\\dfrac{\\sqrt{3}}{2}, \\sin\\theta = \\dfrac{1}{2}$，故 $\\theta = 150^\\circ$，極坐標為 $[4, 150^\\circ]$。\n(A) 錯誤：$-150^\\circ$ 與 $210^\\circ$ 同界，正確負角應為 $-210^\\circ$。\n(B) 正確：$P[4, 150^\\circ]$ 與 $Q[3, 60^\\circ]$ 的夾角為 $150^\\circ - 60^\\circ = 90^\\circ$，由畢氏定理 $\\overline{PQ} = \\sqrt{4^2 + 3^2} = 5$。\n(E) 正確：$150^\\circ + 90^\\circ = 240^\\circ$，故為 $[4, 240^\\circ]$。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "設 $\\theta$ 為第四象限角且 $\\sin\\theta = -\\dfrac{5}{13}$，則 $\\tan\\theta$ 的值為$\\underline{\\hspace{2cm}}$。",
+      "answer": "-5/12",
+      "answer_display": "$-\\dfrac{5}{12}$",
+      "explanation_md": "因 $\\theta$ 在第四象限，故 $\\cos\\theta > 0$：$\\cos\\theta = \\sqrt{1 - \\left(-\\dfrac{5}{13}\\right)^2} = \\dfrac{12}{13}$。\n因此 $\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta} = \\dfrac{-\\frac{5}{13}}{\\frac{12}{13}} = -\\dfrac{5}{12}$。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "設 $\\theta$ 為銳角，試化簡並求下列算式之值：\n$$\\dfrac{\\sin(180^\\circ + \\theta)\\cos(270^\\circ - \\theta)}{\\cos(90^\\circ + \\theta)\\sin(360^\\circ - \\theta)} + \\sin^2(90^\\circ + \\theta) + \\sin^2(180^\\circ - \\theta)$$",
+      "answer": "2",
+      "answer_display": "$2$",
+      "explanation_md": "1. **利用「奇變偶不變，正負看象限」逐項化簡**：\n   - $\\sin(180^\\circ + \\theta) = -\\sin\\theta$，$\\cos(270^\\circ - \\theta) = -\\sin\\theta$\n   - $\\cos(90^\\circ + \\theta) = -\\sin\\theta$，$\\sin(360^\\circ - \\theta) = -\\sin\\theta$\n   - $\\sin(90^\\circ + \\theta) = \\cos\\theta$，$\\sin(180^\\circ - \\theta) = \\sin\\theta$\n2. **代回原式化簡**：\n   $$\\text{原式} = \\dfrac{(-\\sin\\theta)(-\\sin\\theta)}{(-\\sin\\theta)(-\\sin\\theta)} + \\cos^2\\theta + \\sin^2\\theta = 1 + 1 = 2$$"
     }
   ],
-  "extensions": []
+  "prerequisite_notes": [
+    "坐標平面四象限與畢氏定理"
+  ]
 }

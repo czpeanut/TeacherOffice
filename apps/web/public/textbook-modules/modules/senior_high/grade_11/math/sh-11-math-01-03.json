@@ -22,52 +22,55 @@
       "數B",
       "平面向量",
       "線性組合",
-      "分點公式",
-      "向量內積",
+      "內積",
       "正射影",
       "柯西不等式"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 65
   },
+  "learning_objectives": [
+    "理解平面向量的線性組合、分點公式與三點共線定理，並能計算向量係數與區域面積",
+    "熟練向量內積的幾何與坐標定義，並能應用於求夾角、垂直判定、三角形面積與柯西不等式",
+    "掌握向量正射影的推導與計算，並能轉化為點到直線的距離、投影點與對稱點問題"
+  ],
   "prerequisites": [],
-  "prerequisite_notes": [],
   "concepts": [
     {
-      "concept_id": "c-01",
-      "title": "觀念一：平面向量的幾何加減、係數積與線性組合（數A / 數B 共通）",
+      "concept_id": "c1",
+      "title": "觀念一：平面向量的線性組合、分點公式與共線定理",
       "highlight_box": {
-        "label": "核心公式：分點、共線與重心",
-        "content_md": "1. **坐標表示法**：若 $A(x_1, y_1),\\ B(x_2, y_2)$，則 $\\overrightarrow{AB} = (x_2 - x_1, y_2 - y_1)$，長度 $|\\overrightarrow{AB}| = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$。\n2. **分點公式**：若 $P$ 在線段 $AB$ 上且 $\\overline{AP} : \\overline{PB} = m : n$，對平面上任一點 $O$：\n   $$\\overrightarrow{OP} = \\frac{n}{m+n}\\overrightarrow{OA} + \\frac{m}{m+n}\\overrightarrow{OB}$$\n3. **三點共線定理（數A重點）**：設 $\\overrightarrow{OP} = x\\overrightarrow{OA} + y\\overrightarrow{OB}$（$O$ 不在直線 $AB$ 上），則 **$A, B, P$ 三點共線 $\\iff x + y = 1$**。\n4. **三角形重心 $G$**：$\\overrightarrow{OG} = \\frac{1}{3}(\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC})$。"
+        "label": "線性組合與共線核心公式",
+        "content_md": "1. **平面向量基本定理**：若 $\\vec{a}, \\vec{b}$ 為平面上兩個不平行的非零向量，則平面上任一向量 $\\vec{v}$ 皆可唯一表為 $\\vec{v} = x\\vec{a} + y\\vec{b}$。\n2. **分點公式**：若 $P$ 在線段 $\\overline{AB}$ 上且 $\\overline{AP} : \\overline{PB} = m : n$，則對任意參考點 $O$：\n   $$\\vec{OP} = \\dfrac{n}{m+n}\\vec{OA} + \\dfrac{m}{m+n}\\vec{OB}$$\n3. **三點共線定理**：相異三點 $A, B, P$ 共線 $\\iff \\vec{OP} = \\alpha\\vec{OA} + \\beta\\vec{OB}$ 且 $\\alpha + \\beta = 1$（參考點 $O$ 不在直線 $AB$ 上）。"
       },
-      "markdown_content": "向量同時具有「**大小**」與「**方向**」，在坐標化之後可以把幾何問題轉化為代數運算。\n\n### 線性組合與斜坐標網格（數A / 數B 核心）\n給定兩條不平行的非零向量 $\\vec{u}, \\vec{v}$，平面上任意向量 $\\vec{w}$ 都可以**唯一**寫成 $\\vec{w} = x\\vec{u} + y\\vec{v}$ 的形式。\n- **共線與平行判定**：設 $\\vec{a} = (a_1, a_2)$、$\\vec{b} = (b_1, b_2)$ 為非零向量，則 $\\vec{a} // \\vec{b} \\iff \\vec{a} = t\\vec{b}\\ (t\\in\\mathbb{R}) \\iff a_1 b_2 - a_2 b_1 = 0$。\n- **終點區域判斷（線性組合係數和）**：若 $\\overrightarrow{OP} = x\\overrightarrow{OA} + y\\overrightarrow{OB}$：\n  - 當 $x + y = 1$ 且 $x \\ge 0, y \\ge 0$ 時，$P$ 落在**線段 $AB$** 上。\n  - 當 $0 \\le x \\le 1$ 且 $0 \\le y \\le 1$ 時，$P$ 落在以 $\\overrightarrow{OA}, \\overrightarrow{OB}$ 為鄰邊的**平行四邊形內部及邊界**。\n  - 當 $x \\ge 0, y \\ge 0$ 且 $x + y \\le 1$ 時，$P$ 落在 **$\\triangle OAB$ 內部及邊界**。",
+      "markdown_content": "線性組合是將幾何位置轉化為代數係數的核心工具。只要選定兩個不共線的基底向量 $\\vec{OA}, \\vec{OB}$，平面上所有點的位置就能透過係數 $(x, y)$ 精準定位。\n\n### 一、係數條件與幾何區域的對應\n設 $\\vec{OP} = x\\vec{OA} + y\\vec{OB}$，點 $P$ 所落的位置由 $(x, y)$ 的不等式決定：\n- **$x + y = 1$**：直線 $AB$（若 $x \\ge 0, y \\ge 0$ 則為線段 $\\overline{AB}$）。\n- **$x \\ge 0, y \\ge 0, x + y \\le 1$**：$\\triangle OAB$ 的內部及邊界。\n- **$0 \\le x \\le 1, 0 \\le y \\le 1$**：以 $\\vec{OA}, \\vec{OB}$ 為鄰邊的平行四邊形內部及邊界。\n\n### 二、線性組合區域面積公式\n若 $a_1 \\le x \\le a_2$ 且 $b_1 \\le y \\le b_2$，則點 $P$ 所構成平行四邊形的面積為：\n$$\\text{面積} = (a_2 - a_1)(b_2 - b_1) \\times |\\text{以 } \\vec{OA}, \\vec{OB} \\text{ 為鄰邊的平行四邊形面積}|$$",
       "tables": [
         {
-          "caption": "線性組合 $\\overrightarrow{OP} = x\\overrightarrow{OA} + y\\overrightarrow{OB}$ 係數條件與點 $P$ 軌跡對照表",
+          "caption": "線性組合 OP = x OA + y OB 之係數條件與幾何區域對照表",
           "headers": [
-            "係數 $x, y$ 條件",
-            "點 $P$ 所在幾何位置",
-            "常見延伸考法"
+            "係數 $(x, y)$ 條件",
+            "點 $P$ 所在幾何圖形",
+            "面積（設 $\\triangle OAB$ 面積為 $\\Delta$）"
           ],
           "rows": [
             [
               "$x + y = 1$",
-              "直線 $AB$ 上",
-              "孟氏定理替代解法、兩直線交點求比例"
+              "直線 $AB$",
+              "無面積（一維直線）"
             ],
             [
-              "$x + y = 1,\\ x \\ge 0,\\ y \\ge 0$",
-              "線段 $AB$ 上",
-              "分點公式求內分點坐標"
+              "$x \\ge 0, y \\ge 0, x + y = 1$",
+              "線段 $\\overline{AB}$",
+              "無面積（一維線段）"
             ],
             [
-              "$x + y \\le 1,\\ x \\ge 0,\\ y \\ge 0$",
-              "$\\triangle OAB$ 內部與邊界",
-              "面積計算與區域掃描"
+              "$x \\ge 0, y \\ge 0, x + y \\le 1$",
+              "$\\triangle OAB$ 內部含邊界",
+              "$\\Delta$"
             ],
             [
-              "$0 \\le x \\le 1,\\ 0 \\le y \\le 1$",
-              "平行四邊形 $OACB$ 內部與邊界",
-              "斜坐標系網格面積換算"
+              "$0 \\le x \\le 1, 0 \\le y \\le 1$",
+              "以 $\\vec{OA}, \\vec{OB}$ 為鄰邊的平行四邊形",
+              "$2\\Delta$"
             ]
           ]
         }
@@ -76,124 +79,149 @@
         {
           "visual_id": "v1-1",
           "kind": "svg",
-          "caption": "圖 1-3-1：線性組合係數區域（平行四邊形、線段 AB 與 △OAB 區域）",
-          "alt_text": "以 O 為起點、OA 與 OB 為鄰邊之平行四邊形，標出 x+y=1 的線段 AB 與陰影三角形區域",
-          "code": "<svg viewBox=\"0 0 380 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arrowBlue\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#2471a3\"/>\n    </marker>\n    <marker id=\"arrowRed\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#c0392b\"/>\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"372\" height=\"212\" rx=\"8\" fill=\"#fafafa\" stroke=\"#e0e0e0\"/>\n  <!-- Parallelogram O=(60,175), A=(210,175), B=(125,65), C=(275,65) -->\n  <!-- Triangle OAB fill -->\n  <polygon points=\"60,175 210,175 125,65\" fill=\"#d6eaf8\" opacity=\"0.8\"/>\n  <!-- Parallelogram dashed sides -->\n  <line x1=\"210\" y1=\"175\" x2=\"275\" y2=\"65\" stroke=\"#95a5a6\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"125\" y1=\"65\" x2=\"275\" y2=\"65\" stroke=\"#95a5a6\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <!-- Line AB (x+y=1) -->\n  <line x1=\"210\" y1=\"175\" x2=\"125\" y2=\"65\" stroke=\"#1e8449\" stroke-width=\"2.4\"/>\n  <!-- Vectors OA and OB -->\n  <line x1=\"60\" y1=\"175\" x2=\"204\" y2=\"175\" stroke=\"#2471a3\" stroke-width=\"2.5\" marker-end=\"url(#arrowBlue)\"/>\n  <line x1=\"60\" y1=\"175\" x2=\"122\" y2=\"69\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#arrowRed)\"/>\n  <!-- Origin & Labels -->\n  <circle cx=\"60\" cy=\"175\" r=\"3.5\" fill=\"#2c3e50\"/>\n  <text x=\"44\" y=\"188\" font-size=\"13\" font-weight=\"bold\" fill=\"#2c3e50\">O</text>\n  <text x=\"215\" y=\"185\" font-size=\"13\" font-weight=\"bold\" fill=\"#2471a3\">A (OA)</text>\n  <text x=\"115\" y=\"52\" font-size=\"13\" font-weight=\"bold\" fill=\"#c0392b\">B (OB)</text>\n  <text x=\"278\" y=\"62\" font-size=\"12\" fill=\"#7f8c8d\">C (OA+OB)</text>\n  <!-- Annotations -->\n  <text x=\"176\" y=\"114\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">x + y = 1 (線段 AB)</text>\n  <text x=\"92\" y=\"148\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f618d\">x+y ≤ 1</text>\n  <text x=\"86\" y=\"163\" font-size=\"11\" fill=\"#1f618d\">(x,y ≥ 0)</text>\n</svg>"
+          "caption": "圖 1-3-1：線性組合 OP = x OA + y OB 的斜坐標網格與共線條件 x + y = 1",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 240\" width=\"440\" height=\"240\">\n  <defs>\n    <marker id=\"arr-v1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0284c7\"/>\n    </marker>\n    <marker id=\"arr-v2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <rect width=\"440\" height=\"240\" fill=\"#ffffff\"/>\n  <!-- 三角形 OAB 填色: O(70,190), A(230,190), B(140,65) -->\n  <polygon points=\"70,190 230,190 140,65\" fill=\"#e0f2fe\" opacity=\"0.75\"/>\n  <!-- 平行四邊形補全 (70,190)-(230,190)-(300,65)-(140,65) -->\n  <line x1=\"230\" y1=\"190\" x2=\"300\" y2=\"65\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"140\" y1=\"65\" x2=\"300\" y2=\"65\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <!-- 共線 AB 延伸 -->\n  <line x1=\"115\" y1=\"30\" x2=\"260\" y2=\"232\" stroke=\"#16a34a\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\"/>\n  <!-- 向量 OA, OB, OP -->\n  <line x1=\"70\" y1=\"190\" x2=\"230\" y2=\"190\" stroke=\"#0284c7\" stroke-width=\"2.2\" marker-end=\"url(#arr-v1)\"/>\n  <line x1=\"70\" y1=\"190\" x2=\"140\" y2=\"65\" stroke=\"#0284c7\" stroke-width=\"2.2\" marker-end=\"url(#arr-v1)\"/>\n  <!-- P 在 AB 上 (t=0.4 -> x=0.6, y=0.4 -> (194, 140)) -->\n  <line x1=\"70\" y1=\"190\" x2=\"194\" y2=\"140\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#arr-v2)\"/>\n  <circle cx=\"70\" cy=\"190\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"194\" cy=\"140\" r=\"3.5\" fill=\"#dc2626\"/>\n  <!-- 標籤 -->\n  <text x=\"54\" y=\"202\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">O</text>\n  <text x=\"236\" y=\"195\" font-size=\"12\" fill=\"#0284c7\" font-family=\"sans-serif\">A (1, 0)</text>\n  <text x=\"128\" y=\"56\" font-size=\"12\" fill=\"#0284c7\" font-family=\"sans-serif\">B (0, 1)</text>\n  <text x=\"306\" y=\"68\" font-size=\"12\" fill=\"#64748b\" font-family=\"sans-serif\">(1, 1)</text>\n  <text x=\"202\" y=\"138\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">P</text>\n  <text x=\"255\" y=\"215\" font-size=\"11\" fill=\"#16a34a\" font-family=\"sans-serif\">x + y = 1（共線）</text>\n  <text x=\"105\" y=\"172\" font-size=\"11\" fill=\"#0369a1\" font-family=\"sans-serif\">x, y ≥ 0 且 x + y ≤ 1</text>\n</svg>",
+          "alt_text": "圖 1-3-1：線性組合 OP = x OA + y OB 的斜坐標網格與共線條件 x + y = 1"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "使用分點公式時把比例寫反：若 $\\overline{AP}:\\overline{PB} = 2:3$，誤寫成 $\\overrightarrow{OP} = \\frac{2}{5}\\overrightarrow{OA} + \\frac{3}{5}\\overrightarrow{OB}$。",
-          "correction": "分點公式必須「**交叉相乘**」！離 $B$ 越近（$n$ 越小）則 $\\overrightarrow{OB}$ 權重越高，正確為 $\\overrightarrow{OP} = \\frac{3}{5}\\overrightarrow{OA} + \\frac{2}{5}\\overrightarrow{OB}$。"
+          "myth": "套用分點公式時，若 $\\overline{AP} : \\overline{PB} = 2 : 3$，直接寫成 $\\vec{OP} = \\dfrac{2}{5}\\vec{OA} + \\dfrac{3}{5}\\vec{OB}$。",
+          "correction": "錯！分點公式必須「對角交叉相乘」，離 $A$ 較近（$2$）應乘以對邊的 $\\vec{OB}$，故正確為 $\\vec{OP} = \\dfrac{3}{5}\\vec{OA} + \\dfrac{2}{5}\\vec{OB}$。"
+        },
+        {
+          "myth": "在線性組合題型中，看到 $\\vec{OP} = x\\vec{OA} + y\\vec{OM}$ 就直接令 $x + y = 1$ 來判斷 $P, A, B$ 共線。",
+          "correction": "錯！必須先將基底統一改寫為 $\\vec{OA}$ 與 $\\vec{OB}$（例如若 $\\vec{OM} = \\frac{1}{2}\\vec{OB}$，則 $\\vec{OP} = x\\vec{OA} + \\frac{y}{2}\\vec{OB}$），才能使用係數和 $x + \\frac{y}{2} = 1$。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e1-1",
-          "title": "範例 1：兩中線/分點交點求線性組合",
-          "problem_md": "在 $\\triangle ABC$ 中，$D$ 在 $\\overline{BC}$ 上且 $\\overline{BD}:\\overline{DC} = 1:2$，$E$ 為 $\\overline{AC}$ 中點。若 $\\overline{AD}$ 與 $\\overline{BE}$ 交於 $P$，試以 $\\overrightarrow{AB}$ 與 $\\overrightarrow{AC}$ 表示 $\\overrightarrow{AP}$。",
-          "hint_md": "利用三點共線係數和為 $1$：先寫出 $\\overrightarrow{AP} = t\\overrightarrow{AD}$，再同時寫成 $\\overrightarrow{AB}$ 與 $\\overrightarrow{AE}$ 的係數和為 $1$。",
-          "solution_md": "1. 由分點公式，$\\overrightarrow{AD} = \\frac{2}{3}\\overrightarrow{AB} + \\frac{1}{3}\\overrightarrow{AC}$。\n2. 因 $A, P, D$ 共線，設 $\\overrightarrow{AP} = t\\overrightarrow{AD} = \\frac{2t}{3}\\overrightarrow{AB} + \\frac{t}{3}\\overrightarrow{AC}$。\n3. 因 $E$ 為 $\\overline{AC}$ 中點，$\\overrightarrow{AC} = 2\\overrightarrow{AE}$，代入得：\n   $$\\overrightarrow{AP} = \\frac{2t}{3}\\overrightarrow{AB} + \\frac{2t}{3}\\overrightarrow{AE}$$\n4. 因 $B, P, E$ 三點共線，係數和必須為 $1$：\n   $$\\frac{2t}{3} + \\frac{2t}{3} = 1 \\implies \\frac{4t}{3} = 1 \\implies t = \\frac{3}{4}$$\n5. 代回得 $\\overrightarrow{AP} = \\frac{1}{2}\\overrightarrow{AB} + \\frac{1}{4}\\overrightarrow{AC}$。",
-          "answer_md": "$\\overrightarrow{AP}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{4}\\overrightarrow{AC}$"
+          "title": "範例 1：利用三點共線定理求線段交點線性組合",
+          "problem_md": "在 $\\triangle OAB$ 中，設 $M$ 為 $\\overline{OA}$ 的中點，$N$ 在 $\\overline{OB}$ 上且 $\\overline{ON} : \\overline{NB} = 2 : 1$。若 $\\overline{AN}$ 與 $\\overline{BM}$ 相交於點 $P$，且 $\\vec{OP} = x\\vec{OA} + y\\vec{OB}$，試求數對 $(x, y)$。",
+          "hint_md": "分別利用 $P, B, M$ 共線與 $P, A, N$ 共線列出 $\\vec{OP}$ 的兩種表示法，再比較係數。",
+          "solution_md": "1. **利用 $P, B, M$ 共線**：\n   因 $\\vec{OM} = \\dfrac{1}{2}\\vec{OA}$，設 $\\vec{OP} = t\\vec{OB} + (1 - t)\\vec{OM} = \\dfrac{1 - t}{2}\\vec{OA} + t\\vec{OB}$。\n2. **利用 $P, A, N$ 共線**：\n   因 $\\vec{ON} = \\dfrac{2}{3}\\vec{OB}$，設 $\\vec{OP} = s\\vec{OA} + (1 - s)\\vec{ON} = s\\vec{OA} + \\dfrac{2(1 - s)}{3}\\vec{OB}$。\n3. **比較唯一係數**：\n   $$\\begin{cases} s = \\dfrac{1 - t}{2} \\\\ t = \\dfrac{2(1 - s)}{3} \\end{cases}$$\n   將第一式代入第二式：$3t = 2 - 2\\left(\\dfrac{1 - t}{2}\\right) = 1 + t \\implies 2t = 1 \\implies t = \\dfrac{1}{2}$。\n   代回得 $s = \\dfrac{1 - \\frac{1}{2}}{2} = \\dfrac{1}{4}$。\n   故數對 $(x, y) = \\left(\\dfrac{1}{4}, \\dfrac{1}{2}\\right)$。",
+          "answer_md": "$(x, y) = \\left(\\dfrac{1}{4}, \\dfrac{1}{2}\\right)$"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：線性組合所圍區域面積計算",
+          "problem_md": "已知平面上兩向量 $\\vec{a}, \\vec{b}$ 滿足 $|\\vec{a}| = 4$、$|\\vec{b}| = 3$，且兩向量夾角為 $60^\\circ$。若點 $P$ 滿足 $\\vec{OP} = x\\vec{a} + y\\vec{b}$，其中 $0 \\le x \\le 2$ 且 $-1 \\le y \\le 1$，試求所有點 $P$ 所圍成區域的面積。",
+          "hint_md": "先求出單位平行四邊形（$0 \\le x, y \\le 1$）的面積 $|\\vec{a}||\\vec{b}|\\sin 60^\\circ$，再乘上 $x, y$ 區間寬度的乘積。",
+          "solution_md": "1. **計算基底平行四邊形面積**：\n   $$A_0 = |\\vec{a}||\\vec{b}|\\sin 60^\\circ = 4 \\times 3 \\times \\dfrac{\\sqrt{3}}{2} = 6\\sqrt{3}$$\n2. **乘上係數伸縮倍率**：\n   $x$ 的寬度為 $2 - 0 = 2$，$y$ 的寬度為 $1 - (-1) = 2$，故所求區域面積為：\n   $$A = 2 \\times 2 \\times 6\\sqrt{3} = 24\\sqrt{3}$$",
+          "answer_md": "$24\\sqrt{3}$"
         }
       ]
     },
     {
-      "concept_id": "c-02",
-      "title": "觀念二：向量內積、夾角與柯西不等式（數A / 數B 共通）",
+      "concept_id": "c2",
+      "title": "觀念二：向量內積、夾角與柯西不等式",
       "highlight_box": {
-        "label": "內積雙定義與核心推論",
-        "content_md": "設 $\\vec{a} = (a_1, a_2)$， $\\vec{b} = (b_1, b_2)$，夾角為 $\\theta$（$0^\\circ \\le \\theta \\le 180^\\circ$）：\n1. **幾何定義**：$\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta$\n2. **坐標定義**：$\\vec{a} \\cdot \\vec{b} = a_1 b_1 + a_2 b_2$\n3. **垂直判定**：$\\vec{a} \\perp \\vec{b} \\iff \\vec{a} \\cdot \\vec{b} = 0$（當 $\\vec{a}, \\vec{b} \\neq \\vec{0}$）\n4. **三角形面積公式**：$\\triangle = \\frac{1}{2}\\sqrt{|\\vec{a}|^2|\\vec{b}|^2 - (\\vec{a}\\cdot\\vec{b})^2} = \\frac{1}{2}|a_1 b_2 - a_2 b_1|$（行列式 / 鞋帶公式）\n5. **柯西不等式**：$(a_1^2 + a_2^2)(b_1^2 + b_2^2) \\ge (a_1 b_1 + a_2 b_2)^2$，等號成立於 $\\vec{a} // \\vec{b}$（即 $\\frac{a_1}{b_1} = \\frac{a_2}{b_2}$）。"
+        "label": "內積與柯西不等式核心公式",
+        "content_md": "設 $\\vec{a} = (a_1, a_2)$、$\\vec{b} = (b_1, b_2)$，兩向量夾角為 $\\theta$（$0^\\circ \\le \\theta \\le 180^\\circ$）：\n1. **內積兩大定義**：$\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta = a_1 b_1 + a_2 b_2$\n2. **垂直條件**：$\\vec{a} \\perp \\vec{b} \\iff \\vec{a} \\cdot \\vec{b} = 0$\n3. **三角形面積**：$A = \\dfrac{1}{2}\\sqrt{|\\vec{a}|^2|\\vec{b}|^2 - (\\vec{a}\\cdot\\vec{b})^2} = \\dfrac{1}{2}|a_1 b_2 - a_2 b_1|$\n4. **柯西不等式**：$(a_1^2 + a_2^2)(b_1^2 + b_2^2) \\ge (a_1 b_1 + a_2 b_2)^2$，等號成立於 $\\vec{a} \\parallel \\vec{b}$。"
       },
-      "markdown_content": "內積是連接「幾何長度、角度」與「代數坐標」的橋樑，也是 108 課綱數A與數B共通的核心。\n\n### 內積的運算性質與展開技巧\n- $\\vec{a} \\cdot \\vec{a} = |\\vec{a}|^2$（**求未知向量長度 $|\\vec{a}+\\vec{b}|$ 時，永遠先平方！**）\n- $|\\vec{a} + t\\vec{b}|^2 = |\\vec{a}|^2 + 2t(\\vec{a}\\cdot\\vec{b}) + t^2|\\vec{b}|^2$，這是求最短距離或向量組合最小值的標準二次函數法。\n- **中線定理（巴氏定理）與餘弦定理**：皆可由 $|\\vec{a} - \\vec{b}|^2 = |\\vec{a}|^2 + |\\vec{b}|^2 - 2\\vec{a}\\cdot\\vec{b}$ 直接導出。\n\n### 柯西不等式的「內積本質」\n因為 $|\\cos\\theta| \\le 1$，所以 $|\\vec{a}\\cdot\\vec{b}| = |\\vec{a}||\\vec{b}||\\cos\\theta| \\le |\\vec{a}||\\vec{b}|$，兩邊平方即得柯西不等式 $|\\vec{a}|^2|\\vec{b}|^2 \\ge (\\vec{a}\\cdot\\vec{b})^2$。等號成立代表 $\\cos\\theta = \\pm 1$，亦即兩向量**平行（成比例）**。",
+      "markdown_content": "內積將兩個向量的長度與夾角資訊壓縮為一個實數，不僅能用來判定垂直與求夾角，更是解決平方和與一次式極值的強力工具。\n\n### 一、內積的運算性質與長度展開\n- **交換律與分配律**：$\\vec{a} \\cdot \\vec{b} = \\vec{b} \\cdot \\vec{a}$，$\\vec{a} \\cdot (\\vec{b} + \\vec{c}) = \\vec{a} \\cdot \\vec{b} + \\vec{a} \\cdot \\vec{c}$。\n- **長度平方公式**：\n  $$|\\vec{a} \\pm \\vec{b}|^2 = |\\vec{a}|^2 \\pm 2\\vec{a} \\cdot \\vec{b} + |\\vec{b}|^2$$\n  當題目給定兩向量的長度以及和（或差）向量的長度時，**「兩邊平方」**即可立即求出內積 $\\vec{a} \\cdot \\vec{b}$。\n\n### 二、柯西不等式的代數配對\n由 $|\\vec{a} \\cdot \\vec{b}| = |\\vec{a}||\\vec{b}||\\cos\\theta| \\le |\\vec{a}||\\vec{b}|$ 直接推得柯西不等式。遇到「已知平方和求一次式極值」或「已知一次式求平方和最小值」時，依「**（係數平方和）（變數平方和）$\\ge$（一次式）$^2$**」構造向量即可。",
       "tables": [
         {
-          "caption": "平面向量內積與平行/垂直條件總整理",
+          "caption": "向量內積符號與兩向量夾角關係表",
           "headers": [
-            "關係類型",
-            "幾何意義（夾角 $\\theta$）",
-            "內積 / 行列式條件",
-            "坐標檢驗式（設 $\\vec{a}=(a_1,a_2),\\ \\vec{b}=(b_1,b_2)$）"
+            "內積 $\\vec{a} \\cdot \\vec{b}$ 符號",
+            "夾角 $\\theta$ 範圍",
+            "幾何意義"
           ],
           "rows": [
             [
-              "夾銳角",
-              "$0^\\circ < \\theta < 90^\\circ$",
-              "$\\vec{a} \\cdot \\vec{b} > 0$（且不平行）",
-              "$a_1 b_1 + a_2 b_2 > 0$"
+              "$\\vec{a} \\cdot \\vec{b} > 0$",
+              "$0^\\circ \\le \\theta < 90^\\circ$",
+              "同向（$\\theta=0^\\circ$）或夾銳角"
             ],
             [
-              "互相垂直",
-              "$\\theta = 90^\\circ$",
               "$\\vec{a} \\cdot \\vec{b} = 0$",
-              "$a_1 b_1 + a_2 b_2 = 0$"
+              "$\\theta = 90^\\circ$",
+              "兩向量互相垂直（或含零向量）"
             ],
             [
-              "夾鈍角",
-              "$90^\\circ < \\theta < 180^\\circ$",
-              "$\\vec{a} \\cdot \\vec{b} < 0$（且不平行）",
-              "$a_1 b_1 + a_2 b_2 < 0$"
-            ],
-            [
-              "互相平行",
-              "$\\theta = 0^\\circ$ 或 $180^\\circ$",
-              "$|\\vec{a} \\cdot \\vec{b}| = |\\vec{a}||\\vec{b}|$",
-              "$a_1 b_2 - a_2 b_1 = 0$"
+              "$\\vec{a} \\cdot \\vec{b} < 0$",
+              "$90^\\circ < \\theta \\le 180^\\circ$",
+              "夾鈍角或反向（$\\theta=180^\\circ$）"
             ]
           ]
         }
       ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 1-3-2：平面向量長度、夾角與極值問題解題策略",
+          "code": "flowchart TD\n  A[\"檢視題目條件類型\"] --> B{\"條件形式？\"}\n  B -->|\"已知 |a|, |b|, |a ± b|\"| C[\"將 |a ± b|² 平方展開<br/>反求內積 a · b\"]\n  B -->|\"求幾何三角形內角\"| D[\"先將兩向量起點對齊<br/>再代 cos θ = (a·b)/(|a||b|)\"]\n  B -->|\"已知 x²+y² 求 ax+by 極值\"| E[\"套用柯西不等式<br/>等號成立於 x/a = y/b\"]",
+          "alt_text": "圖 1-3-2：平面向量長度、夾角與極值問題解題策略"
+        }
+      ],
       "common_mistakes": [
         {
-          "myth": "若 $\\vec{a} \\cdot \\vec{b} = \\vec{a} \\cdot \\vec{c}$ 且 $\\vec{a} \\neq \\vec{0}$，誤以為兩邊可以消去 $\\vec{a}$ 得到 $\\vec{b} = \\vec{c}$。",
-          "correction": "內積**沒有消去律**！$\\vec{a} \\cdot (\\vec{b} - \\vec{c}) = 0$ 只代表 $\\vec{a} \\perp (\\vec{b} - \\vec{c})$，意即 $\\vec{b}$ 與 $\\vec{c}$ 在 $\\vec{a}$ 方向上的投影相同，但兩向量未必相等。"
+          "myth": "在正三角形 $\\triangle ABC$（邊長為 $2$）中，直接計算 $\\vec{AB} \\cdot \\vec{BC} = 2 \\times 2 \\times \\cos 60^\\circ = 2$。",
+          "correction": "錯！$\\vec{AB}$ 與 $\\vec{BC}$ 並未共起點，將 $\\vec{AB}$ 平移使起點落在 $B$ 點後，兩向量的夾角為外角 $120^\\circ$，故 $\\vec{AB} \\cdot \\vec{BC} = 2 \\times 2 \\times \\cos 120^\\circ = -2$。"
         },
         {
-          "myth": "看到 $\\triangle ABC$ 中 $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} > 0$ 就認為 $\\angle A$ 是銳角，卻忽略兩向量是否「同起點」來求夾角。",
-          "correction": "求 $\\triangle ABC$ 的內角 $\\angle B$ 時，兩向量必須**同起點 $B$**（即 $\\overrightarrow{BA}$ 與 $\\overrightarrow{BC}$）。若用 $\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$，得到的是 $\\angle B$ 的**外角**餘弦值（差一個負號）！"
+          "myth": "使用柯西不等式求極值時，看到 $4x^2 + y^2 = 20$，直接把 $(4^2 + 1^2)$ 當成左邊括號。",
+          "correction": "錯！必須先將平方項寫成完全平方 $(2x)^2 + y^2 = 20$，再將向量設為 $\\vec{u} = (2x, y)$。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e2-1",
-          "title": "範例 2：平方展開求向量夾角與長度",
-          "problem_md": "已知 $|\\vec{a}| = 3$、$|\\vec{b}| = 5$，且 $|\\vec{a} + \\vec{b}| = 7$，試求 $\\vec{a}$ 與 $\\vec{b}$ 的夾角 $\\theta$ 以及 $|\\vec{a} - 2\\vec{b}|$。",
-          "solution_md": "1. **將 $|\\vec{a} + \\vec{b}| = 7$ 兩邊平方**：\n   $$|\\vec{a}|^2 + 2\\vec{a}\\cdot\\vec{b} + |\\vec{b}|^2 = 49 \\implies 9 + 2\\vec{a}\\cdot\\vec{b} + 25 = 49 \\implies \\vec{a}\\cdot\\vec{b} = \\frac{15}{2}$$\n2. **求夾角 $\\theta$**：\n   $$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = \\frac{15/2}{3 \\times 5} = \\frac{1}{2} \\implies \\theta = 60^\\circ\\ (\\text{或 }\\frac{\\pi}{3})$$\n3. **求 $|\\vec{a} - 2\\vec{b}|$**：\n   $$|\\vec{a} - 2\\vec{b}|^2 = |\\vec{a}|^2 - 4\\vec{a}\\cdot\\vec{b} + 4|\\vec{b}|^2 = 9 - 4\\left(\\frac{15}{2}\\right) + 4(25) = 9 - 30 + 100 = 79$$\n   故 $|\\vec{a} - 2\\vec{b}| = \\sqrt{79}$。",
-          "answer_md": "$\\theta=60^\\circ$；$|\\vec{a}-2\\vec{b}|=\\sqrt{79}$"
+          "title": "範例 1：利用向量長度平方求夾角與線性組合長度",
+          "problem_md": "已知平面上兩向量 $\\vec{a}, \\vec{b}$ 滿足 $|\\vec{a}| = 3$、$|\\vec{b}| = 4$，且 $|\\vec{a} - \\vec{b}| = \\sqrt{13}$。試求：\n(1) $\\vec{a}$ 與 $\\vec{b}$ 的夾角 $\\theta$。\n(2) $|\\vec{a} + 2\\vec{b}|$ 之值。",
+          "hint_md": "將 $|\\vec{a} - \\vec{b}|^2 = 13$ 展開先求出 $\\vec{a} \\cdot \\vec{b}$。",
+          "solution_md": "1. **展開求內積**：\n   $$|\\vec{a} - \\vec{b}|^2 = |\\vec{a}|^2 - 2\\vec{a} \\cdot \\vec{b} + |\\vec{b}|^2 = 13$$\n   $$9 - 2\\vec{a} \\cdot \\vec{b} + 16 = 13 \\implies 2\\vec{a} \\cdot \\vec{b} = 12 \\implies \\vec{a} \\cdot \\vec{b} = 6$$\n2. **(1) 求夾角 $\\theta$**：\n   $$\\cos\\theta = \\dfrac{\\vec{a} \\cdot \\vec{b}}{|\\vec{a}||\\vec{b}|} = \\dfrac{6}{3 \\times 4} = \\dfrac{1}{2} \\implies \\theta = 60^\\circ$$\n3. **(2) 求 $|\\vec{a} + 2\\vec{b}|$**：\n   $$|\\vec{a} + 2\\vec{b}|^2 = |\\vec{a}|^2 + 4\\vec{a} \\cdot \\vec{b} + 4|\\vec{b}|^2 = 9 + 4(6) + 4(16) = 97$$\n   故 $|\\vec{a} + 2\\vec{b}| = \\sqrt{97}$。",
+          "answer_md": "(1) $\\theta = 60^\\circ$；(2) $\\sqrt{97}$"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：柯西不等式求極值與發生極值的坐標",
+          "problem_md": "設實數 $x, y$ 滿足 $x^2 + y^2 = 25$，試求 $3x + 4y$ 的最大值與最小值，以及此時對應的數對 $(x, y)$。",
+          "hint_md": "令 $\\vec{u} = (x, y)$、$\\vec{v} = (3, 4)$ 套用柯西不等式。",
+          "solution_md": "1. **套用柯西不等式**：\n   $$(x^2 + y^2)(3^2 + 4^2) \\ge (3x + 4y)^2$$\n   $$25 \\times 25 \\ge (3x + 4y)^2 \\implies -25 \\le 3x + 4y \\le 25$$\n2. **求等號成立條件**：\n   等號成立於 $\\dfrac{x}{3} = \\dfrac{y}{4} = k$，代入 $x^2 + y^2 = 25$ 得：\n   $$(3k)^2 + (4k)^2 = 25 \\implies 25k^2 = 25 \\implies k = \\pm 1$$\n   - 當 $k = 1$ 時，$(x, y) = (3, 4)$，此時 $3x + 4y$ 有最大值 $25$。\n   - 當 $k = -1$ 時，$(x, y) = (-3, -4)$，此時 $3x + 4y$ 有最小值 $-25$。",
+          "answer_md": "最大值 $25$，$(x, y) = (3, 4)$；最小值 $-25$，$(x, y) = (-3, -4)$"
         }
       ]
     },
     {
-      "concept_id": "c-03",
-      "title": "觀念三：正射影、直線法向量與點到直線距離（數A深化 / 數B基礎）",
+      "concept_id": "c3",
+      "title": "觀念三：正射影、點到直線距離與對稱點",
       "highlight_box": {
-        "label": "正射影與距離公式",
-        "content_md": "1. **正射影公式**：向量 $\\vec{a}$ 在非零向量 $\\vec{b}$ 上的正射影向量為：\n   $$\\text{Proj}_{\\vec{b}}\\vec{a} = \\left(\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|^2}\\right)\\vec{b}$$\n   其長度（正射影長）為 $\\frac{|\\vec{a} \\cdot \\vec{b}|}{|\\vec{b}|}$。\n2. **直線法向量**：直線 $L: ax + by + c = 0$ 的一個**法向量**為 $\\vec{n} = (a, b)$，一個**方向向量**為 $\\vec{v} = (-b, a)$。\n3. **點到直線距離公式**：點 $P(x_0, y_0)$ 到直線 $L: ax + by + c = 0$ 的距離為：\n   $$d(P, L) = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$$"
+        "label": "正射影與直線距離核心公式",
+        "content_md": "1. **正射影向量**：向量 $\\vec{a}$ 在非零向量 $\\vec{b}$ 方向上的正射影為：\n   $$\\vec{p} = \\left(\\dfrac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|^2}\\right)\\vec{b}$$\n2. **正射影長**：$|\\vec{p}| = \\dfrac{|\\vec{a} \\cdot \\vec{b}|}{|\\vec{b}|}$\n3. **垂直分量**：$\\vec{a} - \\vec{p}$ 必與 $\\vec{b}$ 垂直。\n4. **點到直線距離**：點 $P(x_0, y_0)$ 到直線 $L: ax + by + c = 0$（法向量 $\\vec{n} = (a, b)$）的距離為：\n   $$d(P, L) = \\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$$"
       },
-      "markdown_content": "正射影的核心精神是「**把斜的向量拆解成平行於參考方向與垂直於參考方向的分量**」。若記正射影向量為 $\\vec{p} = \\text{Proj}_{\\vec{b}}\\vec{a}$，則垂直分量為 $\\vec{a} - \\vec{p}$，恆滿足 $\\vec{p} \\perp (\\vec{a} - \\vec{p})$。\n\n### 點到直線距離的向量推導（學測常見素養證明）\n在直線 $L: ax + by + c = 0$ 上任取一點 $Q(x_1, y_1)$（滿足 $ax_1 + by_1 + c = 0$）。點 $P(x_0, y_0)$ 到直線 $L$ 的垂直距離，恰好等於向量 $\\overrightarrow{QP} = (x_0 - x_1, y_0 - y_1)$ 在直線法向量 $\\vec{n} = (a, b)$ 上的**正射影長**：\n$$d(P, L) = \\frac{|\\overrightarrow{QP} \\cdot \\vec{n}|}{|\\vec{n}|} = \\frac{|a(x_0 - x_1) + b(y_0 - y_1)|}{\\sqrt{a^2 + b^2}} = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$$\n\n### 兩平行線距離與直線夾角\n- 兩平行線 $L_1: ax + by + c_1 = 0$ 與 $L_2: ax + by + c_2 = 0$ 的距離為 $\\frac{|c_1 - c_2|}{\\sqrt{a^2 + b^2}}$（注意兩式 $x, y$ 係數必須先化為相同）。\n- 兩直線夾角 $\\theta$ 可由兩法向量 $\\vec{n}_1, \\vec{n}_2$ 夾角求得：$\\cos\\theta = \\pm \\frac{\\vec{n}_1 \\cdot \\vec{n}_2}{|\\vec{n}_1||\\vec{n}_2|}$（兩直線交角有互補的兩個）。",
+      "markdown_content": "正射影是將一個向量 $\\vec{a}$ 分解為「平行於基準向量 $\\vec{b}$」與「垂直於基準向量 $\\vec{b}$」兩個正交分量的標準操作。\n\n### 一、正射影的推導邏輯\n設正射影 $\\vec{p} = t\\vec{b}$。因垂直分量 $(\\vec{a} - t\\vec{b}) \\perp \\vec{b}$，故：\n$$(\\vec{a} - t\\vec{b}) \\cdot \\vec{b} = 0 \\implies \\vec{a} \\cdot \\vec{b} - t|\\vec{b}|^2 = 0 \\implies t = \\dfrac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|^2}$$\n由此不僅能直接求得投影向量，將基準向量改為直線 $L$ 的法向量 $\\vec{n} = (a, b)$ 時，在直線上任取一點 $A$，向量 $\\vec{AP}$ 在 $\\vec{n}$ 上的正射影即為 $\\vec{HP}$（$H$ 為投影點），其長度即為點到直線距離公式。",
       "tables": [
         {
-          "caption": "平面直線幾何與向量對照表",
+          "caption": "正射影與直線距離應用對照表",
           "headers": [
-            "幾何物件 / 問題",
-            "向量工具解法",
-            "注意事項"
+            "幾何目標",
+            "核心算式",
+            "關鍵向量"
           ],
           "rows": [
             [
-              "點 $A$ 在直線 $L$ 上的投影點 $H$",
-              "利用法向量 $\\vec{n}$，寫出參數式 $H = A + t\\vec{n}$ 代入 $L$",
-              "亦可先求 $\\overrightarrow{QA}$ 在方向向量 $\\vec{v}$ 之正射影"
+              "$\\vec{a}$ 在 $\\vec{b}$ 上的正射影",
+              "$\\left(\\dfrac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|^2}\\right)\\vec{b}$",
+              "基準向量 $\\vec{b}$ 置於分母與外乘項"
             ],
             [
-              "點 $A$ 對直線 $L$ 的對稱點 $A'$",
-              "$A' = 2H - A$（$H$ 為投影點，亦為 $\\overline{AA'}$ 中點）",
-              "不必硬背公式，先求投影點或直接 $t$ 乘以 $2$"
+              "$\\vec{a}$ 在 $\\vec{b}$ 上的正射影長",
+              "$\\dfrac{|\\vec{a} \\cdot \\vec{b}|}{|\\vec{b}|}$",
+              "分母為 $|\\vec{b}|$（一次方）"
             ],
             [
-              "角平分線方程式",
-              "利用「到兩直線等距」：$d(P, L_1) = d(P, L_2)$",
-              "會產生兩條互相垂直的角平分線（銳角與鈍角平分線）"
+              "點 $P$ 在直線 $L$ 上的投影點 $H$",
+              "$H = P - \\dfrac{\\vec{AP} \\cdot \\vec{n}}{|\\vec{n}|^2}\\vec{n}$",
+              "$A$ 為 $L$ 上任一點，$\\vec{n}$ 為法向量"
+            ],
+            [
+              "點 $P$ 關於直線 $L$ 的對稱點 $P'$",
+              "$P' = 2H - P$",
+              "投影點 $H$ 為 $\\overline{PP'}$ 中點"
             ]
           ]
         }
@@ -202,24 +230,37 @@
         {
           "visual_id": "v3-1",
           "kind": "svg",
-          "caption": "圖 1-3-2：向量 a 在向量 b 上的正射影 p 與垂直分量 a - p",
-          "alt_text": "向量 a 投影到向量 b 上得到平行分量 p，以及與 b 垂直的分量 a 減 p 構成直角三角形",
-          "code": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arrBlk\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#2c3e50\"/>\n    </marker>\n    <marker id=\"arrOrg\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#d35400\"/>\n    </marker>\n    <marker id=\"arrGrn\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#1e8449\"/>\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"182\" rx=\"8\" fill=\"#fafafa\" stroke=\"#e0e0e0\"/>\n  <!-- Origin O=(50,145), B=(310,145), A=(210,45), P=(210,145) -->\n  <!-- Right angle mark at P=(210,145) -->\n  <polyline points=\"196,145 196,131 210,131\" fill=\"none\" stroke=\"#7f8c8d\" stroke-width=\"1.5\"/>\n  <!-- Vector b -->\n  <line x1=\"50\" y1=\"145\" x2=\"304\" y2=\"145\" stroke=\"#2c3e50\" stroke-width=\"2\" marker-end=\"url(#arrBlk)\"/>\n  <!-- Projection p -->\n  <line x1=\"50\" y1=\"145\" x2=\"204\" y2=\"145\" stroke=\"#1e8449\" stroke-width=\"3.5\" marker-end=\"url(#arrGrn)\"/>\n  <!-- Vector a -->\n  <line x1=\"50\" y1=\"145\" x2=\"205\" y2=\"49\" stroke=\"#d35400\" stroke-width=\"2.5\" marker-end=\"url(#arrOrg)\"/>\n  <!-- Vertical drop a - p -->\n  <line x1=\"210\" y1=\"145\" x2=\"210\" y2=\"51\" stroke=\"#2471a3\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <!-- Angle arc -->\n  <path d=\"M 92 145 A 42 42 0 0 0 85 123\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"1.6\"/>\n  <text x=\"98\" y=\"135\" font-size=\"12\" fill=\"#d35400\">θ</text>\n  <!-- Labels -->\n  <circle cx=\"50\" cy=\"145\" r=\"3.5\" fill=\"#2c3e50\"/>\n  <text x=\"35\" y=\"158\" font-size=\"13\" font-weight=\"bold\" fill=\"#2c3e50\">O</text>\n  <text x=\"115\" y=\"85\" font-size=\"14\" font-weight=\"bold\" fill=\"#d35400\">a</text>\n  <text x=\"265\" y=\"164\" font-size=\"14\" font-weight=\"bold\" fill=\"#2c3e50\">b</text>\n  <text x=\"102\" y=\"166\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e8449\">正射影 p</text>\n  <text x=\"220\" y=\"98\" font-size=\"12\" font-weight=\"bold\" fill=\"#2471a3\">a - p (垂直分量)</text>\n</svg>"
+          "caption": "圖 1-3-3：向量 a 在向量 b 上的正射影向量 p 與垂直分量 a - p",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 220\" width=\"420\" height=\"220\">\n  <defs>\n    <marker id=\"arr-p1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f172a\"/>\n    </marker>\n    <marker id=\"arr-p2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0284c7\"/>\n    </marker>\n    <marker id=\"arr-p3\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <rect width=\"420\" height=\"220\" fill=\"#ffffff\"/>\n  <!-- 基準向量 b: O(60, 170) to B(360, 170) -->\n  <line x1=\"60\" y1=\"170\" x2=\"360\" y2=\"170\" stroke=\"#0f172a\" stroke-width=\"2\" marker-end=\"url(#arr-p1)\"/>\n  <!-- 向量 a: O(60, 170) to A(240, 50) -->\n  <line x1=\"60\" y1=\"170\" x2=\"240\" y2=\"50\" stroke=\"#0284c7\" stroke-width=\"2.4\" marker-end=\"url(#arr-p2)\"/>\n  <!-- 正射影 p: O(60, 170) to H(240, 170) -->\n  <line x1=\"60\" y1=\"170\" x2=\"240\" y2=\"170\" stroke=\"#dc2626\" stroke-width=\"3\" marker-end=\"url(#arr-p3)\"/>\n  <!-- 垂直線 H(240, 170) to A(240, 50) -->\n  <line x1=\"240\" y1=\"170\" x2=\"240\" y2=\"50\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-dasharray=\"5,3\"/>\n  <!-- 直角記號 -->\n  <polyline points=\"226,170 226,156 240,156\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <!-- 標籤 -->\n  <text x=\"46\" y=\"182\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">O</text>\n  <text x=\"366\" y=\"174\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">b</text>\n  <text x=\"132\" y=\"96\" font-size=\"13\" font-weight=\"bold\" fill=\"#0284c7\" font-family=\"sans-serif\">a</text>\n  <text x=\"142\" y=\"192\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">p（正射影）</text>\n  <text x=\"248\" y=\"114\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\" font-family=\"sans-serif\">a - p（垂直分量）</text>\n  <text x=\"236\" y=\"190\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">H</text>\n</svg>",
+          "alt_text": "圖 1-3-3：向量 a 在向量 b 上的正射影向量 p 與垂直分量 a - p"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "套用正射影公式時分母寫錯，寫成 $\\left(\\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}|^2}\\right)\\vec{b}$ 或 $\\left(\\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|}\\right)\\vec{b}$。",
-          "correction": "口訣：「**投影在誰身上，分母就是誰的長度平方，後面乘以誰**」。所以 $\\vec{a}$ 在 $\\vec{b}$ 上的正射影一定是 $\\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}\\vec{b}$（分母有平方，這樣才能把單位向量 $\\frac{\\vec{b}}{|\\vec{b}|}$ 出現兩次合併）。"
+          "myth": "求 $\\vec{a}$ 在 $\\vec{b}$ 上的正射影時，公式寫成 $\\left(\\dfrac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|}\\right)\\vec{b}$（分母忘記平方）。",
+          "correction": "錯！因為 $\\vec{b}$ 不是單位向量，必須先除以 $|\\vec{b}|$ 得投影長度，再乘以單位向量 $\\dfrac{\\vec{b}}{|\\vec{b}|}$，因此分母必須是 $|\\vec{b}|^2$。"
+        },
+        {
+          "myth": "把直線 $3x + 4y = 12$ 的係數組 $(3, 4)$ 當成直線的方向向量。",
+          "correction": "錯！$ax + by + c = 0$ 的係數組 $(a, b)$ 是**法向量**（與直線垂直），方向向量應為 $(b, -a)$ 或 $(-b, a)$。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e3-1",
-          "title": "範例 3：正射影與垂直拆解",
-          "problem_md": "設 $\\vec{a} = (3, 4)$、$\\vec{b} = (2, -1)$，試求 $\\vec{a}$ 在 $\\vec{b}$ 上的正射影向量 $\\vec{p}$，並將 $\\vec{a}$ 拆解為平行 $\\vec{b}$ 與垂直 $\\vec{b}$ 的兩向量之和。",
-          "solution_md": "1. 計算內積與長度平方：\n   $$\\vec{a} \\cdot \\vec{b} = 3(2) + 4(-1) = 2, \\quad |\\vec{b}|^2 = 2^2 + (-1)^2 = 5$$\n2. 求正射影向量（平行分量）：\n   $$\\vec{p} = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}\\vec{b} = \\frac{2}{5}(2, -1) = \\left(\\frac{4}{5}, -\\frac{2}{5}\\right)$$\n3. 求垂直分量 $\\vec{q} = \\vec{a} - \\vec{p}$：\n   $$\\vec{q} = (3, 4) - \\left(\\frac{4}{5}, -\\frac{2}{5}\\right) = \\left(\\frac{11}{5}, \\frac{22}{5}\\right)$$\n   （驗算：$\\vec{q} \\cdot \\vec{b} = \\frac{22}{5} - \\frac{22}{5} = 0$，確實垂直！）\n   故 $\\vec{a} = \\left(\\frac{4}{5}, -\\frac{2}{5}\\right) + \\left(\\frac{11}{5}, \\frac{22}{5}\\right)$。",
-          "answer_md": "$\\vec{p}=\\left(\\dfrac{4}{5},-\\dfrac{2}{5}\\right)$；$\\vec{a}=\\left(\\dfrac{4}{5},-\\dfrac{2}{5}\\right)+\\left(\\dfrac{11}{5},\\dfrac{22}{5}\\right)$"
+          "title": "範例 1：求正射影向量與垂直分量",
+          "problem_md": "設平面向量 $\\vec{a} = (5, 1)$、$\\vec{b} = (3, 4)$，試求：\n(1) $\\vec{a}$ 在 $\\vec{b}$ 方向上的正射影 $\\vec{p}$。\n(2) $\\vec{a}$ 垂直於 $\\vec{b}$ 的分量 $\\vec{q}$。",
+          "hint_md": "先套用正射影公式求 $\\vec{p}$，再利用 $\\vec{q} = \\vec{a} - \\vec{p}$ 求解。",
+          "solution_md": "1. **計算內積與分母平方**：\n   $$\\vec{a} \\cdot \\vec{b} = 5 \\times 3 + 1 \\times 4 = 19, \\quad |\\vec{b}|^2 = 3^2 + 4^2 = 25$$\n2. **(1) 求正射影 $\\vec{p}$**：\n   $$\\vec{p} = \\dfrac{19}{25}(3, 4) = \\left(\\dfrac{57}{25}, \\dfrac{76}{25}\\right)$$\n3. **(2) 求垂直分量 $\\vec{q}$**：\n   $$\\vec{q} = \\vec{a} - \\vec{p} = (5, 1) - \\left(\\dfrac{57}{25}, \\dfrac{76}{25}\\right) = \\left(\\dfrac{68}{25}, -\\dfrac{51}{25}\\right)$$\n   （驗算：$\\vec{q} \\cdot \\vec{b} = \\dfrac{68 \\times 3 - 51 \\times 4}{25} = 0$，確實垂直。）",
+          "answer_md": "(1) $\\vec{p} = \\left(\\dfrac{57}{25}, \\dfrac{76}{25}\\right)$；(2) $\\vec{q} = \\left(\\dfrac{68}{25}, -\\dfrac{51}{25}\\right)$"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：利用法向量正射影求投影點與對稱點",
+          "problem_md": "在坐標平面上，求點 $P(4, 5)$ 對直線 $L: 3x + 4y = 12$ 的投影點 $H$ 坐標與對稱點 $P'$ 坐標。",
+          "hint_md": "在直線 $L$ 上取一點 $A(4, 0)$，計算 $\\vec{AP}$ 在法向量 $\\vec{n} = (3, 4)$ 上的正射影即為 $\\vec{HP}$。",
+          "solution_md": "1. **求法向量正射影 $\\vec{HP}$**：\n   在直線 $L$ 上取點 $A(4, 0)$，得 $\\vec{AP} = (0, 5)$，法向量 $\\vec{n} = (3, 4)$。\n   $$\\vec{HP} = \\dfrac{\\vec{AP} \\cdot \\vec{n}}{|\\vec{n}|^2}\\vec{n} = \\dfrac{0 \\times 3 + 5 \\times 4}{3^2 + 4^2}(3, 4) = \\dfrac{20}{25}(3, 4) = \\left(\\dfrac{12}{5}, \\dfrac{16}{5}\\right)$$\n2. **求投影點 $H$ 與對稱點 $P'$**：\n   $$H = P - \\vec{HP} = \\left(4 - \\dfrac{12}{5}, 5 - \\dfrac{16}{5}\\right) = \\left(\\dfrac{8}{5}, \\dfrac{9}{5}\\right)$$\n   因 $H$ 為 $\\overline{PP'}$ 中點，故：\n   $$P' = 2H - P = \\left(\\dfrac{16}{5} - 4, \\dfrac{18}{5} - 5\\right) = \\left(-\\dfrac{4}{5}, -\\dfrac{7}{5}\\right)$$",
+          "answer_md": "$H\\left(\\dfrac{8}{5}, \\dfrac{9}{5}\\right)$，$P'\\left(-\\dfrac{4}{5}, -\\dfrac{7}{5}\\right)$"
         }
       ]
     }
@@ -229,51 +270,70 @@
       "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "已知平面上三點 $A(1, 2)$、$B(4, 6)$、$C(k, 10)$ 共線，則實數 $k$ 之值為何？",
+      "question_md": "設平面向量 $\\vec{a} = (2, -1)$、$\\vec{b} = (1, 3)$。若 $(\\vec{a} + t\\vec{b}) \\perp \\vec{b}$，則實數 $t$ 的值為何？",
       "options": [
-        "(A) $5$",
-        "(B) $6$",
-        "(C) $8$",
-        "(D) $7$"
+        "(A) $\\dfrac{1}{10}$",
+        "(B) $-\\dfrac{1}{10}$",
+        "(C) $\\dfrac{1}{5}$",
+        "(D) $-\\dfrac{1}{5}$"
       ],
-      "answer": "(D)",
-      "explanation_md": "$\\overrightarrow{AB} = (3, 4)$，$\\overrightarrow{AC} = (k - 1, 8)$。因三點共線，故 $\\overrightarrow{AB} // \\overrightarrow{AC}$，得 $\\frac{k - 1}{3} = \\frac{8}{4} = 2 \\implies k - 1 = 6 \\implies k = 7$。",
-      "answer_type": "single_choice"
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "由垂直條件 $(\\vec{a} + t\\vec{b}) \\cdot \\vec{b} = 0$ 得：\n$$\\vec{a} \\cdot \\vec{b} + t|\\vec{b}|^2 = 0$$\n其中 $\\vec{a} \\cdot \\vec{b} = 2(1) + (-1)(3) = -1$，$|\\vec{b}|^2 = 1^2 + 3^2 = 10$，故 $-1 + 10t = 0 \\implies t = \\dfrac{1}{10}$。"
     },
     {
       "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "已知向量 $\\vec{a} = (1, 2)$、$\\vec{b} = (x, -3)$，若 $(2\\vec{a} + \\vec{b}) \\perp \\vec{a}$，則實數 $x$ 之值為何？",
+      "question_md": "在 $\\triangle ABC$ 中，點 $D$ 在邊 $\\overline{BC}$ 上且 $\\overline{BD} : \\overline{DC} = 2 : 3$。若 $\\vec{AD} = x\\vec{AB} + y\\vec{AC}$，則 $x - y$ 的值為何？",
       "options": [
-        "(A) $-4$",
-        "(B) $-2$",
-        "(C) $2$",
-        "(D) $4$"
+        "(A) $-\\dfrac{1}{5}$",
+        "(B) $\\dfrac{1}{5}$",
+        "(C) $\\dfrac{3}{5}$",
+        "(D) $\\dfrac{2}{5}$"
       ],
-      "answer": "(A)",
-      "explanation_md": "因垂直故內積為 $0$：$(2\\vec{a} + \\vec{b}) \\cdot \\vec{a} = 2|\\vec{a}|^2 + \\vec{a}\\cdot\\vec{b} = 0$。\n$|\\vec{a}|^2 = 1^2 + 2^2 = 5$，$\\vec{a}\\cdot\\vec{b} = x - 6$。\n代入得 $2(5) + (x - 6) = 0 \\implies x + 4 = 0 \\implies x = -4$。",
-      "answer_type": "single_choice"
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "由分點公式得：\n$$\\vec{AD} = \\dfrac{3}{2 + 3}\\vec{AB} + \\dfrac{2}{2 + 3}\\vec{AC} = \\dfrac{3}{5}\\vec{AB} + \\dfrac{2}{5}\\vec{AC}$$\n故 $x = \\dfrac{3}{5}$、$y = \\dfrac{2}{5}$，因此 $x - y = \\dfrac{3}{5} - \\dfrac{2}{5} = \\dfrac{1}{5}$。"
     },
     {
       "exercise_id": "ex3",
-      "type": "fill_in",
+      "type": "multi_choice",
       "level": "intermediate",
-      "question_md": "設實數 $x, y$ 滿足 $3x + 4y = 10$，利用柯西不等式求 $x^2 + y^2$ 的最小值。",
-      "answer": "4",
-      "explanation_md": "由柯西不等式：$(x^2 + y^2)(3^2 + 4^2) \\ge (3x + 4y)^2$。\n代入 $3x + 4y = 10$，得 $(x^2 + y^2) \\cdot 25 \\ge 100 \\implies x^2 + y^2 \\ge 4$。\n等號成立於 $\\frac{x}{3} = \\frac{y}{4}$ 且 $3x+4y=10$（即 $x=\\frac{6}{5}, y=\\frac{8}{5}$），故最小值為 $4$。",
-      "answer_type": "fill_in"
+      "question_md": "設平面向量 $\\vec{a} = (3, 4)$、$\\vec{b} = (1, -2)$，下列敘述哪些正確？（多選）",
+      "options": [
+        "(A) $\\vec{a} \\cdot \\vec{b} = -5$",
+        "(B) 以 $\\vec{a}, \\vec{b}$ 為兩鄰邊的三角形面積為 $5$",
+        "(C) $\\vec{a}$ 與 $\\vec{b}$ 的夾角為銳角",
+        "(D) $|\\vec{a}| = 5$",
+        "(E) $\\vec{a}$ 在 $\\vec{b}$ 方向上的正射影長為 $\\sqrt{5}$"
+      ],
+      "answer": "(A)(B)(D)(E)",
+      "answer_display": "(A)(B)(D)(E)",
+      "explanation_md": "- (D) 正確：$|\\vec{a}| = \\sqrt{3^2 + 4^2} = 5$。\n- (A) 正確：$\\vec{a} \\cdot \\vec{b} = 3(1) + 4(-2) = -5$。\n- (E) 正確：正射影長 $= \\dfrac{|\\vec{a} \\cdot \\vec{b}|}{|\\vec{b}|} = \\dfrac{|-5|}{\\sqrt{1^2 + (-2)^2}} = \\dfrac{5}{\\sqrt{5}} = \\sqrt{5}$。\n- (C) 錯誤：因 $\\vec{a} \\cdot \\vec{b} = -5 < 0$，夾角為鈍角。\n- (B) 正確：面積 $= \\dfrac{1}{2}|3(-2) - 4(1)| = \\dfrac{1}{2}|-10| = 5$。"
     },
     {
       "exercise_id": "ex4",
-      "type": "calculation",
+      "type": "fill_in",
       "level": "intermediate",
-      "question_md": "求向量 $\\vec{u} = (5, -2)$ 在向量 $\\vec{v} = (3, 4)$ 上的正射影長度。",
-      "answer": "7/5",
-      "explanation_md": "正射影長為 $\\frac{|\\vec{u} \\cdot \\vec{v}|}{|\\vec{v}|} = \\frac{|5(3) + (-2)(4)|}{\\sqrt{3^2 + 4^2}} = \\frac{|15 - 8|}{5} = \\frac{7}{5}$。",
-      "answer_type": "calculation",
-      "answer_display": "$\\dfrac{7}{5}$"
+      "question_md": "設實數 $x, y$ 滿足 $4x^2 + y^2 = 20$，則 $2x + 3y$ 的最大值為$\\underline{\\hspace{2.5cm}}$。",
+      "answer": "10√2",
+      "answer_display": "$10\\sqrt{2}$",
+      "explanation_md": "將條件改寫為 $(2x)^2 + y^2 = 20$，令 $\\vec{u} = (2x, y)$、$\\vec{v} = (1, 3)$，套用柯西不等式：\n$$[(2x)^2 + y^2](1^2 + 3^2) \\ge (2x + 3y)^2$$\n$$20 \\times 10 \\ge (2x + 3y)^2 \\implies |2x + 3y| \\le \\sqrt{200} = 10\\sqrt{2}$$\n當 $\\dfrac{2x}{1} = \\dfrac{y}{3} > 0$ 時等號成立，故最大值為 $10\\sqrt{2}$。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "(1) 設 $\\vec{u} = (7, 1)$、$\\vec{v} = (3, 4)$，求 $\\vec{u}$ 在 $\\vec{v}$ 上的正射影向量。\n(2) 坐標平面上有三點 $A(1, 2)$、$B(5, -1)$、$C(7, 10)$，試求 $\\triangle ABC$ 的面積與點 $C$ 到直線 $AB$ 的距離。",
+      "answer": "(1) (3, 4)；(2) 面積 25，距離 10",
+      "answer_display": "(1) $(3, 4)$；(2) 面積 $25$，距離 $10$",
+      "explanation_md": "(1) 計算 $\\vec{u} \\cdot \\vec{v} = 7(3) + 1(4) = 25$，$|\\vec{v}|^2 = 3^2 + 4^2 = 25$，故正射影為：\n$$\\vec{p} = \\dfrac{25}{25}(3, 4) = (3, 4)$$\n(2) 計算 $\\vec{AB} = (4, -3)$、$\\vec{AC} = (6, 8)$，則 $\\triangle ABC$ 面積為：\n$$\\Delta = \\dfrac{1}{2}|4(8) - (-3)(6)| = \\dfrac{1}{2}|32 + 18| = 25$$\n又底邊長 $|\\vec{AB}| = \\sqrt{4^2 + (-3)^2} = 5$，故高（即點 $C$ 到直線 $AB$ 的距離）為：\n$$h = \\dfrac{2\\Delta}{|\\vec{AB}|} = \\dfrac{50}{5} = 10$$"
     }
   ],
-  "extensions": []
+  "prerequisite_notes": [
+    "有向線段與向量加減法、係數積",
+    "平面直角坐標與兩點距離公式",
+    "二階行列式基本運算"
+  ]
 }

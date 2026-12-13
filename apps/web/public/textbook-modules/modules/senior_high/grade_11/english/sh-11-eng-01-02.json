@@ -34,9 +34,6 @@
   "prerequisites": [
     "sh-10-eng-02-02"
   ],
-  "prerequisite_notes": [
-    "英文五大基本句型（主詞、及物動詞受詞、主詞補語）"
-  ],
   "concepts": [
     {
       "concept_id": "c1",
@@ -90,8 +87,8 @@
           "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：whether 與 if 名詞子句選用判斷圖",
-          "alt_text": "whether 與 if 名詞子句選用判斷圖",
-          "code": "flowchart TD\n  A[需要引導「是否」名詞子句] --> B{是否位於下列位置？<br/>句首主詞 / 介系詞後 / 接 to V / 緊接 or not}\n  B -->|是| C[必須使用 whether<br/>嚴禁使用 if]\n  B -->|否：一般動詞受詞位置| D[whether<br/>與 if 皆可使用]"
+          "code": "flowchart TD\n  A[需要引導「是否」名詞子句] --> B{是否位於下列位置？<br/>句首主詞 / 介系詞後 / 接 to V / 緊接 or not}\n  B -->|是| C[必須使用 whether<br/>嚴禁使用 if]\n  B -->|否：一般動詞受詞位置| D[whether<br/>與 if 皆可使用]",
+          "alt_text": "圖 1-2-1：whether 與 if 名詞子句選用判斷圖"
         }
       ],
       "common_mistakes": [
@@ -173,8 +170,8 @@
           "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-2-2：間接問句與連鎖疑問句語序判斷圖",
-          "alt_text": "間接問句與連鎖疑問句語序判斷圖",
-          "code": "flowchart TD\n  A[合併疑問句為名詞子句] --> B{主要動詞是 think / believe<br/>suppose / guess / imagine？}\n  B -->|是且主要句為問句| C[將 Wh- 疑問詞移至句首<br/>Wh- + do you think + S + V]\n  B -->|否| D[維持 Wh- 在子句開頭<br/>主要句 + Wh- + S + V<br/>注意不可留 do/does/did]"
+          "code": "flowchart TD\n  A[合併疑問句為名詞子句] --> B{主要動詞是 think / believe<br/>suppose / guess / imagine？}\n  B -->|是且主要句為問句| C[將 Wh- 疑問詞移至句首<br/>Wh- + do you think + S + V]\n  B -->|否| D[維持 Wh- 在子句開頭<br/>主要句 + Wh- + S + V<br/>注意不可留 do/does/did]",
+          "alt_text": "圖 1-2-2：間接問句與連鎖疑問句語序判斷圖"
         }
       ],
       "common_mistakes": [
@@ -256,8 +253,8 @@
           "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 1-2-3：抽象名詞後方子句性質判別圖",
-          "alt_text": "抽象名詞後方子句性質判別圖",
-          "code": "flowchart TD\n  A[抽象名詞 + 空格 + 子句] --> B{子句內 S+V+O<br/>是否完整無缺？}\n  B -->|完整無缺| C[同位語子句<br/>必選 that / 禁用 which]\n  B -->|缺主詞或受詞| D[關係子句<br/>可用 that 或 which]"
+          "code": "flowchart TD\n  A[抽象名詞 + 空格 + 子句] --> B{子句內 S+V+O<br/>是否完整無缺？}\n  B -->|完整無缺| C[同位語子句<br/>必選 that / 禁用 which]\n  B -->|缺主詞或受詞| D[關係子句<br/>可用 that 或 which]",
+          "alt_text": "圖 1-2-3：抽象名詞後方子句性質判別圖"
         }
       ],
       "common_mistakes": [
@@ -360,5 +357,9 @@
       "answer_display": "Who do the players suppose will be appointed as the new team captain?",
       "explanation_md": "主要動詞為 `suppose`，合併為疑問句時須將疑問詞 `Who` 移至句首，後方保留 `do the players suppose`，再接剩餘子句動詞片語 `will be appointed as the new team captain?`。"
     }
+  ],
+  "prerequisite_notes": [
+    "英文五大基本句型（主詞、及物動詞受詞、主詞補語）",
+    "（關係子句進階概念）"
   ]
 }

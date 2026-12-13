@@ -17,61 +17,54 @@
     "difficulty": 3,
     "tags": [
       "108課綱",
-      "高二下數學",
+      "高二數學",
       "數A",
       "數B",
       "條件機率",
-      "乘法公式",
+      "貝氏定理",
       "獨立事件",
-      "全機率定理",
-      "貝氏定理"
+      "全機率公式"
     ],
-    "estimated_minutes": 35
+    "estimated_minutes": 65
   },
+  "learning_objectives": [
+    "理解條件機率的定義與縮減樣本空間概念，並能利用乘法原理計算連續事件的機率",
+    "熟練樣本空間分割、全機率公式與貝氏定理，並能應用樹狀圖解決工廠良率與醫療篩檢等逆推問題",
+    "釐清獨立事件與互斥事件的差異，並能檢驗兩事件與三事件的獨立性"
+  ],
   "prerequisites": [],
-  "prerequisite_notes": [],
   "concepts": [
     {
-      "concept_id": "c-01",
-      "title": "觀念一：條件機率、乘法公式與獨立事件判別",
+      "concept_id": "c1",
+      "title": "觀念一：條件機率與乘法原理",
       "highlight_box": {
-        "label": "條件機率與獨立性核心公式",
-        "content_md": "1. **條件機率定義**：在事件 $B$ 已經發生的前提下（$P(B) > 0$），事件 $A$ 發生的機率為：$$P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$$\n   - 等機率古典模型中，亦即「縮小樣本空間為 $B$」：$P(A \\mid B) = \\frac{n(A \\cap B)}{n(B)}$。\n2. **機率乘法公式**：$$P(A \\cap B) = P(B)P(A \\mid B) = P(A)P(B \\mid A)$$\n3. **獨立事件定義**：若兩事件 $A, B$ 滿足 $$P(A \\cap B) = P(A)P(B)$$ 則稱 $A$ 與 $B$ **獨立**（當 $P(A)>0, P(B)>0$ 時，等價於 $P(A \\mid B) = P(A)$ 且 $P(B \\mid A) = P(B)$）。"
+        "label": "條件機率核心公式",
+        "content_md": "1. **條件機率定義**：設 $P(A) > 0$，在事件 $A$ 發生的條件下，事件 $B$ 發生的條件機率為：\n   $$P(B \\mid A) = \\dfrac{P(A \\cap B)}{P(A)} = \\dfrac{n(A \\cap B)}{n(A)}$$\n2. **乘法原理**：$P(A \\cap B) = P(A) \\cdot P(B \\mid A) = P(B) \\cdot P(A \\mid B)$。\n3. **餘事件性質**：在相同條件 $A$ 下，$P(B' \\mid A) = 1 - P(B \\mid A)$。"
       },
-      "markdown_content": "在機率論中，新資訊的揭露會改變我們對事件發生可能性的評估，這正是**條件機率**的核心精神，而**獨立性**則是檢驗兩事件之間是否互不影響的精確數學準則。\n\n### 1. 條件機率與樣本空間縮小\n當得知「事件 $B$ 已發生」時，原本的樣本空間 $S$ 立刻限縮為 $B$，只剩下同時屬於 $A$ 與 $B$ 的交集部分 $A \\cap B$ 算成功。因此條件機率滿足一般機率的各種性質：\n- **互補性質**：$P(A' \\mid B) = 1 - P(A \\mid B)$（注意：不可對條件後方的 $B$ 取補集，即 $P(A \\mid B') \\neq 1 - P(A \\mid B)$！）。\n- **排容原理**：$P(A \\cup C \\mid B) = P(A \\mid B) + P(C \\mid B) - P(A \\cap C \\mid B)$。\n\n### 2. 獨立事件的延伸性質\n若事件 $A$ 與 $B$ 互相獨立，表示 $B$ 發生與否完全不影響 $A$ 的機率，由此可進一步推得：$(A, B')$、$(A', B)$ 以及 $(A', B')$ 這三對事件也**全部互相獨立**！常用於求「至少發生一次」之反面機率：$P(A \\cup B) = 1 - P(A' \\cap B') = 1 - P(A')P(B')$。\n\n### 3. 三事件獨立的嚴謹判別\n三個事件 $A, B, C$ 獨立，必須**同時**滿足「兩兩獨立」（$P(A\\cap B)=P(A)P(B)$ 等三式）且「三者交集乘積成立」（$P(A\\cap B\\cap C)=P(A)P(B)P(C)$），缺一不可。",
+      "markdown_content": "當我們獲得「某事件 $A$ 已經發生」的新資訊時，原本的樣本空間 $S$ 就會縮減為 $A$，這種隨資訊更新機率的機制就是**條件機率**。\n\n### 一、解條件機率的兩種視角\n1. **縮減樣本空間法**：在古典機率（樣本點等可能）情境下，直接把條件事件 $A$ 視為新的樣本空間，計算其中同時滿足 $B$ 的樣本數比例 $\\dfrac{n(A \\cap B)}{n(A)}$，最直觀且不易算錯。\n2. **公式法**：當題目給定各事件的機率值而非樣本數時，使用 $P(B \\mid A) = \\dfrac{P(A \\cap B)}{P(A)}$ 計算。",
       "tables": [
         {
-          "caption": "「獨立事件」與「互斥事件」核心概念對照表",
+          "caption": "一般機率 P(B) 與條件機率 P(B | A) 比較表",
           "headers": [
             "比較項目",
-            "獨立事件（Independent）",
-            "互斥事件（Mutually Exclusive）"
+            "無條件機率 $P(B)$",
+            "條件機率 $P(B \\mid A)$"
           ],
           "rows": [
             [
-              "定義式",
-              "$P(A \\cap B) = P(A)P(B)$",
-              "$A \\cap B = \\emptyset$（故 $P(A \\cap B) = 0$）"
+              "分母（基準空間）",
+              "原樣本空間 $S$（$n(S)$ 或 $1$）",
+              "條件事件 $A$（$n(A)$ 或 $P(A)$）"
             ],
             [
-              "能否同時發生",
-              "可以（只要 $P(A), P(B) > 0$，必有交集）",
-              "絕對不能同時發生"
+              "分子（目標事件）",
+              "$n(B)$ 或 $P(B)$",
+              "$n(A \\cap B)$ 或 $P(A \\cap B)$"
             ],
             [
-              "聯集機率算法",
-              "$P(A\\cup B) = P(A) + P(B) - P(A)P(B)$",
-              "$P(A\\cup B) = P(A) + P(B)$"
-            ],
-            [
-              "條件機率意義",
-              "$P(A \\mid B) = P(A)$（$B$ 不影響 $A$）",
-              "$P(A \\mid B) = 0$（發生 $B$ 就絕不發生 $A$）"
-            ],
-            [
-              "兩者關係",
-              "若 $P(A)>0$ 且 $P(B)>0$，**互斥必不獨立**（強烈排斥）",
-              "唯有其中一事件機率為 $0$ 時，才可能既互斥又獨立"
+              "交換順序",
+              "—",
+              "一般而言 $P(B \\mid A) \\neq P(A \\mid B)$"
             ]
           ]
         }
@@ -80,58 +73,76 @@
         {
           "visual_id": "v1-1",
           "kind": "svg",
-          "caption": "圖 2-4-1：條件機率 P(A|B) 的樣本空間縮小示意——分母限縮為事件 B，分子為交集 A∩B",
-          "alt_text": "矩形樣本空間 S 內有圓形事件 A 與事件 B 交集，事件 B 塗淺藍色作為新分母，交集 A∩B 塗紅色斜線強調作為分子",
-          "code": "<svg viewBox=\"0 0 440 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"12\" y=\"12\" width=\"416\" height=\"191\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <text x=\"26\" y=\"34\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">原樣本空間 S</text>\n  <!-- Event B (new denominator) -->\n  <circle cx=\"268\" cy=\"108\" r=\"68\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <!-- Event A -->\n  <circle cx=\"172\" cy=\"108\" r=\"68\" fill=\"#fee2e2\" fill-opacity=\"0.35\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <!-- Intersection A∩B -->\n  <clipPath id=\"clipA\"><circle cx=\"172\" cy=\"108\" r=\"68\"/></clipPath>\n  <circle cx=\"268\" cy=\"108\" r=\"68\" fill=\"#ef4444\" fill-opacity=\"0.55\" clip-path=\"url(#clipA)\"/>\n  <!-- Re-stroke circles clearly -->\n  <circle cx=\"172\" cy=\"108\" r=\"68\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <circle cx=\"268\" cy=\"108\" r=\"68\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <text x=\"134\" y=\"112\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#b91c1c\">A</text>\n  <text x=\"306\" y=\"112\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">B（新樣本空間）</text>\n  <text x=\"220\" y=\"112\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#7f1d1d\">A ∩ B</text>\n  <text x=\"220\" y=\"194\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0f172a\">P(A | B) = P(A ∩ B) / P(B)</text>\n</svg>"
+          "caption": "圖 2-4-1：條件機率 P(B | A) 縮減樣本空間文氏圖",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 210\" width=\"420\" height=\"210\">\n  <rect width=\"420\" height=\"210\" fill=\"#ffffff\"/>\n  <!-- 樣本空間 S -->\n  <rect x=\"20\" y=\"20\" width=\"240\" height=\"165\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  <text x=\"32\" y=\"40\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\" font-family=\"sans-serif\">樣本空間 S</text>\n  <!-- 事件 A (藍色縮減空間) -->\n  <circle cx=\"110\" cy=\"110\" r=\"55\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n  <!-- 事件 B -->\n  <circle cx=\"175\" cy=\"110\" r=\"55\" fill=\"#fee2e2\" fill-opacity=\"0.55\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <!-- 標籤 -->\n  <text x=\"72\" y=\"85\" font-size=\"13\" font-weight=\"bold\" fill=\"#0284c7\" font-family=\"sans-serif\">A</text>\n  <text x=\"198\" y=\"85\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">B</text>\n  <text x=\"126\" y=\"114\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">A ∩ B</text>\n  <!-- 右側說明框 -->\n  <rect x=\"278\" y=\"42\" width=\"128\" height=\"118\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"288\" y=\"66\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">縮減樣本空間</text>\n  <text x=\"288\" y=\"92\" font-size=\"11\" fill=\"#0284c7\" font-family=\"sans-serif\">新分母：事件 A</text>\n  <text x=\"288\" y=\"114\" font-size=\"11\" fill=\"#0f172a\" font-family=\"sans-serif\">新分子：A ∩ B</text>\n  <text x=\"288\" y=\"142\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">P(B|A) = P(A∩B)/P(A)</text>\n</svg>",
+          "alt_text": "圖 2-4-1：條件機率 P(B | A) 縮減樣本空間文氏圖"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "兩事件「互斥」代表互不干擾，所以互斥事件就是獨立事件。",
-          "correction": "完全相反！當兩事件機率皆大於 $0$ 時，若彼此「互斥」（$P(A \\cap B) = 0$），代表一旦 $B$ 發生，$A$ 的機率立刻降為 $0$（$P(A \\mid B) = 0 \\neq P(A)$），兩者其實是**高度相依**的！"
+          "myth": "把「在 $A$ 發生的條件下 $B$ 發生的機率」$P(B \\mid A)$ 與「$A$ 且 $B$ 同時發生的機率」$P(A \\cap B)$ 混為一談。",
+          "correction": "錯！$P(A \\cap B)$ 的分母仍是整個樣本空間 $S$，而 $P(B \\mid A)$ 的分母已縮小為事件 $A$（故 $P(B \\mid A) \\ge P(A \\cap B)$）。"
         },
         {
-          "myth": "計算「已知快篩呈陽性，實際患病的機率」$P(\\text{患病} \\mid \\text{陽性})$，可以直接用「患者篩出陽性的準確率」$P(\\text{陽性} \\mid \\text{患病})$ 代替。",
-          "correction": "絕不可對調條件順序！一般而言 $P(A \\mid B) \\neq P(B \\mid A)$（統計學稱之為檢察官謬誤），必須透過下一個觀念的**貝氏定理**由反方向機率進行修正計算。"
+          "myth": "誤以為 $P(B \\mid A) = P(A \\mid B)$。",
+          "correction": "錯！兩者分子雖然都是 $P(A \\cap B)$，但分母分別是 $P(A)$ 與 $P(B)$，除非 $P(A) = P(B)$，否則兩者不相等。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e1-1",
-          "title": "範例 1：條件機率計算與事件獨立性檢驗",
-          "problem_md": "同時投擲兩粒公正骰子，觀察其點數。設事件 $A$ 為「兩粒骰子點數和為 $7$」，事件 $B$ 為「第一粒骰子點數為奇數」。試求：\n(1) $P(A)$ 與 $P(B)$。\n(2) 條件機率 $P(A \\mid B)$，並判斷事件 $A$ 與 $B$ 是否獨立？",
-          "hint_md": "列出樣本空間 $36$ 種組合中屬於 $B$ 的 $18$ 種結果，數出其中點數和為 $7$ 的個數。",
-          "solution_md": "1. **(1) 計算個別機率**：\n   樣本空間總數 $n(S) = 6 \\times 6 = 36$。\n   - 點數和為 $7$ 的組合：$(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$ 共 $6$ 種，故 $P(A) = \\frac{6}{36} = \\frac{1}{6}$。\n   - 第一粒點數為奇數（$1, 3, 5$）共 $3 \\times 6 = 18$ 種，故 $P(B) = \\frac{18}{36} = \\frac{1}{2}$。\n2. **(2) 計算 $P(A \\mid B)$ 與檢驗獨立性**：\n   同時滿足 $A$ 與 $B$（第一粒奇數且和為 $7$）的組合為 $(1,6),(3,4),(5,2)$ 共 $3$ 種。\n   故 $P(A \\cap B) = \\frac{3}{36} = \\frac{1}{12}$。\n   $$P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{1/12}{1/2} = \\frac{1}{6}$$\n   由於 $P(A \\mid B) = \\frac{1}{6} = P(A)$（亦即 $P(A \\cap B) = \\frac{1}{12} = \\frac{1}{6} \\times \\frac{1}{2} = P(A)P(B)$），因此事件 $A$ 與事件 $B$ **互相獨立**。",
-          "answer_md": "(1) $P(A)=\\dfrac{1}{6}$，$P(B)=\\dfrac{1}{2}$；(2) $P(A\\mid B)=\\dfrac{1}{6}$，$A$、$B$ 獨立"
+          "title": "範例 1：取球不放回與條件機率",
+          "problem_md": "袋中有 $3$ 顆紅球與 $2$ 顆白球，每次取一球，取後不放回，連續取兩球。試求：\n(1) 兩球皆為紅球的機率。\n(2) 已知第二球為紅球的條件下，第一球也是紅球的機率。",
+          "hint_md": "第 (2) 小題先用全機率求出 $P(\\text{第二球為紅球})$，再代入條件機率公式。",
+          "solution_md": "1. **(1) 兩球皆紅球**：\n   由乘法原理：\n   $$P(R_1 \\cap R_2) = \\dfrac{3}{5} \\times \\dfrac{2}{4} = \\dfrac{3}{10}$$\n2. **(2) 求 $P(R_1 \\mid R_2)$**：\n   先求第二球為紅球的機率（分第一球紅或第一球白兩種情況）：\n   $$P(R_2) = \\dfrac{3}{5} \\times \\dfrac{2}{4} + \\dfrac{2}{5} \\times \\dfrac{3}{4} = \\dfrac{6 + 6}{20} = \\dfrac{3}{5}$$\n   再代入條件機率公式：\n   $$P(R_1 \\mid R_2) = \\dfrac{P(R_1 \\cap R_2)}{P(R_2)} = \\dfrac{\\frac{3}{10}}{\\frac{3}{5}} = \\dfrac{1}{2}$$",
+          "answer_md": "(1) $\\dfrac{3}{10}$；(2) $\\dfrac{1}{2}$"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：列聯表與雙向條件機率比較",
+          "problem_md": "某高二班級共 $40$ 人，社團選擇統計如下：男生 $20$ 人中有 $15$ 人參加球類社、$5$ 人參加文藝社；女生 $20$ 人中有 $10$ 人參加球類社、$10$ 人參加文藝社。若從全班隨機抽取一人，試求：\n(1) 在「抽中男生」的條件下，該生參加球類社的機率。\n(2) 在「抽中參加球類社學生」的條件下，該生為男生的機率。",
+          "hint_md": "利用縮減樣本空間法，分別確定分母為「男生總人數」與「球類社總人數」。",
+          "solution_md": "1. **(1) 已知為男生，求參加球類社機率**：\n   男生共 $20$ 人，其中參加球類社有 $15$ 人，故：\n   $$P(\\text{球類} \\mid \\text{男}) = \\dfrac{15}{20} = \\dfrac{3}{4}$$\n2. **(2) 已知參加球類社，求為男生的機率**：\n   全班參加球類社共有 $15 + 10 = 25$ 人，其中男生有 $15$ 人，故：\n   $$P(\\text{男} \\mid \\text{球類}) = \\dfrac{15}{25} = \\dfrac{3}{5}$$",
+          "answer_md": "(1) $\\dfrac{3}{4}$；(2) $\\dfrac{3}{5}$"
         }
       ]
     },
     {
-      "concept_id": "c-02",
-      "title": "觀念二：全機率定理與貝氏定理（樹狀圖與因果反推）",
+      "concept_id": "c2",
+      "title": "觀念二：全機率公式與貝氏定理",
       "highlight_box": {
-        "label": "全機率定理與貝氏定理公式",
-        "content_md": "設事件 $B_1, B_2, \\dots, B_n$ 構成樣本空間 $S$ 的一組**分割**（兩兩互斥、機率皆大於 $0$，且聯集為 $S$），對於任意事件 $A$（$P(A) > 0$）：\n1. **全機率定理**（正向依各分支加權加總）：$$P(A) = \\sum_{i=1}^n P(B_i)P(A \\mid B_i)$$\n2. **貝氏定理**（已知結果 $A$ 發生，反推屬於某個原因 $B_k$ 的事後機率）：$$P(B_k \\mid A) = \\frac{P(B_k \\cap A)}{P(A)} = \\frac{P(B_k)P(A \\mid B_k)}{\\sum_{i=1}^n P(B_i)P(A \\mid B_i)}$$"
+        "label": "全機率與貝氏定理核心公式",
+        "content_md": "設事件 $A_1, A_2, \\dots, A_n$ 構成樣本空間 $S$ 的一個**分割**（兩兩互斥且聯集為 $S$，各項機率皆大於 $0$），對任一事件 $B$：\n1. **全機率公式**：\n   $$P(B) = P(A_1)P(B \\mid A_1) + P(A_2)P(B \\mid A_2) + \\dots + P(A_n)P(B \\mid A_n)$$\n2. **貝氏定理（由果推因）**：當已知結果 $B$ 發生時，回推其來自原因 $A_k$ 的事後機率為：\n   $$P(A_k \\mid B) = \\dfrac{P(A_k)P(B \\mid A_k)}{\\sum_{i=1}^n P(A_i)P(B \\mid A_i)}$$"
       },
-      "markdown_content": "**貝氏定理（Bayes' Theorem）**是從「結果」反推「原因」的數學工具：我們先有各原因的**事前機率（先驗機率）** $P(B_i)$，在取得新證據（觀察到結果 $A$）後，計算出更新後的**事後機率（後驗機率）** $P(B_k \\mid A)$。\n\n### 兩大實戰解題法（推薦！）\n1. **機率樹狀圖法（最通用）**：\n   - 第一層分支寫出各個前提／原因（分割 $B_1, B_2, \\dots$）的事前機率（總和為 $1$）。\n   - 第二層分支寫出條件機率 $P(A \\mid B_i)$。\n   - 把所有通往結果 $A$ 的路徑乘積加起來即為分母 $P(A)$；目標原因的那條路徑乘積就是分子。\n2. **假設總人數法 / $2\\times 2$ 列聯表法（防粗心首選）**：\n   - 遇到百分比題型（如疾病盛行率 $1\\%$、產品佔比與不良率）時，直接假設總樣本數為 **$10000$**，將所有小數轉成整數個數填入表格，即可瞬間看出交集與總數比例！",
+      "markdown_content": "貝氏定理（Bayes' Theorem）是統計推論與機器學習的基石，專門解決「**已知最後觀察到的結果 $B$，反推是由哪一個事前原因 $A_k$ 所造成**」的問題。\n\n### 一、樹狀圖解題步驟\n實戰中不需死背龐大的求和符號，只要畫出兩層**機率樹狀圖**：\n1. **第一層（原因／事前機率）**：列出分割事件 $A_1, A_2, \\dots, A_n$ 及其機率。\n2. **第二層（結果／條件機率）**：在每個分枝後方寫出發生目標結果 $B$ 的條件機率 $P(B \\mid A_i)$。\n3. **加總與比值**：將所有通往 $B$ 的路徑相乘並加總即為分母 $P(B)$；題目指定的原因路徑乘積即為分子。",
       "tables": [
         {
-          "caption": "貝氏定理兩種核心解題策略比較表",
+          "caption": "醫療篩檢貝氏定理常見術語對照表",
           "headers": [
-            "解題策略",
-            "操作步驟",
-            "最適用題型"
+            "實務術語",
+            "數學條件機率符號",
+            "意義說明"
           ],
           "rows": [
             [
-              "機率樹狀圖法",
-              "第一層列 $P(B_i)$，第二層列 $P(A\\mid B_i)$，分子取目標路徑、分母取所有命中 $A$ 路徑之和",
-              "多階段抽球、賽局晉級、多條產線品質追蹤"
+              "盛行率（事前機率）",
+              "$P(\\text{患病})$",
+              "群體中實際患病的比例"
             ],
             [
-              "假設總數列聯表法",
-              "設總數為 $1000$ 或 $10000$，依比例算出各細格整數個數後直接作除法",
-              "醫療快篩真假陽性、垃圾郵件過濾、盛行率估算"
+              "靈敏度（真陽性率）",
+              "$P(\\text{陽性} \\mid \\text{患病})$",
+              "真正患病者被篩檢出陽性的機率"
+            ],
+            [
+              "偽陽性率",
+              "$P(\\text{陽性} \\mid \\text{健康})$",
+              "健康者被誤判為陽性的機率"
+            ],
+            [
+              "陽性預測值（事後機率）",
+              "$P(\\text{患病} \\mid \\text{陽性})$",
+              "**篩檢呈陽性時，真正患病的機率**（貝氏定理所求）"
             ]
           ]
         }
@@ -139,26 +150,116 @@
       "visuals": [
         {
           "visual_id": "v2-1",
-          "kind": "svg",
-          "caption": "圖 2-4-2：貝氏定理機率樹狀圖——以工廠甲、乙產線抽檢不良品為例（分母為兩條不良分支之和）",
-          "alt_text": "樹狀圖從總產量分出甲 0.6 與乙 0.4，甲分支再分不良 0.02 與良品 0.98；乙分支再分不良 0.05 與良品 0.95，標示目標分子與總不良率分母",
-          "code": "<svg viewBox=\"0 0 540 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"6\" y=\"6\" width=\"528\" height=\"213\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <!-- Root node -->\n  <circle cx=\"42\" cy=\"112\" r=\"6\" fill=\"#0f172a\"/>\n  <text x=\"42\" y=\"96\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f172a\">抽檢</text>\n  <!-- Branch 1: A and B -->\n  <line x1=\"48\" y1=\"110\" x2=\"165\" y2=\"65\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <line x1=\"48\" y1=\"114\" x2=\"165\" y2=\"159\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <text x=\"102\" y=\"76\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">0.6</text>\n  <text x=\"102\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#475569\">0.4</text>\n  <rect x=\"165\" y=\"48\" width=\"72\" height=\"34\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <text x=\"201\" y=\"69\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#1e3a8a\">甲機器</text>\n  <rect x=\"165\" y=\"142\" width=\"72\" height=\"34\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.8\"/>\n  <text x=\"201\" y=\"163\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#334155\">乙機器</text>\n  <!-- Branch 2 from A -->\n  <line x1=\"237\" y1=\"60\" x2=\"345\" y2=\"38\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <line x1=\"237\" y1=\"70\" x2=\"345\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <text x=\"292\" y=\"42\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#dc2626\">0.02</text>\n  <text x=\"292\" y=\"91\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">0.98</text>\n  <rect x=\"345\" y=\"22\" width=\"174\" height=\"32\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"432\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">不良：0.6×0.02 = 0.012</text>\n  <text x=\"398\" y=\"96\" font-size=\"11.5\" fill=\"#64748b\">良品（不列入分母）</text>\n  <!-- Branch 2 from B -->\n  <line x1=\"237\" y1=\"154\" x2=\"345\" y2=\"132\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <line x1=\"237\" y1=\"164\" x2=\"345\" y2=\"186\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <text x=\"292\" y=\"136\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#dc2626\">0.05</text>\n  <text x=\"292\" y=\"185\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">0.95</text>\n  <rect x=\"345\" y=\"116\" width=\"174\" height=\"32\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"432\" y=\"136\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">不良：0.4×0.05 = 0.020</text>\n  <text x=\"398\" y=\"190\" font-size=\"11.5\" fill=\"#64748b\">良品（不列入分母）</text>\n  <!-- Summary -->\n  <text x=\"270\" y=\"210\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f172a\">P(甲 | 不良) = 0.012 / (0.012 + 0.020) = 3/8</text>\n</svg>"
+          "kind": "mermaid",
+          "caption": "圖 2-4-2：貝氏定理（由果推因）樹狀圖標準解題流程",
+          "code": "flowchart TD\n  A[\"繪製第一層原因分割<br/>P(A1), P(A2), ..., P(An)\"] --> B[\"繪製第二層結果分枝<br/>標註條件機率 P(B|Ai)\"]\n  B --> C[\"計算各路徑聯合機率<br/>P(Ai ∩ B) = P(Ai) · P(B|Ai)\"]\n  C --> D[\"加總所有通往 B 的路徑<br/>得全機率 P(B)\"]\n  D --> E[\"計算事後機率<br/>P(Ak|B) = P(Ak ∩ B) / P(B)\"]",
+          "alt_text": "圖 2-4-2：貝氏定理（由果推因）樹狀圖標準解題流程"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「某快篩試劑的準確率高達 $95\\%$，所以一旦測出陽性，這個人就有 $95\\%$ 的機率真的生病了。」",
-          "correction": "這是常見的「基礎比率謬誤（Base Rate Neglect）」！當疾病的盛行率極低（例如僅 $1\\%$）時，數量龐大的健康人群所產生的「偽陽性人數」往往多於真正的患者，因此陽性者實際確診機率可能遠低於 $50\\%$！"
+          "myth": "看到「快篩對患者檢出陽性率為 $90\\%$」，就以為篩檢呈陽性的人有 $90\\%$ 的機率真的生病。",
+          "correction": "錯！$90\\%$ 是「患病前提下的陽性率」$P(\\text{陽性} \\mid \\text{患病})$；而民眾關心的是 $P(\\text{患病} \\mid \\text{陽性})$，當疾病盛行率很低時，健康者的偽陽性人數可能遠超過真正患病者！"
+        },
+        {
+          "myth": "計算貝氏定理分母時，忘記將各條分枝乘上事前機率 $P(A_i)$，直接把條件機率相加。",
+          "correction": "錯！必須先乘上每條產線或每個群體的權重（事前機率 $P(A_i)$），才能將不同來源的機率相加。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e2-1",
-          "title": "範例 2：工業品管中的貝氏定理計算",
-          "problem_md": "某工廠由甲、乙兩部機器生產同一規格的電子零件，甲機器佔總產量的 $60\\%$、不良率為 $2\\%$；乙機器佔總產量的 $40\\%$、不良率為 $5\\%$。今從全廠總產品中隨機抽檢一個零件，發現是不良品，試求：\n(1) 抽檢到不良品的總機率。\n(2) 此不良品是由甲機器所生產的機率。",
-          "hint_md": "以甲、乙機器作為樣本空間分割，依全機率定理算出總不良率作為分母。",
-          "solution_md": "1. **(1) 求抽到不良品的機率（全機率定理）**：\n   設事件 $A$ 為「抽到不良品」，$B_1, B_2$ 分別表示產品來自甲、乙機器。\n   $$P(A) = P(B_1)P(A \\mid B_1) + P(B_2)P(A \\mid B_2) = 0.6 \\times 0.02 + 0.4 \\times 0.05 = 0.012 + 0.020 = 0.032$$\n   故抽檢到不良品的總機率為 **$3.2\\%$**（或 $\\frac{4}{125}$）。\n2. **(2) 反推為甲機器生產的機率（貝氏定理）**：\n   $$P(B_1 \\mid A) = \\frac{P(B_1)P(A \\mid B_1)}{P(A)} = \\frac{0.012}{0.032} = \\frac{12}{32} = \\frac{3}{8}$$\n   此不良品由甲機器生產的機率為 **$\\frac{3}{8}$**。",
-          "answer_md": "(1) $0.032$（$3.2\\%$）；(2) $\\dfrac{3}{8}$"
+          "title": "範例 1：工廠多產線不良品追朔（貝氏定理）",
+          "problem_md": "某工廠有甲、乙、丙三條產線生產同一種螺絲，產量分別占全廠的 $50\\%$、$30\\%$、$20\\%$，且三條產線的不良率分別為 $2\\%$、$3\\%$、$5\\%$。現從全廠產品中隨機抽檢一顆：\n(1) 求抽中不良品的機率。\n(2) 若抽中的這顆確實為不良品，求它來自丙產線的機率。",
+          "hint_md": "依序算出三條產線產出不良品的聯合機率，相加得全機率，再以丙產線的聯合機率作分子。",
+          "solution_md": "1. **(1) 計算抽中不良品的全機率 $P(D)$**：\n   - 來自甲且不良：$0.50 \\times 0.02 = 0.010$\n   - 來自乙且不良：$0.30 \\times 0.03 = 0.009$\n   - 來自丙且不良：$0.20 \\times 0.05 = 0.010$\n   $$P(D) = 0.010 + 0.009 + 0.010 = 0.029 = \\dfrac{29}{1000}$$\n2. **(2) 套用貝氏定理求 $P(\\text{丙} \\mid D)$**：\n   $$P(\\text{丙} \\mid D) = \\dfrac{0.010}{0.029} = \\dfrac{10}{29}$$",
+          "answer_md": "(1) $0.029$；(2) $\\dfrac{10}{29}$"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：疾病快篩偽陽性與陽性預測值分析",
+          "problem_md": "已知某罕見疾病的盛行率為 $1\\%$。有一款快篩試劑對真正患病者檢驗呈陽性的機率（靈敏度）為 $90\\%$，對健康者誤判為陽性的機率（偽陽性率）為 $5\\%$。若某人接受此快篩且結果呈陽性，試求此人真正患病的機率。",
+          "hint_md": "將人群分割為「患病（$1\\%$）」與「健康（$99\\%$）」，分別計算呈陽性的聯合機率。",
+          "solution_md": "1. **計算兩條陽性路徑的機率**：\n   - 真陽性（患病且呈陽性）：$0.01 \\times 0.90 = 0.0090$\n   - 偽陽性（健康且呈陽性）：$0.99 \\times 0.05 = 0.0495$\n2. **求呈陽性的總機率與事後機率**：\n   $$P(\\text{陽性}) = 0.0090 + 0.0495 = 0.0585$$\n   $$P(\\text{患病} \\mid \\text{陽性}) = \\dfrac{0.0090}{0.0585} = \\dfrac{90}{585} = \\dfrac{2}{13} \\approx 15.38\\%$$\n   可見即使試劑靈敏度達 $90\\%$，在低盛行率下呈陽性者仍有超過八成是偽陽性。",
+          "answer_md": "$\\dfrac{2}{13} \\approx 15.38\\%$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：獨立事件與互斥事件的辨析",
+      "highlight_box": {
+        "label": "獨立事件核心定義與性質",
+        "content_md": "1. **兩事件獨立**：$A$ 與 $B$ 互為獨立事件 $\\iff P(A \\cap B) = P(A)P(B)$（當 $P(A) > 0$ 時，等價於 $P(B \\mid A) = P(B)$）。\n2. **餘事件獨立性**：若 $A, B$ 獨立，則 $(A, B')$、$(A', B)$、$(A', B')$ 亦皆獨立。\n3. **三事件獨立**：$A, B, C$ 三事件獨立，必須**同時滿足**兩兩獨立與 $P(A \\cap B \\cap C) = P(A)P(B)P(C)$。"
+      },
+      "markdown_content": "「獨立」描述的是**機率之間沒有影響**（知道 $A$ 發生不改變 $B$ 發生的機率），而「互斥」描述的是**樣本點沒有交集**（$A$ 與 $B$ 不可能同時發生）。兩者在直覺上容易混淆，但在數學意義上截然不同。\n\n### 一、互斥與獨立的關鍵關係\n若 $P(A) > 0$ 且 $P(B) > 0$：\n- 若 $A, B$ **互斥**，則 $P(A \\cap B) = 0$，但 $P(A)P(B) > 0$，因此 $P(A \\cap B) \\neq P(A)P(B)$。\n- 結論：**兩個非零機率事件若互斥，必不獨立**（因為只要 $A$ 發生，$B$ 就保證不會發生，影響極大！）。",
+      "tables": [
+        {
+          "caption": "獨立事件與互斥事件全方位比較表",
+          "headers": [
+            "比較維度",
+            "獨立事件（Independence）",
+            "互斥事件（Mutually Exclusive）"
+          ],
+          "rows": [
+            [
+              "數學定義",
+              "$P(A \\cap B) = P(A)P(B)$",
+              "$A \\cap B = \\emptyset$（故 $P(A \\cap B) = 0$）"
+            ],
+            [
+              "直觀意義",
+              "$A$ 是否發生不影響 $B$ 的機率",
+              "$A$ 與 $B$ 絕不會同時發生"
+            ],
+            [
+              "條件機率關係",
+              "$P(B \\mid A) = P(B)$",
+              "$P(B \\mid A) = 0$"
+            ],
+            [
+              "聯集機率 $P(A \\cup B)$",
+              "$P(A) + P(B) - P(A)P(B)$",
+              "$P(A) + P(B)$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 2-4-3：互斥事件（左：交集為空）與獨立事件（右：交集面積等於機率乘積）對比",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 175\" width=\"460\" height=\"175\">\n  <rect width=\"460\" height=\"175\" fill=\"#ffffff\"/>\n  <!-- 左圖：互斥事件 -->\n  <rect x=\"15\" y=\"15\" width=\"200\" height=\"145\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <circle cx=\"75\" cy=\"88\" r=\"36\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.8\"/>\n  <circle cx=\"155\" cy=\"88\" r=\"36\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"68\" y=\"92\" font-size=\"13\" font-weight=\"bold\" fill=\"#0284c7\" font-family=\"sans-serif\">A</text>\n  <text x=\"148\" y=\"92\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">B</text>\n  <text x=\"42\" y=\"34\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">互斥事件：A ∩ B = ∅</text>\n  <text x=\"42\" y=\"146\" font-size=\"11\" fill=\"#64748b\" font-family=\"sans-serif\">P(A ∩ B) = 0（必不獨立）</text>\n  <!-- 右圖：獨立事件（面積分割矩形） -->\n  <rect x=\"245\" y=\"15\" width=\"200\" height=\"145\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <rect x=\"270\" y=\"48\" width=\"150\" height=\"80\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <!-- A 占左半寬度, B 占上半高度 -->\n  <rect x=\"270\" y=\"48\" width=\"75\" height=\"80\" fill=\"#e0f2fe\" fill-opacity=\"0.6\"/>\n  <rect x=\"270\" y=\"48\" width=\"150\" height=\"40\" fill=\"#fee2e2\" fill-opacity=\"0.5\"/>\n  <line x1=\"345\" y1=\"48\" x2=\"345\" y2=\"128\" stroke=\"#0284c7\" stroke-width=\"1.6\"/>\n  <line x1=\"270\" y1=\"88\" x2=\"420\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n  <text x=\"282\" y=\"72\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">A ∩ B</text>\n  <text x=\"264\" y=\"34\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">獨立事件：比例維持不變</text>\n  <text x=\"264\" y=\"146\" font-size=\"11\" fill=\"#64748b\" font-family=\"sans-serif\">P(A ∩ B) = P(A)P(B)</text>\n</svg>",
+          "alt_text": "圖 2-4-3：互斥事件（左：交集為空）與獨立事件（右：交集面積等於機率乘積）對比"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "若事件 $A, B, C$ 滿足「兩兩獨立」，就自動推出 $A, B, C$ 三事件獨立。",
+          "correction": "錯！三事件獨立除了兩兩獨立外，還必須額外檢查 $P(A \\cap B \\cap C) = P(A)P(B)P(C)$ 是否成立。"
+        },
+        {
+          "myth": "將「獨立事件」的聯集寫成 $P(A \\cup B) = P(A) + P(B)$。",
+          "correction": "錯！$P(A \\cup B) = P(A) + P(B)$ 只有「互斥事件」才成立。獨立事件仍有交集，應套用排容原理 $P(A \\cup B) = P(A) + P(B) - P(A)P(B)$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：兩兩獨立但三事件不獨立的經典檢驗",
+          "problem_md": "同時投擲兩顆公正骰子，定義三個事件如下：\n- $A$：第一顆出現偶數點\n- $B$：第二顆出現偶數點\n- $C$：兩顆點數和為偶數\n試檢驗：(1) $A, B, C$ 是否兩兩獨立？(2) $A, B, C$ 是否為三事件獨立？",
+          "hint_md": "分別計算 $P(A), P(B), P(C)$ 與各交集機率，比較乘積與交集機率是否相等。",
+          "solution_md": "1. **計算個別機率**：\n   $P(A) = \\dfrac{1}{2}$，$P(B) = \\dfrac{1}{2}$，$P(C) = \\dfrac{18}{36} = \\dfrac{1}{2}$。\n2. **(1) 檢驗兩兩獨立**：\n   - $P(A \\cap B) = \\dfrac{9}{36} = \\dfrac{1}{4} = P(A)P(B)$（$A, B$ 獨立）\n   - $A \\cap C$ 表示「第一顆偶數且兩顆和為偶數」，即兩顆皆偶數，故 $P(A \\cap C) = \\dfrac{9}{36} = \\dfrac{1}{4} = P(A)P(C)$（$A, C$ 獨立）\n   - 同理 $P(B \\cap C) = \\dfrac{1}{4} = P(B)P(C)$（$B, C$ 獨立）\n   故 $A, B, C$ 確實**兩兩獨立**。\n3. **(2) 檢驗三事件獨立**：\n   $A \\cap B \\cap C$ 即「兩顆皆為偶數」，機率為：\n   $$P(A \\cap B \\cap C) = \\dfrac{9}{36} = \\dfrac{1}{4} \\neq \\dfrac{1}{2} \\cdot \\dfrac{1}{2} \\cdot \\dfrac{1}{2} = \\dfrac{1}{8}$$\n   因此 $A, B, C$ **不是**三事件獨立。",
+          "answer_md": "(1) 兩兩獨立；(2) 不是三事件獨立"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：獨立事件與「至少一人命中」條件機率",
+          "problem_md": "甲、乙、丙三人獨立射擊同一靶面，各人命中目標的機率分別為 $\\dfrac{1}{2}$、$\\dfrac{1}{3}$、$\\dfrac{1}{4}$。試求：\n(1) 目標被擊中的機率。\n(2) 若目標確定被擊中，求恰由甲一人擊中的機率。",
+          "hint_md": "第 (1) 小題利用餘事件「全部皆未擊中」；第 (2) 小題結合獨立性與條件機率。",
+          "solution_md": "1. **(1) 求目標被擊中的機率**：\n   三人皆未擊中的機率為 $\\left(1 - \\dfrac{1}{2}\\right)\\left(1 - \\dfrac{1}{3}\\right)\\left(1 - \\dfrac{1}{4}\\right) = \\dfrac{1}{2} \\times \\dfrac{2}{3} \\times \\dfrac{3}{4} = \\dfrac{1}{4}$。\n   故目標被擊中的機率為：\n   $$P(\\text{擊中}) = 1 - \\dfrac{1}{4} = \\dfrac{3}{4}$$\n2. **(2) 求已知擊中下恰由甲擊中的機率**：\n   恰由甲一人擊中（甲中、乙不中、丙不中）的機率為：\n   $$P(\\text{僅甲中}) = \\dfrac{1}{2} \\times \\dfrac{2}{3} \\times \\dfrac{3}{4} = \\dfrac{1}{4}$$\n   所求條件機率為：\n   $$P(\\text{僅甲中} \\mid \\text{擊中}) = \\dfrac{\\frac{1}{4}}{\\frac{3}{4}} = \\dfrac{1}{3}$$",
+          "answer_md": "(1) $\\dfrac{3}{4}$；(2) $\\dfrac{1}{3}$"
         }
       ]
     }
@@ -168,44 +269,69 @@
       "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "設事件 $A$ 與事件 $B$ 為互相獨立的事件，已知 $P(A) = 0.4$ 且 $P(B) = 0.5$，則 $P(A \\cup B)$ 之值為何？",
+      "question_md": "已知 $P(A) = 0.5$、$P(B) = 0.4$，若事件 $A$ 與 $B$ 互為獨立事件，則 $P(A \\cup B)$ 的值為何？",
       "options": [
-        "(A) $0.2$",
-        "(B) $0.9$",
+        "(A) $0.9$",
+        "(B) $0.2$",
         "(C) $0.8$",
         "(D) $0.7$"
       ],
       "answer": "(D)",
-      "explanation_md": "因 $A, B$ 獨立，故 $P(A \\cap B) = P(A)P(B) = 0.4 \\times 0.5 = 0.2$。由排容原理得 $P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = 0.4 + 0.5 - 0.2 = 0.7$。",
-      "answer_type": "single_choice"
+      "answer_display": "(D)",
+      "explanation_md": "因 $A, B$ 獨立，故 $P(A \\cap B) = P(A)P(B) = 0.5 \\times 0.4 = 0.2$。\n由排容原理：\n$$P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = 0.5 + 0.4 - 0.2 = 0.7$$"
     },
     {
       "exercise_id": "ex2",
-      "type": "fill_in",
-      "level": "intermediate",
-      "question_md": "一袋中有 $3$ 顆紅球與 $2$ 顆白球，甲、乙兩人依序從袋中各取一球（取後不放回）。若已知乙取出的是紅球，則甲也是取出紅球的條件機率為何？（請以最簡分數作答）",
-      "answer": "1/2",
-      "explanation_md": "計算交集機率 $P(\\text{甲紅} \\cap \\text{乙紅}) = \\frac{3}{5} \\times \\frac{2}{4} = \\frac{3}{10}$；抽籤對稱性知乙取到紅球的總機率為 $P(\\text{乙紅}) = \\frac{3}{5}$（亦可算 $\\frac{3}{5}\\cdot\\frac{2}{4} + \\frac{2}{5}\\cdot\\frac{3}{4} = \\frac{3}{5}$）。故 $P(\\text{甲紅} \\mid \\text{乙紅}) = \\frac{3/10}{3/5} = \\frac{1}{2}$。",
-      "answer_type": "fill_in",
-      "answer_display": "$\\dfrac{1}{2}$"
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "同時投擲兩顆公正骰子，在已知「兩顆點數和為 $8$」的條件下，兩顆點數皆為偶數的機率為何？",
+      "options": [
+        "(A) $\\dfrac{1}{2}$",
+        "(B) $\\dfrac{2}{5}$",
+        "(C) $\\dfrac{3}{5}$",
+        "(D) $\\dfrac{3}{36}$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "點數和為 $8$ 的樣本點共有 $5$ 種：$(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)$。\n其中兩顆皆為偶數的有 $(2, 6), (4, 4), (6, 2)$ 共 $3$ 種，故條件機率為 $\\dfrac{3}{5}$。"
     },
     {
       "exercise_id": "ex3",
-      "type": "single_choice",
-      "level": "advanced",
-      "question_md": "某罕見疾病的盛行率為 $1\\%$。現有一種快篩試劑，對於真正罹患該疾病者有 $90\\%$ 的機率驗出陽性；對於健康者亦有 $5\\%$ 的機率誤判為陽性（偽陽性）。若小安使用此快篩驗出陽性，請問他確實罹患該疾病的機率為何？",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "設 $A, B$ 為樣本空間 $S$ 中的兩個事件，且 $0 < P(A) < 1$、$0 < P(B) < 1$，下列敘述哪些恆正確？（多選）",
       "options": [
-        "(A) $\\frac{2}{13}$",
-        "(B) $\\frac{9}{10}$",
-        "(C) $\\frac{9}{14}$",
-        "(D) $\\frac{1}{11}$"
+        "(A) 若 $A, B$ 互斥，則 $P(A \\cup B) = P(A) + P(B)$",
+        "(B) 若 $A, B$ 獨立，則 $A'$ 與 $B'$ 亦獨立",
+        "(C) $P(A \\mid B) + P(A' \\mid B) = 1$",
+        "(D) $P(B \\mid A) = P(A \\mid B)$ 恆成立",
+        "(E) 若 $A, B$ 互斥，則 $A, B$ 必不獨立"
       ],
-      "answer": "(A)",
-      "explanation_md": "假設總人數為 $10000$ 人：患病者有 $10000 \\times 1\\% = 100$ 人（其中驗出陽性者 $100 \\times 90\\% = 90$ 人）；健康者有 $9900$ 人（其中誤判陽性者 $9900 \\times 5\\% = 495$ 人）。因此全部陽性人數為 $90 + 495 = 585$ 人，確實患病的條件機率為 $\\frac{90}{585} = \\frac{2}{13}$。",
-      "answer_type": "single_choice"
+      "answer": "(A)(B)(C)(E)",
+      "answer_display": "(A)(B)(C)(E)",
+      "explanation_md": "- (A) 正確：互斥事件 $P(A \\cap E) = 0$。\n- (E) 正確：互斥時 $P(A \\cap E) = 0 \\neq P(A)P(E) > 0$，故必不獨立。\n- (B) 正確：獨立事件的餘事件配對亦皆獨立。\n- (D) 錯誤：僅當 $P(A) = P(E)$ 時兩者才相等。\n- (C) 正確：同一條件空間 $B$ 下，事件 $A$ 與其餘事件 $A'$ 的條件機率和為 $1$。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "袋中有 $4$ 顆紅球與 $6$ 顆白球，每次取一球，取後不放回，連續取兩球。在已知「第一球為紅球」的條件下，第二球為白球的機率為$\\underline{\\hspace{2.5cm}}$。",
+      "answer": "2/3",
+      "answer_display": "$\\dfrac{2}{3}$",
+      "explanation_md": "已知第一球取出紅球後，袋中尚餘 $3$ 顆紅球與 $6$ 顆白球，共 $9$ 顆球，故第二球抽中白球的機率為 $\\dfrac{6}{9} = \\dfrac{2}{3}$。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "某校高二學生中有 $60\\%$ 喜歡數學、$40\\%$ 不喜歡數學。在喜歡數學的學生中有 $80\\%$ 選擇自然組；在不喜歡數學的學生中有 $30\\%$ 選擇自然組。若隨機抽取一名高二學生發現其選擇自然組，試求該生喜歡數學的機率。",
+      "answer": "4/5",
+      "answer_display": "$\\dfrac{4}{5}$（或 $80\\%$）",
+      "explanation_md": "1. **計算選擇自然組的全機率**：\n   $$P(\\text{自然組}) = 0.60 \\times 0.80 + 0.40 \\times 0.30 = 0.48 + 0.12 = 0.60$$\n2. **套用貝氏定理**：\n   $$P(\\text{喜歡數學} \\mid \\text{自然組}) = \\dfrac{0.48}{0.60} = \\dfrac{4}{5}$$"
     }
   ],
-  "extensions": [
-    "ext-math-menelaus"
+  "prerequisite_notes": [
+    "古典機率與樣本空間、事件運算（聯集、交集、餘事件）",
+    "排容原理與樹狀圖計數"
   ]
 }

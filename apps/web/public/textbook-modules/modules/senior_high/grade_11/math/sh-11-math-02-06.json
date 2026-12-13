@@ -1,0 +1,321 @@
+{
+  "id": "sh-11-math-02-06",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "下",
+    "course_type": "部定必修",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第四冊（數A 理工 / 數B 商管分流）",
+    "section_code": "2-6",
+    "section_title": "數 A 專章：空間平面與直線方程式、兩面角與空間距離專題",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "高二數學",
+      "數A專章",
+      "點到直線距離",
+      "歪斜線距離",
+      "公垂線段",
+      "兩面角",
+      "三垂線定理"
+    ],
+    "estimated_minutes": 65
+  },
+  "learning_objectives": [
+    "熟練點到空間直線距離的三種解法（參數式垂足法、正射影畢氏定理法、外積面積法），並能求投影點與對稱點",
+    "掌握空間兩歪斜線的公垂線段、最短距離與最近點對坐標的標準求解流程",
+    "理解三垂線定理與兩面角的幾何意義，並能結合幾何作圖與法向量內積求解空間夾角問題"
+  ],
+  "prerequisites": [
+    "sh-11-math-02-01",
+    "sh-11-math-02-02"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：點到空間直線的距離、投影點與對稱點",
+      "highlight_box": {
+        "label": "點到空間直線距離三大解法",
+        "content_md": "設點 $P$ 與空間直線 $L$（過定點 $A$、方向向量為 $\\vec{v}$）：\n1. **參數式垂足法（可同時求投影點 $H$ 與對稱點 $P'$）**：\n   將 $H \\in L$ 寫為參數坐標，利用 $\\vec{PH} \\cdot \\vec{v} = 0$ 解出參數 $t$，即得 $d(P, L) = |\\vec{PH}|$ 與 $P' = 2H - P$。\n2. **正射影畢氏定理法**：$d(P, L) = \\sqrt{|\\vec{AP}|^2 - \\left(\\dfrac{|\\vec{AP} \\cdot \\vec{v}|}{|\\vec{v}|}\\right)^2}$\n3. **外積面積法**：$d(P, L) = \\dfrac{|\\vec{AP} \\times \\vec{v}|}{|\\vec{v}|}$（平行四邊形面積除以底邊長）"
+      },
+      "markdown_content": "在二維平面上，點到直線有現成的係數距離公式；但在三維空間中，直線沒有單一的法向量，因此必須透過**參數式內積歸零**、**正射影**或**外積**來求點到空間直線的垂直距離。\n\n### 一、兩平行直線的距離\n若兩空間直線 $L_1 \\parallel L_2$（共同方向向量為 $\\vec{v}$），只需在 $L_1$ 上任取一點 $P$、在 $L_2$ 上任取一點 $A$，問題立即化簡為「點 $P$ 到直線 $L_2$ 的距離」。",
+      "tables": [
+        {
+          "caption": "點到空間直線距離三大解法比較表",
+          "headers": [
+            "解法名稱",
+            "核心算式",
+            "適用情境與優缺點"
+          ],
+          "rows": [
+            [
+              "參數式垂足法",
+              "設 $H(t)$，解 $\\vec{PH} \\cdot \\vec{v} = 0$",
+              "題目**同時要求投影點 $H$ 或對稱點 $P'$** 時必用"
+            ],
+            [
+              "正射影畢氏法",
+              "$\\sqrt{|\\vec{AP}|^2 - \\left(\\dfrac{|\\vec{AP}\\cdot\\vec{v}|}{|\\vec{v}|}\\right)^2}$",
+              "只求距離時計算最迅速，不需算外積"
+            ],
+            [
+              "外積面積法",
+              "$\\dfrac{|\\vec{AP} \\times \\vec{v}|}{|\\vec{v}|}$",
+              "適合已習慣外積運算且只求距離時使用"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 2-6-1：點 P 到空間直線 L 的垂足 H、正射影與外積面積幾何關係",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 205\" width=\"420\" height=\"205\">\n  <defs>\n    <marker id=\"arr-d1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0284c7\"/>\n    </marker>\n  </defs>\n  <rect width=\"420\" height=\"205\" fill=\"#ffffff\"/>\n  <!-- 直線 L -->\n  <line x1=\"40\" y1=\"155\" x2=\"380\" y2=\"155\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <!-- 點 A(90, 155), 方向向量 v 到 (210, 155) -->\n  <line x1=\"90\" y1=\"155\" x2=\"210\" y2=\"155\" stroke=\"#0284c7\" stroke-width=\"2.6\" marker-end=\"url(#arr-d1)\"/>\n  <!-- 點 P(265, 50) 到 A 與 H(265, 155) -->\n  <line x1=\"90\" y1=\"155\" x2=\"265\" y2=\"50\" stroke=\"#64748b\" stroke-width=\"1.8\"/>\n  <line x1=\"265\" y1=\"50\" x2=\"265\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-dasharray=\"5,3\"/>\n  <polyline points=\"251,155 251,141 265,141\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n  <circle cx=\"90\" cy=\"155\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"265\" cy=\"50\" r=\"4\" fill=\"#dc2626\"/>\n  <circle cx=\"265\" cy=\"155\" r=\"3.5\" fill=\"#0284c7\"/>\n  <!-- 標籤 -->\n  <text x=\"385\" y=\"159\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\" font-family=\"sans-serif\">L</text>\n  <text x=\"82\" y=\"174\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">A</text>\n  <text x=\"148\" y=\"174\" font-size=\"12\" font-weight=\"bold\" fill=\"#0284c7\" font-family=\"sans-serif\">v</text>\n  <text x=\"274\" y=\"52\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">P</text>\n  <text x=\"260\" y=\"174\" font-size=\"12\" fill=\"#0284c7\" font-family=\"sans-serif\">H（垂足）</text>\n  <text x=\"273\" y=\"106\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">d = |PH|</text>\n</svg>",
+          "alt_text": "圖 2-6-1：點 P 到空間直線 L 的垂足 H、正射影與外積面積幾何關係"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "求空間點 $P(3, 1, 2)$ 到空間直線 $L$ 的距離時，只取 $L$ 兩面式的其中一個平面來套點面距離公式。",
+          "correction": "錯！點到直線的距離一定大於或等於點到包含該直線之任一平面的距離，不可只代單一平面。"
+        },
+        {
+          "myth": "利用對稱式 $P' = 2H - P$ 求對稱點時，寫成 $P' = 2P - H$。",
+          "correction": "錯！垂足 $H$ 才是 $P$ 與 $P'$ 的中點（$H = \\frac{P + P'}{2}$），因此移項後是 $P' = 2H - P$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：求點到空間直線的投影點、對稱點與距離",
+          "problem_md": "已知空間中一點 $P(3, 1, 2)$ 與直線 $L: \\dfrac{x - 1}{1} = \\dfrac{y + 1}{2} = \\dfrac{z - 2}{-1}$，試求：\n(1) 點 $P$ 在直線 $L$ 上的投影點（垂足）$H$ 坐標。\n(2) 點 $P$ 到直線 $L$ 的距離與對稱點 $P'$ 坐標。",
+          "hint_md": "設 $H(1+t, -1+2t, 2-t)$，利用 $\\vec{PH} \\cdot \\vec{v} = 0$ 解出 $t$。",
+          "solution_md": "1. **(1) 參數式垂足法求 $H$**：\n   直線 $L$ 方向向量為 $\\vec{v} = (1, 2, -1)$，設投影點 $H(1 + t,\\ -1 + 2t,\\ 2 - t)$。\n   則 $\\vec{PH} = (t - 2,\\ 2t - 2,\\ -t)$，由垂直條件 $\\vec{PH} \\cdot \\vec{v} = 0$：\n   $$1(t - 2) + 2(2t - 2) + (-1)(-t) = 0 \\implies 6t - 6 = 0 \\implies t = 1$$\n   代回得投影點 $H(2, 1, 1)$。\n2. **(2) 求距離與對稱點**：\n   此時 $\\vec{PH} = (-1, 0, -1)$，故距離 $d(P, L) = |\\vec{PH}| = \\sqrt{(-1)^2 + 0^2 + (-1)^2} = \\sqrt{2}$。\n   對稱點 $P' = 2H - P = (4 - 3,\\ 2 - 1,\\ 2 - 2) = (1, 1, 0)$。",
+          "answer_md": "(1) $H(2, 1, 1)$；(2) 距離 $\\sqrt{2}$，$P'(1, 1, 0)$"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：空間兩平行直線的距離計算",
+          "problem_md": "試求空間兩平行直線 $L_1: \\dfrac{x - 1}{1} = \\dfrac{y - 2}{2} = \\dfrac{z + 1}{-2}$ 與 $L_2: \\dfrac{x - 2}{1} = \\dfrac{y - 5}{2} = \\dfrac{z - 1}{-2}$ 之間的距離。",
+          "hint_md": "分別在 $L_1, L_2$ 上取定點 $A, B$，計算 $\\vec{AB}$ 與方向向量 $\\vec{v}$ 的夾角正射影，再套用畢氏定理。",
+          "solution_md": "1. **取出兩點與共同方向向量**：\n   在 $L_1$ 上取點 $A(1, 2, -1)$，在 $L_2$ 上取點 $B(2, 5, 1)$，共同方向向量 $\\vec{v} = (1, 2, -2)$。\n   $$\\vec{AB} = (1, 3, 2), \\quad |\\vec{AB}|^2 = 1^2 + 3^2 + 2^2 = 14, \\quad |\\vec{v}| = \\sqrt{1^2 + 2^2 + (-2)^2} = 3$$\n2. **套用正射影畢氏定理法**：\n   $\\vec{AB}$ 在 $\\vec{v}$ 方向上的正射影長為 $\\dfrac{|\\vec{AB} \\cdot \\vec{v}|}{|\\vec{v}|} = \\dfrac{|1(1) + 3(2) + 2(-2)|}{3} = \\dfrac{3}{3} = 1$。\n   故兩平行直線距離為：\n   $$d(L_1, L_2) = \\sqrt{|\\vec{AB}|^2 - 1^2} = \\sqrt{14 - 1} = \\sqrt{13}$$",
+          "answer_md": "$\\sqrt{13}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：兩歪斜線的公垂線段、公垂足與最短距離",
+      "highlight_box": {
+        "label": "歪斜線最短距離核心公式",
+        "content_md": "設兩歪斜線 $L_1$（過 $A$、方向 $\\vec{v_1}$）與 $L_2$（過 $B$、方向 $\\vec{v_2}$）：\n1. **公垂向量正射影法（求距離最速）**：\n   先求公垂向量 $\\vec{n} = \\vec{v_1} \\times \\vec{v_2}$，則最短距離為：\n   $$d(L_1, L_2) = \\dfrac{|\\vec{AB} \\cdot \\vec{n}|}{|\\vec{n}|}$$\n2. **參數式聯立法（求公垂足 $P, Q$）**：\n   設 $P(t) \\in L_1$、$Q(s) \\in L_2$，解聯立 $\\begin{cases} \\vec{PQ} \\cdot \\vec{v_1} = 0 \\\\ \\vec{PQ} \\cdot \\vec{v_2} = 0 \\end{cases}$ 得 $(t, s)$，即得最近點對 $P, Q$。"
+      },
+      "markdown_content": "空間中兩條不平行也不相交的**歪斜線** $L_1, L_2$，恰存在唯一一條同時垂直並相交於 $L_1$ 與 $L_2$ 的直線，稱為兩歪斜線的**公垂線**，其交點線段 $\\overline{PQ}$ 即為兩歪斜線的最短距離。\n\n### 一、平行平面幾何觀點\n因為 $\\vec{n} = \\vec{v_1} \\times \\vec{v_2}$ 同時垂直於 $L_1$ 與 $L_2$，所以我們可以分別作兩個以 $\\vec{n}$ 為法向量的平行平面 $E_1, E_2$，使 $L_1 \\subset E_1$ 且 $L_2 \\subset E_2$。兩歪斜線的最短距離，就完全等價於這兩個平行平面 $E_1, E_2$ 的距離，也就是 $\\vec{AB}$ 在法向量 $\\vec{n}$ 上的正射影長度。",
+      "tables": [
+        {
+          "caption": "空間兩歪斜線距離兩大解法比較表",
+          "headers": [
+            "方法",
+            "核心步驟",
+            "產出資訊"
+          ],
+          "rows": [
+            [
+              "公垂向量正射影法",
+              "求 $\\vec{n} = \\vec{v_1} \\times \\vec{v_2}$，算 $\\dfrac{|\\vec{AB} \\cdot \\vec{n}|}{|\\vec{n}|}$",
+              "僅得最短距離（計算量最小）"
+            ],
+            [
+              "參數式內積歸零法",
+              "設 $P(t), Q(s)$，解 $\\vec{PQ}\\cdot\\vec{v_1}=0$ 與 $\\vec{PQ}\\cdot\\vec{v_2}=0$",
+              "可得**公垂足 $P, Q$ 坐標**、公垂線方程式與最短距離"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 2-6-2：歪斜線 L1 與 L2 落在兩平行平面 E1, E2 上，公垂線段 PQ 即最短距離",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 220\" width=\"420\" height=\"220\">\n  <rect width=\"420\" height=\"220\" fill=\"#ffffff\"/>\n  <!-- 上平面 E1 -->\n  <polygon points=\"60,85 130,45 360,45 290,85\" fill=\"#e0f2fe\" fill-opacity=\"0.65\" stroke=\"#0284c7\" stroke-width=\"1.4\"/>\n  <!-- 下平面 E2 -->\n  <polygon points=\"60,185 130,145 360,145 290,185\" fill=\"#fee2e2\" fill-opacity=\"0.55\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n  <!-- 直線 L1 on E1 -->\n  <line x1=\"90\" y1=\"76\" x2=\"320\" y2=\"54\" stroke=\"#0284c7\" stroke-width=\"2.2\"/>\n  <!-- 直線 L2 on E2 -->\n  <line x1=\"115\" y1=\"149\" x2=\"305\" y2=\"181\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <!-- 公垂線段 P(210, 65) to Q(210, 165) -->\n  <line x1=\"210\" y1=\"65\" x2=\"210\" y2=\"165\" stroke=\"#0f172a\" stroke-width=\"2.4\"/>\n  <polyline points=\"210,77 222,76 222,64\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.3\"/>\n  <polyline points=\"210,153 222,155 222,167\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.3\"/>\n  <circle cx=\"210\" cy=\"65\" r=\"3.8\" fill=\"#0284c7\"/>\n  <circle cx=\"210\" cy=\"165\" r=\"3.8\" fill=\"#dc2626\"/>\n  <!-- 標籤 -->\n  <text x=\"328\" y=\"58\" font-size=\"12\" font-weight=\"bold\" fill=\"#0284c7\" font-family=\"sans-serif\">L<tspan dy=\"3\" font-size=\"80%\">1</tspan></text>\n  <text x=\"312\" y=\"185\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">L<tspan dy=\"3\" font-size=\"80%\">2</tspan></text>\n  <text x=\"192\" y=\"59\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">P</text>\n  <text x=\"192\" y=\"180\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">Q</text>\n  <text x=\"220\" y=\"118\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">公垂線段 d = |PQ|</text>\n</svg>",
+          "alt_text": "圖 2-6-2：歪斜線 L1 與 L2 落在兩平行平面 E1, E2 上，公垂線段 PQ 即最短距離"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算歪斜線距離 $\\dfrac{|\\vec{AB} \\cdot \\vec{n}|}{|\\vec{n}|}$ 時，誤將分子算成 $\\vec{AB} \\times \\vec{n}$。",
+          "correction": "錯！距離是純量，分子必須是 $\\vec{AB}$ 與公垂向量 $\\vec{n}$ 的**內積絕對值** $|\\vec{AB} \\cdot \\vec{n}|$。"
+        },
+        {
+          "myth": "兩歪斜線 $L_1, L_2$ 的參數式未區分參數符號，導致無法解出兩個公垂足。",
+          "correction": "錯！必須分別設 $P(t) \\in L_1$ 與 $Q(s) \\in L_2$，才能針對 $\\vec{PQ} \\cdot \\vec{v_1} = 0$ 與 $\\vec{PQ} \\cdot \\vec{v_2} = 0$ 解出二元一次聯立方程組 $(t, s)$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：利用公垂向量正射影法求歪斜線距離",
+          "problem_md": "試求空間兩歪斜線 $L_1: \\begin{cases} x = 1 + t \\\\ y = 2t \\\\ z = 2 \\end{cases}$ 與 $L_2: \\begin{cases} x = 0 \\\\ y = 1 + 2s \\\\ z = 5 + s \\end{cases}$ 的最短距離。",
+          "hint_md": "取出方向向量計算公垂向量 $\\vec{n} = \\vec{v_1} \\times \\vec{v_2}$，再算 $\\vec{AB}$ 在 $\\vec{n}$ 上的正射影長。",
+          "solution_md": "1. **求公垂向量 $\\vec{n}$**：\n   $L_1$ 過 $A(1, 0, 2)$、方向 $\\vec{v_1} = (1, 2, 0)$；$L_2$ 過 $B(0, 1, 5)$、方向 $\\vec{v_2} = (0, 2, 1)$。\n   $$\\vec{n} = \\vec{v_1} \\times \\vec{v_2} = (2(1) - 0,\\ 0 - 1(1),\\ 1(2) - 2(0)) = (2, -1, 2)$$\n   $|\\vec{n}| = \\sqrt{2^2 + (-1)^2 + 2^2} = 3$。\n2. **求最短距離**：\n   $\\vec{AB} = (-1, 1, 3)$，故：\n   $$d(L_1, L_2) = \\dfrac{|\\vec{AB} \\cdot \\vec{n}|}{|\\vec{n}|} = \\dfrac{|-1(2) + 1(-1) + 3(2)|}{3} = \\dfrac{3}{3} = 1$$",
+          "answer_md": "$1$"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：參數式內積歸零法求兩歪斜線的公垂足 P, Q",
+          "problem_md": "設空間兩歪斜線 $L_1: \\begin{cases} x = 1 + t \\\\ y = 2t \\\\ z = 2 \\end{cases}$ 與 $L_2: \\begin{cases} x = 4 \\\\ y = -1 + 2s \\\\ z = 3 + s \\end{cases}$。若點 $P$ 在 $L_1$ 上、點 $Q$ 在 $L_2$ 上，且 $\\overline{PQ}$ 為公垂線段，試求 $P, Q$ 兩點坐標。",
+          "hint_md": "寫出 $\\vec{PQ}$，利用 $\\vec{PQ} \\cdot \\vec{v_1} = 0$ 與 $\\vec{PQ} \\cdot \\vec{v_2} = 0$ 解聯立。",
+          "solution_md": "1. **列寫 $\\vec{PQ}$ 與兩垂直條件**：\n   設 $P(1 + t,\\ 2t,\\ 2)$、$Q(4,\\ -1 + 2s,\\ 3 + s)$，則：\n   $$\\vec{PQ} = (3 - t,\\ -1 + 2s - 2t,\\ 1 + s)$$\n   方向向量分別為 $\\vec{v_1} = (1, 2, 0)$ 與 $\\vec{v_2} = (0, 2, 1)$，由垂直條件得：\n   $$\\begin{cases} \\vec{PQ} \\cdot \\vec{v_1} = (3 - t) + 2(-1 + 2s - 2t) = 1 - 5t + 4s = 0 \\\\ \\vec{PQ} \\cdot \\vec{v_2} = 2(-1 + 2s - 2t) + (1 + s) = -1 - 4t + 5s = 0 \\end{cases}$$\n2. **解聯立求 $t, s$ 與 $P, Q$ 坐標**：\n   解得 $t = 1, s = 1$。\n   代回參數式得公垂足 $P(2, 2, 2)$ 與 $Q(4, 1, 4)$（此時最短距離 $|\\vec{PQ}| = |(2, -1, 2)| = 3$）。",
+          "answer_md": "$P(2, 2, 2)$，$Q(4, 1, 4)$，最短距離 $3$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：三垂線定理與空間兩面角專題",
+      "highlight_box": {
+        "label": "三垂線定理與兩面角核心",
+        "content_md": "1. **三垂線定理**：設直線 $PO$ 垂直平面 $E$ 於 $O$，若在平面 $E$ 上過 $O$ 作直線 $OA$ 垂直於 $E$ 上另一直線 $L$ 於 $A$，則 **$PA$ 必垂直於 $L$**（即 $PA \\perp L$）。\n2. **兩面角求法**：\n   - **幾何作圖法**：在兩半平面的交線（稜線）$L$ 上取一點 $M$，分別在兩半平面上作垂直於 $L$ 的射線 $MA$ 與 $MB$，則 $\\angle AMB$ 即為兩面角，再配合餘弦定理求解。\n   - **法向量法**：求兩平面法向量夾角餘弦 $\\dfrac{|\\vec{n_1} \\cdot \\vec{n_2}|}{|\\vec{n_1}||\\vec{n_2}|}$，再依題意圖形判斷銳角或鈍角。"
+      },
+      "markdown_content": "三垂線定理與兩面角是空間立體幾何（如正四面體、金字塔、斜屋頂、空間摺紙問題）的核心分析工具。\n\n### 一、三垂線定理的結構記憶\n「一垂直面（$PO \\perp E$）、二垂直線（$OA \\perp L$）$\\implies$ 三必垂直線（$PA \\perp L$）」。在立體圖形中，當我們想求空間點 $P$ 到平面內某條直線 $L$ 的距離時，不需直接硬算空間座標，只要先找 $P$ 在平面上的垂足 $O$，再作 $OA \\perp L$，即可透過平面直角三角形算出 $OA$，再用畢氏定理 $\\overline{PA} = \\sqrt{\\overline{PO}^2 + \\overline{OA}^2}$ 求得答案。",
+      "tables": [
+        {
+          "caption": "常見正多面體與空間兩面角結論速查表",
+          "headers": [
+            "幾何情境",
+            "兩面角 $\\theta$ 之餘弦值 $\\cos\\theta$",
+            "說明"
+          ],
+          "rows": [
+            [
+              "正四面體相鄰兩側面",
+              "$\\cos\\theta = \\dfrac{1}{3}$",
+              "銳角（約 $70.5^\\circ$）"
+            ],
+            [
+              "兩平面法向量 $\\vec{n_1}, \\vec{n_2}$",
+              "$\\pm\\dfrac{\\vec{n_1} \\cdot \\vec{n_2}}{|\\vec{n_1}||\\vec{n_2}|}$",
+              "兩平面相交有互補的兩對兩面角，須依圖形決定正負"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 2-6-3：空間兩面角問題解題策略選擇流程",
+          "code": "flowchart TD\n  A[\"判斷題目給定條件形式\"] --> B{\"給定立體幾何圖形<br/>還是平面方程式？\"}\n  B -->|\"立體圖形（四面體、摺紙）\"| C[\"在交線取中點或垂足 M<br/>分別在兩面作交線垂線 MA, MB\"]\n  C --> D[\"在 △AMB 中套用<br/>餘弦定理求 cos θ\"]\n  B -->|\"坐標平面方程式 E1, E2\"| E[\"取出法向量 n1, n2<br/>計算 |n1 · n2| / (|n1||n2|)\"]\n  E --> F[\"依幾何視角確認<br/>取銳角或補角（鈍角）\"]",
+          "alt_text": "圖 2-6-3：空間兩面角問題解題策略選擇流程"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "在兩半平面 $ABC$ 與 $DBC$ 交於 $\\overline{BC}$ 的圖形中，直接取 $\\angle ABD$ 當作兩面角。",
+          "correction": "錯！構成兩面角的兩條射線必須「同時垂直於稜線 $\\overline{BC}$」，若 $\\overline{AB}$ 與 $\\overline{DB}$ 不垂直於 $\\overline{BC}$，不可直接拿 $\\angle ABD$ 當兩面角！"
+        },
+        {
+          "myth": "誤記正四面體相鄰兩面的兩面角為 $60^\\circ$（即 $\\cos\\theta = \\frac{1}{2}$）。",
+          "correction": "錯！正四面體各面雖為正三角形（內角 $60^\\circ$），但兩面角是腰長為 $\\frac{\\sqrt{3}}{2}a$、底邊為 $a$ 的等腰三角形頂角，由餘弦定理得 $\\cos\\theta = \\frac{1}{3}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：三垂線定理計算空間斜線距離",
+          "problem_md": "設平面 $E$ 外一點 $P$ 到平面 $E$ 的垂足為 $O$，且 $\\overline{PO} = 4$。在平面 $E$ 上有一直線 $L$，點 $O$ 到直線 $L$ 的垂足為 $A$，且 $\\overline{OA} = 3$。若直線 $L$ 上另有一點 $B$ 滿足 $\\overline{AB} = 12$，試求 $\\overline{PB}$ 的長度。",
+          "hint_md": "先由三垂線定理確認 $\\overline{PA} \\perp L$，再依序於 $\\triangle POA$ 與 $\\triangle PAB$ 使用畢氏定理。",
+          "solution_md": "1. **計算 $\\overline{PA}$**：\n   因 $\\overline{PO} \\perp E$，故 $\\overline{PO} \\perp \\overline{OA}$，在直角 $\\triangle POA$ 中：\n   $$\\overline{PA} = \\sqrt{\\overline{PO}^2 + \\overline{OA}^2} = \\sqrt{4^2 + 3^2} = 5$$\n2. **套用三垂線定理求 $\\overline{PB}$**：\n   因 $\\overline{PO} \\perp E$ 且 $\\overline{OA} \\perp L$，由三垂線定理知 $\\overline{PA} \\perp L$（即 $\\angle PAB = 90^\\circ$）。\n   在直角 $\\triangle PAB$ 中：\n   $$\\overline{PB} = \\sqrt{\\overline{PA}^2 + \\overline{AB}^2} = \\sqrt{5^2 + 12^2} = 13$$",
+          "answer_md": "$\\overline{PB} = 13$"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：推導正四面體相鄰兩側面的兩面角餘弦值",
+          "problem_md": "已知正四面體 $ABCD$ 的稜長為 $2$，試求側面 $ABC$ 與側面 $DBC$ 所夾兩面角 $\\theta$ 的餘弦值 $\\cos\\theta$。",
+          "hint_md": "取稜線 $\\overline{BC}$ 的中點 $M$，證明 $\\overline{AM} \\perp \\overline{BC}$ 且 $\\overline{DM} \\perp \\overline{BC}$，故 $\\angle AMD = \\theta$。",
+          "solution_md": "1. **構造兩面角平面角**：\n   取 $\\overline{BC}$ 中點 $M$。因 $\\triangle ABC$ 與 $\\triangle DBC$ 皆為邊長 $2$ 的正三角形，故中線 $\\overline{AM} \\perp \\overline{BC}$ 且 $\\overline{DM} \\perp \\overline{BC}$。\n   因此 $\\angle AMD = \\theta$ 即為兩面角，且 $\\overline{AM} = \\overline{DM} = \\sqrt{3}$。\n2. **套用餘弦定理**：\n   在 $\\triangle AMD$ 中，三邊長分別為 $\\sqrt{3}, \\sqrt{3}, 2$：\n   $$\\cos\\theta = \\dfrac{\\overline{AM}^2 + \\overline{DM}^2 - \\overline{AD}^2}{2 \\cdot \\overline{AM} \\cdot \\overline{DM}} = \\dfrac{3 + 3 - 2^2}{2 \\cdot \\sqrt{3} \\cdot \\sqrt{3}} = \\dfrac{2}{6} = \\dfrac{1}{3}$$",
+          "answer_md": "$\\cos\\theta = \\dfrac{1}{3}$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "正四面體相鄰兩側面所夾兩面角 $\\theta$ 的餘弦值 $\\cos\\theta$ 為何？",
+      "options": [
+        "(A) $\\dfrac{1}{3}$",
+        "(B) $\\dfrac{1}{2}$",
+        "(C) $\\dfrac{\\sqrt{3}}{3}$",
+        "(D) $\\dfrac{1}{4}$"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "設正四面體稜長為 $a$，取稜邊中點後兩中線長皆為 $\\dfrac{\\sqrt{3}}{2}a$，由餘弦定理：\n$$\\cos\\theta = \\dfrac{\\frac{3}{4}a^2 + \\frac{3}{4}a^2 - a^2}{2 \\cdot \\frac{\\sqrt{3}}{2}a \\cdot \\frac{\\sqrt{3}}{2}a} = \\dfrac{\\frac{1}{2}a^2}{\\frac{3}{2}a^2} = \\dfrac{1}{3}$$"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "設平面 $E$ 外一點 $P$ 到平面 $E$ 的垂直距離為 $\\overline{PO} = 8$，垂足 $O$ 到平面 $E$ 上一直線 $L$ 的垂足為 $A$，且 $\\overline{OA} = 6$。若點 $B$ 在直線 $L$ 上且 $\\overline{AB} = 24$，則 $\\overline{PB}$ 的長度為何？",
+      "options": [
+        "(A) $25$",
+        "(B) $26$",
+        "(C) $28$",
+        "(D) $30$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "在直角 $\\triangle POA$ 中，$\\overline{PA} = \\sqrt{8^2 + 6^2} = 10$。由三垂線定理知 $\\overline{PA} \\perp L$，故在直角 $\\triangle PAB$ 中：\n$$\\overline{PB} = \\sqrt{10^2 + 24^2} = \\sqrt{676} = 26$$"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於空間中直線與平面的幾何性質，下列敘述哪些正確？（多選）",
+      "options": [
+        "(A) 對於任意兩歪斜線 $L_1, L_2$，必存在一對平行平面分別包含 $L_1$ 與 $L_2$",
+        "(B) 兩相交平面法向量的夾角必等於兩面角或其補角",
+        "(C) 空間中兩歪斜線的公垂線段只有唯一一條",
+        "(D) 空間中兩歪斜線必不共面",
+        "(E) 若直線 $L_1$ 垂直於平面 $E$ 內的兩條平行直線，則 $L_1 \\perp E$"
+      ],
+      "answer": "(A)(B)(C)(D)",
+      "answer_display": "(A)(B)(C)(D)",
+      "explanation_md": "- (D) 正確：歪斜線定義為不平行且不相交，故必不共面。\n- (A) 正確：以公垂向量 $\\vec{v_1} \\times \\vec{v_2}$ 為法向量即可構造兩平行平面。\n- (C) 正確：兩歪斜線的公垂線存在且唯一。\n- (E) 錯誤：必須垂直於平面 $E$ 內的兩條「相交」直線，才能判定直線垂直於平面 $E$。\n- (B) 正確：法向量分別垂直於兩平面，其夾角與兩面角相等或互補。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "空間中一點 $P(4, 1, 2)$ 到直線 $L: \\dfrac{x - 2}{1} = \\dfrac{y - 1}{-1} = \\dfrac{z}{2}$ 的距離為$\\underline{\\hspace{2.5cm}}$。",
+      "answer": "√2",
+      "answer_display": "$\\sqrt{2}$",
+      "explanation_md": "設直線 $L$ 上垂足 $H(2 + t,\\ 1 - t,\\ 2t)$，方向向量 $\\vec{v} = (1, -1, 2)$。\n則 $\\vec{PH} = (t - 2,\\ -t,\\ 2t - 2)$，由 $\\vec{PH} \\cdot \\vec{v} = 0$ 得：\n$$(t - 2) + t + 2(2t - 2) = 0 \\implies 6t - 6 = 0 \\implies t = 1$$\n故 $H(3, 0, 2)$，$\\vec{PH} = (-1, -1, 0)$，距離為 $|\\vec{PH}| = \\sqrt{(-1)^2 + (-1)^2 + 0^2} = \\sqrt{2}$。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "已知空間中兩歪斜線 $L_1: \\begin{cases} x = 1 + t \\\\ y = 2 + t \\\\ z = 0 \\end{cases}$ 與 $L_2: \\begin{cases} x = 3 \\\\ y = s \\\\ z = 2 + s \\end{cases}$（$t, s \\in \\mathbb{R}$）。\n(1) 求分別在 $L_1, L_2$ 上使距離 $\\overline{PQ}$ 最短的公垂足 $P, Q$ 坐標。\n(2) 求兩歪斜線 $L_1$ 與 $L_2$ 的最短距離。",
+      "options": null,
+      "answer": "(1) P(1, 2, 0), Q(3, 0, 2)；(2) 2√3",
+      "answer_display": "(1) $P(1, 2, 0)$、$Q(3, 0, 2)$；(2) $2\\sqrt{3}$",
+      "explanation_md": "(1) 設 $P(1 + t,\\ 2 + t,\\ 0) \\in L_1$、$Q(3,\\ s,\\ 2 + s) \\in L_2$，則 $\\vec{PQ} = (2 - t,\\ s - t - 2,\\ 2 + s)$。\n由 $\\vec{PQ} \\perp \\vec{v_1}(1, 1, 0)$ 且 $\\vec{PQ} \\perp \\vec{v_2}(0, 1, 1)$ 得：\n$$\\begin{cases} (2 - t) + (s - t - 2) = 0 \\implies s - 2t = 0 \\\\ (s - t - 2) + (2 + s) = 0 \\implies 2s - t = 0 \\end{cases}$$\n解得 $t = 0, s = 0$，故公垂足為 $P(1, 2, 0)$、$Q(3, 0, 2)$。\n(2) 此時 $\\vec{PQ} = (2, -2, 2)$，最短距離為 $|\\vec{PQ}| = \\sqrt{2^2 + (-2)^2 + 2^2} = \\sqrt{12} = 2\\sqrt{3}$。"
+    }
+  ],
+  "prerequisite_notes": [
+    "空間向量內積與外積",
+    "空間平面與直線方程式"
+  ]
+}
