@@ -93,6 +93,8 @@ export function App() {
   const [audienceManagerOpen, setAudienceManagerOpen] = useState(false);
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [quickAddName, setQuickAddName] = useState('');
+  const [aiPlannerVisible, setAiPlannerVisible] = useState(false);
+  const [audienceIconClicks, setAudienceIconClicks] = useState(0);
   const [layoutLoading, setLayoutLoading] = useState<string | null>(null);
   const [online, setOnline] = useState(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true,
@@ -442,7 +444,23 @@ export function App() {
           <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2 min-w-0 flex-none sm:flex-1">
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-800 shrink-0">
-                <Users className="h-4 w-4 text-[#12766e]" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = audienceIconClicks + 1;
+                    if (next >= 3) {
+                      setAiPlannerVisible((v) => !v);
+                      setAudienceIconClicks(0);
+                    } else {
+                      setAudienceIconClicks(next);
+                    }
+                  }}
+                  aria-label="施測對象圖示"
+                  data-audience-icon-trigger=""
+                  className="inline-flex items-center justify-center p-0 bg-transparent border-0 text-[#12766e] cursor-pointer"
+                >
+                  <Users className="h-4 w-4" />
+                </button>
                 施測對象
               </span>
               <select
@@ -562,13 +580,15 @@ export function App() {
           </p>
         </section>
 
-        <AiPromptPlannerBar
-          selectedAudience={selectedAudience}
-          audiences={audiences}
-          bank={bankAccess}
-          getBackend={async () => (await loadCloud()).backend}
-          onConfirmCreate={handleCreateProject}
-        />
+        {aiPlannerVisible && (
+          <AiPromptPlannerBar
+            selectedAudience={selectedAudience}
+            audiences={audiences}
+            bank={bankAccess}
+            getBackend={async () => (await loadCloud()).backend}
+            onConfirmCreate={handleCreateProject}
+          />
+        )}
 
         <section className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="新增">
           <button
