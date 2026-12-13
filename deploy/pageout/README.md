@@ -24,3 +24,15 @@
 - 結構變更只能新增 migration 檔，不改已套用的檔案，也不在後台手動改結構。
 - 前端只使用 anon key。service role key 只放 `.env.local`，不 commit、不貼到對話。
 - 修改 migrations 或 policies 後，先跑 `deploy/pageout/test/run-local.sh` 全部通過再套用。PostgreSQL 不能以 root 執行，需要時用 `su postgres` 執行。
+
+## Edge Function：`ai-plan`（一句話 AI 組卷／出講義）
+
+前端會透過 Supabase Edge Function `functions/ai-plan/index.ts` 呼叫 Gemini API（預設 `gemini-2.5-flash-lite`），並驗證登入者與 `pageout.beta_allow` 白名單。部署指令：
+
+```bash
+supabase secrets set GEMINI_API_KEY="你的_GEMINI_API_KEY"
+supabase functions deploy ai-plan --project-ref mpzegiilyxlluctqqunm
+```
+
+若尚未部署 Edge Function 或離線使用，前端會自動切換為「本機關鍵字解析（備援模式）」，仍可走完規格確認卡與組卷流程。
+

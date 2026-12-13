@@ -1,0 +1,389 @@
+import {
+  RECOMMENDED_PACKS_BY_SUBJECT,
+  type DocumentStyleTheme,
+  type LayoutPreset,
+  type Subject,
+} from '@lectern/model';
+import {
+  fetchTextbookIndex,
+  type ExerciseType,
+  type OleqsBankUnitMeta,
+  type TextbookIndex,
+} from '@lectern/packs';
+import type { BankAccess } from './bankSource.js';
+import type { CreateHandoutSubmitPayload, DocMode, ExerciseLevel } from '../components/CreateProjectModal.js';
+import type { SupabaseBackend } from '@lectern/cloud';
+
+export interface CandidateModuleInfo {
+  id: string;
+  path: string;
+  grade: number;
+  stage: 'junior_high' | 'senior_high';
+  subject: string;
+  title: string;
+}
+
+export interface AiPlannedSpec {
+  source: 'gemini' | 'local-fallback';
+  model?: string;
+  usage?: { promptTokens: number; candidatesTokens: number };
+  docMode: DocMode;
+  title: string;
+  subject: Subject;
+  grade: number;
+  stage: 'junior_high' | 'senior_high';
+  layout: LayoutPreset;
+  styleTheme: DocumentStyleTheme;
+  audience: string;
+  selectedModulePaths: string[];
+  bankUnitIds: string[];
+  examLevels: ExerciseLevel[];
+  examTypeCounts: Partial<Record<ExerciseType, number>>;
+  includeExamples: boolean;
+  includeBasicExercises: boolean;
+  includeDetail: boolean;
+  avoidPracticed: boolean;
+  reasoning: string;
+  warnings: string[];
+  /** 供確認卡顯示與勾選的候選模組清單 */
+  candidateModules: CandidateModuleInfo[];
+  /** 供確認卡顯示與勾選的候選題庫章節清單 */
+  candidateBankUnits: OleqsBankUnitMeta[];
+}
+
+function normalizeSubjectCode(raw: string): Subject {
+  const s = raw.toLowerCase();
+  if (s.includes('math')) return 'math';
+  if (s.includes('eng')) return 'english';
+  if (s.includes('chi')) return 'chinese';
+  if (s.includes('sci') || s.includes('phy') || s.includes('che') || s.includes('bio') || s.includes('earth')) {
+    return 'science';
+  }
+  if (s.includes('soc') || s.includes('his') || s.includes('geo') || s.includes('civ')) return 'social';
+  return 'math';
+}
+
+function detectHintsFromPrompt(prompt: string): {
+  docMode: DocMode;
+  grade: number | null;
+  subject: Subject | null;
+  publisher: string | null;
+  sectionCodes: string[];
+} {
+  const p = prompt.trim();
+  const isExam = /考卷|小考|隨堂|測驗|段考|複習卷|考試|考題/.test(p);
+  const docMode: DocMode = isExam ? 'exam' : 'handout';
+
+  let grade: number | null = null;
+  if (/國七|國一|七年級|7年級/.test(p)) grade = 7;
+  else if (/國八|國二|八年級|8年級/.test(p)) grade = 8;
+  else if (/國九|國三|九年級|9年級/.test(p)) grade = 9;
+  else if (/高一|十年級|10年級/.test(p)) grade = 10;
+  else if (/高二|十一年級|11年級/.test(p)) grade = 11;
+  else if (/高三|十二年級|12年級/.test(p)) grade = 12;
+
+  let subject: Subject | null = null;
+  if (/數學|代數|幾何|方程式|函數|微積分|機率|三角|數列/.test(p)) subject = 'math';
+  else if (/理化|自然|物理|化學|生物|地科|地球科學|波動|力學|電學/.test(p)) subject = 'science';
+  else if (/英文|英語|文法|克漏字|閱讀測驗|單字/.test(p)) subject = 'english';
+  else if (/國文|文言文|古文|成語|修辭|詩詞/.test(p)) subject = 'chinese';
+  else if (/歷史|地理|公民|社會/.test(p)) subject = 'social';
+
+  let publisher: string | null = null;
+  if (/康軒/.test(p)) publisher = '康軒';
+  else if (/翰林/.test(p)) publisher = '翰林';
+  else if (/南一/.test(p)) publisher = '南一';
+  else if (/龍騰/.test(p)) publisher = '龍騰';
+  else if (/三民/.test(p)) publisher = '三民';
+  else if (/泰宇/.test(p)) publisher = '泰宇';
+
+  const sectionCodes = Array.from(p.matchAll(/(\d+-\d+)/g)).map((m) => m[1]);
+
+  return { docMode, grade, subject, publisher, sectionCodes };
+}
+
+function flattenTextbookIndex(index: TextbookIndex): CandidateModuleInfo[] {
+  const out: CandidateModuleInfo[] = [];
+  for (const g of index.grades ?? []) {
+    for (const sub of g.subjects ?? []) {
+      const subjCode = normalizeSubjectCode(sub.subject);
+      for (const u of sub.units ?? []) {
+        for (const sec of u.sections ?? []) {
+          out.push({
+            id: sec.id,
+            path: sec.module_path,
+            grade: g.grade,
+            stage: g.stage,
+            subject: subjCode,
+            title: `${sec.section_code} ${sec.section_title}（${u.semester}・${u.unit_title}）`,
+          });
+        }
+      }
+    }
+  }
+  return out;
+}
+
+function filterModulesForPrompt(
+  allModules: CandidateModuleInfo[],
+  grade: number | null,
+  subject: Subject | null,
+): CandidateModuleInfo[] {
+  let list = allModules;
+  if (grade) list = list.filter((m) => m.grade === grade);
+  if (subject) list = list.filter((m) => m.subject === subject);
+  if (list.length === 0) list = allModules;
+  return list.slice(0, 100);
+}
+
+function localHeuristicPlan(
+  prompt: string,
+  selectedAudience: string,
+  candidateModules: CandidateModuleInfo[],
+  candidateBankUnits: OleqsBankUnitMeta[],
+): AiPlannedSpec {
+  const hints = detectHintsFromPrompt(prompt);
+  const grade = hints.grade ?? candidateModules[0]?.grade ?? 8;
+  const stage: 'junior_high' | 'senior_high' = grade >= 10 ? 'senior_high' : 'junior_high';
+  const subject: Subject = hints.subject ?? (candidateModules[0]?.subject as Subject) ?? 'math';
+
+  // Match modules by section codes or keywords
+  let matchedMods = candidateModules.filter((m) =>
+    hints.sectionCodes.some((code) => m.title.startsWith(`${code} `) || m.title.includes(` ${code} `)),
+  );
+  if (matchedMods.length === 0) {
+    const tokens = prompt
+      .replace(/[，。、；：！？\s]+/g, ' ')
+      .split(' ')
+      .filter((t) => t.length >= 2 && !/^(幫我|出一份|講義|考卷|隨堂考|選擇|填充|計算|給|班|題目)$/.test(t));
+    matchedMods = candidateModules.filter((m) => tokens.some((tk) => m.title.includes(tk)));
+  }
+  if (matchedMods.length === 0) {
+    matchedMods = candidateModules.slice(0, 2);
+  }
+  matchedMods = matchedMods.slice(0, 4);
+
+  // Match bank units if available
+  let matchedBank = candidateBankUnits.filter((u) => {
+    if (hints.publisher && !u.pub.includes(hints.publisher)) return false;
+    return hints.sectionCodes.some((code) => u.code.includes(code) || u.ch.includes(code) || u.title.includes(code));
+  });
+  if (matchedBank.length === 0 && candidateBankUnits.length > 0) {
+    matchedBank = candidateBankUnits
+      .filter((u) => !hints.publisher || u.pub.includes(hints.publisher))
+      .slice(0, 2);
+  }
+  matchedBank = matchedBank.slice(0, 4);
+
+  // Parse question counts
+  const singleMatch = prompt.match(/(?:單選|選擇)[題]?\s*(\d+)/);
+  const fillMatch = prompt.match(/填充[題]?\s*(\d+)/);
+  const calcMatch = prompt.match(/計算[題]?\s*(\d+)/);
+  const shortMatch = prompt.match(/簡答[題]?\s*(\d+)/);
+  const totalMatch = prompt.match(/(\d+)\s*題/);
+
+  const examTypeCounts: Partial<Record<ExerciseType, number>> = {};
+  if (singleMatch || fillMatch || calcMatch || shortMatch) {
+    if (singleMatch) examTypeCounts.single_choice = Number(singleMatch[1]);
+    if (fillMatch) examTypeCounts.fill_in = Number(fillMatch[1]);
+    if (calcMatch) examTypeCounts.calculation = Number(calcMatch[1]);
+    if (shortMatch) examTypeCounts.short_answer = Number(shortMatch[1]);
+  } else if (hints.docMode === 'exam') {
+    const total = totalMatch ? Math.min(40, Math.max(5, Number(totalMatch[1]))) : 15;
+    const single = Math.round(total * 0.6);
+    const fill = Math.round(total * 0.25);
+    const calc = Math.max(0, total - single - fill);
+    examTypeCounts.single_choice = single;
+    if (fill > 0) examTypeCounts.fill_in = fill;
+    if (calc > 0) examTypeCounts.calculation = calc;
+  }
+
+  let layout: LayoutPreset = hints.docMode === 'exam' ? 'exam-single' : 'handout';
+  if (/B4|b4|段考/.test(prompt)) layout = 'exam-b4';
+  else if (/雙欄/.test(prompt)) layout = 'exam-a4';
+
+  const examLevels: ExerciseLevel[] = /進階|難|資優/.test(prompt)
+    ? ['intermediate', 'advanced']
+    : /基礎|簡單/.test(prompt)
+      ? ['basic']
+      : ['basic', 'intermediate'];
+
+  const audienceMatch = prompt.match(/([國高七八九十一二三0-9A-Za-z\u4e00-\u9fa5]{2,8}班|\b\d{3}\b)/);
+  const audience = selectedAudience || (audienceMatch ? audienceMatch[1] : '');
+
+  const gradeLabels: Record<number, string> = { 7: '國七', 8: '國八', 9: '國九', 10: '高一', 11: '高二', 12: '高三' };
+  const subLabels: Record<Subject, string> = {
+    general: '綜合',
+    math: '數學',
+    science: '自然',
+    chinese: '國文',
+    english: '英文',
+    social: '社會',
+  };
+  const modeLabel = hints.docMode === 'exam' ? '隨堂考卷' : '觀念講義';
+  const title = `${gradeLabels[grade] ?? ''}${subLabels[subject]} ${matchedMods[0]?.title.split('（')[0] ?? ''} ${modeLabel}`.trim();
+
+  const warnings: string[] = [
+    '目前使用「本機關鍵字解析（備援模式）」，您可在下方規格卡直接調整章節與題數。',
+  ];
+  if (candidateBankUnits.length === 0 && hints.docMode === 'exam') {
+    warnings.push('尚未登入雲端段考題庫，將優先使用課本模組內建練習題出題。');
+  }
+
+  return {
+    source: 'local-fallback',
+    docMode: hints.docMode,
+    title,
+    subject,
+    grade,
+    stage,
+    layout,
+    styleTheme: 'buxiban',
+    audience,
+    selectedModulePaths: matchedMods.map((m) => m.path),
+    bankUnitIds: matchedBank.map((u) => u.id),
+    examLevels,
+    examTypeCounts,
+    includeExamples: true,
+    includeBasicExercises: true,
+    includeDetail: /詳解|教師版/.test(prompt),
+    avoidPracticed: !/不避開|包含寫過/.test(prompt),
+    reasoning: `已匹配 ${matchedMods.length} 個課綱觀念模組${matchedBank.length > 0 ? `與 ${matchedBank.length} 個歷屆段考章節` : ''}。`,
+    warnings,
+    candidateModules: matchedMods.length > 0 ? candidateModules.slice(0, 24) : [],
+    candidateBankUnits: candidateBankUnits.slice(0, 24),
+  };
+}
+
+export async function generateAiPlan(params: {
+  prompt: string;
+  selectedAudience: string;
+  bank: BankAccess;
+  getBackend?: () => Promise<SupabaseBackend>;
+}): Promise<AiPlannedSpec> {
+  const { prompt, selectedAudience, bank, getBackend } = params;
+  const hints = detectHintsFromPrompt(prompt);
+
+  const index = await fetchTextbookIndex();
+  const allModules = flattenTextbookIndex(index);
+  const candidateModules = filterModulesForPrompt(allModules, hints.grade, hints.subject);
+
+  let candidateBankUnits: OleqsBankUnitMeta[] = [];
+  if (bank.state === 'ready') {
+    const targetGrade = hints.grade ?? 8;
+    try {
+      const bankList = await bank.source.index(targetGrade);
+      candidateBankUnits = hints.subject
+        ? bankList.filter((u) => normalizeSubjectCode(u.subj) === hints.subject)
+        : bankList;
+      if (candidateBankUnits.length === 0) candidateBankUnits = bankList;
+      candidateBankUnits = candidateBankUnits.slice(0, 100);
+    } catch {
+      candidateBankUnits = [];
+    }
+  }
+
+  // Try Supabase Edge Function (Gemini) when signed in
+  if (getBackend && bank.state === 'ready') {
+    try {
+      const backend = await getBackend();
+      const { data, error } = await backend.client.functions.invoke('ai-plan', {
+        body: {
+          prompt,
+          selectedAudience,
+          textbookModules: candidateModules.map((m) => ({
+            id: m.id,
+            path: m.path,
+            grade: m.grade,
+            subject: m.subject,
+            title: m.title,
+          })),
+          bankUnits: candidateBankUnits.map((u) => ({
+            id: u.id,
+            grade: u.g,
+            subject: u.subj,
+            publisher: u.pub,
+            chapter: `${u.code} ${u.title}`.trim(),
+          })),
+        },
+      });
+
+      if (!error && data?.plan) {
+        const p = data.plan;
+        const grade = Number(p.grade) || hints.grade || 8;
+        const subject = (p.subject as Subject) || hints.subject || 'math';
+        const typeCounts: Partial<Record<ExerciseType, number>> = {};
+        if (Number(p.singleChoice) > 0) typeCounts.single_choice = Number(p.singleChoice);
+        if (Number(p.multiChoice) > 0) typeCounts.multi_choice = Number(p.multiChoice);
+        if (Number(p.fillIn) > 0) typeCounts.fill_in = Number(p.fillIn);
+        if (Number(p.shortAnswer) > 0) typeCounts.short_answer = Number(p.shortAnswer);
+        if (Number(p.calculation) > 0) typeCounts.calculation = Number(p.calculation);
+
+        const validPaths = new Set(allModules.map((m) => m.path));
+        const validBankIds = new Set(candidateBankUnits.map((u) => u.id));
+
+        return {
+          source: 'gemini',
+          model: data.model ?? 'gemini-2.5-flash-lite',
+          usage: data.usage,
+          docMode: p.docMode === 'exam' ? 'exam' : 'handout',
+          title: String(p.title || 'AI 規劃講義'),
+          subject,
+          grade,
+          stage: grade >= 10 ? 'senior_high' : 'junior_high',
+          layout: p.layout ?? (p.docMode === 'exam' ? 'exam-single' : 'handout'),
+          styleTheme: p.styleTheme ?? 'buxiban',
+          audience: String(p.audience ?? selectedAudience ?? '').trim(),
+          selectedModulePaths: Array.isArray(p.selectedModulePaths)
+            ? p.selectedModulePaths.filter((x: string) => validPaths.has(x))
+            : [],
+          bankUnitIds: Array.isArray(p.bankUnitIds)
+            ? p.bankUnitIds.filter((x: string) => validBankIds.has(x))
+            : [],
+          examLevels: Array.isArray(p.examLevels) && p.examLevels.length > 0 ? p.examLevels : ['basic', 'intermediate'],
+          examTypeCounts: typeCounts,
+          includeExamples: p.includeExamples !== false,
+          includeBasicExercises: p.includeBasicExercises !== false,
+          includeDetail: Boolean(p.includeDetail),
+          avoidPracticed: p.avoidPracticed !== false,
+          reasoning: String(p.reasoning ?? ''),
+          warnings: Array.isArray(p.warnings) ? p.warnings.map(String) : [],
+          candidateModules: candidateModules.slice(0, 30),
+          candidateBankUnits: candidateBankUnits.slice(0, 30),
+        };
+      }
+    } catch {
+      // Fall through cleanly to local fallback if Edge Function is not yet deployed
+    }
+  }
+
+  return localHeuristicPlan(prompt, selectedAudience, candidateModules, candidateBankUnits);
+}
+
+export function specToCreatePayload(spec: AiPlannedSpec): CreateHandoutSubmitPayload {
+  const selectedSectionIds = spec.candidateModules
+    .filter((m) => spec.selectedModulePaths.includes(m.path))
+    .map((m) => m.id);
+
+  return {
+    docMode: spec.docMode,
+    manual: spec.selectedModulePaths.length === 0 && spec.bankUnitIds.length === 0,
+    name: spec.title.trim() || 'AI 規劃文件',
+    subject: spec.subject,
+    enabledPacks: RECOMMENDED_PACKS_BY_SUBJECT[spec.subject] ?? ['math'],
+    layout: spec.layout,
+    styleTheme: spec.styleTheme,
+    authorCredit: '',
+    selectedModulePaths: spec.selectedModulePaths,
+    selectedSectionIds,
+    includeExamples: spec.includeExamples,
+    includeBasicExercises: spec.includeBasicExercises,
+    includeDetail: spec.includeDetail,
+    examLevels: spec.examLevels,
+    examTypeCounts: spec.examTypeCounts,
+    bankUnitIds: spec.bankUnitIds,
+    audience: spec.audience.trim() || undefined,
+    grade: spec.grade,
+    stage: spec.stage,
+  };
+}

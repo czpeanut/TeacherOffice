@@ -40,11 +40,12 @@ import {
   type DocMode,
 } from './components/CreateProjectModal.js';
 import { AudienceManagerModal } from './components/AudienceManagerModal.js';
+import { AiPromptPlannerBar } from './components/AiPromptPlannerBar.js';
 import { WorkspaceView } from './components/WorkspaceView.js';
 import { CloudPanel } from './cloud/CloudPanel.js';
 import { useCloud } from './cloud/useCloud.js';
 import { createBankSource, type BankAccess } from './cloud/bankSource.js';
-import { addSavedAudience, listAudiences } from './practice/usePracticeHistory.js';
+import { addSavedAudience, listAudiences, loadPracticeSummary } from './practice/usePracticeHistory.js';
 import { LAYOUT_LABELS, PACK_LABELS, SUBJECT_LABELS } from './labels.js';
 
 function triggerDownload(bytes: Uint8Array, filename: string) {
@@ -158,11 +159,18 @@ export function App() {
     };
   }, []);
 
-  const handleCreateProject = async (payload: CreateHandoutSubmitPayload) => {
+  const handleCreateProject = async (payload: CreateHandoutSubmitPayload & { avoidPracticed?: boolean }) => {
     setErrorMsg(null);
     setCreateMode(null);
     setLayoutLoading(payload.manual ? `正在建立空白${payload.docMode === 'exam' ? '考卷' : '講義'}…` : payload.docMode === 'exam' ? '正在依所選範圍抽題組卷…' : '正在依所選範圍與樣式鋪排觀念與例題…');
     try {
+      let practicedRefs: string[] = [];
+      if (payload.avoidPracticed && payload.audience?.trim() && payload.bankUnitIds?.length) {
+        const summary = await loadPracticeSummary(idbStorage, payload.audience.trim()).catch(() => null);
+        if (summary) {
+          practicedRefs = Array.from(summary.seen.keys()).map((r) => r.replace(/^oleqs:/, ''));
+        }
+      }
       const [textbookModules, bankModules] = await Promise.all([
         payload.selectedModulePaths.length > 0
           ? Promise.all(payload.selectedModulePaths.map((p) => fetchTextbookModule(p)))
@@ -173,9 +181,12 @@ export function App() {
                 unitIds: payload.bankUnitIds,
                 levels: payload.examLevels ?? ['basic'],
                 typeCounts: payload.examTypeCounts ?? {},
-                excluded: payload.bankUnitIds.flatMap((id) =>
-                  (payload.excludedTypesByModule?.[`oleqs-${id}`] ?? []).map((t) => `${id}::${t}`),
-                ),
+                excluded: [
+                  ...practicedRefs,
+                  ...payload.bankUnitIds.flatMap((id) =>
+                    (payload.excludedTypesByModule?.[`oleqs-${id}`] ?? []).map((t) => `${id}::${t}`),
+                  ),
+                ],
               })
               .then((result) => oleqsResultToModules(result))
           : Promise.resolve([]),
@@ -550,6 +561,14 @@ export function App() {
               : '目前未指定施測對象；可直接建立講義／考卷，或從左側選單選擇／新增班級。'}
           </p>
         </section>
+
+        <AiPromptPlannerBar
+          selectedAudience={selectedAudience}
+          audiences={audiences}
+          bank={bankAccess}
+          getBackend={async () => (await loadCloud()).backend}
+          onConfirmCreate={handleCreateProject}
+        />
 
         <section className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="新增">
           <button
