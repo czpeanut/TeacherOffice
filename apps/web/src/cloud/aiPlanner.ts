@@ -374,7 +374,13 @@ export async function generateAiPlan(params: {
         };
       }
       if (error) {
-        fallbackReason = error.message;
+        const ctx = (error as { context?: Response }).context;
+        if (ctx && typeof ctx.text === 'function') {
+          const bodyText = await ctx.text().catch(() => '');
+          fallbackReason = `HTTP ${ctx.status} ${bodyText || error.message}`;
+        } else {
+          fallbackReason = error.message;
+        }
       } else if (data?.error) {
         fallbackReason = `${data.error}${data.detail ? `: ${data.detail}` : ''}`;
       }
