@@ -18,49 +18,50 @@
     "tags": [
       "108課綱",
       "選修物理II",
-      "力矩",
       "靜力平衡",
-      "重心與質心",
+      "力矩",
+      "質心運動",
       "動量守恆",
-      "衝量",
       "彈性碰撞"
     ],
-    "estimated_minutes": 35
+    "estimated_minutes": 50
   },
+  "learning_objectives": [
+    "掌握力矩定義與剛體靜力平衡的兩大條件，能選取適當支點解決梯子靠牆或懸吊槓桿問題",
+    "理解衝量與動量變化定理、質點系質心運動定理與動量守恆的適用條件",
+    "熟練推導並應用一維彈性碰撞與完全非彈性碰撞的末速公式與動能變化關係"
+  ],
   "prerequisites": [],
-  "prerequisite_notes": [],
   "concepts": [
     {
-      "concept_id": "c-01",
-      "title": "觀念一：力矩、剛體靜力平衡條件與重心／質心",
+      "concept_id": "c1",
+      "title": "觀念一：力矩與剛體靜力平衡條件",
       "highlight_box": {
-        "label": "剛體靜力平衡與力矩必背公式",
-        "content_md": "1. **力矩（Torque）**：對參考點（支點）的位置向量 $\\vec{r}$ 與施力 $\\vec{F}$ 之外積：$$\\vec{\\tau} = \\vec{r} \\times \\vec{F},\\qquad |\\vec{\\tau}| = rF\\sin\\theta = r_\\perp F = r F_\\perp$$（$r_\\perp$ 為力臂，即支點到力作用線的垂直距離；單位為 $\\text{N}\\cdot\\text{m}$）。\n2. **剛體靜力平衡兩大充要條件**：\n   - **移動平衡（合力為零）**：$\\sum \\vec{F} = \\vec{0}$（平面問題即 $\\sum F_x = 0$ 且 $\\sum F_y = 0$）。\n   - **轉動平衡（合力矩為零）**：對**空間中任意一點**的合力矩皆為零，$\\sum \\vec{\\tau} = \\vec{0}$（$\\sum \\tau_{\\text{順}} = \\sum \\tau_{\\text{逆}}$）。\n3. **三力平衡共點定理與拉密定理**：若剛體僅受三個不平行的力而平衡，則此三力必共面且**作用線必交於同一點**；若三力首尾相連封閉成三角形（對應對角 $\\alpha, \\beta, \\gamma$），則滿足：$$\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$$"
+        "label": "核心公式",
+        "content_md": "1. **力矩大小**：$\\tau = r F \\sin\\theta = r_\\perp F = r F_\\perp$（逆時針通常定為正，順時針為負）。\n2. **剛體靜力平衡兩大條件**：\n   - **移動平衡（合力為零）**：$\\sum \\vec{F} = 0$（即 $\\sum F_x = 0$ 且 $\\sum F_y = 0$）。\n   - **轉動平衡（合力矩為零）**：$\\sum \\vec{\\tau} = 0$（對空間中**任意支點**均成立）。\n3. **質心座標**：$x_{cm} = \\dfrac{\\sum m_i x_i}{\\sum m_i}$。"
       },
-      "markdown_content": "當物體不再視為質點、必須考慮大小與形狀（即**剛體**）時，受力除了造成移動加速度，還會產生轉動效應（力矩）。\n\n### 1. 支點選擇的實戰技巧\n在列出 $\\sum \\vec{\\tau} = \\vec{0}$ 時，由於平衡剛體對**任意點**的合力矩都為零，挑選恰當的支點可讓解題事半功倍：**將支點選在最多未知力（或題目未要求解的力）的作用線交點上**，因過支點的力力臂為零、不產生力矩，可直接消去該未知力！\n\n### 2. 質心（Center of Mass）與重心（Center of Gravity）\n- **質心位置公式**：由 $n$ 個質點組成的質點系，其質心坐標為加權平均：$$\\vec{r}_c = \\frac{\\sum_{i=1}^n m_i \\vec{r}_i}{\\sum_{i=1}^n m_i}$$\n- **重心與傾倒條件**：在均勻重力場中，重心與質心重合。當物體置於斜面上或桌緣時，只要**過重心的鉛垂線仍落在支撐底面積（接觸多邊形）範圍內**，物體即不會翻倒；一旦鉛垂線越過邊界，重力將產生翻覆力矩。\n- **挖洞法求質心**：將「整塊實心體」視為「挖洞後的剩餘體」加上「被挖去的小塊」，利用負質量概念即可快速求出對稱缺口物體的質心位置。",
+      "markdown_content": "### 一、力臂與力矩的意義\n力矩 $\\vec{\\tau} = \\vec{r} \\times \\vec{F}$ 描述力使物體繞支點轉動的能力。計算力矩時可將力垂直於位置向量分解（$F_\\perp = F\\sin\\theta$），或先找出支點到「力作用線」的垂直距離（即**力臂 $r_\\perp = r\\sin\\theta$**）。\n\n### 二、解靜力平衡問題的選點技巧\n當剛體處於靜力平衡時，對空間中**任何一點**的合力矩皆為零。因此實戰解題時：\n1. 應優先選擇**未知力最多（或有未知角度力量通過）的點**作為支點，因為通過支點的力其力臂為零，不會出現在力矩方程式中。\n2. 再配合 $\\sum F_x = 0$ 與 $\\sum F_y = 0$，即可快速解出所有未知反作用力。",
       "tables": [
         {
-          "caption": "常見靜力平衡題型之標準受力與支點選擇策略表",
+          "caption": "剛體移動平衡與轉動平衡條件對照表",
           "headers": [
-            "題型結構",
-            "受力種類清單",
-            "推薦支點與解題技巧"
+            "平衡類型",
+            "數學條件",
+            "對應物理意義",
+            "實戰解題策略"
           ],
           "rows": [
             [
-              "斜靠光滑牆面的均勻梯子",
-              "重力 $W$、牆正向力 $N_w$、地面正向力 $N_g$、地面靜摩擦 $f_s$",
-              "選**梯腳地面接觸點**為支點（一次消去 $N_g$ 與 $f_s$ 兩未知力）"
+              "移動平衡",
+              "$\\sum F_x = 0,\\ \\sum F_y = 0$",
+              "質心加速度為零",
+              "將所有傾斜力正交分解至水平與鉛直軸"
             ],
             [
-              "鉸鏈固定橫桿配斜拉鋼索",
-              "重力 $W$、物重、繩張力 $T$、鉸鏈支撐力 $(R_x, R_y)$",
-              "選**鉸鏈接點**為支點（一次消去鉸鏈兩未知分力）"
-            ],
-            [
-              "三力平衡懸吊問題",
-              "繩張力 $T_1$、$T_2$、重力 $W$",
-              "利用**三力共點**畫力三角形，或正交分解 / 拉密定理直接求解"
+              "轉動平衡",
+              "$\\sum \\tau_{\\text{順}} = \\sum \\tau_{\\text{逆}}$",
+              "角加速度為零",
+              "選取最多未知力交會處為支點以消去未知數"
             ]
           ]
         }
@@ -69,71 +70,67 @@
         {
           "visual_id": "v1-1",
           "kind": "svg",
-          "caption": "圖 2-1-1：均勻梯子斜靠光滑鉛直牆面的靜力平衡力圖（取梯腳 O 為支點最省力）",
-          "alt_text": "梯子 AB 斜靠光滑鉛直牆面與粗糙水平地面，夾角 theta，標示重心處重力 W、牆壁水平正向力 Nw、地面鉛直正向力 Ng 與水平指向牆面的靜摩擦力 fs",
-          "code": "<svg viewBox=\"0 0 460 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"6\" y=\"6\" width=\"448\" height=\"218\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <!-- Wall and Floor -->\n  <rect x=\"58\" y=\"24\" width=\"16\" height=\"166\" fill=\"#e2e8f0\"/>\n  <rect x=\"58\" y=\"190\" width=\"330\" height=\"16\" fill=\"#cbd5e1\"/>\n  <line x1=\"74\" y1=\"24\" x2=\"74\" y2=\"190\" stroke=\"#475569\" stroke-width=\"2.2\"/>\n  <line x1=\"74\" y1=\"190\" x2=\"388\" y2=\"190\" stroke=\"#475569\" stroke-width=\"2.4\"/>\n  <text x=\"46\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\" transform=\"rotate(-90 46 108)\">光滑牆面（無摩擦）</text>\n  <text x=\"231\" y=\"217\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#334155\">粗糙地面（存在靜摩擦力 fₛ）</text>\n  <!-- Ladder from A(74,48) to B(264,190): midpoint M=(169,119) -->\n  <line x1=\"74\" y1=\"48\" x2=\"264\" y2=\"190\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <!-- Angle theta at B(264,190) -->\n  <path d=\"M 224 190 A 40 40 0 0 1 232 166\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"/>\n  <text x=\"212\" y=\"182\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">θ</text>\n  <!-- Force Nw at A(74,48) right -->\n  <line x1=\"74\" y1=\"48\" x2=\"144\" y2=\"48\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <polygon points=\"152,48 142,44 142,52\" fill=\"#2563eb\"/>\n  <text x=\"156\" y=\"52\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">N<tspan baseline-shift=\"sub\" font-size=\"70%\">w</tspan>（牆壁正向力）</text>\n  <!-- Force W at M(169,119) down -->\n  <line x1=\"169\" y1=\"119\" x2=\"169\" y2=\"175\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n  <polygon points=\"169,183 165,173 173,173\" fill=\"#dc2626\"/>\n  <circle cx=\"169\" cy=\"119\" r=\"4\" fill=\"#dc2626\"/>\n  <text x=\"177\" y=\"160\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">W（重力）</text>\n  <!-- Force Ng at B(264,190) up -->\n  <line x1=\"264\" y1=\"190\" x2=\"264\" y2=\"120\" stroke=\"#16a34a\" stroke-width=\"2.4\"/>\n  <polygon points=\"264,112 260,122 268,122\" fill=\"#16a34a\"/>\n  <text x=\"272\" y=\"122\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">N<tspan baseline-shift=\"sub\" font-size=\"70%\">g</tspan>（地面正向力）</text>\n  <!-- Force fs at B(264,190) left -->\n  <line x1=\"264\" y1=\"190\" x2=\"198\" y2=\"190\" stroke=\"#ea580c\" stroke-width=\"2.6\"/>\n  <polygon points=\"190,190 200,186 200,194\" fill=\"#ea580c\"/>\n  <text x=\"236\" y=\"152\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#c2410c\">fₛ</text>\n  <!-- Pivot O -->\n  <circle cx=\"264\" cy=\"190\" r=\"4.5\" fill=\"#0f172a\"/>\n  <text x=\"276\" y=\"184\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f172a\">支點 O</text>\n</svg>"
+          "caption": "圖 2-1-1：均勻梯子斜靠光滑牆面之靜力平衡受力圖",
+          "alt_text": "均勻梯子斜靠牆面，受牆面水平正向力 Nw、梯重 mg、地面鉛直正向力 Ng 與地面水平靜摩擦力 fs",
+          "code": "<svg viewBox=\"0 0 560 230\" width=\"560\" height=\"230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrB3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#1d4ed8\"/></marker>\n    <marker id=\"arrR3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#dc2626\"/></marker>\n    <marker id=\"arrG3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#059669\"/></marker>\n  </defs>\n  <line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"195\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <line x1=\"120\" y1=\"195\" x2=\"360\" y2=\"195\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <line x1=\"120\" y1=\"45\" x2=\"290\" y2=\"195\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <line x1=\"120\" y1=\"45\" x2=\"180\" y2=\"45\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" marker-end=\"url(#arrB3)\"/>\n  <text x=\"188\" y=\"49\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">N<tspan dy=\"3\" font-size=\"80%\">w</tspan><tspan dy=\"-3\"></tspan></text>\n  <circle cx=\"205\" cy=\"120\" r=\"4\" fill=\"#dc2626\"/>\n  <line x1=\"205\" y1=\"120\" x2=\"205\" y2=\"178\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#arrR3)\"/>\n  <text x=\"213\" y=\"165\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">mg</text>\n  <line x1=\"290\" y1=\"195\" x2=\"290\" y2=\"132\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" marker-end=\"url(#arrB3)\"/>\n  <text x=\"298\" y=\"145\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">N<tspan dy=\"3\" font-size=\"80%\">g</tspan><tspan dy=\"-3\"></tspan></text>\n  <line x1=\"290\" y1=\"195\" x2=\"225\" y2=\"195\" stroke=\"#059669\" stroke-width=\"2.2\" marker-end=\"url(#arrG3)\"/>\n  <text x=\"235\" y=\"213\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">f<tspan dy=\"3\" font-size=\"80%\">s</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"242\" y=\"184\" font-size=\"12\" fill=\"#334155\">θ</text>\n  <rect x=\"370\" y=\"38\" width=\"175\" height=\"145\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"382\" y=\"64\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">靜力平衡方程式</text>\n  <text x=\"382\" y=\"92\" font-size=\"12\" fill=\"#1e293b\">1. ΣF<tspan dy=\"3\" font-size=\"80%\">x</tspan><tspan dy=\"-3\"> = 0 : N</tspan><tspan dy=\"3\" font-size=\"80%\">w</tspan><tspan dy=\"-3\"> = f</tspan><tspan dy=\"3\" font-size=\"80%\">s</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"382\" y=\"120\" font-size=\"12\" fill=\"#1e293b\">2. ΣF<tspan dy=\"3\" font-size=\"80%\">y</tspan><tspan dy=\"-3\"> = 0 : N</tspan><tspan dy=\"3\" font-size=\"80%\">g</tspan><tspan dy=\"-3\"> = mg</tspan></text>\n  <text x=\"382\" y=\"148\" font-size=\"12\" fill=\"#dc2626\">3. 以梯底為支點：</text>\n  <text x=\"382\" y=\"168\" font-size=\"11\" fill=\"#dc2626\">N<tspan dy=\"3\" font-size=\"80%\">w</tspan><tspan dy=\"-3\">(Lsinθ) = mg(L/2)cosθ</tspan></text>\n</svg>"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「只要物體所受的合力等於零（$\\sum \\vec{F} = \\vec{0}$），物體就不會動，處於靜力平衡。」",
-          "correction": "錯！當兩個大小相等、方向相反的平行力**不在同一直線上**時（稱為「力偶」），雖然合力為零（質心不加速），但合力矩不為零，物體會原地發生**轉動**！必須同時滿足 $\\sum \\vec{F}=\\vec{0}$ 與 $\\sum \\vec{\\tau}=\\vec{0}$ 才算靜力平衡。"
+          "myth": "只要作用在物體上的合力為零，物體就一定處於靜力平衡不會轉動。",
+          "correction": "錯！若兩個大小相等、方向相反的力（力偶）沒有共線，雖然合力為零，但合力矩不為零，物體仍會發生轉動。"
         },
         {
-          "myth": "「梯子斜靠牆面時，不管地面與牆面性質為何，地面靜摩擦力方向可能向右滑出。」",
-          "correction": "梯腳有向遠離牆面滑出的趨勢，因此地面給梯腳的靜摩擦力 $f_s$ **必定指向牆面**（水平向左），才能在水平方向與牆壁向右推的正向力 $N_w$ 達成平衡（$f_s = N_w$）。"
+          "myth": "計算力矩時，支點一定要選在物體的重心或端點。",
+          "correction": "錯！平衡時對「任意點」的合力矩皆為零，選在未知力交會處最能簡化計算。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e1-1",
-          "title": "範例 1：均勻梯子靠光滑牆面之靜力平衡",
-          "problem_md": "一根長度為 $L$、重量為 $W = 100\\text{ N}$ 的均勻長梯斜靠在光滑鉛直牆面上，梯子與水平地面夾角為 $\\theta = 53^\\circ$（已知 $\\sin 53^\\circ = 0.8,\\ \\cos 53^\\circ = 0.6$）。若梯子恰好維持靜止不滑動，求：\n(1) 光滑牆面給梯子的正向力 $N_w$。\n(2) 梯腳與地面間的最小靜摩擦係數 $\\mu_s$。",
-          "hint_md": "取梯腳與地面的接觸點 $O$ 為支點列力矩平衡式，再分別列水平與鉛直方向合力為零。",
-          "solution_md": "1. **(1) 取梯腳 $O$ 為支點求牆面正向力 $N_w$**：\n   均勻梯子的重心在中點 $\\frac{L}{2}$ 處。以梯腳 $O$ 為支點，$N_g$ 與 $f_s$ 均通過支點不產生力矩：\n   - 重力 $W$ 產生逆時針力矩：$W \\cdot \\left(\\frac{L}{2}\\cos 53^\\circ\\right)$。\n   - 牆面正向力 $N_w$ 產生順時針力矩：$N_w \\cdot (L\\sin 53^\\circ)$。\n   由轉動平衡 $\\sum \\tau = 0$：\n   $$100 \\times \\frac{L}{2}(0.6) = N_w \\times L(0.8) \\implies 30 = 0.8 N_w \\implies N_w = 37.5\\text{ N}$$\n2. **(2) 求最小靜摩擦係數 $\\mu_s$**：\n   由移動平衡條件：\n   - 水平方向：$f_s = N_w = 37.5\\text{ N}$。\n   - 鉛直方向：$N_g = W = 100\\text{ N}$。\n   因恰靜止不滑動時滿足 $f_s \\le \\mu_s N_g$，故最小靜摩擦係數為：\n   $$\\mu_s = \\frac{f_s}{N_g} = \\frac{37.5}{100} = 0.375$$",
-          "answer_md": "(1) $N_w=37.5\\text{ N}$；(2) $\\mu_s=0.375$"
+          "title": "範例 1：均勻梯子靠光滑牆面不滑動的最小靜摩擦係數",
+          "problem_md": "一長度為 $L$、重量為 $W$ 的均勻梯子，斜靠在光滑鉛直牆面上，梯子與粗糙水平地面的夾角為 $\\theta = 53^\\circ$（$\\sin 53^\\circ = 0.8$、$\\cos 53^\\circ = 0.6$）。若梯子恰好不致滑動，試求梯底與地面間的靜摩擦係數 $\\mu_s$ 為何？",
+          "hint_md": "以梯底與地面的接觸點為支點列力矩平衡式求牆面正向力 $N_w$，再由水平與鉛直力平衡求 $\\mu_s = \\dfrac{f_s}{N_g}$。",
+          "solution_md": "1. **力平衡方程式**：\n   - 鉛直方向：地面正向力 $N_g = W$\n   - 水平方向：地面靜摩擦力 $f_s = N_w$\n2. **以梯底為支點列轉動平衡**：\n   $$N_w (L\\sin 53^\\circ) = W \\left(\\frac{L}{2}\\cos 53^\\circ\\right)$$\n   $$N_w (0.8) = W (0.3) \\implies N_w = \\frac{3}{8}W = 0.375W$$\n3. **求臨界靜摩擦係數 $\\mu_s$**：\n   $$f_{s,\\max} = \\mu_s N_g = \\mu_s W = N_w = 0.375W \\implies \\mu_s = 0.375$$",
+          "answer_md": "$\\mu_s = 0.375$"
         }
       ]
     },
     {
-      "concept_id": "c-02",
-      "title": "觀念二：質點系動量守恆、衝量與一維／二維碰撞",
+      "concept_id": "c2",
+      "title": "觀念二：質點系動量守恆與質心運動定理",
       "highlight_box": {
-        "label": "動量、衝量與碰撞核心公式",
-        "content_md": "1. **動量與衝量定理**：$\\vec{p} = m\\vec{v}$；衝量 $\\vec{J} = \\vec{F}_{\\text{avg}}\\Delta t = \\Delta \\vec{p}$（$F$-$t$ 圖下面積即為衝量）。\n2. **質點系運動與動量守恆**：$$\\vec{F}_{\\text{外合}} = M\\vec{a}_c = \\frac{d\\vec{P}_{\\text{總}}}{dt}$$當系統所受**合外力為零**（或某特定方向合外力為零）時，總動量（或該方向分動量）守恆，且質心速度 $\\vec{v}_c = \\frac{\\sum m_i\\vec{v}_i}{\\sum m_i}$ 維持恆定。\n3. **一維彈性碰撞速解公式**（動量守恆 + 總動能守恆，接近速率等於分離速率 $v_1 - v_2 = v_2' - v_1'$）：\n   $$v_1' = \\frac{m_1 - m_2}{m_1 + m_2}v_1 + \\frac{2m_2}{m_1 + m_2}v_2,\\qquad v_2' = \\frac{2m_1}{m_1 + m_2}v_1 + \\frac{m_2 - m_1}{m_1 + m_2}v_2$$"
+        "label": "核心公式",
+        "content_md": "1. **衝量與動量變化**：$\\vec{J} = \\vec{F}_{\\text{avg}}\\Delta t = \\Delta\\vec{p} = m\\vec{v} - m\\vec{v}_0$（$F-t$ 圖下面積即為衝量）。\n2. **質心速度與加速度**：\n   $$\\vec{v}_{cm} = \\frac{\\sum m_i \\vec{v}_i}{M_{\\text{總}}}, \\qquad \\vec{F}_{\\text{外合}} = M_{\\text{總}}\\vec{a}_{cm}$$\n3. **動量守恆定律**：當系統所受合外力為零（$\\vec{F}_{\\text{外合}} = 0$）時，系統總動量守恆（$\\vec{P}_{\\text{初}} = \\vec{P}_{\\text{末}}$），且質心保持靜止或等速直線運動。"
       },
-      "markdown_content": "在處理碰撞、爆炸、射擊或人在船上行走等交互作用過程時，內力往往極大且隨時間劇烈變化，直接用牛頓定律求加速度十分困難，改用**動量守恆**與**質心運動**是最強大的工具。\n\n### 1. 內力不改質心運動\n系統內兩物體間的交互作用力互為作用力與反作用力，向量和恆為零，故**內力絕對不會改變系統總動量與質心加速度**。常見應用包含：\n- 靜止系統（人在靜止小船上走動、雙人互推滑開）：初始 $\\vec{v}_c = \\vec{0}$，故質心位置全程不動，滿足 $\\sum m_i \\Delta \\vec{r}_i = \\vec{0}$。\n- 空中爆炸：斜拋砲彈在最高點爆裂成數塊，爆裂瞬間內力遠大於重力，該瞬間總動量近似守恆；爆裂後只要所有碎片尚未落地，系統**質心仍沿原拋物線軌跡飛行**！\n\n### 2. 碰撞分類與關鍵特徵\n- **彈性碰撞（$e = 1$）**：動量守恆且碰撞前後**總動能守恆**。特例：(1) **等質量正面碰撞**（$m_1 = m_2$）：兩球**速度完全互換**；(2) **輕球撞極重靜止球**（$m_1 \\ll m_2, v_2=0$）：輕球以原速率反彈（$v_1' \\approx -v_1$）；(3) **等質量二維斜向彈性碰撞**（$v_2=0$）：碰撞後兩球速度向量**互相垂直（夾角 $90^\\circ$）**。\n- **完全非彈性碰撞（$e = 0$）**：碰撞後兩物體**合為一體**，以共同質心速度 $v_c = \\frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$ 運動，此時系統損失的動能達到理論最大值：$\\Delta K_{\\max} = \\frac{1}{2}\\frac{m_1 m_2}{m_1 + m_2}(v_1 - v_2)^2$。",
+      "markdown_content": "### 一、內力與外力的區分\n對於包含多個物體的系統，物體之間彼此的作用力與反作用力稱為**內力**。由於內力成對出現且大小相等、方向相反，對系統總動量而言**內力永遠互相抵消**，只有**外力**才能改變系統的總動量與質心運動狀態。\n\n### 二、質心靜止型動量守恆（人船問題）\n若系統最初靜止且某方向合外力為零，則該方向的質心位置永遠保持不變：\n$$\\sum m_i \\Delta x_i = 0$$\n例如人從靜止小船的船尾走到船頭，人向右移動，船必向左移動，使系統總質心水平位置維持不變。",
       "tables": [
         {
-          "caption": "三大碰撞類型物理量守恆與速率特徵比較表（無外力衝量前提）",
+          "caption": "系統動量守恆常見題型與條件分析表",
           "headers": [
-            "碰撞類型",
-            "恢復係數 $e = \\frac{v_2'-v_1'}{v_1-v_2}$",
-            "系統總動量",
-            "系統總動能",
-            "碰撞後典型結果"
+            "物理情境",
+            "是否動量守恆",
+            "質心運動狀態",
+            "機械能（動能）是否守恆"
           ],
           "rows": [
             [
-              "彈性碰撞",
-              "$e = 1$",
-              "守恆",
-              "**守恆**（$\\Delta K = 0$）",
-              "接近速率等於分離速率；壓縮至最緊時動能暫存為位能"
+              "爆炸分裂（瞬間內力遠大於外力）",
+              "是（分裂前後瞬間）",
+              "依原軌跡繼續運動",
+              "否（化學能轉為動能，總動能增加）"
             ],
             [
-              "一般非彈性碰撞",
-              "$0 < e < 1$",
-              "守恆",
-              "減少（部分轉為熱與聲能）",
-              "碰撞後分離，但分離速率小於接近速率"
+              "人在光滑冰面／靜水小船上走動",
+              "是（水平方向）",
+              "質心水平位置固定不變",
+              "否（內力生理作功使總動能增加）"
             ],
             [
-              "完全非彈性碰撞",
-              "$e = 0$",
-              "守恆",
-              "**減少最多**（損失 $\\Delta K_{\\max}$）",
-              "兩物體黏合為一體，以共同速度 $v_c$ 前進"
+              "拋體在空中爆裂為兩塊",
+              "水平方向守恆（爆炸瞬間全守恆）",
+              "兩碎片之質心仍沿原拋物線落地",
+              "否（爆炸增加總動能）"
             ]
           ]
         }
@@ -141,30 +138,103 @@
       "visuals": [
         {
           "visual_id": "v2-1",
-          "kind": "svg",
-          "caption": "圖 2-1-2：一維正面彈性碰撞三階段（碰撞前、最大壓縮共速瞬間、碰撞後分離）動量與能量轉換示意",
-          "alt_text": "上排顯示質量 m1 以 v1 追撞靜止 m2；中排顯示兩球壓縮最緊瞬間共速 vc，系統動能達到最小值；下排顯示彈性碰撞分離後 v1' 與 v2' 的運動方向",
-          "code": "<svg viewBox=\"0 0 520 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"6\" y=\"6\" width=\"508\" height=\"213\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <!-- Stage 1: Before -->\n  <text x=\"24\" y=\"42\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">1. 碰撞前</text>\n  <line x1=\"95\" y1=\"54\" x2=\"485\" y2=\"54\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <circle cx=\"150\" cy=\"39\" r=\"14\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"150\" y=\"43\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">m₁</text>\n  <line x1=\"166\" y1=\"39\" x2=\"212\" y2=\"39\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n  <polygon points=\"220,39 210,35 210,43\" fill=\"#dc2626\"/>\n  <text x=\"190\" y=\"30\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#dc2626\">v₁</text>\n  <circle cx=\"310\" cy=\"36\" r=\"17\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"2\"/>\n  <text x=\"310\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#9a3412\">m₂</text>\n  <text x=\"344\" y=\"42\" font-size=\"11\" font-weight=\"bold\" fill=\"#64748b\">v₂ = 0</text>\n\n  <!-- Stage 2: Max Compression (same vc) -->\n  <text x=\"24\" y=\"112\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">2. 最緊瞬間</text>\n  <line x1=\"95\" y1=\"124\" x2=\"485\" y2=\"124\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <circle cx=\"266\" cy=\"109\" r=\"14\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"266\" y=\"113\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">m₁</text>\n  <circle cx=\"297\" cy=\"106\" r=\"17\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"2\"/>\n  <text x=\"297\" y=\"110\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#9a3412\">m₂</text>\n  <line x1=\"316\" y1=\"107\" x2=\"352\" y2=\"107\" stroke=\"#16a34a\" stroke-width=\"2.4\"/>\n  <polygon points=\"360,107 350,103 350,111\" fill=\"#16a34a\"/>\n  <text x=\"336\" y=\"98\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#15803d\">共速 v<tspan baseline-shift=\"sub\" font-size=\"70%\">c</tspan></text>\n  <text x=\"432\" y=\"112\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#475569\">彈性位能最大（動能最小）</text>\n\n  <!-- Stage 3: After -->\n  <text x=\"24\" y=\"182\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">3. 碰撞後</text>\n  <line x1=\"95\" y1=\"194\" x2=\"485\" y2=\"194\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <circle cx=\"240\" cy=\"179\" r=\"14\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"240\" y=\"183\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">m₁</text>\n  <line x1=\"224\" y1=\"179\" x2=\"196\" y2=\"179\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n  <polygon points=\"188,179 198,175 198,183\" fill=\"#dc2626\"/>\n  <text x=\"208\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">v₁' (若 m₁&lt;m₂)</text>\n  <circle cx=\"355\" cy=\"176\" r=\"17\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"2\"/>\n  <text x=\"355\" y=\"180\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#9a3412\">m₂</text>\n  <line x1=\"374\" y1=\"176\" x2=\"424\" y2=\"176\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <polygon points=\"432,176 422,172 422,180\" fill=\"#2563eb\"/>\n  <text x=\"402\" y=\"167\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1d4ed8\">v₂'</text>\n</svg>"
+          "kind": "mermaid",
+          "caption": "圖 2-1-2：動量守恆與質心運動定理應用流程",
+          "alt_text": "檢查系統合外力是否為零，選擇全守恆或單一方向守恆求解",
+          "code": "flowchart TD\n  A[\"多質點交互作用問題\"] --> B{\"系統合外力是否為零\"}\n  B -->|\"是：三維全守恆\"| C[\"總動量向量守恆<br/>質心維持等速或靜止\"]\n  B -->|\"僅某方向合外力為零\"| D[\"該方向動量分量守恆<br/>如水平方向 Σmvx = 定值\"]\n  C --> E[\"若初速為零<br/>利用 Σm Δx = 0 求位移\"]\n  D --> E"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「所有碰撞過程都必須同時遵守『動量守恆』與『動能守恆』。」",
-          "correction": "錯！只要系統所受合外力為零（或碰撞極短時間內外力衝量可忽略），**所有碰撞（包含黏在一起的完全非彈性碰撞）都遵守動量守恆**；但只有理想化的**彈性碰撞**才沒有能量損耗、前後總動能相等！"
+          "myth": "只要系統總動量守恆，系統的總動能就一定也守恆。",
+          "correction": "錯！動量守恆只要求合外力為零，但內力仍可作功（如炸彈爆炸或完全非彈性碰撞的變形耗能），因此總動能不一定守恆。"
         },
         {
-          "myth": "「小球撞擊固定牆壁反彈時，只要忽略空氣阻力，小球的動量就守恆。」",
-          "correction": "錯！牆壁固定於地面，撞擊瞬間牆壁對小球施加了極大的正向力外力衝量（方向垂直牆面指向球），因此小球單獨的動量並不守恆（速度反向、動量改變量 $\\Delta p = -2mv$）。"
+          "myth": "在光滑水平面上，木塊沿斜楔滑下時，整個系統的總動量完全守恆。",
+          "correction": "錯！木塊向下加速時，鉛直方向有外力（重力與地面正向力不相等），故**僅水平方向**動量守恆，鉛直方向動量並不守恆。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e2-1",
-          "title": "範例 2：一維正面彈性碰撞計算",
-          "problem_md": "在光滑水平軌道上，質量 $m_1 = 2\\text{ kg}$ 的 A 球以 $v_1 = 6\\text{ m/s}$ 的速度向右運動，正面彈性碰撞前方靜止、質量 $m_2 = 4\\text{ kg}$ 的 B 球。求碰撞後 A 球與 B 球各自的速度（取向右為正）。",
-          "hint_md": "直接套用一維彈性碰撞速解公式，或聯立動量守恆與「接近速率 = 分離速率」。",
-          "solution_md": "1. **法一：套用彈性碰撞公式**（因 $v_2 = 0$）：\n   $$v_1' = \\frac{m_1 - m_2}{m_1 + m_2}v_1 = \\frac{2 - 4}{2 + 4}(6) = -2\\text{ m/s（向左 } 2\\text{ m/s）}$$\n   $$v_2' = \\frac{2m_1}{m_1 + m_2}v_1 = \\frac{2(2)}{2 + 4}(6) = +4\\text{ m/s（向右 } 4\\text{ m/s）}$$\n2. **法二：動量守恆聯立相對速度關係**：\n   - 動量守恆：$2(6) + 4(0) = 2v_1' + 4v_2' \\implies v_1' + 2v_2' = 6$。\n   - 彈性碰撞恢復關係：$v_1 - v_2 = v_2' - v_1' \\implies v_2' - v_1' = 6$。\n   兩式相加得 $3v_2' = 12 \\implies v_2' = +4\\text{ m/s}$，代回得 $v_1' = -2\\text{ m/s}$。\n   （驗算動能：碰撞前 $\\frac{1}{2}(2)(6^2)=36\\text{ J}$；碰撞後 $\\frac{1}{2}(2)(-2)^2+\\frac{1}{2}(4)(4^2)=4+32=36\\text{ J}$，完全守恆。）",
-          "answer_md": "A 球 $-2\\text{ m/s}$（向左），B 球 $+4\\text{ m/s}$（向右）"
+          "title": "範例 1：靜水小船上人員移動的船體位移計算",
+          "problem_md": "一質量 $M = 120\\ \\text{kg}$、長度 $L = 3.0\\ \\text{m}$ 的均勻小船靜止浮於平靜水面上（忽略水的阻力）。一質量 $m = 60\\ \\text{kg}$ 的人原本站在船尾，今緩步走到船頭並停下，試求小船相對於水面移動的距離與方向為何？",
+          "hint_md": "系統水平方向不受外力且初速為零，故系統質心水平位置保持不變：$m\\Delta x_{\\text{人}} + M\\Delta x_{\\text{船}} = 0$。",
+          "solution_md": "1. **設定位移關係**：\n   設向右（船尾至船頭方向）為正，船相對於地面向右移動 $\\Delta x$（預期為負值，表示向左退）。則人相對於地面的位移為 $\\Delta x_{\\text{人}} = L + \\Delta x = 3.0 + \\Delta x$。\n2. **質心水平位置不變**：\n   $$m(3.0 + \\Delta x) + M\\Delta x = 0$$\n   $$60(3.0 + \\Delta x) + 120\\Delta x = 0 \\implies 180 + 180\\Delta x = 0 \\implies \\Delta x = -1.0\\ \\text{m}$$\n3. **結論**：小船向相反方向（朝原船尾方向）移動了 $1.0\\ \\text{m}$。",
+          "answer_md": "小船向原船尾方向移動 $1.0\\ \\text{m}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：一維彈性碰撞與非彈性碰撞",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **一維彈性碰撞（動量守恆＋動能守恆）**：\n   - 接近速率等於分離速率：$v_1 - v_2 = -(v_1' - v_2')$\n   - 末速公式：\n   $$v_1' = \\frac{m_1 - m_2}{m_1 + m_2}v_1 + \\frac{2m_2}{m_1 + m_2}v_2, \\qquad v_2' = \\frac{2m_1}{m_1 + m_2}v_1 + \\frac{m_2 - m_1}{m_1 + m_2}v_2$$\n2. **完全非彈性碰撞（合體運動）**：$v' = \\dfrac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$，動能損失最大。"
+      },
+      "markdown_content": "### 一、碰撞的分類與恢復係數 $e$\n無論何種碰撞（只要碰撞時間極短、外力衝量可忽略），系統**總動量皆守恆**。依動能損失程度可分為：\n1. **完全彈性碰撞（$e = 1$）**：動量守恆且**總動能守恆**，兩物體分離相對速率等於接近相對速率。\n2. **非彈性碰撞（$0 < e < 1$）**：動量守恆，部分動能轉為熱能或聲能。\n3. **完全非彈性碰撞（$e = 0$）**：碰撞後兩物體黏在一起以共同速度 $v_{cm}$ 運動，此時**動能損失最大**（損失量等於質心系中的總動能 $\\Delta E_k = \\dfrac{1}{2}\\dfrac{m_1 m_2}{m_1 + m_2}(v_1 - v_2)^2$）。\n\n### 二、一維彈性碰撞的三個重要特例\n- **特例 1（等質量正碰 $m_1 = m_2$）**：兩球碰撞後**交換速度**（$v_1' = v_2$，$v_2' = v_1$）。\n- **特例 2（$m_1 \\gg m_2$ 且 $v_2 = 0$）**：重球速度幾乎不變（$v_1' \\approx v_1$），輕球以約 $2v_1$ 彈飛。\n- **特例 3（$m_1 \\ll m_2$ 且 $v_2 = 0$）**：輕球以原速率反彈（$v_1' \\approx -v_1$），重球幾乎不動。",
+      "tables": [
+        {
+          "caption": "三種碰撞類型之動量、動能與相對速度特性比較表",
+          "headers": [
+            "碰撞類型",
+            "恢復係數 $e$",
+            "系統總動量",
+            "系統總動能",
+            "碰後運動特徵"
+          ],
+          "rows": [
+            [
+              "完全彈性碰撞",
+              "$e = 1$",
+              "守恆",
+              "守恆",
+              "分離速率等於接近速率"
+            ],
+            [
+              "一般非彈性碰撞",
+              "$0 < e < 1$",
+              "守恆",
+              "減少",
+              "分開運動，部分動能轉為熱與聲"
+            ],
+            [
+              "完全非彈性碰撞",
+              "$e = 0$",
+              "守恆",
+              "損失最大",
+              "合體並以質心速度共同運動"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 2-1-3：一維彈性碰撞前後速度與等質量交換速度示意圖",
+          "alt_text": "質量相等的兩球發生一維彈性碰撞，碰前球1以 v1 撞向靜止的球2，碰後球1靜止而球2以 v1 運動",
+          "code": "<svg viewBox=\"0 0 560 190\" width=\"560\" height=\"190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrC\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#1d4ed8\"/></marker>\n  </defs>\n  <text x=\"40\" y=\"34\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">碰撞前（m<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"> = m</tspan><tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">）</tspan></text>\n  <line x1=\"40\" y1=\"78\" x2=\"500\" y2=\"78\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n  <circle cx=\"120\" cy=\"60\" r=\"18\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/>\n  <text x=\"120\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">m<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"></tspan></text>\n  <line x1=\"142\" y1=\"60\" x2=\"210\" y2=\"60\" stroke=\"#1d4ed8\" stroke-width=\"2.5\" marker-end=\"url(#arrC)\"/>\n  <text x=\"176\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1d4ed8\">v<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"></tspan></text>\n  <circle cx=\"310\" cy=\"60\" r=\"18\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <text x=\"310\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">m<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"355\" y=\"64\" font-size=\"12\" fill=\"#475569\">v<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"> = 0</tspan></text>\n  <text x=\"40\" y=\"124\" font-size=\"13\" font-weight=\"bold\" fill=\"#059669\">碰撞後（交換速度）</text>\n  <line x1=\"40\" y1=\"168\" x2=\"500\" y2=\"168\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n  <circle cx=\"272\" cy=\"150\" r=\"18\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/>\n  <text x=\"272\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">m<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"220\" y=\"154\" font-size=\"12\" fill=\"#475569\">v<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\">' = 0</tspan></text>\n  <circle cx=\"320\" cy=\"150\" r=\"18\" fill=\"#059669\" stroke=\"#065f46\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">m<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"></tspan></text>\n  <line x1=\"342\" y1=\"150\" x2=\"410\" y2=\"150\" stroke=\"#059669\" stroke-width=\"2.5\" marker-end=\"url(#arrC)\"/>\n  <text x=\"376\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" fill=\"#059669\">v<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">' = v</tspan><tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"></tspan></text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "二維彈性碰撞中，兩球質量相等時，碰後兩球夾角一定等於 $90^\\circ$。",
+          "correction": "錯！只有當「被撞球最初為靜止」且「非正向碰撞」時，等質量彈性碰撞後兩球速度夾角才為 $90^\\circ$；若兩球最初都在運動，則夾角不一定為 $90^\\circ$。"
+        },
+        {
+          "myth": "非彈性碰撞過程中，動量不守恆。",
+          "correction": "錯！只要碰撞時間極短（內力遠大於外力），無論彈性或非彈性碰撞，**系統總動量一律守恆**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：質量不等的一維彈性碰撞末速計算",
+          "problem_md": "在光滑水平軌道上，質量 $m_1 = 2\\ \\text{kg}$ 的甲球以 $v_1 = 6\\ \\text{m/s}$ 向右運動，正面彈性碰撞靜止中質量 $m_2 = 4\\ \\text{kg}$ 的乙球。試求碰撞後甲、乙兩球的速度 $v_1'$ 與 $v_2'$ 各為何？",
+          "hint_md": "直接代入一維彈性碰撞公式（$v_2 = 0$），注意結果的正負號代表方向。",
+          "solution_md": "1. **代入彈性碰撞末速公式（$v_2 = 0$）**：\n   $$v_1' = \\frac{m_1 - m_2}{m_1 + m_2}v_1 = \\frac{2 - 4}{2 + 4} \\times 6 = -2\\ \\text{m/s}\\ \\text{（向左反彈）}$$\n   $$v_2' = \\frac{2m_1}{m_1 + m_2}v_1 = \\frac{2 \\times 2}{2 + 4} \\times 6 = +4\\ \\text{m/s}\\ \\text{（向右運動）}$$\n2. **驗算**：\n   - 動量：$2(6) = 12$，碰後 $2(-2) + 4(4) = 12$（守恆）。\n   - 動能：$\\frac{1}{2}(2)(36) = 36\\ \\text{J}$，碰後 $\\frac{1}{2}(2)(4) + \\frac{1}{2}(4)(16) = 4 + 32 = 36\\ \\text{J}$（守恆）。",
+          "answer_md": "$v_1' = -2\\ \\text{m/s}$（向左），$v_2' = +4\\ \\text{m/s}$（向右）"
         }
       ]
     }
@@ -174,41 +244,70 @@
       "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "質量為 $0.2\\text{ kg}$ 的棒球以 $20\\text{ m/s}$ 的速率水平飛向打擊者，經球棒揮擊後，以 $30\\text{ m/s}$ 的速率沿原路徑**反向**水平飛出。若球與球棒的接觸時間為 $0.05\\text{ s}$，則球棒作用於棒球的平均力量值為何？",
+      "question_md": "一根質量忽略不計、長度為 $2.0\\ \\text{m}$ 的輕桿，在左端距支點 $0.4\\ \\text{m}$ 處掛一重 $60\\ \\text{N}$ 的物體。若要在右端距支點 $1.2\\ \\text{m}$ 處施一鉛直向下的力使輕桿維持水平靜力平衡，則所需施力大小為何？",
       "options": [
-        "(A) $200\\text{ N}$",
-        "(B) $100\\text{ N}$",
-        "(C) $40\\text{ N}$",
-        "(D) $250\\text{ N}$"
+        "(A) $10\\ \\text{N}$",
+        "(B) $15\\ \\text{N}$",
+        "(C) $30\\ \\text{N}$",
+        "(D) $20\\ \\text{N}$"
       ],
-      "answer": "(A)",
-      "explanation_md": "取飛出方向為正，則初速度 $v_1 = -20\\text{ m/s}$、末速度 $v_2 = +30\\text{ m/s}$。動量變化量 $\\Delta p = m(v_2 - v_1) = 0.2 \\times (30 - (-20)) = 10\\text{ kg}\\cdot\\text{m/s}$。平均作用力 $F_{\\text{avg}} = \\frac{\\Delta p}{\\Delta t} = \\frac{10}{0.05} = 200\\text{ N}$。",
-      "answer_type": "single_choice"
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "由轉動平衡 $\\sum\\tau_{\\text{逆}} = \\sum\\tau_{\\text{順}}$：$60 \\times 0.4 = F \\times 1.2 \\implies F = \\dfrac{24}{1.2} = 20\\ \\text{N}$。"
     },
     {
       "exercise_id": "ex2",
-      "type": "fill_in",
+      "type": "single_choice",
       "level": "intermediate",
-      "question_md": "光滑水平面上，質量 $3\\text{ kg}$ 的甲木塊以 $8\\text{ m/s}$ 的速度向右運動，撞上靜止且質量為 $1\\text{ kg}$ 的乙木塊後黏合為一體一起運動，則此完全非彈性碰撞過程中系統總共損失了多少焦耳（$\\text{J}$）的動能？",
-      "answer": "24",
-      "explanation_md": "由動量守恆求合體後速度：$3(8) = (3 + 1)v' \\implies v' = 6\\text{ m/s}$。碰撞前總動能 $K_{\\text{初}} = \\frac{1}{2}(3)(8^2) = 96\\text{ J}$；碰撞後總動能 $K_{\\text{末}} = \\frac{1}{2}(4)(6^2) = 72\\text{ J}$。損失動能 $\\Delta K = 96 - 72 = 24\\text{ J}$。",
-      "answer_type": "fill_in"
+      "question_md": "一質量為 $0.5\\ \\text{kg}$ 的棒球以 $20\\ \\text{m/s}$ 水平飛向打擊者，被球棒擊中後以 $30\\ \\text{m/s}$ 沿原線反方向飛回。若球與球棒接觸時間為 $0.05\\ \\text{s}$，試求球棒給球的平均作用力大小為何？",
+      "options": [
+        "(A) $100\\ \\text{N}$",
+        "(B) $500\\ \\text{N}$",
+        "(C) $250\\ \\text{N}$",
+        "(D) $1000\\ \\text{N}$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "設飛回方向為正，則 $v_0 = -20\\ \\text{m/s}$，$v = +30\\ \\text{m/s}$。動量變化量 $\\Delta p = m(v - v_0) = 0.5 \\times (30 - (-20)) = 25\\ \\text{kg}\\cdot\\text{m/s}$。平均作用力 $F_{\\text{avg}} = \\dfrac{\\Delta p}{\\Delta t} = \\dfrac{25}{0.05} = 500\\ \\text{N}$。"
     },
     {
       "exercise_id": "ex3",
-      "type": "single_choice",
+      "type": "multi_choice",
       "level": "intermediate",
-      "question_md": "一艘長 $4\\text{ m}$、質量 $150\\text{ kg}$ 的木船原本靜止於平靜無阻力的水面上，一位質量 $50\\text{ kg}$ 的人原站立於船尾。今此人從船尾走到船頭並靜止站定，則木船相對於水面移動了多少公尺？",
+      "question_md": "關於兩球發生碰撞的過程（碰撞時間極短，外力衝量可忽略），下列敘述哪些正確？（應選三項）",
       "options": [
-        "(A) $0.5\\text{ m}$",
-        "(B) $1.0\\text{ m}$",
-        "(C) $1.5\\text{ m}$",
-        "(D) $3.0\\text{ m}$"
+        "(A) 兩物體在完全非彈性碰撞合體後，系統的總動能損失最大",
+        "(B) 一維彈性碰撞中，兩球碰撞後的分離速度大小必大於碰撞前的接近速度大小",
+        "(C) 無論是彈性碰撞或非彈性碰撞，系統總動量均守恆",
+        "(D) 若兩球質量相等且靜止球被正向彈性碰撞，兩球會交換速度",
+        "(E) 碰撞過程中，甲球對乙球的衝量與乙球對甲球的衝量大小相等、方向相同"
       ],
-      "answer": "(B)",
-      "explanation_md": "人與船系統水平方向不受外力，且初始總動量為零，故系統質心位置全程不動。設木船向後退 $d$ 公尺，則人相對於水面僅前進 $(4 - d)$ 公尺。由質心位移為零條件 $m_{\\text{人}}\\Delta x_{\\text{人}} = M_{\\text{船}}\\Delta x_{\\text{船}}$ 得 $50(4 - d) = 150 d \\implies 200 = 200 d \\implies d = 1.0\\text{ m}$。",
-      "answer_type": "single_choice"
+      "answer": "(A)(C)(D)",
+      "answer_display": "(A)(C)(D)",
+      "explanation_md": "(C)(A)(D) 正確。(B) 錯誤，彈性碰撞的分離速率「等於」接近速率。(E) 錯誤，兩者衝量大小相等但方向「相反」。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "質量 $20\\ \\text{g}$ 的子彈以 $200\\ \\text{m/s}$ 的水平速度射入靜置於光滑水平面上、質量為 $1.98\\ \\text{kg}$ 的木塊並停留在木塊內。試求木塊與子彈合體後的共同速度大小為多少 $\\text{m/s}$？",
+      "answer": "2 m/s",
+      "answer_display": "$2\\ \\text{m/s}$",
+      "explanation_md": "子彈質量 $m = 0.02\\ \\text{kg}$，木塊質量 $M = 1.98\\ \\text{kg}$。由動量守恆：$0.02 \\times 200 = (0.02 + 1.98)v' \\implies 4 = 2.00 v' \\implies v' = 2\\ \\text{m/s}$。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "在光滑水平面上，質量為 $1\\ \\text{kg}$ 的 A 球以 $12\\ \\text{m/s}$ 向右運動，正面彈性碰撞靜止中質量為 $2\\ \\text{kg}$ 的 B 球。試求碰撞後 B 球的速度大小為多少 $\\text{m/s}$？",
+      "answer": "8 m/s",
+      "answer_display": "$8\\ \\text{m/s}$",
+      "explanation_md": "代入一維彈性碰撞公式：$v_B' = \\dfrac{2m_A}{m_A + m_B}v_A = \\dfrac{2 \\times 1}{1 + 2} \\times 12 = 8\\ \\text{m/s}$。"
     }
   ],
-  "extensions": []
+  "prerequisite_notes": [
+    "牛頓運動三大定律與摩擦力分析",
+    "向量的外積概念與正交分解",
+    "聯立一次方程式與聯立二次方程式求解"
+  ]
 }

@@ -1,0 +1,298 @@
+{
+  "id": "ext-math-generating-functions",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "下",
+    "course_type": "延伸補充",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "ext",
+    "unit_title": "課外補充：組合數學與競賽專題",
+    "section_code": "EXT-M7",
+    "section_title": "【課外補充】生成函數（Generating Functions）與整數分拆計數",
+    "module_type": "extension",
+    "parent_section_id": "sh-10-math-03-03",
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "課外補充",
+      "數學競賽",
+      "生成函數",
+      "排容原理",
+      "整數分拆"
+    ],
+    "estimated_minutes": 50
+  },
+  "learning_objectives": [
+    "理解普通生成函數（OGF）將離散計數問題轉化為形式冪級數係數提取的核心思想",
+    "熟練運用等比級數展開與負二項式定理 $(1-x)^{-n} = \\sum_{k=0}^\\infty H_k^n x^k$ 求解帶上下界限制的重複組合",
+    "能建立偶數／倍數限制與整數分拆的生成函數模型，解決複雜組合計數問題"
+  ],
+  "prerequisites": [
+    "sh-10-math-03-03",
+    "sh-12-math-01-01"
+  ],
+  "prerequisite_notes": [
+    "二項式定理與重複組合 $H_k^n$",
+    "無窮等比級數求和公式"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：普通生成函數（OGF）與多項式乘法計數原理",
+      "highlight_box": {
+        "label": "核心定理",
+        "content_md": "數列 $\\langle a_0, a_1, a_2, \\dots \\rangle$ 的普通生成函數為 $G(x) = \\sum_{k=0}^{\\infty} a_k x^k$。各獨立變數的取值限制對應各自的多項式因子，所有限制同時成立的組合數即為乘積中 $x^r$ 的係數 $[x^r]G(x)$。"
+      },
+      "markdown_content": "### 一、多項式相乘的指數相加律\n求解不定方程 $x_1 + x_2 + \\cdots + x_n = r$ 且 $x_i \\in S_i$ 的整數解組數時，每個變數對應因子 $\\sum_{s \\in S_i} x^s$：\n- $0 \\le x_i \\le m$：對應 $1 + x + \\cdots + x^m = \\dfrac{1 - x^{m+1}}{1 - x}$。\n- $x_i$ 為非負偶數：對應 $1 + x^2 + x^4 + \\cdots = \\dfrac{1}{1 - x^2}$。",
+      "tables": [
+        {
+          "caption": "常見變數取值限制與生成函數因子對照表",
+          "headers": [
+            "變數限制",
+            "冪級數展開",
+            "封閉形式"
+          ],
+          "rows": [
+            [
+              "$x_i \\ge 0$",
+              "$1+x+x^2+\\cdots$",
+              "$\\frac{1}{1-x}$"
+            ],
+            [
+              "$x_i \\ge 1$",
+              "$x+x^2+x^3+\\cdots$",
+              "$\\frac{x}{1-x}$"
+            ],
+            [
+              "$0 \\le x_i \\le m$",
+              "$1+x+\\cdots+x^m$",
+              "$\\frac{1-x^{m+1}}{1-x}$"
+            ],
+            [
+              "非負偶數",
+              "$1+x^2+x^4+\\cdots$",
+              "$\\frac{1}{1-x^2}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-M7-1：生成函數計數四步驟流程圖",
+          "alt_text": "流程圖展示建立冪級數因子、相乘化簡、廣義二項式展開與提取係數四步驟",
+          "code": "flowchart TD\n    A[\"計數方程<br/>x₁ + … + xₙ = r\"] --> B[\"建立各變數<br/>冪級數因子\"]\n    B --> C[\"相乘化簡<br/>為封閉分式\"]\n    C --> D[\"展開並提取<br/>xʳ 的係數\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "建立 $0 \\le x_i \\le 3$ 的因子時漏寫常數項 $1$，誤寫為 $x + x^2 + x^3$。",
+          "correction": "變數可取 $0$ 時必含 $x^0 = 1$，應為 $1 + x + x^2 + x^3 = \\frac{1-x^4}{1-x}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：三顆公正骰子點數和為 10 的方法數",
+          "problem_md": "同時擲三顆公正六面骰子，用生成函數求點數總和為 $10$ 的方法數。",
+          "hint_md": "求 $[x^{10}]\\left(x\\frac{1-x^6}{1-x}\\right)^3$。",
+          "solution_md": "$[x^{10}]x^3(1-x^6)^3(1-x)^{-3} = [x^7](1 - 3x^6)(1-x)^{-3} = \\binom{9}{2} - 3\\binom{3}{2} = 36 - 9 = 27$ 種。",
+          "answer_md": "$27$ 種"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：負二項式展開與排容原理的自動統一",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "$$\\frac{1}{(1 - x)^n} = (1 - x)^{-n} = \\sum_{k=0}^{\\infty} \\binom{n + k - 1}{k} x^k = \\sum_{k=0}^{\\infty} H_k^n x^k$$"
+      },
+      "markdown_content": "### 一、負二項式係數與重複組合\n$(1-x)^{-n} = (1+x+x^2+\\cdots)^n$ 中 $x^k$ 的係數，等同於從 $n$ 個括號中選出非負整數次方使其總和為 $k$ 的方法數 $H_k^n = \\binom{n+k-1}{k}$。當分子有 $(1-x^{m+1})^n$ 時，其二項式展開正負項自動完成排容原理。",
+      "tables": [
+        {
+          "caption": "傳統排容原理與生成函數法比較表",
+          "headers": [
+            "題型條件",
+            "傳統排容原理",
+            "生成函數法"
+          ],
+          "rows": [
+            [
+              "各變數上界相同",
+              "交替加減組合數",
+              "展開 $(1-x^{m+1})^n(1-x)^{-n}$"
+            ],
+            [
+              "各變數上界不同",
+              "極易遺漏交集項",
+              "分子有限多項式相乘後對照 $H_k^n$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 EXT-M7-2：生成函數分子展開與排容階層對應圖",
+          "alt_text": "示意圖顯示分子二項式展開各項與排容原理加減項的對應關係",
+          "code": "<svg viewBox=\"0 0 540 140\" width=\"540\" height=\"140\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect width=\"540\" height=\"140\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"25\" y=\"30\" width=\"145\" height=\"80\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\"/><text x=\"97\" y=\"65\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">+ C(n,0) H_r^n</text><text x=\"97\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">無上界全部解</text><rect x=\"197\" y=\"30\" width=\"145\" height=\"80\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"270\" y=\"65\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">- C(n,1) H_(r-m-1)^n</text><text x=\"270\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">扣除單一變數超標</text><rect x=\"370\" y=\"30\" width=\"145\" height=\"80\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\"/><text x=\"442\" y=\"65\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">+ C(n,2) H_(r-2m-2)^n</text><text x=\"442\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">加回兩變數超標</text></svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "將 $(1-x)^{-n}$ 中 $x^k$ 的係數誤寫為 $\\binom{n}{k}$。",
+          "correction": "負二項式係數為 $\\binom{n+k-1}{k}$，而非 $\\binom{n}{k}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 2：各變數上界不同的整數解計數",
+          "problem_md": "求 $x_1 + x_2 + x_3 = 10$ 且 $0 \\le x_1 \\le 3, 0 \\le x_2 \\le 4, 0 \\le x_3 \\le 5$ 的整數解組數。",
+          "hint_md": "展開 $(1-x^4)(1-x^5)(1-x^6)$ 至 $x^{10}$ 項並乘以 $(1-x)^{-3}$。",
+          "solution_md": "$(1 - x^4 - x^5 - x^6 + x^9 + x^{10})(1-x)^{-3}$ 的 $x^{10}$ 係數為 $\\binom{12}{2} - \\binom{8}{2} - \\binom{7}{2} - \\binom{6}{2} + \\binom{3}{2} + \\binom{2}{2} = 66 - 28 - 21 - 15 + 3 + 1 = 6$ 組。",
+          "answer_md": "$6$ 組"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：奇偶倍數因子對消與歐拉整數分拆生成函數",
+      "highlight_box": {
+        "label": "競賽進階核心",
+        "content_md": "1. 利用 $1 - x^2 = (1-x)(1+x)$ 與 $1 - x^3 = (1-x)(1+x+x^2)$ 可大幅對消混合限制生成函數。\n2. 整數分拆數 $p(n)$ 的生成函數為 $P(x) = \\prod_{k=1}^{\\infty} \\dfrac{1}{1 - x^k}$。"
+      },
+      "markdown_content": "### 一、歐拉分拆恆等式\n將正整數 $n$ 寫成「相異正整數之和」的方法數，其生成函數為 $\\prod_{k=1}^{\\infty}(1 + x^k) = \\prod_{k=1}^{\\infty}\\dfrac{1 - x^{2k}}{1 - x^k}$；將分子分母所有偶次項對消後，恰好等於「奇數之和分拆」的生成函數 $\\prod_{m=1}^{\\infty}\\dfrac{1}{1 - x^{2m-1}}$。",
+      "tables": [
+        {
+          "caption": "整數分拆變體與對應生成函數表",
+          "headers": [
+            "分拆類型",
+            "生成函數",
+            "說明"
+          ],
+          "rows": [
+            [
+              "一般整數分拆 $p(n)$",
+              "$\\prod_{k=1}^{\\infty} (1 - x^k)^{-1}$",
+              "每個正整數可重複使用任意次"
+            ],
+            [
+              "相異部分分拆",
+              "$\\prod_{k=1}^{\\infty} (1 + x^k)$",
+              "每個正整數至多使用 $1$ 次"
+            ],
+            [
+              "奇數部分分拆",
+              "$\\prod_{m=1}^{\\infty} (1 - x^{2m-1})^{-1}$",
+              "僅使用奇數進行無序分拆"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-M7-3：歐拉分拆恆等式代數對消推導圖",
+          "alt_text": "流程圖展示相異分拆生成函數改寫為分式並消去偶次項得到奇數分拆生成函數",
+          "code": "flowchart TD\n    A[\"∏ (1 + xᵏ)\"] --> B[\"∏ (1 − x²ᵏ) / (1 − xᵏ)\"]\n    B --> C[\"上下偶次項完全對消\"]\n    C --> D[\"∏ 1 / (1 − x²ᵐ⁻¹)\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "混淆有序拆分（Composition）與無序整數分拆（Partition）。",
+          "correction": "有序拆分 $1+2$ 與 $2+1$ 算兩種，無序整數分拆 $1+2$ 與 $2+1$ 算同一種。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 3：因式對消求混合限制方程解數",
+          "problem_md": "求 $a + b + c + d = 20$ 非負整數解數，其中 $a$ 為偶數、$b$ 為 $3$ 的倍數、$0 \\le c \\le 2$、$0 \\le d \\le 1$。",
+          "hint_md": "化簡 $G(x) = \\frac{1}{1-x^2}\\cdot\\frac{1}{1-x^3}\\cdot(1+x+x^2)(1+x)$。",
+          "solution_md": "$G(x) = \\frac{1}{1-x^2}\\cdot\\frac{1}{1-x^3}\\cdot\\frac{1-x^3}{1-x}\\cdot\\frac{1-x^2}{1-x} = \\frac{1}{(1-x)^2}$，故 $[x^{20}]G(x) = 20 + 1 = 21$ 組。",
+          "answer_md": "$21$ 組"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "變數 $x_1 \\in \\{2, 4, 6, \\dots\\}$（大於等於 $2$ 的偶數）所對應的普通生成函數封閉形式為何？",
+      "options": [
+        "(A) $\\dfrac{1}{1-x^2}$",
+        "(B) $\\dfrac{x^2}{1-x}$",
+        "(C) $\\dfrac{x^2}{1-x^2}$",
+        "(D) $\\dfrac{x}{1-x^2}$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "$x^2 + x^4 + x^6 + \\cdots = \\dfrac{x^2}{1 - x^2}$，故選 (C)。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "求不定方程 $x_1 + x_2 + x_3 + x_4 = 8$ 在條件 $0 \\le x_i \\le 4$（$i=1,2,3,4$）下的整數解組數為何？",
+      "options": [
+        "(A) $85$",
+        "(B) $125$",
+        "(C) $165$",
+        "(D) $215$"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "提取 $[x^8](1 - x^5)^4(1 - x)^{-4} = \\binom{11}{3} - 4\\binom{6}{3} = 165 - 80 = 85$，故選 (A)。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "已知生成函數 $G(x) = \\dfrac{1 + x}{(1 - x)^3}$，則展開式中 $x^5$ 的係數 $[x^5]G(x)$ 為何？",
+      "options": [
+        "(A) $21$",
+        "(B) $36$",
+        "(C) $42$",
+        "(D) $56$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "$[x^5](1+x)(1-x)^{-3} = \\binom{7}{2} + \\binom{6}{2} = 21 + 15 = 36$，故選 (B)。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "multi_choice",
+      "level": "advanced",
+      "question_md": "關於整數分拆與生成函數，下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 正整數 $6$ 的無序分拆數 $p(6) = 11$",
+        "(B) 每個正整數至多使用一次的生成函數為 $\\prod_{k=1}^\\infty (1 - x^k)$",
+        "(C) 相異部分分拆數恆等於奇數部分分拆數",
+        "(D) $\\dfrac{1}{1 - x^3}$ 展開式中 $x^9$ 的係數為 $3$",
+        "(E) $x_1+x_2=7$（$x_1$ 奇數、$x_2$ 偶數）的非負整數解組數等於 $[x^7]\\dfrac{x}{(1-x^2)^2}$"
+      ],
+      "answer": "(A)(C)(E)",
+      "answer_display": "(A)(C)(E)",
+      "explanation_md": "- (A) 正確：$p(6)=11$。\n- (B) 錯誤：應為 $\\prod_{k=1}^\\infty (1+x^k)$。\n- (C) 正確：歐拉分拆定理。\n- (D) 錯誤：$x^9$ 係數為 $1$。\n- (E) 正確：奇數因子 $\\frac{x}{1-x^2}$ 乘偶數因子 $\\frac{1}{1-x^2}$。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "A 禮盒只能買偶數盒、B 禮盒最多買 $1$ 盒、C 禮盒數量不限，求購買總數恰好為 $15$ 盒的方法數。",
+      "answer": "16",
+      "answer_display": "$16$ 種",
+      "explanation_md": "$G(x) = \\frac{1}{1-x^2}(1+x)\\frac{1}{1-x} = \\frac{1}{(1-x)^2}$，故 $[x^{15}]G(x) = 15 + 1 = 16$ 種。"
+    }
+  ]
+}

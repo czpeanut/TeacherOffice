@@ -16,55 +16,60 @@
     "parent_section_id": null,
     "difficulty": 3,
     "tags": [
+      "108課綱",
+      "高三數學",
+      "選修數甲",
+      "選修數乙",
       "隨機變數",
-      "期望值",
-      "變異數",
+      "期望值與變異數",
       "二項分布",
-      "常態分布",
-      "68-95-99.7法則",
-      "選修數甲數乙",
-      "108課綱"
+      "常態分布"
     ],
-    "estimated_minutes": 35
+    "estimated_minutes": 65
   },
+  "learning_objectives": [
+    "理解離散型隨機變數與機率分布的意義，能計算期望值、變異數與標準差",
+    "掌握隨機變數線性轉換 Y = aX + b 對期望值、變異數與標準差的影響",
+    "理解獨立重複試驗與二項分布 B(n, p) 的成立條件，能計算其機率、期望值與變異數",
+    "理解連續型隨機變數與常態分布的對稱性質，能運用 68-95-99.7 經驗法則與標準化 Z 分數解決問題"
+  ],
   "prerequisites": [],
-  "prerequisite_notes": [],
   "concepts": [
     {
-      "concept_id": "sh-12-math-02-03-c-01",
-      "title": "觀念一：離散型隨機變數、期望值、變異數與二項分布",
+      "concept_id": "c1",
+      "title": "觀念一：離散型隨機變數、期望值與變異數",
       "highlight_box": {
-        "label": "核心公式",
-        "content_md": "- **離散型隨機變數 $X$ 的期望值與變異數**（機率分布為 $P(X = x_i) = p_i$，且 $\\sum p_i = 1$）：\n  - 期望值（平均數）：$E(X) = \\mu = \\sum_i x_i p_i$\n  - 變異數：$\\operatorname{Var}(X) = \\sigma^2 = \\sum_i (x_i - \\mu)^2 p_i = E(X^2) - [E(X)]^2$，標準差 $\\sigma = \\sqrt{\\operatorname{Var}(X)}$。\n- **線性變換性質**（設 $Y = aX + b$，$a, b$ 為常數）：\n  $$E(aX + b) = aE(X) + b,\\qquad \\operatorname{Var}(aX + b) = a^2\\operatorname{Var}(X),\\qquad \\sigma(aX + b) = |a|\\sigma(X)$$\n- **二項分布（Binomial Distribution）$X \\sim B(n, p)$**：\n  進行 $n$ 次獨立白努利試驗，每次成功機率為 $p$（失敗機率 $q = 1 - p$），成功次數 $X$ 的機率為：\n  $$P(X = k) = C_k^n\\, p^k (1 - p)^{n - k},\\quad k = 0, 1, 2, \\dots, n$$\n  - **期望值**：$E(X) = np$\n  - **變異數**：$\\operatorname{Var}(X) = np(1 - p)$，標準差 $\\sigma = \\sqrt{np(1 - p)}$。"
+        "label": "期望值、變異數與線性變換公式",
+        "content_md": "設離散型隨機變數 $X$ 的可能取值為 $x_1, x_2, \\dots, x_k$，對應機率為 $p_i = P(X = x_i)$（$p_i \\ge 0$ 且 $\\sum p_i = 1$）：\n1. **期望值**：$E(X) = \\mu = \\sum_{i=1}^k x_i p_i$\n2. **變異數與標準差**：$\\text{Var}(X) = E[(X - \\mu)^2] = E(X^2) - [E(X)]^2$，且 $\\sigma(X) = \\sqrt{\\text{Var}(X)}$\n3. **線性轉換 $Y = aX + b$**：\n   - $E(aX + b) = aE(X) + b$\n   - $\\text{Var}(aX + b) = a^2\\text{Var}(X)$，$\\sigma(aX + b) = |a|\\sigma(X)$"
       },
-      "markdown_content": "隨機變數是將隨機試驗的每個樣本點對應到一個實數的函數。當隨機變數的可能取值為有限個或可數個時，稱為**離散型隨機變數**。\n\n### 1. 期望值的可加性與變異數簡算公式\n- **期望值線性性（永遠成立，不論是否獨立）**：對任意兩個隨機變數 $X, Y$，皆有 $E(X + Y) = E(X) + E(Y)$。這也是二項分布 $E(X) = np$ 的推導基礎（將 $X$ 拆成 $n$ 個 $0$-$1$ 指示變數之和）。\n- **變異數算式口訣**：**「平方的期望值減期望值的平方」**，即 $\\operatorname{Var}(X) = E(X^2) - [E(X)]^2$，通常比直接展開 $(x_i - \\mu)^2$ 更快算且不易出錯。\n- **獨立隨機變數變異數可加性**：僅當 $X$ 與 $Y$ **互相獨立**時，才有 $\\operatorname{Var}(X \\pm Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y)$。\n\n### 2. 二項分布 $B(n, p)$ 的適用四大條件\n判定一隨機現象是否服從二項分布，須確認四件事：\n1. 試驗重複次數 $n$ 為**固定正整數**。\n2. 每次試驗只有兩種互補結果（「成功」或「失敗」）。\n3. 每次試驗成功機率 $p$ **保持不變**（例如取後放回）。\n4. 各次試驗結果**互相獨立**（若為「取後不放回」，則應使用超幾何分布）。",
+      "markdown_content": "隨機變數 $X$ 是將隨機試驗的每個樣本點對應到一個實數的函數。透過機率分布表，我們可以用兩個核心指標描述隨機變數：\n- **期望值 $E(X)$**：代表長期的平均中心位置。\n- **變異數 $\\text{Var}(X)$ 與標準差 $\\sigma(X)$**：衡量隨機變數取值的離散程度。\n\n### 變異數速算公式 $\\text{Var}(X) = E(X^2) - [E(X)]^2$\n實務計算時，直接套用定義 $\\sum (x_i - \\mu)^2 p_i$ 若遇小數或分數會相當繁瑣，建議先算出 $E(X^2) = \\sum x_i^2 p_i$，再減去 $[E(X)]^2$。",
       "tables": [
         {
-          "caption": "離散型隨機變數與二項分布關鍵運算性質對照表",
+          "caption": "隨機變數線性轉換 Y = aX + b 統計量變化對照表",
           "headers": [
-            "統計量 / 分布",
-            "定義與公式",
-            "線性調整 $Y = aX + b$ 影響",
-            "二項分布 $B(n, p)$ 特例"
+            "統計量",
+            "原變數 $X$",
+            "線性轉換後 $Y = aX + b$",
+            "說明"
           ],
           "rows": [
             [
-              "期望值 $E(X)$",
-              "$\\sum x_i P(X = x_i)$",
-              "$aE(X) + b$（伸縮且平移）",
-              "$np$"
+              "期望值",
+              "$E(X)$",
+              "$aE(X) + b$",
+              "伸縮與平移皆影響期望值"
             ],
             [
-              "變異數 $\\operatorname{Var}(X)$",
-              "$E(X^2) - [E(X)]^2$",
-              "$a^2\\operatorname{Var}(X)$（僅受伸縮平方影響）",
-              "$np(1-p)$"
+              "變異數",
+              "$\\text{Var}(X)$",
+              "$a^2\\text{Var}(X)$",
+              "與平移 $b$ 無關，伸縮倍率須平方"
             ],
             [
-              "標準差 $\\sigma(X)$",
-              "$\\sqrt{\\operatorname{Var}(X)}$",
-              "$|a|\\sigma(X)$（平移 $b$ 不影響離散程度）",
-              "$\\sqrt{np(1-p)}$"
+              "標準差",
+              "$\\sigma(X)$",
+              "$|a|\\sigma(X)$",
+              "與平移 $b$ 無關，伸縮倍率取絕對值"
             ]
           ]
         }
@@ -72,80 +77,72 @@
       "visuals": [
         {
           "visual_id": "v1-1",
-          "kind": "svg",
-          "caption": "圖 2-3-1：二項分布 X ~ B(6, 0.5) 的機率分布長條圖——對稱於期望值 μ = np = 3，總面積和為 1",
-          "alt_text": "橫軸為成功次數 k=0 到 6，縱軸為機率 P(X=k)，呈現左右對稱的鐘形階梯長條圖，在 k=3 處最高為 20/64",
-          "code": "<svg viewBox=\"0 0 460 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Axes -->\n  <line x1=\"55\" y1=\"195\" x2=\"420\" y2=\"195\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"55\" y1=\"195\" x2=\"55\" y2=\"22\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"420,191 429,195 420,199\" fill=\"#1f2937\"/>\n  <polygon points=\"51,22 55,13 59,22\" fill=\"#1f2937\"/>\n  <text x=\"434\" y=\"199\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">k</text>\n  <text x=\"64\" y=\"22\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">P(X=k)</text>\n\n  <!-- B(6, 0.5): 1/64, 6/64, 15/64, 20/64, 15/64, 6/64, 1/64. Scale: 20/64 -> 140px (7px per 1/64) -->\n  <!-- Bars centered at 90, 140, 190, 240, 290, 340, 390, width 38 -->\n  <rect x=\"71\" y=\"188\" width=\"38\" height=\"7\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n  <rect x=\"121\" y=\"153\" width=\"38\" height=\"42\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n  <rect x=\"171\" y=\"90\" width=\"38\" height=\"105\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n  <rect x=\"221\" y=\"55\" width=\"38\" height=\"140\" fill=\"#2563eb\" stroke=\"#1e3a8a\" stroke-width=\"1.6\"/>\n  <rect x=\"271\" y=\"90\" width=\"38\" height=\"105\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n  <rect x=\"321\" y=\"153\" width=\"38\" height=\"42\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n  <rect x=\"371\" y=\"188\" width=\"38\" height=\"7\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n\n  <!-- Mean line at k=3 (x=240) -->\n  <line x1=\"240\" y1=\"35\" x2=\"240\" y2=\"195\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <text x=\"240\" y=\"29\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">期望值 μ = np = 3</text>\n\n  <!-- X labels -->\n  <text x=\"90\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">0</text>\n  <text x=\"140\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">1</text>\n  <text x=\"190\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">2</text>\n  <text x=\"240\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">3</text>\n  <text x=\"290\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">4</text>\n  <text x=\"340\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">5</text>\n  <text x=\"390\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">6</text>\n\n  <!-- Prob labels -->\n  <text x=\"90\" y=\"182\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e3a8a\">1/64</text>\n  <text x=\"140\" y=\"147\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e3a8a\">6/64</text>\n  <text x=\"190\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e3a8a\">15/64</text>\n  <text x=\"240\" y=\"49\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e3a8a\">20/64</text>\n  <text x=\"290\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e3a8a\">15/64</text>\n  <text x=\"340\" y=\"147\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e3a8a\">6/64</text>\n  <text x=\"390\" y=\"182\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e3a8a\">1/64</text>\n</svg>"
+          "kind": "mermaid",
+          "caption": "圖 2-3-1：求解離散型隨機變數與線性轉換統計量的標準流程",
+          "code": "flowchart TD\n  A[\"列出所有可能取值 xᵢ 與機率 pᵢ\"] --> B[\"檢查 ∑pᵢ = 1\"]\n  B --> C[\"計算期望值 E(X) = ∑ xᵢ pᵢ\"]\n  C --> D[\"計算 E(X²) = ∑ xᵢ² pᵢ\"]\n  D --> E[\"計算 Var(X) = E(X²) - [E(X)]²\"]\n  E --> F[\"若求 Y = aX + b<br/>套用 E(Y)=aE(X)+b, σ(Y)=|a|σ(X)\"]",
+          "alt_text": "求解離散型隨機變數與線性轉換統計量的標準流程"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「因為 $Y = 2X + 5$，所以 $\\operatorname{Var}(2X + 5) = 2\\operatorname{Var}(X) + 5$，且標準差 $\\sigma(2X+5) = 2\\sigma(X) + 5$。」",
-          "correction": "錯！只有**期望值**會受平移 $+5$ 影響；變異數與標準差衡量的是資料的「分散程度」，整體平移 $+5$ 並不會改變各點間的距離！此外伸縮 $2$ 倍時，變異數會變成 $2^2 = 4$ 倍，標準差變成 $|2| = 2$ 倍，正確為 $\\operatorname{Var}(2X+5) = 4\\operatorname{Var}(X)$、$\\sigma(2X+5) = 2\\sigma(X)$。"
+          "myth": "若 $Y = -3X + 50$，則標準差 $\\sigma(Y) = -3\\sigma(X)$。",
+          "correction": "錯！標準差必為非負實數！線性轉換時必須加上絕對值：$\\sigma(aX + b) = |a|\\sigma(X)$，因此 $\\sigma(Y) = 3\\sigma(X)$。"
         },
         {
-          "myth": "「已知 $X \\sim B(n, p)$，直接套用二項分布計算從 $10$ 件含 $3$ 件瑕疵品的貨品中『一次取出 $4$ 件（不放回）』的瑕疵品數期望值。」",
-          "correction": "計算期望值 $E(X) = 4 \\times \\frac{3}{10} = 1.2$ 雖仍巧合成立（因期望值可加性不須獨立），但**機率分布與變異數不再是二項分布**！取後不放回各次抽出並不獨立，不可用 $C_k^4 p^k(1-p)^{4-k}$ 或 $np(1-p)$ 計算機率與變異數。"
+          "myth": "計算 $E(X^2)$ 時，直接把 $E(X)$ 平方即可。",
+          "correction": "錯！只有當 $\\text{Var}(X) = 0$（常數隨機變數）時 $E(X^2) = [E(X)]^2$；一般情況下 $E(X^2) = \\sum x_i^2 p_i \\ge [E(X)]^2$。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e1-1",
-          "title": "範例 1：二項分布的機率與線性變換後之期望值、標準差",
-          "problem_md": "某次線上測驗共有 $20$ 題單選題，每題皆有 $4$ 個選項，其中僅 $1$ 個正確。若小華完全隨機猜題，令 $X$ 表示他答對的題數，總得分為 $Y = 5X$（每答對一題得 $5$ 分，答錯不倒扣）。試求：\n(1) 小華答對題數 $X$ 的期望值 $E(X)$ 與標準差 $\\sigma(X)$。\n(2) 總得分 $Y$ 的期望值 $E(Y)$ 與變異數 $\\operatorname{Var}(Y)$。",
-          "hint_md": "每題獨立且答對機率均為 $p = \\frac{1}{4}$，故 $X \\sim B(20, \\frac{1}{4})$；再利用線性變換公式求 $Y = 5X$ 的統計量。",
-          "solution_md": "1. **求 $X$ 的期望值與標準差**：\n   各題作答互相獨立且成功機率 $p = \\frac{1}{4}$，$n = 20$，故 $X \\sim B\\left(20, \\frac{1}{4}\\right)$。\n   - 期望值：$E(X) = np = 20 \\times \\frac{1}{4} = 5$（題）。\n   - 變異數：$\\operatorname{Var}(X) = np(1 - p) = 20 \\times \\frac{1}{4} \\times \\frac{3}{4} = \\frac{15}{4} = 3.75$。\n   - 標準差：$\\sigma(X) = \\sqrt{\\frac{15}{4}} = \\frac{\\sqrt{15}}{2}$。\n2. **求總得分 $Y = 5X$ 的期望值與變異數**：\n   - 期望值：$E(Y) = E(5X) = 5E(X) = 5 \\times 5 = 25$（分）。\n   - 變異數：$\\operatorname{Var}(Y) = \\operatorname{Var}(5X) = 5^2\\operatorname{Var}(X) = 25 \\times \\frac{15}{4} = \\frac{375}{4} = 93.75$。",
-          "answer_md": "(1) $E(X)=5$，$\\sigma(X)=\\dfrac{\\sqrt{15}}{2}$；(2) $E(Y)=25$，$\\operatorname{Var}(Y)=\\dfrac{375}{4}$"
+          "title": "範例 1：取球問題的機率分布、期望值與變異數",
+          "problem_md": "袋中有 $3$ 顆白球與 $2$ 顆紅球，從袋中一次隨機取出 $2$ 球。令隨機變數 $X$ 表示取出的白球個數，試求 $X$ 的機率分布、期望值 $E(X)$ 與變異數 $\\text{Var}(X)$。",
+          "hint_md": "$X$ 的可能取值為 $0, 1, 2$，先利用組合數求出各機率，再算 $E(X)$ 與 $E(X^2)$。",
+          "solution_md": "1. **求機率分布**：\n   總取法為 $C_2^5 = 10$ 種：\n   - $P(X = 0) = \\dfrac{C_2^2}{10} = \\dfrac{1}{10} = 0.1$\n   - $P(X = 1) = \\dfrac{C_1^3 C_1^2}{10} = \\dfrac{6}{10} = 0.6$\n   - $P(X = 2) = \\dfrac{C_2^3}{10} = \\dfrac{3}{10} = 0.3$\n2. **求期望值 $E(X)$ 與變異數 $\\text{Var}(X)$**：\n   $$E(X) = 0(0.1) + 1(0.6) + 2(0.3) = 1.2$$\n   $$E(X^2) = 0^2(0.1) + 1^2(0.6) + 2^2(0.3) = 0.6 + 1.2 = 1.8$$\n   $$\\text{Var}(X) = E(X^2) - [E(X)]^2 = 1.8 - (1.2)^2 = 1.8 - 1.44 = 0.36$$",
+          "answer_md": "$P(X=0) = 0.1$、$P(X=1) = 0.6$、$P(X=2) = 0.3$；$E(X) = 1.2$，$\\text{Var}(X) = 0.36$"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：隨機變數的線性轉換",
+          "problem_md": "已知隨機變數 $X$ 的期望值 $E(X) = 10$、標準差 $\\sigma(X) = 4$。若令新隨機變數 $Y = -3X + 50$，試求 $E(Y)$、$\\text{Var}(Y)$ 與 $\\sigma(Y)$。",
+          "hint_md": "利用 $E(aX+b) = aE(X)+b$、$\\text{Var}(aX+b) = a^2\\text{Var}(X)$ 與 $\\sigma(aX+b) = |a|\\sigma(X)$。",
+          "solution_md": "1. **計算 $E(Y)$**：\n   $$E(Y) = -3E(X) + 50 = -3(10) + 50 = 20$$\n2. **計算 $\\text{Var}(Y)$ 與 $\\sigma(Y)$**：\n   由 $\\sigma(X) = 4$ 得 $\\text{Var}(X) = 4^2 = 16$，故：\n   $$\\text{Var}(Y) = (-3)^2\\text{Var}(X) = 9 \\times 16 = 144$$\n   $$\\sigma(Y) = |-3|\\sigma(X) = 3 \\times 4 = 12$$",
+          "answer_md": "$E(Y) = 20$，$\\text{Var}(Y) = 144$，$\\sigma(Y) = 12$"
         }
       ]
     },
     {
-      "concept_id": "sh-12-math-02-03-c-02",
-      "title": "觀念二：連續型隨機變數、常態分布與 68-95-99.7 經驗法則",
+      "concept_id": "c2",
+      "title": "觀念二：獨立重複試驗與二項分布",
       "highlight_box": {
-        "label": "核心性質與經驗法則",
-        "content_md": "1. **連續型隨機變數**：以**機率密度函數（PDF）$f(x) \\ge 0$** 描述，曲線與 $x$ 軸間的**面積代表機率**（總面積 $\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$），且單一點機率恆為 $0$（$P(X = c) = 0$），故 $P(a \\le X \\le b) = P(a < X < b)$。\n2. **常態分布（Normal Distribution）$X \\sim N(\\mu, \\sigma^2)$**：圖形為對稱於直線 $x = \\mu$ 的鐘形曲線，頂點在 $x = \\mu$。\n3. **標準化（$z$ 分數）**：令 $Z = \\frac{X - \\mu}{\\sigma}$，則 $Z \\sim N(0, 1)$（標準常態分布）。\n4. **68-95-99.7 經驗法則**：\n   - $P(\\mu - \\sigma \\le X \\le \\mu + \\sigma) \\approx 68\\%$（單側半區間約 $34\\%$）\n   - $P(\\mu - 2\\sigma \\le X \\le \\mu + 2\\sigma) \\approx 95\\%$（單側半區間約 $47.5\\%$）\n   - $P(\\mu - 3\\sigma \\le X \\le \\mu + 3\\sigma) \\approx 99.7\\%$（單側半區間約 $49.85\\%$）"
+        "label": "二項分布 B(n, p) 核心公式",
+        "content_md": "在固定 $n$ 次獨立重複伯努利試驗中（每次成功機率皆為 $p$，失敗機率為 $1 - p$），令隨機變數 $X$ 表示成功的次數，則稱 $X$ 服從**二項分布**，記作 $X \\sim B(n, p)$：\n1. **機率質量函數**：$P(X = k) = C_k^n\\, p^k (1 - p)^{n - k}$（$k = 0, 1, \\dots, n$）\n2. **期望值**：$E(X) = np$\n3. **變異數與標準差**：$\\text{Var}(X) = np(1 - p)$，$\\sigma(X) = \\sqrt{np(1 - p)}$"
       },
-      "markdown_content": "身高、體重、考試成績或測量誤差等連續測量值，往往呈現中間集中、兩側對稱遞減的**常態分布（高斯分布）**，是統計推論中最核心的模型。\n\n### 1. 常態曲線的形狀參數 $\\mu$ 與 $\\sigma$\n- **平均數 $\\mu$**：決定鐘形曲線的**中心位置**（左右平移）。\n- **標準差 $\\sigma$**：決定曲線的**高矮胖瘦**——$\\sigma$ 愈小，資料愈集中，波峰愈高窄；$\\sigma$ 愈大，資料愈分散，曲線愈扁平（但曲線下總面積永遠維持 $1$）。\n\n### 2. 利用對稱性拆解區間機率\n考試計算常態分布區間機率時，通常不需直接積分，而是配合**對稱於 $\\mu$（左右各佔 $50\\%$）**與 **68-95-99.7 經驗法則**進行面積加減：\n- **範例推導**：求 $P(\\mu + \\sigma \\le X \\le \\mu + 2\\sigma)$\n  由對稱性知 $P(\\mu \\le X \\le \\mu + 2\\sigma) \\approx \\frac{95\\%}{2} = 47.5\\%$，且 $P(\\mu \\le X \\le \\mu + \\sigma) \\approx \\frac{68\\%}{2} = 34\\%$，相減即得 $47.5\\% - 34\\% = 13.5\\%$。\n- **極端尾部**：$P(X > \\mu + 2\\sigma) \\approx \\frac{1 - 95\\%}{2} = 2.5\\%$；$P(X > \\mu + 3\\sigma) \\approx \\frac{1 - 99.7\\%}{2} = 0.15\\%$。\n- **二項分布的常態逼近**：當 $n$ 夠大（一般經驗準則為 $np \\ge 5$ 且 $n(1-p) \\ge 5$）時，二項分布 $B(n, p)$ 可近似為平均數 $\\mu = np$、標準差 $\\sigma = \\sqrt{np(1-p)}$ 的常態分布。",
+      "markdown_content": "判斷一個隨機實驗是否適用二項分布 $B(n, p)$，必須同時檢查以下四個條件：\n1. **固定次數**：試驗重複進行固定的 $n$ 次。\n2. **二元結果**：每次試驗只有「成功」或「失敗」兩種互斥結果。\n3. **互相獨立**：各次試驗結果互不影響（例如「取後放回」）。\n4. **機率固定**：每次試驗成功的機率 $p$ 保持不變。\n\n### 公式直觀理解\n在 $n$ 次試驗中恰有 $k$ 次成功，成功的機率乘積為 $p^k(1-p)^{n-k}$，而這 $k$ 次成功發生在 $n$ 次中的不同位置共有 $C_k^n$ 種排列方式，故須乘上組合數 $C_k^n$。",
       "tables": [
         {
-          "caption": "標準常態分布 (68-95-99.7 法則) 各分段區間機率速查表",
+          "caption": "二項分布與非二項分布（取後不放回）之比較表",
           "headers": [
-            "區間範圍（以標準化 $Z$ 表示）",
-            "原始變量區間",
-            "區間佔總面積比例（近似值）",
-            "常見應用解讀"
+            "比較項目",
+            "二項分布（取後放回）",
+            "超幾何分布（取後不放回）"
           ],
           "rows": [
             [
-              "$-1 \\le Z \\le 1$",
-              "$[\\mu - \\sigma,\\ \\mu + \\sigma]$",
-              "$68\\%$",
-              "約三分之二資料落在此核心區間"
+              "各次試驗獨立性",
+              "互相獨立，每次成功機率固定為 $p$",
+              "不獨立，每次成功機率隨剩餘球數改變"
             ],
             [
-              "$-2 \\le Z \\le 2$",
-              "$[\\mu - 2\\sigma,\\ \\mu + 2\\sigma]$",
-              "$95\\%$",
-              "超過 $2\\sigma$ 外僅佔 $5\\%$（單側各 $2.5\\%$）"
+              "機率計算方式",
+              "$C_k^n p^k (1-p)^{n-k}$",
+              "組合比值（如範例 1 的 $\\dfrac{C_k^3 C_{n-k}^2}{C_n^5}$）"
             ],
             [
-              "$-3 \\le Z \\le 3$",
-              "$[\\mu - 3\\sigma,\\ \\mu + 3\\sigma]$",
-              "$99.7\\%$",
-              "幾乎囊括所有資料（單側尾端僅 $0.15\\%$）"
-            ],
-            [
-              "$1 \\le Z \\le 2$（或 $-2 \\le Z \\le -1$）",
-              "$[\\mu + \\sigma,\\ \\mu + 2\\sigma]$",
-              "$13.5\\%$",
-              "$\\frac{95\\% - 68\\%}{2} = 13.5\\%$"
-            ],
-            [
-              "$2 \\le Z \\le 3$（或 $-3 \\le Z \\le -2$）",
-              "$[\\mu + 2\\sigma,\\ \\mu + 3\\sigma]$",
-              "$2.35\\%$",
-              "$\\frac{99.7\\% - 95\\%}{2} = 2.35\\%$"
+              "變異數公式",
+              "$np(1-p)$",
+              "不可套用 $np(1-p)$（須依定義或校正因子計算）"
             ]
           ]
         }
@@ -154,29 +151,115 @@
         {
           "visual_id": "v2-1",
           "kind": "svg",
-          "caption": "圖 2-3-2：常態分布 N(μ, σ²) 的鐘形曲線與 68-95-99.7 經驗法則分段面積示意圖",
-          "alt_text": "鐘形常態分布曲線圖，橫軸標示 μ-3σ 到 μ+3σ，以不同深淺藍色區分 ±1σ 佔 68%、±2σ 佔 95% 與 ±3σ 佔 99.7% 的面積比例",
-          "code": "<svg viewBox=\"0 0 500 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Center at x=250, baseline y=190, sigma = 56px, peak height = 140px (y=50) -->\n  <!-- Normal PDF: y = 190 - 140 * exp(-0.5 * ((x-250)/56)^2) -->\n  <!-- Shaded +/-1 sigma (x=194..306) -->\n  <path d=\"M 194,190 L 194,105.1 L 208,85.0 L 222,68.2 L 236,56.5 L 250,50.0 L 264,56.5 L 278,68.2 L 292,85.0 L 306,105.1 L 306,190 Z\" fill=\"#93c5fd\" opacity=\"0.65\"/>\n  <!-- Shaded -2..-1 sigma (x=138..194) and +1..+2 sigma (x=306..362) -->\n  <path d=\"M 138,190 L 138,171.1 L 152,158.9 L 166,143.0 L 180,124.7 L 194,105.1 L 194,190 Z\" fill=\"#bfdbfe\" opacity=\"0.7\"/>\n  <path d=\"M 306,190 L 306,105.1 L 320,124.7 L 334,143.0 L 348,158.9 L 362,171.1 L 362,190 Z\" fill=\"#bfdbfe\" opacity=\"0.7\"/>\n\n  <!-- Full bell curve -->\n  <polyline points=\"70,189.6 82,188.4 96,186.8 110,184.0 124,178.9 138,171.1 152,158.9 166,143.0 180,124.7 194,105.1 208,85.0 222,68.2 236,56.5 250,50.0 264,56.5 278,68.2 292,85.0 306,105.1 320,124.7 334,143.0 348,158.9 362,171.1 376,178.9 390,184.0 404,186.8 418,188.4 430,189.6\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.6\"/>\n\n  <!-- Baseline and symmetry axis -->\n  <line x1=\"45\" y1=\"190\" x2=\"455\" y2=\"190\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"250\" y1=\"42\" x2=\"250\" y2=\"190\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"194\" y1=\"105\" x2=\"194\" y2=\"190\" stroke=\"#2563eb\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"306\" y1=\"105\" x2=\"306\" y2=\"190\" stroke=\"#2563eb\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"138\" y1=\"171\" x2=\"138\" y2=\"190\" stroke=\"#2563eb\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"362\" y1=\"171\" x2=\"362\" y2=\"190\" stroke=\"#2563eb\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n\n  <!-- Labels on x-axis -->\n  <text x=\"82\" y=\"207\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">μ-3σ</text>\n  <text x=\"138\" y=\"207\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">μ-2σ</text>\n  <text x=\"194\" y=\"207\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">μ-σ</text>\n  <text x=\"250\" y=\"207\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">μ</text>\n  <text x=\"306\" y=\"207\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">μ+σ</text>\n  <text x=\"362\" y=\"207\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">μ+2σ</text>\n  <text x=\"418\" y=\"207\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">μ+3σ</text>\n\n  <!-- Percentage brackets -->\n  <text x=\"222\" y=\"145\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">34%</text>\n  <text x=\"278\" y=\"145\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">34%</text>\n  <text x=\"168\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1d4ed8\">13.5%</text>\n  <text x=\"332\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1d4ed8\">13.5%</text>\n\n  <!-- 68% / 95% / 99.7% bottom brackets -->\n  <line x1=\"194\" y1=\"220\" x2=\"306\" y2=\"220\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n  <text x=\"250\" y=\"234\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">68% (±1σ)</text>\n  <line x1=\"138\" y1=\"24\" x2=\"362\" y2=\"24\" stroke=\"#0f766e\" stroke-width=\"1.6\"/>\n  <text x=\"250\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">95% (±2σ) ／ 99.7% (±3σ)</text>\n</svg>"
+          "caption": "圖 2-3-2：二項分布 B(6, 0.5) 的機率長條圖（對稱於期望值 μ = 3）",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 260\" width=\"500\" height=\"260\">\n  <defs>\n    <marker id=\"arr232\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"500\" height=\"260\" fill=\"#ffffff\"/>\n  <!-- 坐標軸 -->\n  <line x1=\"45\" y1=\"215\" x2=\"465\" y2=\"215\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#arr232)\"/>\n  <line x1=\"65\" y1=\"230\" x2=\"65\" y2=\"20\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#arr232)\"/>\n  <text x=\"470\" y=\"219\" font-size=\"13\" fill=\"#334155\" font-family=\"sans-serif\">k</text>\n  <text x=\"55\" y=\"15\" font-size=\"13\" fill=\"#334155\" font-family=\"sans-serif\">P(X=k)</text>\n  <!-- B(6, 0.5): 機率分別為 1/64, 6/64, 15/64, 20/64, 15/64, 6/64, 1/64 -->\n  <!-- 最大高度 20/64 = 0.3125 對應 150px (1單位=480px) -> 20/64*480=150, 15/64*480=112.5, 6/64*480=45, 1/64*480=7.5 -->\n  <rect x=\"85\" y=\"207\" width=\"42\" height=\"8\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <rect x=\"138\" y=\"170\" width=\"42\" height=\"45\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <rect x=\"191\" y=\"102\" width=\"42\" height=\"113\" fill=\"#60a5fa\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <rect x=\"244\" y=\"65\" width=\"42\" height=\"150\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n  <rect x=\"297\" y=\"102\" width=\"42\" height=\"113\" fill=\"#60a5fa\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <rect x=\"350\" y=\"170\" width=\"42\" height=\"45\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <rect x=\"403\" y=\"207\" width=\"42\" height=\"8\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <!-- 期望值虛線 -->\n  <line x1=\"265\" y1=\"45\" x2=\"265\" y2=\"215\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\"/>\n  <text x=\"242\" y=\"38\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">μ = np = 3</text>\n  <!-- x 軸標籤 -->\n  <text x=\"102\" y=\"233\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">0</text>\n  <text x=\"155\" y=\"233\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">1</text>\n  <text x=\"208\" y=\"233\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">2</text>\n  <text x=\"261\" y=\"233\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">3</text>\n  <text x=\"314\" y=\"233\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">4</text>\n  <text x=\"367\" y=\"233\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">5</text>\n  <text x=\"420\" y=\"233\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">6</text>\n</svg>",
+          "alt_text": "圖 2-3-2：二項分布 B(6, 0.5) 的機率長條圖（對稱於期望值 μ = 3）"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「在連續型常態分布 $N(\\mu, \\sigma^2)$ 中，因為 $P(X = \\mu)$ 是曲線最高點，所以 $P(X = \\mu)$ 的機率最大，應該大於 $0$。」",
-          "correction": "錯！連續型隨機變數的機率是「**面積**」而非函數高度 $f(x)$！單一數值 $x = \\mu$ 是一條沒有寬度的鉛直線，面積為 $0$，故恆有 $P(X = \\mu) = 0$（雖然密度最高，代表落在 $\\mu$ 附近一小區間的機率最大）。"
+          "myth": "擲硬幣 $5$ 次出現 $2$ 次正面的機率是 $\\left(\\dfrac{1}{2}\\right)^2 \\left(\\dfrac{1}{2}\\right)^3$。",
+          "correction": "錯！這只是其中一種特定順序（例如正正反反反）的機率，必須乘上組合數 $C_2^5 = 10$。"
         },
         {
-          "myth": "「某班成績呈常態分布，有 $95\\%$ 的同學落在 $[\\mu - 2\\sigma, \\mu + 2\\sigma]$ 內，所以超過 $\\mu + 2\\sigma$ 的人數約佔 $5\\%$。」",
-          "correction": "錯！$100\\% - 95\\% = 5\\%$ 是**左右兩側尾端合計**（包含低於 $\\mu - 2\\sigma$ 與高於 $\\mu + 2\\sigma$）；因此單側「超過 $\\mu + 2\\sigma$」的比例只有一半，即 $\\frac{5\\%}{2} = 2.5\\%$！"
+          "myth": "從 $10$ 顆球中「一次取 $3$ 球」或「取後不放回連取 $3$ 球」，可以直接套用二項分布計算白球數的期望值與變異數。",
+          "correction": "錯！取後不放回導致各次抽樣不獨立，因此不可套用二項分布的機率公式與變異數公式 $np(1-p)$。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e2-1",
-          "title": "範例 2：利用常態分布與 68-95-99.7 法則估計及格與高分人數",
-          "problem_md": "某校高三數學模擬考共有 $2000$ 名學生參加，已知成績 $X$ 近似服從常態分布 $N(62, 10^2)$（即平均數 $\\mu = 62$ 分、標準差 $\\sigma = 10$ 分）。試依 68-95-99.7 經驗法則估計：\n(1) 成績介於 $52$ 分至 $82$ 分之間的學生約有多少人？\n(2) 若該校將前 $2.5\\%$ 列為「頂標」，則頂標分數約為幾分？",
-          "hint_md": "(1) 將端點 $52$ 與 $82$ 轉為距離平均數幾個標準差（$z = \\frac{x-62}{10}$）；(2) 前 $2.5\\%$ 位於右尾，對應對稱區間 $95\\%$ 的右側邊界 $\\mu + 2\\sigma$。",
-          "solution_md": "1. **計算 $52 \\le X \\le 82$ 的比例與人數**：\n   - 標準化：$52 = 62 - 1(10) = \\mu - \\sigma$（$z = -1$）；$82 = 62 + 2(10) = \\mu + 2\\sigma$（$z = 2$）。\n   - 利用對稱性拆為兩段（以 $\\mu = 62$ 為界）：\n     - $P(\\mu - \\sigma \\le X \\le \\mu) \\approx \\frac{68\\%}{2} = 34\\%$\n     - $P(\\mu \\le X \\le \\mu + 2\\sigma) \\approx \\frac{95\\%}{2} = 47.5\\%$\n   - 總比例：$34\\% + 47.5\\% = 81.5\\%$。\n   - 估計人數：$2000 \\times 81.5\\% = 1630$（人）。\n2. **求前 $2.5\\%$ 的頂標分數**：\n   - 因 $\\mu \\pm 2\\sigma$ 內佔 $95\\%$，故左右兩尾各佔 $\\frac{100\\% - 95\\%}{2} = 2.5\\%$。\n   - 因此成績高於 $\\mu + 2\\sigma$ 的學生恰好佔前 $2.5\\%$：\n     $$\\text{頂標分數} \\approx \\mu + 2\\sigma = 62 + 2 \\times 10 = 82\\text{（分）}$$",
-          "answer_md": "(1) 約 $1630$ 人；(2) 約 $82$ 分"
+          "title": "範例 1：二項分布的機率、期望值與變異數",
+          "problem_md": "某射手每次射擊命中目標的機率為 $\\dfrac{3}{4}$，且各次射擊互為獨立。若連續射擊 $4$ 次，令隨機變數 $X$ 表示命中的次數，試求：\n(1) 恰命中 $3$ 次的機率 $P(X = 3)$；\n(2) 期望值 $E(X)$ 與變異數 $\\text{Var}(X)$。",
+          "hint_md": "$X \\sim B\\left(4, \\dfrac{3}{4}\\right)$，直接套用二項分布公式。",
+          "solution_md": "1. **計算 $P(X = 3)$**：\n   因各次獨立且機率固定，$X \\sim B\\left(4, \\dfrac{3}{4}\\right)$：\n   $$P(X = 3) = C_3^4 \\left(\\dfrac{3}{4}\\right)^3 \\left(\\dfrac{1}{4}\\right)^1 = 4 \\times \\dfrac{27}{64} \\times \\dfrac{1}{4} = \\dfrac{27}{64}$$\n2. **計算 $E(X)$ 與 $\\text{Var}(X)$**：\n   $$E(X) = np = 4 \\times \\dfrac{3}{4} = 3$$\n   $$\\text{Var}(X) = np(1 - p) = 4 \\times \\dfrac{3}{4} \\times \\dfrac{1}{4} = \\dfrac{3}{4}$$",
+          "answer_md": "(1) $\\dfrac{27}{64}$；(2) $E(X) = 3$，$\\text{Var}(X) = \\dfrac{3}{4}$"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：由期望值與標準差反求二項分布參數",
+          "problem_md": "已知隨機變數 $X$ 服從二項分布 $B(n, p)$，且其期望值 $E(X) = 12$、標準差 $\\sigma(X) = 3$，試求 $n$ 與 $p$ 的值。",
+          "hint_md": "利用 $np = 12$ 與 $np(1 - p) = \\sigma(X)^2 = 9$ 兩式相除先解 $p$。",
+          "solution_md": "1. **列出聯立方程式**：\n   $$E(X) = np = 12 \\qquad (1)$$\n   $$\\text{Var}(X) = np(1 - p) = 3^2 = 9 \\qquad (2)$$\n2. **解出 $p$ 與 $n$**：\n   將 $(2)$ 式除以 $(1)$ 式得：\n   $$1 - p = \\dfrac{9}{12} = \\dfrac{3}{4} \\implies p = \\dfrac{1}{4}$$\n   代回 $(1)$ 式得：\n   $$n \\cdot \\dfrac{1}{4} = 12 \\implies n = 48$$",
+          "answer_md": "$n = 48$，$p = \\dfrac{1}{4}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：連續型隨機變數與常態分布（68-95-99.7 經驗法則）",
+      "highlight_box": {
+        "label": "常態分布與 68-95-99.7 經驗法則",
+        "content_md": "設連續型隨機變數 $X$ 服從平均數為 $\\mu$、標準差為 $\\sigma$ 的常態分布，記作 $X \\sim N(\\mu, \\sigma^2)$：\n1. **經驗法則**：\n   - $P(\\mu - \\sigma \\le X \\le \\mu + \\sigma) \\approx 68\\%$\n   - $P(\\mu - 2\\sigma \\le X \\le \\mu + 2\\sigma) \\approx 95\\%$\n   - $P(\\mu - 3\\sigma \\le X \\le \\mu + 3\\sigma) \\approx 99.7\\%$\n2. **標準化**：$Z = \\dfrac{X - \\mu}{\\sigma} \\sim N(0, 1)$，可用於比較不同母體的相對位置。"
+      },
+      "markdown_content": "在連續型隨機變數中，機率是以機率密度函數（PDF）曲線與橫軸之間所圍成的**面積**來表示，總面積等於 $1$，且任何單一點的機率為 $0$（即 $P(X = a) = 0$，因此 $P(X \\le a) = P(X < a)$）。\n\n### 常態分布鐘形曲線的對稱性\n常態分布曲線以直線 $x = \\mu$ 為左右對稱軸（平均數 $=$ 中位數 $=$ 眾數）。利用對稱性與 68-95-99.7 經驗法則，可以快速算出單側或任意標準差倍數區間的機率。",
+      "tables": [
+        {
+          "caption": "常態分布 68-95-99.7 經驗法則各分區機率速查表",
+          "headers": [
+            "區間範圍",
+            "近似機率",
+            "常見計算方式"
+          ],
+          "rows": [
+            [
+              "$[\\mu, \\mu + \\sigma]$ 或 $[\\mu - \\sigma, \\mu]$",
+              "$34\\%$",
+              "$68\\% \\div 2$"
+            ],
+            [
+              "$[\\mu + \\sigma, \\mu + 2\\sigma]$",
+              "$13.5\\%$",
+              "$(95\\% - 68\\%) \\div 2$"
+            ],
+            [
+              "$[\\mu + 2\\sigma, \\mu + 3\\sigma]$",
+              "$2.35\\%$",
+              "$(99.7\\% - 95\\%) \\div 2$"
+            ],
+            [
+              "$(\\mu + 2\\sigma, \\infty)$（單尾）",
+              "$2.5\\%$",
+              "$(100\\% - 95\\%) \\div 2$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 2-3-3：常態分布鐘形曲線與 68-95-99.7 經驗法則分區面積比例",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 270\" width=\"540\" height=\"270\">\n  <rect width=\"540\" height=\"270\" fill=\"#ffffff\"/>\n  <!-- 橫軸 y=215, 中心 x=270, σ=55 -->\n  <!-- 區塊填色: ±1σ (215..325), ±2σ (160..380), ±3σ (105..435) -->\n  <!-- 鐘形曲線路徑從 x=50 到 x=490 -->\n  <path d=\"M 50 215 C 120 215, 165 185, 200 120 C 228 68, 250 40, 270 40 C 290 40, 312 68, 340 120 C 375 185, 420 215, 490 215 Z\" fill=\"#eff6ff\" stroke=\"none\"/>\n  <!-- ±1σ 區域高亮 -->\n  <path d=\"M 215 215 L 215 95 C 236 58, 255 40, 270 40 C 285 40, 304 58, 325 95 L 325 215 Z\" fill=\"#bfdbfe\" stroke=\"none\"/>\n  <!-- 曲線邊框 -->\n  <path d=\"M 50 215 C 120 215, 165 185, 200 120 C 228 68, 250 40, 270 40 C 290 40, 312 68, 340 120 C 375 185, 420 215, 490 215\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <!-- 橫軸與分隔線 -->\n  <line x1=\"35\" y1=\"215\" x2=\"505\" y2=\"215\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"270\" y1=\"40\" x2=\"270\" y2=\"215\" stroke=\"#dc2626\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"215\" y1=\"95\" x2=\"215\" y2=\"215\" stroke=\"#3b82f6\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"325\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#3b82f6\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"160\" y1=\"178\" x2=\"160\" y2=\"215\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"380\" y1=\"178\" x2=\"380\" y2=\"215\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <!-- 比例標註 -->\n  <text x=\"232\" y=\"135\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\" font-family=\"sans-serif\">34%</text>\n  <text x=\"285\" y=\"135\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\" font-family=\"sans-serif\">34%</text>\n  <text x=\"172\" y=\"196\" font-size=\"11\" fill=\"#334155\" font-family=\"sans-serif\">13.5%</text>\n  <text x=\"336\" y=\"196\" font-size=\"11\" fill=\"#334155\" font-family=\"sans-serif\">13.5%</text>\n  <!-- 下方標記 -->\n  <text x=\"92\" y=\"235\" font-size=\"12\" fill=\"#475569\" font-family=\"sans-serif\">μ-3σ</text>\n  <text x=\"146\" y=\"235\" font-size=\"12\" fill=\"#475569\" font-family=\"sans-serif\">μ-2σ</text>\n  <text x=\"202\" y=\"235\" font-size=\"12\" fill=\"#2563eb\" font-family=\"sans-serif\">μ-σ</text>\n  <text x=\"266\" y=\"235\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">μ</text>\n  <text x=\"312\" y=\"235\" font-size=\"12\" fill=\"#2563eb\" font-family=\"sans-serif\">μ+σ</text>\n  <text x=\"364\" y=\"235\" font-size=\"12\" fill=\"#475569\" font-family=\"sans-serif\">μ+2σ</text>\n  <text x=\"418\" y=\"235\" font-size=\"12\" fill=\"#475569\" font-family=\"sans-serif\">μ+3σ</text>\n  <text x=\"235\" y=\"256\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\" font-family=\"sans-serif\">← 68% →</text>\n</svg>",
+          "alt_text": "圖 2-3-3：常態分布鐘形曲線與 68-95-99.7 經驗法則分區面積比例"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "因為 $\\mu \\pm 2\\sigma$ 內佔 $95\\%$，所以超過 $\\mu + 2\\sigma$ 的單側機率是 $5\\%$。",
+          "correction": "錯！$1 - 95\\% = 5\\%$ 包含左、右兩側尾端；由對稱性可知，僅超過 $\\mu + 2\\sigma$ 的單側機率為 $5\\% \\div 2 = 2.5\\%$。"
+        },
+        {
+          "myth": "在常態分布中，$P(X \\le 70)$ 與 $P(X < 70)$ 不相等。",
+          "correction": "錯！常態分布屬於連續型隨機變數，單點機率 $P(X = 70) = 0$，因此包含等號與否機率完全相同。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：68-95-99.7 經驗法則人數估計",
+          "problem_md": "某校高三 $1000$ 名學生的數學段考成績呈常態分布 $N(68, 8^2)$（平均數 $68$ 分，標準差 $8$ 分）。利用 68-95-99.7 經驗法則估計：\n(1) 成績介於 $60$ 分到 $84$ 分之間約有多少人？\n(2) 成績高於 $84$ 分者約有多少人？",
+          "hint_md": "將 $60$ 分與 $84$ 分換算為 $\\mu + k\\sigma$ 的形式，再利用對稱性拆解面積。",
+          "solution_md": "1. **換算為標準差倍數**：\n   $60 = 68 - 8 = \\mu - \\sigma$；$84 = 68 + 2(8) = \\mu + 2\\sigma$。\n2. **求 $60$ 到 $84$ 分之間的人數**：\n   $$P(\\mu - \\sigma \\le X \\le \\mu + 2\\sigma) = P(\\mu - \\sigma \\le X \\le \\mu) + P(\\mu \\le X \\le \\mu + 2\\sigma)$$\n   $$\\approx \\dfrac{68\\%}{2} + \\dfrac{95\\%}{2} = 34\\% + 47.5\\% = 81.5\\%$$\n   估計人數約 $1000 \\times 81.5\\% = 815$ 人。\n3. **求高於 $84$ 分的人數**：\n   $$P(X > \\mu + 2\\sigma) \\approx \\dfrac{100\\% - 95\\%}{2} = 2.5\\%$$\n   估計人數約 $1000 \\times 2.5\\% = 25$ 人。",
+          "answer_md": "(1) 約 $815$ 人；(2) 約 $25$ 人"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：利用標準化 Z 分數比較不同科目的相對表現",
+          "problem_md": "已知某班段考數學與英文成績皆呈常態分布：數學平均數 $68$ 分、標準差 $5$ 分；英文平均數 $70$ 分、標準差 $8$ 分。若小明數學考 $78$ 分、英文考 $82$ 分，試問他哪一科在全班的相對排名較佳？",
+          "hint_md": "分別計算兩科的標準化分數 $Z = \\dfrac{X - \\mu}{\\sigma}$，比較 $Z$ 值大小。",
+          "solution_md": "1. **計算兩科的標準化 $Z$ 分數**：\n   - 數學：$Z_{\\text{數}} = \\dfrac{78 - 68}{5} = 2.0$\n   - 英文：$Z_{\\text{英}} = \\dfrac{82 - 70}{8} = 1.5$\n2. **比較相對表現**：\n   因 $Z_{\\text{數}} = 2.0 > Z_{\\text{英}} = 1.5$，代表數學成績高於平均兩個標準差，故**數學**在全班的相對排名較佳。",
+          "answer_md": "數學（$Z = 2.0 > 1.5$）"
         }
       ]
     }
@@ -186,35 +269,69 @@
       "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "投擲一枚均勻硬幣 $400$ 次，令隨機變數 $X$ 代表出現正面的次數，則 $X$ 的期望值與標準差分別為何？",
+      "question_md": "設隨機變數 $X$ 的期望值 $E(X) = 8$、變異數 $\\text{Var}(X) = 9$。若令 $Y = 2X - 5$，則 $Y$ 的期望值 $E(Y)$ 與標準差 $\\sigma(Y)$ 分別為何？",
       "options": [
-        "(A) 期望值 $200$，標準差 $100$",
-        "(B) 期望值 $200$，標準差 $10$",
-        "(C) 期望值 $100$，標準差 $10$",
-        "(D) 期望值 $200$，標準差 $20$"
+        "(A) $11,\\ 18$",
+        "(B) $11,\\ 6$",
+        "(C) $16,\\ 6$",
+        "(D) $11,\\ 13$"
       ],
       "answer": "(B)",
-      "explanation_md": "正面次數服從二項分布 $X \\sim B(400, 0.5)$。期望值 $E(X) = np = 400 \\times 0.5 = 200$；變異數 $\\operatorname{Var}(X) = np(1-p) = 400 \\times 0.5 \\times 0.5 = 100$，故標準差 $\\sigma(X) = \\sqrt{100} = 10$。",
-      "answer_type": "single_choice"
+      "answer_display": "$(B)$",
+      "explanation_md": "計算期望值：$E(Y) = 2E(X) - 5 = 2(8) - 5 = 11$。\n原標準差 $\\sigma(X) = \\sqrt{9} = 3$，故 $\\sigma(Y) = |2|\\sigma(X) = 2 \\times 3 = 6$。"
     },
     {
       "exercise_id": "ex2",
-      "type": "fill_in",
-      "level": "intermediate",
-      "question_md": "設隨機變數 $X$ 的期望值 $E(X) = 4$，且 $E(X^2) = 25$。若令 $Y = 3X - 7$，則 $Y$ 的變異數 $\\operatorname{Var}(Y)$ 為何？",
-      "answer": "81",
-      "explanation_md": "先求 $\\operatorname{Var}(X) = E(X^2) - [E(X)]^2 = 25 - 4^2 = 9$。由變異數線性性質得 $\\operatorname{Var}(Y) = \\operatorname{Var}(3X - 7) = 3^2\\operatorname{Var}(X) = 9 \\times 9 = 81$。",
-      "answer_type": "fill_in"
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "某工廠生產的零件重量呈常態分布，平均數為 $50\\ \\text{g}$，標準差為 $2\\ \\text{g}$。利用 68-95-99.7 經驗法則，隨機抽取一個零件，其重量超過 $54\\ \\text{g}$ 的機率約為何？",
+      "options": [
+        "(A) $5\\%$",
+        "(B) $16\\%$",
+        "(C) $2.5\\%$",
+        "(D) $0.15\\%$"
+      ],
+      "answer": "(C)",
+      "answer_display": "$(C)$",
+      "explanation_md": "$54 = 50 + 2(2) = \\mu + 2\\sigma$。\n由 68-95-99.7 經驗法則知 $P(\\mu - 2\\sigma \\le X \\le \\mu + 2\\sigma) \\approx 95\\%$，故單尾超過 $\\mu + 2\\sigma$ 的機率約為 $\\dfrac{100\\% - 95\\%}{2} = 2.5\\%$。"
     },
     {
       "exercise_id": "ex3",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "投擲一顆公正骰子 $12$ 次，令隨機變數 $X$ 表示出現點數為「$3$ 的倍數」的次數，則下列敘述哪些是正確的？（多選）",
+      "options": [
+        "(A) $P(X = 0) = \\left(\\dfrac{2}{3}\\right)^{12}$",
+        "(B) $X$ 服從二項分布 $B\\left(12,\\ \\dfrac{1}{3}\\right)$",
+        "(C) 變異數 $\\text{Var}(X) = \\dfrac{8}{3}$",
+        "(D) 期望值 $E(X) = 4$",
+        "(E) $P(X = 4) = \\left(\\dfrac{1}{3}\\right)^4 \\left(\\dfrac{2}{3}\\right)^8$"
+      ],
+      "answer": "(A)(B)(C)(D)",
+      "answer_display": "(A)(B)(C)(D)",
+      "explanation_md": "每次擲出 $3$ 的倍數（$3$ 或 $6$）之機率為 $p = \\dfrac{2}{6} = \\dfrac{1}{3}$，各次獨立，故 $X \\sim B\\left(12, \\dfrac{1}{3}\\right)$：\n- **(B) 正確**。\n- **(D) 正確**：$E(X) = 12 \\times \\dfrac{1}{3} = 4$。\n- **(C) 正確**：$\\text{Var}(X) = 12 \\times \\dfrac{1}{3} \\times \\dfrac{2}{3} = \\dfrac{8}{3}$。\n- **(A) 正確**：$P(X = 0) = C_0^{12}\\left(\\dfrac{1}{3}\\right)^0\\left(\\dfrac{2}{3}\\right)^{12} = \\left(\\dfrac{2}{3}\\right)^{12}$。\n- **(E) 錯誤**：漏乘組合數 $C_4^{12}$。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "設離散型隨機變數 $X$ 的機率分布為 $P(X = 1) = 0.2$、$P(X = 3) = a$、$P(X = 5) = b$。若已知期望值 $E(X) = 3.4$，則變異數 $\\text{Var}(X) = \\underline{\\hspace{2cm}}$。",
+      "answer": "2.24",
+      "answer_display": "$2.24$",
+      "explanation_md": "由機率總和為 $1$ 得 $0.2 + a + b = 1 \\implies a + b = 0.8$。\n由期望值條件得 $1(0.2) + 3a + 5b = 3.4 \\implies 3a + 5b = 3.2$。\n聯立解得 $b = 0.4$、$a = 0.4$。\n計算 $E(X^2) = 1^2(0.2) + 3^2(0.4) + 5^2(0.4) = 0.2 + 3.6 + 10.0 = 13.8$。\n故變異數 $\\text{Var}(X) = 13.8 - (3.4)^2 = 13.8 - 11.56 = 2.24$。"
+    },
+    {
+      "exercise_id": "ex5",
       "type": "calculation",
       "level": "advanced",
-      "question_md": "某工廠生產的螺絲長度近似服從常態分布 $N(50.0, 0.2^2)$（單位：mm）。若品管規定長度落在 $[49.6, 50.2]$ mm 之間為合格品，依 68-95-99.7 經驗法則，在抽檢的 $1000$ 支螺絲中，預計約有幾支為合格品？",
-      "answer": "815",
-      "explanation_md": "由 $\\mu = 50.0, \\sigma = 0.2$，將合格區間標準化：$49.6 = 50.0 - 2(0.2) = \\mu - 2\\sigma$，$50.2 = 50.0 + 1(0.2) = \\mu + \\sigma$。合格機率為 $P(\\mu - 2\\sigma \\le X \\le \\mu) + P(\\mu \\le X \\le \\mu + \\sigma) \\approx 47.5\\% + 34\\% = 81.5\\%$。故預計合格品數量為 $1000 \\times 81.5\\% = 815$ 支。",
-      "answer_type": "calculation"
+      "question_md": "連續投擲一枚不公正硬幣 $n$ 次（每次出現正面機率為 $p$，$0 < p < 1$），令隨機變數 $X$ 表示正面出現的次數。已知 $E(X) = 18$ 且 $\\text{Var}(X) = 12$：\n(1) 試求 $n$ 與 $p$ 的值；\n(2) 若規定每次出現正面得 $3$ 分、出現反面扣 $1$ 分，令隨機變數 $W$ 表示投擲 $n$ 次後的總得分，試求 $W$ 的期望值 $E(W)$ 與標準差 $\\sigma(W)$。",
+      "answer": "(1) n = 54, p = 1/3；(2) E(W) = 18, σ(W) = 8√3",
+      "answer_display": "(1) $n = 54,\\ p = \\dfrac{1}{3}$；(2) $E(W) = 18,\\ \\sigma(W) = 8\\sqrt{3}$",
+      "explanation_md": "1. **求 $n$ 與 $p$**：\n   因 $X \\sim B(n, p)$，故 $np = 18$ 且 $np(1 - p) = 12$。\n   兩式相除得 $1 - p = \\dfrac{12}{18} = \\dfrac{2}{3} \\implies p = \\dfrac{1}{3}$，代回得 $n = 54$。\n2. **求 $E(W)$ 與 $\\sigma(W)$**：\n   投擲 $54$ 次中，正面 $X$ 次、反面 $(54 - X)$ 次，故總得分為：\n   $$W = 3X - 1(54 - X) = 4X - 54$$\n   利用線性轉換性質：\n   $$E(W) = 4E(X) - 54 = 4(18) - 54 = 18$$\n   $$\\text{Var}(W) = 4^2\\text{Var}(X) = 16 \\times 12 = 192 \\implies \\sigma(W) = \\sqrt{192} = 8\\sqrt{3}$$"
     }
   ],
-  "extensions": []
+  "prerequisite_notes": [
+    "高一數據分析（平均數、標準差與標準化）",
+    "高二排列組合與條件機率"
+  ]
 }

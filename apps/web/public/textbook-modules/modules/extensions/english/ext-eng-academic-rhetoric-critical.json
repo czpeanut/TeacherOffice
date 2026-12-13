@@ -1,0 +1,309 @@
+{
+  "id": "ext-eng-academic-rhetoric-critical",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "全",
+    "course_type": "延伸補充",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "ext",
+    "unit_title": "課外補充：學術英文修辭、論證邏輯謬誤與修辭分析專題",
+    "section_code": "EXT-EN1",
+    "section_title": "【課外補充】學術英文修辭手法（Rhetorical Devices）、邏輯謬誤辨識與高階論證寫作",
+    "module_type": "extension",
+    "parent_section_id": "sh-12-eng-03-01",
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "課外補充",
+      "英文資優",
+      "修辭分析",
+      "邏輯謬誤",
+      "學術寫作",
+      "Ethos Pathos Logos"
+    ],
+    "estimated_minutes": 50
+  },
+  "learning_objectives": [
+    "掌握亞里斯多德修辭三要素（Ethos 可信度、Pathos 情感訴求、Logos 邏輯證據）及英文演講／社論常見修辭格",
+    "能精準辨識英文論說文與雙文本中的常見邏輯謬誤（稻草人、滑坡、非黑即白、訴諸權威、循環論證）",
+    "熟練高階學術英文的名詞化（Nominalization）與讓步反駁句構，提升長篇論說文與混合題摘要精準度"
+  ],
+  "prerequisites": [
+    "sh-12-eng-01-01",
+    "sh-12-eng-03-01"
+  ],
+  "prerequisite_notes": [
+    "英文論說文段落架構與轉承語",
+    "新聞英文與雙文本批判性閱讀基礎"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：亞里斯多德說服三要素（Ethos, Pathos, Logos）與英文修辭格",
+      "highlight_box": {
+        "label": "修辭分析核心",
+        "content_md": "1. **Ethos（訴諸信譽與道德權威）**：引用專家學者、同儕審查研究或展現客觀公正姿態建立可信度。\n2. **Pathos（訴諸情感共鳴）**：透過生動故事、鮮明意象與價值訴求喚起讀者同情、危機感或正義感。\n3. **Logos（訴諸理性與數據邏輯）**：運用統計數據、因果推演、類比論證與反例驗證支撐論點。"
+      },
+      "markdown_content": "### 一、英文演講與社論五大高頻修辭格\n- **Anaphora（首語重複法）**：連續數句以相同詞組開頭增強氣勢（如馬丁・路德・金恩 *I have a dream...*）。\n- **Antithesis（對比／對偶法）**：在平行結構中並列相反概念（如甘迺迪 *Ask not what your country can do for you—ask what you can do for your country.*）。\n- **Rhetorical Question（設問／反詰法）**：無需回答、答案自明的問句，引導讀者認同作者前提。\n- **Understatement vs. Hyperbole**：低調陳述（含蓄反諷）vs. 誇飾法。",
+      "tables": [
+        {
+          "caption": "英文修辭分析三要素與經典修辭手法辨識表",
+          "headers": [
+            "修辭策略／手法",
+            "核心特徵與語言線索",
+            "經典英文例句與說服效果"
+          ],
+          "rows": [
+            [
+              "Ethos（信譽訴求）",
+              "引用權威機構、第一手經驗或平衡語氣",
+              "*According to a 20-year longitudinal study by Harvard researchers...*"
+            ],
+            [
+              "Logos（邏輯訴求）",
+              "因果推論、統計數據、條件推理",
+              "*Data from 50 cities indicate a 30% drop in emissions following congestion pricing.*"
+            ],
+            [
+              "Anaphora（首語重複）",
+              "連續分句開頭重複相同片語",
+              "*We shall fight on the beaches, we shall fight on the landing grounds...*"
+            ],
+            [
+              "Antithesis（對比法）",
+              "平行語法結構中置入反義詞",
+              "*To err is human; to forgive, divine.*"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-EN1-1：英文社論與演講說服力三角模型（Ethos・Pathos・Logos）",
+          "alt_text": "三角架構圖展示信譽權威、情感共鳴與邏輯證據三者如何共同支撐說服性文本",
+          "code": "flowchart TD\n    A[說服性文本 Persuasive Text] --> B[Ethos：專家背書與客觀語氣]\n    A --> C[Pathos：生動案例與價值共鳴]\n    A --> D[Logos：統計數據與因果推演]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "在混合題或閱讀測驗問及作者「語氣或修辭策略（Rhetorical Strategy）」時，只回答「作者想表達他的意見（The author wants to express his opinion）」。",
+          "correction": "必須具體點出策略功能，例如「透過引用臨床數據訴諸理性邏輯（appealing to Logos through empirical data）」或「以反詰問句突顯政策矛盾」。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：社論段落中的修辭策略與對比手法分析",
+          "problem_md": "閱讀下列社論句子並指出其使用的修辭格與說服訴求：\n*\"We are drowning in information while starving for wisdom. Unless our schools prioritize critical thinking over rote memorization, technology will amplify confusion rather than clarity.\"*\n請問：(1) 第一句運用了何種修辭手法？(2) 第二句屬於 Ethos、Pathos 還是 Logos？",
+          "hint_md": "觀察第一句 `drowning in information` 與 `starving for wisdom` 的對稱反義結構。",
+          "solution_md": "1. **Antithesis（對比法）與 Metaphor（隱喻）**：以「淹沒於資訊（drowning in information）」對比「飢渴於智慧（starving for wisdom）」，凸顯資訊過載卻缺乏思辨的危機。\n2. **Logos（邏輯因果推論）**：以 `Unless...` 條件因果句推論教育若不轉型將導致的後果。",
+          "answer_md": "Antithesis 與 Metaphor；Logos 因果推論"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：批判性閱讀必考「五大邏輯謬誤（Logical Fallacies）」辨識",
+      "highlight_box": {
+        "label": "思辨閱讀核心",
+        "content_md": "1. **Straw Man（稻草人謬誤）**：刻意曲解或極端化對手論點，再攻擊該虛構的弱化版本。\n2. **Slippery Slope（滑坡謬誤）**：缺乏中間因果證據，卻宣稱第一步小改變必然引發一連串災難性連鎖反應。\n3. **False Dilemma / Either-Or（非黑即白謬誤）**：在存在多種折衷選項時，強迫聽眾在兩個極端之間二選一。\n4. **Ad Hominem（人身攻擊謬誤）**：不針對論點本身反駁，轉而攻擊提出者的品格、動機或背景。"
+      },
+      "markdown_content": "### 一、相關不等於因果（Post Hoc / Correlation vs. Causation）\n- **Post Hoc Ergo Propter Hoc（先後因果謬誤）**：僅因事件 B 發生在事件 A 之後，就斷定 A 是 B 的原因（例如：*冰淇淋銷量上升時溺水人數也增加，因此吃冰淇淋導致溺水*——忽略了共同第三變項「夏季高溫」）。\n- **Cherry-Picking（櫻桃採摘／選擇性舉證）**：只挑選支持自己立場的個案或數據，刻意隱瞞不利的反證。",
+      "tables": [
+        {
+          "caption": "英文論說文五大常見邏輯謬誤辨識與反駁策略總表",
+          "headers": [
+            "邏輯謬誤名稱",
+            "推理缺陷特徵",
+            "英文典型語句示例"
+          ],
+          "rows": [
+            [
+              "Straw Man（稻草人謬誤）",
+              "歪曲原主張為極端立場再加以批駁",
+              "*Opponent: We should regulate AI. / Fallacy: So you want to ban all computers and return to the Stone Age?*"
+            ],
+            [
+              "Slippery Slope（滑坡謬誤）",
+              "無證據地斷言小步讓步必致全面崩潰",
+              "*If we allow students to retake one exam, soon nobody will study and academic standards will collapse.*"
+            ],
+            [
+              "False Dilemma（非黑即白）",
+              "刻意忽略中間方案或多元選項",
+              "*Either we sacrifice environmental protection, or we accept permanent economic stagnation.*"
+            ],
+            [
+              "Post Hoc（先後因果謬誤）",
+              "把時間先後或統計相關誤當因果關係",
+              "*Crime rates fell after the new mayor took office, proving his policies alone solved crime.*"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-EN1-2：批判性閱讀檢驗作者論證漏洞四步決策樹",
+          "alt_text": "決策樹展示檢驗是否有第三變項干擾、是否極端化對手立場、是否強迫二選一以及有無跳躍因果鏈",
+          "code": "flowchart TD\n    A[檢視論證前提與結論] --> B{是否曲解對手為極端版本？}\n    B -- 是 --> C[Straw Man 稻草人謬誤]\n    B -- 否 --> D{是否無證據預言連鎖災難？}\n    D -- 是 --> E[Slippery Slope 滑坡謬誤]\n    D -- 否 --> F{是否把相關性直接當成因果？}\n    F -- 是 --> G[Post Hoc 先後因果謬誤]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "在雙文本閱讀中，把作者「提出合理限制條件（Qualification）」誤判為「非黑即白謬誤」。",
+          "correction": "區分關鍵在於作者是否**承認中間地帶與其他選項**；若刻意抹煞所有折衷方案、逼迫在兩極端選邊站，才構成 False Dilemma。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 2：辨識雙文本評論中的 Straw Man 與 False Dilemma 謬誤",
+          "problem_md": "閱讀下列讀者投書片段，指出其犯了哪兩種邏輯謬誤：\n*\"Advocates of urban bike lanes claim we should abolish all cars overnight. Clearly, we must choose between modern economic mobility and medieval transportation.\"*\n請指出句中的兩項邏輯謬誤並說明理由。",
+          "hint_md": "第一句把「增設市區自行車道」歪曲成「一夜之間廢除所有汽車」；第二句強迫在「現代經濟流動」與「中世紀交通」間二選一。",
+          "solution_md": "1. **Straw Man（稻草人謬誤）**：將支持自行車道者的溫和主張扭曲為「全面廢除汽車」的極端立場。\n2. **False Dilemma（非黑即白謬誤）**：忽略大眾運輸與人車共融規劃等多元選項，強迫在兩個極端間選擇。",
+          "answer_md": "Straw Man（稻草人謬誤）與 False Dilemma（非黑即白謬誤）"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：學術英文名詞化（Nominalization）與高階摘要改寫技巧",
+      "highlight_box": {
+        "label": "寫作升等核心",
+        "content_md": "1. **名詞化（Nominalization）**：將動詞或形容詞轉化為抽象名詞片語，使句子更客觀精煉、適合學術評論與混合題摘要（例如將 *Because cities grew rapidly, housing became scarce* 改寫為 *Rapid **urbanization** has led to severe housing **scarcity***）。\n2. **客觀轉述動詞光譜（Reporting Verbs）**：中性（`notes, observes, states`）、贊同背書（`demonstrates, confirms, substantiates`）、質疑保留（`claims, alleges, contends`）。"
+      },
+      "markdown_content": "### 一、名詞化在學測混合題「一句話摘要」的實戰威力\n學測混合題常要求用英文填入摘要空格（通常限填 1–3 字），將原文的動詞子句壓縮為**「形容詞＋抽象名詞」**是標準得分技巧：\n- 原文：*Many consumers refuse to buy products that harm the environment.*\n- 摘要改寫：*growing consumer **resistance** to environmentally harmful products*",
+      "tables": [
+        {
+          "caption": "口語動詞句型升級為學術名詞化結構對照表",
+          "headers": [
+            "一般口語動詞句型",
+            "學術名詞化高階改寫",
+            "核心詞性轉換"
+          ],
+          "rows": [
+            [
+              "*People are increasingly concerned about data privacy.*",
+              "*Growing public **concern** over data privacy...*",
+              "`are concerned` (V) → `concern` (N)"
+            ],
+            [
+              "*Technology has failed to close the wealth gap.*",
+              "*The **failure** of technology to bridge the wealth gap...*",
+              "`has failed` (V) → `failure` (N)"
+            ],
+            [
+              "*Governments must regulate AI transparently.*",
+              "*The need for transparent governmental **regulation** of AI...*",
+              "`regulate` (V) → `regulation` (N)"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-EN1-3：學測混合題長句壓縮為學術名詞片語三步驟圖",
+          "alt_text": "流程圖展示刪除冗餘代名詞與助動詞、將核心動詞形容詞轉為抽象名詞、以介系詞連接修飾語的三步驟",
+          "code": "flowchart TD\n    A[原文完整子句] --> B[1. 刪除冗餘主詞<br/>與情態助動詞]\n    B --> C[2. 核心動詞／<br/>形容詞轉為抽象名詞]\n    C --> D[3. 以 of / over / to<br/>連接受詞完成精煉摘要]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "過度堆砌抽象名詞導致句子缺乏主動詞而變成不完整片段（Sentence Fragment）。",
+          "correction": "名詞化片語通常擔任**主詞或受詞**，整句仍須配備一個精準的學術動詞（如 `stems from, triggers, underscores, exacerbates`）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 3：運用名詞化與精準轉述動詞改寫雙文本評論句",
+          "problem_md": "請將下列較為口語的英文句子改寫為具學術風格的精煉評論句：\n*\"Because people rely too much on algorithms, they are losing their ability to think independently, which worries many educators.\"*\n（提示：將 `rely too much` 轉為 `overreliance`，`losing their ability` 轉為 `erosion of independent thinking`。）",
+          "hint_md": "以 `Overreliance on algorithms` 為主詞，搭配動詞 `triggers` 或 `has sparked concern among educators`。",
+          "solution_md": "改寫示範：***Overreliance** on algorithms and the resulting **erosion** of independent thinking have sparked widespread **concern** among educators.*（字數精簡且學術語氣鮮明。）",
+          "answer_md": "Overreliance on algorithms and the resulting erosion of independent thinking have sparked widespread concern among educators."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "In a speech advocating renewable energy, a speaker states: *\"According to the International Energy Agency, solar power capacity has tripled over the past five years, cutting carbon emissions by 400 million tons.\"* Which rhetorical appeal is primarily used here?",
+      "options": [
+        "(A) Pathos (emotional appeal)",
+        "(B) Logos (logical and empirical appeal)",
+        "(C) Straw Man fallacy",
+        "(D) Slippery Slope fallacy"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "引用國際能源署的具體統計數據與減碳量化成果屬於訴諸理性與實證的 Logos，故選 (B)。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "Identify the logical fallacy in the following argument: *\"If we allow schools to replace printed textbooks with tablets, students will stop reading books altogether, literacy rates will plummet, and civilization will decline.\"*",
+      "options": [
+        "(A) Slippery Slope",
+        "(B) Ad Hominem",
+        "(C) Circular Reasoning",
+        "(D) Appeal to Tradition"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "在缺乏中間因果證據下，宣稱使用平板必然引發閱讀消失乃至文明衰退的連鎖災難，屬於「滑坡謬誤（Slippery Slope）」，故選 (A)。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "Which rhetorical device is illustrated in Charles Dickens' famous opening line: *\"It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness\"*?",
+      "options": [
+        "(A) Understatement",
+        "(B) Antithesis and Anaphora",
+        "(C) Euphemism",
+        "(D) Hasty Generalization"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "句首重複 `It was...` 為首語重複（Anaphora），而 `best / worst`、`wisdom / foolishness` 並列反義概念為對比法（Antithesis），故選 (B)。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "multi_choice",
+      "level": "advanced",
+      "question_md": "Which of the following statements about academic rhetoric and critical reading are accurate? (Choose 3)",
+      "options": [
+        "(A) A Straw Man fallacy occurs when a writer distorts an opponent's position into an extreme version to make it easier to attack.",
+        "(B) Finding a positive statistical correlation between two variables automatically proves that one causes the other.",
+        "(C) Nominalization converts verbs or adjectives into abstract nouns to create more concise, formal academic prose.",
+        "(D) A False Dilemma forces readers to choose between two extreme options while ignoring viable middle-ground solutions.",
+        "(E) Reporting verbs like 'alleges' and 'demonstrates' convey identical levels of authorial endorsement."
+      ],
+      "answer": "(A)(C)(D)",
+      "answer_display": "(A)(C)(D)",
+      "explanation_md": "相關不等於因果，(B) 錯；`alleges` 表未經證實的宣稱（質疑），`demonstrates` 表證實（背書），語氣不同，(E) 錯；故選 (A)(C)(D)。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "short_answer",
+      "level": "advanced",
+      "question_md": "Rewrite the following clause using nominalization (converting the verb phrase into a noun phrase) to complete the summary sentence:\nOriginal: *Many rural communities are declining because young workers are migrating to major cities.*\nSummary: *The decline of many rural communities stems largely from the ______ of young workers to major cities.*",
+      "answer": "migration",
+      "answer_display": "`migration` (or `out-migration`)",
+      "explanation_md": "將動詞 `are migrating` 名詞化為 `migration`（或 `out-migration`），使結構精煉符合學術摘要規範。"
+    }
+  ]
+}

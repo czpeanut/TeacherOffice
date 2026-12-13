@@ -32,10 +32,6 @@
     "能透過同義改寫、上下義詞與「舊訊息接新訊息（Given-New）」推進模式，在無明顯連接詞時仍能判斷段落脈絡"
   ],
   "prerequisites": [],
-  "prerequisite_notes": [
-    "英文詞性辨識（名詞、動詞、形容詞、副詞與分詞變化）與基本五大句型",
-    "常見對等與從屬連接詞、轉折副詞之基本語意"
-  ],
   "concepts": [
     {
       "concept_id": "c1",
@@ -87,8 +83,8 @@
           "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-3-1：文意選填三步驟快速解題流程圖",
-          "alt_text": "文意選填三步驟快速解題流程圖",
-          "code": "flowchart TD\n  A[閱讀選項並標記詞性<br/>N / V / Adj / Adv] --> B[掃描空格前後文法錨點<br/>冠詞 / 介系詞 / 助動詞 / and]\n  B --> C[鎖定唯一詞性候選群<br/>從 10 選 1 縮為 3 選 1]\n  C --> D{檢查搭配詞與語態<br/>主動/被動、單複數、語氣}\n  D -->|符合句構與語意| E[填入正解並劃掉選項]\n  D -->|語意不通| F[重新檢視兼類詞或分詞用法]"
+          "code": "flowchart TD\n  A[閱讀選項並標記詞性<br/>N / V / Adj / Adv] --> B[掃描空格前後文法錨點<br/>冠詞 / 介系詞 / 助動詞 / and]\n  B --> C[鎖定唯一詞性候選群<br/>從 10 選 1 縮為 3 選 1]\n  C --> D{檢查搭配詞與語態<br/>主動/被動、單複數、語氣}\n  D -->|符合句構與語意| E[填入正解並劃掉選項]\n  D -->|語意不通| F[重新檢視兼類詞或分詞用法]",
+          "alt_text": "圖 2-3-1：文意選填三步驟快速解題流程圖"
         }
       ],
       "common_mistakes": [
@@ -176,8 +172,8 @@
           "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 2-3-2：篇章結構雙向卡榫檢核流程圖",
-          "alt_text": "篇章結構雙向卡榫檢核流程圖",
-          "code": "flowchart TD\n  A[定位目標空格] --> B[檢查前一句句尾<br/>語氣正負？出現何種核心名詞？]\n  A --> C[檢查後一句句首<br/>有無代名詞 They/It 或轉折詞？]\n  B --> D{比對候選選項開頭}\n  C --> D\n  D -->|含 This/Such 且單複數吻合| E[確認指代對象就在前句]\n  D -->|含 However/Therefore| F[檢驗前後句邏輯是否成立]\n  E --> G[再核對本句是否自然引出後一句]"
+          "code": "flowchart TD\n  A[定位目標空格] --> B[檢查前一句句尾<br/>語氣正負？出現何種核心名詞？]\n  A --> C[檢查後一句句首<br/>有無代名詞 They/It 或轉折詞？]\n  B --> D{比對候選選項開頭}\n  C --> D\n  D -->|含 This/Such 且單複數吻合| E[確認指代對象就在前句]\n  D -->|含 However/Therefore| F[檢驗前後句邏輯是否成立]\n  E --> G[再核對本句是否自然引出後一句]",
+          "alt_text": "圖 2-3-2：篇章結構雙向卡榫檢核流程圖"
         }
       ],
       "common_mistakes": [
@@ -254,8 +250,8 @@
           "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 2-3-3：英文段落「舊訊息接新訊息（Given-New）」推進鏈示意圖",
-          "alt_text": "英文段落「舊訊息接新訊息（Given-New）」推進鏈示意圖",
-          "code": "flowchart LR\n  S1[句 1：舊主題 A<br/>引出新概念 B] -->|B 成為下一句起點| S2[句 2：承接 B（Given）<br/>引出新概念 C（New）]\n  S2 -->|C 成為下一句起點| S3[句 3：承接 C（Given）<br/>導出結論 D（New）]"
+          "code": "flowchart LR\n  S1[句 1：舊主題 A<br/>引出新概念 B] -->|B 成為下一句起點| S2[句 2：承接 B（Given）<br/>引出新概念 C（New）]\n  S2 -->|C 成為下一句起點| S3[句 3：承接 C（Given）<br/>導出結論 D（New）]",
+          "alt_text": "圖 2-3-3：英文段落「舊訊息接新訊息（Given-New）」推進鏈示意圖"
         }
       ],
       "common_mistakes": [
@@ -358,5 +354,9 @@
       "answer_display": "disrupt, sustainable",
       "explanation_md": "1. **第 (1) 格**：位於情態助動詞 `can` 與副詞 `severely` 之後、受詞 `global food supply chains` 之前，須填**原形及物動詞**，詞庫中僅 `disrupt`（擾亂、中斷）為動詞，語意「嚴重擾亂全球糧食供應鏈」完全吻合。\n2. **第 (2) 格**：位於名詞片語 `______ farming techniques` 中，須填**形容詞**。雖然 `reluctant`（不情願的）也是形容詞，但通常修飾人；能修飾「耕作技術」且符合後半句「需要更少水與化學肥料」的環保語境者，唯有 `sustainable`（永續的）。"
     }
+  ],
+  "prerequisite_notes": [
+    "英文詞性辨識（名詞、動詞、形容詞、副詞與分詞變化）與基本五大句型",
+    "常見對等與從屬連接詞、轉折副詞之基本語意"
   ]
 }

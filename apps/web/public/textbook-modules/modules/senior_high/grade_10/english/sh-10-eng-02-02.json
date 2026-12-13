@@ -32,10 +32,6 @@
     "能精準分辨關係副詞（where, when, why, how）與關係代名詞（which, that）在子句中所填補的句法缺口差異"
   ],
   "prerequisites": [],
-  "prerequisite_notes": [
-    "基本關係代名詞（who, whom, whose, which, that）的主格與受格用法",
-    "英文五大基本句型與及物／不及物動詞概念"
-  ],
   "concepts": [
     {
       "concept_id": "c1",
@@ -92,8 +88,8 @@
           "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-2-1：限定與非限定關係子句判斷流程圖",
-          "alt_text": "限定與非限定關係子句判斷流程圖",
-          "code": "flowchart TD\n  A[確認先行詞性質] --> B{是否已唯一確定？<br/>專有名詞/整句話}\n  B -->|是：僅補充說明| C[使用非限定用法<br/>必須加逗號]\n  B -->|否：需縮小範圍| D[使用限定用法<br/>不可加逗號]\n  C --> E[禁用 that / 受格不可省<br/>整句先行詞用 , which]\n  D --> F[可用 that<br/>/ 受格可省略]"
+          "code": "flowchart TD\n  A[確認先行詞性質] --> B{是否已唯一確定？<br/>專有名詞/整句話}\n  B -->|是：僅補充說明| C[使用非限定用法<br/>必須加逗號]\n  B -->|否：需縮小範圍| D[使用限定用法<br/>不可加逗號]\n  C --> E[禁用 that / 受格不可省<br/>整句先行詞用 , which]\n  D --> F[可用 that<br/>/ 受格可省略]",
+          "alt_text": "圖 2-2-1：限定與非限定關係子句判斷流程圖"
         }
       ],
       "common_mistakes": [
@@ -175,8 +171,8 @@
           "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 2-2-2：介系詞＋關代與數量詞結構選用樹狀圖",
-          "alt_text": "介系詞＋關代與數量詞結構選用樹狀圖",
-          "code": "flowchart TD\n  A[判斷空格前的詞性] --> B{空格前為介系詞？}\n  B -->|是| C{先行詞為何？}\n  C -->|人| D[用 whom / whose + N<br/>禁用 who / that]\n  C -->|物| E[用 which / whose + N<br/>禁用 that]\n  B -->|否：為數量詞 + of| F{兩子句間有無 and？}\n  F -->|有 and / but| G[用代名詞 them / us]\n  F -->|僅有逗號 ,| H[用關代 whom<br/>/ which]"
+          "code": "flowchart TD\n  A[判斷空格前的詞性] --> B{空格前為介系詞？}\n  B -->|是| C{先行詞為何？}\n  C -->|人| D[用 whom / whose + N<br/>禁用 who / that]\n  C -->|物| E[用 which / whose + N<br/>禁用 that]\n  B -->|否：為數量詞 + of| F{兩子句間有無 and？}\n  F -->|有 and / but| G[用代名詞 them / us]\n  F -->|僅有逗號 ,| H[用關代 whom<br/>/ which]",
+          "alt_text": "圖 2-2-2：介系詞＋關代與數量詞結構選用樹狀圖"
         }
       ],
       "common_mistakes": [
@@ -270,8 +266,8 @@
           "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 2-2-3：關係代名詞 vs. 關係副詞秒殺檢驗圖",
-          "alt_text": "關係代名詞 vs. 關係副詞秒殺檢驗圖",
-          "code": "flowchart TD\n  A[檢視空格後方子句] --> B{子句是否缺<br/>主詞 S 或受詞 O？}\n  B -->|缺 S 或缺 O| C[選關係代名詞<br/>which / that / who]\n  B -->|S + V + O 已完整| D[選關係副詞<br/>where / when / why<br/>或 介系詞 + which]"
+          "code": "flowchart TD\n  A[檢視空格後方子句] --> B{子句是否缺<br/>主詞 S 或受詞 O？}\n  B -->|缺 S 或缺 O| C[選關係代名詞<br/>which / that / who]\n  B -->|S + V + O 已完整| D[選關係副詞<br/>where / when / why<br/>或 介系詞 + which]",
+          "alt_text": "圖 2-2-3：關係代名詞 vs. 關係副詞秒殺檢驗圖"
         }
       ],
       "common_mistakes": [
@@ -374,5 +370,9 @@
       "answer_display": "at which",
       "explanation_md": "先行詞 `stage`（階段）搭配介系詞 `at`（at that stage），題目要求填入兩字，故將介系詞 `at` 移至關代 `which` 之前，成為 `at which`（若為單字格則可填 `where`）。"
     }
+  ],
+  "prerequisite_notes": [
+    "基本關係代名詞（who, whom, whose, which, that）的主格與受格用法",
+    "英文五大基本句型與及物／不及物動詞概念"
   ]
 }

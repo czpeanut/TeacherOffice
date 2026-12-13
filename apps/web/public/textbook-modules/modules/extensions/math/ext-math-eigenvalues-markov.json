@@ -1,0 +1,303 @@
+{
+  "id": "ext-math-eigenvalues-markov",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "下",
+    "course_type": "延伸補充",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "ext",
+    "unit_title": "課外補充：線性代數與矩陣對角化專題",
+    "section_code": "EXT-M5",
+    "section_title": "【課外補充】特徵值、特徵向量、矩陣對角化與馬可夫鏈穩態",
+    "module_type": "extension",
+    "parent_section_id": "sh-11-math-02-03",
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "課外補充",
+      "線性代數",
+      "特徵值與特徵向量",
+      "矩陣對角化",
+      "馬可夫鏈"
+    ],
+    "estimated_minutes": 50
+  },
+  "learning_objectives": [
+    "理解二階方陣特徵值 $\\lambda$ 與特徵向量 $\\vec{v}$ 的幾何意義 $A\\vec{v} = \\lambda\\vec{v}$，並熟練特徵多項式 $\\det(A - \\lambda I) = 0$ 求解",
+    "掌握可對角化矩陣分解 $A = P D P^{-1}$ 及其在快速計算矩陣高次方 $A^n = P D^n P^{-1}$ 與遞迴數列通項的應用",
+    "結合轉移矩陣特性（行和為 $1$），理解馬可夫鏈最大特徵值 $\\lambda_1 = 1$ 所對應的穩定狀態向量"
+  ],
+  "prerequisites": [
+    "sh-11-math-02-03",
+    "sh-10-math-03-01"
+  ],
+  "prerequisite_notes": [
+    "二階矩陣乘法、行列式與反方陣",
+    "等比數列與遞迴關係式"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：特徵值（Eigenvalues）與特徵向量（Eigenvectors）求解",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **特徵方程式**：對 $2\\times 2$ 矩陣 $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$，非零向量 $\\vec{v}$ 滿足 $A\\vec{v} = \\lambda\\vec{v}$ 的充要條件為：\n   $$\\det(A - \\lambda I) = \\lambda^2 - (a+d)\\lambda + (ad - bc) = \\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = 0$$\n2. **韋達定理性質**：$\\lambda_1 + \\lambda_2 = \\text{tr}(A)$（跡數），$\\lambda_1\\lambda_2 = \\det(A)$（行列式）。"
+      },
+      "markdown_content": "### 一、特徵向量的幾何意義\n線性變換 $A$ 作用在一般向量上會同時改變其長度與方向；但當作用在**特徵向量 $\\vec{v}$** 上時，向量方向保持在原直線上（不偏轉），僅伸縮 $\\lambda$ 倍（$\\lambda < 0$ 時反向伸縮）。求出每個特徵值 $\\lambda_i$ 後，解齊次聯立方程組 $(A - \\lambda_i I)\\vec{v} = \\vec{0}$ 即可得對應特徵向量。",
+      "tables": [
+        {
+          "caption": "二階方陣跡數、行列式與特徵值關係速查表",
+          "headers": [
+            "矩陣不變量",
+            "定義公式",
+            "與特徵值 $\\lambda_1, \\lambda_2$ 的關係"
+          ],
+          "rows": [
+            [
+              "跡數 $\\text{tr}(A)$",
+              "主對角線元素之和 $a + d$",
+              "$\\lambda_1 + \\lambda_2 = \\text{tr}(A)$"
+            ],
+            [
+              "行列式 $\\det(A)$",
+              "$ad - bc$",
+              "$\\lambda_1 \\cdot \\lambda_2 = \\det(A)$"
+            ],
+            [
+              "轉移矩陣特性",
+              "各行（Column）元素之和皆為 $1$",
+              "必有特徵值 $\\lambda_1 = 1$，且 $|\\lambda_2| \\le 1$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 EXT-M5-1：線性變換下一般向量偏轉與特徵向量保持共線伸縮對比圖",
+          "alt_text": "向量圖顯示一般向量 u 經矩陣 A 變換後方向偏轉為 Au，而特徵向量 v 仍沿原直線伸縮為 λv",
+          "code": "<svg viewBox=\"0 0 520 190\" width=\"520\" height=\"190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect width=\"520\" height=\"190\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"60\" y1=\"150\" x2=\"460\" y2=\"40\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><circle cx=\"60\" cy=\"150\" r=\"4\" fill=\"#1e293b\"/><line x1=\"60\" y1=\"150\" x2=\"190\" y2=\"114\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"165\" y=\"135\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">v（特徵向量）</text><line x1=\"190\" y1=\"114\" x2=\"360\" y2=\"67\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"3,2\"/><text x=\"320\" y=\"96\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Av = λv（方向不變）</text><line x1=\"60\" y1=\"150\" x2=\"140\" y2=\"65\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"105\" y=\"58\" font-size=\"11\" fill=\"#475569\">一般向量 u → Au（方向偏轉）</text></svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "求特徵值時直接寫成 $\\det(A) = 0$，忘記減去 $\\lambda I$。",
+          "correction": "必須解 $\\det(A - \\lambda I) = 0$，即對角線元素減去 $\\lambda$ 後再取行列式。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：求二階矩陣的特徵值與特徵向量",
+          "problem_md": "求矩陣 $A = \\begin{bmatrix} 4 & 1 \\\\ 2 & 3 \\end{bmatrix}$ 的特徵值與對應特徵向量。",
+          "hint_md": "利用 $\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = 0$。",
+          "solution_md": "$\\text{tr}(A) = 7$，$\\det(A) = 12 - 2 = 10$，解 $\\lambda^2 - 7\\lambda + 10 = 0$ 得 $\\lambda_1 = 5, \\lambda_2 = 2$。\n- $\\lambda_1 = 5$：$(A - 5I)\\vec{v} = \\begin{bmatrix} -1 & 1 \\\\ 2 & -2 \\end{bmatrix}\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\vec{0} \\implies \\vec{v}_1 = \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$。\n- $\\lambda_2 = 2$：$(A - 2I)\\vec{v} = \\begin{bmatrix} 2 & 1 \\\\ 2 & 1 \\end{bmatrix}\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\vec{0} \\implies \\vec{v}_2 = \\begin{bmatrix} 1 \\\\ -2 \\end{bmatrix}$。",
+          "answer_md": "$\\lambda_1 = 5$，$\\vec{v}_1 = \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$；$\\lambda_2 = 2$，$\\vec{v}_2 = \\begin{bmatrix} 1 \\\\ -2 \\end{bmatrix}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：矩陣對角化 $A = P D P^{-1}$ 與高次冪 $A^n$ 速算",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "若二階方陣 $A$ 具有兩個線性獨立特徵向量 $\\vec{v}_1, \\vec{v}_2$，令 $P = [\\vec{v}_1\\ \\vec{v}_2]$、$D = \\begin{bmatrix} \\lambda_1 & 0 \\\\ 0 & \\lambda_2 \\end{bmatrix}$，則：\n$$A = P D P^{-1} \\implies A^n = P D^n P^{-1} = P \\begin{bmatrix} \\lambda_1^n & 0 \\\\ 0 & \\lambda_2^n \\end{bmatrix} P^{-1}$$"
+      },
+      "markdown_content": "### 一、對角化的順序對應鐵則\n矩陣 $P$ 的第 $1$ 行必須放對應 $\\lambda_1$ 的特徵向量 $\\vec{v}_1$，第 $2$ 行放對應 $\\lambda_2$ 的特徵向量 $\\vec{v}_2$，順序不可錯置。由於相鄰的 $P^{-1}P = I$ 互相消去，計算 $A^{100}$ 只需將對角線特徵值各自取 $100$ 次方即可。",
+      "tables": [
+        {
+          "caption": "矩陣對角化計算 A^n 四步驟流程表",
+          "headers": [
+            "步驟",
+            "代數操作",
+            "注意事項"
+          ],
+          "rows": [
+            [
+              "1. 求特徵值",
+              "解 $\\det(A - \\lambda I) = 0$ 得 $\\lambda_1, \\lambda_2$",
+              "若 $\\lambda_1 \\neq \\lambda_2$ 則必可對角化"
+            ],
+            [
+              "2. 求特徵向量",
+              "分別解 $(A - \\lambda_i I)\\vec{v}_i = \\vec{0}$",
+              "取最簡整數分量向量方便計算"
+            ],
+            [
+              "3. 組裝 $P$ 與 $D$",
+              "$P = [\\vec{v}_1\\ \\vec{v}_2]$，$D = \\text{diag}(\\lambda_1, \\lambda_2)$",
+              "$P$ 的行順序須與 $D$ 的對角元順序一致"
+            ],
+            [
+              "4. 計算 $A^n$",
+              "$A^n = P \\text{diag}(\\lambda_1^n, \\lambda_2^n) P^{-1}$",
+              "二階反方陣 $P^{-1} = \\frac{1}{\\det P}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-M5-2：基底變換與矩陣對角化 Aⁿ = PDⁿP⁻¹ 交換圖",
+          "alt_text": "流程圖展示先由標準基底轉至特徵基底 P⁻¹、進行對角伸縮 Dⁿ、再轉回標準基底 P 的計算路徑",
+          "code": "flowchart TD\n    A[\"原狀態向量 X₀\"] -->|\"P⁻¹：轉入特徵基底\"| B[\"特徵座標\"]\n    B -->|\"Dⁿ：各分量乘 λᵢⁿ\"| C[\"伸縮後特徵座標\"]\n    C -->|\"P：轉回標準座標\"| D[\"n 步後狀態<br/>Xₙ = Aⁿ X₀\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算 $A^n$ 時誤寫成 $P^{-1} D^n P$（把反方陣放在左邊）。",
+          "correction": "由 $A\\vec{v}_i = \\lambda_i\\vec{v}_i$ 推得 $AP = PD$，兩側右乘 $P^{-1}$ 得 $A = P D P^{-1}$，故反方陣在**右側**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 2：利用對角化求 A^n 一般式",
+          "problem_md": "承範例 1，$A = \\begin{bmatrix} 4 & 1 \\\\ 2 & 3 \\end{bmatrix}$，試求 $A^n$（以 $n$ 表示）。",
+          "hint_md": "代入 $P = \\begin{bmatrix} 1 & 1 \\\\ 1 & -2 \\end{bmatrix}$ 與 $D = \\begin{bmatrix} 5 & 0 \\\\ 0 & 2 \\end{bmatrix}$。",
+          "solution_md": "$\\det(P) = -3$，$P^{-1} = -\\frac{1}{3}\\begin{bmatrix} -2 & -1 \\\\ -1 & 1 \\end{bmatrix} = \\frac{1}{3}\\begin{bmatrix} 2 & 1 \\\\ 1 & -1 \\end{bmatrix}$。\n$$A^n = \\frac{1}{3}\\begin{bmatrix} 1 & 1 \\\\ 1 & -2 \\end{bmatrix}\\begin{bmatrix} 5^n & 0 \\\\ 0 & 2^n \\end{bmatrix}\\begin{bmatrix} 2 & 1 \\\\ 1 & -1 \\end{bmatrix} = \\frac{1}{3}\\begin{bmatrix} 2\\cdot 5^n + 2^n & 5^n - 2^n \\\\ 2\\cdot 5^n - 2^{n+1} & 5^n + 2^{n+1} \\end{bmatrix}$$",
+          "answer_md": "$A^n = \\dfrac{1}{3}\\begin{bmatrix} 2\\cdot 5^n + 2^n & 5^n - 2^n \\\\ 2\\cdot 5^n - 2^{n+1} & 5^n + 2^{n+1} \\end{bmatrix}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：馬可夫鏈轉移矩陣的漸近收斂與二階線性遞迴應用",
+      "highlight_box": {
+        "label": "應用整合核心",
+        "content_md": "1. **馬可夫鏈收斂速率**：正規轉移矩陣 $T$ 必有特徵值 $\\lambda_1 = 1$（對應穩態向量 $\\vec{\\pi}$）與另一特徵值 $|\\lambda_2| < 1$。當 $n \\to \\infty$ 時，$\\lambda_2^n \\to 0$，系統以 $|\\lambda_2|^n$ 的指數速率趨近穩態。\n2. **費氏數列矩陣法**：二階線性遞迴 $a_{n+2} = p a_{n+1} + q a_n$ 可寫為 $\\begin{bmatrix} a_{n+2} \\\\ a_{n+1} \\end{bmatrix} = \\begin{bmatrix} p & q \\\\ 1 & 0 \\end{bmatrix}^n \\begin{bmatrix} a_2 \\\\ a_1 \\end{bmatrix}$，其特徵方程式恰為 $\\lambda^2 - p\\lambda - q = 0$。"
+      },
+      "markdown_content": "### 一、為何馬可夫鏈最終會忘記初始狀態？\n將初始機率分布 $\\vec{x}_0$ 寫為特徵向量的線性組合 $\\vec{x}_0 = c_1 \\vec{v}_1 + c_2 \\vec{v}_2$（其中 $\\vec{v}_1$ 為 $\\lambda_1 = 1$ 的穩態向量），經過 $n$ 期轉移後：\n$$\\vec{x}_n = T^n \\vec{x}_0 = c_1 (1)^n \\vec{v}_1 + c_2 \\lambda_2^n \\vec{v}_2$$\n因為 $|\\lambda_2| < 1$，當 $n$ 很大時 $\\lambda_2^n \\to 0$，初始條件的影響完全消退，只留下穩態分布。",
+      "tables": [
+        {
+          "caption": "轉移矩陣第二特徵值 λ_2 符號對收斂行為的影響",
+          "headers": [
+            "$\\lambda_2$ 數值範圍",
+            "收斂動態特徵",
+            "實際意義"
+          ],
+          "rows": [
+            [
+              "$0 < \\lambda_2 < 1$",
+              "單調平滑趨近穩態",
+              "市占率逐步穩定成長或衰退"
+            ],
+            [
+              "$-1 < \\lambda_2 < 0$",
+              "正負交替震盪並逐漸收斂至穩態",
+              "交替波動幅度逐期縮小"
+            ],
+            [
+              "$\\lambda_2 = -1$（週期性矩陣）",
+              "永不收斂，在兩狀態間週期循環",
+              "不具唯一穩定狀態"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-M5-3：馬可夫鏈狀態分解與趨近穩態過程圖",
+          "alt_text": "流程圖顯示初始狀態拆解為穩態分量與衰減分量，隨轉移次數增加衰減分量趨近於零",
+          "code": "flowchart TD\n    A[\"初始分布<br/>X₀ = c₁v₁ + c₂v₂\"] --> B[\"經過 n 次轉移<br/>Tⁿ X₀\"]\n    B --> C[\"穩態分量<br/>c₁ · 1ⁿ · v₁ 保持不變\"]\n    B --> D[\"瞬態分量<br/>c₂ · λ₂ⁿ · v₂<br/>n → ∞ 時趨近 0\"]\n    C & D --> E[\"長期極限<br/>收斂至唯一穩態向量 π\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "認為只要轉移矩陣各行和為 $1$，無論 $n \\to \\infty$ 都一定會收斂到唯一穩態。",
+          "correction": "若轉移矩陣為 $T = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$，其特徵值為 $1$ 與 $-1$，此時 $(-1)^n$ 永不趨近 $0$，系統會永遠在兩狀態間來回跳動。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 3：由轉移矩陣特徵值求收斂速率與穩態",
+          "problem_md": "已知轉移矩陣 $T = \\begin{bmatrix} 0.8 & 0.3 \\\\ 0.2 & 0.7 \\end{bmatrix}$，求 $T$ 的兩個特徵值，並說明 $T^n$ 趨近穩態的衰減因子。",
+          "hint_md": "轉移矩陣必有 $\\lambda_1 = 1$，再利用 $\\lambda_1 + \\lambda_2 = \\text{tr}(T)$ 秒殺 $\\lambda_2$。",
+          "solution_md": "已知 $\\lambda_1 = 1$，由跡數 $\\text{tr}(T) = 0.8 + 0.7 = 1.5$，立得 $\\lambda_2 = 1.5 - 1 = 0.5$。因此每經過一期轉移，偏離穩態的誤差就會縮小為原來的 $(0.5)^n = \\left(\\frac{1}{2}\\right)^n$。",
+          "answer_md": "$\\lambda_1 = 1$，$\\lambda_2 = 0.5$；誤差以 $(0.5)^n$ 衰減"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "已知二階方陣 $A = \\begin{bmatrix} 5 & -2 \\\\ 6 & -2 \\end{bmatrix}$，則 $A$ 的兩個特徵值之和與積分別為何？",
+      "options": [
+        "(A) 和為 $3$，積為 $2$",
+        "(B) 和為 $-3$，積為 $2$",
+        "(C) 和為 $3$，積為 $-2$",
+        "(D) 和為 $7$，積為 $22$"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "$\\lambda_1 + \\lambda_2 = \\text{tr}(A) = 5 + (-2) = 3$；$\\lambda_1\\lambda_2 = \\det(A) = 5(-2) - (-2)(6) = -10 + 12 = 2$，故選 (A)。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "若非零向量 $\\vec{v} = \\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix}$ 是矩陣 $A = \\begin{bmatrix} 1 & 4 \\\\ k & 1 \\end{bmatrix}$ 的特徵向量，則實數 $k$ 的值為何？",
+      "options": [
+        "(A) $1$",
+        "(B) $2$",
+        "(C) $3$",
+        "(D) $4$"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "$A\\vec{v} = \\begin{bmatrix} 1(2)+4(1) \\\\ k(2)+1(1) \\end{bmatrix} = \\begin{bmatrix} 6 \\\\ 2k+1 \\end{bmatrix} = \\lambda\\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix}$。由第一分量得 $\\lambda = 3$，代入第二分量得 $2k + 1 = 3 \\implies k = 1$，故選 (A)。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "已知二階轉移矩陣 $T = \\begin{bmatrix} 0.7 & 0.4 \\\\ 0.3 & 0.6 \\end{bmatrix}$，則 $T$ 的第二個特徵值 $\\lambda_2$ 為何？",
+      "options": [
+        "(A) $0.1$",
+        "(B) $0.3$",
+        "(C) $0.4$",
+        "(D) $0.7$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "轉移矩陣 $\\lambda_1 = 1$，由 $\\lambda_1 + \\lambda_2 = 0.7 + 0.6 = 1.3$，得 $\\lambda_2 = 0.3$，故選 (B)。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "multi_choice",
+      "level": "advanced",
+      "question_md": "設二階方陣 $A$ 可對角化為 $A = P D P^{-1}$，其中 $D = \\begin{bmatrix} 3 & 0 \\\\ 0 & -1 \\end{bmatrix}$。下列敘述哪些正確？（應選四項）",
+      "options": [
+        "(A) $\\det(A) = -3$",
+        "(B) $\\text{tr}(A) = 2$",
+        "(C) $A^2$ 的特徵值為 $9$ 與 $1$",
+        "(D) $A^{-1}$ 不存在",
+        "(E) 若 $A\\vec{v} = 3\\vec{v}$（$\\vec{v} \\neq \\vec{0}$），則 $(A + 2I)\\vec{v} = 5\\vec{v}$"
+      ],
+      "answer": "(A)(B)(C)(E)",
+      "answer_display": "(A)(B)(C)(E)",
+      "explanation_md": "特徵值為 $3, -1$，故 $\\det(A) = -3 \\neq 0$（可逆），$\\text{tr}(A) = 2$，$A^2$ 特徵值為 $3^2=9, (-1)^2=1$，$(A+2I)\\vec{v} = (3+2)\\vec{v} = 5\\vec{v}$。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "已知矩陣 $A = \\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}$，求 $A^{10}$ 的左上角元素（第一列第一行元素）。",
+      "answer": "29525",
+      "answer_display": "$\\dfrac{3^{10} + 1}{2} = 29525$",
+      "explanation_md": "$A$ 的特徵值為 $\\lambda_1 = 3$（特徵向量 $\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$）與 $\\lambda_2 = 1$（特徵向量 $\\begin{bmatrix} 1 \\\\ -1 \\end{bmatrix}$）。計算 $A^{10} = \\frac{1}{2}\\begin{bmatrix} 1 & 1 \\\\ 1 & -1 \\end{bmatrix}\\begin{bmatrix} 3^{10} & 0 \\\\ 0 & 1 \\end{bmatrix}\\begin{bmatrix} 1 & 1 \\\\ 1 & -1 \\end{bmatrix}$，左上角元素為 $\\frac{3^{10} + 1}{2} = \\frac{59049 + 1}{2} = 29525$。"
+    }
+  ]
+}

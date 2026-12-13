@@ -1,0 +1,295 @@
+{
+  "id": "sh-12-phy-02-04",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "下",
+    "course_type": "加深加廣選修",
+    "subject": "physics",
+    "subject_name": "物理",
+    "unit_code": "2",
+    "unit_title": "選修物理 IV–V：電磁現象與量子現象",
+    "section_code": "2-4",
+    "section_title": "直流電路、克希荷夫定律（節點與迴路定則）與惠司同電橋",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "選修物理IV",
+      "直流電路",
+      "電阻串並聯",
+      "端電壓與內電阻",
+      "克希荷夫定律",
+      "惠司同電橋"
+    ],
+    "estimated_minutes": 50
+  },
+  "learning_objectives": [
+    "熟練電阻串並聯等效電阻化簡、電池電動勢 $\\varepsilon$ 與內電阻 $r$ 之端電壓 $V = \\varepsilon - Ir$ 計算",
+    "掌握克希荷夫節點定則（電荷守恆）與迴路定則（能量守恆），能建立多迴路直流電路方程式求解支路電流",
+    "理解惠司同電橋平衡條件 $R_1 R_4 = R_2 R_3$ 與電位對稱法在複雜電阻網路中的應用"
+  ],
+  "prerequisites": [
+    "sh-12-phy-02-01"
+  ],
+  "prerequisite_notes": [
+    "靜電學電位差與基本歐姆定律概念"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：電阻串並聯、電池電動勢與端電壓",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **電阻串並聯等效電阻**：\n   - **串聯**（電流相同、電壓按電阻正比分配）：$R_{\\text{eq}} = R_1 + R_2 + \\cdots + R_n$\n   - **並聯**（電壓相同、電流按電阻反比分配）：$\\dfrac{1}{R_{\\text{eq}}} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2} + \\cdots + \\dfrac{1}{R_n}$\n2. **真實電池端電壓 $V$**：設電池電動勢為 $\\varepsilon$、內電阻為 $r$：\n   - **放電時**：$V = \\varepsilon - Ir$（最大輸出功率發生於外電阻 $R = r$ 時，$P_{\\text{max}} = \\dfrac{\\varepsilon^2}{4r}$）\n   - **充電時**：$V = \\varepsilon + Ir$（端電壓大於電動勢）"
+      },
+      "markdown_content": "### 一、電阻定律與串並聯分配法則\n- **電阻定律**：均勻導體電阻 $R = \\rho\\dfrac{L}{A}$，其中 $\\rho$ 為電阻率（純金屬隨溫度升高而增加，半導體隨溫度升高而降低）。\n- **兩電阻並聯分流**：$I_1 : I_2 = \\dfrac{1}{R_1} : \\dfrac{1}{R_2} = R_2 : R_1$。\n\n### 二、安培計與伏特計的內電阻與量程擴充\n- **理想電表**：理想安培計內電阻 $R_A = 0$（串聯測量）；理想伏特計內電阻 $R_V \\to \\infty$（並聯測量）。\n- **測量高低電阻接法**：待測電阻 $R_x > \\sqrt{R_A R_V}$ 時採**安培計內接法**（測量值偏大）；$R_x < \\sqrt{R_A R_V}$ 時採**安培計外接法**（測量值偏小）。",
+      "tables": [
+        {
+          "caption": "電阻串聯與並聯特性及最大功率傳輸速查表",
+          "headers": [
+            "電路組態",
+            "等效電阻 $R_{\\text{eq}}$",
+            "電流與電壓關係",
+            "電功率分配比例"
+          ],
+          "rows": [
+            [
+              "電阻串聯",
+              "$R_1 + R_2 + \\cdots$",
+              "$I$ 處處相等；$V_1 : V_2 = R_1 : R_2$",
+              "$P = I^2 R \\implies P_1 : P_2 = R_1 : R_2$"
+            ],
+            [
+              "電阻並聯",
+              "$\\left(\\sum \\frac{1}{R_i}\\right)^{-1}$",
+              "$V$ 處處相等；$I_1 : I_2 = \\frac{1}{R_1} : \\frac{1}{R_2}$",
+              "$P = \\frac{V^2}{R} \\implies P_1 : P_2 = \\frac{1}{R_1} : \\frac{1}{R_2}$"
+            ],
+            [
+              "真實電池放電",
+              "外電路 $R$ 串聯內電阻 $r$",
+              "$I = \\frac{\\varepsilon}{R + r}$，$V_{\\text{端}} = \\varepsilon - Ir$",
+              "當 $R = r$ 時外負載功率達極大值 $\\frac{\\varepsilon^2}{4r}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 2-4-1：含內電阻 r 之真實電池放電電路與端電壓 V = ε - Ir 關係圖",
+          "alt_text": "虛線框內為電動勢ε與內電阻r串聯的真實電池，外接負載電阻R，端電壓V等於ε減去Ir",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 200\" width=\"560\" height=\"200\" font-family=\"sans-serif\">\n  <rect width=\"560\" height=\"200\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <rect x=\"45\" y=\"32\" width=\"190\" height=\"136\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <text x=\"140\" y=\"52\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">真實電池（虛線框內）</text>\n  <line x1=\"95\" y1=\"80\" x2=\"95\" y2=\"120\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>\n  <line x1=\"112\" y1=\"90\" x2=\"112\" y2=\"110\" stroke=\"#0f172a\" stroke-width=\"3.5\"/>\n  <text x=\"103\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">ε</text>\n  <line x1=\"112\" y1=\"100\" x2=\"145\" y2=\"100\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <rect x=\"145\" y=\"90\" width=\"55\" height=\"20\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"172\" y=\"104\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">r</text>\n  <polyline points=\"95,100 65,100 65,152 465,152 465,118\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <polyline points=\"200,100 465,100 465,82\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <rect x=\"445\" y=\"82\" width=\"40\" height=\"36\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"465\" y=\"104\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">R</text>\n  <circle cx=\"235\" cy=\"100\" r=\"4\" fill=\"#dc2626\"/>\n  <circle cx=\"235\" cy=\"152\" r=\"4\" fill=\"#dc2626\"/>\n  <text x=\"330\" y=\"86\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">端電壓 V = ε - Ir = IR</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要把兩個相同的真實電池並聯起來，外接燈泡兩端的電壓就會變成單顆電池電動勢的兩倍。",
+          "correction": "錯！相同電池並聯後，總電動勢仍為單顆電池的 $\\varepsilon$（不會加倍），但等效內電阻減半為 $\\frac{r}{2}$，能提供更穩定的大電流並延長供電時間；唯有**串聯**才能使總電動勢加倍為 $2\\varepsilon$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：真實電池的端電壓與最大輸出功率計算",
+          "problem_md": "某電池的電動勢 $\\varepsilon = 12\\text{ V}$、內電阻 $r = 2.0\\ \\Omega$。今將此電池外接一個可變電阻 $R$：\n(1) 當 $R = 4.0\\ \\Omega$ 時，求電路電流 $I$ 與電池端電壓 $V$。\n(2) 調整外電阻 $R$ 為何值時，外電阻 $R$ 消耗的電功率可達最大值？此最大功率為何？",
+          "hint_md": "利用閉合電路歐姆定律 $I = \\frac{\\varepsilon}{R + r}$ 與最大功率傳輸定理 $R = r$。",
+          "solution_md": "1. **當 $R = 4.0\\ \\Omega$ 時**：\n   $$I = \\frac{\\varepsilon}{R + r} = \\frac{12}{4.0 + 2.0} = 2.0\\text{ A}$$\n   電池端電壓 $V = \\varepsilon - Ir = 12 - 2.0 \\times 2.0 = 8.0\\text{ V}$（亦可由 $V = IR = 2.0 \\times 4.0 = 8.0\\text{ V}$ 驗證）。\n2. **最大輸出功率條件**：當外電阻 $R = r = 2.0\\ \\Omega$ 時，外負載功率最大：\n   $$P_{\\text{max}} = \\frac{\\varepsilon^2}{4r} = \\frac{12^2}{4 \\times 2.0} = \\frac{144}{8} = 18\\text{ W}$$",
+          "answer_md": "(1) $I = 2.0\\ \\text{A}$，$V = 8.0\\ \\text{V}$；(2) $R = 2.0\\ \\Omega$，$P_{\\max} = 18\\ \\text{W}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：克希荷夫定律（節點定則與迴路定則）",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "當電路含有多個不同支路的電池而無法用單純串並聯化簡時，必須使用**克希荷夫定律（Kirchhoff's Laws）**：\n1. **節點定則（電流定律 KCL，電荷守恆）**：流入任一節點的總電流等於流出該節點的總電流：\n   $$\\sum I_{\\text{入}} = \\sum I_{\\text{出}}$$\n2. **迴路定則（電壓定律 KVL，能量守恆）**：沿任一封閉迴路繞行一圈，電位升與電位降的代數和為零：\n   $$\\sum \\Delta V = 0$$"
+      },
+      "markdown_content": "### 一、迴路定則（KVL）正負號判別標準\n選定繞行方向後，逐一通過元件時的電位變化 $\\Delta V$：\n- **通過電池**：從負極到正極（順電動勢方向），電位升高 $\\Delta V = +\\varepsilon$；從正極到負極，電位降低 $\\Delta V = -\\varepsilon$。\n- **通過電阻**：順著假設電流方向通過電阻 $R$，電位降低 $\\Delta V = -IR$；逆著假設電流方向通過電阻 $R$，電位升高 $\\Delta V = +IR$。\n\n### 二、解題標準步驟\n1. 標出各支路電流 $I_1, I_2, I_3$ 與假設方向（若解出負值代表實際電流方向與假設相反）。\n2. 列出獨立節點的 KCL 方程式（$N$ 個節點可列 $N-1$ 條獨立方程式）。\n3. 選出獨立網孔列出 KVL 迴路方程式，聯立求解。",
+      "tables": [
+        {
+          "caption": "克希荷夫兩大定律物理基礎與列式規則對照表",
+          "headers": [
+            "定律名稱",
+            "背後基本守恆律",
+            "適用對象",
+            "列式正負號約定"
+          ],
+          "rows": [
+            [
+              "節點定則（KCL）",
+              "電荷守恆定律（節點不累積電荷）",
+              "電路中三條以上導線交會之節點",
+              "流入節點為正、流出為負，$\\sum I = 0$"
+            ],
+            [
+              "迴路定則（KVL）",
+              "靜電場保守力與能量守恆定律",
+              "電路中任意封閉迴路",
+              "電池負→正為 $+\\varepsilon$；順電流過電阻為 $-IR$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 2-4-2：克希荷夫定律求解多迴路直流電路標準作業流程",
+          "alt_text": "先假設各支路電流方向，列出N減1條節點定則方程式，再依繞行方向列出獨立迴路定則方程式並聯立解出電流",
+          "code": "flowchart TD\n  A[1. 標定各支路電流<br/>I1, I2, I3 假設方向] --> B[2. 列出節點定則 KCL<br/>流入總電流 = 流出總電流]\n  B --> C[3. 選定迴路繞行方向<br/>電池負到正 +ε，順流過電阻 -IR]\n  C --> D[4. 聯立求解各支路電流<br/>負值代表實際方向與假設相反]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "若事先猜錯某支路的電流方向，克希荷夫迴路方程式就會完全算錯，必須全部重列重算。",
+          "correction": "完全不必重算！只要在 KVL 列式時**嚴格遵守自己原先畫的箭頭方向**（順箭頭過電阻寫 $-IR$，逆箭頭寫 $+IR$），最後若解出 $I = -2.0\\text{ A}$，只代表實際電流大小為 $2.0\\text{ A}$、方向與箭頭相反，數值完全正確！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 2：雙電池雙迴路電路的克希荷夫定律聯立求解",
+          "problem_md": "如圖所示之雙迴路電路（無內電阻理想電池），左支路有電池 $\\varepsilon_1 = 10\\text{ V}$（上正下負）串聯電阻 $R_1 = 2\\ \\Omega$；右支路有電池 $\\varepsilon_2 = 6\\text{ V}$（上正下負）串聯電阻 $R_2 = 2\\ \\Omega$；中央共用支路接有負載電阻 $R_3 = 4\\ \\Omega$。求流過中央電阻 $R_3$ 的電流大小與方向。",
+          "hint_md": "設左支路向上電流 $I_1$、右支路向上電流 $I_2$ 匯入上方節點後向下流過 $R_3$（$I_3 = I_1 + I_2$）。",
+          "solution_md": "1. **節點定則（上方節點）**：$I_3 = I_1 + I_2$。\n2. **左迴路定則（順時針繞行）**：\n   $$+10 - 2I_1 - 4(I_1 + I_2) = 0 \\implies 6I_1 + 4I_2 = 10 \\implies 3I_1 + 2I_2 = 5 \\quad (1)$$\n3. **右迴路定則（逆時針繞行）**：\n   $$+6 - 2I_2 - 4(I_1 + I_2) = 0 \\implies 4I_1 + 6I_2 = 6 \\implies 2I_1 + 3I_2 = 3 \\quad (2)$$\n4. **聯立求解**：$(1) + (2)$ 得 $5(I_1 + I_2) = 8 \\implies I_3 = I_1 + I_2 = 1.6\\text{ A}$（方向向下流過 $R_3$）。",
+          "answer_md": "$I_3 = 1.6\\ \\text{A}$（向下流過 $R_3$）"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：惠司同電橋（Wheatstone Bridge）與對稱電路化簡",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "在四邊形電橋電路中，當對角兩組電阻的乘積相等（或相鄰臂電阻比值相等）時：\n$$\\frac{R_1}{R_2} = \\frac{R_3}{R_4} \\iff R_1 R_4 = R_2 R_3$$\n此時中央橋接支路兩端點**電位相等（$V_C = V_D$）**，橋接檢流計或電阻 $R_5$ 上**無電流通過（$I_5 = 0$）**，可視為**斷路**（或等電位短路）直接移除計算等效電阻！"
+      },
+      "markdown_content": "### 一、惠司同電橋的實驗應用與不平衡判斷\n- **精密測電阻**：實驗室中常以滑線式惠司同電橋（利用均勻電阻線長度比 $L_1 : L_2 = R_3 : R_4$）調整滑鍵至檢流計歸零，精確測得未知電阻 $R_x = R_s \\dfrac{L_1}{L_2}$。\n- **電橋不平衡時的電流方向**：先假設中央橋線斷開，分別算出上下兩支路分壓後的節點電位 $V_C$ 與 $V_D$；接通後電流必由**高電位流向低電位**。\n\n### 二、複雜對稱電阻網路化簡（等電位法）\n- 若對稱電路具有左右或上下結構對稱性，處於對稱位置的節點具有相同電位，可將等電位節點相連或將等電位間的電阻移除，大幅簡化立方體電阻或無限網格問題。",
+      "tables": [
+        {
+          "caption": "惠司同電橋平衡判別與等效電阻化簡規則表",
+          "headers": [
+            "條件判別",
+            "中央橋接支路狀態",
+            "總等效電阻計算方式"
+          ],
+          "rows": [
+            [
+              "$R_1 R_4 = R_2 R_3$（電橋平衡）",
+              "兩端點等電位，$I_{\\text{橋}} = 0$",
+              "移除中央橋接電阻，化簡為 $(R_1 + R_2) \\parallel (R_3 + R_4)$"
+            ],
+            [
+              "$R_1 R_4 \\neq R_2 R_3$（電橋不平衡）",
+              "兩端點存在電位差，$I_{\\text{橋}} \\neq 0$",
+              "需使用克希荷夫定律或 $\\Delta-Y$（三角—星形）變換求解"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 2-4-3：惠司同電橋平衡條件（R1·R4 = R2·R3 時 VC = VD）電路圖",
+          "alt_text": "菱形四臂電阻R1、R2、R3、R4與中央檢流計G構成惠司同電橋，當R1乘R4等於R2乘R3時C與D兩點等電位且檢流計無電流",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 230\" width=\"560\" height=\"230\" font-family=\"sans-serif\">\n  <rect width=\"560\" height=\"230\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <circle cx=\"90\" cy=\"115\" r=\"4\" fill=\"#0f172a\"/><text x=\"76\" y=\"119\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n  <circle cx=\"220\" cy=\"40\" r=\"4\" fill=\"#0f172a\"/><text x=\"220\" y=\"28\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">C</text>\n  <circle cx=\"220\" cy=\"190\" r=\"4\" fill=\"#0f172a\"/><text x=\"220\" y=\"208\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">D</text>\n  <circle cx=\"350\" cy=\"115\" r=\"4\" fill=\"#0f172a\"/><text x=\"360\" y=\"119\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n  <line x1=\"90\" y1=\"115\" x2=\"220\" y2=\"40\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <text x=\"142\" y=\"68\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">R1</text>\n  <line x1=\"220\" y1=\"40\" x2=\"350\" y2=\"115\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <text x=\"292\" y=\"68\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">R2</text>\n  <line x1=\"90\" y1=\"115\" x2=\"220\" y2=\"190\" stroke=\"#16a34a\" stroke-width=\"2.2\"/>\n  <text x=\"142\" y=\"168\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">R3</text>\n  <line x1=\"220\" y1=\"190\" x2=\"350\" y2=\"115\" stroke=\"#16a34a\" stroke-width=\"2.2\"/>\n  <text x=\"292\" y=\"168\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">R4</text>\n  <line x1=\"220\" y1=\"40\" x2=\"220\" y2=\"190\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"220\" cy=\"115\" r=\"16\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <text x=\"220\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">G</text>\n  <rect x=\"385\" y=\"45\" width=\"155\" height=\"140\" rx=\"6\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"462\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">電橋平衡條件</text>\n  <text x=\"462\" y=\"98\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">R1 · R4 = R2 · R3</text>\n  <text x=\"462\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">• VC = VD（兩點等電位）</text>\n  <text x=\"462\" y=\"144\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">• 檢流計電流 IG = 0</text>\n  <text x=\"462\" y=\"164\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">• 可直接移除中央支路</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要電橋電路有 5 個電阻，不論電阻數值多少，都可以直接把中間那顆電阻拿掉算串並聯。",
+          "correction": "錯！只有滿足對角乘積相等（$R_1 R_4 = R_2 R_3$）時中央電阻才無電流可移除；若不平衡，中央電阻有電流通過，移除會導致等效電阻算錯。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 3：惠司同電橋等效電阻與不平衡橋流方向判別",
+          "problem_md": "在惠司同電橋中，左上臂 $R_1 = 3\\ \\Omega$、右上臂 $R_2 = 6\\ \\Omega$、左下臂 $R_3 = 4\\ \\Omega$、右下臂 $R_4 = 8\\ \\Omega$，中央橋接電阻 $R_5 = 10\\ \\Omega$，左右兩端接於 $18\\text{ V}$ 理想直流電源（左端 $A$ 為 $+18\\text{ V}$、右端 $B$ 接地為 $0\\text{ V}$）。\n(1) 判斷中央電阻 $R_5$ 是否有電流通過？\n(2) 求此電橋電路的總等效電阻 $R_{\\text{eq}}$ 與電源輸出的總電流。",
+          "hint_md": "先檢驗對角乘積 $R_1 R_4$ 與 $R_2 R_3$ 是否相等。",
+          "solution_md": "1. **檢驗平衡條件**：$R_1 R_4 = 3 \\times 8 = 24$，$R_2 R_3 = 6 \\times 4 = 24$，兩者相等！代表電橋處於平衡狀態（$V_C = V_D = 12\\text{ V}$），故**中央電阻 $R_5$ 無電流通過**。\n2. **求等效電阻與總電流**：移除 $R_5$ 後，上支路串聯電阻 $R_{\\text{上}} = 3 + 6 = 9\\ \\Omega$，下支路串聯電阻 $R_{\\text{下}} = 4 + 8 = 12\\ \\Omega$，兩者並聯：\n   $$R_{\\text{eq}} = \\frac{9 \\times 12}{9 + 12} = \\frac{108}{21} = \\frac{36}{7}\\ \\Omega$$\n   總電流 $I = \\frac{18}{36/7} = 3.5\\text{ A}$。",
+          "answer_md": "$R_5$ 無電流；$R_{\\text{eq}} = \\dfrac{36}{7}\\ \\Omega$，總電流 $3.5\\ \\text{A}$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "一顆電動勢為 $6.0\\text{ V}$、內電阻為 $1.0\\ \\Omega$ 的電池，外接一個 $5.0\\ \\Omega$ 的定值電阻形成封閉迴路。則此時電池兩端的「端電壓」為多少伏特？",
+      "options": [
+        "(A) $6.0\\text{ V}$",
+        "(B) $5.0\\text{ V}$",
+        "(C) $4.0\\text{ V}$",
+        "(D) $1.0\\text{ V}$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "迴路總電流 $I = \\frac{\\varepsilon}{R + r} = \\frac{6.0}{5.0 + 1.0} = 1.0\\text{ A}$，端電壓 $V = \\varepsilon - Ir = 6.0 - 1.0 \\times 1.0 = 5.0\\text{ V}$。故選 (B)。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "克希荷夫電路定律中的「節點定則（電流定律）」與「迴路定則（電壓定律）」，在物理學上分別對應哪兩項基本守恆定律？",
+      "options": [
+        "(A) 動量守恆、角動量守恆",
+        "(B) 電荷守恆、能量守恆",
+        "(C) 質量守恆、動量守恆",
+        "(D) 能量守恆、電荷守恆"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "節點定則（流入電流等於流出電流）源自電荷守恆；迴路定則（沿閉合迴路電位變化代數和為零）源自靜電場保守力與能量守恆。故選 (B)。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "在滑線式惠司同電橋實驗中，標準電阻 $R_s = 12\\ \\Omega$ 接於左臂，未知電阻 $R_x$ 接於右臂，下方為一條粗細均勻、總長 $100\\text{ cm}$ 的電阻線。當滑鍵移至距離左端 $40\\text{ cm}$ 處時，中央檢流計指針恰好歸零。試求未知電阻 $R_x$ 的阻值為多少？",
+      "options": [
+        "(A) $8.0\\ \\Omega$",
+        "(B) $12\\ \\Omega$",
+        "(C) $18\\ \\Omega$",
+        "(D) $24\\ \\Omega$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "均勻電阻線左段長 $40\\text{ cm}$、右段長 $60\\text{ cm}$，電阻比 $R_{\\text{左}} : R_{\\text{右}} = 40 : 60 = 2 : 3$。電橋平衡時 $\\frac{R_s}{R_x} = \\frac{40}{60} \\implies \\frac{12}{R_x} = \\frac{2}{3} \\implies R_x = 18\\ \\Omega$。故選 (C)。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於含內電阻 $r$ 之真實電池與直流電路的性質，下列哪些敘述正確？（應選兩項）",
+      "options": [
+        "(A) 電池在放電供電時，其端電壓必小於電池的電動勢",
+        "(B) 當外接負載電阻 $R$ 等於電池內電阻 $r$ 時，外電阻消耗的電功率達到最大值",
+        "(C) 若以充電器對電池充電（電流由正極流入），電池端電壓會小於其電動勢",
+        "(D) 兩顆相同的真實電池並聯後，總電動勢會變為單顆電池的兩倍",
+        "(E) 理想伏特計的內電阻為零，測量時應與待測電阻串聯連接"
+      ],
+      "answer": "(A)(B)",
+      "answer_display": "(A)(B)",
+      "explanation_md": "(A) 放電時 $V = \\varepsilon - Ir < \\varepsilon$，正確；(B) 最大功率傳輸定理 $R = r$ 時 $P_{\\text{max}} = \\frac{\\varepsilon^2}{4r}$，正確；(C) 充電時 $V = \\varepsilon + Ir > \\varepsilon$；(D) 並聯總電動勢不變仍為 $\\varepsilon$；(E) 理想伏特計內電阻無窮大且應並聯。故選 (A)(B)。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "某雙電池直流電路中，左支路有電池 $\\varepsilon_1 = 14\\text{ V}$（上正下負）串聯 $R_1 = 2\\ \\Omega$；右支路有電池 $\\varepsilon_2 = 10\\text{ V}$（上正下負）串聯 $R_2 = 2\\ \\Omega$；中央支路接有電阻 $R_3 = 2\\ \\Omega$ 連接上下兩節點（電池皆無內電阻）。\n(1) 求流經左支路電阻 $R_1$ 的電流 $I_1$。\n(2) 求流經中央電阻 $R_3$ 的電流 $I_3$ 與其消耗電功率 $P_3$。",
+      "options": null,
+      "answer": "(1) I1 = 3.0 A（向上）；(2) I3 = 4.0 A（向下），P3 = 32 W",
+      "answer_display": "(1) $I_1 = 3.0\\text{ A}$（向上）；(2) $I_3 = 4.0\\text{ A}$（向下），$P_3 = 32\\text{ W}$",
+      "explanation_md": "(1) 設下方節點接地為 $0\\text{ V}$、上方節點電位為 $V$，由節點定則：\n$$\\frac{V - 14}{2} + \\frac{V - 10}{2} + \\frac{V - 0}{2} = 0 \\implies 3V = 24 \\implies V = 8.0\\text{ V}$$\n故左支路電流 $I_1 = \\frac{14 - 8.0}{2} = 3.0\\text{ A}$（方向向上）。\n(2) 流經中央電阻 $R_3$ 的電流 $I_3 = \\frac{8.0 - 0}{2} = 4.0\\text{ A}$（方向向下），消耗電功率 $P_3 = I_3^2 R_3 = 4.0^2 \\times 2 = 32\\text{ W}$。"
+    }
+  ]
+}

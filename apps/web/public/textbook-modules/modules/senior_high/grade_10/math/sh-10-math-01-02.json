@@ -16,61 +16,61 @@
     "parent_section_id": null,
     "difficulty": 3,
     "tags": [
-      "分點公式",
+      "108課綱",
+      "高一數學",
+      "數與式",
       "絕對值",
       "絕對值不等式",
-      "分段討論",
       "三角不等式",
-      "108課綱"
+      "分段討論"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 50
   },
+  "learning_objectives": [
+    "理解絕對值的數線距離幾何意義，並能由解的區間反推含參數的絕對值不等式",
+    "熟練分段討論法與折線圖法求解含多個絕對值的方程式與不等式",
+    "掌握三角不等式及絕對值線性組合函數的最小值判定技巧"
+  ],
   "prerequisites": [
     "sh-10-math-01-01"
   ],
-  "prerequisite_notes": [],
   "concepts": [
     {
-      "concept_id": "c-01",
-      "title": "觀念一：分點公式與基本絕對值不等式",
+      "concept_id": "c1",
+      "title": "觀念一：絕對值的幾何意義與基本不等式",
       "highlight_box": {
         "label": "核心公式",
-        "content_md": "1. **數線分點公式**：設數線上兩點 $A(a), B(b)$，若點 $P(p)$ 在線段 $\\overline{AB}$ 上且滿足 $\\overline{AP} : \\overline{PB} = m : n$（$m, n > 0$），則：\n   $$p = \\frac{n \\cdot a + m \\cdot b}{m + n} \\quad\\text{（口訣：交叉相乘除以總份數）}$$\n   特例：$m=n$ 時，中點坐標 $M = \\frac{a+b}{2}$。\n2. **絕對值的幾何意義**：$|x - a|$ 代表數線上點 $x$ 到定點 $a$ 的**距離**。\n3. **基本絕對值不等式**（設 $r > 0$）：\n   - $|x - a| < r \\iff a - r < x < a + r$（到 $a$ 距離小於 $r$ 的中間區間）\n   - $|x - a| > r \\iff x < a - r$ 或 $x > a + r$（到 $a$ 距離大於 $r$ 的兩側外部）"
+        "content_md": "1. **幾何意義**：$|x - a|$ 代表數線上點 $P(x)$ 與定點 $A(a)$ 的距離。\n2. **基本不等式**（設 $k > 0$）：\n   - $|x - a| < k \\iff a - k < x < a + k$（到 $a$ 的距離小於 $k$）\n   - $|x - a| > k \\iff x < a - k \\text{ 或 } x > a + k$（到 $a$ 的距離大於 $k$）"
       },
-      "markdown_content": "絕對值不只是國中學過的「去負號」符號，在高一數學中更重要的是它的**幾何意義——數線上的距離**。只要將 $|x - a|$ 讀成「$x$ 與 $a$ 的距離」，許多方程式與不等式都能在腦中直接畫出數線而秒解！\n\n### 1. 分點公式的推導與「內分／外分」\n設 $a < p < b$ 且 $\\frac{p - a}{b - p} = \\frac{m}{n}$，交叉相乘得 $np - na = mb - mp \\implies (m+n)p = na + mb$，即 $p = \\frac{na + mb}{m+n}$。\n若題目僅說「點 $P$ 在**直線** $AB$ 上且 $\\overline{AP}:\\overline{PB} = m:n$」，則除了線段 $\\overline{AB}$ 內部的「內分點」外，還須考慮在 $\\overline{AB}$ 延長線上的「外分點」（$m \\neq n$ 時恰有一外分點）。\n\n### 2. 由解區間反推絕對值不等式\n若某不等式的解為 $\\alpha \\le x \\le \\beta$，則此區間的**中心**為 $a = \\frac{\\alpha + \\beta}{2}$，**半徑**為 $r = \\frac{\\beta - \\alpha}{2}$，可立刻寫出對應的標準絕對值不等式：$|x - a| \\le r$。",
+      "markdown_content": "在數線上，實數 $x$ 與 $a$ 的距離定義為 $|x - a|$。將絕對值視為「距離」，不僅能快速解出基本方程式與不等式，更能直觀處理區間反推問題。\n\n### 一、由區間反推絕對值不等式\n若已知某絕對值不等式的解為 $\\alpha < x < \\beta$：\n1. 先求區間的**中心點**：$c = \\dfrac{\\alpha + \\beta}{2}$。\n2. 再求區間的**半徑（半寬）**：$r = \\dfrac{\\beta - \\alpha}{2}$。\n3. 該解集即可等價改寫為距離不等式 **$|x - c| < r$**，再依題目係數同乘正數進行比對。\n\n### 二、絕對值的平方去法\n由於對任意實數 $A$ 恆有 $|A|^2 = A^2$，當遇到 $|f(x)| = |g(x)|$ 或 $|f(x)| < |g(x)|$ 時，可直接兩邊平方消去絕對值，轉化為 $(f(x) - g(x))(f(x) + g(x)) < 0$ 求解。",
       "tables": [
         {
-          "caption": "基本絕對值不等式解集與幾何意義對照表（設 r > 0）",
+          "caption": "常見絕對值方程式與不等式等價轉換表（k > 0）",
           "headers": [
-            "不等式形式",
-            "等價雙邊不等式",
-            "數線幾何意義",
-            "特殊情況（若右式 ≤ 0）"
+            "原式型態",
+            "幾何意義",
+            "等價代數解集"
           ],
           "rows": [
             [
-              "$|x - a| < r$",
-              "$a - r < x < a + r$",
-              "以 $a$ 為中心，半徑 $r$ 的開區間",
-              "若 $r \\le 0$，則**無實數解**"
+              "$|x - a| = k$",
+              "與 $a$ 距離恰為 $k$",
+              "$x = a + k$ 或 $x = a - k$"
             ],
             [
-              "$|x - a| \\le r$",
-              "$a - r \\le x \\le a + r$",
-              "以 $a$ 為中心，半徑 $r$ 的閉區間",
-              "若 $r = 0$，唯一解 $x = a$；若 $r < 0$ 無解"
+              "$|x - a| \\le k$",
+              "與 $a$ 距離不超過 $k$",
+              "$a - k \\le x \\le a + k$"
             ],
             [
-              "$|x - a| > r$",
-              "$x < a - r$ 或 $x > a + r$",
-              "離中心 $a$ 距離大於 $r$ 的兩側射線",
-              "若 $r < 0$，則**任意實數 $\\mathbb{R}$ 皆成立**"
+              "$|x - a| \\ge k$",
+              "與 $a$ 距離至少為 $k$",
+              "$x \\le a - k$ 或 $x \\ge a + k$"
             ],
             [
-              "$|x - a| \\ge r$",
-              "$x \\le a - r$ 或 $x \\ge a + r$",
-              "離中心 $a$ 距離至少 $r$ 的兩側射線",
-              "若 $r \\le 0$，則**任意實數 $\\mathbb{R}$ 皆成立**"
+              "$|ax + b| = |cx + d|$",
+              "兩數絕對值相等",
+              "$ax + b = \\pm(cx + d)$"
             ]
           ]
         }
@@ -79,76 +79,59 @@
         {
           "visual_id": "v1-1",
           "kind": "svg",
-          "caption": "圖 1-2-1：數線分點公式與 |x - a| ≤ r 幾何區間示意圖",
-          "alt_text": "上圖顯示 A(a) 與 B(b) 之間分點 P 的比例 m:n，下圖顯示以 a 為中心左右距離 r 的區間",
-          "code": "<svg viewBox=\"0 0 460 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Top: Section formula -->\n  <text x=\"24\" y=\"25\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">1. 分點公式（交叉相乘）</text>\n  <line x1=\"50\" y1=\"58\" x2=\"410\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <circle cx=\"95\" cy=\"58\" r=\"4\" fill=\"#0369a1\"/>\n  <circle cx=\"215\" cy=\"58\" r=\"4.5\" fill=\"#dc2626\"/>\n  <circle cx=\"365\" cy=\"58\" r=\"4\" fill=\"#0369a1\"/>\n  <text x=\"95\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">A(a)</text>\n  <text x=\"215\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">P(p)</text>\n  <text x=\"365\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">B(b)</text>\n  <path d=\"M 95,52 Q 155,34 215,52\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\"/>\n  <path d=\"M 215,52 Q 290,34 365,52\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"1.8\"/>\n  <text x=\"155\" y=\"38\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">m</text>\n  <text x=\"290\" y=\"38\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#d97706\">n</text>\n  <!-- Bottom: |x - a| <= r -->\n  <text x=\"24\" y=\"118\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">2. |x - a| ≤ r 幾何區間</text>\n  <line x1=\"50\" y1=\"150\" x2=\"410\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <line x1=\"140\" y1=\"150\" x2=\"320\" y2=\"150\" stroke=\"#2563eb\" stroke-width=\"5\"/>\n  <circle cx=\"140\" cy=\"150\" r=\"4.5\" fill=\"#2563eb\"/>\n  <circle cx=\"230\" cy=\"150\" r=\"4\" fill=\"#0f172a\"/>\n  <circle cx=\"320\" cy=\"150\" r=\"4.5\" fill=\"#2563eb\"/>\n  <text x=\"140\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">a - r</text>\n  <text x=\"230\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">a</text>\n  <text x=\"320\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">a + r</text>\n  <text x=\"185\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">距離 r</text>\n  <text x=\"275\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">距離 r</text>\n</svg>"
+          "caption": "圖 1-2-1：|x - c| < r 在數線上的中心點 c 與半徑 r 幾何對稱圖",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 150\" width=\"500\" height=\"150\">\n  <defs>\n    <marker id=\"arrow-121\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"500\" height=\"150\" fill=\"#ffffff\"/>\n  <line x1=\"40\" y1=\"85\" x2=\"460\" y2=\"85\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arrow-121)\"/>\n  <!-- 解區間加粗線段 -->\n  <line x1=\"140\" y1=\"85\" x2=\"360\" y2=\"85\" stroke=\"#2563eb\" stroke-width=\"5\"/>\n  <!-- 端點與中心 -->\n  <circle cx=\"140\" cy=\"85\" r=\"5\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <circle cx=\"250\" cy=\"85\" r=\"4.5\" fill=\"#dc2626\"/>\n  <circle cx=\"360\" cy=\"85\" r=\"5\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <!-- 距離標示 -->\n  <path d=\"M 140 65 L 250 65\" stroke=\"#0284c7\" stroke-width=\"1.4\"/>\n  <path d=\"M 250 65 L 360 65\" stroke=\"#0284c7\" stroke-width=\"1.4\"/>\n  <line x1=\"140\" y1=\"58\" x2=\"140\" y2=\"72\" stroke=\"#0284c7\" stroke-width=\"1.4\"/>\n  <line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"72\" stroke=\"#0284c7\" stroke-width=\"1.4\"/>\n  <line x1=\"360\" y1=\"58\" x2=\"360\" y2=\"72\" stroke=\"#0284c7\" stroke-width=\"1.4\"/>\n  <text x=\"190\" y=\"56\" font-size=\"13\" font-weight=\"bold\" fill=\"#0284c7\" font-family=\"sans-serif\">r</text>\n  <text x=\"302\" y=\"56\" font-size=\"13\" font-weight=\"bold\" fill=\"#0284c7\" font-family=\"sans-serif\">r</text>\n  <text x=\"122\" y=\"112\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">α = c - r</text>\n  <text x=\"244\" y=\"112\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">c</text>\n  <text x=\"342\" y=\"112\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">β = c + r</text>\n  <text x=\"165\" y=\"136\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">解集 (α, β) 對應中心 c = (α+β)/2，半徑 r = (β-α)/2</text>\n</svg>",
+          "alt_text": "圖 1-2-1：|x - c| < r 在數線上的中心點 c 與半徑 r 幾何對稱圖"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「分點公式直接乘成 $p = \\frac{m \\cdot a + n \\cdot b}{m + n}$。」",
-          "correction": "剛好寫反了！距離比例較大的一側代表點離該端點較遠，因此權重應較小，務必記住「**交叉相乘**」：$a$ 乘對面的 $n$、$b$ 乘對面的 $m$。"
-        },
-        {
-          "myth": "「看到 $|2x - 5| > -1$ 沒有多想，或以為右邊是負數就無解。」",
-          "correction": "絕對值恆大於或等於 $0$，因此 $|2x - 5| \\ge 0 > -1$ 對**所有實數 $x \\in \\mathbb{R}$ 恆成立**！若是不等號小於負數（如 $|2x-5| < -1$），才是無解。"
+          "myth": "解 $|2x - 1| > 5$ 時，寫成 $-5 > 2x - 1 > 5$ 或只算 $2x - 1 > 5$。",
+          "correction": "錯！大於型絕對值代表「距離大於 $5$」，解集位於兩側外側，必為「$2x - 1 > 5$ **或** $2x - 1 < -5$」，不可寫成連不等式。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e1-1",
-          "title": "範例 1：直線上的內分點與外分點",
-          "problem_md": "設數線上兩點 $A(-3)$、$B(12)$，若點 $P$ 在**直線 $AB$** 上，且滿足 $\\overline{AP} : \\overline{PB} = 2 : 3$，求 $P$ 點所有可能的坐標。",
-          "hint_md": "題目說「直線 $AB$」而非「線段 $\\overline{AB}$」，因此有內分點與外分點兩種位置！",
-          "solution_md": "1. **情形一：$P$ 在線段 $\\overline{AB}$ 上（內分點）**\n   由分點公式交叉相乘：\n   $$p = \\frac{3(-3) + 2(12)}{2 + 3} = \\frac{-9 + 24}{5} = 3$$\n2. **情形二：$P$ 在 $\\overline{AB}$ 的延長線上（外分點）**\n   因為 $\\overline{AP} < \\overline{PB}$，故 $P$ 必在 $A$ 點的左側。此時 $\\overline{PB} = \\overline{PA} + \\overline{AB}$，由 $2:3$ 知 $\\overline{PA} : \\overline{AB} = 2 : (3 - 2) = 2 : 1$（即 $A$ 為 $\\overline{PB}$ 上滿足 $\\overline{PA}:\\overline{AB}=2:1$ 的分點）。\n   因為 $\\overline{AB} = 12 - (-3) = 15$，所以 $\\overline{PA} = 2 \\times 15 = 30$，故 $P$ 點坐標為：\n   $$p = -3 - 30 = -33$$\n   （驗算：$\\overline{AP}=|-33-(-3)|=30,\\ \\overline{PB}=|-33-12|=45$，$30:45 = 2:3$ 合。）\n   因此 $P$ 點坐標為 $3$ 或 $-33$。",
-          "answer_md": "$P(3)$ 或 $P(-33)$"
-        },
-        {
-          "example_id": "e1-2",
-          "title": "範例 2：由不等式解集反求未知數",
-          "problem_md": "已知絕對值不等式 $|ax + b| \\le 5$ 的解為 $-2 \\le x \\le 8$，且 $a > 0$，求數對 $(a, b)$。",
-          "hint_md": "先找出區間 $[-2, 8]$ 的中心點與半徑，寫成 $|x - \\text{中心}| \\le \\text{半徑}$ 再同乘係數對照。",
-          "solution_md": "1. 解區間 $-2 \\le x \\le 8$ 的中心點為 $\\frac{-2 + 8}{2} = 3$，半徑為 $\\frac{8 - (-2)}{2} = 5$。\n2. 故原不等式等價於 $|x - 3| \\le 5$。\n3. 題目右式恰為 $5$，且 $a > 0$，直接比較 $|ax + b| \\le 5$ 與 $|x - 3| \\le 5$ 得 $a = 1,\\ b = -3$，故數對為 $(1, -3)$。",
-          "answer_md": "$(a,b)=(1,-3)$"
+          "title": "範例 1：由不等式解集反推絕對值參數",
+          "problem_md": "已知實數 $a > 0$，若絕對值不等式 $|ax - 4| < b$ 的解為 $-1 < x < 3$，試求數對 $(a, b)$。",
+          "hint_md": "先找出區間 $(-1, 3)$ 的中心點與半徑，寫成 $|x - c| < r$ 再同乘 $a$ 比對係數。",
+          "solution_md": "1. **計算中心點與半徑**：\n   區間 $-1 < x < 3$ 的中心點為 $c = \\dfrac{-1 + 3}{2} = 1$，半徑為 $r = \\dfrac{3 - (-1)}{2} = 2$。\n   因此該不等式等價於：\n   $$|x - 1| < 2$$\n2. **同乘正數 $a$ 並比對係數**：\n   因為 $a > 0$，將 $|x - 1| < 2$ 兩邊同乘 $a$ 得：\n   $$|ax - a| < 2a$$\n   與原式 $|ax - 4| < b$ 比較係數，得 $a = 4$，且 $b = 2a = 8$。\n   故數對 $(a, b) = (4, 8)$。",
+          "answer_md": "$(a, b) = (4, 8)$"
         }
       ]
     },
     {
-      "concept_id": "c-02",
-      "title": "觀念二：雙絕對值、分段討論與折線函數極值",
+      "concept_id": "c2",
+      "title": "觀念二：分段討論法與多絕對值折線圖",
       "highlight_box": {
-        "label": "核心解法與性質",
-        "content_md": "1. **分段討論法**：找出每個絕對值為 $0$ 的「**折點**」，將數線分割成數個區間，在各區間內判斷正負號以去除絕對值。\n2. **多絕對值和的最小值規律**：設 $a_1 \\le a_2 \\le \\dots \\le a_n$，則 $f(x) = \\sum_{i=1}^n |x - a_i|$：\n   - 當項數 $n$ 為**奇數**時，最小值發生在**正中間那一點（中位數）**。\n   - 當項數 $n$ 為**偶數**時，最小值發生在**中間兩數之間的整個閉區間**。\n3. **三角不等式**：對任意實數 $a, b$，皆有 $|a| + |b| \\ge |a + b|$，等號成立於 $ab \\ge 0$（兩數同號或至少一為 $0$）。"
+        "label": "絕對值分段討論 SOP",
+        "content_md": "1. 找出所有絕對值內的**零點**（令絕對值內部 $= 0$）。\n2. 由小到大排列零點，將實數線分割成數個區間。\n3. 在各區間內判斷每個絕對值內部的正負號，去絕對值後解一次方程式或不等式。\n4. **務必檢驗求得的解是否落在該討論區間內**，最後取各區間解的聯集。"
       },
-      "markdown_content": "當方程式或不等式出現兩個以上的絕對值（例如 $|x-1| + |x-4| = 5$），直接去絕對值會出錯，必須依靠「**分段討論**」或「**幾何距離／折線函數圖形**」。\n\n### 1. 折線函數圖形：$y = |x-1| + |x-4|$\n把函數值看作「點 $x$ 到 $1$ 與到 $4$ 的距離總和」：\n- 若 $x$ 落在 $1$ 與 $4$ 之間（$1 \\le x \\le 4$），兩段距離相加恰等於 $1$ 到 $4$ 的線段長 $3$，圖形呈**水平線段（平底盆狀）**。\n- 若 $x > 4$，函數化簡為 $(x-1)+(x-4) = 2x - 5$，斜率為 $+2$。\n- 若 $x < 1$，函數化簡為 $(1-x)+(4-x) = -2x + 5$，斜率為 $-2$。\n\n### 2. 兩側配對法秒殺偶數項和\n求 $|x-1| + |x-2| + |x-5| + |x-8|$ 的最小值時，將最外兩項與最內兩項配對：\n- $|x-1| + |x-8| \\ge 7$（當 $1 \\le x \\le 8$ 取等號）\n- $|x-2| + |x-5| \\ge 3$（當 $2 \\le x \\le 5$ 取等號）\n取兩區間的交集 $2 \\le x \\le 5$，即可同時取到最小值 $7 + 3 = 10$！",
+      "markdown_content": "當方程式或不等式同時出現兩個以上的絕對值（例如 $|x - 1| + |x - 5| \\le 6$），無法直接套用單一距離公式，此時須採用**零點分段討論法**，或利用絕對值函數的**折線圖形**輔助判斷。\n\n### 一、兩點距離和 $|x - a| + |x - b|$ 的圖形特徵\n設 $a < b$，函數 $f(x) = |x - a| + |x - b|$ 在坐標平面上的圖形呈現「平底鍋形」：\n- 當 $x < a$ 時，斜率為 $-2$（嚴格遞減）。\n- 當 $a \\le x \\le b$ 時，函數值恆等於區間寬度 $b - a$（水平線段，為最小值）。\n- 當 $x > b$ 時，斜率為 $+2$（嚴格遞增）。\n\n### 二、多項絕對值和的最小值定理\n對於函數 $f(x) = \\sum_{i=1}^{n} |x - a_i|$（其中 $a_1 \\le a_2 \\le \\dots \\le a_n$）：\n- 當 $n$ 為奇數時，最小值發生在 $x$ 等於**中位數** $a_{(n+1)/2}$ 處。\n- 當 $n$ 為偶數時，最小值發生在最中間兩數之間的**閉區間** $[a_{n/2}, a_{n/2+1}]$ 上。",
       "tables": [
         {
-          "caption": "絕對值方程式與不等式四大題型解法總表",
+          "caption": "f(x) = |x - 1| + |x - 5| 分段解析表",
           "headers": [
-            "題型結構",
-            "最佳解法",
-            "注意事項"
+            "討論區間",
+            "去絕對值後表達式",
+            "斜率與增減性"
           ],
           "rows": [
             [
-              "$|x - a| = r$ 或 $|x - a| < r$",
-              "直接利用幾何距離去絕對值",
-              "先確認常數 $r$ 的正負"
+              "$x < 1$",
+              "$(1 - x) + (5 - x) = -2x + 6$",
+              "斜率 $-2$，嚴格遞減"
             ],
             [
-              "$|ax + b| = |cx + d|$",
-              "兩邊同時平方，或直接寫成 $ax+b = \\pm(cx+d)$",
-              "兩邊都是絕對值，正負拆開最省時"
+              "$1 \\le x \\le 5$",
+              "$(x - 1) + (5 - x) = 4$",
+              "斜率 $0$，水平定值（最小值 $4$）"
             ],
             [
-              "$|x - a| + |x - b| = k$",
-              "數線分段討論（3 區間）或看距離和圖形",
-              "算出的解**必須檢驗是否落在該討論區間內**"
-            ],
-            [
-              "$|x - a| \\le |x - b|$",
-              "幾何上代表 $x$ 離 $a$ 較近（比中垂點更靠 $a$）",
-              "亦可兩邊平方化簡為一次不等式"
+              "$x > 5$",
+              "$(x - 1) + (x - 5) = 2x - 6$",
+              "斜率 $+2$，嚴格遞增"
             ]
           ]
         }
@@ -157,37 +140,91 @@
         {
           "visual_id": "v2-1",
           "kind": "svg",
-          "caption": "圖 1-2-2：折線函數 y = |x - 1| + |x - 4| 圖形（平底區間 1 ≤ x ≤ 4 取得最小值 3）",
-          "alt_text": "坐標平面上繪製 y=|x-1|+|x-4| 的折線圖，在 x=1 到 x=4 之間水平高度為 3，左側斜率 -2、右側斜率 +2",
-          "code": "<svg viewBox=\"0 0 420 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Axes: origin at (90, 180), x-scale=40px, y-scale=25px -->\n  <line x1=\"40\" y1=\"180\" x2=\"360\" y2=\"180\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <line x1=\"90\" y1=\"25\" x2=\"90\" y2=\"195\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <text x=\"368\" y=\"184\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">x</text>\n  <text x=\"96\" y=\"30\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">y</text>\n  <!-- Grid guides for x=1(130), x=4(250), y=3(105) -->\n  <line x1=\"130\" y1=\"105\" x2=\"130\" y2=\"180\" stroke=\"#cbd5e1\" stroke-width=\"1.4\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"250\" y1=\"105\" x2=\"250\" y2=\"180\" stroke=\"#cbd5e1\" stroke-width=\"1.4\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"90\" y1=\"105\" x2=\"130\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1.4\" stroke-dasharray=\"4,4\"/>\n  <!-- Polyline: (70, 30) -> (90,55) -> (130,105) -> (250,105) -> (290,55) -> (310,30) -->\n  <polyline points=\"70,30 130,105 250,105 310,30\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.8\"/>\n  <!-- Vertices -->\n  <circle cx=\"130\" cy=\"105\" r=\"4\" fill=\"#dc2626\"/>\n  <circle cx=\"250\" cy=\"105\" r=\"4\" fill=\"#dc2626\"/>\n  <!-- Ticks and Labels -->\n  <text x=\"80\" y=\"196\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">0</text>\n  <text x=\"130\" y=\"196\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">1</text>\n  <text x=\"250\" y=\"196\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">4</text>\n  <text x=\"82\" y=\"109\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">3</text>\n  <text x=\"190\" y=\"96\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#dc2626\">最小值 y = 3</text>\n  <text x=\"65\" y=\"75\" font-size=\"12\" fill=\"#64748b\">斜率 -2</text>\n  <text x=\"300\" y=\"75\" font-size=\"12\" fill=\"#64748b\">斜率 +2</text>\n</svg>"
+          "caption": "圖 1-2-2：函數 y = |x - 1| + |x - 5| 的折線圖形與最小值區間",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 240\" width=\"480\" height=\"240\">\n  <defs>\n    <marker id=\"arrow-122\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"480\" height=\"240\" fill=\"#ffffff\"/>\n  <!-- 坐標軸 原點 (120, 190), 1單位 x=35px, y=18px -->\n  <line x1=\"40\" y1=\"190\" x2=\"440\" y2=\"190\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#arrow-122)\"/>\n  <line x1=\"120\" y1=\"220\" x2=\"120\" y2=\"20\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#arrow-122)\"/>\n  <!-- 折線: x=-1 -> (85, 46); x=1 -> (155, 118); x=5 -> (295, 118); x=7 -> (365, 46) -->\n  <polyline points=\"85,46 155,118 295,118 365,46\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <!-- 輔助虛線 -->\n  <line x1=\"155\" y1=\"118\" x2=\"155\" y2=\"190\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"295\" y1=\"118\" x2=\"295\" y2=\"190\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"120\" y1=\"118\" x2=\"155\" y2=\"118\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <!-- 轉折點 -->\n  <circle cx=\"155\" cy=\"118\" r=\"4.5\" fill=\"#dc2626\"/>\n  <circle cx=\"295\" cy=\"118\" r=\"4.5\" fill=\"#dc2626\"/>\n  <!-- 標籤 -->\n  <text x=\"444\" y=\"194\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">x</text>\n  <text x=\"115\" y=\"14\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">y</text>\n  <text x=\"104\" y=\"205\" font-size=\"11\" fill=\"#334155\" font-family=\"sans-serif\">O</text>\n  <text x=\"151\" y=\"205\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">1</text>\n  <text x=\"291\" y=\"205\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">5</text>\n  <text x=\"105\" y=\"122\" font-size=\"12\" fill=\"#dc2626\" font-family=\"sans-serif\">4</text>\n  <text x=\"185\" y=\"108\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">最小值 y = 4</text>\n  <text x=\"355\" y=\"42\" font-size=\"12\" fill=\"#2563eb\" font-family=\"sans-serif\">斜率 +2</text>\n  <text x=\"55\" y=\"42\" font-size=\"12\" fill=\"#2563eb\" font-family=\"sans-serif\">斜率 -2</text>\n</svg>",
+          "alt_text": "圖 1-2-2：函數 y = |x - 1| + |x - 5| 的折線圖形與最小值區間"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「分段討論解 $|x+1| + |x-3| = 6$ 時，若在 $-1 \\le x < 3$ 這一段不小心算錯得到一個數，沒有代回檢查區間範圍就直接當答案。」",
-          "correction": "分段討論求出的根，**必須嚴格滿足該區間的先決條件**（例如假設 $x \\ge 3$ 算出 $x=1$ 就屬於不合，必須捨去）。"
-        },
-        {
-          "myth": "「看到 $|x-1| - |x-3|$ 也想找它的平底最小值。」",
-          "correction": "兩絕對值中間是**減號**而不是加號！$|x-1| - |x-3|$ 代表「到 $1$ 的距離減去到 $3$ 的距離」，根據三角不等式，兩邊之差必介於 $-2$ 與 $2$ 之間，因此既有最大值 $2$（當 $x \\ge 3$），也有最小值 $-2$（當 $x \\le 1$）。"
+          "myth": "在區間 $x \\ge 2$ 中解出 $x = 1$，就直接把 $x = 1$ 列入答案。",
+          "correction": "錯！每一個區間求出的解，都必須與該區間的前提條件取交集。$x = 1$ 不滿足 $x \\ge 2$，屬於「增根」應捨去。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e2-1",
-          "title": "範例 3：分段討論法解雙絕對值方程式",
-          "problem_md": "解方程式 $|x + 1| + |x - 3| = 6$。",
-          "hint_md": "找出兩個折點 $x = -1$ 與 $x = 3$，將數線分成 $x < -1$、$-1 \\le x < 3$、$x \\ge 3$ 三段討論。",
-          "solution_md": "令絕對值內為 $0$ 得折點 $x = -1$ 與 $x = 3$，分三區間討論：\n1. **當 $x \\ge 3$ 時**：兩絕對值內皆非負，原式化為 $(x+1) + (x-3) = 6 \\implies 2x - 2 = 6 \\implies x = 4$（滿足 $x \\ge 3$，合）。\n2. **當 $-1 \\le x < 3$ 時**：$x+1 \\ge 0$、$x-3 < 0$，原式化為 $(x+1) - (x-3) = 6 \\implies 4 = 6$（矛盾，此區間無解）。\n3. **當 $x < -1$ 時**：兩絕對值內皆負，原式化為 $-(x+1) - (x-3) = 6 \\implies -2x + 2 = 6 \\implies x = -2$（滿足 $x < -1$，合）。\n\n綜合以上，方程式的解為 $x = 4$ 或 $x = -2$。",
-          "answer_md": "$x=4$ 或 $x=-2$"
-        },
+          "title": "範例 1：分段討論解絕對值不等式",
+          "problem_md": "求不等式 $|x + 1| + |x - 2| \\le 5$ 的所有實數解。",
+          "hint_md": "零點為 $x = -1$ 與 $x = 2$，將數線分為 $x < -1$、$-1 \\le x < 2$ 與 $x \\ge 2$ 三區間討論。",
+          "solution_md": "1. **當 $x \\ge 2$ 時**：\n   $(x + 1) + (x - 2) \\le 5 \\implies 2x - 1 \\le 5 \\implies x \\le 3$。\n   與 $x \\ge 2$ 取交集，得 $2 \\le x \\le 3$。\n2. **當 $-1 \\le x < 2$ 時**：\n   $(x + 1) + (2 - x) \\le 5 \\implies 3 \\le 5$（恆成立）。\n   故此區間 $-1 \\le x < 2$ 皆為解。\n3. **當 $x < -1$ 時**：\n   $(-x - 1) + (2 - x) \\le 5 \\implies -2x + 1 \\le 5 \\implies -2x \\le 4 \\implies x \\ge -2$。\n   與 $x < -1$ 取交集，得 $-2 \\le x < -1$。\n4. **取三段聯集**：\n   綜合以上，解為 $-2 \\le x \\le 3$。",
+          "answer_md": "$-2 \\le x \\le 3$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：三角不等式與解題策略總覽",
+      "highlight_box": {
+        "label": "三角不等式（Triangle Inequality）",
+        "content_md": "對任意實數 $a, b$：\n$$|a + b| \\le |a| + |b|$$\n- **等號成立條件**：若且唯若 **$ab \\ge 0$**（即 $a$ 與 $b$ 同號，或至少一數為 $0$）。\n- **推論**：$||a| - |b|| \\le |a - b| \\le |a| + |b|$。"
+      },
+      "markdown_content": "三角不等式在證明題與極值判斷中極為好用，其核心思想是「兩段路徑長之和不小於直接連接的位移長」。\n\n### 一、利用三角不等式求絕對值極值\n遇到形如 $|x - a| + |b - x|$ 時，可令 $A = x - a$、$B = b - x$，注意到 $A + B = b - a$ 為常數，直接套用三角不等式：\n$$|x - a| + |b - x| \\ge |(x - a) + (b - x)| = |b - a|$$\n不需分段討論即可秒殺最小值，並由 $(x - a)(b - x) \\ge 0$ 得知最小值發生於 $x$ 介於 $a, b$ 之間。\n\n### 二、絕對值題型解題策略選擇\n面對不同形式的絕對值問題，應先判斷結構再選擇最快解法，避免無謂的分段計算。",
+      "tables": [
         {
-          "example_id": "e2-2",
-          "title": "範例 4：多絕對值和的最小值與範圍",
-          "problem_md": "求函數 $f(x) = |x - 1| + |x - 2| + |x - 5| + |x - 8|$ 的最小值，並寫出發生最小值時 $x$ 的範圍。",
-          "hint_md": "共有 4 個（偶數個）絕對值相加，依順序由外而內兩兩配對。",
-          "solution_md": "依序將四個折點由小到大排列為 $1, 2, 5, 8$，共 $4$ 項（偶數項）：\n1. 由外而內配對：$(|x-1| + |x-8|) + (|x-2| + |x-5|)$。\n2. 當 $x$ 落在最內側兩數之間，即 **$2 \\le x \\le 5$** 時，同時滿足 $1 \\le x \\le 8$ 與 $2 \\le x \\le 5$，故兩組距離和同時取得最小值：\n   $$f(x)_{\\min} = (8 - 1) + (5 - 2) = 7 + 3 = 10$$\n3. 因此最小值為 $10$，發生在 $2 \\le x \\le 5$。",
-          "answer_md": "最小值 $10$，$2\\le x\\le5$"
+          "caption": "絕對值問題四種核心解法對照表",
+          "headers": [
+            "題目特徵",
+            "最佳解題策略",
+            "注意事項"
+          ],
+          "rows": [
+            [
+              "單一絕對值 $|ax+b| \\le c$",
+              "直接去絕對值或利用幾何距離",
+              "注意 $c < 0$ 時小於型無解、大於型恆成立"
+            ],
+            [
+              "兩側皆為絕對值 $|A| = |B|$",
+              "兩邊平方或討論 $A = \\pm B$",
+              "若為不等式 $|A| < |B|$，平方展開最安全"
+            ],
+            [
+              "多絕對值加減且係數不同",
+              "零點分段討論法",
+              "每段解出後必與區間條件取交集"
+            ],
+            [
+              "求 $\\sum |x - a_i|$ 最小值",
+              "中位數法則或三角不等式配對",
+              "將係數如 $2|x-1|$ 拆寫為 $|x-1|+|x-1|$ 再找中位數"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 1-2-3：絕對值方程式與不等式解題決策流程圖",
+          "code": "flowchart TD\n  A[\"觀察絕對值題型\"] --> B{\"僅含單一絕對值<br/>|ax+b| 與常數比較\"}\n  B -- 是 --> C[\"幾何距離法<br/>|x - c| < r\"]\n  B -- 否 --> D{\"兩側皆為單一絕對值<br/>|A| vs |B|\"}\n  D -- 是 --> E[\"兩邊平方法<br/>(A - B)(A + B)\"]\n  D -- 否 --> F{\"求多個絕對值和之極值\"}\n  F -- 是 --> G[\"中位數法則或<br/>三角不等式\"]\n  F -- 否 --> H[\"零點分段討論法<br/>檢驗區間交集\"]",
+          "alt_text": "圖 1-2-3：絕對值方程式與不等式解題決策流程圖"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "處理 $|x - 2| + |x - 5| = 1$ 時，沒發現最小值是 $3$，硬做分段討論浪費時間。",
+          "correction": "錯！先用三角不等式估算：$|x - 2| + |5 - x| \\ge |3| = 3$，因此該方程式直接無解！"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：三角不等式與帶權絕對值最小值",
+          "problem_md": "求函數 $f(x) = 2|x - 1| + |x - 4|$ 的最小值，並求此時 $x$ 的值。",
+          "hint_md": "將 $2|x - 1|$ 視為兩個 $|x - 1|$，共有三個零點 $1, 1, 4$，取中位數即可。",
+          "solution_md": "1. **拆項轉為等權重形式**：\n   $$f(x) = |x - 1| + |x - 1| + |x - 4|$$\n2. **套用中位數法則（或三角不等式）**：\n   零點由小到大依序為 $1, 1, 4$，其中位數為 $x = 1$。\n   亦可由三角不等式驗證：\n   $$f(x) = |x - 1| + (|x - 1| + |4 - x|) \\ge 0 + |(x - 1) + (4 - x)| = 3$$\n   當 $x - 1 = 0$ 且 $(x - 1)(4 - x) \\ge 0$ 時，即 $x = 1$，等號同時成立。\n3. **結論**：\n   當 $x = 1$ 時，$f(x)$ 有最小值 $3$。",
+          "answer_md": "$x = 1$ 時有最小值 $3$"
         }
       ]
     }
@@ -197,50 +234,67 @@
       "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "數線上兩點 $A(-4)$、$B(11)$，若點 $P$ 在線段 $\\overline{AB}$ 上且 $\\overline{AP} : \\overline{PB} = 2 : 1$，則 $P$ 點的坐標為何？",
+      "question_md": "不等式 $|2x - 3| \\le 5$ 共有幾個整數解？",
       "options": [
-        "(A) $1$",
-        "(B) $3.5$",
-        "(C) $6$",
-        "(D) $26$"
+        "(A) $4$ 個",
+        "(B) $5$ 個",
+        "(C) $6$ 個",
+        "(D) $7$ 個"
       ],
       "answer": "(C)",
-      "explanation_md": "由內分點公式（交叉相乘）：$p = \\frac{1(-4) + 2(11)}{2 + 1} = \\frac{-4 + 22}{3} = \\frac{18}{3} = 6$。",
-      "answer_type": "single_choice"
+      "answer_display": "(C)",
+      "explanation_md": "由 $|2x - 3| \\le 5$ 得：\n$$-5 \\le 2x - 3 \\le 5 \\implies -2 \\le 2x \\le 8 \\implies -1 \\le x \\le 4$$\n整數解為 $-1, 0, 1, 2, 3, 4$，共 $6$ 個。"
     },
     {
       "exercise_id": "ex2",
-      "type": "fill_in",
+      "type": "single_choice",
       "level": "basic",
-      "question_md": "不等式 $|2x - 3| \\le 7$ 的整數解共有幾個？",
-      "answer": "8",
-      "explanation_md": "由 $|2x - 3| \\le 7 \\implies -7 \\le 2x - 3 \\le 7 \\implies -4 \\le 2x \\le 10 \\implies -2 \\le x \\le 5$。其中的整數有 $-2, -1, 0, 1, 2, 3, 4, 5$，共 $5 - (-2) + 1 = 8$ 個。",
-      "answer_type": "fill_in"
+      "question_md": "已知實數 $a > 0$，若不等式 $|ax - 6| < b$ 的解為 $-1 < x < 5$，則 $a + b$ 的值為何？",
+      "options": [
+        "(A) $6$",
+        "(B) $8$",
+        "(C) $10$",
+        "(D) $12$"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "解集 $-1 < x < 5$ 的中心點為 $\\dfrac{-1 + 5}{2} = 2$，半徑為 $\\dfrac{5 - (-1)}{2} = 3$。\n故不等式等價於 $|x - 2| < 3$。因 $a > 0$，兩邊同乘 $a$ 得 $|ax - 2a| < 3a$。\n比較 $|ax - 6| < b$ 可得 $2a = 6 \\implies a = 3$，且 $b = 3a = 9$。\n因此 $a + b = 3 + 9 = 12$。"
     },
     {
       "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
-      "question_md": "試求不等式 $|x - 2| + |x + 4| < 8$ 的解為何？",
+      "question_md": "不等式 $|x - 1| + |x - 4| \\le 5$ 的解為下列何者？",
       "options": [
-        "(A) $x < -5$ 或 $x > 3$",
-        "(B) $-4 < x < 2$",
-        "(C) $-3 < x < 5$",
-        "(D) $-5 < x < 3$"
+        "(A) $0 \\le x \\le 5$",
+        "(B) $1 \\le x \\le 4$",
+        "(C) $-1 \\le x \\le 5$",
+        "(D) $0 \\le x \\le 6$"
       ],
-      "answer": "(D)",
-      "explanation_md": "在數線上，$-4$ 到 $2$ 的距離為 $6$。當 $x$ 落在兩點之間（$-4 \\le x \\le 2$）時距離和恆為 $6 < 8$，皆合；若往 $2$ 的右側多走 $d$，距離和會增加 $2d$，令 $6 + 2d < 8 \\implies d < 1$，故右界為 $2 + 1 = 3$；同理左界為 $-4 - 1 = -5$。得解為 $-5 < x < 3$。",
-      "answer_type": "single_choice"
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "分三段討論：\n1. 當 $x \\ge 4$ 時：$(x - 1) + (x - 4) \\le 5 \\implies 2x \\le 10 \\implies 4 \\le x \\le 5$。\n2. 當 $1 \\le x < 4$ 時：$(x - 1) + (4 - x) = 3 \\le 5$ 恆成立，故 $1 \\le x < 4$ 皆合。\n3. 當 $x < 1$ 時：$(1 - x) + (4 - x) \\le 5 \\implies -2x \\le 0 \\implies 0 \\le x < 1$。\n綜合三段聯集，得 $0 \\le x \\le 5$。"
     },
     {
       "exercise_id": "ex4",
-      "type": "calculation",
+      "type": "fill_in",
       "level": "intermediate",
-      "question_md": "求函數 $f(x) = |x + 3| + |x - 1| + |x - 6|$ 的最小值，並求此時 $x$ 的值。",
-      "answer": "最小值為 9，此時 x = 1",
-      "explanation_md": "折點由小到大為 $-3, 1, 6$（共 3 個，奇數項）。根據奇數個絕對值和的性質，最小值發生在**中位數 $x = 1$** 處。代入得 $f(1) = |1+3| + |1-1| + |1-6| = 4 + 0 + 5 = 9$。",
-      "answer_type": "calculation"
+      "question_md": "設 $x$ 為實數，函數 $f(x) = |x + 2| + |x - 3| + |x - 5|$ 的最小值為$\\underline{\\hspace{2cm}}$。",
+      "answer": "7",
+      "answer_display": "$7$",
+      "explanation_md": "三個絕對值的零點由小到大為 $-2, 3, 5$，中位數為 $x = 3$。\n將 $x = 3$ 代入得最小值：\n$$f(3) = |3 + 2| + |3 - 3| + |3 - 5| = 5 + 0 + 2 = 7$$"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "試解絕對值方程式 $|x - 1| - 2|x + 2| = -3$。",
+      "answer": "x = 0 或 x = -8",
+      "answer_display": "$x = 0$ 或 $x = -8$",
+      "explanation_md": "零點為 $x = -2$ 與 $x = 1$，分三區間討論：\n1. **當 $x \\ge 1$ 時**：\n   $(x - 1) - 2(x + 2) = -3 \\implies -x - 5 = -3 \\implies x = -2$（不合 $x \\ge 1$，捨去）。\n2. **當 $-2 \\le x < 1$ 時**：\n   $(1 - x) - 2(x + 2) = -3 \\implies -3x - 3 = -3 \\implies x = 0$（符合 $-2 \\le 0 < 1$）。\n3. **當 $x < -2$ 時**：\n   $(1 - x) + 2(x + 2) = -3 \\implies x + 5 = -3 \\implies x = -8$（符合 $-8 < -2$）。\n故方程式的解為 $x = 0$ 或 $x = -8$。"
     }
   ],
-  "extensions": []
+  "prerequisite_notes": [
+    "一元一次不等式"
+  ]
 }

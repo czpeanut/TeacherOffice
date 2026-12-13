@@ -16,59 +16,58 @@
     "parent_section_id": null,
     "difficulty": 4,
     "tags": [
-      "反應速率",
-      "速率定律式",
-      "反應級數",
-      "勒沙特列原理",
-      "化學平衡",
-      "酸鹼滴定",
       "108課綱",
-      "分科測驗核心"
+      "選修化學II",
+      "反應級數",
+      "速率定律式",
+      "勒沙特列原理",
+      "酸鹼滴定",
+      "緩衝溶液"
     ],
-    "estimated_minutes": 35
+    "estimated_minutes": 50
   },
+  "learning_objectives": [
+    "能從實驗初速率數據推求反應級數、速率定律式與速率常數 k，並區分零級與一級反應的半衰期特徵",
+    "理解勒沙特列原理，能準確判別濃度、壓力、定容通惰氣、溫度與催化劑對化學平衡的移動方向",
+    "掌握強酸強鹼與弱酸強鹼滴定曲線特徵、半當量點性質與酸鹼指示劑的選擇原則"
+  ],
   "prerequisites": [],
-  "prerequisite_notes": [],
   "concepts": [
     {
-      "concept_id": "sh-11-che-02-01-c-01",
-      "title": "觀念一：反應速率、速率定律式與反應級數測定",
+      "concept_id": "c1",
+      "title": "觀念一：反應速率、速率定律式與反應級數",
       "highlight_box": {
-        "label": "核心公式與觀念",
-        "content_md": "- **反應速率定義**（對反應 $a\\text{A} + b\\text{B} \\to c\\text{C} + d\\text{D}$）：\n  $$R = -\\frac{1}{a}\\frac{\\Delta [\\text{A}]}{\\Delta t} = -\\frac{1}{b}\\frac{\\Delta [\\text{B}]}{\\Delta t} = +\\frac{1}{c}\\frac{\\Delta [\\text{C}]}{\\Delta t} = +\\frac{1}{d}\\frac{\\Delta [\\text{D}]}{\\Delta t}$$\n  各物質的消耗或生成速率比等於**平衡係數比**：$r_{\\text{A}} : r_{\\text{B}} : r_{\\text{C}} : r_{\\text{D}} = a : b : c : d$。\n- **速率定律式（Rate Law）**：必須由**實驗測定**，不可直接由平衡係數推得：\n  $$R = k[\\text{A}]^m [\\text{B}]^n$$\n  其中 $k$ 為**速率常數**（僅受溫度與催化劑影響），$m$ 為對 $\\text{A}$ 的反應級數，$n$ 為對 $\\text{B}$ 的反應級數，總反應級數為 $m + n$。\n- **一級反應半生期**：$t_{1/2} = \\frac{\\ln 2}{k} \\approx \\frac{0.693}{k}$（與反應物初濃度 $[\\text{A}]_0$ **無關**）。"
+        "label": "核心公式",
+        "content_md": "1. **反應速率定義**（對反應 $a\\text{A} + b\\text{B} \\to c\\text{C}$）：\n   $$r = -\\frac{1}{a}\\frac{\\Delta[\\text{A}]}{\\Delta t} = -\\frac{1}{b}\\frac{\\Delta[\\text{B}]}{\\Delta t} = +\\frac{1}{c}\\frac{\\Delta[\\text{C}]}{\\Delta t}$$\n2. **速率定律式**（須由**實驗**測定）：$r = k[\\text{A}]^m[\\text{B}]^n$（總反應級數 $= m + n$）。\n3. **一級反應半衰期**：$t_{1/2} = \\dfrac{\\ln 2}{k} \\approx \\dfrac{0.693}{k}$（**與初始濃度無關**）。"
       },
-      "markdown_content": "在選修化學 II 的化學動力學中，**反應速率**描述單位時間內反應物或生成物濃度的變化量；而**速率定律式**則定量揭示反應速率與反應物濃度之間的函數關係。\n\n### 1. 有效碰撞與活化能 ($E_a$)\n根據**碰撞學說**，反應物分子必須同時滿足兩個條件才能發生有效碰撞：(1) 分子具有足夠的能量（大於或等於**活化能 $E_a$**）；(2) 碰撞時具有正確的**空間位向**。\n- **溫度升高**：分子平均動能增加，更重要的是「能量超過 $E_a$ 的分子分率」大幅上升，使速率常數 $k$ 顯著變大。\n- **加入催化劑**：提供一條活化能較低的新反應途徑（同時等量降低正、逆反應的活化能 $E_a$ 與 $E_a'$），使 $k_{\\text{正}}$ 與 $k_{\\text{逆}}$ 同比例增大，但**不改變反應熱 $\\Delta H$ 與平衡位置**。\n\n### 2. 初速率法測定反應級數\n針對一般反應 $a\\text{A} + b\\text{B} \\to \\text{產物}$，速率定律式 $R = k[\\text{A}]^m[\\text{B}]^n$ 中的級數 $m, n$ 只與**反應機構（特別是速率決定步驟）**有關：\n1. 固定 $[\\text{B}]$ 不變，改變 $[\\text{A}]$ 為原來的 $p$ 倍，若初速率變為原來的 $q$ 倍，則 $p^m = q \\implies m = \\log_p q$。\n2. 同理求得 $n$ 後，代入任一組實驗數據即可反求速率常數 $k$ 及其單位（$k$ 的單位隨總級數改變，通式為 $\\text{M}^{1-(m+n)}\\cdot\\text{s}^{-1}$）。",
+      "markdown_content": "### 一、如何由實驗數據求反應級數？\n速率定律式中的指數 $m, n$ 與反應方程式的平衡係數**不一定相同**（唯有基本反應步驟才相等）。利用「控制變因法（初速率法）」比較兩組實驗：\n- 固定 $[\\text{B}]$ 不變，當 $[\\text{A}]$ 增為 $p$ 倍而初速率增為 $q$ 倍時，$p^m = q \\implies$ 求得級數 $m$。\n\n### 二、零級、一級與二級反應比較\n- **零級反應**（$r = k$）：速率不隨濃度改變，半衰期 $t_{1/2} = \\dfrac{[\\text{A}]_0}{2k}$ 與初濃度成正比。\n- **一級反應**（$r = k[\\text{A}]$）：半衰期為定值（與初濃度無關），如放射性元素衰變。\n- **二級反應**（$r = k[\\text{A}]^2$）：半衰期 $t_{1/2} = \\dfrac{1}{k[\\text{A}]_0}$ 與初濃度成反比。",
       "tables": [
         {
-          "caption": "零級、一級與二級反應之速率定律式、半生期與圖形特徵比較表",
+          "caption": "零級、一級與二級反應之速率定律與半衰期特徵表",
           "headers": [
-            "反應級數（對單一反應物 A）",
+            "反應級數",
             "速率定律式",
             "速率常數 $k$ 單位",
-            "半生期 $t_{1/2}$ 與初濃度關係",
-            "線性直線作圖"
+            "半衰期 $t_{1/2}$ 與初濃度 $[\\text{A}]_0$ 關係"
           ],
           "rows": [
             [
-              "零級反應（$m = 0$）",
-              "$R = k$",
+              "零級反應",
+              "$r = k$",
               "$\\text{M}\\cdot\\text{s}^{-1}$",
-              "$t_{1/2} = \\frac{[\\text{A}]_0}{2k}$（與 $[\\text{A}]_0$ 成正比）",
-              "$[\\text{A}]$ 對 $t$ 作圖為斜率 $-k$ 之直線"
+              "$\\dfrac{[\\text{A}]_0}{2k}$（正比於初濃度）"
             ],
             [
-              "一級反應（$m = 1$）",
-              "$R = k[\\text{A}]$",
+              "一級反應",
+              "$r = k[\\text{A}]$",
               "$\\text{s}^{-1}$",
-              "$t_{1/2} = \\frac{0.693}{k}$（定值，與 $[\\text{A}]_0$ 無關）",
-              "$\\ln[\\text{A}]$ 對 $t$ 作圖為斜率 $-k$ 之直線"
+              "$\\dfrac{0.693}{k}$（與初濃度無關，定值）"
             ],
             [
-              "二級反應（$m = 2$）",
-              "$R = k[\\text{A}]^2$",
+              "二級反應",
+              "$r = k[\\text{A}]^2$",
               "$\\text{M}^{-1}\\cdot\\text{s}^{-1}$",
-              "$t_{1/2} = \\frac{1}{k[\\text{A}]_0}$（與 $[\\text{A}]_0$ 成反比）",
-              "$\\frac{1}{[\\text{A}]}$ 對 $t$ 作圖為斜率 $k$ 之直線"
+              "$\\dfrac{1}{k[\\text{A}]_0}$（反比於初濃度）"
             ]
           ]
         }
@@ -77,79 +76,73 @@
         {
           "visual_id": "v1-1",
           "kind": "svg",
-          "caption": "圖 2-1-1：放熱反應在有無催化劑下的位能曲線比較——催化劑降低活化能 Eₐ，但不改變反應熱 ΔH",
-          "alt_text": "反應位能對反應途徑曲線圖，實線為未催化路徑，虛線為加入催化劑後較低的活化能峰值，起點反應物高於終點產物顯示放熱反應",
-          "code": "<svg viewBox=\"0 0 480 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Axes -->\n  <line x1=\"55\" y1=\"205\" x2=\"445\" y2=\"205\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"55\" y1=\"205\" x2=\"55\" y2=\"25\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"445,201 454,205 445,209\" fill=\"#1f2937\"/>\n  <polygon points=\"51,25 55,16 59,25\" fill=\"#1f2937\"/>\n  <text x=\"420\" y=\"225\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">反應途徑</text>\n  <text x=\"36\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">位能</text>\n\n  <!-- Reactant & Product baselines -->\n  <line x1=\"65\" y1=\"120\" x2=\"390\" y2=\"120\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"285\" y1=\"168\" x2=\"420\" y2=\"168\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n\n  <!-- Uncatalyzed curve -->\n  <path d=\"M 65 120 L 125 120 C 165 120, 185 38, 225 38 C 265 38, 290 168, 340 168 L 420 168\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <!-- Catalyzed curve -->\n  <path d=\"M 125 120 C 165 120, 185 78, 225 78 C 265 78, 290 168, 340 168\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.4\" stroke-dasharray=\"6,4\"/>\n\n  <!-- Ea uncatalyzed arrow -->\n  <line x1=\"225\" y1=\"38\" x2=\"225\" y2=\"120\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n  <polygon points=\"221,46 225,38 229,46\" fill=\"#1d4ed8\"/>\n  <text x=\"233\" y=\"62\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">未催化 Eₐ</text>\n\n  <!-- Ea catalyzed arrow -->\n  <line x1=\"203\" y1=\"78\" x2=\"203\" y2=\"120\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n  <polygon points=\"199,86 203,78 207,86\" fill=\"#dc2626\"/>\n  <text x=\"128\" y=\"96\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">催化後 Eₐ'</text>\n\n  <!-- Delta H arrow -->\n  <line x1=\"385\" y1=\"120\" x2=\"385\" y2=\"168\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <polygon points=\"381,160 385,168 389,160\" fill=\"#059669\"/>\n  <text x=\"393\" y=\"148\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">ΔH &lt; 0</text>\n\n  <!-- Labels -->\n  <text x=\"95\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">反應物</text>\n  <text x=\"380\" y=\"186\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">產物</text>\n  <text x=\"225\" y=\"27\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">活化錯合物</text>\n</svg>"
+          "caption": "圖 2-1-1：零級反應與一級反應之反應物濃度隨時間 [A]-t 變化曲線圖",
+          "alt_text": "零級反應 [A]-t 為斜直線且等時間減少等量濃度，一級反應為指數衰減曲線且半衰期固定",
+          "code": "<svg viewBox=\"0 0 560 210\" width=\"560\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"axK1\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#334155\"/></marker>\n  </defs>\n  <line x1=\"60\" y1=\"175\" x2=\"320\" y2=\"175\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#axK1)\"/>\n  <line x1=\"60\" y1=\"175\" x2=\"60\" y2=\"25\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#axK1)\"/>\n  <text x=\"326\" y=\"180\" font-size=\"12\" fill=\"#1e293b\">t</text>\n  <text x=\"52\" y=\"20\" font-size=\"12\" fill=\"#1e293b\">[A]</text>\n  <line x1=\"60\" y1=\"45\" x2=\"260\" y2=\"175\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <path d=\"M 60,45 Q 115,135 300,168\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n  <text x=\"175\" y=\"96\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">零級反應 (斜直線)</text>\n  <text x=\"125\" y=\"148\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">一級反應 (指數衰減)</text>\n  <rect x=\"348\" y=\"40\" width=\"198\" height=\"125\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"360\" y=\"66\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">半衰期判別重點</text>\n  <text x=\"360\" y=\"92\" font-size=\"11\" fill=\"#2563eb\">零級：斜率固定 (-k)</text>\n  <text x=\"360\" y=\"116\" font-size=\"11\" fill=\"#dc2626\">一級：t<tspan dy=\"3\" font-size=\"80%\">1/2</tspan><tspan dy=\"-3\"> 恆為定值</tspan></text>\n  <text x=\"360\" y=\"140\" font-size=\"11\" fill=\"#334155\">每經 1 個半衰期剩 1/2</text>\n</svg>"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「對於反應 $2\\text{NO}(g) + \\text{O}_2(g) \\to 2\\text{NO}_2(g)$ 或其他任意反應，可以直接把平衡係數當成反應級數寫成 $R = k[\\text{A}]^a[\\text{B}]^b$。」",
-          "correction": "錯！只有**單一步驟的基本反應（Elementary Reaction）**其反應級數才等於係數；一般總反應常包含多個反應步驟，級數**必須由實驗求得**，甚至可能出現零級、分數級或負級數（抑制劑）。"
+          "myth": "對於反應 $2\\text{NO}(g) + \\text{O}_2(g) \\to 2\\text{NO}_2(g)$，因為平衡係數分別是 $2$ 和 $1$，所以速率定律一定是 $r = k[\\text{NO}]^2[\\text{O}_2]$。",
+          "correction": "錯！雖然有些反應恰巧相符，但絕大多數反應為多步驟反應機制，**反應級數必須由實驗數據決定**，不可直接由平衡係數推斷。"
         },
         {
-          "myth": "「若對反應物 $\\text{A}$ 為零級反應（$R = k[\\text{A}]^0$），代表 $\\text{A}$ 不參與反應，因此將容器內 $\\text{A}$ 完全抽光時反應速率仍為 $k$。」",
-          "correction": "錯！「零級」是指在 $\\text{A}$ **足量存在**的條件下，改變 $[\\text{A}]$ 不影響速率（常見於飽和觸媒表面或酵素反應）；若 $[\\text{A}] = 0$，反應物根本不存在，反應就會停止（$R = 0$）。"
+          "myth": "加入催化劑後，反應速率變快，所以平衡常數 $K$ 也會變大。",
+          "correction": "錯！催化劑會「同等程度」降低正、逆反應的活化能，使正逆速率同時增快而提早達平衡，但**不會改變反應熱 $\\Delta H$ 與平衡常數 $K$**。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e1-1",
-          "title": "範例 1：利用初速率法實驗數據求速率定律式與速率常數",
-          "problem_md": "在定溫下測定反應 $2\\text{A}(g) + \\text{B}(g) \\to \\text{C}(g)$ 的初速率，得實驗數據如下表：\n- 實驗 1：$[\\text{A}]_0 = 0.10\\text{ M}$，$[\\text{B}]_0 = 0.10\\text{ M}$，初速率 $R_0 = 2.0 \\times 10^{-3}\\text{ M/s}$\n- 實驗 2：$[\\text{A}]_0 = 0.20\\text{ M}$，$[\\text{B}]_0 = 0.10\\text{ M}$，初速率 $R_0 = 8.0 \\times 10^{-3}\\text{ M/s}$\n- 實驗 3：$[\\text{A}]_0 = 0.20\\text{ M}$，$[\\text{B}]_0 = 0.30\\text{ M}$，初速率 $R_0 = 2.4 \\times 10^{-2}\\text{ M/s}$\n\n試求：(1) 此反應的速率定律式與總反應級數；(2) 速率常數 $k$ 及其單位。",
-          "hint_md": "先比較實驗 1 與 2（$[\\text{B}]_0$ 固定）求對 $\\text{A}$ 的級數 $m$；再比較實驗 2 與 3（$[\\text{A}]_0$ 固定）求對 $\\text{B}$ 的級數 $n$。",
-          "solution_md": "1. **設速率定律式為 $R = k[\\text{A}]^m[\\text{B}]^n$**：\n   - 比較實驗 1 與實驗 2（$[\\text{B}]_0$ 皆為 $0.10\\text{ M}$）：\n     $$\\frac{R_2}{R_1} = \\left(\\frac{0.20}{0.10}\\right)^m = \\frac{8.0 \\times 10^{-3}}{2.0 \\times 10^{-3}} \\implies 2^m = 4 \\implies m = 2$$\n   - 比較實驗 2 與實驗 3（$[\\text{A}]_0$ 皆為 $0.20\\text{ M}$）：\n     $$\\frac{R_3}{R_2} = \\left(\\frac{0.30}{0.10}\\right)^n = \\frac{2.4 \\times 10^{-2}}{8.0 \\times 10^{-3}} \\implies 3^n = 3 \\implies n = 1$$\n   故速率定律式為 **$R = k[\\text{A}]^2[\\text{B}]$**，總反應級數為 $2 + 1 = 3$ 級。\n2. **求速率常數 $k$**：\n   代入實驗 1 數據：\n   $$2.0 \\times 10^{-3}\\text{ M/s} = k (0.10\\text{ M})^2 (0.10\\text{ M}) = k \\times 1.0 \\times 10^{-3}\\text{ M}^3$$\n   $$k = \\frac{2.0 \\times 10^{-3}}{1.0 \\times 10^{-3}} = 2.0\\ \\text{M}^{-2}\\cdot\\text{s}^{-1}$$",
-          "answer_md": "(1) $R=k[\\text{A}]^2[\\text{B}]$，三級反應；(2) $k=2.0\\ \\text{M}^{-2}\\cdot\\text{s}^{-1}$"
+          "title": "範例 1：由初速率實驗數據推求反應級數與速率常數",
+          "problem_md": "某定溫下進行反應 $2\\text{A}(g) + \\text{B}(g) \\to \\text{C}(g)$，測得三組實驗初速率數據如下：\n- 實驗 1：$[\\text{A}]_0 = 0.10\\ \\text{M}$，$[\\text{B}]_0 = 0.10\\ \\text{M}$，$r_0 = 2.0 \\times 10^{-3}\\ \\text{M/s}$\n- 實驗 2：$[\\text{A}]_0 = 0.20\\ \\text{M}$，$[\\text{B}]_0 = 0.10\\ \\text{M}$，$r_0 = 8.0 \\times 10^{-3}\\ \\text{M/s}$\n- 實驗 3：$[\\text{A}]_0 = 0.20\\ \\text{M}$，$[\\text{B}]_0 = 0.20\\ \\text{M}$，$r_0 = 1.6 \\times 10^{-2}\\ \\text{M/s}$\n\n試求此反應的速率定律式與速率常數 $k$ 值（含單位）。",
+          "hint_md": "先比較實驗 1 與 2 求對 $\\text{A}$ 的級數 $m$，再比較實驗 2 與 3 求對 $\\text{B}$ 的級數 $n$。",
+          "solution_md": "1. **求反應級數 $m, n$**：\n   - 比較實驗 1 與 2：$[\\text{B}]$ 固定，$[\\text{A}]$ 變為 $2$ 倍，速率變為 $4$ 倍（$2^m = 4 \\implies m = 2$）。\n   - 比較實驗 2 與 3：$[\\text{A}]$ 固定，$[\\text{B}]$ 變為 $2$ 倍，速率變為 $2$ 倍（$2^n = 2 \\implies n = 1$）。\n   故速率定律式為 $r = k[\\text{A}]^2[\\text{B}]$（總級數為 $3$）。\n2. **求速率常數 $k$**：\n   代入實驗 1 數據：\n   $$2.0 \\times 10^{-3} = k(0.10)^2(0.10) = k \\times 10^{-3} \\implies k = 2.0\\ \\text{M}^{-2}\\cdot\\text{s}^{-1}$$",
+          "answer_md": "$r = k[\\text{A}]^2[\\text{B}]$，$k = 2.0\\ \\text{M}^{-2}\\cdot\\text{s}^{-1}$"
         }
       ]
     },
     {
-      "concept_id": "sh-11-che-02-01-c-02",
-      "title": "觀念二：化學平衡、勒沙特列原理與酸鹼滴定曲線",
+      "concept_id": "c2",
+      "title": "觀念二：勒沙特列原理與平衡移動分析",
       "highlight_box": {
-        "label": "平衡判別與滴定關鍵點",
-        "content_md": "1. **平衡常數與反應商**：對 $a\\text{A}(g) + b\\text{B}(g) \\rightleftharpoons c\\text{C}(g) + d\\text{D}(g)$，濃度平衡常數 $K_c = \\frac{[\\text{C}]^c[\\text{D}]^d}{[\\text{A}]^a[\\text{B}]^b}$（**純固體與純液體不計入**），且 $K_p = K_c(RT)^{\\Delta n}$（$\\Delta n = (c+d)-(a+b)$）。\n   - 若反應商 $Q < K$：反應向右進行；$Q = K$：達平衡；$Q > K$：反應向左進行。\n2. **勒沙特列原理**：平衡系統受外在條件（濃度、壓力／體積、溫度）干擾時，平衡會向**抵銷該干擾**的方向移動（注意：**僅有溫度改變會改變 $K$ 值**）。\n3. **酸鹼滴定四大關鍵點（以強鹼 $\\text{NaOH}$ 滴定弱酸 $\\text{HA}$ 為例）**：\n   - **起點**：單純弱酸解離，$[\\text{H}^+] \\approx \\sqrt{C_a K_a}$。\n   - **半當量點（加入一半當量強鹼）**：$[\\text{HA}] = [\\text{A}^-]$，構成最佳緩衝溶液，**$\\text{pH} = \\text{p}K_a$**。\n   - **當量點**：$n_{\\text{H}^+} = n_{\\text{OH}^-}$（$M_a V_a n_a = M_b V_b n_b$），溶液含共軛鹼 $\\text{A}^-$ 水解，呈**鹼性（$\\text{pH} > 7$）**。\n   - **過量區**：由過量強鹼 $\\text{OH}^-$ 濃度主導 $\\text{pH}$ 值。"
+        "label": "核心公式",
+        "content_md": "**勒沙特列原理（Le Chatelier's Principle）**：\n當一個已達平衡的系統受到外在條件（**濃度、壓力／體積、溫度**）的改變時，平衡會自動朝向**減弱（抵消）此項改變**的方向移動，直到達成新的平衡狀態。\n\n- **濃度與壓力改變**：可能移動平衡，但**平衡常數 $K$ 不變**。\n- **溫度改變**：升高溫度向**吸熱方向**移動，降低溫度向**放熱方向**移動，且**平衡常數 $K$ 隨之改變**。"
       },
-      "markdown_content": "當可逆反應的**正反應速率等於逆反應速率**（$R_{\\text{正}} = R_{\\text{逆}} \\ne 0$）時，系統進入**動態平衡**，各物質濃度不再隨時間變化。\n\n### 1. 勒沙特列原理（Le Chatelier's Principle）深度解析\n- **濃度改變**：增加反應物濃度（或移走產物），瞬間使 $Q < K$，平衡向右移動；若加入純固體或純液體，因濃度固定不變，**不影響平衡**。\n- **壓力（體積）改變**：定溫下縮小體積（總壓增大），各氣體分壓等比例上升，平衡會向**氣體莫耳數（係數和）較少**的一方移動；若在**定容**下充入惰性氣體（如 $\\text{He}$），各反應氣體分壓不變，**平衡不移動**；若在**定壓**下充入惰性氣體，容器膨脹相當於減壓，平衡向氣體係數和較大的一方移動。\n- **溫度改變**：升高溫度時，正逆速率皆增加，但**吸熱方向**增加幅度更大，故平衡向**吸熱方向**移動。若正反應吸熱（$\\Delta H > 0$），升溫使 $K$ 變大；若正反應放熱（$\\Delta H < 0$），升溫使 $K$ 變小。\n\n### 2. 酸鹼滴定與指示劑選擇\n酸鹼滴定時，當量點前後會出現 $\\text{pH}$ 值急劇跳躍的「**滴定突躍**」，選用指示劑的原則是**指示劑的變色範圍必須落在滴定突躍的垂直區間內**：\n- **強酸滴定強鹼（或反之）**：當量點 $\\text{pH} = 7$，突躍範圍大（約 $\\text{pH } 3 \\sim 11$），**酚酞**（$8.2\\sim 10.0$）與**甲基橙**（$3.1\\sim 4.4$）皆可使用。\n- **強鹼滴定弱酸（如 $\\text{NaOH}$ 滴定 $\\text{CH}_3\\text{COOH}$）**：當量點因醋酸根水解呈鹼性（$\\text{pH} > 7$），突躍偏鹼性區間，應選用**酚酞**（不可用甲基橙）。\n- **強酸滴定弱鹼（如 $\\text{HCl}$ 滴定 $\\text{NH}_3$）**：當量點因銨離子水解呈酸性（$\\text{pH} < 7$），突躍偏酸性區間，應選用**甲基橙**或甲基紅。",
+      "markdown_content": "### 一、壓力與體積改變對氣體平衡的影響\n對於氣體反應（例如 $\\text{N}_2(g) + 3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g)$）：\n1. **縮小容器體積（加壓）**：各氣體分壓同時上升，系統朝向**氣體總莫耳數（係數和）較少**的一方移動（此例向右移動）。\n2. **定容下通入惰性氣體（如 $\\text{He}$、$\\text{Ar}$）**：雖然總壓增大，但**各反應氣體的分壓與濃度完全沒變**，故**平衡不移動**。\n3. **定壓下通入惰性氣體**：為維持總壓固定，容器體積必須膨脹，等效於**減壓**，平衡朝向氣體總莫耳數較多的一方移動。\n\n### 二、純固體與純液體的增減\n在異相平衡（如 $\\text{CaCO}_3(s) \\rightleftharpoons \\text{CaO}(s) + \\text{CO}_2(g)$）中，增減純固體或純液體的量，因不改變其濃度與分壓，故**不會使平衡移動**。",
       "tables": [
         {
-          "caption": "外在干擾對可逆反應平衡移動與平衡常數 K 的影響總表",
+          "caption": "外在干擾因素對化學平衡移動與平衡常數 K 的影響總表",
           "headers": [
-            "外在條件改變",
+            "干擾因素",
             "平衡移動方向",
-            "平衡常數 K 是否改變",
-            "常見考題陷阱"
+            "平衡常數 $K$ 是否改變"
           ],
           "rows": [
             [
-              "加入反應物氣體（定溫定容）",
+              "增加反應物濃度（或移除產物）",
               "向右移動",
-              "不變",
-              "反應物轉換率下降，但產物生成量增加"
+              "不變"
             ],
             [
-              "縮小容器體積（定溫加壓）",
-              "向氣體係數和較小處移動",
-              "不變",
-              "若兩側氣體係數和相等（$\\Delta n = 0$），平衡不移動"
+              "縮小容器體積（增壓）",
+              "向氣體係數和較少的一方移動",
+              "不變"
             ],
             [
-              "定容下通入惰性氣體 $\\text{Ar}$",
+              "定容通入惰性氣體",
               "不移動",
-              "不變",
-              "總壓雖上升，但各反應氣體分壓與濃度皆未變"
+              "不變"
             ],
             [
               "升高溫度",
               "向吸熱方向移動",
-              "改變（吸熱反應 $K$ 變大；放熱反應 $K$ 變小）",
-              "唯一會改變平衡常數 $K$ 數值的變因"
+              "改變（吸熱 $K$ 變大、放熱 $K$ 變小）"
             ],
             [
               "加入催化劑",
-              "不移動",
-              "不變",
-              "正逆反應速率等倍加快，僅縮短達平衡所需時間"
+              "不移動（正逆速率同等加快）",
+              "不變"
             ]
           ]
         }
@@ -157,30 +150,99 @@
       "visuals": [
         {
           "visual_id": "v2-1",
-          "kind": "svg",
-          "caption": "圖 2-1-2：以 0.1 M NaOH 滴定同濃度、同體積之強酸 (HCl) 與弱酸 (CH₃COOH) 的滴定曲線對照",
-          "alt_text": "pH 值對加入 NaOH 體積作圖，顯示弱酸起始 pH 較高、半當量點為緩衝區且當量點 pH 大於 7，強酸當量點 pH 等於 7 且突躍較大",
-          "code": "<svg viewBox=\"0 0 470 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Axes -->\n  <line x1=\"55\" y1=\"210\" x2=\"420\" y2=\"210\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"55\" y1=\"210\" x2=\"55\" y2=\"20\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"420,206 429,210 420,214\" fill=\"#1f2937\"/>\n  <polygon points=\"51,20 55,11 59,20\" fill=\"#1f2937\"/>\n  <text x=\"435\" y=\"214\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">V<tspan baseline-shift=\"sub\" font-size=\"70%\">NaOH</tspan></text>\n  <text x=\"38\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">pH</text>\n\n  <!-- pH=7 reference and Equivalence volume dashed line -->\n  <line x1=\"55\" y1=\"115\" x2=\"405\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1.3\" stroke-dasharray=\"4,4\"/>\n  <text x=\"48\" y=\"119\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">7</text>\n  <line x1=\"245\" y1=\"210\" x2=\"245\" y2=\"35\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-dasharray=\"4,4\"/>\n  <text x=\"245\" y=\"227\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">當量點體積 V<tspan baseline-shift=\"sub\" font-size=\"70%\">e</tspan></text>\n\n  <!-- Half equivalence line -->\n  <line x1=\"150\" y1=\"210\" x2=\"150\" y2=\"145\" stroke=\"#d97706\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <text x=\"150\" y=\"227\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">0.5 V<tspan baseline-shift=\"sub\" font-size=\"70%\">e</tspan></text>\n\n  <!-- Phenolphthalein shaded band pH 8.2-10.0 -->\n  <rect x=\"55\" y=\"74\" width=\"350\" height=\"24\" fill=\"#fce7f3\" opacity=\"0.65\"/>\n  <text x=\"398\" y=\"90\" text-anchor=\"end\" font-size=\"10\" font-weight=\"bold\" fill=\"#be185d\">酚酞變色區 (8.2~10.0)</text>\n\n  <!-- Strong acid curve (HCl): starts low (y=196) -->\n  <path d=\"M 55 196 C 120 193, 210 185, 238 165 C 245 140, 245 90, 252 60 C 268 42, 330 38, 405 36\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <!-- Weak acid curve (CH3COOH): starts higher (y=168), buffer plateau around y=145 -->\n  <path d=\"M 55 168 C 85 154, 120 148, 150 144 C 190 139, 228 130, 240 112 C 246 95, 247 75, 255 58 C 272 42, 330 38, 405 36\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n\n  <!-- Key points -->\n  <circle cx=\"245\" cy=\"115\" r=\"4\" fill=\"#2563eb\"/>\n  <circle cx=\"245\" cy=\"92\" r=\"4\" fill=\"#dc2626\"/>\n  <circle cx=\"150\" cy=\"144\" r=\"4\" fill=\"#d97706\"/>\n\n  <!-- Annotations -->\n  <text x=\"150\" y=\"132\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#b45309\">半當量點 (pH = pKₐ)</text>\n  <text x=\"256\" y=\"95\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">弱酸當量點 (pH &gt; 7)</text>\n  <text x=\"256\" y=\"122\" font-size=\"10\" font-weight=\"bold\" fill=\"#2563eb\">強酸當量點 (pH = 7)</text>\n  <text x=\"102\" y=\"190\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">強酸 (HCl)</text>\n  <text x=\"82\" y=\"148\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">弱酸</text>\n</svg>"
+          "kind": "mermaid",
+          "caption": "圖 2-1-2：通入惰性氣體與溫度改變對平衡影響判別決策圖",
+          "alt_text": "區分定容或定壓通入惰氣，以及升溫向吸熱方向移動並改變 K 值的判斷流程",
+          "code": "flowchart TD\n  A[\"平衡系統受到外在干擾\"] --> B{\"干擾類型\"}\n  B -->|\"定容通入惰性氣體\"| C[\"各物質分壓不變<br/>平衡不移動\"]\n  B -->|\"定壓通入惰性氣體\"| D[\"體積膨脹等同減壓<br/>向氣體係數和較多方移動\"]\n  B -->|\"升高溫度\"| E[\"向吸熱方向移動<br/>且平衡常數 K 改變\"]"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「強鹼滴定弱酸到達當量點時，因為酸與鹼莫耳數剛好完全中和，所以溶液一定是中性（$\\text{pH} = 7$）。」",
-          "correction": "錯！「當量點」指的是酸與鹼恰好**完全反應**的點（莫耳當量數相等），但此時溶液並非純水，而是生成了弱酸的共軛鹼（例如 $\\text{CH}_3\\text{COO}^-$），共軛鹼會與水發生水解產生 $\\text{OH}^-$，使溶液呈現**鹼性（$\\text{pH} > 7$）**！"
+          "myth": "只要看到題目說「系統總壓增加了」，平衡就一定會往氣體係數和較少的方向移動。",
+          "correction": "錯！必須先確認總壓增加的原因：若是「縮小體積」才會向係數和較少方移動；若是「定容下通入惰性氣體」，總壓雖增但各氣體分壓不變，平衡**不移動**。"
         },
         {
-          "myth": "「在密閉剛性容器（體積不變）的平衡系統 $\\text{N}_2(g) + 3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g)$ 中通入氦氣 $\\text{He}$，因為總壓變大，平衡會向右移動。」",
-          "correction": "錯！平衡移動取決於各參與反應氣體的**分壓（或濃度）**是否改變。在**定容**下通入不反應的氦氣，總壓雖上升，但 $\\text{N}_2, \\text{H}_2, \\text{NH}_3$ 的莫耳數與容器體積皆未變，各成分分壓完全不變（$Q_p = K_p$），因此**平衡不移動**。"
+          "myth": "平衡移動抵消外在改變後，該物質的濃度會完全回到改變前的原始數值。",
+          "correction": "錯！勒沙特列原理只是「部分減弱」改變，無法完全抵消。例如增加 $\\text{A}$ 的濃度使平衡向右移後，新平衡時的 $[\\text{A}]$ 仍會高於原本的平衡濃度。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e2-1",
-          "title": "範例 2：弱酸滴定過程之緩衝區與當量點 pH 計算",
-          "problem_md": "在 $25^\\circ\\text{C}$ 時，以 $0.10\\text{ M}$ 的 $\\text{NaOH}(aq)$ 滴定 $20.0\\text{ mL}$、$0.10\\text{ M}$ 的醋酸（$\\text{CH}_3\\text{COOH}$，$K_a = 1.8 \\times 10^{-5}$，取 $\\log 1.8 \\approx 0.26$，$\\log 5 \\approx 0.70$）。試求：\n(1) 加入 $10.0\\text{ mL}$ $\\text{NaOH}$ 時，溶液的 $\\text{pH}$ 值。\n(2) 到達當量點時需加入多少 $\\text{mL}$ $\\text{NaOH}$？此時溶液呈酸性、中性或鹼性？約為 $\\text{pH}$ 多少？（已知 $K_w = 1.0 \\times 10^{-14}$）",
-          "hint_md": "(1) 先算酸鹼莫耳數並發現剛好為半當量點，直接套用緩衝公式 $\\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{A}^-]}{[\\text{HA}]}$；(2) 當量點時僅剩醋酸鈉水解，$K_b = \\frac{K_w}{K_a}$。",
-          "solution_md": "1. **加入 $10.0\\text{ mL}$ $\\text{NaOH}$ 時（半當量點）**：\n   - 原有 $\\text{CH}_3\\text{COOH}$ 莫耳數 $= 0.10 \\times 20.0 = 2.0\\text{ mmol}$\n   - 加入 $\\text{OH}^-$ 莫耳數 $= 0.10 \\times 10.0 = 1.0\\text{ mmol}$\n   - 中和反應後剩餘 $\\text{CH}_3\\text{COOH} = 1.0\\text{ mmol}$，生成 $\\text{CH}_3\\text{COO}^- = 1.0\\text{ mmol}$。\n   - 代入緩衝公式：\n     $$\\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{CH}_3\\text{COO}^-]}{[\\text{CH}_3\\text{COOH}]} = -\\log(1.8 \\times 10^{-5}) + \\log 1 = (5 - 0.26) + 0 = 4.74$$\n2. **到達當量點時**：\n   - 莫耳數相等：$0.10 \\times V_b = 0.10 \\times 20.0 \\implies V_b = 20.0\\text{ mL}$。\n   - 總體積 $V_{\\text{總}} = 20.0 + 20.0 = 40.0\\text{ mL}$，生成 $\\text{CH}_3\\text{COO}^-$ 濃度為：\n     $$C = \\frac{2.0\\text{ mmol}}{40.0\\text{ mL}} = 0.050\\text{ M}$$\n   - 醋酸根水解常數 $K_h = K_b = \\frac{K_w}{K_a} = \\frac{1.0 \\times 10^{-14}}{1.8 \\times 10^{-5}} = \\frac{1}{1.8} \\times 10^{-9} \\approx 5.56 \\times 10^{-10}$。\n   - 故 $[\\text{OH}^-] \\approx \\sqrt{C K_b} = \\sqrt{0.050 \\times \\frac{10^{-9}}{1.8}} = \\sqrt{\\frac{5.0}{1.8} \\times 10^{-11}} = \\sqrt{2.78 \\times 10^{-11}} = \\sqrt{27.8 \\times 10^{-12}} \\approx 5.27 \\times 10^{-6}\\text{ M}$。\n   - $\\text{pOH} \\approx 6 - \\log 5.27 \\approx 5.28 \\implies \\text{pH} = 14 - 5.28 = 8.72 > 7$（呈鹼性）。",
-          "answer_md": "(1) $\\text{pH}=4.74$；(2) $20.0\\text{ mL}$，呈鹼性，$\\text{pH}\\approx8.72$"
+          "title": "範例 1：工業哈柏法製氨的平衡條件分析",
+          "problem_md": "工業上以哈柏法合成氨氣：$\\text{N}_2(g) + 3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g), \\quad \\Delta H = -92\\ \\text{kJ}$。若欲同時提高氨氣的**平衡產率**（使平衡向右移動）與**反應速率**，在定溫或調溫下應如何設計壓力與催化劑條件？",
+          "hint_md": "從正反應氣體係數和變化（$4 \\to 2$）與放熱特性（$\\Delta H < 0$）分析；同時注意低溫雖利於產率但速率太慢。",
+          "solution_md": "1. **壓力條件（高壓）**：\n   反應物氣體共 $4\\ \\text{mol}$，產物僅 $2\\ \\text{mol}$，故採用**高壓**可使平衡向右移動，且同時提高反應物濃度使反應速率加快。\n2. **溫度與催化劑折衷**：\n   正反應為放熱（$\\Delta H < 0$），低溫雖有利於平衡向右（$K$ 變大），但低溫會使反應速率過慢。因此工業上採用**適中溫度（約 $400\\text{–}500^\\circ\\text{C}$）搭配鐵粉催化劑**，以兼顧產率與經濟速率。",
+          "answer_md": "採高壓、適中溫度（約 $400\\text{–}500^\\circ\\text{C}$）並使用鐵催化劑"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：弱酸鹼解離、緩衝溶液與酸鹼滴定曲線",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **水的離子積**（$25^\\circ\\text{C}$）：$K_w = [\\text{H}^+][\\text{OH}^-] = 1.0 \\times 10^{-14}$，$\\text{pH} + \\text{pOH} = 14$。\n2. **單質子弱酸解離**（$K_a \\ll C_a$）：$[\\text{H}^+] \\approx \\sqrt{K_a C_a}$。\n3. **緩衝溶液（韓德森－哈塞爾巴赫方程式）**：$\\text{pH} = \\text{p}K_a + \\log\\dfrac{[\\text{A}^-]}{[\\text{HA}]}$。\n4. **酸鹼滴定當量點**：$n_a M_a V_a = n_b M_b V_b$（$n_a, n_b$ 為酸鹼可提供之 $\\text{H}^+$、$\\text{OH}^-$ 數）。"
+      },
+      "markdown_content": "### 一、酸鹼滴定曲線的四大關鍵點（以強鹼 $\\text{NaOH}$ 滴定弱酸 $\\text{CH}_3\\text{COOH}$ 為例）\n1. **起點**：純弱酸溶液，$[\\text{H}^+] \\approx \\sqrt{K_a C_a}$。\n2. **緩衝區與半當量點**：加入強鹼尚未達當量點前，溶液中同時存在未反應弱酸 $\\text{HA}$ 與生成之共軛鹼 $\\text{A}^-$，形成**緩衝溶液**（能抵抗少量酸鹼使 $\\text{pH}$ 變化不大）。在**半當量點**時 $[\\text{HA}] = [\\text{A}^-]$，故 $\\text{pH} = \\text{p}K_a$。\n3. **當量點**：酸鹼莫耳當量數相等，溶液僅剩共軛鹼 $\\text{CH}_3\\text{COO}^-$，因水解產生 $\\text{OH}^-$ 而使**當量點 $\\text{pH} > 7$**（呈弱鹼性），故指示劑應選變色範圍在鹼性的**酚酞**（$\\text{pH}\\ 8.2\\text{–}10.0$）。",
+      "tables": [
+        {
+          "caption": "三種常見酸鹼滴定類型之當量點 pH 與適用指示劑對照表",
+          "headers": [
+            "滴定組合",
+            "當量點主要物種",
+            "當量點 $\\text{pH}$",
+            "建議酸鹼指示劑"
+          ],
+          "rows": [
+            [
+              "強酸＋強鹼（如 $\\text{HCl} + \\text{NaOH}$）",
+              "中性鹽類（不水解）",
+              "$\\text{pH} = 7.0$",
+              "酚酞或甲基橙皆可"
+            ],
+            [
+              "強鹼滴定弱酸（如 $\\text{NaOH} + \\text{CH}_3\\text{COOH}$）",
+              "弱酸之共軛鹼（如 $\\text{CH}_3\\text{COO}^-$）",
+              "$\\text{pH} > 7.0$（鹼性）",
+              "酚酞（鹼性變色範圍）"
+            ],
+            [
+              "強酸滴定弱鹼（如 $\\text{HCl} + \\text{NH}_3$）",
+              "弱鹼之共軛酸（如 $\\text{NH}_4^+$）",
+              "$\\text{pH} < 7.0$（酸性）",
+              "甲基橙或甲基紅（酸性變色範圍）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 2-1-3：強鹼（NaOH）滴定弱酸（CH3COOH）之滴定曲線與關鍵點示意圖",
+          "alt_text": "橫軸為加入 NaOH 體積 V，縱軸為 pH，標示半當量點 pH = pKa 與當量點 pH 大於 7 的突躍區",
+          "code": "<svg viewBox=\"0 0 560 220\" width=\"560\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"axK3\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#334155\"/></marker>\n  </defs>\n  <line x1=\"60\" y1=\"185\" x2=\"350\" y2=\"185\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#axK3)\"/>\n  <line x1=\"60\" y1=\"185\" x2=\"60\" y2=\"20\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#axK3)\"/>\n  <text x=\"356\" y=\"190\" font-size=\"12\" fill=\"#1e293b\">V<tspan dy=\"3\" font-size=\"80%\">NaOH</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"52\" y=\"16\" font-size=\"12\" fill=\"#1e293b\">pH</text>\n  <line x1=\"60\" y1=\"102\" x2=\"340\" y2=\"102\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <text x=\"48\" y=\"106\" text-anchor=\"end\" font-size=\"11\" fill=\"#475569\">7</text>\n  <path d=\"M 60,152 Q 110,126 190,118 Q 218,112 222,72 Q 226,42 330,36\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n  <circle cx=\"141\" cy=\"123\" r=\"4\" fill=\"#059669\"/>\n  <circle cx=\"222\" cy=\"80\" r=\"4.5\" fill=\"#dc2626\"/>\n  <line x1=\"141\" y1=\"123\" x2=\"141\" y2=\"185\" stroke=\"#059669\" stroke-width=\"1.2\" stroke-dasharray=\"3,2\"/>\n  <line x1=\"222\" y1=\"80\" x2=\"222\" y2=\"185\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"3,2\"/>\n  <text x=\"141\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" fill=\"#059669\">½ V<tspan dy=\"3\" font-size=\"80%\">eq</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"222\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">V<tspan dy=\"3\" font-size=\"80%\">eq</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"141\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">pH = pK<tspan dy=\"3\" font-size=\"80%\">a</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"235\" y=\"80\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">當量點 (pH &gt; 7)</text>\n  <rect x=\"372\" y=\"42\" width=\"175\" height=\"125\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"384\" y=\"68\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">滴定曲線重點</text>\n  <text x=\"384\" y=\"94\" font-size=\"11\" fill=\"#059669\">1. 半當量點緩衝能力最強</text>\n  <text x=\"384\" y=\"118\" font-size=\"11\" fill=\"#dc2626\">2. 當量點因水解呈鹼性</text>\n  <text x=\"384\" y=\"142\" font-size=\"11\" fill=\"#1d4ed8\">3. 適用酚酞當指示劑</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "所有酸鹼滴定達到當量點時，溶液的 $\\text{pH}$ 值一定都等於 $7$。",
+          "correction": "錯！只有「強酸＋強鹼」當量點呈中性（$\\text{pH} = 7$）；強鹼滴定弱酸當量點因共軛鹼水解呈**鹼性（$\\text{pH} > 7$）**，強酸滴定弱鹼當量點則呈**酸性（$\\text{pH} < 7$）**。"
+        },
+        {
+          "myth": "只要把強酸與強鹼混合，就能配製出緩衝溶液。",
+          "correction": "錯！緩衝溶液必須由「弱酸＋其共軛鹼鹽」或「弱鹼＋其共軛酸鹽」組成；純強酸與強鹼混合不具備緩衝能力。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：弱酸與強鹼混合形成緩衝溶液之 pH 值計算",
+          "problem_md": "在 $25^\\circ\\text{C}$ 下，將 $100\\ \\text{mL}$、$0.20\\ \\text{M}$ 的醋酸（$\\text{CH}_3\\text{COOH}$，$K_a = 1.8 \\times 10^{-5}$，$\\text{p}K_a \\approx 4.74$）與 $100\\ \\text{mL}$、$0.10\\ \\text{M}$ 的氫氧化鈉（$\\text{NaOH}$）溶液混合。試求混合後溶液的 $\\text{pH}$ 值為何？",
+          "hint_md": "先算反應後剩餘弱酸與生成共軛鹼的莫耳數，恰好為半當量點（$[\\text{HA}] = [\\text{A}^-]$），可直接套用 $\\text{pH} = \\text{p}K_a$。",
+          "solution_md": "1. **計算反應前後莫耳數**：\n   - 初始醋酸：$0.20 \\times 0.100 = 0.020\\ \\text{mol}$\n   - 加入 $\\text{NaOH}$：$0.10 \\times 0.100 = 0.010\\ \\text{mol}$\n   反應 $\\text{CH}_3\\text{COOH} + \\text{OH}^- \\to \\text{CH}_3\\text{COO}^- + \\text{H}_2\\text{O}$ 後：\n   剩餘 $\\text{CH}_3\\text{COOH} = 0.010\\ \\text{mol}$，生成 $\\text{CH}_3\\text{COO}^- = 0.010\\ \\text{mol}$。\n2. **代入緩衝溶液公式**：\n   $$\\text{pH} = \\text{p}K_a + \\log\\frac{0.010}{0.010} = \\text{p}K_a + 0 = 4.74$$",
+          "answer_md": "$\\text{pH} = 4.74$"
         }
       ]
     }
@@ -190,35 +252,70 @@
       "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "在定容密閉容器中發生反應 $2\\text{SO}_2(g) + \\text{O}_2(g) \\rightleftharpoons 2\\text{SO}_3(g) + \\text{熱量}$，已達平衡。若欲同時提高 $\\text{SO}_3$ 的產率與正反應速率，下列哪項操作最恰當？",
+      "question_md": "某放射性同位素進行一級衰變反應，其半衰期為 $10$ 分鐘。若最初樣品濃度為 $0.80\\ \\text{M}$，經過 $30$ 分鐘後，該物質剩餘的濃度為何？",
       "options": [
-        "(A) 升高系統溫度",
-        "(B) 加入合適的催化劑（如 $\\text{V}_2\\text{O}_5$）",
-        "(C) 定溫定容下通入大量氦氣",
-        "(D) 定溫下縮小容器體積以增大壓力"
+        "(A) $0.40\\ \\text{M}$",
+        "(B) $0.20\\ \\text{M}$",
+        "(C) $0.10\\ \\text{M}$",
+        "(D) $0.05\\ \\text{M}$"
       ],
-      "answer": "(D)",
-      "explanation_md": "(A) 此為放熱反應，升溫會使平衡向左移動，降低 $\\text{SO}_3$ 產率；(B) 催化劑僅加快達平衡速率，不改變平衡產率；(D) 定溫縮小體積使各氣體分壓增大，正逆反應速率皆提高，且平衡向氣體係數和較小（右方：$3 \\to 2$）移動，提高 $\\text{SO}_3$ 產率；(C) 定容通入氦氣不改變各成分分壓，速率與平衡皆不變。",
-      "answer_type": "single_choice"
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "經過 $30$ 分鐘相當於經歷 $30 / 10 = 3$ 個半衰期，剩餘濃度為 $0.80 \\times \\left(\\dfrac{1}{2}\\right)^3 = 0.10\\ \\text{M}$。"
     },
     {
       "exercise_id": "ex2",
-      "type": "fill_in",
+      "type": "single_choice",
       "level": "intermediate",
-      "question_md": "某放射性同位素進行一級衰變反應，經測得其半生期為 $12\\text{ 天}$。若取初濃度為 $0.80\\text{ M}$ 的樣品，則經過 $36\\text{ 天}$ 後，此樣品的剩餘濃度為多少 $\\text{M}$？（填小數）",
-      "answer": "0.10",
-      "explanation_md": "一級反應的半生期為定值 $t_{1/2} = 12\\text{ 天}$。經過 $36\\text{ 天}$ 共歷經 $\\frac{36}{12} = 3$ 個半生期，剩餘濃度為 $0.80 \\times \\left(\\frac{1}{2}\\right)^3 = 0.80 \\times \\frac{1}{8} = 0.10\\text{ M}$。",
-      "answer_type": "fill_in"
+      "question_md": "已知可逆反應 $2\\text{NO}_2(g)\\text{（紅棕色）} \\rightleftharpoons \\text{N}_2\\text{O}_4(g)\\text{（無色）}, \\quad \\Delta H < 0$ 在密閉容器中已達平衡。若欲使容器內氣體顏色**變深**（平衡向左移動），下列操作何者正確？",
+      "options": [
+        "(A) 升高反應溫度",
+        "(B) 縮小容器體積",
+        "(C) 在定容下通入少量氬氣（$\\text{Ar}$）",
+        "(D) 加入適當的正催化劑"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "正反應為放熱（$\\Delta H < 0$），故逆反應為吸熱。升高溫度使平衡向吸熱方向（向左）移動，產生更多紅棕色的 $\\text{NO}_2$ 使顏色變深。(B) 縮小體積向係數和少方（右）移動；(C)(D) 均不移動平衡。"
     },
     {
       "exercise_id": "ex3",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "以 $0.10\\ \\text{M}$ 的 $\\text{NaOH}(aq)$ 滴定 $25.0\\ \\text{mL}$、$0.10\\ \\text{M}$ 的醋酸（$\\text{CH}_3\\text{COOH}$，$K_a = 1.8 \\times 10^{-5}$），下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 加入 $12.5\\ \\text{mL}$ 的 $\\text{NaOH}(aq)$ 時，溶液具有最佳緩衝能力且 $\\text{pH} = \\text{p}K_a$",
+        "(B) 達到當量點時，溶液中主要陰離子為 $\\text{CH}_3\\text{COO}^-$，因水解呈弱鹼性",
+        "(C) 達到當量點時，溶液呈現中性（$\\text{pH} = 7.0$）",
+        "(D) 達到當量點共需消耗 $25.0\\ \\text{mL}$ 的 $\\text{NaOH}(aq)$",
+        "(E) 本滴定最適合選用變色範圍在 $\\text{pH}\\ 3.1\\text{–}4.4$ 的甲基橙作為指示劑"
+      ],
+      "answer": "(A)(B)(D)",
+      "answer_display": "(A)(B)(D)",
+      "explanation_md": "(D)(A)(B) 皆正確。(C) 錯誤，當量點因 $\\text{CH}_3\\text{COO}^-$ 水解使 $\\text{pH} > 7$。(E) 錯誤，弱酸強鹼滴定應選用鹼性變色範圍的酚酞。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "取 $20.0\\ \\text{mL}$ 未知濃度的硫酸（$\\text{H}_2\\text{SO}_4$）溶液，恰需 $30.0\\ \\text{mL}$、$0.20\\ \\text{M}$ 的 $\\text{NaOH}(aq)$ 完全中和。試求該硫酸溶液的體積莫耳濃度為多少 $\\text{M}$？",
+      "answer": "0.15 M",
+      "answer_display": "$0.15\\ \\text{M}$",
+      "explanation_md": "硫酸為二元強酸（$n_a = 2$），由當量公式 $n_a M_a V_a = n_b M_b V_b$：$2 \\times M_a \\times 20.0 = 1 \\times 0.20 \\times 30.0 \\implies 40 M_a = 6.0 \\implies M_a = 0.15\\ \\text{M}$。"
+    },
+    {
+      "exercise_id": "ex5",
       "type": "calculation",
       "level": "advanced",
-      "question_md": "已知草酸（$\\text{H}_2\\text{C}_2\\text{O}_4$，二質子弱酸）在工業上常用強鹼滴定分析含量。若取 $25.0\\text{ mL}$ 未知濃度的草酸水溶液，以 $0.20\\text{ M}$ 的 $\\text{NaOH}(aq)$ 滴定至**第二當量點**（完全中和為 $\\text{C}_2\\text{O}_4^{2-}$）時，共用去 $30.0\\text{ mL}$ 的 $\\text{NaOH}(aq)$。求原草酸水溶液的體積莫耳濃度為何？（以 $\\text{M}$ 表示）",
-      "answer": "0.12 M",
-      "explanation_md": "草酸為二質子酸（$n_a = 2$），氫氧化鈉為一元強鹼（$n_b = 1$）。到達完全中和當量點時，$n_{\\text{H}^+} = n_{\\text{OH}^-}$，即 $M_a V_a \\times 2 = M_b V_b \\times 1$。代入數值：$M_a \\times 25.0 \\times 2 = 0.20 \\times 30.0 \\times 1 \\implies 50.0 M_a = 6.0 \\implies M_a = 0.12\\text{ M}$。",
-      "answer_type": "calculation"
+      "question_md": "定溫下某反應 $\\text{X} + \\text{Y} \\to \\text{Z}$ 的實驗速率定律式已知為 $r = k[\\text{X}][\\text{Y}]$。當 $[\\text{X}] = 0.25\\ \\text{M}$ 且 $[\\text{Y}] = 0.40\\ \\text{M}$ 時，測得反應速率為 $0.040\\ \\text{M/s}$。試求該溫度下的速率常數 $k$ 值（含單位）為何？",
+      "answer": "0.40 M⁻¹ s⁻¹",
+      "answer_display": "$0.40\\ \\text{M}^{-1}\\cdot\\text{s}^{-1}$",
+      "explanation_md": "代入 $r = k[\\text{X}][\\text{Y}]$：$0.040 = k \\times 0.25 \\times 0.40 = 0.10k \\implies k = 0.40\\ \\text{M}^{-1}\\cdot\\text{s}^{-1}$。"
     }
   ],
-  "extensions": []
+  "prerequisite_notes": [
+    "化學平衡常數 Kc、Kp 與反應商 Q",
+    "對數運算與 pH 值定義（pH = -log[H+]）",
+    "化學計量與體積莫耳濃度換算"
+  ]
 }

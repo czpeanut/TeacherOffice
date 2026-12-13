@@ -19,53 +19,55 @@
       "108課綱",
       "選修物理I",
       "牛頓運動定律",
-      "摩擦力",
-      "向心力",
       "簡諧運動",
+      "單擺",
       "克卜勒定律",
       "萬有引力"
     ],
-    "estimated_minutes": 40
+    "estimated_minutes": 50
   },
+  "learning_objectives": [
+    "能正確繪製物體與連接體系統的受力分析圖（Free-Body Diagram），並運用牛頓第二定律求解加速度與內力",
+    "理解簡諧運動的運動學與動力學特徵，能推導並應用彈簧振子與單擺的週期公式",
+    "掌握克卜勒行星運動三大定律與萬有引力定律，能計算人造衛星的軌道速率與週期比值"
+  ],
   "prerequisites": [],
-  "prerequisite_notes": [],
   "concepts": [
     {
-      "concept_id": "c-01",
-      "title": "觀念一：牛頓運動三定律、力圖分析與週期運動動力學",
+      "concept_id": "c1",
+      "title": "觀念一：牛頓運動定律、摩擦力與連接體分析",
       "highlight_box": {
-        "label": "動力學與週期運動必背公式",
-        "content_md": "1. **牛頓第二定律**：作用於質點的所有外力之向量和（合力）等於質量與加速度乘積：$$\\vec{F}_{\\text{合}} = m\\vec{a}$$（SI 單位：$1\\text{ N} = 1\\text{ kg}\\cdot\\text{m/s}^2$）。\n2. **摩擦力與彈力**：靜摩擦力 $0 \\le f_s \\le f_{s,\\max} = \\mu_s N$；動摩擦力 $f_k = \\mu_k N$（通常 $\\mu_s > \\mu_k$）；理想彈簧回復力 $F = -kx$。\n3. **等速率圓周運動向心力**：合力在法線方向（指向圓心）的分量提供向心力：$$F_c = ma_c = m\\frac{v^2}{r} = m\\omega^2 r = m\\frac{4\\pi^2 r}{T^2}$$\n4. **簡諧運動（SHM）週期**：受線性回復力 $F = -kx$（或 $a = -\\omega^2 x$）時，週期與振幅無關：$$T_{\\text{彈簧}} = 2\\pi\\sqrt{\\frac{m}{k}},\\qquad T_{\\text{單擺（小擺角）}} = 2\\pi\\sqrt{\\frac{L}{g}}$$"
+        "label": "核心公式",
+        "content_md": "1. **牛頓第二運動定律**：$\\vec{F}_{\\text{net}} = \\sum \\vec{F} = m\\vec{a}$（整體法與隔離法並用）。\n2. **摩擦力**：\n   - 靜摩擦力：$0 \\le f_s \\le f_{s,\\max} = \\mu_s N$（大小隨外力調整，與相對運動趨勢反向）。\n   - 動摩擦力：$f_k = \\mu_k N$（定值，通常 $\\mu_k < \\mu_s$）。"
       },
-      "markdown_content": "動力學探討「力如何改變物體的運動狀態」。解題的標準程序（SOP）為：**選定研究對象 $\\to$ 畫出完整受力圖（Free-Body Diagram）$\\to$ 建立正交坐標軸（沿加速度方向與垂直加速度方向）$\\to$ 分軸列式 $\\sum F_x = ma_x,\\ \\sum F_y = ma_y$**。\n\n### 1. 牛頓第一、三定律與連接體分析法\n- **慣性參考系**：牛頓運動定律僅在慣性坐標系中直接成立（非慣性系須引入假想力）。\n- **作用力與反作用力**：必為**同性質**（如重力對重力、正向力對正向力）、大小相等、方向相反、同時發生且**分別作用在兩個不同物體上**，因此**絕不會互相抵銷**。\n- **系統法與隔離法**：遇到多物體連接運動（且加速度相同）時，先將全部物體視為「**整體系統**」，內力（繩張力、接觸正向力）相互抵銷，迅速求出共同加速度 $a$；再單獨「**隔離**」其中一物體，即可求出各段內力。\n\n### 2. 週期運動（圓周運動與簡諧運動）的受力本質\n- **圓錐擺**：繩張力 $T$ 的鉛直分量平衡重力（$T\\cos\\theta = mg$），水平分量充當向心力（$T\\sin\\theta = m\\omega^2 r$，其中 $r = L\\sin\\theta$），聯立得 $\\tan\\theta = \\frac{v^2}{gr}$ 與週期 $T_0 = 2\\pi\\sqrt{\\frac{L\\cos\\theta}{g}}$。\n- **簡諧運動與參考圓投影**：等速率圓周運動在直徑上的正射影即為簡諧運動（$\\omega = \\frac{2\\pi}{T}$），端點處速度為 $0$、加速度量值最大（$a_{\\max} = \\omega^2 R$）；平衡點處加速度為 $0$、速率最大（$v_{\\max} = \\omega R$）。",
+      "markdown_content": "### 一、受力分析的標準步驟（隔離法與整體法）\n處理多個物體相連（如滑輪組、疊放木塊）的系統問題時：\n1. **整體法**：若系統內各物體加速度相同，先將整體視為單一質點（質量 $M_{\\text{總}}$），內部張力或正向力互相抵消，直接求出系統加速度 $a = \\dfrac{F_{\\text{外}}}{M_{\\text{總}}}$。\n2. **隔離法**：再單獨隔離其中一個物體繪製力圖，代入已求得的加速度 $a$，即可解出繩張力 $T$ 或物體間的正向力 $N$。\n\n### 二、斜面受力分解與電梯視重\n- **傾角 $\\theta$ 的斜面**：將重力 $mg$ 分解為沿斜面向下的下滑分力 $mg\\sin\\theta$，以及垂直斜面的分力 $mg\\cos\\theta$。\n- **電梯視重**：體重計的讀數為人所受的**正向力 $N$**。當電梯以加速度 $a$ 向上加速時，$N = m(g + a)$（超重）；向下加速時，$N = m(g - a)$（失重）。",
       "tables": [
         {
-          "caption": "常見週期運動的向心力 / 回復力來源與關鍵關係表",
+          "caption": "靜摩擦力與動摩擦力性質比較表",
           "headers": [
-            "週期運動模型",
-            "提供向心 / 回復力的真實作用力",
-            "核心動力學方程式"
+            "比較項目",
+            "靜摩擦力 $f_s$",
+            "最大靜摩擦力 $f_{s,\\max}$",
+            "動摩擦力 $f_k$"
           ],
           "rows": [
             [
-              "水平路面汽車轉彎",
-              "地面給輪胎的**靜摩擦力** $f_s$",
-              "$f_s = m\\frac{v^2}{r} \\le \\mu_s mg \\implies v_{\\max} = \\sqrt{\\mu_s g r}$"
+              "發生條件",
+              "接觸面有相對運動趨勢但靜止",
+              "物體即將開始滑動的臨界瞬間",
+              "接觸面發生相對滑動"
             ],
             [
-              "斜坡賽道傾斜轉彎（無摩擦）",
-              "地面**正向力 $N$** 的水平分量",
-              "$N\\sin\\theta = m\\frac{v^2}{r},\\ N\\cos\\theta = mg \\implies \\tan\\theta = \\frac{v^2}{gr}$"
+              "大小決定方式",
+              "依靜力平衡由外力決定",
+              "$f_{s,\\max} = \\mu_s N$",
+              "$f_k = \\mu_k N$"
             ],
             [
-              "圓錐擺（水平圓周）",
-              "**繩張力 $T$** 的水平分量",
-              "$T\\sin\\theta = m\\omega^2 (L\\sin\\theta),\\ T\\cos\\theta = mg$"
-            ],
-            [
-              "水平彈簧簡諧運動",
-              "彈簧**彈力** $F = -kx$",
-              "$m a = -k x \\implies T = 2\\pi\\sqrt{\\frac{m}{k}}$"
+              "與正向力 $N$ 關係",
+              "無固定比例（僅上限相關）",
+              "與正向力 $N$ 成正比",
+              "與正向力 $N$ 成正比"
             ]
           ]
         }
@@ -74,87 +76,71 @@
         {
           "visual_id": "v1-1",
           "kind": "svg",
-          "caption": "圖 1-2-1：斜面滑動受力分解圖（左）與圓錐擺向心力來源示意圖（右）",
-          "alt_text": "左側為傾角 theta 的斜面上木塊受重力 mg 分解為沿斜面 mgsin(theta) 與垂直斜面 mgcos(theta)、正向力 N 與摩擦力 f；右側為圓錐擺受張力 T 與重力 mg，張力水平分量提供指向圓心的合力 F",
-          "code": "<svg viewBox=\"0 0 540 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left Panel: Inclined Plane FBD -->\n  <rect x=\"6\" y=\"6\" width=\"262\" height=\"213\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"137\" y=\"26\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0f172a\">斜面受力圖（沿斜面 // 與垂直軸）</text>\n  <!-- Wedge (30 deg approx: base 30..235, height at right 190..85) -->\n  <polygon points=\"30,190 235,190 235,85\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <path d=\"M 68 190 A 38 38 0 0 0 62 173\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <text x=\"75\" y=\"184\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">θ</text>\n  <!-- Block centered near (145, 118), slope vector (0.89, -0.456), normal (-0.456, -0.89) -->\n  <g transform=\"translate(148,118) rotate(-27.1)\">\n    <rect x=\"-20\" y=\"-14\" width=\"40\" height=\"28\" rx=\"2\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n    <!-- Normal force N -->\n    <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-56\" stroke=\"#16a34a\" stroke-width=\"2.2\"/>\n    <polygon points=\"0,-63 -4,-54 4,-54\" fill=\"#16a34a\"/>\n    <!-- Friction f along incline up -->\n    <line x1=\"0\" y1=\"0\" x2=\"48\" y2=\"0\" stroke=\"#ea580c\" stroke-width=\"2.2\"/>\n    <polygon points=\"55,0 46,-4 46,4\" fill=\"#ea580c\"/>\n    <!-- mg cos theta component -->\n    <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"52\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n    <!-- mg sin theta component -->\n    <line x1=\"0\" y1=\"0\" x2=\"-30\" y2=\"0\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  </g>\n  <!-- Gravity mg straight down from block center ~(142,106) -->\n  <line x1=\"142\" y1=\"106\" x2=\"142\" y2=\"166\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n  <polygon points=\"142,174 138,164 146,164\" fill=\"#dc2626\"/>\n  <text x=\"112\" y=\"58\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#15803d\">正向力 N</text>\n  <text x=\"196\" y=\"76\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#c2410c\">摩擦力 f</text>\n  <text x=\"148\" y=\"166\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#dc2626\">mg</text>\n  <text x=\"82\" y=\"132\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#b91c1c\">mgsinθ</text>\n  <text x=\"184\" y=\"148\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#b91c1c\">mgcosθ</text>\n\n  <!-- Right Panel: Conical Pendulum -->\n  <rect x=\"276\" y=\"6\" width=\"258\" height=\"213\" rx=\"8\" fill=\"#fff7ed\" stroke=\"#fdba74\"/>\n  <text x=\"405\" y=\"26\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#9a3412\">圓錐擺：張力水平分量 = 向心力</text>\n  <!-- Vertical axis & Pivot -->\n  <line x1=\"385\" y1=\"42\" x2=\"385\" y2=\"195\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"385\" cy=\"42\" r=\"3.5\" fill=\"#0f172a\"/>\n  <!-- Horizontal circle ellipse -->\n  <ellipse cx=\"385\" cy=\"158\" rx=\"72\" ry=\"18\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\"/>\n  <!-- String from (385,42) to bob (457,158) -->\n  <line x1=\"385\" y1=\"42\" x2=\"457\" y2=\"158\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <!-- Angle theta -->\n  <path d=\"M 385 74 A 32 32 0 0 0 402 69\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.4\"/>\n  <text x=\"398\" y=\"85\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">θ</text>\n  <!-- Radius r -->\n  <line x1=\"385\" y1=\"158\" x2=\"457\" y2=\"158\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n  <text x=\"422\" y=\"172\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">r = Lsinθ</text>\n  <!-- Forces on Bob (457,158): T up-left, mg down, F_c left -->\n  <line x1=\"457\" y1=\"158\" x2=\"423\" y2=\"103\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <polygon points=\"419,97 420,107 428,102\" fill=\"#2563eb\"/>\n  <line x1=\"457\" y1=\"158\" x2=\"457\" y2=\"204\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n  <polygon points=\"457,211 453,202 461,202\" fill=\"#dc2626\"/>\n  <line x1=\"457\" y1=\"158\" x2=\"415\" y2=\"158\" stroke=\"#16a34a\" stroke-width=\"2.4\"/>\n  <polygon points=\"408,158 417,154 417,162\" fill=\"#16a34a\"/>\n  <circle cx=\"457\" cy=\"158\" r=\"6\" fill=\"#1e3a8a\"/>\n  <text x=\"414\" y=\"96\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1d4ed8\">張力 T</text>\n  <text x=\"467\" y=\"202\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#dc2626\">mg</text>\n  <text x=\"342\" y=\"152\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">合力 F = mω²r</text>\n</svg>"
+          "caption": "圖 1-2-1：傾角 θ 斜面上木塊受力分解示意圖",
+          "alt_text": "傾角 theta 的斜面上，木塊重力 mg 分解為平行斜面的 mgsin(theta) 與垂直斜面的 mgcos(theta)，並受正向力 N 與摩擦力 f",
+          "code": "<svg viewBox=\"0 0 560 240\" width=\"560\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrB\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#1d4ed8\"/></marker>\n    <marker id=\"arrR\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#dc2626\"/></marker>\n    <marker id=\"arrG\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#059669\"/></marker>\n  </defs>\n  <polygon points=\"80,200 440,200 440,60\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"145\" y=\"191\" font-size=\"13\" fill=\"#334155\">θ</text>\n  <g transform=\"translate(275,112) rotate(-21.25)\">\n    <rect x=\"-26\" y=\"-22\" width=\"52\" height=\"32\" fill=\"#bfdbfe\" stroke=\"#1e40af\" stroke-width=\"2\"/>\n    <line x1=\"0\" y1=\"-6\" x2=\"0\" y2=\"-66\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" marker-end=\"url(#arrB)\"/>\n    <text x=\"8\" y=\"-58\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">N</text>\n    <line x1=\"0\" y1=\"-6\" x2=\"58\" y2=\"-6\" stroke=\"#059669\" stroke-width=\"2.2\" marker-end=\"url(#arrG)\"/>\n    <text x=\"48\" y=\"-14\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">f</text>\n    <line x1=\"0\" y1=\"-6\" x2=\"-58\" y2=\"-6\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4,2\" marker-end=\"url(#arrR)\"/>\n    <text x=\"-76\" y=\"-14\" font-size=\"11\" fill=\"#dc2626\">mgsinθ</text>\n    <line x1=\"0\" y1=\"-6\" x2=\"0\" y2=\"54\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4,2\" marker-end=\"url(#arrR)\"/>\n    <text x=\"8\" y=\"48\" font-size=\"11\" fill=\"#dc2626\">mgcosθ</text>\n  </g>\n  <line x1=\"273\" y1=\"106\" x2=\"273\" y2=\"178\" stroke=\"#dc2626\" stroke-width=\"2.5\" marker-end=\"url(#arrR)\"/>\n  <text x=\"252\" y=\"176\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">mg</text>\n  <rect x=\"455\" y=\"30\" width=\"95\" height=\"110\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"465\" y=\"55\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">力平衡關係</text>\n  <text x=\"465\" y=\"80\" font-size=\"11\" fill=\"#1d4ed8\">N = mgcosθ</text>\n  <text x=\"465\" y=\"104\" font-size=\"11\" fill=\"#dc2626\">下滑力 mgsinθ</text>\n  <text x=\"465\" y=\"126\" font-size=\"11\" fill=\"#059669\">阻力 f</text>\n</svg>"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「物體作等速率圓周運動時，除重力與繩張力外，還額外受到一個『向心力』的作用。」",
-          "correction": "嚴重迷思！**向心力並不是一種額外的獨立作用力**，而是所有真實力（重力、張力、正向力、摩擦力）在指向圓心方向上的「**合力效果**」。畫受力分析圖時切勿再多畫一個向心力！"
+          "myth": "作用力與反作用力大小相等、方向相反，所以彼此可以抵消。",
+          "correction": "錯！作用力與反作用力分別作用在「兩個不同的物體」上，因此**永遠不能互相抵消**；只有作用在同一物體上的二力才能談平衡抵消。"
         },
         {
-          "myth": "「靜止於水平桌面上的書本，地球給書的重力與桌面給書的正向力互為作用力與反作用力。」",
-          "correction": "錯！這兩力同時作用在**同一本書本**上，且一個是超距的萬有引力、一個是接觸的電磁彈力，性質不同，屬於**二力平衡**。重力的反作用力是「書對地球的萬有引力」；桌面正向力的反作用力是「書壓向桌面的力」。"
+          "myth": "物體靜止在斜面上時，所受靜摩擦力一定等於 $\\mu_s mg\\cos\\theta$。",
+          "correction": "錯！靜止時靜摩擦力只需平衡下滑力，故 $f_s = mg\\sin\\theta$；只有當物體處於「即將下滑的臨界狀態」時，靜摩擦力才達到最大值 $\\mu_s mg\\cos\\theta$。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e1-1",
-          "title": "範例 1：滑輪連接體的系統法與隔離法",
-          "problem_md": "如將質量 $m_1 = 3\\text{ kg}$ 的滑車置於光滑水平桌面上，以不可伸長之輕繩繞過桌緣光滑定滑輪後，鉛直懸掛質量 $m_2 = 2\\text{ kg}$ 的重物（取 $g = 10\\text{ m/s}^2$）。靜止釋放後，求：\n(1) 系統的加速度量值 $a$。\n(2) 連接兩物體的輕繩張力 $T$。",
-          "hint_md": "先取 $m_1 + m_2$ 為整體系統求加速度 $a$，再隔離光滑桌面上的 $m_1$ 求繩張力 $T$。",
-          "solution_md": "1. **(1) 整體系統法求加速度 $a$**：\n   將 $m_1$ 與 $m_2$ 視為同一系統，繩張力為內力互相抵銷；桌面光滑無摩擦，故使系統沿運動方向加速的外力僅為 $m_2$ 的重力：\n   $$F_{\\text{合}} = m_2 g = (m_1 + m_2) a \\implies 2 \\times 10 = (3 + 2)a \\implies a = 4\\text{ m/s}^2$$\n2. **(2) 隔離法求繩張力 $T$**：\n   單獨隔離水平桌面上的 $m_1$，水平方向僅受繩張力 $T$ 作用：\n   $$T = m_1 a = 3 \\times 4 = 12\\text{ N}$$\n   （驗算：對 $m_2$ 而言，$m_2 g - T = 20 - 12 = 8 = 2 \\times 4 = m_2 a$，完全吻合！）",
-          "answer_md": "(1) $a=4\\text{ m/s}^2$；(2) $T=12\\text{ N}$"
-        },
-        {
-          "example_id": "e1-2",
-          "title": "範例 2：圓錐擺動力學分析",
-          "problem_md": "有一擺長為 $L = 1.5\\text{ m}$ 的圓錐擺，擺錘質量 $m = 0.6\\text{ kg}$。當擺錘在水平面內作等速率圓周運動時，擺線與鉛直線恆成 $\\theta = 53^\\circ$ 夾角（取 $g = 10\\text{ m/s}^2$，$\\sin 53^\\circ = 0.8,\\ \\cos 53^\\circ = 0.6$）。試求：\n(1) 擺線張力 $T$。\n(2) 擺錘的切線速率 $v$。",
-          "hint_md": "鉛直方向力平衡 $T\\cos 53^\\circ = mg$；水平方向由 $T\\sin 53^\\circ$ 提供向心力，且圓周半徑 $r = L\\sin 53^\\circ$。",
-          "solution_md": "1. **(1) 求擺線張力 $T$**：\n   擺錘在鉛直方向無加速度，合力為零：\n   $$T\\cos 53^\\circ = mg \\implies T(0.6) = 0.6 \\times 10 \\implies T = 10\\text{ N}$$\n2. **(2) 求擺錘切線速率 $v$**：\n   水平圓周運動的軌道半徑 $r = L\\sin 53^\\circ = 1.5 \\times 0.8 = 1.2\\text{ m}$。\n   張力的水平分量提供向心力：\n   $$T\\sin 53^\\circ = \\frac{mv^2}{r} \\implies 10(0.8) = \\frac{0.6 v^2}{1.2} \\implies 8 = 0.5 v^2 \\implies v^2 = 16$$\n   解得擺錘切線速率 **$v = 4\\text{ m/s}$**。",
-          "answer_md": "(1) $T=10\\text{ N}$；(2) $v=4\\text{ m/s}$"
+          "title": "範例 1：阿特伍德機（定滑輪連接體）加速度與繩張力計算",
+          "problem_md": "一條輕質不可伸長細繩跨過無摩擦定滑輪，兩端分別懸掛質量為 $m_1 = 3.0\\ \\text{kg}$ 與 $m_2 = 2.0\\ \\text{kg}$ 的物塊。今由靜止釋放系統（取 $g = 10\\ \\text{m/s}^2$），試求：\n(1) 系統的加速度大小 $a$；\n(2) 細繩上的張力 $T$。",
+          "hint_md": "先用整體法計算系統沿運動方向的淨驅動力與總質量，求得加速度 $a$ 後，再隔離 $m_2$ 求繩張力 $T$。",
+          "solution_md": "1. **整體法求加速度 $a$**：\n   $m_1$ 較重向下加速、$m_2$ 向上加速，系統淨驅動力為 $(m_1 - m_2)g$：\n   $$a = \\frac{(m_1 - m_2)g}{m_1 + m_2} = \\frac{(3.0 - 2.0) \\times 10}{3.0 + 2.0} = 2.0\\ \\text{m/s}^2$$\n2. **隔離 $m_2$ 求張力 $T$**：\n   $m_2$ 向上加速，合力向上：$T - m_2 g = m_2 a$\n   $$T = m_2(g + a) = 2.0 \\times (10 + 2.0) = 24\\ \\text{N}$$",
+          "answer_md": "(1) $2.0\\ \\text{m/s}^2$；(2) $24\\ \\text{N}$"
         }
       ]
     },
     {
-      "concept_id": "c-02",
-      "title": "觀念二：克卜勒行星運動三定律與萬有引力定律",
+      "concept_id": "c2",
+      "title": "觀念二：簡諧運動（SHM）與單擺週期運動",
       "highlight_box": {
-        "label": "克卜勒三定律與萬有引力核心公式",
-        "content_md": "1. **克卜勒三定律**：\n   - **軌道定律**：行星繞太陽公轉軌道為橢圓，太陽位於其中一個焦點上。\n   - **面積定律**：行星與太陽連線在相等時間內掃過相等面積（$\\frac{\\Delta A}{\\Delta t} = \\frac{1}{2}rv\\sin\\theta = \\text{定值}$）；故近日點與遠日點滿足 **$r_1 v_1 = r_2 v_2$**。\n   - **週期定律**：行星公轉半長軸 $R$（或圓軌道半徑）與週期 $T$ 滿足 $$\\frac{R^3}{T^2} = \\frac{GM}{4\\pi^2} = \\text{定值}$$（僅取決於**中心天體質量 $M$**）。\n2. **萬有引力定律**：兩質點相距 $r$ 時相互吸引，量值為 $$F = \\frac{GMm}{r^2}$$（$G = 6.67 \\times 10^{-11}\\text{ N}\\cdot\\text{m}^2/\\text{kg}^2$）。\n3. **重力場與衛星環繞**：地表重力加速度 $g_0 = \\frac{GM}{R_E^2}$；距地心 $r$（$r \\ge R_E$）處重力場 $g(r) = g_0\\left(\\frac{R_E}{r}\\right)^2$；圓軌道衛星速率 $v = \\sqrt{\\frac{GM}{r}}$。"
+        "label": "核心公式",
+        "content_md": "1. **簡諧運動回復力**：$F = -kx$，加速度 $a = -\\omega^2 x$（與位移反向成正比）。\n2. **彈簧振子週期**：$T = 2\\pi\\sqrt{\\dfrac{m}{k}}$；**單擺（小角度）週期**：$T = 2\\pi\\sqrt{\\dfrac{L}{g}}$。\n3. **最大速率與最大加速度**（振幅 $R$，角頻率 $\\omega = \\dfrac{2\\pi}{T}$）：\n   $$v_{\\max} = R\\omega, \\qquad a_{\\max} = R\\omega^2$$"
       },
-      "markdown_content": "牛頓利用萬有引力定律與向心力公式，成功從理論推導出克卜勒歸納自觀測數據的行星運動三定律，完成地上力學與天體運動的偉大統一。\n\n### 1. 克卜勒面積定律與角動量守恆的等價性\n萬有引力恆指向中心天體（連心線方向），對中心天體不產生力矩（$\\vec{\\tau} = \\vec{0}$），因此行星的角動量 $\\vec{L} = \\vec{r} \\times m\\vec{v}$ 守恆。單位時間掃過面積（面積速率）$\\frac{dA}{dt} = \\frac{L}{2m}$ 為定值！在近日點與遠日點處，位置向量與速度向量垂直（$\\theta = 90^\\circ$），故直接得到 $r_{\\text{近}} v_{\\text{近}} = r_{\\text{遠}} v_{\\text{遠}}$。\n\n### 2. 均勻球殼與實心球體的重力場（殼層定理）\n- **均勻球殼內部**：球殼內部任一點所受球殼各處的萬有引力合力**恆為零**。\n- **均勻實心球體（半徑 $R$）**：\n  - 外部（$r \\ge R$）：可視同總質量 $M$ 集中於球心，$g(r) = \\frac{GM}{r^2} \\propto \\frac{1}{r^2}$。\n  - 內部（$r < R$）：僅受半徑 $r$ 以內的球體質量（$M' = M\\frac{r^3}{R^3}$）吸引，故 $g(r) = \\frac{GM}{R^3}r \\propto r$（球心處 $g = 0$）。\n\n### 3. 雙星互繞問題\n質量分別為 $m_1, m_2$ 的雙星相距 $d$，彼此互繞共同質心作等速率圓周運動：兩星**角速度 $\\omega$ 與週期 $T$ 相等**，向心力皆由萬有引力提供（$m_1\\omega^2 r_1 = m_2\\omega^2 r_2 \\implies r_1 : r_2 = m_2 : m_1$），其週期滿足修正後的克卜勒第三定律：$$\\frac{d^3}{T^2} = \\frac{G(m_1 + m_2)}{4\\pi^2}$$",
+      "markdown_content": "### 一、參考圓投影模型\n將作等速率圓周運動（半徑 $R$、角速度 $\\omega$）的質點投影在直徑軸上，投影點的運動即為**簡諧運動（SHM）**：\n1. **位移**：$x(t) = R\\cos(\\omega t)$（若從端點計時）或 $R\\sin(\\omega t)$（從平衡點計時）。\n2. **速度**：$v(t) = -R\\omega\\sin(\\omega t)$，在**平衡點（$x=0$）達最大值 $R\\omega$**，在端點（$x=\\pm R$）速度為零。\n3. **加速度**：$a(t) = -R\\omega^2\\cos(\\omega t) = -\\omega^2 x$，在**端點達最大值 $R\\omega^2$**，在平衡點加速度為零。\n\n### 二、單擺的等時性\n當單擺擺角小於約 $5^\\circ$ 時，$\\sin\\theta \\approx \\theta$，回復力 $F = -mg\\sin\\theta \\approx -\\dfrac{mg}{L}x$，可視為力常數 $k = \\dfrac{mg}{L}$ 的簡諧運動，因此週期 $T = 2\\pi\\sqrt{\\dfrac{L}{g}}$，**與擺錘質量及小振幅無關**。",
       "tables": [
         {
-          "caption": "人造衛星圓軌道半徑 $r$ 變大時，各物理量變化趨勢比較表（中心天體 $M$ 固定）",
+          "caption": "簡諧運動各位置之位移、速度、加速度與力學能特性表",
           "headers": [
-            "物理量",
-            "數學公式表示",
-            "與軌道半徑 $r$ 的比例關係",
-            "隨 $r$ 變大時之趨勢"
+            "運動位置",
+            "位移大小 $|x|$",
+            "速率 $v$",
+            "加速度大小 $|a|$",
+            "能量形式"
           ],
           "rows": [
             [
-              "所受萬有引力（向心力）",
-              "$F = \\frac{GMm}{r^2}$",
-              "$\\propto r^{-2}$",
-              "減小"
+              "平衡點（中心）",
+              "$0$",
+              "最大（$v_{\\max} = R\\omega$）",
+              "$0$",
+              "全為動能（$\\frac{1}{2}mR^2\\omega^2$）"
             ],
             [
-              "向心加速度（重力場強度）",
-              "$a_c = g(r) = \\frac{GM}{r^2}$",
-              "$\\propto r^{-2}$",
-              "減小"
+              "兩側端點（折返點）",
+              "最大（$R$）",
+              "$0$",
+              "最大（$a_{\\max} = R\\omega^2$）",
+              "全為位能（$\\frac{1}{2}kR^2$）"
             ],
             [
-              "軌道切線速率",
-              "$v = \\sqrt{\\frac{GM}{r}}$",
-              "$\\propto r^{-1/2}$",
-              "減小（高軌走得慢）"
-            ],
-            [
-              "角速度",
-              "$\\omega = \\sqrt{\\frac{GM}{r^3}}$",
-              "$\\propto r^{-3/2}$",
-              "減小"
-            ],
-            [
-              "繞行週期",
-              "$T = 2\\pi\\sqrt{\\frac{r^3}{GM}}$",
-              "$\\propto r^{3/2}$",
-              "增大（高軌週期長）"
+              "任意位置 $x$",
+              "$|x|$",
+              "$\\omega\\sqrt{R^2 - x^2}$",
+              "$\\omega^2|x|$",
+              "動能與位能總和定值"
             ]
           ]
         }
@@ -163,29 +149,98 @@
         {
           "visual_id": "v2-1",
           "kind": "svg",
-          "caption": "圖 1-2-2：克卜勒面積定律（左，近日點快、遠日點慢）與均勻實心球體內外重力場分布（右）",
-          "alt_text": "左側橢圓軌道圖標出焦點太陽 S、近日點與遠日點相等時間掃過的兩個等面積扇形；右側座標圖顯示球體內部 g 正比於 r 線性上升、外部依 1/r^2 衰減",
-          "code": "<svg viewBox=\"0 0 540 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Left Panel: Kepler 2nd Law -->\n  <rect x=\"6\" y=\"6\" width=\"270\" height=\"203\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"141\" y=\"26\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0f172a\">克卜勒面積定律：ΔA₁ = ΔA₂（等時間）</text>\n  <!-- Ellipse center (141, 114), rx=105, ry=62, c=sqrt(11025-3844)=84.7 -> Focus S=(208,114) -->\n  <ellipse cx=\"141\" cy=\"114\" rx=\"105\" ry=\"62\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <!-- Equal area wedge 1 (left, aphelion) -->\n  <path d=\"M 208 114 L 40 94 A 105 62 0 0 0 40 134 Z\" fill=\"#bae6fd\" fill-opacity=\"0.75\" stroke=\"#0284c7\" stroke-width=\"1.4\"/>\n  <!-- Equal area wedge 2 (right, perihelion) -->\n  <path d=\"M 208 114 L 236 86 A 105 62 0 0 1 236 142 Z\" fill=\"#fecaca\" fill-opacity=\"0.75\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n  <!-- Sun at focus -->\n  <circle cx=\"208\" cy=\"114\" r=\"8\" fill=\"#f59e0b\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text x=\"208\" y=\"135\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#b45309\">太陽</text>\n  <text x=\"102\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0369a1\">ΔA₁（遠日較慢）</text>\n  <text x=\"226\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">ΔA₂</text>\n  <text x=\"226\" y=\"76\" text-anchor=\"middle\" font-size=\"10\" fill=\"#b91c1c\">近日較快</text>\n  <text x=\"141\" y=\"196\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">r₁ v₁ = r₂ v₂（近日與遠日點）</text>\n\n  <!-- Right Panel: Gravity Field g(r) -->\n  <rect x=\"284\" y=\"6\" width=\"250\" height=\"203\" rx=\"8\" fill=\"#fefce8\" stroke=\"#fde047\"/>\n  <text x=\"409\" y=\"26\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#854d0e\">均勻實心球體重力場 g(r)</text>\n  <line x1=\"316\" y1=\"172\" x2=\"514\" y2=\"172\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <line x1=\"316\" y1=\"172\" x2=\"316\" y2=\"44\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <polygon points=\"514,168 522,172 514,176\" fill=\"#1f2937\"/>\n  <polygon points=\"312,44 316,36 320,44\" fill=\"#1f2937\"/>\n  <!-- Linear inside (316,172) to (380,66), 1/r^2 outside -->\n  <line x1=\"316\" y1=\"172\" x2=\"380\" y2=\"66\" stroke=\"#16a34a\" stroke-width=\"2.6\"/>\n  <polyline points=\"380,66 396,87 412,102 428,113 444,122 460,129 476,135 492,140 508,144\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.6\"/>\n  <line x1=\"380\" y1=\"66\" x2=\"380\" y2=\"172\" stroke=\"#94a3b8\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"316\" y1=\"66\" x2=\"380\" y2=\"66\" stroke=\"#94a3b8\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <text x=\"304\" y=\"70\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">g₀</text>\n  <text x=\"380\" y=\"187\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">R（球表）</text>\n  <text x=\"518\" y=\"186\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1f2937\">r</text>\n  <text x=\"324\" y=\"48\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1f2937\">g</text>\n  <text x=\"346\" y=\"138\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">g ∝ r</text>\n  <text x=\"452\" y=\"104\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">g ∝ 1/r²</text>\n</svg>"
+          "caption": "圖 1-2-2：簡諧運動平衡點與端點之速度、加速度特徵示意圖",
+          "alt_text": "彈簧振子在 -R、O、+R 三個位置的速度與加速度大小與方向對照",
+          "code": "<svg viewBox=\"0 0 560 200\" width=\"560\" height=\"200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrV2\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#059669\"/></marker>\n    <marker id=\"arrA2\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#dc2626\"/></marker>\n  </defs>\n  <line x1=\"60\" y1=\"115\" x2=\"500\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"120\" y1=\"85\" x2=\"120\" y2=\"145\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <line x1=\"280\" y1=\"85\" x2=\"280\" y2=\"145\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <line x1=\"440\" y1=\"85\" x2=\"440\" y2=\"145\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <circle cx=\"120\" cy=\"115\" r=\"14\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <circle cx=\"280\" cy=\"115\" r=\"14\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <circle cx=\"440\" cy=\"115\" r=\"14\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <text x=\"120\" y=\"165\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">x = -R（左端點）</text>\n  <text x=\"280\" y=\"165\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">x = 0（平衡點）</text>\n  <text x=\"440\" y=\"165\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">x = +R（右端點）</text>\n  <line x1=\"120\" y1=\"88\" x2=\"190\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"2.5\" marker-end=\"url(#arrA2)\"/>\n  <text x=\"155\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" fill=\"#dc2626\">a<tspan dy=\"3\" font-size=\"80%\">max</tspan><tspan dy=\"-3\"> (v=0)</tspan></text>\n  <line x1=\"280\" y1=\"88\" x2=\"355\" y2=\"88\" stroke=\"#059669\" stroke-width=\"2.5\" marker-end=\"url(#arrV2)\"/>\n  <text x=\"315\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" fill=\"#059669\">v<tspan dy=\"3\" font-size=\"80%\">max</tspan><tspan dy=\"-3\"> (a=0)</tspan></text>\n  <line x1=\"440\" y1=\"88\" x2=\"370\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"2.5\" marker-end=\"url(#arrA2)\"/>\n  <text x=\"405\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" fill=\"#dc2626\">a<tspan dy=\"3\" font-size=\"80%\">max</tspan><tspan dy=\"-3\"> (v=0)</tspan></text>\n</svg>"
         }
       ],
       "common_mistakes": [
         {
-          "myth": "「衛星距離地面高度為 $h$ 時，重力加速度可直接代入 $g' = g_0\\left(\\frac{R_E}{h}\\right)^2$。」",
-          "correction": "萬有引力公式中的 $r$ 是質點到**地心**的距離，因此必須代 **$r = R_E + h$**，正確衰減關係為 $g' = g_0\\left(\\frac{R_E}{R_E + h}\\right)^2$！"
+          "myth": "單擺的擺錘質量越大，擺動週期會越短（或越長）。",
+          "correction": "錯！由 $T = 2\\pi\\sqrt{\\dfrac{L}{g}}$ 可知，小角度單擺的週期僅與**擺長 $L$** 及當地**重力加速度 $g$** 有關，與擺錘質量完全無關。"
         },
         {
-          "myth": "「只要週期調成 $24$ 小時，地球同步衛星就可以固定停留在臺灣臺北正上空。」",
-          "correction": "不可能！同步衛星繞地心作圓周運動，軌道平面**必須通過地心**；若衛星要相對於地表完全靜止，其軌道必須位於**赤道平面正上方**（緯度 $0^\\circ$），無法定點懸停在中高緯度的臺北正上空。"
+          "myth": "簡諧運動通過平衡點時速度為零。",
+          "correction": "錯！平衡點是回復力與加速度為零的位置，但物體一路加速至此，因此平衡點反而是**速率最大**之處；速率為零的是兩側端點。"
         }
       ],
       "worked_examples": [
         {
           "example_id": "e2-1",
-          "title": "範例 3：高空軌道重力場與人造衛星速率",
-          "problem_md": "設地球為半徑 $R$ 的均勻球體，地表處重力加速度量值為 $g$。今有一人造衛星在距地面高度 $h = 3R$ 的圓形軌道上繞地球運行，試以 $g$ 與 $R$ 表示：\n(1) 該衛星軌道處的重力加速度量值 $g'$。\n(2) 該衛星繞地球運行的切線速率 $v$。",
-          "hint_md": "衛星到地心的軌道半徑為 $r = R + h = 4R$，並由軌道處重力提供向心力。",
-          "solution_md": "1. **(1) 軌道處重力加速度 $g'$**：\n   衛星與地心的距離 $r = R + h = R + 3R = 4R$。\n   由平方反比關係 $g(r) \\propto \\frac{1}{r^2}$：\n   $$g' = g\\left(\\frac{R}{4R}\\right)^2 = \\frac{g}{16}$$\n2. **(2) 衛星軌道速率 $v$**：\n   軌道處的重力即為衛星作圓周運動的向心力，故向心加速度等於 $g'$：\n   $$\\frac{v^2}{r} = g' \\implies \\frac{v^2}{4R} = \\frac{g}{16} \\implies v^2 = \\frac{gR}{4}$$\n   開根號得衛星切線速率 **$v = \\frac{1}{2}\\sqrt{gR}$**。",
-          "answer_md": "(1) $g'=\\dfrac{g}{16}$；(2) $v=\\dfrac{1}{2}\\sqrt{gR}$"
+          "title": "範例 1：彈簧簡諧運動週期與最大速率計算",
+          "problem_md": "一質量 $m = 0.5\\ \\text{kg}$ 的物塊繫於力常數 $k = 50\\ \\text{N/m}$ 的理想輕彈簧一端，在光滑水平面上作振幅 $R = 0.2\\ \\text{m}$ 的簡諧運動。試求：\n(1) 簡諧運動的角頻率 $\\omega$ 與週期 $T$；\n(2) 物塊通過平衡點時的最大速率 $v_{\\max}$。",
+          "hint_md": "利用 $\\omega = \\sqrt{\\dfrac{k}{m}}$ 先求角頻率，再由 $T = \\dfrac{2\\pi}{\\omega}$ 與 $v_{\\max} = R\\omega$ 計算。",
+          "solution_md": "1. **角頻率與週期**：\n   $$\\omega = \\sqrt{\\frac{k}{m}} = \\sqrt{\\frac{50}{0.5}} = \\sqrt{100} = 10\\ \\text{rad/s}$$\n   $$T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{10} = \\frac{\\pi}{5}\\ \\text{s} \\approx 0.628\\ \\text{s}$$\n2. **最大速率**：\n   $$v_{\\max} = R\\omega = 0.2 \\times 10 = 2.0\\ \\text{m/s}$$",
+          "answer_md": "(1) $\\omega = 10\\ \\text{rad/s}$，$T = \\dfrac{\\pi}{5}\\ \\text{s}$；(2) $2.0\\ \\text{m/s}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：克卜勒行星運動定律與萬有引力定律",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **萬有引力定律**：$F = \\dfrac{GMm}{r^2}$（$G \\approx 6.67 \\times 10^{-11}\\ \\text{N}\\cdot\\text{m}^2/\\text{kg}^2$）。\n2. **地表重力加速度**：$g = \\dfrac{GM}{R^2}$（$M$ 為星球質量，$R$ 為星球半徑）。\n3. **圓軌道人造衛星**（軌道半徑 $r$，中心天體質量 $M$）：\n   - 軌道速率：$v = \\sqrt{\\dfrac{GM}{r}}$\n   - 克卜勒第三定律（週期定律）：$\\dfrac{r^3}{T^2} = \\dfrac{GM}{4\\pi^2}$（僅與中心天體質量 $M$ 有關）。"
+      },
+      "markdown_content": "### 一、克卜勒行星運動三大定律\n1. **軌道定律（第一定律）**：行星繞太陽公轉的軌道為橢圓，太陽位於其中一個焦點上。\n2. **面積定律（第二定律）**：太陽與行星的連線在等時間內掃過相等的面積（面積速率 $\\dfrac{dA}{dt} = \\dfrac{1}{2}rv\\sin\\theta = \\text{定值}$），本質為**角動量守恆**。故行星在近日點速率最大、遠日點速率最小，且 $r_1 v_1 = r_2 v_2$。\n3. **週期定律（第三定律）**：所有繞同一中心天體運轉的行星或衛星，其平均軌道半徑（橢圓半長軸 $a$）的三次方與週期平方的比值為定值：$\\dfrac{a^3}{T^2} = \\dfrac{GM}{4\\pi^2}$。\n\n### 二、萬有引力提供向心力\n對質量為 $m$ 的衛星繞質量為 $M$ 的行星作半徑 $r$ 之圓周運動：\n$$\\frac{GMm}{r^2} = m\\frac{v^2}{r} = m r \\omega^2 = m\\frac{4\\pi^2 r}{T^2}$$\n由此可知，**衛星軌道半徑 $r$ 越大，軌道速率 $v$ 越小、週期 $T$ 越長**。",
+      "tables": [
+        {
+          "caption": "克卜勒行星運動三大定律與力學本質對照表",
+          "headers": [
+            "定律名稱",
+            "核心數學關係",
+            "適用對象與限制",
+            "物理本質"
+          ],
+          "rows": [
+            [
+              "第一定律（軌道）",
+              "橢圓軌道，太陽在焦點",
+              "雙體束縛系統",
+              "平方反比有心力之幾何解"
+            ],
+            [
+              "第二定律（面積）",
+              "$r_{\\text{近}}v_{\\text{近}} = r_{\\text{遠}}v_{\\text{遠}}$",
+              "同一行星之不同位置",
+              "有心力下之角動量守恆"
+            ],
+            [
+              "第三定律（週期）",
+              "$\\dfrac{a^3}{T^2} = \\dfrac{GM}{4\\pi^2}$",
+              "繞同一中心天體 $M$ 之各衛星",
+              "萬有引力提供向心力"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 1-2-3：行星與衛星運動問題解題決策圖",
+          "alt_text": "區分單一橢圓軌道與多衛星比較問題並選用對應公式的流程圖",
+          "code": "flowchart TD\n  A[\"天體與衛星運動問題\"] --> B{\"題目比較對象\"}\n  B -->|\"同一衛星的近地點與遠地點\"| C[\"使用克卜勒第二定律<br/>r1 v1 = r2 v2\"]\n  B -->|\"繞同一中心天體的兩個衛星\"| D[\"使用克卜勒第三定律<br/>r1立方/T1平方 = r2立方/T2平方\"]\n  B -->|\"求星球表面重力加速度 g\"| E[\"使用 g = GM / R平方\"]\n  D --> F[\"或以圓軌道速率 v 與 r 平方根成反比求解\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "地球同步衛星的軌道高度越高，它繞地球轉動的速率就必須越快才不會掉下來。",
+          "correction": "錯！由 $v = \\sqrt{\\dfrac{GM}{r}}$ 可知，軌道半徑 $r$ 越大，所需向心力減小，衛星的軌道速率反而**越小**。"
+        },
+        {
+          "myth": "只要知道月球繞地球的軌道半徑與週期，就能用克卜勒第三定律算出月球本身的質量。",
+          "correction": "錯！公式 $\\dfrac{r^3}{T^2} = \\dfrac{GM}{4\\pi^2}$ 中的 $M$ 是**中心天體（地球）**的質量，衛星或行星本身的質量 $m$ 在力學方程式兩邊已消去。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：利用克卜勒第三定律比較兩衛星之週期與速率",
+          "problem_md": "甲、乙兩顆人造衛星繞地球作等速率圓周運動，已知甲衛星的軌道半徑為 $R$、週期為 $T$，乙衛星的軌道半徑為 $4R$。試求：\n(1) 乙衛星的運轉週期；\n(2) 甲、乙兩衛星的軌道速率比 $v_{\\text{甲}} : v_{\\text{乙}}$。",
+          "hint_md": "兩衛星皆繞地球運行，適用克卜勒第三定律 $\\dfrac{r^3}{T^2} = \\text{定值}$，且速率 $v \\propto \\dfrac{1}{\\sqrt{r}}$。",
+          "solution_md": "1. **求乙衛星週期 $T_{\\text{乙}}$**：\n   由 $\\dfrac{R^3}{T^2} = \\dfrac{(4R)^3}{T_{\\text{乙}}^2}$：\n   $$T_{\\text{乙}}^2 = 64 T^2 \\implies T_{\\text{乙}} = 8T$$\n2. **求軌道速率比**：\n   由 $v = \\sqrt{\\dfrac{GM}{r}}$ 得速率與軌道半徑平方根成反比：\n   $$\\frac{v_{\\text{甲}}}{v_{\\text{乙}}} = \\sqrt{\\frac{r_{\\text{乙}}}{r_{\\text{甲}}}} = \\sqrt{\\frac{4R}{R}} = 2 \\implies v_{\\text{甲}} : v_{\\text{乙}} = 2 : 1$$",
+          "answer_md": "(1) $8T$；(2) $2 : 1$"
         }
       ]
     }
@@ -195,36 +250,70 @@
       "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
-      "question_md": "質量 $5\\text{ kg}$ 的靜止木塊置於水平地面上，已知木塊與地面間的靜摩擦係數 $\\mu_s = 0.4$、動摩擦係數 $\\mu_k = 0.3$（取 $g = 10\\text{ m/s}^2$）。今對木塊施以 $15\\text{ N}$ 的水平向右拉力，則木塊所受地面摩擦力為多少？",
+      "question_md": "在光滑水平面上，質量分別為 $2\\ \\text{kg}$ 與 $4\\ \\text{kg}$ 的甲、乙兩木塊緊靠在一起。今以 $18\\ \\text{N}$ 的水平力推甲木塊使兩者一起向右加速，試問甲、乙兩木塊之間的作用力大小為何？",
       "options": [
-        "(A) $0\\text{ N}$",
-        "(B) $20\\text{ N}$ 向左",
-        "(C) $15\\text{ N}$ 向右",
-        "(D) $15\\text{ N}$ 向左"
+        "(A) $12\\ \\text{N}$",
+        "(B) $6\\ \\text{N}$",
+        "(C) $9\\ \\text{N}$",
+        "(D) $18\\ \\text{N}$"
       ],
-      "answer": "(D)",
-      "explanation_md": "正向力 $N = mg = 5 \\times 10 = 50\\text{ N}$，最大靜摩擦力 $f_{s,\\max} = \\mu_s N = 0.4 \\times 50 = 20\\text{ N}$。由於水平拉力 $15\\text{ N} < 20\\text{ N}$，木塊仍保持靜止，此時靜摩擦力大小恰等於外力 $15\\text{ N}$，方向向左與拉力平衡。",
-      "answer_type": "single_choice"
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "整體法求加速度：$a = \\dfrac{18}{2 + 4} = 3\\ \\text{m/s}^2$。再隔離乙木塊，乙僅受甲的推力 $N$ 作用，故 $N = m_{\\text{乙}} a = 4 \\times 3 = 12\\ \\text{N}$。"
     },
     {
       "exercise_id": "ex2",
-      "type": "fill_in",
+      "type": "single_choice",
       "level": "intermediate",
-      "question_md": "已知地球繞太陽公轉的週期為 $1$ 年。若某顆小行星繞太陽公轉的軌道平均半徑為地球公轉軌道半徑的 $4$ 倍，根據克卜勒第三定律，該小行星繞太陽公轉的週期為多少地球年？",
-      "answer": "8",
-      "explanation_md": "由克卜勒第三定律 $\\frac{R^3}{T^2} = \\text{定值}$，得 $\\left(\\frac{T_{\\text{行星}}}{T_{\\text{地}}}\\right)^2 = \\left(\\frac{R_{\\text{行星}}}{R_{\\text{地}}}\\right)^3 = 4^3 = 64$，故 $T_{\\text{行星}} = 8$ 年。",
-      "answer_type": "fill_in"
+      "question_md": "一質點作簡諧運動，其振幅為 $0.1\\ \\text{m}$，週期為 $2\\pi\\ \\text{s}$。當質點位於距離平衡點 $0.06\\ \\text{m}$ 處時，其瞬時速率為何？",
+      "options": [
+        "(A) $0.06\\ \\text{m/s}$",
+        "(B) $0.10\\ \\text{m/s}$",
+        "(C) $0.08\\ \\text{m/s}$",
+        "(D) $0.12\\ \\text{m/s}$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "角頻率 $\\omega = \\dfrac{2\\pi}{T} = \\dfrac{2\\pi}{2\\pi} = 1\\ \\text{rad/s}$。由 $v = \\omega\\sqrt{R^2 - x^2}$ 得 $v = 1 \\times \\sqrt{0.1^2 - 0.06^2} = \\sqrt{0.0064} = 0.08\\ \\text{m/s}$。"
     },
     {
       "exercise_id": "ex3",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於克卜勒行星運動定律與萬有引力，下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 繞地球運轉的兩顆不同人造衛星，其軌道半徑越大，向心加速度也越大",
+        "(B) 行星繞太陽作橢圓運動時，在近日點的速率小於遠日點的速率",
+        "(C) 根據克卜勒第二定律，行星與太陽連線在相同時間內掃過的面積相等",
+        "(D) 繞同一恆星運轉的所有行星，其平均軌道半徑三次方與週期平方的比值皆相同",
+        "(E) 地表附近的重力加速度大小與地球質量成正比，與地球半徑平方成反比"
+      ],
+      "answer": "(C)(D)(E)",
+      "answer_display": "(C)(D)(E)",
+      "explanation_md": "(B) 錯誤，由克卜勒第二定律 $r_{\\text{近}}v_{\\text{近}} = r_{\\text{遠}}v_{\\text{遠}}$，近日點距離較近故速率較大。(C)(D)(E) 皆正確。(A) 錯誤，由 $a_c = \\dfrac{GM}{r^2}$ 可知軌道半徑越大，向心加速度越小。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "一單擺的週期為 $2\\ \\text{s}$。若將擺長增為原來的 $4$ 倍（擺角仍保持很小），則新單擺的週期變為多少秒？",
+      "answer": "4 s",
+      "answer_display": "$4\\ \\text{s}$",
+      "explanation_md": "由單擺週期公式 $T = 2\\pi\\sqrt{\\dfrac{L}{g}}$ 可知 $T \\propto \\sqrt{L}$。擺長增為 $4$ 倍，週期變為原來的 $\\sqrt{4} = 2$ 倍，即 $2 \\times 2 = 4\\ \\text{s}$。"
+    },
+    {
+      "exercise_id": "ex5",
       "type": "calculation",
       "level": "advanced",
-      "question_md": "宇宙中有兩顆質量分別為 $2M$ 與 $M$ 的雙星，相距為 $d$，僅受彼此萬有引力作用而繞共同質心作等速率圓周運動（萬有引力常數為 $G$）。試求：\n(1) 質量為 $M$ 的星球繞行之圓軌道半徑 $r_2$。\n(2) 此雙星系統互繞的週期 $T$（以 $G, M, d$ 表示）。",
-      "answer": "(1) r₂ = (2/3)d；(2) T = 2π√(d³ / (3GM))",
-      "explanation_md": "1. 雙星繞共同質心旋轉，質心條件滿足 $2M r_1 = M r_2 \\implies r_2 = 2r_1$。又 $r_1 + r_2 = d$，故 $r_1 = \\frac{1}{3}d$，**$r_2 = \\frac{2}{3}d$**。\n2. 以質量為 $M$ 的星球為分析對象，萬有引力提供向心力：$\\frac{G(2M)M}{d^2} = M\\frac{4\\pi^2}{T^2}r_2 = M\\frac{4\\pi^2}{T^2}\\left(\\frac{2}{3}d\\right)$。化簡得 $\\frac{2GM}{d^2} = \\frac{8\\pi^2 d}{3T^2} \\implies T^2 = \\frac{4\\pi^2 d^3}{3GM}$，故 **$T = 2\\pi\\sqrt{\\frac{d^3}{3GM}}$**。",
-      "answer_type": "calculation",
-      "answer_display": "$(1)\\ r_2 = \\dfrac{2}{3}d$；$(2)\\ T = 2\\pi\\sqrt{\\dfrac{d^3}{3GM}}$"
+      "question_md": "已知地球半徑為 $R$、地表重力加速度為 $g$。若某星球之質量為地球的 $2$ 倍，半徑為地球的 $2$ 倍，試求該星球表面的重力加速度為多少 $g$？",
+      "answer": "1/2 g",
+      "answer_display": "$\\dfrac{1}{2}g$",
+      "explanation_md": "由地表重力加速度公式 $g' = \\dfrac{GM'}{R'^2} = \\dfrac{G(2M)}{(2R)^2} = \\dfrac{2}{4}\\dfrac{GM}{R^2} = \\dfrac{1}{2}g$。"
     }
   ],
-  "extensions": []
+  "prerequisite_notes": [
+    "直線運動與等速率圓周運動（向心加速度）",
+    "向量的合成與正交分解",
+    "比例與開根號代數運算"
+  ]
 }

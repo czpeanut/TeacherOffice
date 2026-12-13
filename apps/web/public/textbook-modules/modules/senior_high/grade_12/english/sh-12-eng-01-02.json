@@ -32,10 +32,6 @@
     "能掌握大考中心學測混合題三大常考題型（圖表資訊配對、詞性轉換填空、簡答與多選定位）的標準答題策略"
   ],
   "prerequisites": [],
-  "prerequisite_notes": [
-    "高一至高二核心文法與子句結構判讀能力",
-    "英文段落組織（Topic Sentence 與 Supporting Details）基礎概念"
-  ],
   "concepts": [
     {
       "concept_id": "c1",
@@ -82,8 +78,8 @@
           "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：長篇閱讀主旨快篩與選項驗證流程圖",
-          "alt_text": "長篇閱讀主旨快篩與選項驗證流程圖",
-          "code": "flowchart TD\n  A[掃描首段末句＋各段首句＋尾段] --> B{是否出現轉折詞？<br/>However / Yet / Contrary to}\n  B -->|是| C[核心主旨位於轉折後方]\n  B -->|否| D[歸納各段共同高頻關鍵詞]\n  C --> E[檢視選項：排除過窄<br/>/ 過廣 / 絕對詞]\n  D --> E"
+          "code": "flowchart TD\n  A[掃描首段末句＋各段首句＋尾段] --> B{是否出現轉折詞？<br/>However / Yet / Contrary to}\n  B -->|是| C[核心主旨位於轉折後方]\n  B -->|否| D[歸納各段共同高頻關鍵詞]\n  C --> E[檢視選項：排除過窄<br/>/ 過廣 / 絕對詞]\n  D --> E",
+          "alt_text": "圖 1-2-1：長篇閱讀主旨快篩與選項驗證流程圖"
         }
       ],
       "common_mistakes": [
@@ -165,8 +161,8 @@
           "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-2-2：作者語氣與態度判讀三步驟",
-          "alt_text": "作者語氣與態度判讀三步驟",
-          "code": "flowchart TD\n  A[剝離引述句<br/>Critics/Some say] --> B[鎖定作者自身評價詞與轉折詞]\n  B --> C{是否同時有優缺點或保留詞？}\n  C -->|純正面或純負面| D[選明確正向/負向態度<br/>optimistic / critical]\n  C -->|肯定優點但點出限制| E[選審慎或客觀態度<br/>cautious / objective]"
+          "code": "flowchart TD\n  A[剝離引述句<br/>Critics/Some say] --> B[鎖定作者自身評價詞與轉折詞]\n  B --> C{是否同時有優缺點或保留詞？}\n  C -->|純正面或純負面| D[選明確正向/負向態度<br/>optimistic / critical]\n  C -->|肯定優點但點出限制| E[選審慎或客觀態度<br/>cautious / objective]",
+          "alt_text": "圖 1-2-2：作者語氣與態度判讀三步驟"
         }
       ],
       "common_mistakes": [
@@ -243,8 +239,8 @@
           "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 1-2-3：學測混合題圖表填空四步檢核流程",
-          "alt_text": "學測混合題圖表填空四步檢核流程",
-          "code": "flowchart TD\n  A[讀懂題幹與字數限制] --> B[依表格標題回原文定位]\n  B --> C[鎖定對應單字或片語]\n  C --> D[依空格前後介系詞/be動詞<br/>調整詞性與單複數]"
+          "code": "flowchart TD\n  A[讀懂題幹與字數限制] --> B[依表格標題回原文定位]\n  B --> C[鎖定對應單字或片語]\n  C --> D[依空格前後介系詞/be動詞<br/>調整詞性與單複數]",
+          "alt_text": "圖 1-2-3：學測混合題圖表填空四步檢核流程"
         }
       ],
       "common_mistakes": [
@@ -329,15 +325,15 @@
       "level": "advanced",
       "question_md": "【學測混合題型式多選題】請根據上題關於「發光行道樹（Bioluminescent streetlights）」的短文，選出**兩項**符合原文描述的敘述：",
       "options": [
-        "(A) The glowing ability comes from genes taken from marine bacteria.",
+        "(A) The project is currently funded solely by private automobile manufacturers.",
         "(B) Lab trials proved that the trees can light up busy highways effectively.",
-        "(C) At this stage, the trees produce light comparable to a dim nightlight.",
+        "(C) The glowing ability comes from genes taken from marine bacteria.",
         "(D) Scientists have abandoned the project due to high electricity costs.",
-        "(E) The project is currently funded solely by private automobile manufacturers."
+        "(E) At this stage, the trees produce light comparable to a dim nightlight."
       ],
-      "answer": "(A)(C)",
-      "answer_display": "(A)(C)",
-      "explanation_md": "回原文定位：(A) 對應 `using marine bacteria genes`，正確；(B) 與原文 `rather than main road lighting` 相反；(C) 對應 `only as strong as a dim nightlight`，正確；(D) 原文未提放棄專案或高電費。；(E) 原文未提及汽車製造商贊助。"
+      "answer": "(C)(E)",
+      "answer_display": "(C)(E)",
+      "explanation_md": "回原文定位：(C) 對應 `using marine bacteria genes`，正確；(B) 與原文 `rather than main road lighting` 相反；(E) 對應 `only as strong as a dim nightlight`，正確；(D) 原文未提放棄專案或高電費。；(A) 原文未提及汽車製造商贊助。"
     },
     {
       "exercise_id": "ex5",
@@ -348,5 +344,9 @@
       "answer_display": "decorative",
       "explanation_md": "空格位於名詞 `markers` 之前，需要形容詞修飾；定位原文 `serve better as decorative park markers`，故填入 `decorative`（裝飾性的）。"
     }
+  ],
+  "prerequisite_notes": [
+    "高一至高二核心文法與子句結構判讀能力",
+    "英文段落組織（Topic Sentence 與 Supporting Details）基礎概念"
   ]
 }

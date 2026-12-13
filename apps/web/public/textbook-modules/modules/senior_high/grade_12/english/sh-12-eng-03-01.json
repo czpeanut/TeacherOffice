@@ -1,0 +1,320 @@
+{
+  "id": "sh-12-eng-03-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "下",
+    "course_type": "加深加廣選修",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "3",
+    "unit_title": "高三加深加廣選修英文：新聞、科普與思辨寫作",
+    "section_code": "3-1",
+    "section_title": "高三選修英文：新聞英文、科普閱讀與多元思辨寫作",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "高三英文",
+      "加深加廣",
+      "新聞英文",
+      "科普閱讀",
+      "思辨寫作",
+      "雙文本閱讀"
+    ],
+    "estimated_minutes": 50
+  },
+  "learning_objectives": [
+    "掌握英文新聞標題（Headlines）的三大省略與時態慣例，並理解「倒金字塔（Inverted Pyramid）」新聞架構",
+    "建立閱讀科普英文長文（含實驗設計、假說驗證與限制條件）的策略，區分「因果關係」與「相關性」",
+    "學會針對全球化、科技倫理與永續發展等議題進行「多方視角分析（Multi-perspective Analysis）」與思辨寫作",
+    "提升學測混合題型（擷取關鍵資訊、推論作者立場與態度詞彙）的答題精準度"
+  ],
+  "prerequisites": [
+    "sh-12-eng-01-01",
+    "sh-12-eng-02-01"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：新聞英文語法特徵與倒金字塔閱讀法",
+      "highlight_box": {
+        "label": "新聞密碼",
+        "content_md": "新聞標題為了版面精簡，有三大特殊文法：**1. 省略冠詞（`a, an, the`）與 `be` 動詞**；**2. 用「現在簡單式」報導剛發生的過去新聞**；**3. 用「不定詞 `to V`」表達未來即將發生的事**，用「過去分詞 `p.p.`」表達被動。"
+      },
+      "markdown_content": "### 1. 破解新聞標題（Headlinese）\n- **省略 `be` 動詞與冠詞**：\n  - 標題：*Mayor **Resigns** Amid Scandal* $\\rightarrow$ 完整句：*The mayor **resigned** amid a scandal.*\n  - 標題：*Three Teens **Injured** in Bus Crash* $\\rightarrow$ 完整句：*Three teens **were injured** in a bus crash.*\n- **未來事件用 `to V`**：\n  - 標題：*Tech Giant **to Launch** New AI Chip Next Month* $\\rightarrow$ 完整句：*A tech giant **will launch** a new AI chip next month.*\n- **使用 `and` 改以逗號 `,` 替代**：\n  - 標題：*Storm Hits Coast, Forces Evacuations*（暴風襲擊海岸「並」迫使撤離）。\n\n### 2. 倒金字塔結構（Inverted Pyramid）與導言（Lead）\n新聞報導將最重要的資訊放在最前面，愈往後細節愈次要：\n1. **導言（Lead，第一段）**：濃縮 **5W1H**（Who, What, When, Where, Why, How），讀完第一段就能掌握核心事件。\n2. **主體（Body）**：補充數據證據、當事人或專家引述（Quotes）、正反雙方回應。\n3. **背景（Tail）**：歷史脈絡與延伸展望。\n- **混合題定位技巧**：新聞中「專家引述」常用來表達**不同立場或潛在疑慮**，是學測推論態度題的高頻出題區！",
+      "tables": [
+        {
+          "caption": "英文新聞標題特殊文法與完整句還原對照表",
+          "headers": [
+            "標題特徵",
+            "新聞標題範例",
+            "完整標準句意"
+          ],
+          "rows": [
+            [
+              "現在式表過去",
+              "`Central Bank Raises Interest Rates`",
+              "The Central Bank **raised** interest rates."
+            ],
+            [
+              "不定詞 `to V` 表未來",
+              "`City to Ban Single-Use Plastics`",
+              "The city **will / is going to ban** single-use plastics."
+            ],
+            [
+              "過去分詞 `p.p.` 表被動",
+              "`Rare Species Spotted in Taiwan`",
+              "A rare species **was spotted** in Taiwan."
+            ],
+            [
+              "逗號 `,` 替代 `and`",
+              "`Flights Canceled, Roads Flooded`",
+              "Flights were canceled **and** roads were flooded."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "mermaid",
+          "caption": "圖 2-2-1：新聞報導「倒金字塔」資訊層級與閱讀策略",
+          "code": "flowchart TD\n  A[\"新聞標題 Headlines<br/>抓取主題與時態線索\"] --> B[\"導言 Lead（第一段）<br/>鎖定 5W1H 核心事實\"]\n  B --> C[\"主體 Body（中段）<br/>追蹤數據佐證與正反專家引述\"]\n  C --> D[\"背景 Tail（末段）<br/>補充歷史脈絡與未來影響\"]",
+          "alt_text": "圖 2-2-1：新聞報導「倒金字塔」資訊層級與閱讀策略"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到新聞標題 *President to Visit Japan Tomorrow* 中的 `to Visit`，以為是「為了去拜訪日本」的目的不定詞。",
+          "correction": "在新聞標題裡，**`名詞 + to + 原形動詞`** 固定代表「**將要（is going to / will）**」，因此這則標題的意思是「總統將於明日訪問日本」。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：新聞標題解讀與導言推論",
+          "problem_md": "請還原並翻譯下列新聞標題的完整語意：\n*New Vaccine Found Effective Against Virus; Trials to Expand Globally*",
+          "hint_md": "拆解分號前後：`Found` 為過去分詞省略 `was`；`to Expand` 為未來式。",
+          "solution_md": "1. **完整語法還原**：*A new vaccine **was found** effective against the virus, **and** clinical trials **will expand** globally.*\n2. **精準翻譯**：科學家發現新疫苗能有效對抗該病毒；相關試驗將於全球擴大進行。",
+          "answer_md": "A new vaccine was found effective against the virus, and trials will expand globally.（新疫苗經證實有效，試驗將於全球擴大進行）"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：科普閱讀推論與多元思辨寫作",
+      "highlight_box": {
+        "label": "思辨核心",
+        "content_md": "科普文章與思辨寫作最忌「**非黑即白**」與「**過度推論**」。閱讀科學報導時，須區辨 **`correlate with`（相關性）** 與 **`cause`（因果關係）**，並留意作者對研究限制的保留字眼（如 `preliminary`, `may`, `skeptical`）。"
+      },
+      "markdown_content": "### 1. 科普英文四大高頻邏輯結構\n1. **破除迷思型（Myth vs. Reality）**：開頭先寫大眾常見誤解（`It is widely believed that...`），接著用 `However, recent studies reveal...` 翻案。\n2. **現象—機制—限制型（Phenomenon-Mechanism-Limitation）**：描述現象 $\\rightarrow$ 解釋背後的科學原理 $\\rightarrow$ 末段常點出目前研究的樣本數限制或未來挑戰（**學測細節題必考！**）。\n3. **因果 vs. 相關辨析**：\n   - `be associated with` / `be linked to` / `correlate with`：僅代表兩者有統計關聯，**不等於** A 導致 B。\n   - `trigger` / `lead to` / `account for`：才代表因果關聯。\n\n### 2. 多元思辨寫作（Multi-perspective Writing）\n面對爭議性議題（如 AI 取代人力、基因編輯、核能與綠能轉型），高三選修寫作要求能同時觀照**不同利害關係人（Stakeholders）**的立場：\n- **個人／消費者視角**：便利性、隱私權、成本。\n- **產業／經濟視角**：創新競爭力、轉型陣痛、就業衝擊。\n- **倫理／永續視角**：公平性、世代正義、環境代價。\n- **高分句型模板**：*From an economic standpoint, ...; nevertheless, when viewed through an ethical lens, ...*",
+      "tables": [
+        {
+          "caption": "科普文章作者態度詞彙光譜（學測閱讀測驗高頻考點）",
+          "headers": [
+            "態度傾向",
+            "高頻關鍵形容詞／名詞",
+            "常見語境提示"
+          ],
+          "rows": [
+            [
+              "肯定與樂觀",
+              "`promising, groundbreaking, viable, optimistic`",
+              "實驗結果具潛力、可行性高"
+            ],
+            [
+              "謹慎與保留",
+              "`cautious, tentative, preliminary, inconclusive`",
+              "尚處初步階段、需更多長期數據驗證"
+            ],
+            [
+              "質疑與批判",
+              "`skeptical, flawed, biased, unsubstantiated`",
+              "指出研究設計有缺陷或缺乏實證支持"
+            ],
+            [
+              "客觀中立",
+              "`objective, impartial, neutral`",
+              "並陳正反雙方數據而不下絕對定論"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 2-2-2：多元思辨議題之利害關係人分析架構",
+          "code": "flowchart TD\n  A[\"核心爭議議題<br/>例如：基因編輯與 AI 應用\"] --> B[\"科技與經濟視角<br/>效率提升・產業創新\"]\n  A --> C[\"倫理與社會視角<br/>隱私風險・公平正義\"]\n  B --> D[\"綜合權衡與治理建議<br/>在創新與規範間取得平衡\"]\n  C --> D",
+          "alt_text": "圖 2-2-2：多元思辨議題之利害關係人分析架構"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "科普文章寫道 *Drinking coffee is linked to a lower risk of heart disease*，代表選項「喝咖啡能直接治療或預防心臟病」是正確的。",
+          "correction": "這是學測閱讀測驗最經典的「**因果過度推論**」陷阱！`be linked to` 只代表兩者呈現正／負相關（可能受生活習慣等干擾變因影響），並不能直接推論出「喝咖啡導致／治療心臟病」。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 2：科普文本態度判讀與思辨立場建構",
+          "problem_md": "閱讀以下節錄，判斷作者對該項新電池技術的態度為何？\n*Although the solid-state battery prototype achieved a 40% boost in energy density in lab tests, manufacturing it at scale remains prohibitively expensive. Until production costs drop significantly, consumers shouldn't expect it in electric vehicles anytime soon.*",
+          "hint_md": "注意 `Although` 讓步的優點與後方 `prohibitively expensive`、`shouldn't expect` 所表達的現實限制。",
+          "solution_md": "**作者態度：務實且謹慎保留（cautiously realistic / reserved）**。\n\n**解析：** 作者先客觀承認實驗室原型在能量密度上的突破，隨即指出大規模量產成本過高，短時間內無法進入消費市場，既未全盤否定其潛力，也反對過度樂觀的期待。",
+          "answer_md": "務實且謹慎保留"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：英文新聞標題（Headlinese）解碼與雙文本跨媒介思辨寫作",
+      "highlight_box": {
+        "label": "選修英文閱讀核心",
+        "content_md": "1. **新聞標題三大省字規則（Headlinese）**：\n   - **現在簡單式表「已發生的過去事件」**：*Gov't **Passes** New Green Energy Bill*（政府通過新綠能法案）。\n   - **不定詞（`to + VR`）表「未來計畫或即將發生」**：*President **to Visit** Europe Next Month*（總統下月將訪歐）。\n   - **過去分詞（`p.p.`）省略助動詞表「被動」**：*Three Suspects **Arrested** in Bank Robbery*（三名嫌犯因搶案被捕）。\n2. **雙文本對照評論架構**：針對兩篇立場相左的社論或科普報導，採用「**立場綜述 → 證據效度評估 → 個人整合觀點**」三段式評論。"
+      },
+      "markdown_content": "### 1. 新聞與科普文章的「事實（Fact）vs. 推論（Inference）vs. 觀點（Opinion）」辨識\n- **事實陳述（Fact）**：附有可驗證的數據、時間、地點或實驗結果（如 *According to WHO data, global average temperatures rose by 1.2°C...*）。\n- **科學假說與謹慎推論（Hedging Language）**：科普與學術報導常使用情態助動詞與謹慎動詞（`may, might, could, suggest, indicate, appear to`），避免過度武斷。讀者必須區分「相関性（Correlation）」與「因果性（Causation）」。\n- **作者立場與語氣（Tone & Bias）**：觀察評論性形容詞（如 `groundbreaking` 正面讚許 vs. `controversial / flawed` 質疑批判）與轉折詞（`Nonetheless, Admittedly, Critics argue that...`）。\n\n### 2. 高三選修英文思辨寫作高分句型\n- **比較雙文本分歧**：*While Passage A highlights the economic efficiency of automation, Passage B underscores its disruptive impact on entry-level workers.*\n- **評估論證可信度**：*Although the study presents compelling statistical trends, its limited sample size warrants cautious interpretation.*",
+      "tables": [
+        {
+          "caption": "英文新聞標題（Headlinese）特殊文法與標準完整句還原對照表",
+          "headers": [
+            "新聞標題特徵",
+            "新聞標題實例",
+            "標準完整英文還原",
+            "語意時態功能"
+          ],
+          "rows": [
+            [
+              "省略冠詞與 `be` 動詞",
+              "*Mayor Calls for Water Conservation*",
+              "The mayor has called for water conservation.",
+              "精簡版面、突出關鍵實詞"
+            ],
+            [
+              "現在式表過去事件",
+              "*Scientists Discover New Exoplanet*",
+              "Scientists have discovered a new exoplanet.",
+              "營造新聞即時感與臨場張力"
+            ],
+            [
+              "不定詞 `to VR` 表未來",
+              "*Tech Giant to Launch AI Chip in Fall*",
+              "The tech giant is going to launch an AI chip in the fall.",
+              "預告即將發生的政策或商業動態"
+            ],
+            [
+              "單獨過去分詞表被動",
+              "*Historic Bridge Damaged by Quake*",
+              "The historic bridge was damaged by the earthquake.",
+              "省去 `was/were` 強調受事主體"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 3-1-3：新聞英文與科普雙文本批判性閱讀（Critical Reading）四步流程圖",
+          "alt_text": "流程圖展示解碼新聞標題時態、區分事實與謹慎推論、比對雙文本立場光譜、撰寫平衡評論段落的四步驟",
+          "code": "flowchart TD\n    A[雙文本新聞／科普閱讀] --> B[解碼標題時態：現在式=過去、to VR=未來]\n    B --> C[區分事實數據 Fact 與謹慎推論 Hedging]\n    C --> D[比對甲乙兩文核心分歧與論據限制]\n    D --> E[輸出思辨評論：綜述分歧 → 評估證據 → 提出主張]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到新聞標題寫 *Central Bank Raises Interest Rates*，就以為央行「未來才要升息」或「習慣性升息」。",
+          "correction": "新聞標題習慣用**現在簡單式**報導「剛剛已經發生」的新聞事件（相當於現在完成式 `has raised`）；若表示「未來將升息」，標題會寫成 `to Raise`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 3：新聞標題還原與科普文章謹慎推論（Hedging）判讀",
+          "problem_md": "閱讀下列新聞標題與導言，回答問題：\n*Headline: Tech Firm to Unveil Quantum Processor; Experts Urge Caution*\n*Lead: While company executives claim the prototype could revolutionize encryption, independent physicists note that the findings have yet to be peer-reviewed.*\n請問：(1) 該量子處理器目前是否已經正式發表？(2) 獨立物理學家對此宣稱抱持何種態度？",
+          "hint_md": "注意標題中的 `to Unveil` 時態意義，以及導言中 `have yet to be peer-reviewed` 的語氣。",
+          "solution_md": "1. **尚未正式發表**：標題使用不定詞 **`to Unveil`**，表示該公司「即將（未來）發表」該處理器。\n2. **審慎保留態度（Cautious / Skeptical）**：物理學家指出該研究成果「尚未經過同儕審查（`have yet to be peer-reviewed`）」，對公司宣稱的突破性效果持保留態度。",
+          "answer_md": "(1) 尚未發表（to Unveil 表未來）；(2) 審慎保留"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "What does the English news headline **\"Tech Firm to Lay Off 500 Workers Amid Market Slump\"** mean?",
+      "options": [
+        "(A) A tech firm laid off 500 workers last year because of a market slump.",
+        "(B) A tech firm is going to lay off 500 workers during a market downturn.",
+        "(C) Five hundred workers are planning to leave a tech firm voluntarily.",
+        "(D) A tech firm hired 500 new workers to survive a market slump."
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "新聞標題中 `名詞 + to + 原形動詞` 表示「**將要／即將**」發生的未來事件，且 `lay off` 意為「裁員」，`slump` 意為「低迷、衰退」，故選 `(B)`。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "In a scientific article, if a researcher describes the findings of a new study as **\"preliminary and inconclusive,\"** what is the researcher's attitude toward the findings?",
+      "options": [
+        "(A) Enthusiastic and fully convinced",
+        "(B) Hostile and completely dismissive",
+        "(C) Cautious, noting that more evidence is needed",
+        "(D) Indifferent to the research methodology"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "`preliminary` 意為「初步的」，`inconclusive` 意為「尚無定論的」。這兩個詞彙顯示研究者態度謹慎保留，認為需要更多後續證據支持，故選 `(C)`。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "A report states: *\"Higher screen time among adolescents correlates with shorter sleep duration.\"* Which of the following conclusions is **strictly supported** by this sentence?",
+      "options": [
+        "(A) Looking at screens directly destroys the brain cells responsible for sleep.",
+        "(B) Banning smartphones will guarantee every teenager sleeps nine hours a night.",
+        "(C) Teenagers who sleep less never use electronic devices before bedtime.",
+        "(D) There is an observed statistical relationship between screen usage and sleep length."
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "`correlate with` 僅代表兩變數之間存在統計上的「相關性」，並不能直接推論為絕對的因果關係或保證結果，因此只有 `(D)` 忠實符合原文陳述。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "下列關於新聞英文、科普閱讀與多元思辨寫作的敘述，正確的選項有哪些？（多選）",
+      "options": [
+        "(A) 科普文章中出現 `associated with` 或 `linked to` 時，可直接等同於絕對因果關係",
+        "(B) 閱讀科學報導末段時，常需留意作者提及的研究限制（如樣本數不足或短期觀察）",
+        "(C) 英文新聞標題常使用「現在簡單式」來報導剛剛發生的過去事件",
+        "(D) 新聞寫作的「倒金字塔結構」將最重要的人、事、時、地、物濃縮在最前面的導言",
+        "(E) 多元思辨寫作可從經濟效率、社會公平與環境永續等不同利害關係人視角切入分析"
+      ],
+      "answer": "(B)(C)(D)(E)",
+      "answer_display": "(B)(C)(D)(E)",
+      "explanation_md": "(C)(D)(E)(B) 皆正確。(A) `associated with` 與 `linked to` 僅代表統計關聯性，不等於因果關係，是閱讀測驗常見的干擾選項陷阱。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "short_answer",
+      "level": "advanced",
+      "question_md": "針對「Should autonomous (self-driving) vehicles be widely adopted in crowded cities?」這個議題，請運用「雙重利害關係人視角」（例如：交通效率 vs. 倫理責任）寫出一段約 60–80 字的英文思辨立場段。",
+      "answer": "From a traffic efficiency standpoint, autonomous vehicles hold great promise for reducing human-error accidents and easing urban congestion, since they can communicate with one another and keep safer distances. However, when viewed through an ethical and legal lens, determining liability in unavoidable crashes remains a complex challenge. Therefore, widespread adoption should proceed gradually alongside strict safety regulations and clear accountability frameworks.",
+      "answer_display": "From a traffic efficiency standpoint, autonomous vehicles hold great promise for reducing human-error accidents and easing urban congestion, since they can communicate with one another and keep safer distances. However, when viewed through an ethical and legal lens, determining liability in unavoidable crashes remains a complex challenge. Therefore, widespread adoption should proceed gradually alongside strict safety regulations and clear accountability frameworks.",
+      "explanation_md": "示範段落先肯定交通效率與減災潛力，再從倫理與法律責任視角提出挑戰，最後歸結「漸進推行＋法規配套」的平衡思辨立場，展現高三選修英文的論證深度。"
+    }
+  ],
+  "prerequisite_notes": [
+    "（論說文轉承詞與高級句型）",
+    "（學測翻譯與作文實戰基礎）"
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "id": "ext-phy-rigid-body-rotation",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "下",
+    "course_type": "延伸補充",
+    "subject": "physics",
+    "subject_name": "物理",
+    "unit_code": "ext",
+    "unit_title": "課外補充：進階力學與物理競賽專題",
+    "section_code": "EXT-P3",
+    "section_title": "【課外補充】剛體轉動動力學、轉動慣量與角動量守恆",
+    "module_type": "extension",
+    "parent_section_id": "sh-11-phy-02-01",
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "課外補充",
+      "物理奧林匹亞",
+      "剛體轉動",
+      "轉動慣量",
+      "平行軸定理",
+      "角動量守恆",
+      "純滾動"
+    ],
+    "estimated_minutes": 50
+  },
+  "learning_objectives": [
+    "掌握常見對稱剛體的轉動慣量公式與平行軸定理 $I = I_{\\text{cm}} + Md^2$ 計算技巧",
+    "熟練剛體定軸轉動牛頓第二定律 $\\tau = I\\alpha$ 與轉動動能 $K_{\\text{rot}} = \\frac{1}{2}I\\omega^2$",
+    "能分析斜面上無滑動純滾動（Pure Rolling）的加速度與能量分配，並應用角動量守恆解碰撞與收縮問題"
+  ],
+  "prerequisites": [
+    "sh-11-phy-02-01",
+    "sh-11-phy-02-02"
+  ],
+  "prerequisite_notes": [
+    "靜力平衡力矩概念",
+    "質點系動量守恆與力學能守恆"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：轉動慣量（Moment of Inertia）與平行軸定理",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **轉動慣量定義**：$I = \\sum m_i r_i^2 = \\int r^2\\,dm$（度量物體抵抗角加速度改變的慣性）。\n2. **平行軸定理**：$I = I_{\\text{cm}} + M d^2$（$d$ 為轉軸與質心軸之垂直距離）。"
+      },
+      "markdown_content": "### 一、常見均質剛體對質心軸之轉動慣量\n- **細圓環（半徑 $R$）**：$I_{\\text{cm}} = MR^2$。\n- **實心圓盤／圓柱（半徑 $R$）**：$I_{\\text{cm}} = \\frac{1}{2}MR^2$。\n- **實心球體（半徑 $R$）**：$I_{\\text{cm}} = \\frac{2}{5}MR^2$；**薄球殼**：$I_{\\text{cm}} = \\frac{2}{3}MR^2$。\n- **均質細長棒（長 $L$）**：繞中心軸 $I_{\\text{cm}} = \\frac{1}{12}ML^2$；繞端點軸 $I_{\\text{end}} = \\frac{1}{12}ML^2 + M\\left(\\frac{L}{2}\\right)^2 = \\frac{1}{3}ML^2$。",
+      "tables": [
+        {
+          "caption": "常見均質剛體轉動慣量係數 β（I = βMR²）比較表",
+          "headers": [
+            "剛體形狀",
+            "質心軸轉動慣量 $I_{\\text{cm}}$",
+            "形狀因子 $\\beta$",
+            "斜面純滾動抵達底端順序"
+          ],
+          "rows": [
+            [
+              "實心球",
+              "$\\frac{2}{5}MR^2$",
+              "$0.40$",
+              "第 1 名（最快）"
+            ],
+            [
+              "實心圓柱／圓盤",
+              "$\\frac{1}{2}MR^2$",
+              "$0.50$",
+              "第 2 名"
+            ],
+            [
+              "薄球殼",
+              "$\\frac{2}{3}MR^2$",
+              "$0.67$",
+              "第 3 名"
+            ],
+            [
+              "細圓環",
+              "$MR^2$",
+              "$1.00$",
+              "第 4 名（最慢）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 EXT-P3-1：平行軸定理 I = Icm + Md² 幾何示意圖",
+          "alt_text": "剛體質心軸與平行偏移距離 d 的新轉軸示意圖",
+          "code": "<svg viewBox=\"0 0 500 170\" width=\"500\" height=\"170\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect width=\"500\" height=\"170\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><ellipse cx=\"250\" cy=\"90\" rx=\"130\" ry=\"55\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"250\" y1=\"20\" x2=\"250\" y2=\"155\" stroke=\"#1d4ed8\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><line x1=\"330\" y1=\"20\" x2=\"330\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"250\" y1=\"85\" x2=\"330\" y2=\"85\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"290\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">d</text><text x=\"242\" y=\"34\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">質心軸 Icm</text><text x=\"338\" y=\"34\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">平行軸 I = Icm + Md²</text></svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "直接把兩條非質心軸之間套用 $I_2 = I_1 + Md^2$。",
+          "correction": "平行軸定理中的 $I_{\\text{cm}}$ 必須是**通過質心**的轉軸；若要在兩條非質心軸之間換算，必須先減回 $I_{\\text{cm}}$ 再加上新距離平方。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：均質細棒繞四分之一處轉軸的轉動慣量",
+          "problem_md": "質量 $M$、長度 $L$ 的均質細棒，求通過距一端 $\\frac{L}{4}$ 處且垂直於棒身之轉軸的轉動慣量。",
+          "hint_md": "質心在 $\\frac{L}{2}$ 處，轉軸距質心 $d = \\frac{L}{4}$。",
+          "solution_md": "$$I = I_{\\text{cm}} + Md^2 = \\frac{1}{12}ML^2 + M\\left(\\frac{L}{4}\\right)^2 = \\frac{7}{48}ML^2$$",
+          "answer_md": "$I = \\dfrac{7}{48}ML^2$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：剛體純滾動（Pure Rolling）運動學與斜面滾動",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **無滑動純滾動條件**：$v_{\\text{cm}} = \\omega R$，$a_{\\text{cm}} = \\alpha R$（靜摩擦力不作功，力學能守恆）。\n2. **斜面純滾動質心加速度**：$a_{\\text{cm}} = \\dfrac{g\\sin\\theta}{1 + \\beta}$。"
+      },
+      "markdown_content": "### 一、靜摩擦力的關鍵角色\n物體在粗糙斜面上純滾動向下時，靜摩擦力 $f_s$ 方向**沿斜面向上**，提供力矩使物體產生角加速度 $\\alpha$。因接觸點瞬時速度為零，$f_s$ 不消耗機械能，總動能分為移動動能與轉動動能：$K = \\frac{1}{2}(1+\\beta)Mv_{\\text{cm}}^2$。",
+      "tables": [
+        {
+          "caption": "純滾動與純滑動（無摩擦斜面）物理量對照表",
+          "headers": [
+            "物理量",
+            "無摩擦純滑動",
+            "粗糙斜面純滾動（$I_{\\text{cm}} = \\beta MR^2$）"
+          ],
+          "rows": [
+            [
+              "質心加速度 $a_{\\text{cm}}$",
+              "$g\\sin\\theta$",
+              "$\\dfrac{g\\sin\\theta}{1 + \\beta}$"
+            ],
+            [
+              "抵達高度 $h$ 底端速度",
+              "$\\sqrt{2gh}$",
+              "$\\sqrt{\\dfrac{2gh}{1 + \\beta}}$"
+            ],
+            [
+              "總動能分配",
+              "$100\\%$ 移動動能",
+              "移動動能佔 $\\frac{1}{1+\\beta}$，轉動動能佔 $\\frac{\\beta}{1+\\beta}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-P3-2：斜面純滾動力學能轉換與動力學分析圖",
+          "alt_text": "流程圖展示重力位能轉換為移動動能與轉動動能，並決定抵達底端速率",
+          "code": "flowchart TD\n    A[\"斜面頂端<br/>重力位能 Mgh\"] --> B[\"移動動能 ½Mv²\"]\n    A --> C[\"轉動動能<br/>½Iω² = ½βMv²\"]\n    B & C --> D[\"底端質心速率<br/>v = √(2gh / (1+β))\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "認為粗糙斜面上存在摩擦力，所以物體純滾動時力學能不守恆。",
+          "correction": "純滾動接觸點相對地面靜止，**靜摩擦力不作功**，因此力學能完全守恆。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 2：實心圓柱與細圓環同時由斜面靜止滾下",
+          "problem_md": "同質量、同半徑的實心圓柱（$\\beta=\\frac{1}{2}$）與細圓環（$\\beta=1$）自高 $h$ 處純滾動而下，求兩者抵達底端時質心速率之比。",
+          "hint_md": "套用 $v = \\sqrt{\\frac{2gh}{1+\\beta}}$。",
+          "solution_md": "$$v_{\\text{柱}} : v_{\\text{環}} = \\sqrt{\\frac{2}{3}} : \\sqrt{\\frac{1}{2}} = 2 : \\sqrt{3}$$",
+          "answer_md": "$v_{\\text{柱}} : v_{\\text{環}} = 2 : \\sqrt{3}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：角動量（Angular Momentum）與角動量守恆定律",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **剛體定軸角動量**：$L = I\\omega$；質點角動量 $\\vec{L} = \\vec{r} \\times \\vec{p}$。\n2. **角動量守恆定律**：當系統所受合外力矩 $\\sum \\vec{\\tau}_{\\text{ext}} = \\vec{0}$ 時，$I_1\\omega_1 = I_2\\omega_2$。"
+      },
+      "markdown_content": "### 一、角動量守恆時的轉動動能變化\n當花式滑冰選手收攏雙臂使轉動慣量減半（$I_2 = \\frac{1}{2}I_1$）時，角速度加倍（$\\omega_2 = 2\\omega_1$），轉動動能 $K = \\frac{L^2}{2I}$ 變為原來的 **$2$ 倍**，多出的動能來自選手收臂肌肉所作的內力正功。",
+      "tables": [
+        {
+          "caption": "線運動與定軸轉動物理量完整類比對照表",
+          "headers": [
+            "線運動物理量",
+            "定軸轉動對應量",
+            "核心關係式"
+          ],
+          "rows": [
+            [
+              "質量 $m$",
+              "轉動慣量 $I$",
+              "$I = \\sum m_i r_i^2$"
+            ],
+            [
+              "力 $\\vec{F}$",
+              "力矩 $\\vec{\\tau}$",
+              "$\\vec{\\tau} = \\vec{r} \\times \\vec{F} = I\\vec{\\alpha}$"
+            ],
+            [
+              "線動量 $\\vec{p} = m\\vec{v}$",
+              "角動量 $\\vec{L} = I\\vec{\\omega}$",
+              "$\\frac{d\\vec{L}}{dt} = \\vec{\\tau}_{\\text{ext}}$"
+            ],
+            [
+              "移動動能 $\\frac{p^2}{2m}$",
+              "轉動動能 $\\frac{L^2}{2I}$",
+              "$K_{\\text{rot}} = \\frac{1}{2}I\\omega^2$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-P3-3：合外力矩為零時轉動慣量減小導致角速度與動能上升之因果圖",
+          "alt_text": "因果圖顯示內力作正功使轉動慣量下降、角速度倍增且轉動動能增加",
+          "code": "flowchart TD\n    A[合外力矩 ∑τ_ext = 0] --> B[角動量 L = Iω 守恆]\n    B --> C[內力收縮使 I 減小為 1/k]\n    C --> D[角速度 ω 增為 k 倍，<br/>轉動動能 K =<br/>L²/2I 增為 k 倍]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "以為系統角動量守恆時，系統的轉動動能也必定守恆。",
+          "correction": "角動量守恆僅保證 $L = I\\omega$ 不變；由於 $K = \\frac{L^2}{2I}$，只要 $I$ 改變，內力就會作功使轉動動能改變。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 3：旋轉圓盤上人向中心移動的角速度與動能變化",
+          "problem_md": "一轉盤轉動慣量 $I_0 = 400\\ \\text{kg}\\cdot\\text{m}^2$，以 $\\omega_0 = 2.0\\ \\text{rad/s}$ 自由轉動。質量 $50\\ \\text{kg}$ 的人原站於距軸 $2.0\\ \\text{m}$ 處，隨後走至轉軸中心，求最終角速度 $\\omega_f$。",
+          "hint_md": "計算初、末總轉動慣量並套用 $I_i\\omega_i = I_f\\omega_f$。",
+          "solution_md": "$I_i = 400 + 50(2.0)^2 = 600\\ \\text{kg}\\cdot\\text{m}^2$，$I_f = 400\\ \\text{kg}\\cdot\\text{m}^2$，故 $\\omega_f = \\frac{600 \\times 2.0}{400} = 3.0\\ \\text{rad/s}$。",
+          "answer_md": "$\\omega_f = 3.0\\ \\text{rad/s}$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "質量為 $M$、半徑為 $R$ 的均質實心圓盤（$I_{\\text{cm}} = \\frac{1}{2}MR^2$），改以圓盤邊緣切線為平行轉軸，則新轉動慣量為何？",
+      "options": [
+        "(A) $\\frac{1}{2}MR^2$",
+        "(B) $MR^2$",
+        "(C) $\\frac{3}{2}MR^2$",
+        "(D) $\\frac{5}{2}MR^2$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "由平行軸定理：$I = \\frac{1}{2}MR^2 + MR^2 = \\frac{3}{2}MR^2$，故選 (C)。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "一均質實心球（$I_{\\text{cm}} = \\frac{2}{5}MR^2$）在水平面上作無滑動純滾動，其「轉動動能」佔「總動能」的比例為何？",
+      "options": [
+        "(A) $\\frac{2}{5}$",
+        "(B) $\\frac{2}{7}$",
+        "(C) $\\frac{5}{7}$",
+        "(D) $\\frac{1}{3}$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "$K_{\\text{rot}} / K_{\\text{total}} = \\frac{1/5}{1/2 + 1/5} = \\frac{2}{7}$，故選 (B)。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "若太陽突然坍縮成半徑僅為原來 $\\frac{1}{100}$ 的白矮星（質量不變且均為均質球體），則自轉角速度變為原來的幾倍？",
+      "options": [
+        "(A) $100$ 倍",
+        "(B) $1000$ 倍",
+        "(C) $10000$ 倍",
+        "(D) $10^6$ 倍"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "$I \\propto R^2$ 變為 $10^{-4}$ 倍，由 $I\\omega = \\text{定值}$ 得 $\\omega$ 變為 $10000$ 倍，故選 (C)。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "multi_choice",
+      "level": "advanced",
+      "question_md": "將同半徑的實心球、實心圓柱與細圓環從同一粗糙斜面頂端同時靜止釋放作純滾動。下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 實心球最先抵達斜面底端",
+        "(B) 三者抵達底端時的總動能必定相同",
+        "(C) 三者所受靜摩擦力在滾動過程中皆不作功",
+        "(D) 細圓環抵達底端時的質心速率最小",
+        "(E) 若斜面改為完全光滑，三者仍會作純滾動且同時抵達"
+      ],
+      "answer": "(A)(C)(D)",
+      "answer_display": "(A)(C)(D)",
+      "explanation_md": "未給定三者質量相等故 (B) 錯；完全光滑無摩擦力矩無法純滾動，(E) 錯；(A)(C)(D) 正確。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "一均質實心圓柱（$\\beta = 0.5$）自高 $h = 3.0\\ \\text{m}$ 的粗糙斜面頂端靜止純滾動而下，取 $g = 10\\ \\text{m/s}^2$，求抵達底端時的質心速率（以 $\\text{m/s}$ 表示，取兩位有效數字）。",
+      "answer": "6.3",
+      "answer_display": "$2\\sqrt{10} \\approx 6.3\\ \\text{m/s}$",
+      "explanation_md": "$v = \\sqrt{\\frac{2gh}{1+0.5}} = \\sqrt{40} = 2\\sqrt{10} \\approx 6.3\\ \\text{m/s}$。"
+    }
+  ]
+}

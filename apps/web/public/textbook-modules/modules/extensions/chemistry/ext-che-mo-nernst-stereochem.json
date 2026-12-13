@@ -1,0 +1,334 @@
+{
+  "id": "ext-che-mo-nernst-stereochem",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "下",
+    "course_type": "延伸補充",
+    "subject": "chemistry",
+    "subject_name": "化學",
+    "unit_code": "ext",
+    "unit_title": "課外補充：進階結構、電化學與有機立體專題",
+    "section_code": "EXT-C3",
+    "section_title": "【課外補充】分子軌域理論（MO）、能斯特方程式與有機立體異構",
+    "module_type": "extension",
+    "parent_section_id": "sh-12-che-01-03",
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "課外補充",
+      "化學奧林匹亞",
+      "分子軌域理論",
+      "鍵級與順磁性",
+      "能斯特方程式",
+      "濃差電池",
+      "掌性中心"
+    ],
+    "estimated_minutes": 50
+  },
+  "learning_objectives": [
+    "能繪製第二週期雙原子分子的分子軌域能階圖，計算鍵級並解釋 $\\text{O}_2$ 的順磁性",
+    "熟練能斯特方程式計算非標準態電池電動勢與濃差電池電壓",
+    "掌握有機分子掌性中心判別、鏡像異構物與內消旋化合物的立體異構計數"
+  ],
+  "prerequisites": [
+    "sh-12-che-01-03",
+    "sh-12-che-01-01",
+    "sh-12-che-01-02"
+  ],
+  "prerequisite_notes": [
+    "混成軌域概念",
+    "標準還原電位與伏打電池",
+    "有機化合物同分異構物"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：原子軌域線性組合（LCAO）與分子軌域能階圖",
+      "highlight_box": {
+        "label": "核心原理",
+        "content_md": "1. **軌域守恆原則**：$N$ 個原子軌域線性組合（LCAO）必產生 $N$ 個分子軌域（半數為能量較低的**鍵結軌域 $\\sigma, \\pi$**，半數為能量較高的**反鍵結軌域 $\\sigma^*, \\pi^*$**）。\n2. **鍵級（Bond Order）公式**：$\\text{BO} = \\dfrac{N_b - N_a}{2}$（$N_b$ 為鍵結電子數，$N_a$ 為反鍵結電子數；$\\text{BO} > 0$ 分子方能穩定存在）。"
+      },
+      "markdown_content": "### 一、第二週期同核雙原子分子之 $s\\text{-}p$ 混成能階反轉\n- **$\\text{B}_2, \\text{C}_2, \\text{N}_2$（核電荷較小，$2s\\text{-}2p$ 能階接近產生混成排斥）**：$\\pi_{2p}$ 能量**低於** $\\sigma_{2p}$（填充順序：$\\sigma_{2s} < \\sigma_{2s}^* < \\pi_{2p} < \\sigma_{2p} < \\pi_{2p}^* < \\sigma_{2p}^*$）。\n- **$\\text{O}_2, \\text{F}_2, \\text{Ne}_2$（核電荷大，$2s\\text{-}2p$ 能隙大無混成）**：$\\sigma_{2p}$ 能量**低於** $\\pi_{2p}$（填充順序：$\\sigma_{2s} < \\sigma_{2s}^* < \\sigma_{2p} < \\pi_{2p} < \\pi_{2p}^* < \\sigma_{2p}^*$）。",
+      "tables": [
+        {
+          "caption": "第二週期同核雙原子分子之分子軌域電子組態、鍵級與磁性總表",
+          "headers": [
+            "分子",
+            "價電子數",
+            "鍵級（BO）",
+            "未成對電子數",
+            "磁性判別"
+          ],
+          "rows": [
+            [
+              "$\\text{B}_2$",
+              "$6$",
+              "$1.0$",
+              "$2$（於 $\\pi_{2p}$）",
+              "順磁性（Paramagnetic）"
+            ],
+            [
+              "$\\text{C}_2$",
+              "$8$",
+              "$2.0$",
+              "$0$",
+              "逆磁性（Diamagnetic）"
+            ],
+            [
+              "$\\text{N}_2$",
+              "$10$",
+              "$3.0$",
+              "$0$",
+              "逆磁性（Diamagnetic）"
+            ],
+            [
+              "$\\text{O}_2$",
+              "$12$",
+              "$2.0$",
+              "$2$（於 $\\pi_{2p}^*$）",
+              "順磁性（Paramagnetic）"
+            ],
+            [
+              "$\\text{F}_2$",
+              "$14$",
+              "$1.0$",
+              "$0$",
+              "逆磁性（Diamagnetic）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 EXT-C3-1：O2 分子軌域（MO）能階填充與 π*2p 兩顆未成對電子順磁性示意圖",
+          "alt_text": "分子軌域能階圖顯示氧分子在最高佔據軌域 π*2p 有兩個自旋平行未成對電子",
+          "code": "<svg viewBox=\"0 0 540 205\" width=\"540\" height=\"205\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect width=\"540\" height=\"205\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">O₂ 分子軌域能階填充（12 價電子，鍵級 = 2）</text><line x1=\"230\" y1=\"45\" x2=\"310\" y2=\"45\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"320\" y=\"49\" font-size=\"11\" fill=\"#dc2626\">σ*2p (0e⁻)</text><line x1=\"205\" y1=\"78\" x2=\"255\" y2=\"78\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"285\" y1=\"78\" x2=\"335\" y2=\"78\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"230\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">↑</text><text x=\"310\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">↑</text><text x=\"345\" y=\"82\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">π*2p (2e⁻ 順磁性)</text><line x1=\"205\" y1=\"112\" x2=\"255\" y2=\"112\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"285\" y1=\"112\" x2=\"335\" y2=\"112\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"230\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1d4ed8\">↑↓</text><text x=\"310\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1d4ed8\">↑↓</text><text x=\"345\" y=\"116\" font-size=\"11\" fill=\"#1d4ed8\">π2p (4e⁻)</text><line x1=\"230\" y1=\"142\" x2=\"310\" y2=\"142\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"270\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1d4ed8\">↑↓</text><text x=\"320\" y=\"146\" font-size=\"11\" fill=\"#1d4ed8\">σ2p (2e⁻)</text><line x1=\"230\" y1=\"170\" x2=\"310\" y2=\"170\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"270\" y=\"166\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">σ2s(2e⁻), σ*2s(2e⁻)</text></svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "用路易斯電子點式畫出 O=O 雙鍵所有電子皆成對，誤判氧氣為逆磁性。",
+          "correction": "液態氧會被磁鐵吸引！路易斯結構無法解釋 $\\text{O}_2$ 的順磁性，唯有分子軌域理論揭示 $\\pi_{2p}^*$ 簡併軌域依洪德定則填入兩顆自旋平行單電子。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：比較 O2、O2⁺、O2⁻ 與 O2²⁻ 的鍵級與鍵長大小",
+          "problem_md": "試利用分子軌域理論排列 $\\text{O}_2$、$\\text{O}_2^+$、$\\text{O}_2^-$ 與 $\\text{O}_2^{2-}$ 的鍵級大小與鍵長順序。",
+          "hint_md": "增減的電子皆進出反鍵結軌域 $\\pi_{2p}^*$，反鍵結電子越少則鍵級越大、鍵長越短。",
+          "solution_md": "鍵級：$\\text{O}_2^+$ ($2.5$) $>$ $\\text{O}_2$ ($2.0$) $>$ $\\text{O}_2^-$ ($1.5$) $>$ $\\text{O}_2^{2-}$ ($1.0$)；鍵長則完全相反：$\\text{O}_2^+ < \\text{O}_2 < \\text{O}_2^- < \\text{O}_2^{2-}$。",
+          "answer_md": "鍵級 $\\text{O}_2^+ > \\text{O}_2 > \\text{O}_2^- > \\text{O}_2^{2-}$；鍵長順序相反"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：能斯特方程式（Nernst Equation）與濃差電池",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **非標準態電池電位（能斯特方程式）**：\n   $$E = E^\\circ - \\frac{RT}{nF}\\ln Q = E^\\circ - \\frac{0.0592}{n}\\log_{10} Q \\quad (298.15\\ \\text{K})$$\n2. **濃差電池（Concentration Cell）**：兩半電池電極材料相同，故 $E^\\circ = 0$，僅靠離子濃度差驅動電子流（由低濃度陽極流向高濃度陰極）。"
+      },
+      "markdown_content": "### 一、溫度、pH 值與離子濃度對電池電位的定量影響\n當電池反應進行時，產物濃度上升、反應物濃度下降使反應商 $Q$ 增大，$E$ 隨之下降；當 $Q = K$ 時，電池完全放電沒電（$E = 0$），代回即得 $E^\\circ = \\frac{0.0592}{n}\\log_{10} K$。",
+      "tables": [
+        {
+          "caption": "反應商 Q 變化對電池電動勢 E 的影響對照表",
+          "headers": [
+            "操作條件改變",
+            "反應商 $Q$ 變化",
+            "電池電位 $E$ 變化"
+          ],
+          "rows": [
+            [
+              "增加反應物濃度（或分壓）",
+              "$Q$ 變小",
+              "$E$ 增大（放電能力增強）"
+            ],
+            [
+              "增加產物濃度（或沈澱移除反應物）",
+              "$Q$ 變大",
+              "$E$ 減小"
+            ],
+            [
+              "電池持續放電至平衡",
+              "$Q \\to K$",
+              "$E \\to 0$（電池耗盡）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-C3-2：濃差電池電子流向與離子濃度趨於平衡機制圖",
+          "alt_text": "流程圖展示低濃度槽氧化溶解、高濃度槽還原析出直至兩槽濃度相等",
+          "code": "flowchart TD\n    A[低濃度陽極槽<br/>0.01M Cu²⁺] -->|電子經外電路流向陰極| B[高濃度陰極槽 1.0M Cu²⁺]\n    A -->|Cu → Cu²⁺ +<br/>2e⁻ 濃度上升| C[兩槽濃度相等時 Q=1, E=0]\n    B -->|Cu²⁺ + 2e⁻ →<br/>Cu 濃度下降| C"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "套用能斯特方程式時忘記在反應商 $Q$ 中將離子濃度取化學計量係數次方，或誤將固體與純水列入 $Q$。",
+          "correction": "反應商 $Q$ 嚴格遵循平衡常數寫法，係數為次方且不包含純固體與純液體。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 2：銀離子濃差電池電動勢計算",
+          "problem_md": "在 $25^\\circ\\text{C}$ 下，以兩支純銀棒分別插入 $0.0010\\ \\text{M}$ 與 $1.0\\ \\text{M}$ 的 $\\text{AgNO}_3(aq)$ 並以鹽橋連接，求初始電動勢 $E$。",
+          "hint_md": "$n = 1$，$E^\\circ = 0$，$Q = [\\text{Ag}^+]_{\\text{稀}} / [\\text{Ag}^+]_{\\text{濃}} = 10^{-3}$。",
+          "solution_md": "$$E = 0 - \\frac{0.0592}{1}\\log_{10}(10^{-3}) = +0.178\\ \\text{V}$$",
+          "answer_md": "$E = +0.178\\ \\text{V}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：有機化學立體異構（鏡像異構物、R/S 組態與光學活性）",
+      "highlight_box": {
+        "label": "核心原理",
+        "content_md": "1. **掌性中心（Chiral Center）**：連接**四個不同原子或基團**的 $sp^3$ 碳原子；含 $n$ 個掌性中心最多有 $2^n$ 個立體異構物（若具內對稱面則出現無光學活性的**內消旋體 Meso Compound**）。\n2. **CIP 優先順序法則（Cahn-Ingold-Prelog）**：直接與掌性碳相連之原子，**原子序越大優先順序越高**。"
+      },
+      "markdown_content": "### 一、鏡像異構物與非鏡像異構物的物理性質差異\n- **鏡像異構物（Enantiomers）**：互為實物與鏡像且不可重疊，在非掌性環境下熔點、沸點、溶解度完全相同，僅**旋光方向相反**（右旋 $+$ 與左旋 $-$）及與掌性試劑／酵素反應速率不同。\n- **非鏡像異構物（Diastereomers）**：不互為鏡像的立體異構物（如順反異構物或多個掌性中心僅部分反轉），物理性質（熔沸點、極性）皆不相同。",
+      "tables": [
+        {
+          "caption": "立體異構物四大分類與性質對照表",
+          "headers": [
+            "異構物類型",
+            "鏡像關係",
+            "旋光性",
+            "一般物理性質（熔沸點）"
+          ],
+          "rows": [
+            [
+              "鏡像異構物（Enantiomers）",
+              "互為鏡像且不可重疊",
+              "大小相等、方向相反",
+              "完全相同"
+            ],
+            [
+              "外消旋混合物（Racemic）",
+              "等莫耳 $d$ 與 $l$ 混合",
+              "相互抵消（旋光度為 $0$）",
+              "與純鏡像異構物不同"
+            ],
+            [
+              "內消旋化合物（Meso）",
+              "分子內具對稱面，可與鏡像重疊",
+              "無光學活性",
+              "單一純物質"
+            ],
+            [
+              "非鏡像異構物（Diastereomers）",
+              "不互為鏡像",
+              "各自獨立",
+              "完全不同，可用結晶或層析分離"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 EXT-C3-3：有機分子異構物完整分類決策樹",
+          "alt_text": "決策樹區分結構異構物與立體異構物，再細分順反異構、鏡像異構與非鏡像異構",
+          "code": "flowchart TD\n    A[分子式相同之異構物] --> B{原子連接順序是否相同？}\n    B -- 否 --> C[結構異構物：鏈、位置、官能基異構]\n    B -- 是 --> D{是否互為不可重疊之鏡像？}\n    D -- 是 --> E[鏡像異構物 Enantiomers]\n    D -- 否 --> F[非鏡像異構物：順反異構或部分掌性反轉]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "以為分子只要含有兩個掌性碳，就一定具有光學活性。",
+          "correction": "若分子內部存在對稱面（如內消旋酒石酸），兩半部旋光效應互相抵消，稱為內消旋化合物（Meso），不具光學活性。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 3：2-溴丁烷與 2,3-二溴丁烷的立體異構物數目",
+          "problem_md": "試判斷 (1) 2-溴丁烷（$\\text{CH}_3\\text{CHBrCH}_2\\text{CH}_3$）與 (2) 2,3-二溴丁烷（$\\text{CH}_3\\text{CHBrCHBrCH}_3$）各自共有幾個立體異構物？",
+          "hint_md": "檢查掌性碳個數以及分子是否具有內對稱面。",
+          "solution_md": "(1) 2-溴丁烷有 $1$ 個掌性碳，無對稱面，有 $2^1 = 2$ 個鏡像異構物。\n(2) 2,3-二溴丁烷有 $2$ 個掌性碳，因兩端對稱，扣除內消旋體重疊後共有 $3$ 個立體異構物（一對鏡像異構物 $+$ 一個內消旋體）。",
+          "answer_md": "(1) $2$ 個；(2) $3$ 個（一對鏡像異構物＋一個內消旋體）"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "依據分子軌域理論，下列雙原子物種中何者具有「順磁性」且鍵級為 $2.0$？",
+      "options": [
+        "(A) $\\text{N}_2$",
+        "(B) $\\text{C}_2$",
+        "(C) $\\text{O}_2$",
+        "(D) $\\text{F}_2$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "$\\text{O}_2$ 鍵級為 $2.0$ 且 $\\pi_{2p}^*$ 有 $2$ 顆未成對電子具順磁性，故選 (C)。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "在 $25^\\circ\\text{C}$ 下，丹尼爾電池 $\\text{Zn}(s) + \\text{Cu}^{2+}(aq) \\to \\text{Zn}^{2+}(aq) + \\text{Cu}(s)$ 的標準電動勢 $E^\\circ = 1.10\\ \\text{V}$。若 $[\\text{Cu}^{2+}] = 1.0\\ \\text{M}$ 且 $[\\text{Zn}^{2+}] = 0.010\\ \\text{M}$，則此時實際電池電壓 $E$ 約為何？",
+      "options": [
+        "(A) $1.04\\ \\text{V}$",
+        "(B) $1.10\\ \\text{V}$",
+        "(C) $1.16\\ \\text{V}$",
+        "(D) $1.22\\ \\text{V}$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "$n=2$，$Q = 0.010 / 1.0 = 10^{-2}$，$E = 1.10 - \\frac{0.0592}{2}\\log_{10}(10^{-2}) = 1.10 + 0.0592 \\approx 1.16\\ \\text{V}$，故選 (C)。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "下列有機化合物中，哪一個分子含有「掌性中心（Chiral Center）」並具有光學活性？",
+      "options": [
+        "(A) 2-丙醇（$\\text{CH}_3\\text{CH(OH)CH}_3$）",
+        "(B) 2-丁醇（$\\text{CH}_3\\text{CH(OH)CH}_2\\text{CH}_3$）",
+        "(C) 1-溴丙烷（$\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{Br}$）",
+        "(D) 二氯甲烷（$\\text{CH}_2\\text{Cl}_2$）"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "2-丁醇的 C2 連接 $-\\text{H}, -\\text{OH}, -\\text{CH}_3, -\\text{CH}_2\\text{CH}_3$ 四個不同基團，具掌性中心，故選 (B)。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "multi_choice",
+      "level": "advanced",
+      "question_md": "關於分子軌域理論與電化學能斯特方程式，下列敘述哪些正確？（應選四項）",
+      "options": [
+        "(A) $\\text{N}_2$ 失去一顆電子形成 $\\text{N}_2^+$ 後，鍵級由 $3.0$ 降為 $2.5$，鍵長變長",
+        "(B) $\\text{He}_2$ 分子的鍵級為 $0$，因此無法以共價鍵穩定存在",
+        "(C) 濃差電池的標準電動勢 $E^\\circ = 0$，但兩半電池離子濃度不同時仍可產生電流",
+        "(D) 一對鏡像異構物在一般非掌性溶劑中的沸點與溶解度完全不同",
+        "(E) 內消旋化合物含有掌性碳原子，但因分子具對稱面而無光學活性"
+      ],
+      "answer": "(A)(B)(C)(E)",
+      "answer_display": "(A)(B)(C)(E)",
+      "explanation_md": "鏡像異構物在非掌性環境下沸點與溶解度完全相同，(D) 錯；其餘四項皆正確。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "在 $25^\\circ\\text{C}$ 下，某單電子還原反應的標準電動勢 $E^\\circ = +0.592\\ \\text{V}$（取 $\\frac{2.303RT}{F} = 0.0592\\ \\text{V}$）。當電池放電至平衡狀態（$E = 0$）時，求此反應的平衡常數 $K$。",
+      "answer": "1.0×10^10",
+      "answer_display": "$1.0 \\times 10^{10}$",
+      "explanation_md": "由 $E^\\circ = \\frac{0.0592}{n}\\log_{10} K$ 得 $0.592 = \\frac{0.0592}{1}\\log_{10} K \\implies \\log_{10} K = 10 \\implies K = 1.0 \\times 10^{10}$。"
+    }
+  ]
+}

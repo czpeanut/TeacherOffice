@@ -1,0 +1,316 @@
+{
+  "id": "sh-10-che-01-04",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "全",
+    "course_type": "部定必修",
+    "subject": "chemistry",
+    "subject_name": "化學",
+    "unit_code": "1",
+    "unit_title": "必修化學 Ch1–4",
+    "section_code": "1-4",
+    "section_title": "化學反應與能量：反應熱、燃料與電池",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "108課綱",
+      "必修化學",
+      "放熱反應",
+      "吸熱反應",
+      "反應熱",
+      "燃燒熱",
+      "化石燃料",
+      "化學電池",
+      "燃料電池",
+      "氫能"
+    ],
+    "estimated_minutes": 50
+  },
+  "learning_objectives": [
+    "能由能量變化判斷放熱與吸熱反應，並正確書寫含 $\\Delta H$ 的熱化學方程式",
+    "能以莫耳數與燃燒熱計算燃料燃燒放出的熱量，並評估化石燃料的環境衝擊",
+    "能說明化學電池的氧化還原原理，比較乾電池、鋰離子電池與燃料電池的特性"
+  ],
+  "prerequisites": [
+    "sh-10-che-01-02",
+    "sh-10-che-01-03"
+  ],
+  "prerequisite_notes": [
+    "國中理化：氧化還原、化學反應中的能量變化"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：放熱反應、吸熱反應與熱化學方程式",
+      "highlight_box": {
+        "label": "反應熱的符號",
+        "content_md": "- **放熱反應**：$\\Delta H < 0$，系統能量降低，熱量釋放到環境（環境溫度上升）\n- **吸熱反應**：$\\Delta H > 0$，系統從環境吸收熱量（環境溫度下降）\n- $\\Delta H$ 與反應式係數成正比；反應式逆寫時 $\\Delta H$ 變號"
+      },
+      "markdown_content": "### 一、反應熱的來源\n化學反應時舊的化學鍵斷裂（需吸收能量）、新的化學鍵形成（會放出能量）。兩者的差值就是**反應熱** $\\Delta H$：\n- 形成新鍵放出的能量 > 斷鍵吸收的能量 → **放熱**（$\\Delta H < 0$）\n- 形成新鍵放出的能量 < 斷鍵吸收的能量 → **吸熱**（$\\Delta H > 0$）\n\n### 二、熱化學方程式的書寫規則\n1. 必須標明各物質的**狀態**：(s) 固體、(l) 液體、(g) 氣體、(aq) 水溶液，因為狀態不同能量也不同。\n2. 例：$\\text{CH}_4(g) + 2\\text{O}_2(g) \\rightarrow \\text{CO}_2(g) + 2\\text{H}_2\\text{O}(l) \\quad \\Delta H = -890\\ \\text{kJ}$\n3. 係數加倍，$\\Delta H$ 也加倍；反應逆向進行，$\\Delta H$ 數值不變但**正負號相反**。\n\n### 三、活化能\n即使是放熱反應，反應物也需要先獲得一定的能量（**活化能** $E_a$）才能開始反應，例如瓦斯需要點火才能燃燒。活化能與反應快慢有關，與 $\\Delta H$ 的大小無關。",
+      "tables": [
+        {
+          "caption": "常見放熱與吸熱過程對照表",
+          "headers": [
+            "類型",
+            "化學變化實例",
+            "物理變化實例"
+          ],
+          "rows": [
+            [
+              "放熱（$\\Delta H < 0$）",
+              "燃燒、酸鹼中和、鐵生鏽、暖暖包",
+              "水蒸氣凝結、水結冰"
+            ],
+            [
+              "吸熱（$\\Delta H > 0$）",
+              "光合作用、碳酸鈣受熱分解、電解水",
+              "冰熔化、水蒸發、硝酸銨溶於水（冷敷袋）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 1-4-1：放熱反應與吸熱反應的能量變化圖",
+          "alt_text": "兩張能量對反應進程圖。左圖放熱反應中生成物能量低於反應物，ΔH 小於 0，曲線先上升越過活化能 Ea 再下降；右圖吸熱反應中生成物能量高於反應物，ΔH 大於 0",
+          "code": "<svg viewBox=\"0 0 560 270\" width=\"560\" height=\"270\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <rect x=\"5\" y=\"5\" width=\"550\" height=\"260\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <defs><marker id=\"ax\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#334155\"/></marker></defs>\n  <text x=\"140\" y=\"28\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#b91c1c\">放熱反應（ΔH &lt; 0）</text>\n  <line x1=\"40\" y1=\"230\" x2=\"250\" y2=\"230\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#ax)\"/>\n  <line x1=\"40\" y1=\"230\" x2=\"40\" y2=\"45\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#ax)\"/>\n  <text x=\"46\" y=\"52\" font-size=\"13\" fill=\"#334155\">能量</text>\n  <text x=\"200\" y=\"250\" font-size=\"13\" fill=\"#334155\">反應進程</text>\n  <path d=\"M55,120 L95,120 C125,120 125,60 150,60 C175,60 175,190 205,190 L240,190\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"2.5\"/>\n  <text x=\"58\" y=\"112\" font-size=\"13\" fill=\"#1e293b\">反應物</text>\n  <text x=\"196\" y=\"208\" font-size=\"13\" fill=\"#1e293b\">生成物</text>\n  <line x1=\"230\" y1=\"120\" x2=\"230\" y2=\"186\" stroke=\"#b91c1c\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"200\" y1=\"120\" x2=\"238\" y2=\"120\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <text x=\"236\" y=\"160\" font-size=\"13\" fill=\"#b91c1c\">ΔH</text>\n  <line x1=\"88\" y1=\"60\" x2=\"88\" y2=\"118\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"88\" y1=\"60\" x2=\"148\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <text x=\"58\" y=\"88\" font-size=\"13\" fill=\"#2563eb\">Ea</text>\n  <text x=\"420\" y=\"28\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">吸熱反應（ΔH &gt; 0）</text>\n  <line x1=\"310\" y1=\"230\" x2=\"520\" y2=\"230\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#ax)\"/>\n  <line x1=\"310\" y1=\"230\" x2=\"310\" y2=\"45\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#ax)\"/>\n  <text x=\"316\" y=\"52\" font-size=\"13\" fill=\"#334155\">能量</text>\n  <text x=\"470\" y=\"250\" font-size=\"13\" fill=\"#334155\">反應進程</text>\n  <path d=\"M325,190 L365,190 C395,190 395,70 420,70 C445,70 445,130 475,130 L510,130\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n  <text x=\"328\" y=\"182\" font-size=\"13\" fill=\"#1e293b\">反應物</text>\n  <text x=\"466\" y=\"122\" font-size=\"13\" fill=\"#1e293b\">生成物</text>\n  <line x1=\"500\" y1=\"134\" x2=\"500\" y2=\"188\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"470\" y1=\"190\" x2=\"508\" y2=\"190\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <text x=\"508\" y=\"166\" font-size=\"13\" fill=\"#1d4ed8\">ΔH</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「放熱反應不需要加熱就會自己發生。」",
+          "correction": "錯！放熱或吸熱描述的是反應前後的能量差（$\\Delta H$），與「要不要先加熱」無關。許多放熱反應（如瓦斯燃燒）仍需要點火提供**活化能**才能開始；一旦開始，放出的熱又可提供後續反應所需的活化能。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：由熱化學方程式換算反應熱",
+          "problem_md": "已知 $2\\text{H}_2(g) + \\text{O}_2(g) \\rightarrow 2\\text{H}_2\\text{O}(l) \\quad \\Delta H = -572\\ \\text{kJ}$。求：(1) $1$ 莫耳液態水分解為氫氣與氧氣的 $\\Delta H$；(2) 燃燒 $8.0\\ \\text{g}$ 氫氣放出的熱量。",
+          "hint_md": "逆反應變號、係數減半則 $\\Delta H$ 減半；再以莫耳數比例計算。",
+          "solution_md": "1. $\\text{H}_2\\text{O}(l) \\rightarrow \\text{H}_2(g) + \\dfrac{1}{2}\\text{O}_2(g)$：逆向且係數減半，$\\Delta H = +\\dfrac{572}{2} = +286\\ \\text{kJ}$（吸熱）。\n2. $8.0\\ \\text{g}\\ \\text{H}_2 = \\dfrac{8.0}{2.0} = 4.0\\ \\text{mol}$；每 $2\\ \\text{mol}$ 放熱 $572\\ \\text{kJ}$，故放熱 $572 \\times 2 = 1144\\ \\text{kJ}$。",
+          "answer_md": "(1) $+286\\ \\text{kJ}$；(2) $1144\\ \\text{kJ}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：燃料、燃燒熱與能源問題",
+      "highlight_box": {
+        "label": "燃燒熱",
+        "content_md": "**燃燒熱**：$1$ 莫耳物質完全燃燒（生成 $\\text{CO}_2(g)$、$\\text{H}_2\\text{O}(l)$）時放出的熱量。\n- 放熱量 $Q = n \\times \\lvert\\Delta H_{\\text{燃燒}}\\rvert$\n- 水吸熱：$Q = m\\,s\\,\\Delta T$（水的比熱 $s \\approx 4.2\\ \\text{J/(g·°C)}$）"
+      },
+      "markdown_content": "### 一、化石燃料\n1. **煤、石油、天然氣**由古代生物遺骸經長時間高溫高壓作用形成，屬於**不可再生能源**。\n2. 天然氣主成分為甲烷 $\\text{CH}_4$；液化石油氣主成分為丙烷與丁烷；汽油主要為含 5–12 個碳的烴類混合物。\n3. 石油經**分餾**依沸點不同分離成石油氣、汽油、煤油、柴油、重油、瀝青等。\n\n### 二、燃料的比較\n1. 比較燃料時，常用「每公克放出的熱量」（熱值）評估能量密度，用「每放出 1 kJ 產生多少 $\\text{CO}_2$」評估碳排放。\n2. 氫氣的熱值最高，燃燒產物只有水；甲烷的碳排放低於煤。\n\n### 三、燃燒的環境衝擊\n1. **溫室效應**：燃燒產生的 $\\text{CO}_2$ 增強溫室效應，造成全球暖化。\n2. **空氣汙染**：不完全燃燒產生有毒的一氧化碳 $\\text{CO}$ 與懸浮微粒；煤中的硫燃燒產生 $\\text{SO}_2$，高溫燃燒使空氣中的氮形成 $\\text{NO}_x$，兩者都會造成**酸雨**。\n3. 臺灣能源轉型方向：降低燃煤比例、增加天然氣與再生能源（太陽能、離岸風電）。",
+      "tables": [
+        {
+          "caption": "常見燃料的燃燒熱與熱值比較（近似值）",
+          "headers": [
+            "燃料",
+            "燃燒熱（kJ/mol）",
+            "熱值（kJ/g）",
+            "燃燒產物特點"
+          ],
+          "rows": [
+            [
+              "氫氣 $\\text{H}_2$",
+              "286",
+              "143",
+              "只產生水，無碳排放"
+            ],
+            [
+              "甲烷 $\\text{CH}_4$",
+              "890",
+              "55.6",
+              "碳排放較煤低"
+            ],
+            [
+              "丙烷 $\\text{C}_3\\text{H}_8$",
+              "2220",
+              "50.5",
+              "液化石油氣主成分"
+            ],
+            [
+              "乙醇 $\\text{C}_2\\text{H}_5\\text{OH}$",
+              "1367",
+              "29.7",
+              "可由生質發酵製得"
+            ],
+            [
+              "碳（石墨，代表煤）",
+              "394",
+              "32.8",
+              "碳排放高，常含硫雜質"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 1-4-2：燃料燃燒的產物與環境影響",
+          "alt_text": "流程圖：化石燃料燃燒產生二氧化碳造成溫室效應，不完全燃燒產生一氧化碳與懸浮微粒，含硫燃料產生二氧化硫、高溫燃燒產生氮氧化物，兩者形成酸雨",
+          "code": "flowchart TD\n    A[\"化石燃料燃燒\"] --> B[\"CO₂\"]\n    A --> C[\"不完全燃燒<br/>CO、懸浮微粒\"]\n    A --> D[\"SO₂、NOₓ\"]\n    B --> E[\"溫室效應增強<br/>全球暖化\"]\n    C --> F[\"空氣汙染<br/>危害健康\"]\n    D --> G[\"酸雨\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「燃燒熱愈大的燃料，就是愈好的燃料。」",
+          "correction": "不一定！燃燒熱是「每莫耳」的熱量，丙烷的燃燒熱（2220 kJ/mol）遠大於氫氣（286 kJ/mol），但以「每公克」計算，氫氣的熱值反而最高。評估燃料還要考慮**取得成本、儲存運輸的安全性、碳排放與汙染物**，不能只看單一數字。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 2：燃燒熱與加熱水",
+          "problem_md": "甲烷的燃燒熱為 $890\\ \\text{kJ/mol}$。完全燃燒 $1.6\\ \\text{g}$ 甲烷，若放出的熱全部被 $1000\\ \\text{g}$、$25\\ ^\\circ\\text{C}$ 的水吸收，水溫可升高到幾度？（$\\text{CH}_4 = 16$，水的比熱 $4.2\\ \\text{J/(g·°C)}$）",
+          "hint_md": "先求甲烷莫耳數與放熱量，再用 $Q = ms\\Delta T$。",
+          "solution_md": "1. 莫耳數：$n = \\dfrac{1.6}{16} = 0.10\\ \\text{mol}$。\n2. 放熱：$Q = 0.10 \\times 890 = 89\\ \\text{kJ} = 8.9 \\times 10^4\\ \\text{J}$。\n3. $\\Delta T = \\dfrac{Q}{ms} = \\dfrac{8.9 \\times 10^4}{1000 \\times 4.2} \\approx 21\\ ^\\circ\\text{C}$，水溫升至約 $25 + 21 = 46\\ ^\\circ\\text{C}$。",
+          "answer_md": "約 $46\\ ^\\circ\\text{C}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：化學電池與新能源",
+      "highlight_box": {
+        "label": "電池的電極",
+        "content_md": "化學電池將**化學能轉換為電能**：\n- **負極**：發生**氧化**反應（失去電子），電子由負極經外電路流向正極\n- **正極**：發生**還原**反應（得到電子）\n- 例：鋅銅電池　負極 $\\text{Zn} \\rightarrow \\text{Zn}^{2+} + 2e^-$；正極 $\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$"
+      },
+      "markdown_content": "### 一、化學電池的原理\n1. 將氧化反應與還原反應分在兩處進行，電子被迫經過外電路從負極流到正極，形成電流。\n2. **鋅銅電池**：鋅片浸在硫酸鋅溶液、銅片浸在硫酸銅溶液，以**鹽橋**連接兩杯溶液。鹽橋中的離子移動可維持兩溶液的電中性，使反應持續進行。\n3. 活性大（易失電子）的金屬當負極，兩電極金屬的活性差愈大，電池電壓愈高。\n\n### 二、常見電池\n1. **一次電池**（不可充電）：鹼性電池（鋅為負極、二氧化錳為正極）。\n2. **二次電池**（可充電）：鉛蓄電池（汽機車）、鋰離子電池（手機、筆電、電動車）。充電時以外加電源使反應逆向進行，把電能轉回化學能儲存。\n3. **燃料電池**：持續供應燃料（如氫氣）與氧氣，直接產生電能。氫氧燃料電池的總反應為 $2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$，產物只有水，能量轉換效率高於燃燒發電。\n\n### 三、氫能的挑戰\n氫氣燃燒或用於燃料電池都很潔淨，但**製造**氫氣本身需要能量：若以化石燃料製氫，仍有碳排放（灰氫）；以再生能源電解水製氫（綠氫）才真正低碳。此外，氫氣的儲存與運輸（高壓、易燃）也是技術難題。",
+      "tables": [
+        {
+          "caption": "常見電池類型比較表",
+          "headers": [
+            "電池",
+            "類型",
+            "主要用途",
+            "特點"
+          ],
+          "rows": [
+            [
+              "鹼性電池",
+              "一次電池",
+              "遙控器、手電筒",
+              "便宜，用完即丟"
+            ],
+            [
+              "鉛蓄電池",
+              "二次電池",
+              "汽機車啟動電源",
+              "可大電流放電，但重且含鉛"
+            ],
+            [
+              "鋰離子電池",
+              "二次電池",
+              "手機、筆電、電動車",
+              "能量密度高、重量輕，需防過熱"
+            ],
+            [
+              "氫氧燃料電池",
+              "燃料電池",
+              "燃料電池車、備用電源",
+              "產物為水，需持續供應燃料"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 1-4-3：鋅銅電池中電子與離子的移動",
+          "alt_text": "流程圖：鋅電極氧化失去電子成為負極，電子經外電路流到銅電極，銅離子在銅電極得到電子還原，鹽橋中的離子移動使兩杯溶液維持電中性",
+          "code": "flowchart TD\n    A[\"鋅電極（負極）<br/>Zn → Zn²⁺ + 2e⁻ 氧化\"] -->|\"電子經導線流動\"| B[\"銅電極（正極）<br/>Cu²⁺ + 2e⁻ → Cu 還原\"]\n    A --> C[\"鋅杯：Zn²⁺ 增加\"]\n    B --> D[\"銅杯：Cu²⁺ 減少\"]\n    C & D --> E[\"鹽橋離子移動<br/>維持電中性\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "「電池裡儲存的是電，用完了電就沒了。」",
+          "correction": "錯！電池儲存的是**化學能**（反應物的化學位能），使用時透過氧化還原反應轉換為電能。電池「沒電」是指反應物已大量消耗、反應趨近停止；二次電池充電則是用外部電能讓反應逆向進行，重新儲存化學能。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 3：判斷電池的正負極",
+          "problem_md": "以鎂片與銅片插入稀鹽酸中，並以導線連接兩金屬片組成電池。哪一片是負極？電子流動方向為何？鎂片的質量如何變化？",
+          "hint_md": "活性大的金屬較易失去電子，發生氧化，當負極。",
+          "solution_md": "1. 鎂的活性大於銅，鎂失去電子被氧化：$\\text{Mg} \\rightarrow \\text{Mg}^{2+} + 2e^-$，故**鎂片為負極**。\n2. 電子經導線由鎂片流向銅片；在銅片表面，溶液中的 $\\text{H}^+$ 得到電子生成氫氣：$2\\text{H}^+ + 2e^- \\rightarrow \\text{H}_2$。\n3. 鎂溶解成離子進入溶液，**鎂片質量減少**。",
+          "answer_md": "鎂片為負極；電子由鎂片經導線流向銅片；鎂片質量減少"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一個過程屬於吸熱過程？",
+      "options": [
+        "(A) 天然氣燃燒",
+        "(B) 鹽酸與氫氧化鈉中和",
+        "(C) 鐵粉暖暖包發熱",
+        "(D) 冰塊熔化成水"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "冰熔化需要吸收熱量；(A)(B)(C) 皆為放熱。故選 (D)。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "已知甲烷的燃燒熱為 $890\\ \\text{kJ/mol}$，完全燃燒 $32\\ \\text{g}$ 甲烷可放出多少熱量？（$\\text{CH}_4 = 16$）",
+      "options": [
+        "(A) $890\\ \\text{kJ}$",
+        "(B) $1780\\ \\text{kJ}$",
+        "(C) $2670\\ \\text{kJ}$",
+        "(D) $28480\\ \\text{kJ}$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "$32 \\div 16 = 2.0\\ \\text{mol}$，放熱 $2.0 \\times 890 = 1780\\ \\text{kJ}$。故選 (B)。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於化學電池，下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 化學電池的負極發生還原反應",
+        "(B) 電子在外電路中由負極流向正極",
+        "(C) 氫氧燃料電池的產物為水",
+        "(D) 鹼性電池屬於可重複充電的二次電池",
+        "(E) 二次電池充電時，是將電能轉換為化學能儲存"
+      ],
+      "answer": "(B)(C)(E)",
+      "answer_display": "(B)(C)(E)",
+      "explanation_md": "(A) 錯誤，負極發生氧化反應。\n(B) 正確，電子由負極經外電路流向正極。\n(C) 正確，燃料電池產物為水。\n(D) 錯誤，鹼性電池是一次電池，不應充電。\n(E) 正確，充電時外加電能使反應逆向，儲存化學能。故選 (B)(C)(E)。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "已知 $\\text{N}_2(g) + 3\\text{H}_2(g) \\rightarrow 2\\text{NH}_3(g) \\quad \\Delta H = -92\\ \\text{kJ}$，則 $2\\ \\text{mol}\\ \\text{NH}_3(g)$ 分解為氮氣與氫氣的 $\\Delta H$ 為 ______ kJ。",
+      "answer": "+92",
+      "answer_display": "$+92\\ \\text{kJ}$",
+      "explanation_md": "逆反應的 $\\Delta H$ 數值相同、正負號相反，為 $+92\\ \\text{kJ}$（吸熱）。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "丙烷的燃燒熱為 $2220\\ \\text{kJ/mol}$。某家庭以液化石油氣（視為純丙烷）燒水，熱量只有 $50\\%$ 被水吸收。欲將 $10\\ \\text{kg}$、$20\\ ^\\circ\\text{C}$ 的水加熱至 $100\\ ^\\circ\\text{C}$，至少需燃燒多少公克丙烷？（$\\text{C}_3\\text{H}_8 = 44$，水的比熱 $4.2\\ \\text{J/(g·°C)}$，答案取整數）",
+      "answer": "133",
+      "answer_display": "約 $133\\ \\text{g}$",
+      "explanation_md": "1. 水需吸熱：$Q = ms\\Delta T = 10000 \\times 4.2 \\times 80 = 3.36 \\times 10^6\\ \\text{J} = 3360\\ \\text{kJ}$。\n2. 熱效率 $50\\%$，丙烷需放熱 $\\dfrac{3360}{0.5} = 6720\\ \\text{kJ}$。\n3. 丙烷莫耳數：$\\dfrac{6720}{2220} \\approx 3.03\\ \\text{mol}$；質量 $\\approx 3.03 \\times 44 \\approx 133\\ \\text{g}$。"
+    }
+  ]
+}

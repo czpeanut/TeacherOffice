@@ -9,7 +9,7 @@
     "subject": "history",
     "subject_name": "歷史",
     "unit_code": "1",
-    "unit_title": "族群、性別與科技環境史專題",
+    "unit_title": "選修歷史：族群性別、科技環境與歷史學探究",
     "section_code": "1-2",
     "section_title": "現代國家的形成與人權、轉型正義專題探究",
     "module_type": "core",
@@ -37,7 +37,6 @@
     "sh-11-his-02-02",
     "sh-12-his-01-01"
   ],
-  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c1",
@@ -84,8 +83,8 @@
           "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：現代國家形成與公民權利擴張歷史路徑",
-          "alt_text": "現代國家形成與公民權利擴張歷史路徑",
-          "code": "flowchart TD\n  A[1648 西發里亞和約<br/>確立領土主權原則] --> B[18世紀啟蒙運動<br/>天賦人權與三權分立]\n  B --> C[美法革命與立憲<br/>臣民轉化為公民]\n  C --> D[19至20世紀社會運動<br/>工人/婦女/反殖民爭取平權]\n  D --> E[當代憲政民主國家<br/>普世人權與多元族群保障]"
+          "code": "flowchart TD\n  A[1648 西發里亞和約<br/>確立領土主權原則] --> B[18世紀啟蒙運動<br/>天賦人權與三權分立]\n  B --> C[美法革命與立憲<br/>臣民轉化為公民]\n  C --> D[19至20世紀社會運動<br/>工人/婦女/反殖民爭取平權]\n  D --> E[當代憲政民主國家<br/>普世人權與多元族群保障]",
+          "alt_text": "圖 1-2-1：現代國家形成與公民權利擴張歷史路徑"
         }
       ],
       "common_mistakes": [
@@ -161,8 +160,8 @@
           "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-2-2：現代憲政與國際人權體系重要里程碑時間軸",
-          "alt_text": "1689 英國《權利法案》：確立國會至上原則，限制王權徵稅與任意逮捕，奠定近代立憲基礎。；1789 法國《人權與公民權宣言》：宣告主權屬於國民與法律面前人人平等，成為近代憲政人權典範。；1948 聯合國《世界人權宣言》：回應二戰極權暴行，建立跨國界、跨文化的普世人權共同標準。；1966 聯合國《兩大國際人權公約》：通過 ICCPR 與 ICESCR，將人權宣言轉化為具國際法拘束力的條約。；2007 聯合國《原住民族權利宣言》：確認原住民族的自決權、傳統領域與文化集體權利（第三代人權）。；2009 我國制定《兩公約施行法》：將國際人權兩公約內國法化，並建立國家人權報告國際審查機制。",
-          "code": "<svg viewBox=\"0 0 640 382\" width=\"640\" height=\"382\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"372\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <circle cx=\"120\" cy=\"35\" r=\"6\" fill=\"#2563eb\"/>\n  <text x=\"104\" y=\"40\" text-anchor=\"end\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">1689</text>\n  <text x=\"138\" y=\"40\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">英國《權利法案》</text>\n  <text x=\"138\" y=\"60\" font-size=\"13\" fill=\"#334155\">確立國會至上原則，限制王權徵稅與任意逮捕，奠定近代立憲基礎。</text>\n  <circle cx=\"120\" cy=\"89\" r=\"6\" fill=\"#2563eb\"/>\n  <text x=\"104\" y=\"94\" text-anchor=\"end\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">1789</text>\n  <text x=\"138\" y=\"94\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">法國《人權與公民權宣言》</text>\n  <text x=\"138\" y=\"114\" font-size=\"13\" fill=\"#334155\">宣告主權屬於國民與法律面前人人平等，成為近代憲政人權典範。</text>\n  <circle cx=\"120\" cy=\"143\" r=\"6\" fill=\"#2563eb\"/>\n  <text x=\"104\" y=\"148\" text-anchor=\"end\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">1948</text>\n  <text x=\"138\" y=\"148\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">聯合國《世界人權宣言》</text>\n  <text x=\"138\" y=\"168\" font-size=\"13\" fill=\"#334155\">回應二戰極權暴行，建立跨國界、跨文化的普世人權共同標準。</text>\n  <circle cx=\"120\" cy=\"197\" r=\"6\" fill=\"#2563eb\"/>\n  <text x=\"104\" y=\"202\" text-anchor=\"end\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">1966</text>\n  <text x=\"138\" y=\"202\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">聯合國《兩大國際人權公約》</text>\n  <text x=\"138\" y=\"222\" font-size=\"13\" fill=\"#334155\">通過 ICCPR 與 ICESCR，將人權宣言轉化為具國際法拘束力的條約</text>\n  <text x=\"138\" y=\"240\" font-size=\"13\" fill=\"#334155\">。</text>\n  <circle cx=\"120\" cy=\"269\" r=\"6\" fill=\"#2563eb\"/>\n  <text x=\"104\" y=\"274\" text-anchor=\"end\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">2007</text>\n  <text x=\"138\" y=\"274\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">聯合國《原住民族權利宣言》</text>\n  <text x=\"138\" y=\"294\" font-size=\"13\" fill=\"#334155\">確認原住民族的自決權、傳統領域與文化集體權利（第三代人權）。</text>\n  <circle cx=\"120\" cy=\"323\" r=\"6\" fill=\"#2563eb\"/>\n  <text x=\"104\" y=\"328\" text-anchor=\"end\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">2009</text>\n  <text x=\"138\" y=\"328\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">我國制定《兩公約施行法》</text>\n  <text x=\"138\" y=\"348\" font-size=\"13\" fill=\"#334155\">將國際人權兩公約內國法化，並建立國家人權報告國際審查機制。</text>\n</svg>"
+          "alt_text": "圖 1-2-2：現代憲政與國際人權體系重要里程碑時間軸：1689 英國《權利法案》；1789 法國《人權與公民權宣言》；1948 聯合國《世界人權宣言》；1966 聯合國《兩大國際人權公約》；2007 聯合國《原住民族權利宣言》；2009 我國制定《兩公約施行法》",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 564\" width=\"640\" height=\"564\" font-family=\"sans-serif\">\n  <rect width=\"640\" height=\"564\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <line x1=\"150\" y1=\"48\" x2=\"150\" y2=\"528\" stroke=\"#3b82f6\" stroke-width=\"3\"/>\n  <text x=\"134\" y=\"64\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">1689</text>\n  <circle cx=\"150\" cy=\"60\" r=\"7\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"2\"/>\n  <rect x=\"172\" y=\"42\" width=\"446\" height=\"70\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1.2\"/>\n  <text x=\"184\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">英國《權利法案》</text>\n  <text x=\"184\" y=\"78\" font-size=\"11\" fill=\"#475569\">確立國會至上原則，限制王權徵稅與任意逮捕，奠定近代立</text>\n  <text x=\"184\" y=\"94\" font-size=\"11\" fill=\"#475569\">憲基礎。</text>\n  <text x=\"134\" y=\"148\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">1789</text>\n  <circle cx=\"150\" cy=\"144\" r=\"7\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"2\"/>\n  <rect x=\"172\" y=\"126\" width=\"446\" height=\"70\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1.2\"/>\n  <text x=\"184\" y=\"144\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">法國《人權與公民權宣言》</text>\n  <text x=\"184\" y=\"162\" font-size=\"11\" fill=\"#475569\">宣告主權屬於國民與法律面前人人平等，成為近代憲政人權</text>\n  <text x=\"184\" y=\"178\" font-size=\"11\" fill=\"#475569\">典範。</text>\n  <text x=\"134\" y=\"232\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">1948</text>\n  <circle cx=\"150\" cy=\"228\" r=\"7\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"2\"/>\n  <rect x=\"172\" y=\"210\" width=\"446\" height=\"70\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1.2\"/>\n  <text x=\"184\" y=\"228\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">聯合國《世界人權宣言》</text>\n  <text x=\"184\" y=\"246\" font-size=\"11\" fill=\"#475569\">回應二戰極權暴行，建立跨國界、跨文化的普世人權共同標</text>\n  <text x=\"184\" y=\"262\" font-size=\"11\" fill=\"#475569\">準。</text>\n  <text x=\"134\" y=\"316\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">1966</text>\n  <circle cx=\"150\" cy=\"312\" r=\"7\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"2\"/>\n  <rect x=\"172\" y=\"294\" width=\"446\" height=\"70\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1.2\"/>\n  <text x=\"184\" y=\"312\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">聯合國《兩大國際人權公約》</text>\n  <text x=\"184\" y=\"330\" font-size=\"11\" fill=\"#475569\">通過 ICCPR 與 ICESCR，將人權宣言轉化為</text>\n  <text x=\"184\" y=\"346\" font-size=\"11\" fill=\"#475569\">具國際法拘束力的條約。</text>\n  <text x=\"134\" y=\"400\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">2007</text>\n  <circle cx=\"150\" cy=\"396\" r=\"7\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"2\"/>\n  <rect x=\"172\" y=\"378\" width=\"446\" height=\"70\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1.2\"/>\n  <text x=\"184\" y=\"396\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">聯合國《原住民族權利宣言》</text>\n  <text x=\"184\" y=\"414\" font-size=\"11\" fill=\"#475569\">確認原住民族的自決權、傳統領域與文化集體權利（第三代</text>\n  <text x=\"184\" y=\"430\" font-size=\"11\" fill=\"#475569\">人權）。</text>\n  <text x=\"134\" y=\"484\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">2009</text>\n  <circle cx=\"150\" cy=\"480\" r=\"7\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"2\"/>\n  <rect x=\"172\" y=\"462\" width=\"446\" height=\"70\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1.2\"/>\n  <text x=\"184\" y=\"480\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">我國制定《兩公約施行法》</text>\n  <text x=\"184\" y=\"498\" font-size=\"11\" fill=\"#475569\">將國際人權兩公約內國法化，並建立國家人權報告國際審查</text>\n  <text x=\"184\" y=\"514\" font-size=\"11\" fill=\"#475569\">機制。</text>\n</svg>"
         }
       ],
       "common_mistakes": [
@@ -240,8 +239,8 @@
           "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 1-2-3：轉型正義四大支柱與民主鞏固架構圖",
-          "alt_text": "轉型正義四大支柱與民主鞏固架構圖",
-          "code": "flowchart TD\n  A[威權時期國家不法與人權侵害] --> B[追求真相<br/>檔案解密與真相調查]\n  A --> C[司法追究<br/>究責體制與惡法檢討]\n  A --> D[賠償平反<br/>撤銷罪名與名譽回復]\n  A --> E[制度改革<br/>情治革新與人權教育]\n  B --> F[民主鞏固與社會和解<br/>確保悲劇不再發生]"
+          "code": "flowchart TD\n  A[威權時期國家不法與人權侵害] --> B[追求真相<br/>檔案解密與真相調查]\n  A --> C[司法追究<br/>究責體制與惡法檢討]\n  A --> D[賠償平反<br/>撤銷罪名與名譽回復]\n  A --> E[制度改革<br/>情治革新與人權教育]\n  B --> F[民主鞏固與社會和解<br/>確保悲劇不再發生]",
+          "alt_text": "圖 1-2-3：轉型正義四大支柱與民主鞏固架構圖"
         }
       ],
       "common_mistakes": [
@@ -318,15 +317,15 @@
       "level": "intermediate",
       "question_md": "關於臺灣自 1990 年代至今推動轉型正義的歷史演進，下列敘述哪些正確？（應選三項）",
       "options": [
-        "(A) 1990 年代初期先從二二八事件與戒嚴時期不當審判的金錢補償起步，較少觸及加害體制究責",
+        "(A) 臺灣轉型正義已於 1995 年全數完成所有威權象徵清理與原住民族傳統領域返還",
         "(B) 2017 年制定《促進轉型正義條例》後，始系統性推動政治檔案徵集開放與撤銷威權時期不法有罪判決",
         "(C) 我國於 2009 年通過《兩公約施行法》，使聯合國兩大國際人權公約具備國內法律效力",
-        "(D) 臺灣轉型正義已於 1995 年全數完成所有威權象徵清理與原住民族傳統領域返還",
+        "(D) 1990 年代初期先從二二八事件與戒嚴時期不當審判的金錢補償起步，較少觸及加害體制究責",
         "(E) 轉型正義僅針對經濟賠償，依現行條例完全排除政治檔案公開與名譽回復"
       ],
-      "answer": "(A)(B)(C)",
-      "answer_display": "(A)(B)(C)",
-      "explanation_md": "(A)、(B)、(C) 均符合臺灣民主化與人權法制化史實；(D) 錯誤，1995 年僅為《二二八事件處理及賠償條例》立法起點，檔案開放、平反撤銷罪名、威權象徵處置與原住民族歷史正義均為持續進行中的長期工程。；(E) 錯誤，政治檔案徵集開放與回復受損名譽皆為核心工作。"
+      "answer": "(B)(C)(D)",
+      "answer_display": "(B)(C)(D)",
+      "explanation_md": "(D)、(B)、(C) 均符合臺灣民主化與人權法制化史實；(A) 錯誤，1995 年僅為《二二八事件處理及賠償條例》立法起點，檔案開放、平反撤銷罪名、威權象徵處置與原住民族歷史正義均為持續進行中的長期工程。；(E) 錯誤，政治檔案徵集開放與回復受損名譽皆為核心工作。"
     },
     {
       "exercise_id": "ex5",
@@ -337,5 +336,6 @@
       "answer_display": "(1) 突破絕對主權限制，確立人權普世價值；(2) 賠償與平反（名譽回復）；撤銷不法判決方能洗刷政治罪名污名",
       "explanation_md": "1. **資料甲分析**：二戰極權國家在「合法內政」名義下進行種族屠殺，促使國際社會體認到不能再以「國家主權」為由放任政府侵害國民，必須建立超越國界的普世人權標準。\n2. **資料乙分析**：公告撤銷不法有罪判決屬於轉型正義四大支柱中的**「賠償與平反（回復名譽）」**。若僅發放金錢補償而不撤銷當年軍事法庭的「叛亂／匪諜」判決，受難者與家屬在國家檔案與法律紀錄上仍背負罪犯污名，無法真正獲得尊嚴回復與社會和解。"
     }
-  ]
+  ],
+  "prerequisite_notes": []
 }

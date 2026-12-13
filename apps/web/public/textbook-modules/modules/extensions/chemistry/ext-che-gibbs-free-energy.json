@@ -34,11 +34,6 @@
     "精通 ΔG = ΔG° + RT ln Q、ΔG° = -RT ln K、凡特何夫方程式及電化學關係 ΔG° = -nFE° 的綜合定量計算"
   ],
   "prerequisites": [],
-  "prerequisite_notes": [
-    "反應熱（焓變 ΔH）與赫斯定律",
-    "化學平衡常數 Kc、Kp 與反應商 Q 判別法",
-    "自然對數 ln 與指數運算基礎"
-  ],
   "concepts": [
     {
       "concept_id": "c1",
@@ -365,5 +360,10 @@
       "answer_display": "$1.8 \\times 10^{-10}$",
       "explanation_md": "利用標準自由能變與平衡常數之關係 $\\Delta G^\\circ = -2.303\\,RT \\log_{10} K_{sp}$：\n$$\\log_{10} K_{sp} = -\\frac{\\Delta G^\\circ}{2.303\\,RT} = -\\frac{55.66}{5.71} \\approx -9.75$$\n將對數拆解為整數與正小數部分：\n$$\\log_{10} K_{sp} = -9.75 = -10 + 0.25 \\quad (\\text{或寫為 } -9 - 0.75)$$\n因此：\n$$K_{sp} = 10^{-9} \\times 10^{-0.75} \\approx 0.18 \\times 10^{-9} = 1.8 \\times 10^{-10}$$"
     }
+  ],
+  "prerequisite_notes": [
+    "反應熱（焓變 ΔH）與赫斯定律",
+    "化學平衡常數 Kc、Kp 與反應商 Q 判別法",
+    "自然對數 ln 與指數運算基礎"
   ]
 }
