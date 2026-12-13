@@ -128,12 +128,26 @@ function filterModulesForPrompt(
   allModules: CandidateModuleInfo[],
   grade: number | null,
   subject: Subject | null,
+  prompt: string,
 ): CandidateModuleInfo[] {
-  let list = allModules;
-  if (grade) list = list.filter((m) => m.grade === grade);
-  if (subject) list = list.filter((m) => m.subject === subject);
-  if (list.length === 0) list = allModules;
-  return list.slice(0, 100);
+  const tokens = prompt
+    .replace(/[，。、；：！？\s]+/g, ' ')
+    .split(' ')
+    .filter((t) => t.length >= 2 && !/^(幫我|出一份|一份|講義|考卷|隨堂考|選擇|填充|計算|給|班|題目|應用)$/.test(t));
+
+  // Cross-grade keyword matches (e.g. 高一 vs 高二 平面向量)
+  const keywordMatches = allModules.filter((m) => {
+    if (subject && m.subject !== subject) return false;
+    return tokens.some((tk) => m.title.includes(tk) || (tk.length >= 4 && m.title.includes(tk.slice(0, 2))));
+  });
+
+  let scoped = allModules;
+  if (grade) scoped = scoped.filter((m) => m.grade === grade);
+  if (subject) scoped = scoped.filter((m) => m.subject === subject);
+  if (scoped.length === 0) scoped = allModules;
+
+  const merged = [...keywordMatches, ...scoped];
+  return Array.from(new Map(merged.map((m) => [m.path, m])).values()).slice(0, 100);
 }
 
 function localHeuristicPlan(
@@ -141,6 +155,7 @@ function localHeuristicPlan(
   selectedAudience: string,
   candidateModules: CandidateModuleInfo[],
   candidateBankUnits: OleqsBankUnitMeta[],
+  fallbackReason?: string,
 ): AiPlannedSpec {
   const hints = detectHintsFromPrompt(prompt);
   const grade = hints.grade ?? candidateModules[0]?.grade ?? 8;
@@ -224,7 +239,9 @@ function localHeuristicPlan(
   const title = `${gradeLabels[grade] ?? ''}${subLabels[subject]} ${matchedMods[0]?.title.split('（')[0] ?? ''} ${modeLabel}`.trim();
 
   const warnings: string[] = [
-    '目前使用「本機關鍵字解析（備援模式）」，您可在下方規格卡直接調整章節與題數。',
+    fallbackReason
+      ? `Gemini 呼叫失敗（${fallbackReason}），已自動切換為「本機關鍵字解析（備援）」。`
+      : '目前使用「本機關鍵字解析（備援模式）」，您可在下方規格卡直接調整章節與題數。',
   ];
   if (candidateBankUnits.length === 0 && hints.docMode === 'exam') {
     warnings.push('尚未登入雲端段考題庫，將優先使用課本模組內建練習題出題。');
@@ -266,13 +283,15 @@ export async function generateAiPlan(params: {
 
   const index = await fetchTextbookIndex();
   const allModules = flattenTextbookIndex(index);
-  const candidateModules = filterModulesForPrompt(allModules, hints.grade, hints.subject);
+  const candidateModules = filterModulesForPrompt(allModules, hints.grade, hints.subject, prompt);
 
   let candidateBankUnits: OleqsBankUnitMeta[] = [];
   if (bank.state === 'ready') {
-    const targetGrade = hints.grade ?? 8;
+    const gradesToLoad =
+      hints.grade && hints.grade >= 10 ? [10, 11, 12] : hints.grade ? [hints.grade] : [8];
     try {
-      const bankList = await bank.source.index(targetGrade);
+      const lists = await Promise.all(gradesToLoad.map((g) => bank.source.index(g).catch(() => [])));
+      const bankList = lists.flat();
       candidateBankUnits = hints.subject
         ? bankList.filter((u) => normalizeSubjectCode(u.subj) === hints.subject)
         : bankList;
@@ -282,6 +301,8 @@ export async function generateAiPlan(params: {
       candidateBankUnits = [];
     }
   }
+
+  let fallbackReason: string | undefined;
 
   // Try Supabase Edge Function (Gemini) when signed in
   if (getBackend && bank.state === 'ready') {
@@ -352,12 +373,17 @@ export async function generateAiPlan(params: {
           candidateBankUnits: candidateBankUnits.slice(0, 30),
         };
       }
-    } catch {
-      // Fall through cleanly to local fallback if Edge Function is not yet deployed
+      if (error) {
+        fallbackReason = error.message;
+      } else if (data?.error) {
+        fallbackReason = `${data.error}${data.detail ? `: ${data.detail}` : ''}`;
+      }
+    } catch (err) {
+      fallbackReason = err instanceof Error ? err.message : String(err);
     }
   }
 
-  return localHeuristicPlan(prompt, selectedAudience, candidateModules, candidateBankUnits);
+  return localHeuristicPlan(prompt, selectedAudience, candidateModules, candidateBankUnits, fallbackReason);
 }
 
 export function specToCreatePayload(spec: AiPlannedSpec): CreateHandoutSubmitPayload {

@@ -180,27 +180,47 @@ Deno.serve(async (req) => {
       bankText || '（未登入雲端題庫或無候選章節）',
     ].join('\n');
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      geminiModel,
-    )}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const candidateModels = [geminiModel, 'gemini-2.5-flash', 'gemini-2.0-flash'].filter(
+      (m, i, arr) => m && arr.indexOf(m) === i,
+    );
 
-    const geminiRes = await fetch(geminiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        contents: [{ role: 'user', parts: [{ text: userContent }] }],
-        generationConfig: {
-          temperature: 0.2,
-          responseMimeType: 'application/json',
-          responseSchema: RESPONSE_SCHEMA,
-        },
-      }),
-    });
+    let geminiRes: Response | null = null;
+    let usedModel = geminiModel;
+    let lastErrText = '';
+    for (const model of candidateModels) {
+      usedModel = model;
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+        model,
+      )}:generateContent?key=${encodeURIComponent(geminiKey)}`;
 
-    if (!geminiRes.ok) {
-      const errText = await geminiRes.text();
-      return new Response(JSON.stringify({ error: 'gemini_api_error', detail: errText.slice(0, 400) }), {
+      const res = await fetch(geminiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: userContent }] }],
+          generationConfig: {
+            temperature: 0.2,
+            responseMimeType: 'application/json',
+            responseSchema: RESPONSE_SCHEMA,
+          },
+        }),
+      });
+      if (res.ok) {
+        geminiRes = res;
+        break;
+      }
+      lastErrText = await res.text();
+      if (res.status !== 404 && res.status !== 400) {
+        return new Response(JSON.stringify({ error: 'gemini_api_error', detail: lastErrText.slice(0, 400) }), {
+          status: 502,
+          headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
+        });
+      }
+    }
+
+    if (!geminiRes) {
+      return new Response(JSON.stringify({ error: 'gemini_api_error', detail: lastErrText.slice(0, 400) }), {
         status: 502,
         headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
       });
@@ -214,7 +234,7 @@ Deno.serve(async (req) => {
     return new Response(
       JSON.stringify({
         plan,
-        model: geminiModel,
+        model: usedModel,
         usage: {
           promptTokens: usage.promptTokenCount ?? 0,
           candidatesTokens: usage.candidatesTokenCount ?? 0,

@@ -119,7 +119,7 @@ export function AiPromptPlannerBar({
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-[#12766e]" />
           <h2 className="text-xs sm:text-sm font-extrabold text-slate-950">
-            一句話 AI 規劃講義／考卷（Gemini）
+            自動教材／考卷產生器
           </h2>
           <span className="border border-slate-300 bg-slate-50 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
             先確認規格再產卷
