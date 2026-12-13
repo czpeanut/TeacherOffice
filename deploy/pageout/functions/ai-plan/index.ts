@@ -203,7 +203,6 @@ Deno.serve(async (req) => {
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: [{ role: 'user', parts: [{ text: userContent }] }],
           generationConfig: {
-            temperature: 0.2,
             responseMimeType: 'application/json',
             responseSchema: RESPONSE_SCHEMA,
           },
