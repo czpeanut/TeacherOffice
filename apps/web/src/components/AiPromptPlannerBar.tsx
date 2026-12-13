@@ -7,9 +7,10 @@ import {
   ArrowRight,
   Check,
   RotateCcw,
-  Send,
+  SlidersHorizontal,
   Sparkles,
   X,
+  Zap,
 } from 'lucide-react';
 import {
   generateAiPlan,
@@ -43,16 +44,16 @@ export function AiPromptPlannerBar({
   onConfirmCreate,
 }: AiPromptPlannerBarProps) {
   const [prompt, setPrompt] = useState('');
-  const [planning, setPlanning] = useState(false);
+  const [planningMode, setPlanningMode] = useState<'auto' | 'manual' | null>(null);
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [spec, setSpec] = useState<AiPlannedSpec | null>(null);
+  const planning = planningMode !== null;
 
-  const handlePlan = async (overridePrompt?: string) => {
-    const q = (overridePrompt ?? prompt).trim();
-    if (!q) return;
-    if (overridePrompt) setPrompt(overridePrompt);
-    setPlanning(true);
+  const handlePlan = async (mode: 'auto' | 'manual') => {
+    const q = prompt.trim();
+    if (!q || planning) return;
+    setPlanningMode(mode);
     setError(null);
     try {
       const planned = await generateAiPlan({
@@ -61,11 +62,18 @@ export function AiPromptPlannerBar({
         bank,
         getBackend,
       });
-      setSpec(planned);
+      if (mode === 'auto') {
+        const payload = specToCreatePayload(planned);
+        await onConfirmCreate({ ...payload, avoidPracticed: planned.avoidPracticed });
+        setSpec(null);
+        setPrompt('');
+      } else {
+        setSpec(planned);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'AI 規劃失敗，請稍後再試');
     } finally {
-      setPlanning(false);
+      setPlanningMode(null);
     }
   };
 
@@ -121,9 +129,6 @@ export function AiPromptPlannerBar({
           <h2 className="text-xs sm:text-sm font-extrabold text-slate-950">
             自動教材／考卷產生器
           </h2>
-          <span className="border border-slate-300 bg-slate-50 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
-            先確認規格再產卷
-          </span>
         </div>
         {bank.state !== 'ready' && (
           <button
@@ -144,23 +149,38 @@ export function AiPromptPlannerBar({
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !planning) {
               e.preventDefault();
-              void handlePlan();
+              void handlePlan('auto');
             }
           }}
           placeholder="輸入需求，例：幫我出國八數學 1-1 和 1-2 的隨堂考，20 題偏基礎，給 801 班"
           data-ai-prompt-input=""
           className="h-10 w-full min-w-0 flex-none sm:flex-1 border border-slate-300 bg-slate-50 px-3 text-sm focus:border-[#12766e] focus:bg-white focus:outline-none"
         />
-        <Button
-          type="button"
-          disabled={!prompt.trim() || planning}
-          onClick={() => void handlePlan()}
-          data-ai-plan-btn=""
-          className="h-10 w-full sm:w-auto shrink-0 justify-center"
-        >
-          <Send className="h-4 w-4" />
-          {planning ? '規劃中…' : 'AI 規劃規格'}
-        </Button>
+        <div className="grid grid-cols-2 sm:flex gap-2 shrink-0">
+          <Button
+            type="button"
+            disabled={!prompt.trim() || planning}
+            onClick={() => void handlePlan('auto')}
+            data-ai-auto-btn=""
+            className="h-10 justify-center"
+            title="依需求直接產出並進入編輯頁"
+          >
+            <Zap className="h-4 w-4" />
+            {planningMode === 'auto' ? '產出中…' : '自動產出'}
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={!prompt.trim() || planning}
+            onClick={() => void handlePlan('manual')}
+            data-ai-plan-btn=""
+            className="h-10 justify-center"
+            title="先顯示規格確認卡，微調後再產出"
+          >
+            <SlidersHorizontal className="h-4 w-4" />
+            {planningMode === 'manual' ? '規劃中…' : '手動產出'}
+          </Button>
+        </div>
       </div>
 
       {error && (
