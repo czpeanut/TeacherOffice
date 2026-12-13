@@ -51,7 +51,7 @@ export interface AiPlannedSpec {
   candidateBankUnits: OleqsBankUnitMeta[];
 }
 
-function normalizeSubjectCode(raw: string): Subject {
+export function normalizeSubjectCode(raw: string): Subject {
   const s = raw.toLowerCase();
   if (s.includes('math')) return 'math';
   if (s.includes('eng')) return 'english';
@@ -63,7 +63,7 @@ function normalizeSubjectCode(raw: string): Subject {
   return 'math';
 }
 
-function detectHintsFromPrompt(prompt: string): {
+export function detectHintsFromPrompt(prompt: string): {
   docMode: DocMode;
   grade: number | null;
   subject: Subject | null;
@@ -83,11 +83,21 @@ function detectHintsFromPrompt(prompt: string): {
   else if (/高三|十二年級|12年級/.test(p)) grade = 12;
 
   let subject: Subject | null = null;
-  if (/數學|代數|幾何|方程式|函數|微積分|機率|三角|數列/.test(p)) subject = 'math';
-  else if (/理化|自然|物理|化學|生物|地科|地球科學|波動|力學|電學/.test(p)) subject = 'science';
-  else if (/英文|英語|文法|克漏字|閱讀測驗|單字/.test(p)) subject = 'english';
-  else if (/國文|文言文|古文|成語|修辭|詩詞/.test(p)) subject = 'chinese';
-  else if (/歷史|地理|公民|社會/.test(p)) subject = 'social';
+  if (
+    /數學|代數|幾何|方程式|函數|微積分|機率|三角|數列|向量|內積|外積|矩陣|對數|指數|多項式|圓與直線|圓錐曲線|排列|組合|極限|微分|積分|等差|等比|因式|畢氏|根式|不等式|坐標|統計/.test(
+      p,
+    )
+  ) {
+    subject = 'math';
+  } else if (
+    /理化|自然|物理|化學|生物|地科|地球科學|波動|力學|電學|磁學|光學|熱學|莫耳|酸鹼|氧化|遺傳|細胞|生態|板塊|天文|氣象|牛頓|電磁/.test(
+      p,
+    )
+  ) {
+    subject = 'science';
+  } else if (/英文|英語|文法|克漏字|閱讀測驗|單字|片語|句型/.test(p)) subject = 'english';
+  else if (/國文|文言文|古文|成語|修辭|詩詞|散文|小說/.test(p)) subject = 'chinese';
+  else if (/歷史|地理|公民|社會|憲法|經濟|台灣史|中國史|世界史/.test(p)) subject = 'social';
 
   let publisher: string | null = null;
   if (/康軒/.test(p)) publisher = '康軒';
@@ -100,6 +110,41 @@ function detectHintsFromPrompt(prompt: string): {
   const sectionCodes = Array.from(p.matchAll(/(\d+-\d+)/g)).map((m) => m[1]);
 
   return { docMode, grade, subject, publisher, sectionCodes };
+}
+
+export function extractPromptKeywords(prompt: string): string[] {
+  const cleaned = prompt
+    .replace(
+      /(幫我|請幫我|請|出一份|出|一份|一個|製作|產生|講義|複習講義|觀念講義|考卷|隨堂考|隨堂測驗|測驗卷|測驗|小考|段考|複習卷|應用|題目|選擇題|單選題|多選題|填充題|計算題|簡答題|單選|多選|填充|計算|簡答|偏基礎|基礎|進階|資優|簡單|困難|詳解|教師版|不要出寫過的|避開練習過的|國七|國八|國九|國一|國二|國三|高一|高二|高三|七年級|八年級|九年級|十年級|十一年級|十二年級|數學|理化|自然|物理|化學|生物|地科|英文|國文|社會|康軒|翰林|南一|龍騰|三民|泰宇|\d+-\d+|\d+\s*題|\d{3}班|[國高七八九十一二三0-9A-Za-z]{1,4}班)/g,
+      ' ',
+    )
+    .replace(/[，。、；：！？（）()[\]\s]+/g, ' ')
+    .trim();
+
+  const keywords = new Set<string>();
+  for (const chunk of cleaned.split(' ').filter(Boolean)) {
+    if (chunk.length >= 2) keywords.add(chunk);
+    if (/^[\u4e00-\u9fa5]+$/.test(chunk) && chunk.length > 2) {
+      for (let i = 0; i <= chunk.length - 2; i++) {
+        keywords.add(chunk.slice(i, i + 2));
+        if (i <= chunk.length - 3) keywords.add(chunk.slice(i, i + 3));
+      }
+    }
+  }
+  return Array.from(keywords);
+}
+
+function scoreTextByKeywords(text: string, keywords: string[], sectionCodes: string[]): number {
+  let score = 0;
+  for (const code of sectionCodes) {
+    if (text.includes(code)) score += 100;
+  }
+  for (const kw of keywords) {
+    if (text.includes(kw)) {
+      score += kw.length >= 3 ? 18 : 10;
+    }
+  }
+  return score;
 }
 
 function flattenTextbookIndex(index: TextbookIndex): CandidateModuleInfo[] {
@@ -124,30 +169,29 @@ function flattenTextbookIndex(index: TextbookIndex): CandidateModuleInfo[] {
   return out;
 }
 
-function filterModulesForPrompt(
+export function filterModulesForPrompt(
   allModules: CandidateModuleInfo[],
   grade: number | null,
   subject: Subject | null,
   prompt: string,
+  sectionCodes: string[] = [],
 ): CandidateModuleInfo[] {
-  const tokens = prompt
-    .replace(/[，。、；：！？\s]+/g, ' ')
-    .split(' ')
-    .filter((t) => t.length >= 2 && !/^(幫我|出一份|一份|講義|考卷|隨堂考|選擇|填充|計算|給|班|題目|應用)$/.test(t));
+  const keywords = extractPromptKeywords(prompt);
+  const targetStage = grade ? (grade >= 10 ? 'senior_high' : 'junior_high') : null;
 
-  // Cross-grade keyword matches (e.g. 高一 vs 高二 平面向量)
-  const keywordMatches = allModules.filter((m) => {
-    if (subject && m.subject !== subject) return false;
-    return tokens.some((tk) => m.title.includes(tk) || (tk.length >= 4 && m.title.includes(tk.slice(0, 2))));
+  let pool = allModules;
+  if (subject) pool = pool.filter((m) => m.subject === subject);
+  if (pool.length === 0) pool = allModules;
+
+  const scored = pool.map((m) => {
+    let score = scoreTextByKeywords(m.title, keywords, sectionCodes);
+    if (grade && m.grade === grade) score += 6;
+    else if (targetStage && m.stage === targetStage) score += 3;
+    return { m, score };
   });
 
-  let scoped = allModules;
-  if (grade) scoped = scoped.filter((m) => m.grade === grade);
-  if (subject) scoped = scoped.filter((m) => m.subject === subject);
-  if (scoped.length === 0) scoped = allModules;
-
-  const merged = [...keywordMatches, ...scoped];
-  return Array.from(new Map(merged.map((m) => [m.path, m])).values()).slice(0, 100);
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, 35).map((x) => x.m);
 }
 
 function localHeuristicPlan(
@@ -163,15 +207,16 @@ function localHeuristicPlan(
   const subject: Subject = hints.subject ?? (candidateModules[0]?.subject as Subject) ?? 'math';
 
   // Match modules by section codes or keywords
+  const keywords = extractPromptKeywords(prompt);
   let matchedMods = candidateModules.filter((m) =>
     hints.sectionCodes.some((code) => m.title.startsWith(`${code} `) || m.title.includes(` ${code} `)),
   );
-  if (matchedMods.length === 0) {
-    const tokens = prompt
-      .replace(/[，。、；：！？\s]+/g, ' ')
-      .split(' ')
-      .filter((t) => t.length >= 2 && !/^(幫我|出一份|講義|考卷|隨堂考|選擇|填充|計算|給|班|題目)$/.test(t));
-    matchedMods = candidateModules.filter((m) => tokens.some((tk) => m.title.includes(tk)));
+  if (matchedMods.length === 0 && keywords.length > 0) {
+    matchedMods = candidateModules
+      .map((m) => ({ m, s: scoreTextByKeywords(m.title, keywords, hints.sectionCodes) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s)
+      .map((x) => x.m);
   }
   if (matchedMods.length === 0) {
     matchedMods = candidateModules.slice(0, 2);
@@ -283,20 +328,40 @@ export async function generateAiPlan(params: {
 
   const index = await fetchTextbookIndex();
   const allModules = flattenTextbookIndex(index);
-  const candidateModules = filterModulesForPrompt(allModules, hints.grade, hints.subject, prompt);
+  const candidateModules = filterModulesForPrompt(
+    allModules,
+    hints.grade,
+    hints.subject,
+    prompt,
+    hints.sectionCodes,
+  );
+  const promptKeywords = extractPromptKeywords(prompt);
 
   let candidateBankUnits: OleqsBankUnitMeta[] = [];
   if (bank.state === 'ready') {
     const gradesToLoad =
-      hints.grade && hints.grade >= 10 ? [10, 11, 12] : hints.grade ? [hints.grade] : [8];
+      hints.grade && hints.grade >= 10
+        ? [10, 11, 12]
+        : hints.grade
+          ? [hints.grade]
+          : [8, 10, 11];
     try {
       const lists = await Promise.all(gradesToLoad.map((g) => bank.source.index(g).catch(() => [])));
       const bankList = lists.flat();
-      candidateBankUnits = hints.subject
+      let pool = hints.subject
         ? bankList.filter((u) => normalizeSubjectCode(u.subj) === hints.subject)
         : bankList;
-      if (candidateBankUnits.length === 0) candidateBankUnits = bankList;
-      candidateBankUnits = candidateBankUnits.slice(0, 100);
+      if (pool.length === 0) pool = bankList;
+
+      const scoredBank = pool.map((u) => {
+        const text = `${u.code} ${u.title} ${u.ch} ${u.book}`;
+        let score = scoreTextByKeywords(text, promptKeywords, hints.sectionCodes);
+        if (hints.publisher && u.pub.includes(hints.publisher)) score += 12;
+        if (hints.grade && u.g === hints.grade) score += 5;
+        return { u, score };
+      });
+      scoredBank.sort((a, b) => b.score - a.score);
+      candidateBankUnits = scoredBank.slice(0, 35).map((x) => x.u);
     } catch {
       candidateBankUnits = [];
     }
@@ -342,6 +407,24 @@ export async function generateAiPlan(params: {
 
         const validPaths = new Set(allModules.map((m) => m.path));
         const validBankIds = new Set(candidateBankUnits.map((u) => u.id));
+        const selectedModulePaths = Array.isArray(p.selectedModulePaths)
+          ? p.selectedModulePaths.filter((x: string) => validPaths.has(x))
+          : [];
+        const bankUnitIds = Array.isArray(p.bankUnitIds)
+          ? p.bankUnitIds.filter((x: string) => validBankIds.has(x))
+          : [];
+
+        const selectedPathSet = new Set(selectedModulePaths);
+        const uiModules = [
+          ...allModules.filter((m) => selectedPathSet.has(m.path)),
+          ...candidateModules.filter((m) => !selectedPathSet.has(m.path) && m.subject === subject),
+        ].slice(0, 24);
+
+        const selectedBankSet = new Set(bankUnitIds);
+        const uiBankUnits = [
+          ...candidateBankUnits.filter((u) => selectedBankSet.has(u.id)),
+          ...candidateBankUnits.filter((u) => !selectedBankSet.has(u.id) && normalizeSubjectCode(u.subj) === subject),
+        ].slice(0, 24);
 
         return {
           source: 'gemini',
@@ -355,12 +438,8 @@ export async function generateAiPlan(params: {
           layout: p.layout ?? (p.docMode === 'exam' ? 'exam-single' : 'handout'),
           styleTheme: p.styleTheme ?? 'buxiban',
           audience: String(p.audience ?? selectedAudience ?? '').trim(),
-          selectedModulePaths: Array.isArray(p.selectedModulePaths)
-            ? p.selectedModulePaths.filter((x: string) => validPaths.has(x))
-            : [],
-          bankUnitIds: Array.isArray(p.bankUnitIds)
-            ? p.bankUnitIds.filter((x: string) => validBankIds.has(x))
-            : [],
+          selectedModulePaths,
+          bankUnitIds,
           examLevels: Array.isArray(p.examLevels) && p.examLevels.length > 0 ? p.examLevels : ['basic', 'intermediate'],
           examTypeCounts: typeCounts,
           includeExamples: p.includeExamples !== false,
@@ -369,8 +448,8 @@ export async function generateAiPlan(params: {
           avoidPracticed: p.avoidPracticed !== false,
           reasoning: String(p.reasoning ?? ''),
           warnings: Array.isArray(p.warnings) ? p.warnings.map(String) : [],
-          candidateModules: candidateModules.slice(0, 30),
-          candidateBankUnits: candidateBankUnits.slice(0, 30),
+          candidateModules: uiModules,
+          candidateBankUnits: uiBankUnits,
         };
       }
       if (error) {
