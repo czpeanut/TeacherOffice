@@ -28,7 +28,9 @@ import {
   FolderOpen,
   HardDrive,
   Plus,
+  SlidersHorizontal,
   Trash2,
+  Users,
   Wifi,
   WifiOff,
 } from 'lucide-react';
@@ -37,10 +39,12 @@ import {
   type CreateHandoutSubmitPayload,
   type DocMode,
 } from './components/CreateProjectModal.js';
+import { AudienceManagerModal } from './components/AudienceManagerModal.js';
 import { WorkspaceView } from './components/WorkspaceView.js';
 import { CloudPanel } from './cloud/CloudPanel.js';
 import { useCloud } from './cloud/useCloud.js';
 import { createBankSource, type BankAccess } from './cloud/bankSource.js';
+import { addSavedAudience, listAudiences } from './practice/usePracticeHistory.js';
 import { LAYOUT_LABELS, PACK_LABELS, SUBJECT_LABELS } from './labels.js';
 
 function triggerDownload(bytes: Uint8Array, filename: string) {
@@ -77,6 +81,17 @@ export function App() {
   const [projects, setProjects] = useState<ProjectMeta[]>([]);
   const [currentProject, setCurrentProject] = useState<ProjectMeta | null>(null);
   const [createMode, setCreateMode] = useState<DocMode | null>(null);
+  const [selectedAudience, setSelectedAudience] = useState<string>(() => {
+    try {
+      return localStorage.getItem('pageout:selected-audience') ?? '';
+    } catch {
+      return '';
+    }
+  });
+  const [audiences, setAudiences] = useState<string[]>([]);
+  const [audienceManagerOpen, setAudienceManagerOpen] = useState(false);
+  const [quickAddOpen, setQuickAddOpen] = useState(false);
+  const [quickAddName, setQuickAddName] = useState('');
   const [layoutLoading, setLayoutLoading] = useState<string | null>(null);
   const [online, setOnline] = useState(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true,
@@ -112,9 +127,20 @@ export function App() {
 
   const fsSupported = isFileSystemAccessSupported();
 
+  const updateSelectedAudience = useCallback((next: string) => {
+    setSelectedAudience(next);
+    try {
+      if (next) localStorage.setItem('pageout:selected-audience', next);
+      else localStorage.removeItem('pageout:selected-audience');
+    } catch {
+      // ignore
+    }
+  }, []);
+
   const refreshProjects = useCallback(async () => {
-    const list = await idbStorage.listProjects();
+    const [list, audList] = await Promise.all([idbStorage.listProjects(), listAudiences(idbStorage)]);
     setProjects(list);
+    setAudiences(audList);
   }, [idbStorage]);
 
   useEffect(() => {
@@ -157,6 +183,10 @@ export function App() {
       ]);
       const modules = [...textbookModules, ...bankModules];
 
+      if (payload.audience?.trim()) {
+        addSavedAudience(payload.audience.trim());
+        updateSelectedAudience(payload.audience.trim());
+      }
       const created = await idbStorage.createProject({
         name: payload.name,
         subject: payload.subject,
@@ -393,6 +423,134 @@ export function App() {
           </div>
         )}
 
+        <section
+          className="border border-slate-300 bg-white px-4 py-3"
+          aria-label="施測對象設定"
+          data-home-audience-bar=""
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-800 shrink-0">
+                <Users className="h-4 w-4 text-[#12766e]" />
+                施測對象
+              </span>
+              <select
+                aria-label="選擇施測對象"
+                value={selectedAudience}
+                onChange={(e) => updateSelectedAudience(e.target.value)}
+                data-home-audience-select=""
+                className="h-9 min-w-[190px] flex-1 sm:flex-initial border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900 focus:border-[#12766e] focus:outline-none"
+              >
+                <option value="">不選擇對象（不記錄班級）</option>
+                {audiences.map((aud) => {
+                  const count = projects.filter((p) => p.audience?.trim() === aud).length;
+                  return (
+                    <option key={aud} value={aud}>
+                      {aud}
+                      {count > 0 ? `（已出 ${count} 份）` : ''}
+                    </option>
+                  );
+                })}
+              </select>
+              {selectedAudience && (
+                <button
+                  type="button"
+                  onClick={() => updateSelectedAudience('')}
+                  className="border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-600 hover:border-slate-900 hover:text-slate-900 cursor-pointer"
+                >
+                  取消選取
+                </button>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {quickAddOpen ? (
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="text"
+                    autoFocus
+                    value={quickAddName}
+                    maxLength={40}
+                    onChange={(e) => setQuickAddName(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const trimmed = quickAddName.trim().slice(0, 40);
+                        if (trimmed) {
+                          const next = addSavedAudience(trimmed);
+                          setAudiences((prev) => [...new Set([...prev, ...next])].sort((a, b) => a.localeCompare(b, 'zh-Hant')));
+                          updateSelectedAudience(trimmed);
+                        }
+                        setQuickAddName('');
+                        setQuickAddOpen(false);
+                      } else if (e.key === 'Escape') {
+                        setQuickAddName('');
+                        setQuickAddOpen(false);
+                      }
+                    }}
+                    placeholder="輸入班級名稱，如 801"
+                    data-home-audience-add-input=""
+                    className="h-9 w-40 border border-slate-900 bg-white px-2.5 text-sm focus:outline-none"
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    disabled={!quickAddName.trim()}
+                    onClick={() => {
+                      const trimmed = quickAddName.trim().slice(0, 40);
+                      if (trimmed) {
+                        const next = addSavedAudience(trimmed);
+                        setAudiences((prev) => [...new Set([...prev, ...next])].sort((a, b) => a.localeCompare(b, 'zh-Hant')));
+                        updateSelectedAudience(trimmed);
+                      }
+                      setQuickAddName('');
+                      setQuickAddOpen(false);
+                    }}
+                    data-home-audience-add-confirm=""
+                  >
+                    加入
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => {
+                      setQuickAddName('');
+                      setQuickAddOpen(false);
+                    }}
+                  >
+                    取消
+                  </Button>
+                </div>
+              ) : (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => setQuickAddOpen(true)}
+                  data-home-audience-add-open=""
+                >
+                  <Plus className="h-3.5 w-3.5" /> 新增對象
+                </Button>
+              )}
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                onClick={() => setAudienceManagerOpen(true)}
+                data-home-audience-manage=""
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" /> 管理對象
+              </Button>
+            </div>
+          </div>
+          <p className="mt-1.5 text-[11px] text-slate-500">
+            {selectedAudience
+              ? `接下來點擊「新增講義」或「新增考卷」將自動套用施測對象「${selectedAudience}」，出題時會提示此班級過去已練習過的題目。`
+              : '目前未指定施測對象；可直接建立講義／考卷，或從左側選單選擇／新增班級。'}
+          </p>
+        </section>
+
         <section className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="新增">
           <button
             type="button"
@@ -501,6 +659,7 @@ export function App() {
                       <div className="mb-3 flex flex-wrap gap-1.5">
                         <Badge tone="slate">{LAYOUT_LABELS[proj.layout]}</Badge>
                         {themePreset && <Badge tone="slate">{themePreset.shortName}</Badge>}
+                        {proj.audience && <Badge tone="emerald">對象：{proj.audience}</Badge>}
                         {sectionCount > 0 && (
                           <Badge tone="amber">已選 {sectionCount} 節範圍</Badge>
                         )}
@@ -560,6 +719,16 @@ export function App() {
         onCreate={handleCreateProject}
         bank={bankAccess}
         storage={idbStorage}
+        initialAudience={selectedAudience}
+      />
+
+      <AudienceManagerModal
+        open={audienceManagerOpen}
+        storage={idbStorage}
+        selectedAudience={selectedAudience}
+        onSelectAudience={updateSelectedAudience}
+        onChanged={refreshProjects}
+        onClose={() => setAudienceManagerOpen(false)}
       />
 
       {cloudOpen && (
