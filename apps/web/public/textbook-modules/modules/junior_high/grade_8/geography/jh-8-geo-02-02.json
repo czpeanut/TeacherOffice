@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "geography",
     "subject_name": "地理",
     "unit_code": "2",
@@ -22,11 +23,12 @@
       "OPEC",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 40
   },
   "prerequisites": [
     "jh-8-geo-02-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -81,10 +83,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-mena-mermaid",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-2-1：西亞北非「乾旱環境、戰略位置與文化衝突」因果關聯圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[西亞與北非] --> B[三洲五海交通樞紐]\n  B --> B1[蘇伊士運河・荷莫茲海峽]\n  A --> C[副熱帶高壓籠罩<br/>熱帶沙漠氣候為主]\n  C --> C1[仰賴尼羅河・兩河流域・坎兒井]\n  A --> D[三大一神教發源地]\n  D --> D1[伊斯蘭教為主<br/>聖城麥加・耶路撒冷爭端]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[西亞與北非] --> B[三洲五海交通樞紐]\n  B --> B1[蘇伊士運河・荷莫茲海峽]\n  A --> C[副熱帶高壓籠罩<br/>熱帶沙漠氣候為主]\n  C --> C1[仰賴尼羅河・兩河流域・坎兒井]\n  A --> D[三大一神教發源地]\n  D --> D1[伊斯蘭教為主<br/>聖城麥加・耶路撒冷爭端]",
+          "alt_text": "西亞北非「乾旱環境、戰略位置與文化衝突」因果關聯圖"
         }
       ],
       "common_mistakes": [
@@ -99,7 +102,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：西亞乾燥氣候與坎兒井（地下渠道）",
           "problem_md": "伊朗與中亞、西亞部分乾燥地區居民常開鑿「坎兒井」將高山雪水引至綠洲農田。這種地下渠道設計最主要的地理優勢為何？",
           "solution_md": "西亞與北非氣候乾燥、日照強烈、蒸發量極大，採用地下渠道輸水可**大幅減少水分在輸送過程中的蒸發散失**。",
@@ -150,14 +153,14 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：波斯灣產油國的後石油經濟轉型",
           "problem_md": "沙烏地阿拉伯提出「2030 願景」、阿拉伯聯合大公國（杜拜）大力發展國際航空轉運與觀光金融，兩者共同的經濟轉型目標為何？",
           "solution_md": "為因應石油資源終有耗竭之日與國際油價波動風險，產油國積極推動**產業多元化**，降低對單一石油出口的依賴。",
           "answer_md": "產業多元化，降低對石油的依賴"
         },
         {
-          "example_id": "ex-03",
+          "example_id": "e2-2",
           "title": "範例 3：尼羅河與兩河流域的農業灌溉課題",
           "problem_md": "埃及尼羅河下游興建亞斯文高壩後，雖能穩定供水與水力發電，卻也使下游三角洲土壤肥力下降且海岸侵蝕加劇，原因為何？",
           "solution_md": "高壩攔截了原本洪水期帶來的肥沃泥沙與營養鹽，導致下游農田須依賴化學肥料，且三角洲因泥沙補給減少而後退。",
@@ -168,7 +171,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "西亞與北非地區廣布世界面積數一數二的熱帶沙漠，造成此地終年乾燥少雨的最主要氣候成因為何？",
@@ -183,7 +186,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "basic",
@@ -198,7 +201,7 @@
       "explanation_md": "位於埃及境內的蘇伊士運河連接地中海與紅海，是歐亞非三大洲航運咽喉，選 (B)。"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "杜拜（阿拉伯聯合大公國）與沙烏地阿拉伯近年皆積極推動經濟轉型，大幅投資航空轉運中心、免稅金融區、觀光與太陽能建設。促使兩國急於降低對石油出口依賴的主因**不包括**下列何者？",
@@ -213,7 +216,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "answer_type": "fill_in",
       "level": "intermediate",

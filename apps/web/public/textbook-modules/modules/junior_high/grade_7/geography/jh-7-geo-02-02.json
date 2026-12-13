@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "geography",
     "subject_name": "地理",
     "unit_code": "2",
@@ -26,6 +27,7 @@
   "prerequisites": [
     "jh-7-geo-02-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -59,10 +61,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-tw-industry",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-2-1：戰後臺灣工業發展演進路徑",
-          "code": "flowchart TD\n  A[1950年代：農產品加工<br/>糖、鳳梨罐頭] --> B[1960年代：加工出口區<br/>勞力密集輕工業]\n  B --> C[1970年代：十大建設<br/>石化與鋼鐵重工業]\n  C --> D[1980年代至今：科學園區<br/>半導體與知識經濟]"
+          "code": "flowchart TD\n  A[1950年代：農產品加工<br/>糖、鳳梨罐頭] --> B[1960年代：加工出口區<br/>勞力密集輕工業]\n  B --> C[1970年代：十大建設<br/>石化與鋼鐵重工業]\n  C --> D[1980年代至今：科學園區<br/>半導體與知識經濟]",
+          "alt_text": "戰後臺灣工業發展演進路徑"
         }
       ],
       "common_mistakes": [
@@ -77,14 +80,14 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：臺灣農業區位與轉型判斷",
           "problem_md": "臺灣加入 WTO 後，面對低價進口農產品競爭，屏東蓮霧與臺南芒果改採「產銷履歷＋冷鏈外銷日本」策略。這屬於哪一種農業轉型方向？",
           "solution_md": "屬於提高產品附加價值與品牌認證的**「精緻農業」**，以品質差異化取代價格競爭。",
           "answer_md": "精緻農業"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：嘉南平原集村與宜蘭平原散村的自然成因比較",
           "problem_md": "臺灣早年嘉南平原農村多呈現房屋聚集的「集村」，而宜蘭蘭陽平原農村則多呈現農舍分散的「散村」。造成兩地聚落型態差異的主要自然因素為何？",
           "solution_md": "1. **嘉南平原（集村）**：屬夏雨冬乾氣候，旱季水源取得不易，居民需集中居住以共用灌溉設施或水井（亦兼顧早年防禦需求）。\n2. **宜蘭平原（散村）**：全年多雨且地下水與湧泉豐富，處處皆易取水，農民遂將農舍建於自家農田旁以就近照料。",
@@ -135,7 +138,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：工業區位選擇分析",
           "problem_md": "臺南科學園區與新竹科學園區均選擇鄰近大學與研究機構、且有高鐵與高速公路經過的區位，原因為何？",
           "solution_md": "高科技產業屬於**技術與知識密集型**，需要大量高素質研發人才（鄰近大學），且產品體積小單價高、重視時效性（鄰近高鐵與高速公路聯外）。",
@@ -146,7 +149,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "basic",
@@ -161,7 +164,7 @@
       "explanation_md": "桃園臺地多埤塘、宜蘭平原地下水與溪流豐富，不必聚集取水，故形成散村，選 (A)。"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",
@@ -176,7 +179,7 @@
       "explanation_md": "上下游廠商與研發機構集中於科學園區內，可共享資訊、人才與基礎設施，降低交易成本，稱為「聚集經濟」，選 (B)。"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "fill_in",
       "answer_type": "fill_in",
       "level": "basic",
@@ -185,7 +188,7 @@
       "explanation_md": "服務業（第三級產業）佔臺灣就業人口與 GDP 比重最高。"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",

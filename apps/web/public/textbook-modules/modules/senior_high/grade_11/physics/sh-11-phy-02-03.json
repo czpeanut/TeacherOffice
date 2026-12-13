@@ -1,0 +1,353 @@
+{
+  "id": "sh-11-phy-02-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "下",
+    "course_type": "加深加廣選修",
+    "subject": "physics",
+    "subject_name": "物理",
+    "unit_code": "2",
+    "unit_title": "選修物理 II（力學二與熱學）",
+    "section_code": "2-3",
+    "section_title": "熱力學與分子動力論（氣體方均根速率與內能）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "選修物理II",
+      "分子動力論",
+      "方均根速率",
+      "理想氣體內能",
+      "熱力學第一定律"
+    ],
+    "estimated_minutes": 60
+  },
+  "learning_objectives": [
+    "理解理想氣體分子動力論的基本假設，並能推導氣體壓力與分子平均動能的微觀關係",
+    "熟練計算氣體分子的方均根速率，並分析其與絕對溫度及分子量的相依性",
+    "掌握單原子理想氣體的內能公式與熱力學第一定律，能判別等溫、定容、定壓與絕熱過程的能量轉換"
+  ],
+  "prerequisites": [],
+  "prerequisite_notes": [
+    "牛頓第二運動定律與衝量動量定理",
+    "理想氣體狀態方程式 PV = nRT",
+    "功能定理與能量守恆定律"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：理想氣體分子動力論與微觀壓力推導",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "理想氣體狀態方程式：$PV = nRT = Nk_BT$，其中 $k_B = \\dfrac{R}{N_A} \\approx 1.38 \\times 10^{-23}\\ \\text{J/K}$。\n\n微觀壓力與平均動能關係：\n$$P = \\frac{1}{3}\\frac{Nm}{V}v_{\\text{rms}}^2 = \\frac{2}{3}\\frac{N}{V}\\overline{E_k}$$\n單一氣體分子平均移動動能：$\\overline{E_k} = \\dfrac{1}{2}m v_{\\text{rms}}^2 = \\dfrac{3}{2}k_BT$（僅與絕對溫度 $T$ 成正比）。"
+      },
+      "markdown_content": "### 一、理想氣體的五項微觀假設\n為了從分子運動解釋巨觀的氣體壓力與溫度，波茲曼與馬克士威等人建立了**氣體分子動力論**模型：\n1. **分子數目龐大且體積可忽略**：容器內含大量相同分子，分子本身的體積遠小於容器體積（可視為質點）。\n2. **連續隨機熱運動**：分子朝各方向運動的機率均等，速率分布遵守統計規律，且 $\\overline{v_x^2} = \\overline{v_y^2} = \\overline{v_z^2} = \\dfrac{1}{3}\\overline{v^2}$。\n3. **無分子間作用力**：除碰撞瞬間外，分子彼此間及與器壁間無任何引力或斥力（因此無分子間位能）。\n4. **完全彈性碰撞**：分子彼此碰撞及撞擊器壁皆為完全彈性碰撞，動能完全守恆。\n5. **遵守牛頓力學**：分子運動受牛頓運動定律支配（重力影響通常忽略）。\n\n### 二、微觀壓力公式推導\n設邊長為 $L$ 的正立方體容器（體積 $V = L^3$）內有 $N$ 個質量為 $m$ 的氣體分子：\n1. 單一分子以 $x$ 方向速度 $v_x$ 垂直撞擊右側器壁並反彈（速度變為 $-v_x$），器壁給予的衝量大小為 $\\Delta p_x = 2mv_x$。\n2. 該分子來回撞擊同一側器壁一次的時間間隔為 $\\Delta t = \\dfrac{2L}{v_x}$，故單一分子對右壁的平均作用力為：\n   $$f = \\frac{\\Delta p_x}{\\Delta t} = \\frac{2mv_x}{2L/v_x} = \\frac{mv_x^2}{L}$$\n3. 考慮所有 $N$ 個分子的總作用力與各向同性 $\\overline{v_x^2} = \\dfrac{1}{3}v_{\\text{rms}}^2$，器壁面積為 $A = L^2$：\n   $$P = \\frac{F}{A} = \\frac{N m \\overline{v_x^2}}{L \\cdot L^2} = \\frac{Nm v_{\\text{rms}}^2}{3V} = \\frac{2}{3}\\frac{N}{V}\\left(\\frac{1}{2}m v_{\\text{rms}}^2\\right)$$\n4. 對照巨觀理想氣體方程式 $PV = Nk_BT$，即得**溫度的微觀本質**：氣體的絕對溫度 $T$ 直接量度分子平均移動動能的大小：\n   $$\\overline{E_k} = \\frac{3}{2}k_BT$$",
+      "tables": [
+        {
+          "caption": "氣體巨觀物理量與微觀分子動力論對照表",
+          "headers": [
+            "巨觀物理量",
+            "符號與單位",
+            "微觀對應意義",
+            "關鍵關係式"
+          ],
+          "rows": [
+            [
+              "壓力",
+              "$P$ ($\\text{Pa}$ 或 $\\text{N/m}^2$)",
+              "分子連續彈性撞擊器壁單位面積的時均力",
+              "$P = \\dfrac{2}{3}\\dfrac{N}{V}\\overline{E_k}$"
+            ],
+            [
+              "絕對溫度",
+              "$T$ ($\\text{K}$)",
+              "分子平均移動動能的量度",
+              "$\\overline{E_k} = \\dfrac{3}{2}k_BT$"
+            ],
+            [
+              "莫耳數",
+              "$n$ ($\\text{mol}$)",
+              "分子總數除以亞佛加厥數 $N_A$",
+              "$n = \\dfrac{N}{N_A}$，$nR = Nk_B$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 2-3-1：氣體分子垂直彈性撞擊器壁產生微觀壓力示意圖",
+          "alt_text": "立方體容器內質量為 m 的氣體分子以速率 vx 撞擊面積為 A 的器壁後反彈為 -vx",
+          "code": "<svg viewBox=\"0 0 560 230\" width=\"560\" height=\"230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrB\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#1d4ed8\"/>\n    </marker>\n    <marker id=\"arrR\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <rect x=\"60\" y=\"30\" width=\"240\" height=\"160\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <rect x=\"292\" y=\"30\" width=\"12\" height=\"160\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <text x=\"180\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" fill=\"#334155\">容器邊長 L（體積 V = L³）</text>\n  <line x1=\"60\" y1=\"205\" x2=\"300\" y2=\"205\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <line x1=\"60\" y1=\"199\" x2=\"60\" y2=\"211\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <line x1=\"300\" y1=\"199\" x2=\"300\" y2=\"211\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text x=\"180\" y=\"222\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">L</text>\n  <circle cx=\"170\" cy=\"92\" r=\"9\" fill=\"#2563eb\"/>\n  <text x=\"170\" y=\"76\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e3a8a\">m</text>\n  <line x1=\"182\" y1=\"92\" x2=\"268\" y2=\"92\" stroke=\"#1d4ed8\" stroke-width=\"2.5\" marker-end=\"url(#arrB)\"/>\n  <text x=\"225\" y=\"83\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1d4ed8\">v<tspan dy=\"3\" font-size=\"80%\">x</tspan><tspan dy=\"-3\"></tspan></text>\n  <circle cx=\"270\" cy=\"135\" r=\"9\" fill=\"#ef4444\"/>\n  <line x1=\"258\" y1=\"135\" x2=\"172\" y2=\"135\" stroke=\"#dc2626\" stroke-width=\"2.5\" marker-end=\"url(#arrR)\"/>\n  <text x=\"215\" y=\"154\" text-anchor=\"middle\" font-size=\"13\" fill=\"#dc2626\">-v<tspan dy=\"3\" font-size=\"80%\">x</tspan><tspan dy=\"-3\"></tspan></text>\n  <rect x=\"330\" y=\"42\" width=\"210\" height=\"136\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/>\n  <text x=\"344\" y=\"68\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\">單分子彈性碰撞推導</text>\n  <text x=\"344\" y=\"94\" font-size=\"12\" fill=\"#1e293b\">動量變化量：Δp<tspan dy=\"3\" font-size=\"80%\">x</tspan><tspan dy=\"-3\"> = 2mv</tspan><tspan dy=\"3\" font-size=\"80%\">x</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"344\" y=\"118\" font-size=\"12\" fill=\"#1e293b\">往返時間：Δt = 2L / v<tspan dy=\"3\" font-size=\"80%\">x</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"344\" y=\"142\" font-size=\"12\" fill=\"#1e293b\">平均作用力：f = mv<tspan dy=\"3\" font-size=\"80%\">x</tspan><tspan dy=\"-3\">² / L</tspan></text>\n  <text x=\"344\" y=\"166\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">總壓強：P = Nm v<tspan dy=\"3\" font-size=\"80%\">rms</tspan><tspan dy=\"-3\">² / (3V)</tspan></text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要氣體分子質量較大，在同一溫度下的平均移動動能就比較大。",
+          "correction": "錯！根據 $\\overline{E_k} = \\dfrac{3}{2}k_BT$，在相同溫度 $T$ 下，無論氣體分子質量大小（如 $\\text{H}_2$ 與 $\\text{O}_2$），其**平均移動動能完全相同**，僅方均根速率不同。"
+        },
+        {
+          "myth": "計算理想氣體壓力與動能時，溫度可以直接代入攝氏溫度（°C）。",
+          "correction": "錯！公式中的 $T$ 必須使用**絕對溫度（克氏溫標 $\\text{K}$）**，換算關係為 $T(\\text{K}) = t(^\\circ\\text{C}) + 273$（或 $273.15$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：利用微觀碰撞模型計算分子平均動能與容器總動能",
+          "problem_md": "一體積為 $8.31\\ \\text{L}$ 的密閉鋼瓶中裝有 $2\\ \\text{mol}$ 的氦氣（視為單原子理想氣體），測得瓶內氣體絕對溫度為 $300\\ \\text{K}$。已知理想氣體常數 $R = 8.31\\ \\text{J/(mol}\\cdot\\text{K)}$、亞佛加厥數 $N_A = 6.0 \\times 10^{23}\\ \\text{mol}^{-1}$，試求：\n(1) 單一氦原子的平均移動動能為多少焦耳？\n(2) 瓶內氦氣的壓力為多少帕（$\\text{Pa}$）？",
+          "hint_md": "先利用 $\\overline{E_k} = \\dfrac{3}{2}k_BT = \\dfrac{3RT}{2N_A}$ 求單一分子動能，再以 $PV = nRT$ 注意體積單位換算（$1\\ \\text{L} = 10^{-3}\\ \\text{m}^3$）。",
+          "solution_md": "1. **單一氦原子平均移動動能**：\n   $$\\overline{E_k} = \\frac{3}{2}k_BT = \\frac{3RT}{2N_A} = \\frac{3 \\times 8.31 \\times 300}{2 \\times 6.0 \\times 10^{23}} = 6.23 \\times 10^{-21}\\ \\text{J}$$\n2. **氣體壓力計算**：\n體積 $V = 8.31\\ \\text{L} = 8.31 \\times 10^{-3}\\ \\text{m}^3$。\n由 $PV = nRT$ 得：\n   $$P = \\frac{nRT}{V} = \\frac{2 \\times 8.31 \\times 300}{8.31 \\times 10^{-3}} = 6.0 \\times 10^5\\ \\text{Pa}$$",
+          "answer_md": "(1) $6.23 \\times 10^{-21}\\ \\text{J}$；(2) $6.0 \\times 10^5\\ \\text{Pa}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：氣體分子的方均根速率與速率分布",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "方均根速率（Root-Mean-Square Speed）：\n$$v_{\\text{rms}} = \\sqrt{\\overline{v^2}} = \\sqrt{\\frac{3k_BT}{m}} = \\sqrt{\\frac{3RT}{M}} = \\sqrt{\\frac{3P}{\\rho}}$$\n其中 $M = mN_A$ 為**莫耳質量（單位須用 $\\text{kg/mol}$）**，$\\rho = \\dfrac{nM}{V}$ 為氣體密度。"
+      },
+      "markdown_content": "### 一、方均根速率的定義與意義\n氣體分子的速率並非全部相等，而是呈現**馬克士威－波茲曼（Maxwell-Boltzmann）速率分布**。由於 $\\overline{E_k} = \\dfrac{1}{2}m\\overline{v^2} = \\dfrac{3}{2}k_BT$，物理上最常使用**速率平方平均值的平方根**來代表分子的運動快慢，稱為**方均根速率** $v_{\\text{rms}}$：\n$$v_{\\text{rms}} = \\sqrt{\\frac{v_1^2 + v_2^2 + \\cdots + v_N^2}{N}} = \\sqrt{\\frac{3RT}{M}}$$\n\n### 二、速率分布的三種特徵速率\n同一群處於熱平衡的氣體分子，其特徵速率大小關係恆為：\n$$v_p \\text{（最可能速率）} < \\overline{v} \\text{（平均速率）} < v_{\\text{rms}} \\text{（方均根速率）}$$\n1. **定性比較比例**：當**溫度 $T$ 相同**時，不同氣體的方均根速率與莫耳質量的平方根成反比：\n   $$\\frac{v_{\\text{rms},1}}{v_{\\text{rms},2}} = \\sqrt{\\frac{M_2}{M_1}}$$\n這也解釋了為何輕氣體（如 $\\text{H}_2$、$\\text{He}$）的擴散速率遠快於重氣體（如 $\\text{O}_2$、$\\text{CO}_2$），且地球大氣中的氫氣極易達到脫離速度而逸散至太空中。\n2. **溫度升高對分布曲線的影響**：溫度 $T$ 升高時，曲線峰值向右移且高度降低（分布變寬），表示高速分子所占比例增加，但曲線下的總面積（代表總分子數比例 $100\\%$）維持不變。",
+      "tables": [
+        {
+          "caption": "同溫（300 K）下常見理想氣體之莫耳質量與方均根速率比較",
+          "headers": [
+            "氣體種類",
+            "莫耳質量 $M$ ($\\text{g/mol}$)",
+            "換算 SI 制 ($\\text{kg/mol}$)",
+            "方均根速率 $v_{\\text{rms}}$ 約略值 ($\\text{m/s}$)",
+            "與 $\\text{O}_2$ 之速率比"
+          ],
+          "rows": [
+            [
+              "氫氣 ($\\text{H}_2$)",
+              "$2$",
+              "$2 \\times 10^{-3}$",
+              "$1934$",
+              "$4 : 1$"
+            ],
+            [
+              "氦氣 ($\\text{He}$)",
+              "$4$",
+              "$4 \\times 10^{-3}$",
+              "$1368$",
+              "$2\\sqrt{2} : 1$"
+            ],
+            [
+              "氮氣 ($\\text{N}_2$)",
+              "$28$",
+              "$28 \\times 10^{-3}$",
+              "$517$",
+              "$\\sqrt{8/7} : 1$"
+            ],
+            [
+              "氧氣 ($\\text{O}_2$)",
+              "$32$",
+              "$32 \\times 10^{-3}$",
+              "$484$",
+              "$1 : 1$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 2-3-2：不同溫度下的馬克士威－波茲曼分子速率分布曲線",
+          "alt_text": "低溫 T1 曲線峰值高且偏左，高溫 T2 曲線峰值較低且向右寬廣延伸，標示 vrms",
+          "code": "<svg viewBox=\"0 0 540 250\" width=\"540\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <line x1=\"60\" y1=\"200\" x2=\"490\" y2=\"200\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"200\" x2=\"60\" y2=\"25\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"275\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">分子速率 v (m/s)</text>\n  <text x=\"24\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\" transform=\"rotate(-90 24,115)\">分子數分布比例</text>\n  <path d=\"M60,200 Q110,195 145,105 Q175,35 205,75 Q250,145 330,195 L420,200\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.8\"/>\n  <path d=\"M60,200 Q135,196 195,145 Q265,85 320,115 Q385,155 470,197\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.8\"/>\n  <line x1=\"215\" y1=\"86\" x2=\"215\" y2=\"200\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <text x=\"215\" y=\"216\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\">v<tspan dy=\"3\" font-size=\"80%\">rms,1</tspan><tspan dy=\"-3\"></tspan></text>\n  <line x1=\"330\" y1=\"120\" x2=\"330\" y2=\"200\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <text x=\"330\" y=\"216\" text-anchor=\"middle\" font-size=\"12\" fill=\"#dc2626\">v<tspan dy=\"3\" font-size=\"80%\">rms,2</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"185\" y=\"48\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">低溫 T<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"315\" y=\"92\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">高溫 T<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"> (T</tspan><tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"> &gt; T</tspan><tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\">)</tspan></text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "代入 $v_{\\text{rms}} = \\sqrt{\\dfrac{3RT}{M}}$ 進行數值計算時，氧氣的 $M$ 直接代入 $32$。",
+          "correction": "錯！當 $R = 8.31\\ \\text{J/(mol}\\cdot\\text{K)}$（SI 制）時，莫耳質量 $M$ 必須換算為 $\\text{kg/mol}$。氧氣應代入 $M = 32 \\times 10^{-3}\\ \\text{kg/mol}$，否則算出的速率會差 $\\sqrt{1000}$ 倍。"
+        },
+        {
+          "myth": "方均根速率就是所有氣體分子速率的算術平均數。",
+          "correction": "錯！方均根速率是先將各分子速率平方取平均後再開根號（$\\sqrt{\\overline{v^2}}$），恆大於算術平均速率 $\\overline{v}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：不同溫度與氣體種類的方均根速率比值",
+          "problem_md": "已知氮氣（$\\text{N}_2$，分子量 $28$）在 $27^\\circ\\text{C}$ 時的分子方均根速率為 $v_0$。若將容器內的氦氣（$\\text{He}$，原子量 $4$）加熱至 $927^\\circ\\text{C}$，則此氦氣分子的方均根速率為 $v_0$ 的多少倍？",
+          "hint_md": "將兩者溫度皆化為絕對溫度 $T(\\text{K})$，利用 $v_{\\text{rms}} \\propto \\sqrt{\\dfrac{T}{M}}$ 列比值。",
+          "solution_md": "1. **換算絕對溫度**：\n   - 氮氣溫度：$T_1 = 27 + 273 = 300\\ \\text{K}$，莫耳質量 $M_1 = 28\\ \\text{g/mol}$。\n   - 氦氣溫度：$T_2 = 927 + 273 = 1200\\ \\text{K}$，莫耳質量 $M_2 = 4\\ \\text{g/mol}$。\n2. **計算速率比值**：\n   $$\\frac{v_{\\text{He}}}{v_0} = \\sqrt{\\frac{T_2}{T_1} \\cdot \\frac{M_1}{M_2}} = \\sqrt{\\frac{1200}{300} \\times \\frac{28}{4}} = \\sqrt{4 \\times 7} = 2\\sqrt{7}$$\n故氦氣分子的方均根速率為 $2\\sqrt{7}\\,v_0$。",
+          "answer_md": "$2\\sqrt{7}$ 倍"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：理想氣體內能與熱力學第一定律",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **單原子理想氣體總內能**：\n   $$U = N\\overline{E_k} = \\frac{3}{2}Nk_BT = \\frac{3}{2}nRT = \\frac{3}{2}PV$$\n2. **熱力學第一定律（能量守恆）**：\n   $$\\Delta U = Q + W_{\\text{on}}$$ \n（或寫作 $Q = \\Delta U + W_{\\text{by}}$，其中 $W_{\\text{by}} = \\int P\\,dV$ 為氣體對外所作的功，$Q > 0$ 代表系統吸熱）。"
+      },
+      "markdown_content": "### 一、理想氣體的內能\n由於理想氣體分子間沒有交互作用力（分子位能為零），氣體的**總內能 $U$** 即為所有分子動能的總和：\n- **單原子理想氣體**（如 $\\text{He}$、$\\text{Ne}$、$\\text{Ar}$）：僅有 3 個平動自由度，內能為 $U = \\dfrac{3}{2}nRT = \\dfrac{3}{2}PV$。\n- **雙原子理想氣體**（常溫下的 $\\text{N}_2$、$\\text{O}_2$）：除 3 個平動自由度外，尚有 2 個轉動自由度，故內能為 $U = \\dfrac{5}{2}nRT$。\n- **關鍵特性**：理想氣體的內能僅為**絕對溫度 $T$ 與莫耳數 $n$ 的狀態函數**，與氣體所經歷的過程路徑無關。\n\n### 二、熱力學第一定律與四大熱力學過程\n系統內能的變化 $\\Delta U$ 等於系統吸收的熱量 $Q$ 減去氣體對外所作的功 $W_{\\text{by}}$（即 $\\Delta U = Q - W_{\\text{by}}$）：\n1. **等溫過程（$\\Delta T = 0$）**：$\\Delta U = 0$，故 $Q = W_{\\text{by}}$。等溫膨脹時氣體對外作正功，必須從外界吸收等量熱能以維持溫度不變。\n2. **定容過程（$\\Delta V = 0$）**：體積不變故 $W_{\\text{by}} = 0$，吸熱全部用於增加內能：$Q = \\Delta U = \\dfrac{3}{2}nR\\Delta T$（單原子氣體定容莫耳比熱 $C_V = \\dfrac{3}{2}R$）。\n3. **定壓過程（$\\Delta P = 0$）**：氣體對外作功 $W_{\\text{by}} = P\\Delta V = nR\\Delta T$，故吸熱 $Q = \\Delta U + P\\Delta V = \\dfrac{5}{2}nR\\Delta T$（定壓莫耳比熱 $C_P = C_V + R = \\dfrac{5}{2}R$）。\n4. **絕熱過程（$Q = 0$）**：系統與外界無熱交換，故 $\\Delta U = -W_{\\text{by}}$。絕熱膨脹時氣體對外作正功，內能減少導致溫度下降。",
+      "tables": [
+        {
+          "caption": "單原子理想氣體四大熱力學過程能量轉換比較表",
+          "headers": [
+            "熱力學過程",
+            "限制條件",
+            "內能變化 $\\Delta U$",
+            "氣體對外作功 $W_{\\text{by}}$",
+            "熱力學第一定律關係"
+          ],
+          "rows": [
+            [
+              "等溫膨脹",
+              "$T$ 為定值",
+              "$0$",
+              "$> 0$（$P\\text{-}V$ 圖下面積）",
+              "$Q = W_{\\text{by}} > 0$（吸熱）"
+            ],
+            [
+              "定容升溫",
+              "$V$ 為定值",
+              "$\\dfrac{3}{2}nR\\Delta T > 0$",
+              "$0$",
+              "$Q = \\Delta U > 0$（吸熱）"
+            ],
+            [
+              "定壓膨脹",
+              "$P$ 為定值",
+              "$\\dfrac{3}{2}nR\\Delta T > 0$",
+              "$P\\Delta V = nR\\Delta T > 0$",
+              "$Q = \\dfrac{5}{2}nR\\Delta T$（$\\Delta U : W_{\\text{by}} : Q = 3:2:5$）"
+            ],
+            [
+              "絕熱膨脹",
+              "$Q = 0$",
+              "$< 0$（溫度下降）",
+              "$> 0$",
+              "$\\Delta U = -W_{\\text{by}}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 2-3-3：熱力學第一定律與四大氣體過程判別流程圖",
+          "alt_text": "熱力學第一定律與四大氣體過程判別流程圖",
+          "code": "flowchart TD\n  A[理想氣體狀態變化] --> B{哪一物理量保持不變？}\n  B -->|溫度 T 不變：等溫| C[ΔU = 0，Q = W氣體]\n  B -->|體積 V 不變：定容| D[W氣體 = 0，Q = ΔU]\n  B -->|壓力 P 不變：定壓| E[W氣體 = PΔV，<br/>Q = ΔU + PΔV]\n  B -->|無熱交換 Q = 0：絕熱| F[ΔU = -W氣體，<br/>膨脹則降溫]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "等溫膨脹過程中溫度沒有改變，所以氣體沒有吸熱也沒有放熱。",
+          "correction": "錯！等溫膨脹時 $\\Delta U = 0$，但氣體體積增加對外作正功（$W_{\\text{by}} > 0$），依 $\\Delta U = Q - W_{\\text{by}}$，氣體必須從外界吸收熱量 $Q = W_{\\text{by}} > 0$。"
+        },
+        {
+          "myth": "兩瓶絕熱氣體連通混合後，總溫度一定等於兩者原本溫度的算術平均。",
+          "correction": "錯！必須用**總內能守恆** $U_1 + U_2 = U_{\\text{末}}$ 求解。若兩瓶氣體的莫耳數 $n_1, n_2$ 不同，末溫應為加權平均 $T_{\\text{末}} = \\dfrac{n_1 T_1 + n_2 T_2}{n_1 + n_2}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：絕熱容器連通混合求平衡末溫與末壓",
+          "problem_md": "兩個絕熱剛性容器以細管（體積忽略）相連並由閥門隔開。左室體積 $2V$，裝有壓力 $3P$、溫度 $300\\ \\text{K}$ 的單原子理想氣體；右室體積 $V$，裝有壓力 $2P$、溫度 $400\\ \\text{K}$ 的同種單原子理想氣體。打開閥門使兩室氣體充分混合達熱平衡，求平衡後的氣體末溫 $T'$ 與末壓 $P'$。",
+          "hint_md": "整個系統為絕熱剛性容器，$Q = 0$ 且總體積不變 $W_{\\text{by}} = 0$，故總內能守恆 $U_{\\text{初}} = U_{\\text{末}}$。",
+          "solution_md": "1. **利用總內能守恆求末壓 $P'$**：\n因系統絕熱且無對外作功，總內能不變：\n   $$U_{\\text{初}} = \\frac{3}{2}P_1V_1 + \\frac{3}{2}P_2V_2 = \\frac{3}{2}(3P)(2V) + \\frac{3}{2}(2P)(V) = \\frac{3}{2}(8PV)$$\n   $$U_{\\text{末}} = \\frac{3}{2}P'(2V + V) = \\frac{3}{2}(3P'V)$$\n由 $U_{\\text{初}} = U_{\\text{末}}$ 得：$8PV = 3P'V \\implies P' = \\dfrac{8}{3}P$。\n2. **利用總莫耳數守恆求末溫 $T'$**：\n   $$n_{\\text{總}} = n_1 + n_2 \\implies \\frac{P'(3V)}{RT'} = \\frac{(3P)(2V)}{R(300)} + \\frac{(2P)(V)}{R(400)}$$\n代入 $P' = \\dfrac{8}{3}P$：\n   $$\\frac{8PV}{T'} = PV\\left(\\frac{6}{300} + \\frac{2}{400}\\right) = PV\\left(\\frac{1}{50} + \\frac{1}{200}\\right) = \\frac{5PV}{200} = \\frac{PV}{40}$$\n解得 $T' = 8 \\times 40 = 320\\ \\text{K}$。",
+          "answer_md": "$T' = 320\\ \\text{K}$，$P' = \\dfrac{8}{3}P$"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：定壓加熱單原子理想氣體的能量分配",
+          "problem_md": "一裝有可自由移動活塞的氣缸內封有 $2\\ \\text{mol}$ 單原子理想氣體，在 $1\\ \\text{atm}$ 定壓下將氣體由 $300\\ \\text{K}$ 緩慢加熱至 $400\\ \\text{K}$。若 $R = 8.31\\ \\text{J/(mol}\\cdot\\text{K)}$，試求此過程中氣體內能增加量 $\\Delta U$、對外作功 $W_{\\text{by}}$ 與吸收的總熱量 $Q$。",
+          "hint_md": "單原子氣體定壓過程滿足 $\\Delta U = \\dfrac{3}{2}nR\\Delta T$、$W_{\\text{by}} = nR\\Delta T$、$Q = \\Delta U + W_{\\text{by}}$。",
+          "solution_md": "1. **溫度變化量**：$\\Delta T = 400 - 300 = 100\\ \\text{K}$。\n2. **內能增加量**：\n   $$\\Delta U = \\frac{3}{2}nR\\Delta T = \\frac{3}{2} \\times 2 \\times 8.31 \\times 100 = 2493\\ \\text{J}$$\n3. **對外作功**：\n   $$W_{\\text{by}} = P\\Delta V = nR\\Delta T = 2 \\times 8.31 \\times 100 = 1662\\ \\text{J}$$\n4. **吸收總熱量**：\n   $$Q = \\Delta U + W_{\\text{by}} = 2493 + 1662 = 4155\\ \\text{J}$$",
+          "answer_md": "$\\Delta U = 2493\\ \\text{J}$，$W_{\\text{by}} = 1662\\ \\text{J}$，$Q = 4155\\ \\text{J}$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "密閉容器內裝有同溫度的氫氣（$\\text{H}_2$，莫耳質量 $2\\ \\text{g/mol}$）與氧氣（$\\text{O}_2$，莫耳質量 $32\\ \\text{g/mol}$）混合氣體（均視為理想氣體）。下列關於兩種氣體分子的敘述何者正確？",
+      "options": [
+        "(A) 氫分子與氧分子的平均移動動能相等",
+        "(B) 氧分子的方均根速率為氫分子的 4 倍",
+        "(C) 氫分子的方均根速率為氧分子的 16 倍",
+        "(D) 兩種氣體的壓力分壓必相等"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "同溫下所有理想氣體分子的平均移動動能 $\\overline{E_k} = \\dfrac{3}{2}k_BT$ 皆相同，故 (A) 正確。方均根速率 $v_{\\text{rms}} \\propto \\dfrac{1}{\\sqrt{M}}$，故 $\\dfrac{v_{\\text{H}_2}}{v_{\\text{O}_2}} = \\sqrt{\\dfrac{32}{2}} = 4$，氫分子速率為氧分子的 4 倍，(B)(C) 皆錯；分壓取決於莫耳數，題目未說明莫耳數相等，(D) 不一定正確。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "一定量的單原子理想氣體在密閉容器內經歷某過程，其壓力變為原來的 2 倍，體積變為原來的 $\\dfrac{3}{4}$ 倍。則此氣體的總內能變為原來的多少倍？",
+      "options": [
+        "(A) $\\dfrac{3}{8}$ 倍",
+        "(B) $\\dfrac{4}{3}$ 倍",
+        "(C) $\\dfrac{8}{3}$ 倍",
+        "(D) $\\dfrac{3}{2}$ 倍"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "單原子理想氣體總內能 $U = \\dfrac{3}{2}PV$，正比於壓力與體積的乘積。因此 $\\dfrac{U'}{U} = \\dfrac{P'V'}{PV} = 2 \\times \\dfrac{3}{4} = \\dfrac{3}{2}$ 倍。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於理想氣體分子動力論與熱力學過程，下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 理想氣體分子彼此碰撞前後，系統總動能守恆",
+        "(B) 氣體等溫壓縮時，需從外界吸收熱量以維持溫度不變",
+        "(C) 當氣體絕對溫度加倍時，分子的方均根速率變為原來的 $\\sqrt{2}$ 倍",
+        "(D) 定容升溫過程中，氣體對外作正功",
+        "(E) 理想氣體絕熱自由膨脹進入真空時，溫度保持不變"
+      ],
+      "answer": "(A)(C)(E)",
+      "answer_display": "(A)(C)(E)",
+      "explanation_md": "(A) 分子間碰撞為完全彈性碰撞，動能守恆。(B) 等溫壓縮時外界對氣體作功（$W_{\\text{by}} < 0$），因 $\\Delta U = 0$，故 $Q = W_{\\text{by}} < 0$，氣體應向外**放熱**。(C) $v_{\\text{rms}} \\propto \\sqrt{T}$，溫度加倍則速率為 $\\sqrt{2}$ 倍。(D) 定容過程 $\\Delta V = 0$，作功為零。(E) 絕熱自由膨脹進入真空時 $Q = 0$ 且 $W_{\\text{by}} = 0$，故 $\\Delta U = 0$，溫度不變。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "將一密閉鋼瓶內的氮氣由 $0^\\circ\\text{C}$ 加熱至 $819^\\circ\\text{C}$，則加熱前與加熱後氮氣分子的方均根速率比 $v_1 : v_2$ 為何？（請以最簡整數比作答）",
+      "answer": "1:2",
+      "answer_display": "$1:2$",
+      "explanation_md": "換算為絕對溫度：$T_1 = 0 + 273 = 273\\ \\text{K}$，$T_2 = 819 + 273 = 1092\\ \\text{K} = 4 \\times 273\\ \\text{K}$。由 $v_{\\text{rms}} \\propto \\sqrt{T}$ 得 $v_1 : v_2 = \\sqrt{273} : \\sqrt{1092} = 1 : 2$。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "某單原子理想氣體在定壓條件下緩慢膨脹，體積由 $V_0$ 增加至 $3V_0$。試求此過程中氣體吸收的總熱量 $Q$、內能增加量 $\\Delta U$ 與氣體對外作功 $W_{\\text{by}}$ 三者之最簡整數比 $Q : \\Delta U : W_{\\text{by}}$。",
+      "answer": "5:3:2",
+      "answer_display": "$5:3:2$",
+      "explanation_md": "設定壓為 $P_0$。\n1. 氣體對外作功：$W_{\\text{by}} = P_0(3V_0 - V_0) = 2P_0V_0$。\n2. 內能變化量：$\\Delta U = \\dfrac{3}{2}P_0\\Delta V = \\dfrac{3}{2}(2P_0V_0) = 3P_0V_0$。\n3. 吸收總熱量：$Q = \\Delta U + W_{\\text{by}} = 3P_0V_0 + 2P_0V_0 = 5P_0V_0$。\n故 $Q : \\Delta U : W_{\\text{by}} = 5 : 3 : 2$。"
+    },
+    {
+      "exercise_id": "ex6",
+      "type": "short_answer",
+      "level": "advanced",
+      "question_md": "一定量的理想氣體，分別經「定容加熱」與「定壓加熱」使溫度升高相同的 $\\Delta T$。哪一種過程需要吸收較多熱量？請以熱力學第一定律說明理由。",
+      "answer": "定壓加熱吸熱較多；兩者 ΔU 相同，但定壓過程氣體膨脹對外作功 nRΔT，所需熱量 Q = ΔU + nRΔT 較大",
+      "answer_display": "定壓吸熱較多：$\\Delta U$ 相同，定壓另需供給對外作功 $nR\\Delta T$",
+      "explanation_md": "1. 理想氣體內能只與溫度有關，兩過程溫度變化相同，故 $\\Delta U$ 相同。\n2. 由熱力學第一定律 $Q = \\Delta U + W_{\\text{by}}$：定容過程 $\\Delta V = 0$，$W_{\\text{by}} = 0$，$Q_V = \\Delta U$；定壓過程氣體膨脹，$W_{\\text{by}} = P\\Delta V = nR\\Delta T > 0$，$Q_P = \\Delta U + nR\\Delta T$。\n3. 因此 $Q_P > Q_V$，這也是定壓莫耳比熱大於定容莫耳比熱（$C_P - C_V = R$）的原因。"
+    }
+  ]
+}

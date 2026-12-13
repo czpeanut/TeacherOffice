@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 11,
-    "semester": "選修上",
+    "semester": "上",
+    "course_type": "加深加廣選修",
     "subject": "biology",
     "subject_name": "生物",
     "unit_code": "1",
@@ -24,8 +25,10 @@
       "108課綱",
       "分科測驗"
     ],
-    "estimated_minutes": 65
+    "estimated_minutes": 50
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -69,7 +72,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-chloroplast-coupling",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：葉綠體內光反應（類囊體膜）與卡爾文循環（基質）之物質與能量偶聯示意圖",
           "alt_text": "左側為類囊體膜光反應消耗水與光能產生氧氣、ATP與NADPH，右側為基質卡爾文循環消耗二氧化碳、ATP與NADPH產生G3P並送回ADP、Pi與NADP+",
@@ -88,7 +91,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：離體類囊體照射實驗與 ATP 合成條件分析",
           "problem_md": "賈根道夫（Jagendorf）曾進行經典的離體類囊體實驗：在**完全黑暗**的環境中，先將離體葉綠體的類囊體置於 $\\text{pH} = 4$ 的酸性緩衝液中浸泡一段時間，使其腔內外皆達到 $\\text{pH} = 4$；接著迅速將類囊體移入含有 $\\text{ADP}$、$\\text{P}_i$ 且 $\\text{pH} = 8$ 的鹼性溶液中，結果偵測到大量 $\\text{ATP}$ 產生。\n請回答：\n(1) 為何在「沒有照光」的條件下，仍可合成 $\\text{ATP}$？\n(2) 若將此類囊體先置於 $\\text{pH} = 8$ 再移入 $\\text{pH} = 4$ 的緩衝液中，能否合成 $\\text{ATP}$？為什麼？",
           "hint_md": "思考 $\\text{ATP}$ 合成酶對 $\\text{H}^+$ 流動方向的要求（類囊體腔 $\\rightarrow$ 類囊體外／基質側）。",
@@ -144,10 +147,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-calvin-cycle-flow",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-1-2：卡爾文循環（固碳反應）三階段物質轉換與能量消耗流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 18, 'rankSpacing': 30}}}%%\nflowchart TD\n  A[3 RuBP <br/>5C + 3 CO2] -->|RuBisCO 固碳| B[6 PGA 3C]\n  B -->|消耗 6 ATP + 6 NADPH 還原| C[6 G3P 3C]\n  C -->|淨輸出 1 分子| D[1 G3P 合成葡萄糖與蔗糖]\n  C -->|留存 5 分子消耗 3 ATP| E[3 RuBP 5C 再生]\n  E --> A"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 18, 'rankSpacing': 30}}}%%\nflowchart TD\n  A[3 RuBP <br/>5C + 3 CO2] -->|RuBisCO 固碳| B[6 PGA 3C]\n  B -->|消耗 6 ATP + 6 NADPH 還原| C[6 G3P 3C]\n  C -->|淨輸出 1 分子| D[1 G3P 合成葡萄糖與蔗糖]\n  C -->|留存 5 分子消耗 3 ATP| E[3 RuBP 5C 再生]\n  E --> A",
+          "alt_text": "卡爾文循環（固碳反應）三階段物質轉換與能量消耗流程圖"
         }
       ],
       "common_mistakes": [
@@ -162,7 +166,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：卡爾文循環碳數與高能分子計量分析",
           "problem_md": "某植物在光照充足下進行光合作用，若某段時間內卡爾文循環共產生了 $4$ 分子可輸出用以合成碳水化合物的 $\\text{G3P}$（3C），請問此過程中：\n(1) 共固定了多少分子的 $\\text{CO}_2$？\n(2) 還原階段與 $\\text{RuBP}$ 再生階段分別消耗了多少分子的 $\\text{ATP}$？共消耗多少分子的 $\\text{NADPH}$？",
           "hint_md": "每輸出 $1$ 分子 $\\text{G3P}$（含 3 個碳）等價於固定 $3$ 分子 $\\text{CO}_2$；注意還原與再生階段分別消耗的 $\\text{ATP}$ 比例。",
@@ -228,10 +232,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-respiration-pathways",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 1-1-3：細胞呼吸（糖解後有氧呼吸 vs. 酒精／乳酸發酵）代謝分流圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28}}}%%\nflowchart TD\n  A[葡萄糖 6C] -->|細胞質液 糖解作用 淨產2ATP 2NADH| B[2 丙酮酸 3C]\n  B -->|有氧: 入粒線體基質| C[丙酮酸氧化 <br/>+ 檸檬酸循環 產6CO2 2ATP]\n  C -->|NADH FADH2入內膜| D[電子傳遞鏈 <br/>O2為最終電子接受者 約26-28ATP]\n  B -->|無氧: 酵母菌 產CO2| E[酒精發酵 再生NAD+]\n  B -->|無氧: 肌肉/乳酸菌 無CO2| F[乳酸發酵 再生NAD+]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28}}}%%\nflowchart TD\n  A[葡萄糖 6C] -->|細胞質液 糖解作用 淨產2ATP 2NADH| B[2 丙酮酸 3C]\n  B -->|有氧: 入粒線體基質| C[丙酮酸氧化 <br/>+ 檸檬酸循環 產6CO2 2ATP]\n  C -->|NADH FADH2入內膜| D[電子傳遞鏈 <br/>O2為最終電子接受者 約26-28ATP]\n  B -->|無氧: 酵母菌 產CO2| E[酒精發酵 再生NAD+]\n  B -->|無氧: 肌肉/乳酸菌 無CO2| F[乳酸發酵 再生NAD+]",
+          "alt_text": "細胞呼吸（糖解後有氧呼吸 vs. 酒精／乳酸發酵）代謝分流圖"
         }
       ],
       "common_mistakes": [
@@ -246,7 +251,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：粒線體電子傳遞鏈抑制劑與 pH 變化判斷",
           "problem_md": "研究人員將正常運作的離體粒線體置於富含丙酮酸、$\\text{O}_2$、$\\text{ADP}$ 與 $\\text{P}_i$ 的培養液中，隨後加入一種能使粒線體內膜對 $\\text{H}^+$ 產生通透孔道的「解偶聯劑（如 DNP）」。請問加入解偶聯劑後，下列生理指標會如何變化？\n(1) $\\text{O}_2$ 消耗速率與電子傳遞速率。\n(2) $\\text{ATP}$ 合成速率與熱能釋放量。",
           "hint_md": "解偶聯劑會破壞跨膜質子梯度，使 $\\text{H}^+$ 不經 $\\text{ATP}$ 合成酶直接漏回基質。",
@@ -258,7 +263,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於植物葉綠體進行光合作用光反應的敘述，下列何者**正確**？",
@@ -273,7 +278,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "有關人類細胞進行有氧呼吸與乳酸發酵的比較，下列敘述何者**正確**？",
@@ -288,7 +293,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "某研究者分別於高溫強光與乾燥環境下測量甲（水稻，C3）、乙（玉米，C4）、丙（仙人掌，CAM）三種植物的葉片生理反應。下列推論何者最合理？",
@@ -303,7 +308,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "若要經由卡爾文循環淨合成 $1$ 分子葡萄糖（$\\text{C}_6\\text{H}_{12}\\text{O}_6$），葉綠體基質需固定 $6$ 分子 $\\text{CO}_2$，並至少消耗________分子 $\\text{ATP}$ 與________分子 $\\text{NADPH}$。（兩數字請以頓號「、」分隔）",

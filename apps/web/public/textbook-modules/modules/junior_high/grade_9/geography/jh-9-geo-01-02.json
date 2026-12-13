@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "geography",
     "subject_name": "地理",
     "unit_code": "1",
@@ -30,6 +31,7 @@
   "prerequisites": [
     "jh-8-geo-02-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -41,7 +43,7 @@
       "markdown_content": "北美洲（主要為美國與加拿大，合稱「盎格魯美洲」，受英法殖民影響，語言以英語及加拿大魁北克法語為主，宗教以基督新教與天主教為主）擁有得天獨厚的自然資源與經濟實力。\n\n1. **地形對氣候的顯著影響**：不同於歐洲的東西走向山脈，北美洲西部高大的**落磯山脈**呈**南北走向**，阻擋太平洋濕潤西風深入內陸，使山間高原與大平原西側成為乾燥的「雨影區」；相對地，**中部大平原**南北貫通無東西山脈阻擋，冬季來自北極的冷氣團可一路南下造成寒潮暴風雪，春夏季則常與來自墨西哥灣的暖濕氣流劇烈交會，形成**龍捲風**。\n2. **區域經濟整合（USMCA）**：美國、加拿大與墨西哥透過自由貿易協定（原 NAFTA，現為 **USMCA 美墨加協定**）形成互補分工：美國提供資金、研發與高科技（如舊金山灣區**矽谷**結合史丹佛等名校與創投）；加拿大供應木材、礦產與能源；墨西哥則提供相對低廉的勞動力承接汽車與電子組裝。",
       "visuals": [
         {
-          "visual_id": "vis-north-america-terrain",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-2-1：北美洲東西向地形剖面與氣流影響示意圖",
           "alt_text": "北美洲東西剖面圖，標示太平洋、落磯山脈阻擋西風、中部大平原冷暖氣團交會、阿帕拉契山脈與大西洋",
@@ -56,7 +58,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：北美洲地形走向與氣候災害關聯",
           "problem_md": "每年冬季，北極圈附近的酷寒氣團常沿著北美洲中部一路吹襲到美國南部甚至墨西哥灣沿岸，造成農作物嚴重凍害；而同緯度的西歐與南歐卻極少受到西伯利亞或極地冷空氣如此直接地南下侵襲。請從**山脈走向**比較造成此差異的原因。",
           "hint_md": "對比北美洲「南北走向」山脈與歐洲「東西走向」阿爾卑斯山脈對南北向氣流的影響。",
@@ -154,10 +156,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-polar-warming-mermaid",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 1-2-2：全球暖化對極地與大洋洲的連鎖影響",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[溫室氣體增加・全球暖化] --> B[北極海冰融化]\n  A --> C[南極與格陵蘭冰蓋融化]\n  B --> B1[北極熊棲地縮減]\n  B --> B2[北極航線通航與資源競爭]\n  C --> C1[全球海平面上升]\n  C1 --> C2[太平洋低漥島國面臨淹沒<br/>產生氣候難民]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[溫室氣體增加・全球暖化] --> B[北極海冰融化]\n  A --> C[南極與格陵蘭冰蓋融化]\n  B --> B1[北極熊棲地縮減]\n  B --> B2[北極航線通航與資源競爭]\n  C --> C1[全球海平面上升]\n  C1 --> C2[太平洋低漥島國面臨淹沒<br/>產生氣候難民]",
+          "alt_text": "全球暖化對極地與大洋洲的連鎖影響"
         }
       ],
       "common_mistakes": [
@@ -172,7 +175,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e3-1",
           "title": "範例 2：大洋洲農牧人口分布與極地條約判讀",
           "problem_md": "澳洲土地面積廣達 $769$ 萬平方公里，居世界第六大，但全國超過 $80\\%$ 的人口卻擠在東南部與西南部沿海狹長地帶；而位於東南方的南極洲面積更廣大，卻沒有任何國家能合法進行商業石油開採。請分別說明這兩項地理現象的主要原因。",
           "hint_md": "澳洲從「氣候（副熱帶高壓與大分水嶺雨影）」切入；南極洲則從「國際條約限制」切入。",
@@ -184,7 +187,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "北美洲每年冬春季節常出現劇烈的寒潮暴風雪，夏秋之際又容易在內陸出現破壞力驚人的龍捲風。這與北美洲哪一項地形特徵關係最密切？",
@@ -199,7 +202,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列關於南極地區與北極地區的比較，何者**正確**？",
@@ -214,7 +217,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "中南美洲許多位於低緯度熱帶區的國家（如墨西哥、哥倫比亞、秘魯），其首都與人口反而集中於海拔 $2{,}000$ 公尺以上的高原或山間盆地，而非海運便利的沿海平原。造成此現象最主要的原因為何？",
@@ -229,7 +232,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "臺灣與紐西蘭雖然同樣位於太平洋西側的板塊交界帶，但兩地在農業出口與國際經貿上卻具有極佳的「季節互補性」（例如紐西蘭奇異果與櫻桃在臺灣冬季大量上市）。造成此互補關係的關鍵因素為何？",

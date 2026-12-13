@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "civics",
     "subject_name": "公民與社會",
     "unit_code": "2",
@@ -29,6 +30,7 @@
   "prerequisites": [
     "jh-7-civ-02-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -71,7 +73,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-civ-0202-pyramid",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-2-1：我國法律位階金字塔示意圖",
           "alt_text": "金字塔圖示由上至下分為憲法、法律、命令三個位階，標示高位階優於低位階原則",
@@ -90,7 +92,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：法律位階與法規名稱判斷",
           "problem_md": "下列四部法規中，哪幾部屬於立法院三讀通過的「法律」位階？哪幾部屬於行政機關訂定的「命令」位階？\n(甲)《中華民國憲法》 (乙)《少年事件處理法》 (丙)《高級中等以下學校服裝儀容規定實施原則》 (丁)《兒童及少年福利與權益保障法施行細則》 (戊)《性別平等教育法》",
           "hint_md": "利用「法、律、條例、通則」為法律；「規程、規則、細則、辦法、綱要、標準、準則（及原則）」為命令判斷。",
@@ -152,7 +154,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-civ-0202-age-timeline",
+          "visual_id": "v2-1",
           "kind": "timeline",
           "caption": "圖 2-2-2：青少年成長關鍵法律年齡軸（結合民法、刑法與少事法）",
           "events": [
@@ -176,7 +178,8 @@
               "title": "民法／刑法：全面成年與完全責任",
               "description": "自 2023 年起民法成年年齡降至 18 歲，具完全行為能力、結婚年齡與完全刑事責任。"
             }
-          ]
+          ],
+          "alt_text": "青少年成長關鍵法律年齡軸（結合民法、刑法與少事法）"
         }
       ],
       "common_mistakes": [
@@ -191,7 +194,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：國中生消費契約效力與侵權責任",
           "problem_md": "13 歲的國一生小傑拿零用錢去文具店買了一支 30 元的自動鉛筆（行為 A）；接著又未經父母同意，在通訊行簽約購買了一支 32,000 元的旗艦手機（行為 B），老闆回家後打電話問小傑媽媽，媽媽嚴正表示不同意購買。請問行為 A 與行為 B 的法律效力各為何？",
           "hint_md": "13 歲是民法上的「限制行為能力人」，判斷標準為「是否為依其年齡身分之日常生活所必需」以及「父母是否承認」。",
@@ -241,10 +244,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-civ-0202-juvenile-flow",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 2-2-3：少年（12 至未滿 18 歲）觸法與曝險事件處理流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[12至未滿18歲少年事件] --> B{事件性質}\n  B -->|曝險行為| C[少輔會：行政輔導先行]\n  C -->|輔導無法改善| D[請求少年法院處理]\n  B -->|觸犯刑罰法律| E{是否屬5年以上重罪且年滿14歲?}\n  E -->|否：一般觸法| D\n  D --> F[少年保護事件：<br/>訓誡/保護管束/安置/感化教育]\n  E -->|是：重罪裁定移送| G[少年刑事案件：<br/>不公開審理、禁死刑無期]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[12至未滿18歲少年事件] --> B{事件性質}\n  B -->|曝險行為| C[少輔會：行政輔導先行]\n  C -->|輔導無法改善| D[請求少年法院處理]\n  B -->|觸犯刑罰法律| E{是否屬5年以上重罪且年滿14歲?}\n  E -->|否：一般觸法| D\n  D --> F[少年保護事件：<br/>訓誡/保護管束/安置/感化教育]\n  E -->|是：重罪裁定移送| G[少年刑事案件：<br/>不公開審理、禁死刑無期]",
+          "alt_text": "少年（12 至未滿 18 歲）觸法與曝險事件處理流程圖"
         }
       ],
       "common_mistakes": [
@@ -259,7 +263,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：《少事法》案件分流與保護處分判斷",
           "problem_md": "15 歲的國中生阿凱因為缺零用錢，受網友誘惑擔任詐騙集團取款車手（觸犯詐欺罪，非最輕本刑五年以上重罪）而被警方查獲。請回答下列問題：\n1. 阿凱的案件依法應優先由哪一個司法程序處理？\n2. 審理過程中是否會開放新聞記者旁聽直播？\n3. 法官若裁定交由少年保護官定期輔導並命其到圖書館勞動服務，屬於哪一種保護處分？這會在阿凱成年後留下無法消除的犯罪前科嗎？",
           "hint_md": "先看年齡（15 歲屬少年）與罪名輕重，判斷為保護事件或刑事案件，再對照四種保護處分的內容。",
@@ -271,7 +275,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "依據我國法律位階理論，若教育部發布的《某校服儀規定準則》（命令）與立法院三讀通過的《國民教育法》（法律）內容相互牴觸時，應如何處理？",
@@ -286,7 +290,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "現行《民法》已將成年年齡下修為 18 歲。請問一名 16 歲的高一學生在未經父母同意的情況下，下列哪一項行為在法律上**直接有效**？",
@@ -301,7 +305,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "14 歲的小強因好奇經常在書包無正當理由攜帶管制危險器械（尚未傷人或觸犯刑法），經學校通報後，依現行《少年事件處理法》規定，政府應優先採取下列哪一項處置？",
@@ -316,7 +320,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "13 歲的國二學生阿明在公園蓄意砸毀鄰居停放的汽車擋風玻璃，造成車主損失 3 萬元。關於阿明與其父母所需負起的法律責任，下列敘述何者正確？",
@@ -331,7 +335,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-05",
+      "exercise_id": "ex5",
       "type": "fill_in",
       "level": "basic",
       "question_md": "我國《少年事件處理法》以保護優先、教育代替懲罰為精神，其保護處分共有四種，由輕至重依序為：訓誡（並得予以假日生活輔導）、______、安置輔導、感化教育。",

@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "science",
     "subject_name": "自然（理化／地科）",
     "unit_code": "2",
@@ -27,6 +28,7 @@
     "estimated_minutes": 50
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -70,7 +72,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-high-low-pressure",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-2-1：北半球高氣壓與低氣壓中心的水平旋轉與垂直氣流示意圖",
           "alt_text": "左側北半球高氣壓呈現氣流下沉且順時針向外旋出，天氣晴朗；右側低氣壓呈現氣流逆時針向內旋入並上升成雲致雨",
@@ -85,7 +87,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：地面天氣圖風向與天氣判讀",
           "problem_md": "某日地面天氣圖上，臺灣西方（中國華中地區）為 $1028\\ \\text{hPa}$ 的高氣壓中心，而臺灣東方海面為 $1004\\ \\text{hPa}$ 的低氣壓中心。試推論臺灣當時最可能的風向與天氣狀況。",
           "hint_md": "空氣由高氣壓流向低氣壓，且在北半球受科氏力影響會向「右」偏轉。",
@@ -139,7 +141,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-fronts",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-2-2：冷鋒（坡度陡）與暖鋒（坡度緩）的立體剖面及降雨區示意圖",
           "alt_text": "左側冷鋒顯示冷氣團向暖氣團推進形成陡峭斜坡與積雨雲，右側暖鋒顯示暖氣團平緩爬升於冷氣團上方並於鋒前產生層狀雲降雨",
@@ -154,7 +156,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：冷鋒過境前後的氣象要素變化",
           "problem_md": "某氣象站觀測到今日清晨開始氣溫突然從 $25^\\circ\\text{C}$ 驟降至 $15^\\circ\\text{C}$，風向由南風轉為北風，並伴隨短暫大雨後逐漸轉乾。請問通過該氣象站的鋒面為何？通過後氣壓如何變化？",
           "hint_md": "依據氣溫驟降與陣雨特徵判斷鋒面種類，冷空氣密度較大，故氣壓上升。",
@@ -204,7 +206,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-tides",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 2-2-3：日月地相對位置與大潮（朔、望）、小潮（上、下弦）示意圖",
           "alt_text": "月球與太陽、地球成一直線時引潮力疊加產生大潮；當月球與太陽對地球垂直成直角時引潮力相抵產生小潮",
@@ -219,7 +221,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：漲退潮時刻與安全戲水判斷",
           "problem_md": "已知某海岸今日上午的滿潮時間為 $08:00$，乾潮時間為 $14:15$。若遊客想在「乾潮前後沙灘露出面積最大」時去潮間帶觀察生物，並確保安全，請問：(1) 今日下一次滿潮大約在幾點幾分？(2) 明天下午的乾潮大約在幾點幾分？",
           "hint_md": "半日潮兩次滿潮間隔約 $12$ 小時 $25$ 分；相隔一天則延後約 $50$ 分鐘。",
@@ -231,7 +233,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於北半球低氣壓中心的氣流運動與天氣特徵，下列敘述何者正確？",
@@ -246,7 +248,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列關於臺灣周圍洋流與氣候的敘述，何者正確？",
@@ -261,7 +263,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "農曆七月十五日（望）適逢中元節，小明到海邊觀察潮汐，發現當天的潮差特別大。請問這屬於「大潮」還是「小潮」？若想再次等到潮差一樣大的「大潮」，大約需要隔幾天？",

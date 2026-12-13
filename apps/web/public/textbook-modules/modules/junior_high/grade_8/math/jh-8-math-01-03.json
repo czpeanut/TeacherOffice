@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "1",
@@ -23,8 +24,10 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 60
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -74,7 +77,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：最簡根式加減與有理化混合運算",
           "problem_md": "化簡下列各式：\n1. $\\sqrt{48} - \\sqrt{27} + \\sqrt{12}$\n2. $\\frac{4}{\\sqrt{6}-\\sqrt{2}} - \\sqrt{24}$",
           "hint_md": "先將每個根式分解成「平方數 × 質數」，分母有兩項根式時上下同乘共軛根式。",
@@ -130,7 +133,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-pythagorean-theorem",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-1-1：畢氏定理面積關係圖與斜邊上的高示意圖",
           "alt_text": "直角三角形兩股 a, b 與斜邊 c，向外作正方形表示 a^2 + b^2 = c^2，以及斜邊上的高 h",
@@ -145,7 +148,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：直角三角形斜邊上的高與坐標距離",
           "problem_md": "1. 在直角 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$，兩股 $\\overline{AC} = 5$、$\\overline{BC} = 12$，求斜邊 $\\overline{AB}$ 與斜邊上的高 $h$。\n2. 在坐標平面上，求 $P(-2, 5)$ 與 $Q(4, -3)$ 兩點的距離。",
           "hint_md": "第 1 題用 $(5, 12, 13)$ 畢氏數與面積相等求高；第 2 題代入距離公式。",
@@ -157,7 +160,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一個敘述是**正確**的？",
@@ -172,7 +175,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "化簡 $\\sqrt{75} - \\sqrt{12} + \\frac{6}{\\sqrt{3}} =$ ？",
@@ -182,7 +185,7 @@
       "answer_display": "$5\\sqrt{3}$"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "有一架長 $2.5$ 公尺的梯子斜靠在垂直牆壁上，梯腳距離牆角 $0.7$ 公尺。若梯頂向下滑落 $0.4$ 公尺，請問梯腳會向外滑出多少公尺？",

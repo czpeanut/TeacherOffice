@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "chinese",
     "subject_name": "國文",
     "unit_code": "1",
@@ -24,9 +25,10 @@
       "排比",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 35
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -69,10 +71,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-narrative-structure",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：記敘文經典結構與敘事順序心智圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[記敘文構思] --> B[敘事視角]\n  A --> C[敘述順序]\n  A --> D[起承轉合結構]\n  B --> B1[第一人稱：親切真實]\n  B --> B2[第三人稱：客觀全知]\n  C --> C1[順敘：條理分明]\n  C --> C2[倒敘：開頭設懸念]\n  C --> C3[插敘：補充回憶深化]\n  D --> D1[開頭破題 <br/>-> 鋪陳發展 -> 轉折高潮 -> 結尾抒情悟理]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[記敘文構思] --> B[敘事視角]\n  A --> C[敘述順序]\n  A --> D[起承轉合結構]\n  B --> B1[第一人稱：親切真實]\n  B --> B2[第三人稱：客觀全知]\n  C --> C1[順敘：條理分明]\n  C --> C2[倒敘：開頭設懸念]\n  C --> C3[插敘：補充回憶深化]\n  D --> D1[開頭破題 <br/>-> 鋪陳發展 -> 轉折高潮 -> 結尾抒情悟理]",
+          "alt_text": "記敘文經典結構與敘事順序心智圖"
         }
       ],
       "common_mistakes": [
@@ -144,7 +147,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e2-1",
           "title": "範例 1：「像」字句是否為譬喻的判別",
           "problem_md": "下列四個句子皆有「像」或「好像」，何者屬於真正的**譬喻**修辭？\n(A) 聽他的口氣，好像不太想去參加校外教學。\n(B) 這隻小貓的毛色和花紋，長得真像媽媽。\n(C) 運動場上，選手們像離弦的箭一樣衝向終點。\n(D) 許多古典小說，像《西遊記》、《三國演義》，都非常精彩。",
           "hint_md": "檢查「像」的前後兩項是否為「本質不同但具有共同特徵」的事物。",
@@ -152,7 +155,7 @@
           "answer_md": "(C)"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e2-2",
           "title": "範例 2：轉化修辭的三種細分判別",
           "problem_md": "請判別下列兩個句子各屬於「轉化」修辭中的哪一種類型（擬人、擬物、形象化），並說明判斷依據：\n1. 「當黎明敲醒大地，路旁的小草便伸直了懶腰。」\n2. 「他那番尖銳的話語，像把利刃一樣，直直**刺進**我的心房。」（留意「刺進心房」的描寫）",
           "hint_md": "觀察是「把物寫成有人的動作」，還是「把抽象的話語或感受寫成具體動作／物體」。",
@@ -164,7 +167,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "朱自清〈背影〉一文開頭寫道：「我與父親不相見已二年餘了，我最不能忘記的是他的背影。」接著才回憶兩年前父親送他上火車的經過。這種先點出印象最深的事物、再回顧往事的寫作順序稱為？",
@@ -179,7 +182,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "「夏夜裡，星星睜開眼睛眨啊眨的，螢火蟲提著小燈籠在草叢間散步。」這句話主要運用了哪一種修辭技巧？",
@@ -194,7 +197,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "下列各句的修辭分析，何者**正確**？",
@@ -209,7 +212,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "「燕子去了，有再來的時候；楊柳枯了，有再青的時候；桃花謝了，有再開的時候。」（朱自清〈匆匆〉）這段文字兼具了哪兩種修辭？",

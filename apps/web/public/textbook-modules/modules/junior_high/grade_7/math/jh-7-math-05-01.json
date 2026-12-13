@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "5",
@@ -22,12 +23,13 @@
       "兩軸距離",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 35
   },
   "prerequisites": [
     "jh-7-math-01-01",
     "jh-7-math-04-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -71,7 +73,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-cartesian-plane",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-1-1：直角坐標平面、四個象限正負符號與點 A(3, 2)、B(-3, 0) 的位置",
           "alt_text": "包含網格、x軸、y軸、原點 O、四個象限正負符號以及點 A(3,2) 和 B(-3,0) 的坐標圖",
@@ -86,7 +88,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：點的平移求新坐標",
           "problem_md": "在直角坐標平面上，將點 $A(-2, 5)$ 先向右移動 $6$ 單位，再向下移動 $8$ 單位後到達點 $B$，求點 $B$ 的坐標。",
           "solution_md": "依「右加左減改 $x$，上加下減改 $y$」：\n- $x$ 坐標：$-2 + 6 = 4$\n- $y$ 坐標：$5 - 8 = -3$\n故點 $B$ 的坐標為 **$(4, -3)$**。",
@@ -159,7 +161,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：由距離與象限反求坐標",
           "problem_md": "已知點 $P$ 在**第四象限**內，且 $P$ 點到 $x$ 軸的距離為 $3$，到 $y$ 軸的距離為 $7$，求點 $P$ 的坐標。",
           "hint_md": "第四象限符號為 $(+, -)$；到 $y$ 軸距離決定 $|x|$，到 $x$ 軸距離決定 $|y|$。",
@@ -171,7 +173,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一個點在直角坐標平面的**第二象限**內？",
@@ -186,7 +188,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "點 $A(-5, 8)$ 到 $x$ 軸的距離與到 $y$ 軸的距離總和為多少？",
@@ -195,7 +197,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "將點 $P(a, b)$ 向左移動 $4$ 單位、再向上移動 $3$ 單位後，到達點 $Q(-1, 2)$，則原點 $P$ 的坐標為何？",
@@ -210,7 +212,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "已知點 $M(a, b)$ 在第三象限且 $|a| < |b|$，判斷點 $N(-a, a - b)$ 在哪一個象限。",

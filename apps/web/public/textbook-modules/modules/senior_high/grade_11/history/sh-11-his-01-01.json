@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 11,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "history",
     "subject_name": "歷史",
     "unit_code": "1",
@@ -25,9 +26,10 @@
       "伊斯蘭世界",
       "學測核心"
     ],
-    "estimated_minutes": 60
+    "estimated_minutes": 55
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -76,7 +78,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-greco-roman-timeline",
+          "visual_id": "v1-1",
           "kind": "timeline",
           "caption": "圖 1-1-1：希臘羅馬政治與法治發展重要時間軸",
           "events": [
@@ -110,13 +112,15 @@
               "title": "東羅馬編纂《民法大全》",
               "description": "查士丁尼一世整理羅馬法遺產，深刻影響後世歐陸法系。"
             }
-          ]
+          ],
+          "alt_text": "希臘羅馬政治與法治發展重要時間軸"
         },
         {
-          "visual_id": "vis-ancient-heritage-mermaid",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 1-1-2：古代地中海文化對歐洲文明的雙重貢獻路徑",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"古代地中海與西亞文化\"] --> B[\"古希臘：理性思辨與民主參與\"]\n  A --> C[\"羅馬：共和制衡與萬民法體系\"]\n  A --> D[\"猶太一神信仰：基督教神學根基\"]\n  B --> E[\"希臘化時代：跨歐亞非文化融合\"]\n  C --> F[\"《民法大全》：歐陸法系基石\"]\n  D --> G[\"羅馬帝國境內傳播與國教化\"]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"古代地中海與西亞文化\"] --> B[\"古希臘：理性思辨與民主參與\"]\n  A --> C[\"羅馬：共和制衡與萬民法體系\"]\n  A --> D[\"猶太一神信仰：基督教神學根基\"]\n  B --> E[\"希臘化時代：跨歐亞非文化融合\"]\n  C --> F[\"《民法大全》：歐陸法系基石\"]\n  D --> G[\"羅馬帝國境內傳播與國教化\"]",
+          "alt_text": "古代地中海文化對歐洲文明的雙重貢獻路徑"
         }
       ],
       "common_mistakes": [
@@ -131,7 +135,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：羅馬法律演變與帝國統治策略判讀",
           "problem_md": "某歷史文獻記載：「昔日法律僅為本城公民所設，然疆域既廣，四方行省商賈雲集，若仍墨守舊規，無以斷紛爭。於是執法者參酌各族共同承認之公平準則，立契約與財產之通則，使帝國境內不同族群皆得依循。」請問這段記載最能說明羅馬法發展的哪一轉變？\n(A) 從《十二銅表法》倒退為習慣法\n(B) 從僅適用公民的「市民法」擴展為「萬民法」\n(C) 由基督教教會法完全取代世俗國家法律\n(D) 斯巴達透過寡頭長老會議廢除債務奴役",
           "hint_md": "注意關鍵字「疆域既廣，四方行省商賈雲集」、「參酌各族共同承認之公平準則」。",
@@ -187,10 +191,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-europe-transition-mermaid",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-1-3：從中古西歐封建秩序走向近代人文與宗教轉折",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"中古西歐秩序：<br/>封建契約＋莊園＋大公教會\"] --> B[\"十字軍東征<br/>（1096–1291）\"]\n  B --> C[\"商業城市復興與大學興起\"]\n  C --> D[\"文藝復興：人文主義與古典再生\"]\n  D --> E[\"印刷術推廣與批判精神\"]\n  E --> F[\"16 世紀宗教改革：<br/>基督新教興起與教派多元化\"]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"中古西歐秩序：<br/>封建契約＋莊園＋大公教會\"] --> B[\"十字軍東征<br/>（1096–1291）\"]\n  B --> C[\"商業城市復興與大學興起\"]\n  C --> D[\"文藝復興：人文主義與古典再生\"]\n  D --> E[\"印刷術推廣與批判精神\"]\n  E --> F[\"16 世紀宗教改革：<br/>基督新教興起與教派多元化\"]",
+          "alt_text": "從中古西歐封建秩序走向近代人文與宗教轉折"
         }
       ],
       "common_mistakes": [
@@ -205,7 +210,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：辨析中古與近世初期西歐思想與社會轉變",
           "problem_md": "一位 16 世紀的歐洲商人寫信給夥伴：「神父說只要買下教會發行的證書就能減少煉獄之苦，但日內瓦的新牧師卻教導我們：救贖早已在上帝計畫之中，我們在帳房誠實記帳、勤奮累積財富且不揮霍浪費，正是榮耀上帝的天職。」請問這位「新牧師」最可能屬於下列哪一宗教派別？\n(A) 希臘正教　(B) 路德教派　(C) 喀爾文教派　(D) 耶穌會",
           "hint_md": "抓住三個關鍵線索：「日內瓦」、「救贖早已在上帝計畫之中（預選說）」、「勤奮累積財富且不揮霍浪費是榮耀上帝的天職」。",
@@ -261,7 +266,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-islam-timeline",
+          "visual_id": "v3-1",
           "kind": "timeline",
           "caption": "圖 1-1-4：伊斯蘭世界發展與文化傳播重要節點",
           "events": [
@@ -295,13 +300,15 @@
               "title": "鄂圖曼帝國攻陷君士坦丁堡",
               "description": "滅亡東羅馬帝國，建立跨歐亞非大帝國並實施米勒特宗教自治制度。"
             }
-          ]
+          ],
+          "alt_text": "伊斯蘭世界發展與文化傳播重要節點"
         },
         {
-          "visual_id": "vis-knowledge-transfer-mermaid",
+          "visual_id": "v3-2",
           "kind": "mermaid",
           "caption": "圖 1-1-5：跨文明知識傳遞路徑（古希臘、印度、中國 → 伊斯蘭 → 歐洲）",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  G[\"古希臘哲學與醫學\"] --> B[\"巴格達智慧宮：百年翻譯運動\"]\n  I[\"印度十進位與零概念\"] --> B\n  C[\"中國造紙術（751 年後）\"] --> B\n  B --> D[\"伊斯蘭原創：<br/>代數、光學、伊本‧西納《醫典》\"]\n  D --> E[\"經西班牙托雷多、<br/>西西里島、十字軍轉譯為拉丁文\"]\n  E --> F[\"促進西歐大學興起、<br/>文藝復興與科學革命\"]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  G[\"古希臘哲學與醫學\"] --> B[\"巴格達智慧宮：百年翻譯運動\"]\n  I[\"印度十進位與零概念\"] --> B\n  C[\"中國造紙術（751 年後）\"] --> B\n  B --> D[\"伊斯蘭原創：<br/>代數、光學、伊本‧西納《醫典》\"]\n  D --> E[\"經西班牙托雷多、<br/>西西里島、十字軍轉譯為拉丁文\"]\n  E --> F[\"促進西歐大學興起、<br/>文藝復興與科學革命\"]",
+          "alt_text": "跨文明知識傳遞路徑（古希臘、印度、中國 → 伊斯蘭 → 歐洲）"
         }
       ],
       "common_mistakes": [
@@ -316,7 +323,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：跨區域知識傳遞史料分析",
           "problem_md": "12 世紀時，一位英國學者特地翻越庇里牛斯山來到伊比利半島的托雷多（Toledo），在當地猶太學者與改宗基督徒協助下，將一部記載行星運行與幾何理論的阿拉伯文手稿翻譯成拉丁文。這份手稿的原本其實源自西元前 3 世紀的亞歷山大城。上述歷史情境最能印證下列哪一歷史現象？\n(A) 羅馬教宗透過十字軍全面銷毀所有異教典籍\n(B) 歐洲曾一度失落的希臘學術，經由伊斯蘭世界保存與轉譯後重返西歐\n(C) 鄂圖曼帝國在 12 世紀已統一整個歐洲並強制推行拉丁文\n(D) 英國透過工業革命後的殖民管道才首次接觸幾何學",
           "hint_md": "注意時間為「12 世紀」、地點為「伊比利半島托雷多」、路徑為「希臘典籍 → 阿拉伯文 → 拉丁文」。",
@@ -328,7 +335,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "「這種政治體制規定：只有父母雙方皆為本邦公民的成年男子，才能參加公民大會直接投票決定宣戰或修法；女性、外邦商人與數量龐大的奴隸則完全沒有參政權。」上述描繪最符合下列哪一古代政體的特徵？",
@@ -343,7 +350,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "西元 313 年君士坦丁大帝頒布哪一項文件，承認基督教的合法地位並停止對基督徒的官方迫害，使基督教得以公開傳布於羅馬帝國境內？",
@@ -358,7 +365,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "比較「中國西周封建制度」與「中古西歐封建制度」，兩者在維繫統治秩序的權力結構上，最關鍵的差異為何？",
@@ -373,7 +380,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "在宗教改革時期，馬丁‧路德與喀爾文對基督教救贖觀念提出各自的主張。下列關於這兩位改革家的敘述，何者正確？",
@@ -388,7 +395,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-05",
+      "exercise_id": "ex5",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "一位歷史學者評論某帝國：「在該帝國統治下的巴格達，宮廷不僅重金延攬各地學者翻譯古希臘與波斯典籍，還吸收了來自東方的造紙術與印度的十進位數學，進而寫出領先歐洲數百年的代數與醫學巨著。」這位學者評論的應是下列哪一政權？",
@@ -403,7 +410,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-06",
+      "exercise_id": "ex6",
       "type": "multi_choice",
       "level": "intermediate",
       "question_md": "下列關於伊斯蘭教發展與鄂圖曼帝國統治特色的敘述，哪些正確？（應選兩項）",

@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 11,
-    "semester": "選修上",
+    "semester": "上",
+    "course_type": "延伸補充",
     "subject": "physics",
     "subject_name": "物理",
     "unit_code": "EXT-P",
@@ -28,6 +29,7 @@
   "prerequisites": [
     "sh-11-phy-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "ext-phy-c-01",
@@ -76,14 +78,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-phy-v-t-area",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 EXT-P1-1：非等加速度運動的 v-t 圖——切線斜率為瞬時加速度 a(t₀)，曲線下面積為位移 Δx",
           "alt_text": "速度對時間的平滑曲線圖，標示在時刻 t₀ 的切線斜率與 t₁ 到 t₂ 區間下的陰影積分面積",
           "code": "<svg viewBox=\"0 0 420 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Axes -->\n  <line x1=\"55\" y1=\"200\" x2=\"365\" y2=\"200\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"55\" y1=\"200\" x2=\"55\" y2=\"25\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"365,196 375,200 365,204\" fill=\"#1f2937\"/>\n  <polygon points=\"51,25 55,15 59,25\" fill=\"#1f2937\"/>\n  <!-- Shaded integral area from t=1 (x=110) to t=4 (x=260) -->\n  <polygon points=\"110,200 110.0,161.0 122.5,156.3 135.0,151.2 147.5,145.8 160.0,140.0 172.5,133.8 185.0,127.2 197.5,120.3 210.0,113.0 222.5,105.3 235.0,97.2 247.5,88.8 260.0,80.0 260,200\" fill=\"#dbeafe\" stroke=\"none\"/>\n  <!-- Vertical bounds -->\n  <line x1=\"110\" y1=\"161\" x2=\"110\" y2=\"200\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"260\" y1=\"80\" x2=\"260\" y2=\"200\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"210\" y1=\"113\" x2=\"210\" y2=\"200\" stroke=\"#9ca3af\" stroke-width=\"1.3\" stroke-dasharray=\"3,3\"/>\n  <!-- Curve v(t) -->\n  <polyline points=\"60.0,176.0 72.5,172.8 85.0,169.2 97.5,165.3 110.0,161.0 122.5,156.3 135.0,151.2 147.5,145.8 160.0,140.0 172.5,133.8 185.0,127.2 197.5,120.3 210.0,113.0 222.5,105.3 235.0,97.2 247.5,88.8 260.0,80.0 272.5,70.8 285.0,61.3 297.5,51.3 310.0,41.0\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"2.6\"/>\n  <!-- Tangent at t0=3 (210,113) from (150,149) to (270,77) -->\n  <line x1=\"150\" y1=\"149\" x2=\"270\" y2=\"77\" stroke=\"#c0392b\" stroke-width=\"2.2\"/>\n  <circle cx=\"210\" cy=\"113\" r=\"4.2\" fill=\"#c0392b\"/>\n  <!-- Labels -->\n  <text x=\"380\" y=\"204\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">t</text>\n  <text x=\"62\" y=\"22\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">v(t)</text>\n  <text x=\"110\" y=\"216\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">t₁</text>\n  <text x=\"210\" y=\"216\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">t₀</text>\n  <text x=\"260\" y=\"216\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">t₂</text>\n  <text x=\"185\" y=\"178\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">面積 = ∫ v(t) dt = Δx</text>\n  <text x=\"276\" y=\"75\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">斜率 = dv/dt = a(t₀)</text>\n</svg>"
         },
         {
-          "visual_id": "vis-phy-kinematics-flow",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 EXT-P1-2：位置、速度、加速度之微積分雙向轉換關係",
           "alt_text": "位置對時間微分得速度再微分得加速度；加速度對時間積分得速度變化量再積分得位移",
@@ -98,7 +100,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ext-phy-ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：非等加速度運動的瞬時量與折返路徑長",
           "problem_md": "一質點沿直線運動，其位置隨時間變化的函數為 $x(t) = t^3 - 6t^2 + 9t + 2$（單位均採 SI 制：$x$ 為公尺、$t$ 為秒）。求：\n(1) 速度函數 $v(t)$ 與加速度函數 $a(t)$。\n(2) 質點在 $t = 0$ 至 $t = 4\\text{ s}$ 內的「位移」與「總路徑長」。",
           "hint_md": "先對 $x(t)$ 微分求 $v(t)$，並令 $v(t) = 0$ 找出折返時刻，將時間軸分段計算各段位移的絕對值以求路徑長。",
@@ -148,7 +150,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-phy-F-x-work",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 EXT-P1-3：線性彈力 F(x) = kx 的梯形面積（左）與一般變力 F(x) 的黎曼微元面積 dW = F(x)dx（右）",
           "alt_text": "左圖顯示虎克定律直線下的梯形面積；右圖顯示曲線變力下的陰影積分面積與一個寬度為 dx 的長方形微元",
@@ -163,7 +165,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ext-phy-ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：變力作功結合功能定理求末速",
           "problem_md": "一質量 $m = 2\\text{ kg}$ 的滑塊在光滑水平軌道上沿 $+x$ 方向運動，已知作用於滑塊上的合力隨位置變化為 $F(x) = 3x^2 - 4x + 5$（單位：$F$ 為牛頓 N，$x$ 為公尺 m）。若滑塊通過 $x = 1\\text{ m}$ 時的速度為 $v_1 = 4\\text{ m/s}$，求：\n(1) 滑塊從 $x = 1\\text{ m}$ 移動至 $x = 3\\text{ m}$ 的過程中，合力所作的功 $W$。\n(2) 滑塊通過 $x = 3\\text{ m}$ 時的速率 $v_2$。",
           "hint_md": "先計算定積分 $W = \\int_1^3 F(x)\\,dx$，再利用功能定理 $W = \\frac{1}{2}mv_2^2 - \\frac{1}{2}mv_1^2$ 求解 $v_2$。",
@@ -182,7 +184,7 @@
       "markdown_content": "這條式子兩邊同乘質量 $m$ 後，其實就是**功能定理**：$\\frac{1}{2}mv_2^2 - \\frac{1}{2}mv_1^2 = \\int_{x_1}^{x_2} ma(x)\\,dx = \\int_{x_1}^{x_2} F(x)\\,dx$！同時當 $a$ 為常數時，積分一次立刻得到高中運動學公式 $v_2^2 - v_1^2 = 2a\\Delta x$！",
       "visuals": [
         {
-          "visual_id": "vis-phy-history",
+          "visual_id": "v3-1",
           "kind": "timeline",
           "caption": "物理學如何催生微積分：從幾何運動學到分析力學",
           "events": [
@@ -201,12 +203,13 @@
               "title": "數值積分與即時模擬",
               "description": "將無法解析積分的複雜變力（如空氣阻力、多體引力）透過極小步長 Δt 或 Δx 進行數值積分。"
             }
-          ]
+          ],
+          "alt_text": "物理學如何催生微積分：從幾何運動學到分析力學"
         }
       ],
       "worked_examples": [
         {
-          "example_id": "ext-phy-ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：已知加速度與位置函數 a(x)，反求速率函數 v(x)",
           "problem_md": "一質點自靜止（$v = 0$）從原點 $x = 0$ 出發沿 $+x$ 軸運動，已知其加速度與位置的關係為 $a(x) = 4x$（SI 制）。求質點通過 $x = 3\\text{ m}$ 時的瞬時速率。",
           "hint_md": "利用連鎖律 $a = v\\frac{dv}{dx}$ 改寫微分方程，兩邊積分求解。",
@@ -218,7 +221,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "ext-phy-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "一物體作直線運動，速度隨時間變化為 $v(t) = 6t - 3t^2$（單位：$v$ 為 $\\text{m/s}$，$t$ 為 $\\text{s}$）。請問在 $t = 0$ 至 $t = 2\\text{ s}$ 期間，物體的位移為何？",
@@ -233,7 +236,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "ext-phy-q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "一物體沿 $+x$ 軸方向移動，所受沿 $+x$ 方向的變力為 $F(x) = 6x + 2$（單位：$F$ 為 $\\text{N}$，$x$ 為 $\\text{m}$）。求物體從 $x = 0$ 移動至 $x = 4\\text{ m}$ 的過程中，此變力對物體所作的功（單位：$\\text{J}$）。",
@@ -242,7 +245,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "ext-phy-q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "advanced",
       "question_md": "一質點沿直線運動，加速度隨時間變化為 $a(t) = 6t - 2$（$\\text{m/s}^2$）。已知 $t = 0$ 時位置 $x(0) = 0\\text{ m}$、初速度 $v(0) = -3\\text{ m/s}$，求 $t = 3\\text{ s}$ 時質點的速度 $v(3)$ 與位置 $x(3)$。",

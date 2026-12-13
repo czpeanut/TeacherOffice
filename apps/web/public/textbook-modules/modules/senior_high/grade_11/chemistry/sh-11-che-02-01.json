@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 11,
-    "semester": "選修下",
+    "semester": "下",
+    "course_type": "加深加廣選修",
     "subject": "chemistry",
     "subject_name": "化學",
     "unit_code": "2",
@@ -24,8 +25,10 @@
       "108課綱",
       "分科測驗核心"
     ],
-    "estimated_minutes": 65
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "sh-11-che-02-01-c-01",
@@ -72,7 +75,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-che-2-1-activation-energy",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-1-1：放熱反應在有無催化劑下的位能曲線比較——催化劑降低活化能 Eₐ，但不改變反應熱 ΔH",
           "alt_text": "反應位能對反應途徑曲線圖，實線為未催化路徑，虛線為加入催化劑後較低的活化能峰值，起點反應物高於終點產物顯示放熱反應",
@@ -91,7 +94,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-11-che-02-01-ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：利用初速率法實驗數據求速率定律式與速率常數",
           "problem_md": "在定溫下測定反應 $2\\text{A}(g) + \\text{B}(g) \\to \\text{C}(g)$ 的初速率，得實驗數據如下表：\n- 實驗 1：$[\\text{A}]_0 = 0.10\\text{ M}$，$[\\text{B}]_0 = 0.10\\text{ M}$，初速率 $R_0 = 2.0 \\times 10^{-3}\\text{ M/s}$\n- 實驗 2：$[\\text{A}]_0 = 0.20\\text{ M}$，$[\\text{B}]_0 = 0.10\\text{ M}$，初速率 $R_0 = 8.0 \\times 10^{-3}\\text{ M/s}$\n- 實驗 3：$[\\text{A}]_0 = 0.20\\text{ M}$，$[\\text{B}]_0 = 0.30\\text{ M}$，初速率 $R_0 = 2.4 \\times 10^{-2}\\text{ M/s}$\n\n試求：(1) 此反應的速率定律式與總反應級數；(2) 速率常數 $k$ 及其單位。",
           "hint_md": "先比較實驗 1 與 2（$[\\text{B}]_0$ 固定）求對 $\\text{A}$ 的級數 $m$；再比較實驗 2 與 3（$[\\text{A}]_0$ 固定）求對 $\\text{B}$ 的級數 $n$。",
@@ -153,7 +156,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-che-2-1-titration-curve",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-1-2：以 0.1 M NaOH 滴定同濃度、同體積之強酸 (HCl) 與弱酸 (CH₃COOH) 的滴定曲線對照",
           "alt_text": "pH 值對加入 NaOH 體積作圖，顯示弱酸起始 pH 較高、半當量點為緩衝區且當量點 pH 大於 7，強酸當量點 pH 等於 7 且突躍較大",
@@ -172,7 +175,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-11-che-02-01-ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：弱酸滴定過程之緩衝區與當量點 pH 計算",
           "problem_md": "在 $25^\\circ\\text{C}$ 時，以 $0.10\\text{ M}$ 的 $\\text{NaOH}(aq)$ 滴定 $20.0\\text{ mL}$、$0.10\\text{ M}$ 的醋酸（$\\text{CH}_3\\text{COOH}$，$K_a = 1.8 \\times 10^{-5}$，取 $\\log 1.8 \\approx 0.26$，$\\log 5 \\approx 0.70$）。試求：\n(1) 加入 $10.0\\text{ mL}$ $\\text{NaOH}$ 時，溶液的 $\\text{pH}$ 值。\n(2) 到達當量點時需加入多少 $\\text{mL}$ $\\text{NaOH}$？此時溶液呈酸性、中性或鹼性？約為 $\\text{pH}$ 多少？（已知 $K_w = 1.0 \\times 10^{-14}$）",
           "hint_md": "(1) 先算酸鹼莫耳數並發現剛好為半當量點，直接套用緩衝公式 $\\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{A}^-]}{[\\text{HA}]}$；(2) 當量點時僅剩醋酸鈉水解，$K_b = \\frac{K_w}{K_a}$。",
@@ -184,7 +187,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "sh-11-che-02-01-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在定容密閉容器中發生反應 $2\\text{SO}_2(g) + \\text{O}_2(g) \\rightleftharpoons 2\\text{SO}_3(g) + \\text{熱量}$，已達平衡。若欲同時提高 $\\text{SO}_3$ 的產率與正反應速率，下列哪項操作最恰當？",
@@ -199,7 +202,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "sh-11-che-02-01-q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "某放射性同位素進行一級衰變反應，經測得其半生期為 $12\\text{ 天}$。若取初濃度為 $0.80\\text{ M}$ 的樣品，則經過 $36\\text{ 天}$ 後，此樣品的剩餘濃度為多少 $\\text{M}$？（填小數）",
@@ -208,7 +211,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "sh-11-che-02-01-q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "advanced",
       "question_md": "已知草酸（$\\text{H}_2\\text{C}_2\\text{O}_4$，二質子弱酸）在工業上常用強鹼滴定分析含量。若取 $25.0\\text{ mL}$ 未知濃度的草酸水溶液，以 $0.20\\text{ M}$ 的 $\\text{NaOH}(aq)$ 滴定至**第二當量點**（完全中和為 $\\text{C}_2\\text{O}_4^{2-}$）時，共用去 $30.0\\text{ mL}$ 的 $\\text{NaOH}(aq)$。求原草酸水溶液的體積莫耳濃度為何？（以 $\\text{M}$ 表示）",

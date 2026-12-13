@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "chinese",
     "subject_name": "國文",
     "unit_code": "1",
@@ -23,9 +24,10 @@
       "押韻",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 35
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -80,13 +82,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-poem-classify-flow",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-1-1：古典詩體快速判別流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[閱讀詩作] --> B{句數與字數是否固定？}\n  B -->|不固定| C[古體詩或樂府詩]\n  B -->|固定4句| D{是否押平聲一韻到底且合平仄？}\n  B -->|固定8句| E{頷聯與頸聯是否對仗？}\n  D -->|是| F[絕句：五言或七言]\n  D -->|否| C\n  E -->|是且押平聲韻| G[律詩：五言或七言]\n  E -->|否| C"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[閱讀詩作] --> B{句數與字數是否固定？}\n  B -->|不固定| C[古體詩或樂府詩]\n  B -->|固定4句| D{是否押平聲一韻到底且合平仄？}\n  B -->|固定8句| E{頷聯與頸聯是否對仗？}\n  D -->|是| F[絕句：五言或七言]\n  D -->|否| C\n  E -->|是且押平聲韻| G[律詩：五言或七言]\n  E -->|否| C",
+          "alt_text": "古典詩體快速判別流程圖"
         },
         {
-          "visual_id": "vis-poetry-evolution",
+          "visual_id": "v1-2",
           "kind": "timeline",
           "caption": "圖 1-1-2：中國古典詩歌體裁演變時間軸",
           "events": [
@@ -110,7 +113,8 @@
               "title": "近體詩成熟定型",
               "description": "初唐沈佺期、宋之問確立律詩格律，盛唐王維、杜甫、李白將絕句與律詩推向高峰。"
             }
-          ]
+          ],
+          "alt_text": "中國古典詩歌體裁演變時間軸"
         }
       ],
       "common_mistakes": [
@@ -177,7 +181,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e2-1",
           "title": "範例 1：律詩聯序重組與對仗判別",
           "problem_md": "王維〈山居秋暝〉全詩共八句，其中頸聯為「竹喧歸浣女，蓮動下漁舟」。請問其**頷聯（第 3、4 句）**應為下列何組？請從詞性對仗與文意連貫說明理由。\n- 甲組：空山新雨後，天氣晚來秋。\n- 乙組：明月松間照，清泉石上流。\n- 丙組：隨意春芳歇，王孫自可留。",
           "hint_md": "先找出符合「兩句對仗（名詞對名詞、動詞對動詞）」且內容承接初秋雨後山居夜景的詩聯。",
@@ -185,7 +189,7 @@
           "answer_md": "乙組（明月松間照，清泉石上流）"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e2-2",
           "title": "範例 2：根據押韻與詩體線索還原缺字",
           "problem_md": "閱讀七言絕句〈楓橋夜泊〉：「月落烏啼霜滿天，江楓漁火對愁眠。姑蘇城外寒山寺，夜半鐘聲到客（　）。」\n根據近體詩押韻規範，括弧內最適合填入哪一個字？\n(A) 舟　(B) 船　(C) 艙　(D) 泊",
           "hint_md": "七言絕句偶數句必押韻，且本詩首句「天」已入韻，故需找出與「天、眠」同韻部（先韻）的平聲字。",
@@ -197,7 +201,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於唐代近體詩的格律敘述，下列何者**正確**？",
@@ -212,7 +216,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列詩句中，哪一組**最符合**「對仗」的嚴格要求？",
@@ -227,7 +231,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "「白日依山盡，黃河入海流。欲窮千里目，更上一層樓。」關於王之渙這首詩的判別，下列哪一項分析**錯誤**？",
@@ -242,7 +246,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "律詩全詩八句共分為四聯，其中規定**必須對仗**的兩聯分別稱為「＿＿聯」與「＿＿聯」。（請依序寫出兩個字的聯稱，以頓號分隔）",

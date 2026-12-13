@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "chinese",
     "subject_name": "國文",
     "unit_code": "1",
@@ -24,8 +25,10 @@
       "108課綱",
       "學測核心選文"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 40
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -93,7 +96,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-preqin-history-timeline",
+          "visual_id": "v1-1",
           "kind": "timeline",
           "caption": "圖 1-1-1：先秦至西漢重要史傳散文演變時間軸",
           "events": [
@@ -122,7 +125,8 @@
               "title": "《史記》問世",
               "description": "集編年、國別之大成，首創以人物為核心的「紀傳體」通史。"
             }
-          ]
+          ],
+          "alt_text": "先秦至西漢重要史傳散文演變時間軸"
         }
       ],
       "common_mistakes": [
@@ -137,7 +141,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：先秦兩漢史書體例與別稱精準判別",
           "problem_md": "甲、乙、丙、丁四位同學在複習先秦兩漢史書時，分別發表了一段看法：\n- **甲**：想看「以國家為單位」記錄各國言論與遊說技巧，應找《左傳》與《國語》。\n- **乙**：想研究「微言大義」的春秋筆法，《春秋》經文、公羊、穀梁皆重視此道。\n- **丙**：司馬遷《史記》開創「紀傳體」，是中國第一部通史。\n- **丁**：《左傳》善於描寫戰爭與外交辭令，被稱為《春秋外傳》。\n\n請問哪些同學的說法完全正確？錯誤之處該如何修正？",
           "hint_md": "檢查各書體例歸屬（編年／國別／紀傳）以及《春秋外傳》究竟指哪一部書。",
@@ -199,7 +203,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-zhuzhiwu-logic",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-1-2：燭之武說服秦穆公之「利害權衡」心智圖",
           "alt_text": "燭之武說服秦穆公從亡鄭利晉害秦、存鄭利秦、晉國背信到晉必侵秦的說理結構圖",
@@ -218,7 +222,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：詞類活用與古今異義高頻考點辨析",
           "problem_md": "請判別下列〈燭之武退秦師〉文句中「」內字詞的詞性變化與確切意義：\n1. 晉「軍」函陵，秦「軍」氾南。\n2. 越國以「鄙」遠，君知其難也。\n3. 既東「封」鄭，又欲肆其西「封」。\n4. 「微」夫人之力不及此。",
           "hint_md": "觀察字詞在句子中的語法位置（是否帶受詞、是否受方位副詞修飾），以判斷名詞或形容詞是否活用為動詞。",
@@ -226,7 +230,7 @@
           "answer_md": "1. 軍：駐軍；2. 鄙：以……為邊邑；3. 前「封」：以……為疆界，後「封」：疆界；4. 微：如果沒有"
         },
         {
-          "example_id": "ex-03",
+          "example_id": "e2-2",
           "title": "範例 3：燭之武的說服技巧為何能奏效？",
           "problem_md": "鄭伯請燭之武說退秦師時，燭之武若直接哀求秦穆公「憐憫鄭國百姓無辜，請勿滅鄭」，你認為會成功嗎？請結合〈燭之武退秦師〉的說理策略說明原因。",
           "hint_md": "國與國之間的外交核心是「國家利益」，而非單純的同情心。",
@@ -238,7 +242,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於《左傳》與先秦史傳散文的敘述，下列何者**正確**？",
@@ -253,7 +257,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列〈燭之武退秦師〉文句中，「」內字詞的詞義或詞性轉變，何者說明**正確**？",
@@ -268,7 +272,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "在〈燭之武退秦師〉中，燭之武說：「鄰之厚，君之薄也。」這句話主要是在向秦穆公點出什麼道理？",
@@ -283,7 +287,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "當秦國退兵並留兵戍鄭後，晉大夫子犯主張進攻秦軍，但晉文公卻斷然拒絕撤軍。請寫出晉文公拒絕攻秦的**三項理由**（可用原文或白話精準闡釋）。",

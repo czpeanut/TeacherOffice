@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "3",
@@ -22,8 +23,10 @@
       "迴歸直線",
       "108課綱"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -72,7 +75,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-linear-transform-sd",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-1-1：平移（+b）不改變標準差 σ，伸縮（×a）會使標準差變為 |a|σ",
           "alt_text": "比較原資料分布、右移 b 單位後分布寬度不變、以及乘以 1.5 倍後平均位置與分布寬度同時放大的示意圖",
@@ -91,7 +94,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：標準差計算與線性調分",
           "problem_md": "某次數學小考 5 位同學成績為 $40, 50, 60, 70, 80$。\n(1) 求這組資料的平均數 $\\mu_X$ 與標準差 $\\sigma_X$。\n(2) 老師將每人成績以線性方式調整為 $y_i = \\frac{1}{2}x_i + 40$，求調整後的平均數 $\\mu_Y$ 與標準差 $\\sigma_Y$。",
           "hint_md": "先算平均數 $60$，因平均數為整數直接用離均差平方平均求標準差；第 (2) 題直接套用線性變換公式。",
@@ -147,7 +150,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-scatter-regression",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-1-2：散布圖類型比較（高度正相關、高度負相關與 r = 0 之非線性對稱分布）",
           "alt_text": "三個散布圖並列：左為正相關帶狀分布與過重心的迴歸直線，中為負相關分布，右為左右對稱的 U 型曲線分布但 r=0",
@@ -166,7 +169,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：相關係數與迴歸直線方程式計算",
           "problem_md": "已知 5 筆二維數據 $(x, y)$ 分別為 $(1, 3),\\ (2, 5),\\ (3, 4),\\ (4, 6),\\ (5, 7)$。\n(1) 求 $x$ 與 $y$ 的相關係數 $r$。\n(2) 求 $y$ 對 $x$ 的迴歸直線方程式。",
           "hint_md": "先算平均數 $\\mu_X, \\mu_Y$，列出離均差 $(x_i - \\mu_X)$ 與 $(y_i - \\mu_Y)$，即可算得 $S_{XX}, S_{YY}, S_{XY}$。",
@@ -178,7 +181,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "已知一組資料 $x_1, x_2, \\dots, x_{10}$ 的平均數為 $65$，標準差為 $8$。若將每筆資料進行線性變換 $y_i = -\\frac{3}{2}x_i + 120$，則新資料的平均數與標準差分別為何？",
@@ -193,7 +196,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "已知某班數學成績 $y$ 對物理成績 $x$ 的迴歸直線為 $y = 0.8x + 15$。若物理成績標準差為 $10$ 分、數學成績標準差為 $12$ 分，求數學與物理兩科成績的相關係數 $r$。（以最簡分數作答）",
@@ -203,7 +206,7 @@
       "answer_display": "$\\dfrac{2}{3}$"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "(1) 已知五筆資料 $(1, 2), (2, 4), (3, 6), (4, 8), (5, 10)$ 經線性變換為 $x'_i = 2x_i + 3$ 與 $y'_i = -3y_i + 5$，求變換後的相關係數 $r(X', Y')$。\n(2) 若另一組資料的 $\\mu_X = 10,\\ \\mu_Y = 20$，且 $S_{XX} = 16,\\ S_{YY} = 25,\\ S_{XY} = -12$，求 $y$ 對 $x$ 的迴歸直線方程式。",

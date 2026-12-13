@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "1",
@@ -22,12 +23,13 @@
       "算幾不等式",
       "108課綱"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 60
   },
   "prerequisites": [
     "jh-8-math-02-01",
     "jh-8-math-02-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -81,14 +83,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-real-number-tree",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-1-1：實數系分類架構心智圖",
           "alt_text": "實數分為有理數與無理數，有理數再分為整數與非整數分數（含有限小數與循環小數）",
           "code": "flowchart TD\n  R[\"實數 R（數線上所有點）\"] --> Q[\"有理數 Q<br/>（可化為最簡分數 q/p）\"]\n  R --> Irr[\"無理數（無限不循環小數，<br/>如 √2, π）\"]\n  Q --> Z[\"整數 Z<br/>（正整數、0、負整數）\"]\n  Q --> F[\"分數（非整數）\"]\n  F --> Fin[\"有限小數<br/>（分母質因數僅 2 或 5）\"]\n  F --> Rec[\"循環小數<br/>（分母含 2, 5 以外質因數）\"]"
         },
         {
-          "visual_id": "vis-sqrt2-numberline",
+          "visual_id": "v1-2",
           "kind": "svg",
           "caption": "圖 1-1-2：利用畢氏定理在數線上作圖定位無理數 √2",
           "alt_text": "在數線 0 到 1 上構造邊長為 1 的等腰直角三角形，以原點為圓心、斜邊 √2 為半徑畫弧交數線於 √2",
@@ -107,7 +109,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：循環小數化分數與運算",
           "problem_md": "將 $0.2\\overline{36}$ 化為最簡分數，並計算 $1.\\overline{4} + 0.2\\overline{6}$ 的值（以最簡分數表示）。",
           "hint_md": "套用口訣「有循環補 $9$、不循環補 $0$，分子全減不循環」，注意帶分數 $1.\\overline{4} = 1 + 0.\\overline{4}$。",
@@ -115,7 +117,7 @@
           "answer_md": "$\\dfrac{13}{55}$；$\\dfrac{77}{45}$"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：利用有理數與無理數的獨立性求係數",
           "problem_md": "設 $a, b$ 皆為有理數，若 $(2 + \\sqrt{3})a + (1 - 2\\sqrt{3})b = 5 - 5\\sqrt{3}$，求 $a$ 與 $b$ 的值。",
           "hint_md": "先依「有理數部分」與「$\\sqrt{3}$ 係數部分」重新整理成 $A + B\\sqrt{3} = 0$ 的形式。",
@@ -161,7 +163,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-double-radical-flow",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-1-3：雙重根式化簡判斷流程圖",
           "alt_text": "先檢查內根號前係數是否為 2，不足則同乘 2/2、過多則移入根號內，再配對和與積並取大減小",
@@ -180,7 +182,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：雙重根式化簡與整數/小數部分",
           "problem_md": "化簡下列各式：\n(1) $\\sqrt{4 + \\sqrt{15}}$\n(2) 設 $\\sqrt{7 - 2\\sqrt{10}}$ 的整數部分為 $a$，小數部分為 $b$，求 $a$ 與 $b$。",
           "hint_md": "第 (1) 題先上下同乘 $2$ 湊出 $2\\sqrt{15}$；第 (2) 題先化簡根式，再估算近似值。",
@@ -188,7 +190,7 @@
           "answer_md": "(1) $\\dfrac{\\sqrt{10}+\\sqrt{6}}{2}$；(2) $a=0$，$b=\\sqrt{5}-\\sqrt{2}$"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：分母有理化搭配對稱立方求值",
           "problem_md": "設 $x = \\frac{1}{\\sqrt{3} - \\sqrt{2}}$，求 $x^3 + \\frac{1}{x^3}$ 的值。",
           "hint_md": "先將 $x$ 分母有理化，觀察 $x$ 與 $\\frac{1}{x}$ 的和。",
@@ -234,7 +236,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-am-gm-semicircle",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-1-4：算幾不等式的半圓幾何證明圖（斜邊 (a+b)/2 ≥ 垂高 √(ab)）",
           "alt_text": "以 a+b 為直徑的半圓中，半徑 OP 長為 (a+b)/2，垂直於直徑的弦半長 PH 為 √(ab)，顯見半徑大於等於高",
@@ -249,7 +251,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-05",
+          "example_id": "e3-1",
           "title": "範例 5：算幾不等式求極值與圍籬問題",
           "problem_md": "(1) 設 $x > 0$，求 $4x + \\frac{9}{x}$ 的最小值及此時 $x$ 的值。\n(2) 農夫欲用長 $60$ 公尺的圍欄，靠著一道長牆圍出一個矩形菜園（靠牆那側不須圍欄），求此菜園的最大面積。",
           "hint_md": "第 (1) 題直接令 $a=4x,\\ b=\\frac{9}{x}$；第 (2) 題設垂直牆邊長為 $x$，平行牆邊長為 $y$，依 $2x+y=60$ 配對使用算幾不等式。",
@@ -261,7 +263,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列各數中，哪一個化為小數後是**有限小數**？",
@@ -276,7 +278,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "化簡雙重根式 $\\sqrt{11 - 6\\sqrt{2}}$ 的結果為何？（以 $a + b\\sqrt{2}$ 或最簡根式作答）",
@@ -286,7 +288,7 @@
       "answer_display": "$3 - \\sqrt{2}$"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "設 $x > 2$，則函數 $f(x) = x + \\frac{9}{x - 2}$ 的最小值為何？",
@@ -301,7 +303,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "設 $x = \\frac{\\sqrt{5} + 1}{\\sqrt{5} - 1}$，$y = \\frac{\\sqrt{5} - 1}{\\sqrt{5} + 1}$，求 $x^2 + xy + y^2$ 的值。",

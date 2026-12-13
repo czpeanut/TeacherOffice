@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "4",
@@ -27,8 +28,10 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 60
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -96,7 +99,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-exterior-angle",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 3-1-1：三角形外角定理與飛鏢型模型示意圖",
           "alt_text": "左圖顯示三角形外角等于兩遠內角之和，右圖顯示飛鏢型凹四邊形角關係",
@@ -111,7 +114,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：正多邊形內外角計算與星形角度和",
           "problem_md": "1. 若一個正 $n$ 邊形的每一個內角都是 $140^\\circ$，求 $n$。\n2. 如五角星形（五個尖角分別為 $\\angle A, \\angle B, \\angle C, \\angle D, \\angle E$），求 $\\angle A + \\angle B + \\angle C + \\angle D + \\angle E$ 的度數。",
           "hint_md": "第 1 題先求單一外角 $= 180^\\circ - 140^\\circ$；第 2 題利用三角形外角定理把五個角集中到中間一個三角形內。",
@@ -185,7 +188,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-congruence-ssa",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 3-1-2：為何 SSA 不保證全等（以固定角 A 與兩邊 c, a 畫出兩種三角形）",
           "alt_text": "固定角 A 與邊長 AB，以 B 為圓心 a 為半徑畫弧交射線於 C1 與 C2 兩點，形成兩個不全等的三角形",
@@ -200,7 +203,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：全等性質的判別與幾何證明應用",
           "problem_md": "在正方形 $ABCD$ 中，延長 $\\overline{BC}$ 至 $E$，若點 $F$ 在 $\\overline{CD}$ 上且 $\\overline{CF} = \\overline{CE}$，連接 $\\overline{BF}$ 與 $\\overline{DE}$。\n1. 試證明 $\\triangle BCF \\cong \\triangle DCE$。\n2. 若 $\\angle CBF = 28^\\circ$，求 $\\angle EDC$ 與 $\\angle AED$（設 $DE$ 與 $BF$ 交於 $G$，求 $\\angle BGD$）。",
           "hint_md": "利用正方形邊長相等（$\\overline{BC} = \\overline{DC}$）與內角皆為 $90^\\circ$，檢查夾角兩邊。",
@@ -212,7 +215,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "若一個正多邊形的一個外角是 $36^\\circ$，則此正多邊形的內角和為多少度？",
@@ -227,7 +230,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "已知 $\\triangle ABC$ 與 $\\triangle DEF$ 中，$\\angle A = \\angle D = 90^\\circ$，$\\overline{BC} = \\overline{EF}$，$\\overline{AB} = \\overline{DE}$，則 $\\triangle ABC \\cong \\triangle DEF$ 是根據哪一個全等性質？",
@@ -242,7 +245,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "如 $\\triangle ABC$ 中，$\\overline{AB} = \\overline{AC}$，$D$ 為 $\\overline{BC}$ 上一點，且 $\\angle B = 50^\\circ$，$\\angle BAD = 30^\\circ$，求 $\\angle ADC$ 的度數。",

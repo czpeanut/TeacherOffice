@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "1",
@@ -22,11 +23,12 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 35
   },
   "prerequisites": [
     "jh-8-math-04-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -70,7 +72,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-parallel-segments",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：平行線截比例線段的 A 字型與 X 字型結構",
           "alt_text": "左圖為三角形 ABC 中 DE 平行 BC 的 A 字型，右圖為 DE 平行 BC 交於頂點 A 的 X 字型",
@@ -89,7 +91,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：平行線截比例線段求未知線段長",
           "problem_md": "如圖，在 $\\triangle ABC$ 中，$D$、$E$ 分別在 $\\overline{AB}$、$\\overline{AC}$ 上，且 $\\overline{DE} // \\overline{BC}$。已知 $\\overline{AD} = 6$，$\\overline{DB} = 9$，$\\overline{AE} = 8$，$\\overline{BC} = 20$，求 $\\overline{EC}$ 與 $\\overline{DE}$ 的長度。",
           "hint_md": "求側邊 $\\overline{EC}$ 用「左比右」；求底邊 $\\overline{DE}$ 務必改用「上比全」！",
@@ -139,7 +141,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-midpoint-line",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-1-2：三角形兩邊中點連線性質示意圖",
           "alt_text": "三角形 ABC 中 D、E 分別為 AB 與 AC 的中點，DE 平行 BC 且長度為 BC 的一半",
@@ -154,7 +156,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：中點連線求周長與面積比",
           "problem_md": "在 $\\triangle ABC$ 中，$D$、$E$ 分別為 $\\overline{AB}$、$\\overline{AC}$ 的中點。已知 $\\overline{AB} = 10$，$\\overline{AC} = 12$，$\\overline{BC} = 14$。求：\n1. $\\triangle ADE$ 的周長。\n2. $\\triangle ADE$ 面積與四邊形 $DBCE$ 面積的比。",
           "hint_md": "先用中點連線性質算出 $\\overline{DE}$，面積比則可連接 $\\overline{BE}$，利用同高三角形面積比逐步推算。",
@@ -166,7 +168,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在 $\\triangle ABC$ 中，$D$ 在 $\\overline{AB}$ 上，$E$ 在 $\\overline{AC}$ 上。下列哪一個條件**無法**保證 $\\overline{DE} // \\overline{BC}$？",
@@ -181,7 +183,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "在 $\\triangle ABC$ 中，$D$、$E$ 分別在 $\\overline{AB}$、$\\overline{AC}$ 上，且 $\\overline{DE} // \\overline{BC}$。若 $\\overline{AD} = x + 2$，$\\overline{DB} = 6$，$\\overline{AE} = 4$，$\\overline{EC} = 3$，則 $x = $？",
@@ -190,7 +192,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "在 $\\triangle ABC$ 中，$D$、$E$ 分別在 $\\overline{AB}$、$\\overline{AC}$ 上，已知 $\\overline{DE} // \\overline{BC}$ 且 $\\overline{AD} : \\overline{DB} = 2 : 3$。若 $\\triangle ADE$ 的面積為 $12$，求梯形 $DBCE$ 的面積。",

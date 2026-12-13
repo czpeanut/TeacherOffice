@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "2",
@@ -28,6 +29,7 @@
     "jh-7-eng-01-01",
     "jh-7-eng-01-03"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -91,7 +93,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：Be 動詞過去式與時間副詞轉換",
           "problem_md": "填入正確的 Be 動詞形式：\n1. Where ____ (be) you and your sister at 8:00 last night? We ____ (be) at the night market.\n2. There ____ (be) a small bookstore near my school two years ago, but now it ____ (be) a coffee shop.",
           "hint_md": "第 1 題 `you and your sister` 為複數；第 2 題注意前半句有 `two years ago`（過去），後半句有 `now`（現在）。",
@@ -157,7 +159,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：規則與不規則過去式動詞填空",
           "problem_md": "將括號內動詞改為過去式：\n1. Tina ____ (study) math for two hours last night, and then she ____ (sleep) well.\n2. My dad ____ (stop) his car and ____ (buy) some fruit on his way home yesterday.",
           "hint_md": "注意 `study`（子音+y）、`sleep`（不規則）、`stop`（短母音+單子音）、`buy`（不規則）。",
@@ -211,7 +213,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-tense-timeline",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 2-3-1：七年級三大基礎時態時間軸與動詞形式對照",
           "alt_text": "時間軸由左至右標示過去簡單式、現在進行式與現在簡單式的時間關係與結構",
@@ -230,7 +232,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：過去式否定與疑問句改寫",
           "problem_md": "依提示改寫句子：\n1. `Bella rode a bicycle to school this morning.`（改為否定句）\n2. `Did you have a good time at the party?`（請先肯定簡答，再補寫「我們吃了披薩」）",
           "hint_md": "第 1 題 `rode` 遇到 `didn't` 要還原為原形 `ride`；第 2 題簡答用 `did`，詳答時沒有 `did`，`eat` 要改為過去式 `ate`。",
@@ -242,7 +244,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "A: ____ you at the library yesterday afternoon?\nB: No, I ____. I ____ at home and read a comic book.",
@@ -257,7 +259,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "A: What did Kevin ____ last Sunday?\nB: He ____ basketball with his classmates.",
@@ -272,7 +274,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "My sister ____ a lot of fruit and ____ some milk before she went to bed last night.",
@@ -287,7 +289,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "依提示改寫句子：`Jack wrote three letters to his grandma last week.`（改為 Yes/No 疑問句）",

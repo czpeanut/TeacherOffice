@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "science",
     "subject_name": "自然（理化／地科）",
     "unit_code": "2",
@@ -29,6 +30,7 @@
   "prerequisites": [
     "jh-9-sci-02-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -82,7 +84,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-seasons-orbit",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-3-1：地球自轉軸傾斜 23.5° 與公轉造成二分二至的太陽直射緯度變化",
           "alt_text": "太陽位於中央，地球公轉軌道上四個位置地軸均向右傾斜23.5度，分別對應夏至直射北回歸線與冬至直射南回歸線",
@@ -97,7 +99,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：北半球四季竿影與日出方位判讀",
           "problem_md": "臺北某學校操場中央豎立一根垂直地面的旗桿。試比較「夏至」與「冬至」兩天正午 $12:00$ 旗桿影子的**方向**與**長度**差異，並說明冬至當天太陽大約從什麼方位升起？",
           "hint_md": "臺北緯度約 $25^\\circ\\text{N}$，在北回歸線以北，故終年正午太陽都在偏南方天空。",
@@ -163,7 +165,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-moon-phases",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-3-2：月球繞地公轉位置與對應月相及日食、月食發生位置圖",
           "alt_text": "陽光由右側照射，月球在日地之間為初一朔（可能日食），繞地球逆時針轉90度為上弦月，在地球背日側為十五望（可能月食），再轉90度為下弦月",
@@ -178,7 +180,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：根據月相與方位判斷觀測時刻",
           "problem_md": "某天傍晚太陽剛從西方落下時（約 $18:00$），小美抬頭發現月亮正好高掛在頭頂正上方（天頂）。請問當天大約是農曆幾號？月亮的哪一半邊（東半邊或西半邊）是亮的？",
           "hint_md": "想想哪一個月相會在黃昏 $18:00$ 時剛好位於天頂（過中天），此時太陽在西方。",
@@ -229,10 +231,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-climate-change-flow",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 2-3-3：溫室效應增強、全球氣候變遷與因應策略流程圖",
-          "code": "flowchart TD\n  A[\"人類燃燒化石燃料與土地開發\"] --> B[\"CO₂、CH₄ <br/>等溫室氣體濃度上升\"]\n  B --> C[\"吸收更多地表長波紅外線\"]\n  C --> D[\"全球平均氣溫上升\"]\n  D --> E[\"冰川融化與海平面上升\"]\n  D --> F[\"極端暴雨與乾旱頻率增加\"]\n  E --> G[\"減緩（淨零減碳）與調適<br/>（防洪抗旱）\"]\n  F --> G"
+          "code": "flowchart TD\n  A[\"人類燃燒化石燃料與土地開發\"] --> B[\"CO₂、CH₄ <br/>等溫室氣體濃度上升\"]\n  B --> C[\"吸收更多地表長波紅外線\"]\n  C --> D[\"全球平均氣溫上升\"]\n  D --> E[\"冰川融化與海平面上升\"]\n  D --> F[\"極端暴雨與乾旱頻率增加\"]\n  E --> G[\"減緩（淨零減碳）與調適<br/>（防洪抗旱）\"]\n  F --> G",
+          "alt_text": "溫室效應增強、全球氣候變遷與因應策略流程圖"
         }
       ],
       "common_mistakes": [
@@ -243,7 +246,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：溫室效應輻射波長與行星特性判斷",
           "problem_md": "太陽輻射以短波（可見光為主）穿過大氣層加熱地球表面，地表吸收能量後再向外放出輻射。請問地表放出的主要為何種波段的輻射？為何增加大氣中 $\\text{CO}_2$ 濃度會使地球均溫上升？",
           "hint_md": "區分太陽高溫放出的短波輻射與地球低溫放出的長波輻射（紅外線）。",
@@ -255,7 +258,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於地球四季變化的主要原因，下列敘述何者正確？",
@@ -270,7 +273,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在太陽系的八大行星中，下列哪一組行星皆屬於「主要由氣體與冰組成、密度較小且具有行星環」的類木行星？",
@@ -285,7 +288,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "某天半夜 $00:00$ 時，小華發現月亮正好從東方地平線升起。請問當天的月相與農曆日期最可能為何？",

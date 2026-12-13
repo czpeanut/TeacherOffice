@@ -16,7 +16,10 @@ import {
   fetchTextbookModule,
   type ExerciseType,
   type OleqsBankUnitMeta,
+  extensionShortTitle,
+  unitSemesterLabel,
   type TextbookIndex,
+  type TextbookSectionRef,
   type TextbookModule,
 } from '@lectern/packs';
 import { readBankPub, rememberBankPub, type BankAccess } from '../cloud/bankSource.js';
@@ -331,7 +334,25 @@ export function CreateProjectModal({ mode, onClose, onCreate, bank, storage }: C
         ? 'bank'
         : 'textbook';
 
-  const allSections = useMemo(() => subjectObj?.units.flatMap((u) => u.sections) ?? [], [subjectObj]);
+  /** 章節與其課外補充模組（補充以 section_code「補充」表示，同 id 只列一次） */
+  const allSections = useMemo(() => {
+    const out: TextbookSectionRef[] = [];
+    const seen = new Set<string>();
+    for (const u of subjectObj?.units ?? []) {
+      for (const sec of u.sections) {
+        if (!seen.has(sec.id)) {
+          seen.add(sec.id);
+          out.push(sec);
+        }
+        for (const ext of sec.extensions ?? []) {
+          if (seen.has(ext.id)) continue;
+          seen.add(ext.id);
+          out.push({ id: ext.id, section_code: '補充', section_title: extensionShortTitle(ext.title), module_path: ext.module_path });
+        }
+      }
+    }
+    return out;
+  }, [subjectObj]);
   const checkedSections = useMemo(
     () => allSections.filter((s) => selectedSectionIds.includes(s.id)),
     [allSections, selectedSectionIds],
@@ -792,11 +813,11 @@ export function CreateProjectModal({ mode, onClose, onCreate, bank, storage }: C
                       {filteredUnits.map((unit) => (
                         <div key={unit.unit_code} className="p-2">
                           <div className="mb-1 bg-slate-100 px-2 py-1 text-xs font-bold text-slate-800">
-                            【{unit.semester}】{unit.unit_title}
+                            【{unitSemesterLabel(unit)}】{unit.unit_title}
                           </div>
                           {unit.sections.map((sec) => {
                             const checked = selectedSectionIds.includes(sec.id);
-                            return (
+                            return [
                               <label
                                 key={sec.id}
                                 className={`mb-0.5 flex items-center gap-2 border px-2 py-1.5 text-xs cursor-pointer ${
@@ -814,8 +835,31 @@ export function CreateProjectModal({ mode, onClose, onCreate, bank, storage }: C
                                 />
                                 <span className="font-mono text-[10px] font-bold text-slate-500">{sec.section_code}</span>
                                 <span className="truncate">{sec.section_title}</span>
-                              </label>
-                            );
+                              </label>,
+                              ...(sec.extensions ?? []).map((ext) => {
+                                const extChecked = selectedSectionIds.includes(ext.id);
+                                return (
+                                  <label
+                                    key={`${sec.id}-${ext.id}`}
+                                    className={`mb-0.5 ml-6 flex items-center gap-2 border px-2 py-1 text-[11px] cursor-pointer ${
+                                      extChecked
+                                        ? 'border-[#12766e] bg-[#12766e]/10 font-semibold text-slate-950'
+                                        : 'border-transparent text-slate-600 hover:border-slate-300'
+                                    }`}
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      checked={extChecked}
+                                      onChange={() => toggleSection(ext.id)}
+                                      className="h-3.5 w-3.5 shrink-0 accent-[#12766e]"
+                                      data-extension-id={ext.id}
+                                    />
+                                    <span className="shrink-0 border border-slate-400 px-1 text-[10px] font-bold text-slate-600">課外補充</span>
+                                    <span className="truncate">{extensionShortTitle(ext.title)}</span>
+                                  </label>
+                                );
+                              }),
+                            ];
                           })}
                         </div>
                       ))}

@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 12,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "chinese",
     "subject_name": "國文",
     "unit_code": "1",
@@ -25,9 +26,10 @@
       "畫菊自序",
       "學測核心"
     ],
-    "estimated_minutes": 60
+    "estimated_minutes": 50
   },
-  "prerequisites": [
+  "prerequisites": [],
+  "prerequisite_notes": [
     "高一至高二文言文基本虛詞與句法",
     "明清章回與文言短篇小說流變概說"
   ],
@@ -84,7 +86,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-laoshan-plot",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-1-1：〈勞山道士〉情節推進與心理轉折架構圖",
           "alt_text": "呈現王生拜師、受苦萌生退意、見識法術、求得穿牆術、返家炫耀失敗至異史氏諷諭的因果流程",
@@ -103,7 +105,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：範例一：〈勞山道士〉情節與諷刺藝術判讀",
           "problem_md": "在〈勞山道士〉中，王生最初在勞山時能夠成功穿牆，回到家中卻「觸硬壁，驀然而踣」。請問此前後差異最能反映出蒲松齡想要傳達的何種深層意涵？請簡要分析。",
           "hint_md": "思考道士所言「惟潔淨為要」的雙重意涵，以及王生在山上與回家後的心態差異。",
@@ -153,7 +155,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-tw-classical-timeline",
+          "visual_id": "v2-1",
           "kind": "timeline",
           "caption": "圖 1-1-2：清代至日治臺灣古典選文歷史脈絡時間軸",
           "events": [
@@ -177,7 +179,8 @@
               "title": "張李德和與琳琅山閣",
               "description": "嘉義女性詩畫家張李德和以「琳琅山閣」匯聚文人雅士，並撰〈畫菊自序〉明志。"
             }
-          ]
+          ],
+          "alt_text": "清代至日治臺灣古典選文歷史脈絡時間軸"
         }
       ],
       "common_mistakes": [
@@ -192,7 +195,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：範例二：〈勸和論〉的邏輯推論拆解",
           "problem_md": "鄭用錫在〈勸和論〉中，如何運用「層層遞推（由大到小）」的方式，證明「分類械鬥」的荒謬性？",
           "hint_md": "回想課文從「臺灣整體」一路往下細分到「同村、同姓」的論證步驟。",
@@ -248,7 +251,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：範例三：〈畫菊自序〉的「物、藝、人」合一觀",
           "problem_md": "張李德和在〈畫菊自序〉中為什麼特別喜愛畫「菊」，而非牡丹或桃李？這反映了她怎樣的審美與人生觀？",
           "hint_md": "從開花季節（春 vs. 秋）、象徵品格（富貴繁華 vs. 傲霜守節）兩方面切入。",
@@ -260,7 +263,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於蒲松齡〈勞山道士〉的敘述，下列何者**正確**？",
@@ -275,7 +278,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "鄭用錫寫作〈勸和論〉的主要歷史背景與寫作目的為何？",
@@ -290,7 +293,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "洪棄生〈鹿港乘桴記〉題名中的「乘桴」二字，化用了《論語》中哪一句典故？其在文中的深層寄託為何？",
@@ -305,7 +308,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "multi_choice",
       "level": "intermediate",
       "question_md": "比較〈勸和論〉、〈鹿港乘桴記〉與〈畫菊自序〉三篇臺灣古典散文，下列敘述何者**正確**？（多選）",
@@ -321,7 +324,7 @@
       "answer_type": "multi_choice"
     },
     {
-      "exercise_id": "q-05",
+      "exercise_id": "ex5",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "學測跨文本思辨練習：蒲松齡〈勞山道士〉中的王生「不耐勞苦而求捷徑」，張李德和〈畫菊自序〉則強調畫藝與修身皆須長久涵養、不慕虛榮。請結合這兩篇作品，用約 80～120 字說明「真正的功夫與人格養成」應具備何種態度。",

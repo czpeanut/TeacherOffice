@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 11,
-    "semester": "選修下",
+    "semester": "下",
+    "course_type": "加深加廣選修",
     "subject": "biology",
     "subject_name": "生物",
     "unit_code": "2",
@@ -24,8 +25,10 @@
       "免疫系統",
       "108課綱"
     ],
-    "estimated_minutes": 70
+    "estimated_minutes": 50
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -80,10 +83,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-plant-hormones-network",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-1-1：植物五大激素協同與拮抗調控生理網路圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28}}}%%\nflowchart TD\n  A[植物生理調控] --> B[種子萌發]\n  A --> C[側芽與器官分化]\n  A --> D[氣孔開閉與抗旱]\n  A --> E[果實成熟與老化]\n  B -->|GA 促進糊粉層產澱粉酶| B1[打破休眠]\n  B -->|ABA 維持休眠| B2[抑制萌發]\n  C -->|IAA 高 / CK 低| C1[維持頂芽優勢 / 誘導生根]\n  C -->|IAA 低 / CK 高| C2[解除頂芽優勢 / 誘導長芽]\n  D -->|ABA 促使 K+ 外流| D1[氣孔關閉保水]\n  E -->|乙烯促進| E1[果實催熟與離層形成]\n  E -->|CK 抑制| E2[延緩葉片黃化]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28}}}%%\nflowchart TD\n  A[植物生理調控] --> B[種子萌發]\n  A --> C[側芽與器官分化]\n  A --> D[氣孔開閉與抗旱]\n  A --> E[果實成熟與老化]\n  B -->|GA 促進糊粉層產澱粉酶| B1[打破休眠]\n  B -->|ABA 維持休眠| B2[抑制萌發]\n  C -->|IAA 高 / CK 低| C1[維持頂芽優勢 / 誘導生根]\n  C -->|IAA 低 / CK 高| C2[解除頂芽優勢 / 誘導長芽]\n  D -->|ABA 促使 K+ 外流| D1[氣孔關閉保水]\n  E -->|乙烯促進| E1[果實催熟與離層形成]\n  E -->|CK 抑制| E2[延緩葉片黃化]",
+          "alt_text": "植物五大激素協同與拮抗調控生理網路圖"
         }
       ],
       "common_mistakes": [
@@ -98,7 +102,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：植物組織培養分化條件與頂芽優勢實驗推論",
           "problem_md": "某生進行煙草癒傷組織培養實驗，在基礎培養基中分別添加不同濃度的生長素（$\\text{IAA}$）與細胞分裂素（$\\text{CK}$）：\n- **甲組**：$\\text{IAA} = 2.0\\text{ mg/L}$，$\\text{CK} = 0.02\\text{ mg/L}$\n- **乙組**：$\\text{IAA} = 0.02\\text{ mg/L}$，$\\text{CK} = 2.0\\text{ mg/L}$\n- **丙組**：$\\text{IAA} = 1.0\\text{ mg/L}$，$\\text{CK} = 1.0\\text{ mg/L}$\n請問甲、乙、丙三組培養一段時間後，最可能各自觀察到何種器官分化結果？若將一株具明顯頂芽優勢的盆栽切除頂芽後，側芽會如何變化？原因為何？",
           "hint_md": "比較三組的 $\\text{IAA} / \\text{CK}$ 比值高低；頂芽是主要製造向下運輸之 $\\text{IAA}$ 的部位。",
@@ -154,7 +158,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-bohr-effect",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-1-2：血紅素氧合解離曲線與波爾效應（Bohr effect）右移示意圖",
           "alt_text": "S型氧合血紅素解離曲線圖，橫軸為氧分壓0到100 mmHg，縱軸為血紅素氧飽和度0%到100%，顯示pH下降或高二氧化碳時曲線向右偏移",
@@ -173,7 +177,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：血漿白蛋白減少導致水腫與波爾效應分析",
           "problem_md": "(1) 嚴重肝硬化或營養不良的患者，血液中的**血漿蛋白（如白蛋白）**濃度顯著下降，常出現全身組織「水腫」的症狀。請從微血管物質交換壓力的角度解釋其原因。\n(2) 人體劇烈運動時，骨骼肌細胞產生的乳酸與 $\\text{CO}_2$ 進入血液，對骨骼肌微血管處血紅素的氧氣運輸有何生理意義？",
           "hint_md": "組織液形成取決於「微血管血壓（向外濾出）」與「血漿膠體滲透壓（向內拉回）」之淨平衡。",
@@ -224,17 +228,18 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-action-potential",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 2-1-3：神經元動作電位膜電位變化與離子通道動態示意圖",
           "alt_text": "動作電位曲線圖，顯示-70mV靜止電位、-55mV閾值、鈉離子內流去極化上升至+30mV、鉀離子外流再極化與過極化後回到靜止電位",
           "code": "<svg viewBox=\"0 0 580 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <text x=\"16\" y=\"20\" font-size=\"12\" font-weight=\"bold\" fill=\"#2c3e50\">膜電位 (mV)</text>\n  <line x1=\"75\" y1=\"28\" x2=\"75\" y2=\"228\" stroke=\"#333\" stroke-width=\"2\"/>\n  <line x1=\"75\" y1=\"228\" x2=\"535\" y2=\"228\" stroke=\"#333\" stroke-width=\"2\"/>\n  <text x=\"305\" y=\"245\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2c3e50\">時間 (ms)</text>\n\n  <line x1=\"75\" y1=\"184\" x2=\"525\" y2=\"184\" stroke=\"#e67e22\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/>\n  <text x=\"67\" y=\"50\" font-size=\"11\" text-anchor=\"end\" fill=\"#555\">+30</text>\n  <text x=\"67\" y=\"99\" font-size=\"11\" text-anchor=\"end\" fill=\"#555\">0</text>\n  <text x=\"67\" y=\"188\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"end\" fill=\"#d35400\">-55</text>\n  <text x=\"67\" y=\"213\" font-size=\"11\" text-anchor=\"end\" fill=\"#555\">-70</text>\n\n  <path d=\"M 80 209 L 150 209 L 180 184 L 215 46 L 270 220 C 310 222, 340 209, 390 209 L 515 209\" fill=\"none\" stroke=\"#2471a3\" stroke-width=\"3\"/>\n  <circle cx=\"215\" cy=\"46\" r=\"4\" fill=\"#c0392b\"/>\n\n  <text x=\"215\" y=\"26\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">③ 峰值 (+30 mV)</text>\n\n  <text x=\"88\" y=\"100\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e8449\">② 去極化</text>\n  <text x=\"88\" y=\"115\" font-size=\"10\" fill=\"#1e8449\">(Na⁺ 通道開啟內流)</text>\n  <line x1=\"178\" y1=\"110\" x2=\"197\" y2=\"110\" stroke=\"#1e8449\" stroke-width=\"1.2\"/>\n\n  <text x=\"292\" y=\"84\" font-size=\"11\" font-weight=\"bold\" fill=\"#8e44ad\">④ 再極化</text>\n  <text x=\"292\" y=\"99\" font-size=\"10\" fill=\"#8e44ad\">(Na⁺ 失活、K⁺ 通道開啟外流)</text>\n  <line x1=\"288\" y1=\"92\" x2=\"244\" y2=\"120\" stroke=\"#8e44ad\" stroke-width=\"1.2\"/>\n\n  <text x=\"435\" y=\"177\" font-size=\"10\" font-weight=\"bold\" fill=\"#d35400\">閾值 (-55 mV)</text>\n  <text x=\"435\" y=\"201\" font-size=\"10\" font-weight=\"bold\" fill=\"#2471a3\">① 靜止膜電位 (-70 mV)</text>\n\n  <text x=\"330\" y=\"240\" font-size=\"10\" font-weight=\"bold\" fill=\"#555\">⑤ 過極化</text>\n  <line x1=\"325\" y1=\"236\" x2=\"276\" y2=\"221\" stroke=\"#555\" stroke-width=\"1.2\"/>\n</svg>"
         },
         {
-          "visual_id": "vis-specific-immunity",
+          "visual_id": "v3-2",
           "kind": "mermaid",
           "caption": "圖 2-1-4：專一性免疫雙路徑活化流程（抗原呈現與體液／細胞免疫）",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28}}}%%\nflowchart TD\n  A[抗原呈現細胞 <br/>APC MHC II 呈現抗原] -->|活化並分泌細胞激素| B[輔助 T <br/>細胞 TH CD4+]\n  B -->|協助已結合抗原之 B 細胞| C[體液免疫:<br/> 漿細胞分泌抗體中和胞外病原]\n  B -->|協助辨識 MHC I 之胞毒 T 細胞| D[細胞免疫:<br/> TC 誘導受感染細胞凋亡]\n  C --> E[記憶 B 細胞:<br/> 加速二次免疫反應]\n  D --> F[記憶 T 細胞:<br/> 加速二次免疫反應]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28}}}%%\nflowchart TD\n  A[抗原呈現細胞 <br/>APC MHC II 呈現抗原] -->|活化並分泌細胞激素| B[輔助 T <br/>細胞 TH CD4+]\n  B -->|協助已結合抗原之 B 細胞| C[體液免疫:<br/> 漿細胞分泌抗體中和胞外病原]\n  B -->|協助辨識 MHC I 之胞毒 T 細胞| D[細胞免疫:<br/> TC 誘導受感染細胞凋亡]\n  C --> E[記憶 B 細胞:<br/> 加速二次免疫反應]\n  D --> F[記憶 T 細胞:<br/> 加速二次免疫反應]",
+          "alt_text": "專一性免疫雙路徑活化流程（抗原呈現與體液／細胞免疫）"
         }
       ],
       "common_mistakes": [
@@ -249,7 +254,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：初次與二次免疫抗體濃度變化及神經突觸整合判斷",
           "problem_md": "(1) 某人於第 $0$ 天首次接種 X 疫苗，第 $28$ 天再次接種同款 X 疫苗追加劑，並在血液中偵測抗 X 病毒抗體濃度。與第 $0$ 天初次接種相比，第 $28$ 天追加接種後的免疫反應在「潛伏期長短」與「抗體峰值濃度」上有何差異？主要關鍵細胞為何？\n(2) 某運動神經元細胞體同時接收來自甲（釋放谷胺酸引發 $\\text{Na}^+$ 內流）與乙（釋放 $\\text{GABA}$ 引發 $\\text{Cl}^-$ 內流）兩個突觸前神經元的訊號，若兩者同時傳來訊號且淨效應未達 $-55\\text{ mV}$，請問該運動神經元會產生動作電位嗎？",
           "hint_md": "思考「記憶 B 細胞」在二次免疫反應的角色，以及 EPSP 與 IPSP 在軸丘處的空間加成（總和）機制。",
@@ -261,7 +266,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "農民在香蕉尚未完全成熟時採收，並置於密閉室內通入某種氣態物質以加速果實成熟。此氣態物質最主要模擬下列何種植物激素的作用？",
@@ -276,7 +281,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "小腸吸收的下列養分中，何者主要先進入小腸絨毛中央的「乳糜管」，而非直接進入微血管匯入肝門靜脈？",
@@ -291,7 +296,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "當人體某神經元軸突受到閾上刺激產生動作電位時，關於離子通道與膜電位變化的敘述，下列何者**正確**？",
@@ -306,7 +311,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "某患者受愛滋病病毒（HIV）長期感染，體內帶有 $\\text{CD4}$ 受體的輔助 T 細胞（$\\text{T}_H$）數量大幅銳減。請問此現象最可能對該患者的專一性免疫造成何種影響？",
@@ -321,7 +326,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-05",
+      "exercise_id": "ex5",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "心臟正常節律點位於右心房壁上的________；而劇烈運動時，骨骼肌微血管處血液因 $\\text{CO}_2$ 升高且 $\\text{pH}$ 下降，使血紅素氧合解離曲線向右偏移以釋放更多氧氣，此生理現象稱為________。（兩格答案請以頓號「、」分隔）",

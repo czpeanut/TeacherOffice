@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "civics",
     "subject_name": "公民與社會",
     "unit_code": "1",
@@ -24,11 +25,12 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 50
   },
   "prerequisites": [
     "jh-7-civ-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -101,10 +103,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-civ-0102-kinship",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：民法親屬關係樹狀判斷圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[民法親屬分類] --> B[配偶：登記結婚成立]\n  A --> C[血親]\n  A --> D[姻親]\n  C --> C1[自然血親：出生血緣]\n  C --> C2[法定血親：法院認可收養]\n  C1 --> C1a[直系：父母、子女]\n  C1 --> C1b[旁系：兄妹、姑舅、堂表]\n  D --> D1[血親之配偶：嫂嫂、女婿]\n  D --> D2[配偶之血親：岳父母、公婆]\n  D --> D3[配偶之血親之配偶：妯娌、連襟]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[民法親屬分類] --> B[配偶：登記結婚成立]\n  A --> C[血親]\n  A --> D[姻親]\n  C --> C1[自然血親：出生血緣]\n  C --> C2[法定血親：法院認可收養]\n  C1 --> C1a[直系：父母、子女]\n  C1 --> C1b[旁系：兄妹、姑舅、堂表]\n  D --> D1[血親之配偶：嫂嫂、女婿]\n  D --> D2[配偶之血親：岳父母、公婆]\n  D --> D3[配偶之血親之配偶：妯娌、連襟]",
+          "alt_text": "民法親屬關係樹狀判斷圖"
         }
       ],
       "common_mistakes": [
@@ -119,7 +122,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：親屬關係連連看（會考高頻題）",
           "problem_md": "志明與春嬌依法辦理結婚登記後，生下兒子大寶。志明的親哥哥叫志強（未婚），春嬌的親妹妹叫美美（與阿華結婚）。請問：\n1. 志明與大寶屬於何種親屬？\n2. 志明與美美屬於何種親屬？\n3. 志明與阿華屬於何種親屬？\n4. 志明的爸爸與春嬌的爸爸（親家）屬於何種親屬？",
           "hint_md": "先找出「自己（志明）」與對方的連結路徑，套用民法親屬四種身分（配偶、血親、姻親、非親屬）判別。",
@@ -191,7 +194,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：家庭型態與家暴防治觀念應用",
           "problem_md": "大雄失業後情緒低落，經常對同住的妻子威脅：「如果敢出門找工作，就斷絕家用並把你趕出門」，甚至摔壞家中家具。妻子不堪長期精神恐懼，決定向外界求助。請問：\n1. 大雄的行為是否構成家庭暴力？為什麼？\n2. 若情況危急，妻子可透過警察向哪個機關聲請哪一種保護令？",
           "hint_md": "注意暴力不一定只有肢體毆打，也包括精神恐嚇與經濟控制；緊急危險時的保護令名稱與核發機關需記清楚。",
@@ -247,10 +250,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-civ-0102-meeting",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 1-2-2：班會提案討論與表決標準流程（依據會議規範）",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[確認出席過半開會] --> B[同學提出動議]\n  B --> C{是否有人附議?}\n  C -->|否| D[動議不成立]\n  C -->|是| E[主席交付全班理性討論]\n  E --> F[停止討論並進行表決]\n  F --> G{是否同票?}\n  G -->|否| H[依多數決結果通過或否決]\n  G -->|是| I[主席裁決投決定票或視同否決]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[確認出席過半開會] --> B[同學提出動議]\n  B --> C{是否有人附議?}\n  C -->|否| D[動議不成立]\n  C -->|是| E[主席交付全班理性討論]\n  E --> F[停止討論並進行表決]\n  F --> G{是否同票?}\n  G -->|否| H[依多數決結果通過或否決]\n  G -->|是| I[主席裁決投決定票或視同否決]",
+          "alt_text": "班會提案討論與表決標準流程（依據會議規範）"
         }
       ],
       "common_mistakes": [
@@ -265,7 +269,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：班會議事規則實戰判斷",
           "problem_md": "七年甲班全班共有 28 人，今天開班會時共有 25 人出席（含主席小華）。討論校慶園遊會要賣什麼時，阿明提議：「賣珍珠奶茶！」，此時小美舉手附議。最後進行舉手表決（主席不參與投票），結果贊成賣珍奶有 12 票，反對有 12 票。請問：\n1. 小美舉手附議的作用是什麼？\n2. 面對 12 比 12 平手的局面，主席小華接下來該如何處理？",
           "hint_md": "回想《會議規範》中「附議」的意義，以及「正反同票時主席的職權」。",
@@ -277,7 +281,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於現代臺灣家庭的功能與變遷，下列哪一項敘述最為正確？",
@@ -292,7 +296,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "大雄與靜香依法登記結婚，兩人的親戚關係中，下列哪一組在《民法》上**不屬於**「姻親」？",
@@ -307,7 +311,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "basic",
       "question_md": "小美不滿同住的舅舅經常對外婆大聲咆哮、摔東西威脅，甚至搶走外婆的老人年金存摺不讓外婆看醫生。關於此情境，下列處理與法律觀念何者正確？",
@@ -322,7 +326,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "關於國中校園民主與班會《會議規範》的敘述，下列何者正確？",

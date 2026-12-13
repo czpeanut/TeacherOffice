@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "2",
@@ -23,9 +24,10 @@
       "被動語態還原to",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 50
   },
-  "prerequisites": [
+  "prerequisites": [],
+  "prerequisite_notes": [
     "不定詞 (to V)",
     "現在分詞與過去分詞基礎概念"
   ],
@@ -87,7 +89,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：感官動詞之主動與被動補語判斷",
           "problem_md": "1. Listen! Can you hear someone ______ (knock) at the door?\n2. When Mia arrived home, she noticed the front door ______ (leave) open.\n3. I watched the kids ______ (fly) kites in the park all afternoon.",
           "hint_md": "第 1 題 `Listen!` 提示動作正在進行；第 2 題門是「被留著」開著；第 3 題 `all afternoon` 強調全程看孩子放風箏。",
@@ -148,10 +150,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-causative-sensory-tree",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 2-2-1：受詞補語型態快速判定流程圖（感官 / 使役 / 一般動詞）",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[句型: S <br/>+ V + O + OC] --> B{受詞 O 對補語動作為主動或被動?}\n  B -->|被動: O 是承受動作者| C[使用過去分詞 V-p.p.]\n  B -->|主動: O 是執行動作者| D{判斷主要動詞類別}\n  D -->|使役: make / have / let| E[只能用 V原形]\n  D -->|感官: see / hear / watch / feel| F[用 V原形 或 V-ing]\n  D -->|半使役: help| G[V原形 或 to V 皆可]\n  D -->|要求/說服: ask / tell / want / get| H[必須使用 to V]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[句型: S <br/>+ V + O + OC] --> B{受詞 O 對補語動作為主動或被動?}\n  B -->|被動: O 是承受動作者| C[使用過去分詞 V-p.p.]\n  B -->|主動: O 是執行動作者| D{判斷主要動詞類別}\n  D -->|使役: make / have / let| E[只能用 V原形]\n  D -->|感官: see / hear / watch / feel| F[用 V原形 或 V-ing]\n  D -->|半使役: help| G[V原形 或 to V 皆可]\n  D -->|要求/說服: ask / tell / want / get| H[必須使用 to V]",
+          "alt_text": "受詞補語型態快速判定流程圖（感官 / 使役 / 一般動詞）"
         }
       ],
       "common_mistakes": [
@@ -166,7 +169,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：使役動詞與一般動詞混合判別",
           "problem_md": "1. The funny story made all the students ______ (laugh) loudly.\n2. Mr. Wang had his computer ______ (fix) this morning because it didn't work.\n3. Please ask Tim ______ (turn) down the music; I am studying.",
           "hint_md": "先看動詞是 `made / had / ask`，再判斷受詞是主動還是被動。",
@@ -228,7 +231,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：被動語態中的「還原 to」實戰",
           "problem_md": "1. The little girl was heard ______ (sing) happily in the bathroom just now.\n2. We were made ______ (stay) in the classroom until we finished the test.\n   (A) stay  (B) stayed  (C) to stay  (D) staying",
           "hint_md": "注意兩題的主要動詞皆為 `was heard` 與 `were made`（被動語態）。",
@@ -240,7 +243,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "My parents never let me ______ video games for more than one hour on school days.",
@@ -255,7 +258,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "When I walked into the living room, I saw my cat ______ on the sofa.",
@@ -270,7 +273,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "Eric couldn't open the door, so he had a locksmith (鎖匠) ______ it for him, and then he got his broken bike ______ later.",
@@ -285,7 +288,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "Because of the heavy rain, all the students were made ______ inside the gym during the break.",

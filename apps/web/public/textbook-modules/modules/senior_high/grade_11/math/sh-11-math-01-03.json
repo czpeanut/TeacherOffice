@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 11,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "1",
@@ -26,8 +27,10 @@
       "正射影",
       "柯西不等式"
     ],
-    "estimated_minutes": 65
+    "estimated_minutes": 50
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -71,7 +74,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-vector-combination",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-3-1：線性組合係數區域（平行四邊形、線段 AB 與 △OAB 區域）",
           "alt_text": "以 O 為起點、OA 與 OB 為鄰邊之平行四邊形，標出 x+y=1 的線段 AB 與陰影三角形區域",
@@ -86,7 +89,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：兩中線/分點交點求線性組合",
           "problem_md": "在 $\\triangle ABC$ 中，$D$ 在 $\\overline{BC}$ 上且 $\\overline{BD}:\\overline{DC} = 1:2$，$E$ 為 $\\overline{AC}$ 中點。若 $\\overline{AD}$ 與 $\\overline{BE}$ 交於 $P$，試以 $\\overrightarrow{AB}$ 與 $\\overrightarrow{AC}$ 表示 $\\overrightarrow{AP}$。",
           "hint_md": "利用三點共線係數和為 $1$：先寫出 $\\overrightarrow{AP} = t\\overrightarrow{AD}$，再同時寫成 $\\overrightarrow{AB}$ 與 $\\overrightarrow{AE}$ 的係數和為 $1$。",
@@ -152,7 +155,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：平方展開求向量夾角與長度",
           "problem_md": "已知 $|\\vec{a}| = 3$、$|\\vec{b}| = 5$，且 $|\\vec{a} + \\vec{b}| = 7$，試求 $\\vec{a}$ 與 $\\vec{b}$ 的夾角 $\\theta$ 以及 $|\\vec{a} - 2\\vec{b}|$。",
           "solution_md": "1. **將 $|\\vec{a} + \\vec{b}| = 7$ 兩邊平方**：\n   $$|\\vec{a}|^2 + 2\\vec{a}\\cdot\\vec{b} + |\\vec{b}|^2 = 49 \\implies 9 + 2\\vec{a}\\cdot\\vec{b} + 25 = 49 \\implies \\vec{a}\\cdot\\vec{b} = \\frac{15}{2}$$\n2. **求夾角 $\\theta$**：\n   $$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = \\frac{15/2}{3 \\times 5} = \\frac{1}{2} \\implies \\theta = 60^\\circ\\ (\\text{或 }\\frac{\\pi}{3})$$\n3. **求 $|\\vec{a} - 2\\vec{b}|$**：\n   $$|\\vec{a} - 2\\vec{b}|^2 = |\\vec{a}|^2 - 4\\vec{a}\\cdot\\vec{b} + 4|\\vec{b}|^2 = 9 - 4\\left(\\frac{15}{2}\\right) + 4(25) = 9 - 30 + 100 = 79$$\n   故 $|\\vec{a} - 2\\vec{b}| = \\sqrt{79}$。",
@@ -197,7 +200,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-projection",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-3-2：向量 a 在向量 b 上的正射影 p 與垂直分量 a - p",
           "alt_text": "向量 a 投影到向量 b 上得到平行分量 p，以及與 b 垂直的分量 a 減 p 構成直角三角形",
@@ -212,7 +215,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：正射影與垂直拆解",
           "problem_md": "設 $\\vec{a} = (3, 4)$、$\\vec{b} = (2, -1)$，試求 $\\vec{a}$ 在 $\\vec{b}$ 上的正射影向量 $\\vec{p}$，並將 $\\vec{a}$ 拆解為平行 $\\vec{b}$ 與垂直 $\\vec{b}$ 的兩向量之和。",
           "solution_md": "1. 計算內積與長度平方：\n   $$\\vec{a} \\cdot \\vec{b} = 3(2) + 4(-1) = 2, \\quad |\\vec{b}|^2 = 2^2 + (-1)^2 = 5$$\n2. 求正射影向量（平行分量）：\n   $$\\vec{p} = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}\\vec{b} = \\frac{2}{5}(2, -1) = \\left(\\frac{4}{5}, -\\frac{2}{5}\\right)$$\n3. 求垂直分量 $\\vec{q} = \\vec{a} - \\vec{p}$：\n   $$\\vec{q} = (3, 4) - \\left(\\frac{4}{5}, -\\frac{2}{5}\\right) = \\left(\\frac{11}{5}, \\frac{22}{5}\\right)$$\n   （驗算：$\\vec{q} \\cdot \\vec{b} = \\frac{22}{5} - \\frac{22}{5} = 0$，確實垂直！）\n   故 $\\vec{a} = \\left(\\frac{4}{5}, -\\frac{2}{5}\\right) + \\left(\\frac{11}{5}, \\frac{22}{5}\\right)$。",
@@ -223,7 +226,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "已知平面上三點 $A(1, 2)$、$B(4, 6)$、$C(k, 10)$ 共線，則實數 $k$ 之值為何？",
@@ -238,7 +241,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "已知向量 $\\vec{a} = (1, 2)$、$\\vec{b} = (x, -3)$，若 $(2\\vec{a} + \\vec{b}) \\perp \\vec{a}$，則實數 $x$ 之值為何？",
@@ -253,7 +256,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "設實數 $x, y$ 滿足 $3x + 4y = 10$，利用柯西不等式求 $x^2 + y^2$ 的最小值。",
@@ -262,7 +265,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "求向量 $\\vec{u} = (5, -2)$ 在向量 $\\vec{v} = (3, 4)$ 上的正射影長度。",

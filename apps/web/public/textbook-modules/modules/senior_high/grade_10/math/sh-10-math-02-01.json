@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "2",
@@ -22,8 +23,10 @@
       "對稱點",
       "108課綱"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -72,7 +75,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-slope-parallel-perp",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-1-1：直線斜率 Δy/Δx、平行線（L₁ // L₂）與垂直線（L₁ ⊥ L₃）示意圖",
           "alt_text": "坐標平面上顯示直線 L1 及其水平位移 Δx 與鉛直位移 Δy，平行線 L2 斜率相同，垂直線 L3 斜率相乘為負一",
@@ -91,7 +94,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：垂直線求法與截距問題",
           "problem_md": "已知直線 $L_1: 2x - 3y + 6 = 0$。\n(1) 求過點 $A(3, -1)$ 且與 $L_1$ 垂直的直線 $L_2$ 方程式。\n(2) 求過點 $P(2, 4)$ 且在兩坐標軸上截距相等的直線方程式。",
           "hint_md": "第 (1) 題利用「垂直係數互換變號」設 $3x + 2y + k = 0$；第 (2) 題分「截距為 $0$（過原點）」與「截距不為 $0$」兩類討論。",
@@ -142,7 +145,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-point-to-line-dist",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-1-2：點 P 到直線 L 的距離、投影點 H 與對稱點 P' 幾何關係",
           "alt_text": "直線 L 上有垂足 H，點 P 與對稱點 P' 位於直線 L 兩側且 PH 垂直 L，PH 等於 P'H",
@@ -161,7 +164,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：兩平行線距離與投影點、對稱點求法",
           "problem_md": "(1) 求兩平行線 $L_1: 3x - 4y + 5 = 0$ 與 $L_2: 6x - 8y - 15 = 0$ 的距離。\n(2) 求點 $P(2, 5)$ 關於直線 $L: x - 2y + 3 = 0$ 的投影點 $H$ 與對稱點 $P'$ 坐標。",
           "hint_md": "第 (1) 題先將 $L_1$ 係數乘以 $2$ 與 $L_2$ 對齊；第 (2) 題先設垂直 $L$ 的直線 $2x + y + k = 0$ 過 $P$，求交點 $H$ 後再由中點公式求 $P'$。",
@@ -173,7 +176,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在坐標平面上，已知三點 $A(1, 2)$、$B(3, 6)$、$C(k, 10)$ 共線，則實數 $k$ 的值為何？",
@@ -188,7 +191,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "已知直線 $L$ 通過點 $P(3, 4)$，且與 $x$ 軸正向、$y$ 軸正向分別交於 $A(a, 0)$、$B(0, b)$ 兩點（$a > 0, b > 0$），求 $\\triangle OAB$（$O$ 為原點）面積的最小值。",
@@ -197,7 +200,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "在坐標平面上，已知兩點 $A(-1, 2)$、$B(1, 4)$ 與直線 $L: x - y - 1 = 0$。若點 $P$ 為直線 $L$ 上一動點，求 $\\overline{PA} + \\overline{PB}$ 的最小值，並求此時 $P$ 點的坐標。",

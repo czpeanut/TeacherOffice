@@ -1,0 +1,378 @@
+{
+  "id": "sh-10-eng-02-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 10,
+    "semester": "下",
+    "course_type": "部定必修",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "2",
+    "unit_title": "第二冊：假設語氣與關係子句進階",
+    "section_code": "2-2",
+    "section_title": "關係子句進階（限定/非限定、介系詞+關代、關係副詞）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "108課綱",
+      "高一英文",
+      "第二冊",
+      "關係子句",
+      "非限定用法",
+      "介系詞加關代",
+      "關係副詞"
+    ],
+    "estimated_minutes": 65
+  },
+  "learning_objectives": [
+    "能區分限定與非限定關係子句的語意差異、標點符號與關係代名詞使用限制（含先行詞為整句的 , which 用法）",
+    "能正確運用「介系詞 + whom / which / whose」結構及「數量詞 + of whom / of which」表達方式，並辨別不可拆分的片語動詞",
+    "能精準分辨關係副詞（where, when, why, how）與關係代名詞（which, that）在子句中所填補的句法缺口差異"
+  ],
+  "prerequisites": [],
+  "prerequisite_notes": [
+    "基本關係代名詞（who, whom, whose, which, that）的主格與受格用法",
+    "英文五大基本句型與及物／不及物動詞概念"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：限定與非限定關係子句（Restrictive vs. Non-restrictive Clauses）",
+      "highlight_box": {
+        "label": "核心口訣",
+        "content_md": "**「無逗號表限定（縮小範圍），有逗號表非限定（補充說明）。」**\n非限定關係子句（逗號後面）**絕對不可使用 `that`**，亦**不可省略受格關係代名詞**；若先行詞為前面整個子句或事件，必須使用 **`, which`**（後接單數動詞）。"
+      },
+      "markdown_content": "關係子句依照「是否用來限定先行詞的範圍」可分為**限定用法**與**非限定用法**，兩者在逗號、關代選用及語意上都有決定性差異：\n\n1. **限定關係子句（Restrictive / Defining）**：\n   - 先行詞範圍廣大或為多數之一，需要關係子句來「界定是哪一個」，**不可加逗號**，拿掉子句會使句意不完整或產生歧義。\n   - 例：*Students **who study hard** usually get better grades.*（並非所有學生，僅指「用功的學生」。）\n\n2. **非限定關係子句（Non-restrictive / Non-defining）**：\n   - 先行詞本身已足夠明確（如**專有名詞**、**獨一無二的事物**、**「所有格＋單數親屬/唯一對象」**），關係子句僅作為「補充說明」，**必須用逗號隔開**。\n   - 例：*Taipei 101, **which was once the tallest building in the world**, attracts millions of tourists.*（台北 101 本身已唯一確定。）\n   - 例：*My mother, **who is a retired nurse**, volunteers at the clinic.*（生母通常只有一位，故用逗號補充說明。）\n\n3. **先行詞為「前面整個子句／事實」**：\n   - 當關代代替前面整件事時，只能使用 **`, which + 單數動詞`**，不可用 `that` 或 `what`。\n   - 例：*He arrived an hour late, **which** made the manager furious.*（他遲到一小時這件事讓經理很生氣。）",
+      "tables": [
+        {
+          "caption": "限定用法與非限定用法關係子句比較表",
+          "headers": [
+            "比較項目",
+            "限定關係子句",
+            "非限定關係子句"
+          ],
+          "rows": [
+            [
+              "標點符號",
+              "無逗號隔開",
+              "必須有逗號（, ... ,）隔開"
+            ],
+            [
+              "功能與語意",
+              "限定範圍、區別身分（拿掉則句意不清）",
+              "額外補充說明（拿掉仍知所指為何）"
+            ],
+            [
+              "常見先行詞",
+              "一般普通名詞（範圍未定）",
+              "專有名詞、唯一事物、前面整句話"
+            ],
+            [
+              "關代 `that`",
+              "可用（代替人或物）",
+              "絕對禁止使用 `that`"
+            ],
+            [
+              "受格關代省略",
+              "可省略",
+              "不可省略（必須保留 `whom` / `which`）"
+            ],
+            [
+              "例句語意對比",
+              "My sister **who lives in Tainan** is a doctor.（我有不只一個姊妹，住在台南的那位是醫生）",
+              "My sister, **who lives in Tainan**, is a doctor.（我只有一個姊妹，她剛好住在台南且是醫生）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "mermaid",
+          "caption": "圖 2-2-1：限定與非限定關係子句判斷流程圖",
+          "alt_text": "限定與非限定關係子句判斷流程圖",
+          "code": "flowchart TD\n  A[確認先行詞性質] --> B{是否已唯一確定？<br/>專有名詞/整句話}\n  B -->|是：僅補充說明| C[使用非限定用法<br/>必須加逗號]\n  B -->|否：需縮小範圍| D[使用限定用法<br/>不可加逗號]\n  C --> E[禁用 that / 受格不可省<br/>整句先行詞用 , which]\n  D --> F[可用 that<br/>/ 受格可省略]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到逗號後面要選關代，因為先行詞是「物」就誤選 `that`（例如：*The book, that I bought yesterday, is boring.*）。",
+          "correction": "非限定用法的逗號後方**嚴禁使用 `that`**，指物一律用 `which`，指人主格用 `who`、受格用 `whom`。"
+        },
+        {
+          "myth": "先行詞為前面整句話時，誤以為表示「這件事」而使用 `, what`（例如：*She passed the exam, what surprised us.*）。",
+          "correction": "`what` 本身包含「先行詞 + 關代」（= the thing which），不能用來回指前面的完整子句；回指整句話必須用 **`, which`**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：逗號位置與先行詞範圍判讀",
+          "problem_md": "請判斷下列兩句語意有何不同，並選出正確的關係代名詞填入空格：\n1. *Mr. Lin has two sons. His son ______ works in Hsinchu is an engineer.*\n2. *Mr. Lin has only one son. His son, ______ works in Hsinchu, is an engineer.*",
+          "hint_md": "先看林先生有幾個兒子：兩個兒子需「限定」哪一個；只有一個兒子則已唯一確定，逗號後「補充說明」。",
+          "solution_md": "1. 第 1 句：林先生有兩個兒子，必須靠關係子句區分是哪一位，為**限定用法**（無逗號），可填 **`who` 或 `that`**。\n2. 第 2 句：林先生只有一個兒子，對象已唯一明確，為**非限定用法**（有逗號），逗號後不可用 `that`，只能填 **`who`**。",
+          "answer_md": "1. who 或 that（限定用法）；2. who（非限定用法，不可用 that）"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：先行詞為整句事件與專有名詞",
+          "problem_md": "將下列兩句合併為一句含有非限定關係子句的句子：\n*The typhoon destroyed several bridges. This delayed the rescue mission.*",
+          "hint_md": "第二句的 `This` 指代的是第一句「颱風摧毀多座橋樑」整件事，可用 `, which` 連接。",
+          "solution_md": "**合併句：** *The typhoon destroyed several bridges, **which** delayed the rescue mission.*\n\n**解析：** `which` 在此代替前面整個子句的事件，屬於非限定用法，因此前方必須加上逗號，不可用 `that` 或 `what`。",
+          "answer_md": "The typhoon destroyed several bridges, which delayed the rescue mission."
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：介系詞＋關係代名詞與數量詞結構",
+      "highlight_box": {
+        "label": "文法鐵則",
+        "content_md": "當介系詞移至關係代名詞之前時：\n1. 只准接 **`whom`**（指人）、**`which`**（指物）或 **`whose + N`**（表所屬）。\n2. 介系詞後方**絕對不可接 `that` 或 `who`**，也**不可省略關代**。\n3. 兩獨立子句若僅以逗號分隔，須用 **`數量詞 + of whom / of which`** 充當連接角色，不可用 `of them`。"
+      },
+      "markdown_content": "當關係子句中的動詞或形容詞需要搭配特定介系詞時，可將介系詞放在子句尾端，或提至關係代名詞之前形成較正式的「介系詞＋關代」結構：\n\n1. **介系詞位置轉換與限制**：\n   - 口語／一般：*The topic **(which / that)** we are interested **in** is AI ethics.*\n   - 正式寫作：*The topic **in which** we are interested is AI ethics.*（不可寫成 `in that`）\n   - 指人正式：*The mentor **from whom** I learned a lot retired last year.*（不可寫成 `from who`）\n   - 所有格搭配：*The author **in whose** novel the city appears won a prize.*\n\n2. **不可拆分的片語動詞（Inseparable Phrasal Verbs）**：\n   - 部分「動詞 + 介系詞/副詞」構成固定語意（如 `look after` 照顧、`look forward to` 期待、`put up with` 忍受、`take care of` 照顧），若拆開將破壞語意，因此**介系詞不可單獨移至關代前**。\n   - 正確：*The elderly woman **(whom/that)** she **looks after** is her aunt.*\n   - 錯誤：*The elderly woman **after whom** she **looks** is her aunt.*\n\n3. **「數量詞 / 部分詞 + of + whom / which」**：\n   - 常見搭配：`all / most / many / some / half / none / both / neither / two + of whom (which)`。\n   - 關鍵差別在於**句中是否有對等連接詞 `and`**：\n     - 有 `and` 連接兩句：*I read three novels, and **most of them** were gripping.*\n     - 無 `and` 僅用逗號：*I read three novels, **most of which** were gripping.*",
+      "tables": [
+        {
+          "caption": "常見「動詞／形容詞＋介系詞」與不可分片語動詞對照表",
+          "headers": [
+            "類別",
+            "常見搭配",
+            "介系詞能否移至關代前",
+            "正確例句示範"
+          ],
+          "rows": [
+            [
+              "動詞＋介系詞（可移前）",
+              "`depend on`, `insist on`, `belong to`, `talk about`, `live in`",
+              "可以（正式用法）",
+              "The house **in which** he grew up was sold."
+            ],
+            [
+              "形容詞＋介系詞（可移前）",
+              "`be proud of`, `be familiar with`, `be famous for`, `be responsible for`",
+              "可以（正式用法）",
+              "The project **for which** she is responsible succeeded."
+            ],
+            [
+              "名詞＋介系詞（可移前）",
+              "`the extent to which`, `the way in which`, `the rate at which`",
+              "可以（常見於學測閱讀）",
+              "The extent **to which** stress affects sleep is huge."
+            ],
+            [
+              "固定片語動詞（不可分）",
+              "`look after`, `take care of`, `run into`, `put up with`, `get over`",
+              "不可拆開移動",
+              "The kids **whom** we **take care of** are cheerful."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 2-2-2：介系詞＋關代與數量詞結構選用樹狀圖",
+          "alt_text": "介系詞＋關代與數量詞結構選用樹狀圖",
+          "code": "flowchart TD\n  A[判斷空格前的詞性] --> B{空格前為介系詞？}\n  B -->|是| C{先行詞為何？}\n  C -->|人| D[用 whom / whose + N<br/>禁用 who / that]\n  C -->|物| E[用 which / whose + N<br/>禁用 that]\n  B -->|否：為數量詞 + of| F{兩子句間有無 and？}\n  F -->|有 and / but| G[用代名詞 them / us]\n  F -->|僅有逗號 ,| H[用關代 whom<br/>/ which]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看見逗號接數量詞就隨意填 `them`（例如：*He has three brothers, all of them are teachers.*）。",
+          "correction": "英文兩個獨立子句之間**不能只用逗號連接**（會犯「逗號拼接 Comma Splice」錯誤）。沒有 `and` 時必須用關代 `all of whom`；若要用 `all of them`，前方須改為 `;`（分號）或加上 `, and`。"
+        },
+        {
+          "myth": "將任何介系詞都直接搬到關代前面，例如寫出 *The child after whom I am looking*。",
+          "correction": "`look after`（照顧）是不可分割的片語動詞，`after` 搬走後 `look` 失去原有語意，應維持在動詞後方：*The child **(whom/that)** I am looking **after**...*。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：介系詞搭配與正式句型改寫",
+          "problem_md": "請選出最適當的選項完成句子：\n*The professor ______ Dr. Wang collaborated on this climate study won an international award.*\n(A) who　(B) with that　(C) with whom　(D) whom",
+          "hint_md": "還原動詞搭配：`collaborate with someone on something`（與某人合作某事）。",
+          "solution_md": "**正解：(C) with whom**\n\n**解析：** `collaborate` 為不及物動詞，表示「與某人合作」須搭配介系詞 `with`（collaborate **with** the professor）。將 `with` 提至關代前，指人受格必須使用 `whom`（不可用 `who` 或 `that`），若單選 `whom` 或 `who` 則句尾會缺少 `with`。",
+          "answer_md": "(C) with whom"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：數量詞 + of whom / of which 與連接詞辨析",
+          "problem_md": "比較下列兩句的標點與連接方式，並填入正確字詞：\n1. *The museum owns over 500 paintings, most of ______ were donated by local collectors.*\n2. *The museum owns over 500 paintings, and most of ______ were donated by local collectors.*",
+          "hint_md": "觀察逗號後方是否有對等連接詞 `and`。",
+          "solution_md": "1. 第 1 句：兩個子句間只有逗號，沒有對等連接詞，必須由關係代名詞兼任連接詞，指物（paintings）填 **`which`**。\n2. 第 2 句：已有對等連接詞 `and` 連接兩個獨立子句，後方只需一般代名詞，不可再用關代，故填 **`them`**。",
+          "answer_md": "1. which；2. them"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：關係副詞（where, when, why, how）與關係代名詞辨析",
+      "highlight_box": {
+        "label": "解題核心",
+        "content_md": "**「不看先行詞表面長相，只看後方子句缺什麼！」**\n- 後方子句缺**主詞或受詞**（不完整）$\\rightarrow$ 選**關係代名詞**（`which` / `that`）。\n- 後方子句 **S + V (+ O) 結構完整**，僅缺時間、地點、原因、方式狀語 $\\rightarrow$ 選**關係副詞**（`when` / `where` / `why` / `in which`）。"
+      },
+      "markdown_content": "關係副詞在句法上等同於「**介系詞＋關係代名詞**」，用來修飾表地點、時間、原因或方式的先行詞：\n\n1. **四大關係副詞與轉換公式**：\n   - **`where`（= `in / at / on + which`）**：修飾地點名詞，或抽象「情境、階段、案例」（如 `situation`, `point`, `case`, `stage`）。\n     - 例：*We reached a **point where** we had to make a tough decision.*（在那個節骨眼上）\n   - **`when`（= `on / in / at + which`）**：修飾時間名詞（如 `day`, `year`, `moment`, `era`）。\n     - 例：*I still remember the **day when** (= on which) we first met.*\n   - **`why`（= `for which`）**：先行詞固定為 `the reason`。口語常省略 `why` 或改用 `that`。\n     - 例：*That is the **reason why** (= for which) he resigned.*\n   - **`how`（方式）的特殊規定**：先行詞 `the way` 與 `how` **絕對不可同時出現**！\n     - 正確：*I admire **the way** he handles pressure.*\n     - 正確：*I admire **the way in which / that** he handles pressure.*\n     - 正確：*I admire **how** he handles pressure.*\n     - 錯誤：*I admire **the way how** he handles pressure.*\n\n2. **「關係代名詞 vs. 關係副詞」黃金檢驗法**：\n   - 將先行詞帶入後方子句的動詞後面。若動詞是及物動詞且**直接缺受詞**，用 `which / that`；若先行詞必須加上介系詞才能融入後方子句，用 `where / when / why`。",
+      "tables": [
+        {
+          "caption": "關係代名詞（which/that）與關係副詞（where/when/why）辨析表",
+          "headers": [
+            "先行詞類型",
+            "後方子句結構",
+            "應選關係詞",
+            "範例對照"
+          ],
+          "rows": [
+            [
+              "地點（city, house, cafe）",
+              "缺主詞或受詞（不完整）",
+              "`which` / `that`",
+              "This is the cafe **which/that** serves great matcha.（當主詞）"
+            ],
+            [
+              "地點（city, house, cafe）",
+              "S + V (+ O) 完整（缺地點副詞）",
+              "`where`（= in/at which）",
+              "This is the cafe **where** (= at which) we studied."
+            ],
+            [
+              "時間（day, summer, year）",
+              "缺主詞或受詞（不完整）",
+              "`which` / `that`",
+              "I'll never forget the summer **which/that** we spent in Kenting."
+            ],
+            [
+              "時間（day, summer, year）",
+              "S + V (+ O) 完整（缺時間副詞）",
+              "`when`（= in/on which）",
+              "I'll never forget the summer **when** (= in which) we met."
+            ],
+            [
+              "原因（the reason）",
+              "缺主詞或受詞（不完整）",
+              "`which` / `that`",
+              "The reason **that/which** he gave sounded convincing."
+            ],
+            [
+              "原因（the reason）",
+              "S + V (+ O) 完整（缺原因副詞）",
+              "`why`（= for which）",
+              "The reason **why** (= for which) he left remains unknown."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 2-2-3：關係代名詞 vs. 關係副詞秒殺檢驗圖",
+          "alt_text": "關係代名詞 vs. 關係副詞秒殺檢驗圖",
+          "code": "flowchart TD\n  A[檢視空格後方子句] --> B{子句是否缺<br/>主詞 S 或受詞 O？}\n  B -->|缺 S 或缺 O| C[選關係代名詞<br/>which / that / who]\n  B -->|S + V + O 已完整| D[選關係副詞<br/>where / when / why<br/>或 介系詞 + which]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要看到前面是地點名詞（如 `the city`、`the school`、`the restaurant`），空格就直接選 `where`。",
+          "correction": "必須檢查後面子句的動詞！例如 *The restaurant ______ we visited last night was crowded.* 中，`visited` 是及物動詞，後面缺受詞（visited the restaurant），故應選 **`which` 或 `that`**，不可選 `where`。"
+        },
+        {
+          "myth": "翻譯「他解決問題的方式」時寫出 `the way how he solved the problem`。",
+          "correction": "`the way` 與 `how` 語意重複且文法互斥，只能二選一，或改寫為 `the way that` / `the way in which`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：地點名詞後接關代 vs. 關副的結構判別",
+          "problem_md": "請比較以下兩題，並分別選出正確答案：\n1. *Taipei is the city ______ I was born and raised.*\n2. *Taipei is the city ______ attracts thousands of food lovers every year.*\n選項：(A) where　(B) which　(C) in where　(D) what",
+          "hint_md": "分別檢查第 1 題 `I was born and raised` 與第 2 題 `attracts thousands of food lovers` 的結構完整性。",
+          "solution_md": "1. 第 1 題：**正解 (A) where**。`I was born and raised` 主詞與被動動詞完整，僅缺「在台北（in the city）」的地點副詞，故選 `where`（= `in which`；注意無 `in where` 寫法）。\n2. 第 2 題：**正解 (B) which**。空格後方直接接動詞 `attracts`，缺少主詞，必須由關係代名詞 `which` 擔任主詞。",
+          "answer_md": "1. (A) where；2. (B) which"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：抽象地點先行詞與 `the way` 句型",
+          "problem_md": "選出文法完全正確的選項：\n*Many people appreciate ______ the chef combines traditional Taiwanese flavors with French techniques.*\n(A) the way how　(B) how　(C) the way in that　(D) which",
+          "hint_md": "回想 `the way` 與 `how` 不能並存，以及 `in` 後面不能接 `that` 的規則。",
+          "solution_md": "**正解：(B) how**\n\n**解析：** (A) `the way how` 互斥；(C) 介系詞 `in` 後不可接 `that`（應為 `in which`）；(D) `which` 前無先行詞且後方子句完整。僅 (B) `how` 可直接引導名詞子句當 `appreciate` 的受詞。",
+          "answer_md": "(B) how"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "Emily volunteered to tutor underprivileged children every weekend, ______ earned her great respect from the whole community.",
+      "options": [
+        "(A) which",
+        "(B) that",
+        "(C) what",
+        "(D) it"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "逗號後方的子句用來指代前面「Emily 每週末義務輔導弱勢兒童」整件事情，屬於非限定關係子句，必須用 `, which` 連接；非限定不可用 `that`，`what` 不可回指整句，`it` 則會造成兩獨立子句缺乏連接詞的逗號拼接錯誤。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "The historic library ______ we visited during our field trip in Tainan houses thousands of rare manuscripts.",
+      "options": [
+        "(A) where",
+        "(B) in which",
+        "(C) which",
+        "(D) what"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "雖然先行詞 `The historic library` 是地點名詞，但關係子句動詞 `visited` 為及物動詞，後方缺少受詞（visited the library），因此須選關係代名詞 `(C) which`（或 `that`），不可選關係副詞 `where` 或 `in which`。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "The survey interviewed over five hundred high school students, nearly eighty percent of ______ admitted checking their phones before sleeping.",
+      "options": [
+        "(A) them",
+        "(B) whom",
+        "(C) who",
+        "(D) that"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "前後兩子句間只有逗號而無對等連接詞 `and`，故須由關係代名詞兼負連接功能（排除 `them`）；又因關代位於介系詞 `of` 之後，指人受格只准用 `(B) whom`，不可用 `who` 或 `that`。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "single_choice",
+      "level": "advanced",
+      "question_md": "Recent studies highlight the extent ______ prolonged exposure to blue light disrupts adolescents' sleep cycles.",
+      "options": [
+        "(A) where",
+        "(B) in which",
+        "(C) for which",
+        "(D) to which"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "`extent`（程度）固定搭配介系詞 `to`（to an extent / to the extent that...）。還原為「藍光長期暴露干擾青少年睡眠週期到某種程度（to that extent）」，將介系詞 `to` 移至關代前，即形成 `(D) to which`。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "請依句意與文法規範，以「關係副詞或介系詞＋關代」完成句子合併（每格限填兩字）：\n原句：*The startup reached a critical stage. At that stage, it had to decide whether to expand overseas.*\n改寫：*The startup reached a critical stage ______ ______ it had to decide whether to expand overseas.*",
+      "answer": "at which",
+      "answer_display": "at which",
+      "explanation_md": "先行詞 `stage`（階段）搭配介系詞 `at`（at that stage），題目要求填入兩字，故將介系詞 `at` 移至關代 `which` 之前，成為 `at which`（若為單字格則可填 `where`）。"
+    }
+  ]
+}

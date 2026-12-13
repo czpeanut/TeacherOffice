@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 11,
-    "semester": "選修上",
+    "semester": "上",
+    "course_type": "加深加廣選修",
     "subject": "chemistry",
     "subject_name": "化學",
     "unit_code": "1",
@@ -26,8 +27,10 @@
       "108課綱",
       "分科測驗核心"
     ],
-    "estimated_minutes": 60
+    "estimated_minutes": 65
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "sh-11-che-01-01-c-01",
@@ -82,7 +85,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-che-1-1-gas-curves",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：(a) 波以耳定律等溫線（T₂ > T₁）；(b) 真實氣體壓縮因子 Z = PV/nRT 隨壓力變化之偏差曲線",
           "alt_text": "左圖為兩條雙曲線代表不同溫度的波以耳等溫線；右圖為壓縮因子 Z 對壓力 P 作圖，比較理想氣體、氫氣與二氧化碳的偏差",
@@ -101,7 +104,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-11-che-01-01-ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：杜馬法測定未知揮發性液體的莫耳質量",
           "problem_md": "某生利用杜馬法測定一未知易揮發有機液體之莫耳質量。先將過量液體注入容積為 $246\\text{ mL}$ 的乾燥錐形瓶（蓋上刺有針孔的鋁箔），置於 $100^\\circ\\text{C}$ 沸水浴中加熱至液體完全汽化且不再冒出蒸氣，當時大氣壓力為 $760\\text{ mmHg}$。冷卻秤重後測得瓶內凝結液體淨重為 $0.768\\text{ g}$。試求此未知液體的莫耳質量（$\\text{g/mol}$）。（$R = 0.082\\ \\text{atm}\\cdot\\text{L}/(\\text{mol}\\cdot\\text{K})$）",
           "hint_md": "先將壓力換算為 $\\text{atm}$、體積換算為 $\\text{L}$、溫度換算為 $\\text{K}$，再代入 $M = \\frac{mRT}{PV}$。",
@@ -109,7 +112,7 @@
           "answer_md": "約 $95.5\\text{ g/mol}$"
         },
         {
-          "example_id": "sh-11-che-01-01-ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：定壓與定容下氣體密度對溫度、壓力的變化",
           "problem_md": "某密閉鋼瓶（體積固定）內裝有氮氣（$\\text{N}_2$），在 $27^\\circ\\text{C}$、$2.0\\text{ atm}$ 時測得密度為 $d_1$。若將鋼瓶加熱至 $127^\\circ\\text{C}$，則此時瓶內氮氣的壓力變為多少 $\\text{atm}$？密度變為 $d_1$ 的幾倍？",
           "hint_md": "鋼瓶體積 $V$ 與氣體質量 $m$ 均不變，分別檢視 $P$ 與 $T$ 的比例關係以及密度定義 $d = m/V$。",
@@ -159,14 +162,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-che-1-1-water-collection",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-1-2：排水集氣法壓力平衡示意圖與三種液面高度差計算公式",
           "alt_text": "左圖繪製水槽與倒立集氣管內氣體、水蒸氣及水柱高度差 h；右圖列出內外等高、內高外低與內低外高的壓力平衡公式",
           "code": "<svg viewBox=\"0 0 490 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Water trough -->\n  <rect x=\"37\" y=\"135\" width=\"186\" height=\"60\" fill=\"#dbeafe\" stroke=\"none\"/>\n  <polyline points=\"35,112 35,196 225,196 225,112\" fill=\"none\" stroke=\"#374151\" stroke-width=\"2.2\"/>\n  <!-- Inverted cylinder -->\n  <rect x=\"95\" y=\"30\" width=\"70\" height=\"75\" fill=\"#fef3c7\" stroke=\"none\"/>\n  <rect x=\"95\" y=\"105\" width=\"70\" height=\"75\" fill=\"#bfdbfe\" stroke=\"none\"/>\n  <polyline points=\"95,180 95,30 165,30 165,180\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"2.2\"/>\n  <line x1=\"95\" y1=\"105\" x2=\"165\" y2=\"105\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <line x1=\"35\" y1=\"135\" x2=\"95\" y2=\"135\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <line x1=\"165\" y1=\"135\" x2=\"225\" y2=\"135\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <!-- Height h indicator -->\n  <line x1=\"165\" y1=\"105\" x2=\"188\" y2=\"105\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <line x1=\"165\" y1=\"135\" x2=\"188\" y2=\"135\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <line x1=\"182\" y1=\"105\" x2=\"182\" y2=\"135\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"205\" y=\"124\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">水柱 h</text>\n  <!-- Atmospheric pressure arrow -->\n  <line x1=\"62\" y1=\"108\" x2=\"62\" y2=\"129\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <polygon points=\"58,125 62,134 66,125\" fill=\"#1f2937\"/>\n  <text x=\"62\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1f2937\">P大氣</text>\n  <!-- Gas text inside tube -->\n  <text x=\"130\" y=\"62\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">收集氣體</text>\n  <text x=\"130\" y=\"80\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">+ H₂O(g)</text>\n  <text x=\"130\" y=\"214\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#374151\">例：管內水面高於管外 h</text>\n\n  <!-- Right Panel: Three Cases -->\n  <text x=\"362\" y=\"30\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">液面高度差與分壓公式</text>\n  <rect x=\"250\" y=\"44\" width=\"224\" height=\"44\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <text x=\"362\" y=\"61\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#166534\">1. 內外液面等高 (h = 0)</text>\n  <text x=\"362\" y=\"79\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#14532d\">P氣 + P水蒸氣 = P大氣</text>\n\n  <rect x=\"250\" y=\"98\" width=\"224\" height=\"44\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <text x=\"362\" y=\"115\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e40af\">2. 管內水面高於管外 h</text>\n  <text x=\"362\" y=\"133\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">P氣 + P水蒸氣 + Ph = P大氣</text>\n\n  <rect x=\"250\" y=\"152\" width=\"224\" height=\"44\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"362\" y=\"169\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#991b1b\">3. 管內水面低於管外 h</text>\n  <text x=\"362\" y=\"187\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#7f1d1d\">P氣 + P水蒸氣 = P大氣 + Ph</text>\n  <text x=\"362\" y=\"214\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#4b5563\">註：Ph (mmHg) = h (mm 水柱) / 13.6</text>\n</svg>"
         },
         {
-          "visual_id": "vis-che-1-1-dalton-flow",
+          "visual_id": "v2-2",
           "kind": "mermaid",
           "caption": "圖 1-1-3：混合氣體與排水集氣法解題決策流程圖",
           "alt_text": "依序判斷是否含水蒸氣、是否化學反應，決定先列反應表或直接計算莫耳分率與分壓",
@@ -185,7 +188,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-11-che-01-01-ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：連通球泡氣體反應與分壓計算",
           "problem_md": "如圖所示，兩個以細管（體積忽略不計）及活栓相連的剛性球形容器 $A$（$2.0\\text{ L}$）與 $B$（$3.0\\text{ L}$），在定溫 $27^\\circ\\text{C}$ 下，容器 $A$ 裝有 $3.0\\text{ atm}$ 的 $\\text{NH}_3(g)$，容器 $B$ 裝有 $1.0\\text{ atm}$ 的 $\\text{HCl}(g)$。今打開活栓使兩氣體充分反應生成白色固體 $\\text{NH}_4\\text{Cl}(s)$（固體體積可忽略）。求反應完全後，定溫下系統內的總壓力為多少 $\\text{atm}$？",
           "hint_md": "利用 $PV$ 值正比於莫耳數，列出反應式 $\\text{NH}_3(g) + \\text{HCl}(g) \\to \\text{NH}_4\\text{Cl}(s)$ 的初、變、末表，注意固體不產生氣體壓力。",
@@ -193,7 +196,7 @@
           "answer_md": "$0.60\\text{ atm}$"
         },
         {
-          "example_id": "sh-11-che-01-01-ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：排水集氣法求乾燥氧氣質量",
           "problem_md": "在 $27^\\circ\\text{C}$、大氣壓力 $765\\text{ mmHg}$ 下，以排水集氣法收集氧氣 $410\\text{ mL}$。收集完畢後發現集氣瓶內水面比水槽外水面**高出 $27.2\\text{ cm}$**。已知 $27^\\circ\\text{C}$ 時水的飽和蒸氣壓為 $25\\text{ mmHg}$，試求所收集的氧氣莫耳數與質量（$\\text{O} = 16$）。",
           "hint_md": "先將 $27.2\\text{ cm}$ 水柱換算成 $\\text{mmHg}$，再利用管內外壓力平衡求出乾燥氧氣的分壓。",
@@ -249,7 +252,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-che-1-1-phase-diagram",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-1-4：純溶劑（藍實線）與非揮發性溶質稀薄溶液（紅虛線）之 P-T 相圖比較，呈現 ΔP、ΔTf 與 ΔTb",
           "alt_text": "壓力對溫度相圖顯示加入非揮發性溶質後三相點左下移，導致凝固點下降與沸點上升",
@@ -268,7 +271,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-11-che-01-01-ex-05",
+          "example_id": "e3-1",
           "title": "範例 5：含電解質溶液之凝固點與沸點比較（凡特荷夫因子應用）",
           "problem_md": "在 $1\\text{ atm}$ 下，將下列四種稀薄水溶液依其「**沸點由高到低**」及「**凝固點由高到低**」分別排序：\n(甲) $0.10\\ m$ 葡萄糖溶液\n(乙) $0.08\\ m$ $\\text{NaCl}$ 水溶液\n(丙) $0.06\\ m$ $\\text{CaCl}_2$ 水溶液\n(丁) $0.10\\ m$ $\\text{CH}_3\\text{COOH}$ 水溶液（$K_a$ 極小，解離度約 $1.3\\%$）\n（假設強電解質視為完全解離）",
           "hint_md": "計算各溶液的有效粒子重量莫耳濃度 $i \\cdot C_m$，數值愈大者，沸點愈高、凝固點愈低。",
@@ -276,7 +279,7 @@
           "answer_md": "沸點：丙 $>$ 乙 $>$ 丁 $>$ 甲；凝固點：甲 $>$ 丁 $>$ 乙 $>$ 丙"
         },
         {
-          "example_id": "sh-11-che-01-01-ex-06",
+          "example_id": "e3-2",
           "title": "範例 6：利用滲透壓測定高分子聚合物之莫耳質量",
           "problem_md": "將 $1.50\\text{ g}$ 的某非電解質高分子聚合物溶於水並定容成 $250\\text{ mL}$ 溶液，在 $27^\\circ\\text{C}$ 下測得此溶液的滲透壓為 $15.2\\text{ mmHg}$。試求此高分子聚合物的莫耳質量（$\\text{g/mol}$）。（$R = 0.082\\ \\text{atm}\\cdot\\text{L}/(\\text{mol}\\cdot\\text{K})$）",
           "hint_md": "由 $\\pi = C_M RT = \\frac{m}{M V} RT$，將壓力換算為 $\\text{atm}$、體積換算為 $\\text{L}$ 後求解 $M$。",
@@ -288,7 +291,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "sh-11-che-01-01-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在定溫 $27^\\circ\\text{C}$ 下，測得某未知氣體在 $1.2\\text{ atm}$ 時的密度為 $1.5\\text{ g/L}$。此氣體最有可能是下列何者？（原子量：$\\text{C}=12, \\text{N}=14, \\text{O}=16, \\text{H}=1$，$R = 0.082\\ \\text{atm}\\cdot\\text{L}/(\\text{mol}\\cdot\\text{K})$）",
@@ -303,7 +306,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "sh-11-che-01-01-q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在 $27^\\circ\\text{C}$ 的密閉鋼瓶中裝有 $\\text{He}$ $8.0\\text{ g}$ 與 $\\text{CH}_4$ $16.0\\text{ g}$ 的混合氣體，測得瓶內總壓力為 $6.0\\text{ atm}$。請問瓶中 $\\text{CH}_4$ 的分壓為多少 $\\text{atm}$？（原子量：$\\text{He}=4, \\text{C}=12, \\text{H}=1$）",
@@ -318,7 +321,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "sh-11-che-01-01-q-03",
+      "exercise_id": "ex3",
       "type": "multi_choice",
       "level": "intermediate",
       "question_md": "關於「真實氣體與理想氣體」以及「溶液依數性質」的敘述，下列哪些**正確**？（多選）",
@@ -334,7 +337,7 @@
       "answer_type": "multi_choice"
     },
     {
-      "exercise_id": "sh-11-che-01-01-q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "在 $25^\\circ\\text{C}$ 時，純水的飽和蒸氣壓為 $23.8\\text{ mmHg}$。若將 $18.0\\text{ g}$ 葡萄糖（$\\text{C}_6\\text{H}_{12}\\text{O}_6$，莫耳質量 $180\\text{ g/mol}$）完全溶於 $178.2\\text{ g}$ 純水中（水的莫耳質量 $18\\text{ g/mol}$），則此葡萄糖水溶液在 $25^\\circ\\text{C}$ 時的蒸氣壓下降量 $\\Delta P$ 為多少 $\\text{mmHg}$？（四捨五入至小數點後兩位）",
@@ -343,7 +346,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "sh-11-che-01-01-q-05",
+      "exercise_id": "ex5",
       "type": "calculation",
       "level": "advanced",
       "question_md": "將 $0.10\\text{ mol}$ 的弱酸 $\\text{HA}$ 溶於 $500\\text{ g}$ 純水中，測得此水溶液在 $1\\text{ atm}$ 下的凝固點為 $-0.4092^\\circ\\text{C}$。已知純水的莫耳凝固點下降常數 $K_f = 1.86\\ ^\\circ\\text{C}/m$。試求：\n(1) 該弱酸 $\\text{HA}$ 在此濃度下的凡特荷夫因子 $i$。\n(2) 此弱酸 $\\text{HA}$ 在水溶液中的解離百分率（\\%）。",

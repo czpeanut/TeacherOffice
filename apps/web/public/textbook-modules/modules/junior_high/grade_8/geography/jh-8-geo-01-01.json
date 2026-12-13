@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "geography",
     "subject_name": "地理",
     "unit_code": "1",
@@ -27,6 +28,7 @@
     "estimated_minutes": 45
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -73,7 +75,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-china-three-steps",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：中國地勢西高東低三級階梯剖面示意圖（沿北緯 32° 附近）",
           "alt_text": "中國地形西高東低三級階梯剖面圖，依序標示青藏高原、橫斷山脈、四川盆地、巫山、長江中下游平原與東海大陸棚",
@@ -92,7 +94,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：三級階梯地形與水力開發判讀",
           "problem_md": "長江三峽大壩興建於重慶與湖北交界處的巫山一帶，而非青藏高原內部或長江下游的上海附近。請從中國三級階梯地形與水文條件分析此選址原因。",
           "hint_md": "思考水力發電所需的兩大要素：**地勢落差（位能）**與**河水流量**。",
@@ -160,10 +162,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-china-climate-mermaid",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-1-2：中國三大氣候區成因與人地活動關係圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[影響中國氣候三大因子] --> B[海陸位置與季風]\n  A --> C[距海遠近與山脈阻擋]\n  A --> D[海拔高度差異]\n  B --> B1[東部：季風氣候區<br/>雨熱同季・農耕為主]\n  B1 --> B2[秦嶺淮河以南：水田稻米]\n  B1 --> B3[秦嶺淮河以北：旱田小麥]\n  C --> C1[西北部：乾燥氣候區<br/>年雨量小於400mm]\n  C1 --> C2[草原游牧 / 沙漠綠洲]\n  D --> D1[青藏高原：高地氣候<br/>氣候高寒・日溫差大]\n  D1 --> D2[犛牛畜牧 / 河谷青稞]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[影響中國氣候三大因子] --> B[海陸位置與季風]\n  A --> C[距海遠近與山脈阻擋]\n  A --> D[海拔高度差異]\n  B --> B1[東部：季風氣候區<br/>雨熱同季・農耕為主]\n  B1 --> B2[秦嶺淮河以南：水田稻米]\n  B1 --> B3[秦嶺淮河以北：旱田小麥]\n  C --> C1[西北部：乾燥氣候區<br/>年雨量小於400mm]\n  C1 --> C2[草原游牧 / 沙漠綠洲]\n  D --> D1[青藏高原：高地氣候<br/>氣候高寒・日溫差大]\n  D1 --> D2[犛牛畜牧 / 河谷青稞]",
+          "alt_text": "中國三大氣候區成因與人地活動關係圖"
         }
       ],
       "common_mistakes": [
@@ -178,7 +181,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：依據氣候特徵判別中國城市與農作",
           "problem_md": "小宇整理了中國四座城市的氣候紀錄：\n- 甲：1 月均溫 $-12^\\circ\\text{C}$，7 月均溫 $22^\\circ\\text{C}$，年降水量 $560\\text{ mm}$。\n- 乙：1 月均溫 $6^\\circ\\text{C}$，7 月均溫 $28^\\circ\\text{C}$，年降水量 $1{,}250\\text{ mm}$。\n- 丙：1 月均溫 $-15^\\circ\\text{C}$，7 月均溫 $24^\\circ\\text{C}$，年降水量 $180\\text{ mm}$。\n- 丁：1 月均溫 $-2^\\circ\\text{C}$，7 月均溫 $15^\\circ\\text{C}$，年降水量 $420\\text{ mm}$。\n\n請判斷甲～丁各屬於哪一種氣候區，並指出哪一座城市的農業最需要依賴高山冰雪融水灌溉？",
           "hint_md": "先看 7 月均溫是否特別低（高地氣候），再看年降水量是否 $<400\\text{ mm}$（乾燥氣候），最後以 1 月 $0^\\circ\\text{C}$ 與 $800\\text{ mm}$ 區分溫帶與副熱帶季風。",
@@ -229,7 +232,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-china-population-timeline",
+          "visual_id": "v3-1",
           "kind": "timeline",
           "caption": "圖 1-1-3：中國人口政策與結構轉型時間軸",
           "events": [
@@ -253,7 +256,8 @@
               "title": "開放三孩政策",
               "description": "因育兒與教育成本高昂，二孩政策推升效果有限，進一步開放三孩以減緩高齡化與勞動力短缺。"
             }
-          ]
+          ],
+          "alt_text": "中國人口政策與結構轉型時間軸"
         }
       ],
       "common_mistakes": [
@@ -270,7 +274,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一組山脈是中國地形「第二級階梯」與「第三級階梯」之間的分界線？",
@@ -285,7 +289,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "中國傳統農作景觀常有「南稻北麥」的差異，劃分這兩種主要糧食作物分布的關鍵地理界線為何？",
@@ -300,7 +304,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "某紀錄片團隊從中國東南沿海一路向西北內陸拍攝，沿途依序見到「茂密常綠闊葉林 $\\rightarrow$ 溫帶落葉林 $\\rightarrow$ 廣袤草原 $\\rightarrow$ 荒漠綠洲」。造成此自然景觀變化的最主要因素為何？",
@@ -315,7 +319,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "中國於 1979 年推動一胎化政策後，近年卻陸續改採全面二孩與三孩政策，此政策轉向主要為了解決下列哪一項人口問題？",

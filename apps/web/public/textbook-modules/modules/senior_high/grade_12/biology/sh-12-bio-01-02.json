@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 12,
-    "semester": "選修上",
+    "semester": "上",
+    "course_type": "加深加廣選修",
     "subject": "biology",
     "subject_name": "生物",
     "unit_code": "1",
@@ -24,11 +25,12 @@
       "群聚消長",
       "108課綱"
     ],
-    "estimated_minutes": 60
+    "estimated_minutes": 50
   },
   "prerequisites": [
     "sh-10-bio-01-03"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -83,7 +85,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-evolution-timeline",
+          "visual_id": "v1-1",
           "kind": "timeline",
           "caption": "圖 1-2-1：演化理論與現代系統分類學重要發展時間軸",
           "events": [
@@ -112,13 +114,15 @@
               "title": "Woese 提出「三域系統」",
               "description": "比對核糖體小次單元 rRNA（16S / 18S rRNA）序列，將生命樹劃分為細菌域、古菌域與真核生物域。"
             }
-          ]
+          ],
+          "alt_text": "演化理論與現代系統分類學重要發展時間軸"
         },
         {
-          "visual_id": "vis-speciation-flow",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 1-2-2：異域種化（地理隔離到生殖隔離）形成流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 26, 'padding': 8}}}%%\nflowchart TD\n  A[原始單一族群] -->|山脈隆起或海平面上升| B[地理隔離：阻斷基因流動]\n  B -->|各自面對不同環境與隨機變異| C[天擇＋遺傳漂變＋突變]\n  C -->|基因庫分化累積| D[產生交配前或交配後生殖隔離]\n  D -->|即使地理障礙消失亦無法產生可育後代| E[形成新物種：異域種化完成]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 26, 'padding': 8}}}%%\nflowchart TD\n  A[原始單一族群] -->|山脈隆起或海平面上升| B[地理隔離：阻斷基因流動]\n  B -->|各自面對不同環境與隨機變異| C[天擇＋遺傳漂變＋突變]\n  C -->|基因庫分化累積| D[產生交配前或交配後生殖隔離]\n  D -->|即使地理障礙消失亦無法產生可育後代| E[形成新物種：異域種化完成]",
+          "alt_text": "異域種化（地理隔離到生殖隔離）形成流程圖"
         }
       ],
       "common_mistakes": [
@@ -133,7 +137,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：哈溫平衡基因頻率與攜帶者比例計算",
           "problem_md": "已知某人類常染色體隱性遺傳疾病（以 $aa$ 表示患者）在一個符合哈溫平衡的大族群中，發病率為 $\\frac{1}{10000}$。試求：\n(1) 該族群中隱性等位基因 $a$ 與顯性等位基因 $A$ 的頻率各為何？\n(2) 外表健康但攜帶致病基因的異型合子（$Aa$）佔全部族群的比例約為多少？",
           "hint_md": "不能直接從顯性表現型算出 $p$，務必先從隱性同型合子頻率 $q^2$ 著手開根號求 $q$。",
@@ -207,7 +211,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-cladogram-groups",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-2-3：支序分類學中單系群、並系群與複系群之親緣關係樹判讀示意圖",
           "alt_text": "並列三個包含物種 A、B、C、D 的親緣關係樹，分別框示單系群包含共祖與全部後代、並系群包含共祖但遺漏 D、複系群僅框選 B 與 C 而未包含其最近共祖",
@@ -226,7 +230,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：依據性狀矩陣建構並判讀支序圖",
           "problem_md": "下表紀錄四種脊椎動物（鯊魚、青蛙、蜥蜴、麻雀）相對於外群文昌魚的 4 項衍生性狀（`+` 表示具備，`-` 表示缺乏）：\n\n| 物種 | 脊椎 | 四肢 | 羊膜卵 | 羽毛 |\n| :--- | :---: | :---: | :---: | :---: |\n| 文昌魚（外群） | - | - | - | - |\n| 鯊魚 | + | - | - | - |\n| 青蛙 | + | + | - | - |\n| 蜥蜴 | + | + | + | - |\n| 麻雀 | + | + | + | + |\n\n試判斷：(1) 何者為「青蛙＋蜥蜴＋麻雀」的**共衍徵**？(2) 若僅將「鯊魚、青蛙、蜥蜴」歸為同一群（稱為冷血變溫脊椎動物），屬於何種分類群？",
           "hint_md": "檢查哪一項特徵「剛好出現在目標群的最近共同祖先，且外群（含鯊魚）都沒有」，即可找出共衍徵。",
@@ -317,7 +321,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-population-curves",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-2-4：族群成長曲線（J 型指數 vs. S 型邏輯斯）與三種存活曲線比較圖",
           "alt_text": "左側坐標圖顯示 J 型指數成長曲線持續陡升，S 型邏輯斯成長曲線趨近環境負荷量 K 且在 K/2 處斜率最大；右側對數坐標圖比較 I 型、II 型、III 型存活曲線",
@@ -336,7 +340,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：邏輯斯成長速率計算與捉放法應用",
           "problem_md": "某湖泊魚類族群符合邏輯斯成長模型，其環境負荷量 $K = 2000$ 尾，內在自然增殖率 $r = 0.4\\ \\text{年}^{-1}$。\n(1) 當此族群個體數分別為 $N = 1000$ 尾與 $N = 1500$ 尾時，其瞬間族群成長速率 $\\frac{dN}{dt}$ 各為多少尾／年？\n(2) 若以捉放法進行族群量調查，首次捕獲 $120$ 尾魚做記號後放回；一週後再捕獲 $100$ 尾魚，其中有記號者佔 $8$ 尾，試估計湖中該魚類族群總數。",
           "hint_md": "直接代入邏輯斯公式 $\\frac{dN}{dt} = rN\\left(\\frac{K-N}{K}\\right)$ 與捉放法比例式 $\\frac{M}{N} = \\frac{m}{n}$。",
@@ -348,7 +352,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "某符合哈溫平衡的昆蟲族群中，體色灰白（隱性性狀 $aa$）的個體佔全族群的 $9\\%$。若此族群維持平衡，則體色正常的個體中，基因型為異型合子（$Aa$）的數量佔**全族群**的百分比為何？",
@@ -363,7 +367,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "依據 Woese 提出的三域分類系統，下列關於「古菌域（Archaea）」特徵的敘述，何者**正確**？",
@@ -378,7 +382,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "multi_choice",
       "level": "intermediate",
       "question_md": "關於生態學中「消長（演替）」與「存活曲線」的敘述，下列哪些**正確**？（應選兩項）",
@@ -394,7 +398,7 @@
       "answer_type": "multi_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "傳統生物分類常將「鱷魚、蜥蜴、烏龜」歸為爬蟲類，而將親緣上與鱷魚共祖更近的「鳥類」獨立列為鳥綱。以支序分類學（Cladistics）的觀點來看，傳統定義下的「爬蟲類」屬於何種分類群？",
@@ -409,7 +413,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-05",
+      "exercise_id": "ex5",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "某棲地的野兔族群呈現邏輯斯成長，環境負荷量 $K = 800$ 隻，內在增殖率 $r = 0.5\\ \\text{月}^{-1}$。當該族群個體數達到最大成長速率時，當時的族群個體數 $N$ 與最大瞬間成長速率 $\\frac{dN}{dt}$ 分別為何？（請以「$N$ 數值、成長速率數值」格式作答，例如：`100、20`）",

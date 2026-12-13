@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 12,
-    "semester": "選修下",
+    "semester": "下",
+    "course_type": "加深加廣選修",
     "subject": "physics",
     "subject_name": "物理",
     "unit_code": "2",
@@ -24,8 +25,10 @@
       "選修物理IV",
       "108課綱"
     ],
-    "estimated_minutes": 65
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "sh-12-phy-02-01-c-01",
@@ -79,7 +82,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-phy-2-1-equipotential",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-1-1：正點電荷的輻射電力線（實線箭頭）與同心圓等位面（虛線）——電力線與等位面處處垂直，沿電力線方向電位遞減",
           "alt_text": "中央為正電荷 +Q，向外畫出八條輻射狀電力線箭頭與三個同心圓虛線等位面，標示等位面 V₁ > V₂ > V₃ 與垂直符號",
@@ -98,7 +101,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-12-phy-02-01-ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：兩點電荷的零電場點、零電位點與電場疊加",
           "problem_md": "在直線坐標軸（$x$ 軸）上，原點 $x = 0$ 處固定一點電荷 $q_1 = +4Q$（$Q > 0$），在 $x = 6\\text{ m}$ 處固定另一點電荷 $q_2 = -Q$。試求：\n(1) 在 $x$ 軸上哪個位置的合電場 $E = 0$？\n(2) 在兩電荷之間（$0 < x < 6$）哪個位置的總電位 $V = 0$？",
           "hint_md": "(1) 異號電荷的零電場點必落在「電量較小者外側」；(2) 電位為純量，直接令 $V_1 + V_2 = 0$ 求解。",
@@ -154,7 +157,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-phy-2-1-ampere-wire",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-1-2：(a) 半徑為 R 之均勻載流長直圓柱導線內外部磁場量值 B 隨距離 r 變化圖；(b) 螺線管內部均勻磁場與安培迴路",
           "alt_text": "左圖為磁場 B 對半徑 r 作圖，在 r 小於 R 時呈過原點斜直線上升，在 r 等於 R 達最大值，r 大於 R 後反比曲線下降；右圖為長螺線管剖面與矩形安培迴路",
@@ -173,7 +176,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-12-phy-02-01-ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：長直導線與圓弧導線組合的磁場向量疊加",
           "problem_md": "如圖觀念所示，空間中有一垂直穿出紙面的無窮長直導線 $A$ 位於圓心 $O$ 上方距離 $d = 2R$ 處，載有電流 $I_1 = 4I$（垂直穿出紙面）。另有一個半徑為 $R$ 的四分之一圓弧導線（圓心在 $O$，圓弧位於第一象限，電流 $I_2 = I$ 逆時針方向流動，兩端沿半徑方向延伸為無窮長直導線，但延長線皆通過圓心 $O$）。試求圓心 $O$ 處的總磁場量值與方向。",
           "hint_md": "圓弧兩端的直線段延長線通過 $O$ 點，對 $O$ 點夾角為 $0^\\circ$ 或 $180^\\circ$，依必歐-沙伐定律磁場貢獻為 $0$；再分別用右手定則判斷 $I_1$（長直導線）與 $I_2$（四分之一圓弧）在 $O$ 點產生的磁場方向後作向量疊加。",
@@ -185,7 +188,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "sh-12-phy-02-01-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "兩平行金屬板相距 $4.0\\text{ cm}$，接上電壓為 $200\\text{ V}$ 的直流電源後，板間形成均勻電場。若一帶電量為 $+2.0 \\times 10^{-6}\\text{ C}$ 的微粒靜止置於正極板附近，不計重力，則此微粒在板間所受的靜電力量值為多少牛頓？",
@@ -200,7 +203,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "sh-12-phy-02-01-q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "兩條相距 $20\\text{ cm}$ 的無窮長直平行導線，分別通有同方向的電流 $I_1 = 6.0\\text{ A}$ 與 $I_2 = 4.0\\text{ A}$。在兩導線連線之間，總磁場為零的位置距離導線 $I_1$ 多少公分？",
@@ -209,7 +212,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "sh-12-phy-02-01-q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "advanced",
       "question_md": "一長為 $50\\text{ cm}$ 的均勻長直螺線管，總共密繞了 $1000$ 匝導線，通以 $2.0\\text{ A}$ 的穩定電流。求此螺線管中央內部的磁場強度為多少特斯拉？（已知 $\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{T}\\cdot\\text{m/A}$，答案以 $\\pi$ 表示或取小數至有效位數）",

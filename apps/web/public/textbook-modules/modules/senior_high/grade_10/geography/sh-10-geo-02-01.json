@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "geography",
     "subject_name": "地理",
     "unit_code": "2",
@@ -23,9 +24,10 @@
       "韋伯工業區位",
       "108課綱"
     ],
-    "estimated_minutes": 65
+    "estimated_minutes": 50
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -86,7 +88,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-demographic-transition",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-1-1：人口轉型模式（DTM）五階段出生率、死亡率與人口總數變化圖",
           "alt_text": "呈現第一至第五階段的出生率曲線、死亡率曲線與總人口S型累積曲線",
@@ -105,7 +107,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：人口結構指標與人口轉型階段計算",
           "problem_md": "某市 $2025$ 年人口年齡結構統計如下：$0 \\sim 14$ 歲占 $12\\%$、$15 \\sim 64$ 歲占 $68\\%$、$65$ 歲以上占 $20\\%$，該年粗出生率為 $6.2\\text{‰}$、粗死亡率為 $8.7\\text{‰}$。請問：（1）該市的扶養比與老化指數約為多少？（2）該市屬於人口轉型哪一階段？",
           "hint_md": "扶養比 $= \\frac{\\text{幼年}\\% + \\text{老年}\\%}{\\text{青壯年}\\%} \\times 100\\%$；自然增加率 $= \\text{出生率} - \\text{死亡率}$。",
@@ -156,7 +158,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-central-place",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-1-2：中地理論商閾與商品圈關係（左）及六角形市場階層分布（右）",
           "alt_text": "左側顯示商品圈大於商閾時業者可獲利；右側顯示大型正六角形內巢狀包含小型正六角形市場區",
@@ -175,7 +177,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：中地理論商閾與商店設點評估",
           "problem_md": "假設某平坦平原上每平方公里均勻居住 $200$ 人。一家連鎖大型量販店評估開設新分店，其營運損益兩平所需的「商閾」為 $125{,}600$ 人，而當地居民最多願意開車前往半徑 $20\\ \\text{km}$ 的距離採買（商品圈半徑 $r = 20\\ \\text{km}$）。請問此區位條件是否足以支撐該量販店營運？（註：圓面積 $\\approx 3.14 \\times r^2$）",
           "hint_md": "先算出商品圈半徑 $20\\ \\text{km}$ 的服務面積與涵蓋總人口數，再與商閾 $125{,}600$ 人比較。",
@@ -237,7 +239,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-industry-location",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 2-1-3：韋伯工業區位與跨國企業選址評估流程圖",
           "alt_text": "依原料指數判斷運費優勢，再評估廉價勞力與聚集經濟是否足以抵銷運費增加",
@@ -256,7 +258,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：韋伯原料指數與工業設廠選址",
           "problem_md": "某食品飲料集團計畫興建一座「礦泉水氣泡飲裝瓶廠」，製程中每生產 $10$ 噸瓶裝氣泡飲，需要從遠方購入 $0.2$ 噸濃縮糖漿、$0.3$ 噸鋁罐瓶坯，其餘 $9.5$ 噸為各地自來水廠均可取得的過濾純水（普遍原料）。（1）請問該廠的原料指數（$\\text{MI}$）約為多少？（2）僅考慮運費時，該廠應設於何種區位最省成本？",
           "hint_md": "計算原料指數 $\\text{MI}$ 時，分子只計入「局部原料（僅特定地點產出、需長途運送的原料）」，不包含隨處可得的「普遍原料（如普通水、空氣）」。",
@@ -268,7 +270,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列關於臺灣早期鄉村「集村」與「散村」形成條件的配對，何者最符合地理因果邏輯？",
@@ -283,7 +285,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在邱念（Von Thünen）農業區位理論的假設下，若兩位農夫同時競爭緊鄰中央市場的農地，甲農夫種植易腐爛且單位運費極高的草莓，乙農夫種植耐儲運的小麥。從「競租曲線」判斷，市場最內圈的土地會由誰標得？為什麼？",
@@ -298,7 +300,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "觀察某開發中國家 2025 年的人口統計資料：粗出生率為 $36\\text{‰}$、粗死亡率為 $10\\text{‰}$，城市人口占全國總人口 $38\\%$，且首都圈人口竟達第二大都市人口的 $4.5$ 倍。下列關於該國人口與都市特徵的判讀，何者最正確？",
@@ -313,7 +315,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "全球著名運動鞋品牌將「鞋款材料研發與全球品牌設計」總部設於美國奧勒岡州，並將「大量縫製與貼底組裝」外包至越南與印尼的代工廠。此種全球產業空間分工最主要體現下列哪兩項工業區位考量？",

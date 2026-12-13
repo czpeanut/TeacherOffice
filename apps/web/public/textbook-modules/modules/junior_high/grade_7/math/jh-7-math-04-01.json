@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "4",
@@ -21,11 +22,12 @@
       "整數解",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 35
   },
   "prerequisites": [
     "jh-7-math-03-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -37,7 +39,7 @@
       "markdown_content": "當生活中有兩個互相關聯的未知數量時，分別設為 $x$ 與 $y$ 會比只設一個 $x$ 更直觀好列式。\n\n### 二元一次式的化簡原則\n與一元一次式相同，**只能合併同類項**：\n- $x$ 項與 $x$ 項合併（例如 $3x - 5x = -2x$）\n- $y$ 項與 $y$ 項合併（例如 $2y + 4y = 6y$）\n- 常數項與常數項合併\n- **重要**：$x$ 項與 $y$ 項**不是同類項**，不能再合併！",
       "visuals": [
         {
-          "visual_id": "vis-linear-eq-solutions",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：二元一次方程式 2x + y = 6 的解在坐標平面上形成一條直線",
           "alt_text": "坐標平面上繪有直線 2x + y = 6，標出整數解 (0,6)、(1,4)、(2,2)、(3,0)",
@@ -89,7 +91,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：二元一次式的化簡與代入求值",
           "problem_md": "先化簡 $2(3x - y + 1) - 3(x - 2y + 4)$，再求當 $x = 2,\\ y = -1$ 時的值。",
           "solution_md": "1. 去括號並合併同類項：\n$$\\text{原式} = 6x - 2y + 2 - 3x + 6y - 12 = (6-3)x + (-2+6)y + (2-12) = 3x + 4y - 10$$\n2. 代入 $x = 2,\\ y = -1$：\n$$3(2) + 4(-1) - 10 = 6 - 4 - 10 = -8$$",
@@ -162,7 +164,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：情境列式與正整數解個數",
           "problem_md": "小琪想買單價 $15$ 元的原子筆 $x$ 枝與單價 $25$ 元的螢光筆 $y$ 枝，總共花了 $190$ 元（兩種筆至少都要買 $1$ 枝）。\n(1) 請依題意列出二元一次方程式。\n(2) 請問共有幾種不同的購買組合？",
           "hint_md": "「兩種筆至少都要買 $1$ 枝」代表 $x, y$ 必須是正整數，先將方程式同除以 $5$ 化簡再列表！",
@@ -174,7 +176,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一組數是二元一次方程式 $3x - 2y = 12$ 的解？",
@@ -189,7 +191,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "已知 $x = 3,\\ y = -2$ 是方程式 $ax + 5y = 11$ 的一組解，則 $a = $ ____。",
@@ -198,7 +200,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "已知 $x, y$ 皆為**正整數**，則二元一次方程式 $2x + 3y = 20$ 共有幾組解？",
@@ -213,7 +215,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "小琪用 $200$ 元買每枝 $15$ 元的原子筆 $x$ 枝與每枝 $25$ 元的螢光筆 $y$ 枝，恰好把錢花完。若 $x, y$ 皆為正整數，試列出二元一次方程式並求出所有可能的 $(x, y)$ 組合。",

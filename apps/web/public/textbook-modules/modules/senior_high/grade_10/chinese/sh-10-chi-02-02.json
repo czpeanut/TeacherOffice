@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "chinese",
     "subject_name": "國文",
     "unit_code": "2",
@@ -24,8 +25,10 @@
       "108課綱",
       "學測核心選文"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 40
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -74,7 +77,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-datong-xiaokang",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-2-1：〈大同與小康〉儒家政治理想二元層次圖",
           "alt_text": "呈現儒家大道之行的大同世界與大道既隱後以禮義為紀的小康社會之對比結構",
@@ -93,7 +96,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：〈大同與小康〉通假字、讀音與文意精準判斷",
           "problem_md": "閱讀選段：\n> 「大道之行也，天下為公，選賢與能，講信修睦。故人不獨親其親，不獨子其子。……矜、寡、孤、獨、廢疾者皆有所養。男有分，女有歸。」\n\n1. 請寫出「選賢與能」之「與」與「矜、寡、孤、獨」之「矜」的通假字、正確讀音與意義。\n2. 解釋「人不獨親其親，不獨子其子」中前後兩個「親」與「子」在詞性上有何不同？",
           "hint_md": "利用古代無標點文本常見的通假現象，以及漢語動詞帶賓語時的意動用法來分析。",
@@ -155,7 +158,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-regulated-verse",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 2-2-2：古典詩體裁快速判別流程圖",
           "alt_text": "透過句數與字數、押韻平仄、律詩頷頸聯對仗三步驟判斷古體詩與近體詩的流程圖",
@@ -174,7 +177,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：律詩章法與「頷聯、頸聯對仗」賞析（王維〈山居秋暝〉）",
           "problem_md": "閱讀王維五言律詩〈山居秋暝〉：\n> 「空山新雨後，天氣晚來秋。（首聯）\n> 明月松間照，清泉石上流。（頷聯）\n> 竹喧歸浣女，蓮動下漁舟。（頸聯）\n> 隨意春芳歇，王孫自可留。（尾聯）」\n\n1. 本詩押什麼韻？第一句「空山新雨後」有沒有押韻？\n2. 指出頷聯與頸聯是如何「工整對仗」與「動靜交融」的？\n3. 尾聯用典表達了詩人什麼樣的心志？",
           "hint_md": "檢查偶數句尾字（秋、流、舟、留）的韻母與聲調；觀察頸聯「竹喧／蓮動」分別透過聽覺與視覺先寫什麼、後寫什麼（倒裝手法）。",
@@ -182,7 +185,7 @@
           "answer_md": "1. 尤韻一韻到底，首句不入韻；2. 頷聯以靜襯動，頸聯先果後因、以動襯靜；3. 反用〈招隱士〉典故，表達歸隱山林之志"
         },
         {
-          "example_id": "ex-03",
+          "example_id": "e2-2",
           "title": "範例 3：律詩殘缺對仗句重組實戰",
           "problem_md": "某首七言律詩的頸聯上句為：「**星垂平野闊**」（此處為五言律詩杜甫〈旅夜書懷〉頷聯，改作五言練習），請問下列哪一句最適合作為它的下句以構成工整對仗與完整意境？\n- (A) 大江日夜流\n- (B) 月湧大江流\n- (C) 孤帆一片來\n- (D) 清風水面生",
           "hint_md": "檢查詞性與結構對應：「星（名）＋ 垂（動）＋ 平野（名詞組）＋ 闊（形）」，並留意平仄相對與氣勢呼應。",
@@ -194,7 +197,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於《禮記·禮運》〈大同與小康〉的文意與字詞，下列敘述何者**正確**？",
@@ -209,7 +212,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於唐代「近體詩」的格律規範，下列敘述何者**正確**？",
@@ -224,7 +227,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "下列是一首七言律詩的中間兩聯，但順序被打亂了，請根據**律詩對仗與起承轉合**的原則選出正確的排列組合：\n甲：無邊落木蕭蕭下\n乙：萬里悲秋常作客\n丙：百年多病獨登臺\n丁：不盡長江滾滾來\n（杜甫〈登高〉）",
@@ -239,7 +242,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "〈大同與小康〉中分別描繪了「大道之行（大同）」與「大道既隱（小康）」兩種社會面貌。請從**「政權傳承方式」**與**「維持社會秩序的憑藉」**這兩個面向，簡述大同與小康的差異。",

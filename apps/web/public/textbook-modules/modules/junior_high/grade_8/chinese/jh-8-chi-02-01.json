@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "chinese",
     "subject_name": "國文",
     "unit_code": "2",
@@ -22,9 +23,10 @@
       "會考寫作",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 35
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -73,10 +75,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-argument-triangle",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-1-1：論說文「論點—論據—論證」邏輯架構與段落推進圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 8}}}%%\nflowchart TD\n  T[\"提出議題與中心論點\"] --> P1[\"分論點一\"]\n  T --> P2[\"分論點二\"]\n  P1 --> E1[\"論據：事實案例 + 名言道理\"]\n  P2 --> E2[\"論據：正反對比 + 設喻說理\"]\n  E1 --> A1[\"論證分析：<br/>扣回論點（由此可見…）\"]\n  E2 --> A2[\"論證分析：回應質疑（然而…）\"]\n  A1 --> C[\"結論：重申主張、展望未來\"]\n  A2 --> C"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 8}}}%%\nflowchart TD\n  T[\"提出議題與中心論點\"] --> P1[\"分論點一\"]\n  T --> P2[\"分論點二\"]\n  P1 --> E1[\"論據：事實案例 + 名言道理\"]\n  P2 --> E2[\"論據：正反對比 + 設喻說理\"]\n  E1 --> A1[\"論證分析：<br/>扣回論點（由此可見…）\"]\n  E2 --> A2[\"論證分析：回應質疑（然而…）\"]\n  A1 --> C[\"結論：重申主張、展望未來\"]\n  A2 --> C",
+          "alt_text": "論說文「論點—論據—論證」邏輯架構與段落推進圖"
         }
       ],
       "common_mistakes": [
@@ -91,7 +94,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：拆解古典說理散文的「三要素」",
           "problem_md": "閱讀劉蓉〈習慣說〉節錄：\n「蓉少時，讀書養晦堂之西偏一室。俛而讀，仰而思；思而弗得，輒起繞室以旋。室有窪，徑尺，浸淫日廣。每履之，足苦躓焉。既久而遂安之。一日，父來室中，顧而笑曰：『一室之不治，何以天下國家為？』命童子取土平之。後蓉復履其地，蹶然以驚，如土忽隆起者。俯視，地坦然，則既平矣。已而復然。又久，而後安之。\n噫！習之中人甚矣哉！……故君子之學貴慎始。」\n\n請依論說文三要素拆解這篇文章的：**中心論點**、**論據**與**論證方法**。",
           "hint_md": "先找出文末「噫！」之後直接點明主旨的句子，再看作者用什麼經歷來類比這個道理。",
@@ -142,10 +145,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-pros-cons-flow",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 2-1-2：正反論證與讓步駁論寫作思維路徑",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  Claim[\"明確提出中心論點\"] --> Pos[\"正面論證：舉例與益處分析\"]\n  Claim --> Con[\"讓步承認反方合理處（固然…）\"]\n  Pos --> Hyp[\"反面假設：<br/>若不如此之後果（倘若…）\"]\n  Con --> Rebut[\"轉折駁論：<br/>點出反方盲點（然而…）\"]\n  Hyp --> End[\"正反收束：得出更周延的結論\"]\n  Rebut --> End"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  Claim[\"明確提出中心論點\"] --> Pos[\"正面論證：舉例與益處分析\"]\n  Claim --> Con[\"讓步承認反方合理處（固然…）\"]\n  Pos --> Hyp[\"反面假設：<br/>若不如此之後果（倘若…）\"]\n  Con --> Rebut[\"轉折駁論：<br/>點出反方盲點（然而…）\"]\n  Hyp --> End[\"正反收束：得出更周延的結論\"]\n  Rebut --> End",
+          "alt_text": "正反論證與讓步駁論寫作思維路徑"
         }
       ],
       "common_mistakes": [
@@ -160,7 +164,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：將單薄說理升級為「正反並陳＋讓步駁論」",
           "problem_md": "小安寫了一段關於「人工智慧（AI）與學習」的議論草稿：\n> 「我們不應該依賴 AI 寫作業，因為如果一直用 AI，大腦就不會思考，這樣考試就考不好，而且抄襲是不對的。所以學生要自己動腦。」\n\n請指出這段草稿在論證上的不足，並示範如何運用**讓步轉折**與**正反對比**改寫成具說服力的段落。",
           "hint_md": "草稿只從單一角度禁止使用 AI，語氣像訓話；試著先肯定 AI 的便利性（讓步），再轉折分析「過度依賴」與「善用輔助」的差別（正反對比）。",
@@ -172,7 +176,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在論說文的三要素中，下列哪一項屬於「**道理論據**」而非「事實論據」？",
@@ -187,7 +191,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "「讀書就像掘井，若在十個地方各挖一丈卻不深耕，終究見不到甘泉；唯有鎖定一處持續深挖，方能湧出清冽井水。做學問也是如此，貴在專一與恆心。」這段話主要運用了哪一種論證方法？",
@@ -202,7 +206,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "閱讀下列短文，判斷作者的寫作策略與核心立場為何？\n\n> 「不可諱言，嚴格的標準化測驗確實提供了一個相對公平、有效率的篩選機制，讓資源有限的學生也有機會憑努力脫穎而出。然而，當我們將所有學習成果都簡化為一張考卷上的數字時，孩子對知識的好奇心與跨領域解決問題的能力，往往也在反覆刷題中被消磨殆盡。因此，評量不該只有單一尺規，而須納入多元實作與歷程觀察。」",
@@ -217,7 +221,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "假設你的中心論點是「**失敗並非終點，而是通往成熟的必要養分**」。請運用「**反面假設法**」（例如「倘若……那麼……」、「如果一味害怕……就會……」），寫出一句約 30–50 字的論證句子，反襯出勇敢面對失敗的重要性。",

@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "3",
@@ -23,12 +24,13 @@
       "108課綱",
       "會考必考"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 40
   },
   "prerequisites": [
     "jh-8-math-04-01",
     "jh-9-math-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -72,7 +74,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-parabola-shift",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：拋物線 y = ½ x² 平移向右 h 單位、向上 k 單位形成 y = ½(x - h)² + k",
           "alt_text": "坐標平面上繪製虛線拋物線 y=0.5x^2 與向右向上平移後的實線拋物線，標示頂點 (h, k) 與對稱軸 x=h",
@@ -87,7 +89,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：由頂點式判讀拋物線特徵與平移",
           "problem_md": "已知二次函數 $y = -2(x + 3)^2 + 5$，求：\n1. 其開口方向、頂點坐標、對稱軸方程式與最大（或小）值。\n2. 此圖形可由 $y = -2x^2$ 如何平移而得？",
           "hint_md": "令括號 $x + 3 = 0$ 求出 $x = -3$ 即為頂點橫坐標 $h$。",
@@ -155,7 +157,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-parabola-maxmin",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-1-2：拋物線 y = -x² + 4x + 5 = -(x - 2)² + 9 的頂點（最大值）、截距與兩 x 軸交點",
           "alt_text": "開口向下的拋物線 y = -(x-2)^2 + 9，標示頂點 (2,9)、y 軸交點 (0,5) 以及兩個 x 軸交點 (-1,0) 與 (5,0)",
@@ -170,7 +172,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：配方法與 x 軸交點個數判別",
           "problem_md": "將二次函數 $y = 2x^2 - 8x + 5$ 以配方法化為頂點式，並回答：\n1. $y$ 的最小值為何？\n2. 此圖形與 $x$ 軸有幾個交點？",
           "hint_md": "先提出二次項係數 $2$，再對 $x^2 - 4x$ 配方。",
@@ -178,7 +180,7 @@
           "answer_md": "$y=2(x-2)^2-3$；(1) 最小值 $-3$；(2) $2$ 個交點"
         },
         {
-          "example_id": "ex-03",
+          "example_id": "e2-2",
           "title": "範例 3：靠牆圍長方形花圃的最大面積",
           "problem_md": "農夫想用一條長 $40$ 公尺的圍籬，靠著一面足夠長的牆壁圍出一個長方形花圃（靠牆的一側不圍圍籬）。請問花圃的長與寬分別為多少公尺時，面積會最大？最大面積是多少平方公尺？",
           "hint_md": "設垂直牆面的寬度為 $x$ 公尺，則平行牆面的長度為 $(40 - 2x)$ 公尺。",
@@ -190,7 +192,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "將二次函數 $y = -3x^2$ 的圖形向右平移 $2$ 個單位，再向下平移 $5$ 個單位，所得新拋物線的方程式為何？",
@@ -205,7 +207,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "二次函數 $y = x^2 - 6x + 11$ 的最小值為多少？",
@@ -214,7 +216,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "已知二次函數 $y = x^2 - 4x + 7$，若自變數 $x$ 的範圍限制在 $3 \\le x \\le 5$ 之間，求此範圍內 $y$ 的最大值與最小值。",

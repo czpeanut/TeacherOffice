@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 12,
-    "semester": "加深加廣",
+    "semester": "上",
+    "course_type": "加深加廣選修",
     "subject": "geography",
     "subject_name": "地理",
     "unit_code": "1",
@@ -29,7 +30,8 @@
     ],
     "estimated_minutes": 50
   },
-  "prerequisites": [
+  "prerequisites": [],
+  "prerequisite_notes": [
     "地理資訊系統（GIS）圖層疊合與空間分析基礎",
     "全球氣候變遷成因、溫室效應與永續發展概念"
   ],
@@ -111,17 +113,18 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-spectral-ndvi-svg",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：典型地物光譜反射率曲線與 NDVI 判讀原理示意圖",
           "alt_text": "座標圖顯示健康植被在紅光波段（0.6至0.7微米）反射率低、在近紅外光波段（0.7至1.1微米）反射率急遽升高的紅邊效應，並對照乾燥裸土與清澈水體的反射率曲線",
           "code": "<svg viewBox=\"0 0 640 300\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <text x=\"320\" y=\"20\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1e293b\">典型地物光譜反射率曲線與 NDVI 判讀原理</text>\n  <!-- Spectral band shading -->\n  <rect x=\"70\" y=\"42\" width=\"120\" height=\"203\" fill=\"#eff6ff\"/>\n  <rect x=\"190\" y=\"42\" width=\"60\" height=\"203\" fill=\"#fef2f2\"/>\n  <rect x=\"250\" y=\"42\" width=\"240\" height=\"203\" fill=\"#fffbeb\"/>\n  <!-- Band headers -->\n  <text x=\"130\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">藍 / 綠光波段</text>\n  <text x=\"220\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#b91c1c\">紅光</text>\n  <text x=\"220\" y=\"66\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b91c1c\">(Red)</text>\n  <text x=\"370\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b45309\">近紅外光波段 (NIR)</text>\n  <!-- Horizontal grid lines (0% at y=245, 50% at y=70, step=35px per 10%) -->\n  <line x1=\"70\" y1=\"210\" x2=\"490\" y2=\"210\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"70\" y1=\"175\" x2=\"490\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"70\" y1=\"140\" x2=\"490\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"70\" y1=\"105\" x2=\"490\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <line x1=\"70\" y1=\"70\" x2=\"490\" y2=\"70\" stroke=\"#cbd5e1\" stroke-width=\"0.9\"/>\n  <!-- Visible / NIR divider -->\n  <line x1=\"250\" y1=\"42\" x2=\"250\" y2=\"245\" stroke=\"#94a3b8\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/>\n  <!-- Axes -->\n  <line x1=\"70\" y1=\"42\" x2=\"70\" y2=\"245\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <line x1=\"70\" y1=\"245\" x2=\"495\" y2=\"245\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <!-- Y-axis ticks & label -->\n  <text x=\"62\" y=\"249\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#475569\">0%</text>\n  <text x=\"62\" y=\"214\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#475569\">10%</text>\n  <text x=\"62\" y=\"179\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#475569\">20%</text>\n  <text x=\"62\" y=\"144\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#475569\">30%</text>\n  <text x=\"62\" y=\"109\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#475569\">40%</text>\n  <text x=\"62\" y=\"74\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#475569\">50%</text>\n  <text x=\"22\" y=\"145\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#334155\" transform=\"rotate(-90 22 145)\">光譜反射率 (%)</text>\n  <!-- X-axis ticks & label (0.4 to 1.1 um, 60px per 0.1 um) -->\n  <text x=\"70\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">0.4</text>\n  <text x=\"130\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">0.5</text>\n  <text x=\"190\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">0.6</text>\n  <text x=\"250\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">0.7</text>\n  <text x=\"310\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">0.8</text>\n  <text x=\"370\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">0.9</text>\n  <text x=\"430\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">1.0</text>\n  <text x=\"490\" y=\"262\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">1.1</text>\n  <text x=\"280\" y=\"284\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#334155\">電磁波波長 (μm)</text>\n  <!-- Annotation box in clean upper-left space -->\n  <rect x=\"78\" y=\"74\" width=\"164\" height=\"56\" rx=\"6\" fill=\"#ffffff\" fill-opacity=\"0.95\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"160\" y=\"91\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#15803d\">NDVI 判讀關鍵（紅邊效應）</text>\n  <text x=\"160\" y=\"107\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">健康植被吸收 Red、高反射 NIR</text>\n  <text x=\"160\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">兩波段差距越大，NDVI 越高</text>\n  <!-- Spectral curves -->\n  <!-- Healthy vegetation -->\n  <path d=\"M 70,231 C 105,226 135,196 160,196 C 185,196 205,224 222,224 C 248,224 262,115 295,88 C 335,78 415,82 490,98\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2.8\"/>\n  <!-- Dry bare soil -->\n  <path d=\"M 70,210 Q 250,165 490,138\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2.4\" stroke-dasharray=\"6,3\"/>\n  <!-- Clear water -->\n  <path d=\"M 70,224 Q 130,218 190,232 Q 250,242 490,242\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.5\"/>\n  <!-- Right-side curve labels (zero overlap) -->\n  <text x=\"500\" y=\"96\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#15803d\">健康植被</text>\n  <text x=\"500\" y=\"110\" font-size=\"14\" fill=\"#166534\">（NDVI 高，近 +1）</text>\n  <text x=\"500\" y=\"136\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#a16207\">乾燥裸土</text>\n  <text x=\"500\" y=\"150\" font-size=\"14\" fill=\"#854d0e\">（NDVI 趨近 0）</text>\n  <text x=\"500\" y=\"236\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0284c7\">清澈水體</text>\n  <text x=\"500\" y=\"250\" font-size=\"14\" fill=\"#0369a1\">（NDVI 常為負值）</text>\n</svg>"
         },
         {
-          "visual_id": "vis-rs-workflow-mermaid",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 1-1-2：遙感探測資料獲取與空間決策標準流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 24, 'padding': 6}}}%%\nflowchart TD\n  A[地表電磁波反射/輻<br/>射] --> B[衛星/無人機感測器<br/>接收]\n  B --> C[輻射校正與幾何糾正]\n  C --> D[波段運算與影像判釋]\n  D --> E[匯入 GIS 圖層<br/>疊合分析]\n  E --> F[環境監測與政策決策]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 24, 'padding': 6}}}%%\nflowchart TD\n  A[地表電磁波反射/輻<br/>射] --> B[衛星/無人機感測器<br/>接收]\n  B --> C[輻射校正與幾何糾正]\n  C --> D[波段運算與影像判釋]\n  D --> E[匯入 GIS 圖層<br/>疊合分析]\n  E --> F[環境監測與政策決策]",
+          "alt_text": "遙感探測資料獲取與空間決策標準流程圖"
         }
       ],
       "common_mistakes": [
@@ -136,7 +139,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：常態化差異植生指標（NDVI）計算與地表變遷判讀",
           "problem_md": "研究人員取得臺灣中部某山區聚落周邊同一塊坡地於 2020 年與 2024 年同季節之衛星多光譜反射率資料如下：\n- **2020 年**：紅光反射率 $\\text{Red} = 0.08$，近紅外光反射率 $\\text{NIR} = 0.42$\n- **2024 年**：紅光反射率 $\\text{Red} = 0.22$，近紅外光反射率 $\\text{NIR} = 0.26$\n\n請分別計算該坡地於 2020 年與 2024 年的 $\\text{NDVI}$ 數值（四捨五入至小數點後兩位），並推論該地區最可能發生何種土地利用或環境變遷？",
           "hint_md": "代入公式 $\\text{NDVI} = \\frac{\\text{NIR} - \\text{Red}}{\\text{NIR} + \\text{Red}}$，並觀察紅光反射率上升與近紅外光反射率下降的意義。",
@@ -198,7 +201,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-eo-timeline",
+          "visual_id": "v2-1",
           "kind": "timeline",
           "caption": "圖 1-1-3：全球對地觀測與臺灣福衛計畫重要發展里程碑",
           "events": [
@@ -232,13 +235,15 @@
               "title": "福衛七號（FORMOSAT-7）布署",
               "description": "利用 GNSS 掩星觀測技術反演大氣溫濕度垂直剖面，大幅提升颱風路徑與極端降雨預報準確度。"
             }
-          ]
+          ],
+          "alt_text": "全球對地觀測與臺灣福衛計畫重要發展里程碑"
         },
         {
-          "visual_id": "vis-3s-climate-mermaid",
+          "visual_id": "v2-2",
           "kind": "mermaid",
           "caption": "圖 1-1-4：3S 空間資訊科技整合氣候災害監測架構圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 24, 'padding': 6}}}%%\nflowchart TD\n  RS[RS 遙感探測：<br/>獲取影像與形變] --> GIS[GIS 地理資訊系統：<br/>疊圖與風險計算]\n  GNSS[GNSS 全球導航衛星：<br/>精準定位與掩星觀測] --> GIS\n  GIS --> M1[高溫熱島與旱澇熱點<br/>圖]\n  GIS --> M2[災害預警與疏散路徑<br/>規劃]\n  GIS --> M3[長期環境變遷與調適<br/>成效追蹤]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 24, 'padding': 6}}}%%\nflowchart TD\n  RS[RS 遙感探測：<br/>獲取影像與形變] --> GIS[GIS 地理資訊系統：<br/>疊圖與風險計算]\n  GNSS[GNSS 全球導航衛星：<br/>精準定位與掩星觀測] --> GIS\n  GIS --> M1[高溫熱島與旱澇熱點<br/>圖]\n  GIS --> M2[災害預警與疏散路徑<br/>規劃]\n  GIS --> M3[長期環境變遷與調適<br/>成效追蹤]",
+          "alt_text": "3S 空間資訊科技整合氣候災害監測架構圖"
         }
       ],
       "common_mistakes": [
@@ -253,7 +258,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：複合型海岸災害監測之遙測感測器選用情境",
           "problem_md": "某沿海縣市受全球暖化影響，近年面臨「夏季強降雨期間排水不及淹水」與「長年地下水超抽導致地層下陷」雙重威脅。地方政府欲透過遙感探測建置監測機制：\n1. 在颱風豪雨期間雲層極厚的情況下，應優先調閱哪一種感測器影像以快速繪製淹水範圍？\n2. 若欲追蹤該沿海鄉鎮過去 5 年每年數公分的累積地層下陷分布，應採用哪一項空間測量技術最為合適？",
           "hint_md": "思考「穿透雲層與水面反射特性」及「高精度垂直微變位監測」分別對應哪類主動式微波技術。",
@@ -333,17 +338,18 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-adaptation-sponge-city-svg",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-1-5：傳統灰色排水與海綿城市（藍綠調適）空間機制對照剖面圖",
           "alt_text": "左右對照剖面圖：左側顯示傳統都市建築與不透水柏油路面導致強熱島蓄熱、地表逕流暴增與地下排水管超負荷積水；右側顯示綠屋頂、行道樹、透水鋪面、滯洪濕地與雨水下滲補注，達成降溫與緩衝強降雨的調適功能",
           "code": "<svg viewBox=\"0 0 640 270\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arrowRedUp\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L6,3 z\" fill=\"#dc2626\"/>\n    </marker>\n    <marker id=\"arrowBlueDown\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L6,3 z\" fill=\"#0284c7\"/>\n    </marker>\n    <marker id=\"arrowTealUp\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L6,3 z\" fill=\"#0d9488\"/>\n    </marker>\n  </defs>\n  <!-- Title -->\n  <text x=\"320\" y=\"20\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1e293b\">都市氣候調適對照：傳統灰色基礎設施 vs. 海綿城市藍綠基礎設施</text>\n  <!-- LEFT PANEL: Traditional Impervious City -->\n  <rect x=\"18\" y=\"34\" width=\"292\" height=\"222\" rx=\"8\" fill=\"#fff7ed\" stroke=\"#fdba74\" stroke-width=\"1.4\"/>\n  <rect x=\"28\" y=\"42\" width=\"272\" height=\"24\" rx=\"5\" fill=\"#fee2e2\"/>\n  <text x=\"164\" y=\"58\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#991b1b\">傳統都市：不透水鋪面＋單一管線排水</text>\n  <!-- Building Left -->\n  <rect x=\"32\" y=\"105\" width=\"48\" height=\"75\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <rect x=\"40\" y=\"118\" width=\"12\" height=\"14\" fill=\"#e2e8f0\"/>\n  <rect x=\"60\" y=\"118\" width=\"12\" height=\"14\" fill=\"#e2e8f0\"/>\n  <rect x=\"40\" y=\"142\" width=\"12\" height=\"14\" fill=\"#e2e8f0\"/>\n  <rect x=\"60\" y=\"142\" width=\"12\" height=\"14\" fill=\"#e2e8f0\"/>\n  <!-- Impervious asphalt & soil -->\n  <rect x=\"80\" y=\"170\" width=\"218\" height=\"12\" fill=\"#475569\"/>\n  <rect x=\"32\" y=\"182\" width=\"266\" height=\"52\" fill=\"#d6d3d1\"/>\n  <!-- Overloaded underground pipe -->\n  <rect x=\"95\" y=\"196\" width=\"190\" height=\"14\" rx=\"4\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.2\"/>\n  <!-- Heat island upward arrows -->\n  <line x1=\"145\" y1=\"164\" x2=\"145\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#arrowRedUp)\"/>\n  <line x1=\"185\" y1=\"164\" x2=\"185\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#arrowRedUp)\"/>\n  <text x=\"190\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b91c1c\">柏油高蓄熱 → 都市熱島加劇</text>\n  <!-- Surface runoff arrow -->\n  <line x1=\"105\" y1=\"163\" x2=\"268\" y2=\"163\" stroke=\"#0284c7\" stroke-width=\"2.4\" marker-end=\"url(#arrowBlueDown)\"/>\n  <text x=\"210\" y=\"152\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0369a1\">快速地表逕流</text>\n  <text x=\"190\" y=\"227\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e3a8a\">管線超負荷溢流 → 積水內澇</text>\n  <!-- RIGHT PANEL: Sponge City / NbS -->\n  <rect x=\"330\" y=\"34\" width=\"292\" height=\"222\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#86efac\" stroke-width=\"1.4\"/>\n  <rect x=\"340\" y=\"42\" width=\"272\" height=\"24\" rx=\"5\" fill=\"#dcfce7\"/>\n  <text x=\"476\" y=\"58\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#166534\">海綿城市：透水鋪面＋滯洪綠帶＋通風廊道</text>\n  <!-- Green Building Right -->\n  <rect x=\"344\" y=\"105\" width=\"48\" height=\"75\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <rect x=\"344\" y=\"98\" width=\"48\" height=\"7\" fill=\"#22c55e\"/>\n  <rect x=\"352\" y=\"118\" width=\"12\" height=\"14\" fill=\"#f8fafc\"/>\n  <rect x=\"372\" y=\"118\" width=\"12\" height=\"14\" fill=\"#f8fafc\"/>\n  <rect x=\"352\" y=\"142\" width=\"12\" height=\"14\" fill=\"#f8fafc\"/>\n  <rect x=\"372\" y=\"142\" width=\"12\" height=\"14\" fill=\"#f8fafc\"/>\n  <!-- Street Tree -->\n  <rect x=\"414\" y=\"150\" width=\"7\" height=\"30\" fill=\"#78350f\"/>\n  <circle cx=\"417.5\" cy=\"140\" r=\"16\" fill=\"#16a34a\"/>\n  <!-- Permeable pavement -->\n  <rect x=\"438\" y=\"170\" width=\"82\" height=\"12\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.2\" stroke-dasharray=\"4,2\"/>\n  <!-- Soil & Retention Wetland -->\n  <rect x=\"344\" y=\"182\" width=\"266\" height=\"52\" fill=\"#d6d3d1\"/>\n  <path d=\"M 520,170 L 535,196 L 595,196 L 610,170 Z\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"1.4\"/>\n  <!-- Cooling evapotranspiration arrows -->\n  <line x1=\"418\" y1=\"120\" x2=\"418\" y2=\"95\" stroke=\"#0d9488\" stroke-width=\"2\" marker-end=\"url(#arrowTealUp)\"/>\n  <line x1=\"565\" y1=\"164\" x2=\"565\" y2=\"134\" stroke=\"#0d9488\" stroke-width=\"2\" marker-end=\"url(#arrowTealUp)\"/>\n  <text x=\"505\" y=\"92\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f766e\">綠屋頂與水綠蒸散 → 有效降溫</text>\n  <!-- Infiltration arrows -->\n  <line x1=\"462\" y1=\"184\" x2=\"462\" y2=\"212\" stroke=\"#0284c7\" stroke-width=\"2\" marker-end=\"url(#arrowBlueDown)\"/>\n  <line x1=\"496\" y1=\"184\" x2=\"496\" y2=\"212\" stroke=\"#0284c7\" stroke-width=\"2\" marker-end=\"url(#arrowBlueDown)\"/>\n  <text x=\"460\" y=\"228\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0369a1\">透水下滲補注地下水</text>\n  <text x=\"565\" y=\"118\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0369a1\">滯洪濕地</text>\n  <text x=\"565\" y=\"131\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0369a1\">蓄洪減災</text>\n</svg>"
         },
         {
-          "visual_id": "vis-adaptation-planning-mermaid",
+          "visual_id": "v3-2",
           "kind": "mermaid",
           "caption": "圖 1-1-6：空間資訊科技輔助氣候調適規劃決策循環圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 24, 'padding': 6}}}%%\nflowchart TD\n  S1[RS 監測熱島與淹<br/>水變遷] --> S2[GIS 疊合危害/暴露/脆弱<br/>度]\n  S2 --> S3[辨識高風險優先調適<br/>熱區]\n  S3 --> S4[選用保護/順應/撤退或 <br/>NbS]\n  S4 --> S5[定期遙測追蹤調適成<br/>效]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 24, 'padding': 6}}}%%\nflowchart TD\n  S1[RS 監測熱島與淹<br/>水變遷] --> S2[GIS 疊合危害/暴露/脆弱<br/>度]\n  S2 --> S3[辨識高風險優先調適<br/>熱區]\n  S3 --> S4[選用保護/順應/撤退或 <br/>NbS]\n  S4 --> S5[定期遙測追蹤調適成<br/>效]",
+          "alt_text": "空間資訊科技輔助氣候調適規劃決策循環圖"
         }
       ],
       "common_mistakes": [
@@ -358,7 +364,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：IPCC 氣候風險評估與高脆弱度熱區調適決策",
           "problem_md": "某沿海縣市進行高溫熱浪與淹水氣候風險評估，運用遙測地表溫度圖、淹水潛勢圖與人口普查資料疊合後，發現甲、乙兩行政區的空間指標如下：\n- **甲區（新興海埔重劃區）**：面臨強降雨淹水危害度「高」，區內有密集高科技廠房與年輕雙薪家庭（資產暴露度高），但建築較新、排水抽水設施完善且居民行動與防災資訊取得能力強（社會脆弱度低）。\n- **乙區（傳統沿海養殖老舊聚落）**：同樣面臨淹水與熱浪危害度「高」，雖總產值低於甲區，但老舊平房比例高、高齡獨居長者佔比超過 $28\\%$，且長期地層下陷使排水困難（脆弱度極高）。\n\n請問依據空間正義與氣候調適原則，政府對乙區應優先配置何種調適策略組合，而非單純只替甲區加高防洪牆？",
           "hint_md": "回顧氣候風險公式 $\\text{風險} = \\text{危害度} \\times \\text{暴露度} \\times \\text{脆弱度}$，分析高脆弱度社區的社會與空間限制，思考「順應＋NbS＋社福預警」的結合。",
@@ -370,7 +376,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "某研究團隊在極端颱風暴雨侵襲臺灣東部期間，希望在「濃厚雲層覆蓋且可能為夜間」的條件下，第一時間掌握河川下游平原的實際淹水範圍。下列哪一種遙感探測工具最適合用於此項即時判釋任務？",
@@ -385,7 +391,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在遙感探測常用的「標準假色影像」（將近紅外光 NIR 波段對應紅色通道、紅光對應綠色通道、綠光對應藍色通道）中，某山區於災後多時期影像比對時，部分原本呈現「鮮紅色」的林地轉變為「灰白色」。此影像變化最可能代表該區發生了什麼現象？",
@@ -400,7 +406,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "某農林研究員取得一塊農地於乾旱前、後的衛星影像光譜反射率資料：乾旱前紅光（$\\text{Red}$）反射率為 $0.10$、近紅外光（$\\text{NIR}$）反射率為 $0.50$；乾旱後紅光反射率升為 $0.25$、近紅外光反射率降為 $0.35$。關於該農地乾旱前後 $\\text{NDVI}$ 變化之敘述，何者**正確**？",
@@ -415,7 +421,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "面對全球海平面上升與極端強降雨加劇，某都市規劃團隊決議放棄傳統「單純加高河川水泥堤防」的做法，轉而推動拆除部分阻水設施、闢建河川行水區人工濕地，並在市區擴大透水鋪面與綠帶通風廊道。下列關於此規劃轉向的分析，何者**最正確**？",
@@ -430,7 +436,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-05",
+      "exercise_id": "ex5",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "某直轄市環保局與都發局欲共同制定「夏季高溫熱浪調適計畫」，計畫運用空間資訊科技找出最需要優先設置遮陽綠帶、噴霧降溫設施與社區避暑中心的高風險鄰里。請說明該團隊應如何整合「遙感探測（RS）」與「地理資訊系統（GIS）」兩項技術，並依據 IPCC 氣候風險三要素（危害度、暴露度、脆弱度）簡述圖層疊合的分析邏輯（約 60–100 字）。",

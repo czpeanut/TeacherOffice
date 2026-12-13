@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "2",
@@ -22,8 +23,10 @@
       "108課綱",
       "會考進階"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 45
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -66,7 +69,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-past-perfect-timeline",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-1-1：過去完成式（先發生）與過去簡單式（後發生）時間軸對照",
           "alt_text": "時間軸顯示較早的過去使用過去完成式 had + p.p.，較晚的過去參考點使用過去簡單式 V-ed，最右方為現在 Now",
@@ -85,7 +88,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：克漏字情境判斷過去動作先後",
           "problem_md": "單選題：*When Emma got to the bakery, all the strawberry cakes ______, so she bought a chocolate one instead.*\n(A) have been sold out  (B) were selling out  (C) had been sold out  (D) would be sold out",
           "hint_md": "先結合「過去完成式」與上一單元學過的「被動語態」：蛋糕在 Emma 到達 (`got`) **之前**就已經「被賣光」。",
@@ -93,7 +96,7 @@
           "answer_md": "(C)"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：until 與過去完成式的否定搭配",
           "problem_md": "單選題：*Kevin told me that he ______ a real snowstorm before he visited Hokkaido last winter.*\n(A) has never seen  (B) had never seen  (C) never sees  (D) would never see",
           "hint_md": "主要子句 `told` 與從屬子句 `visited` 皆為過去時態，表示在「去年冬天去北海道之前」的累積經驗。",
@@ -144,10 +147,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-conditional-flow",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 2-1-2：If 條件句真實與假設語氣快速判別樹",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  IF[看到 If 條件句] --> REAL{情境是否為現在/未來可能發生?}\n  REAL -->|是 真實條件| R1[If 子句: 現在簡單式]\n  R1 --> R2[主句: will <br/>/ can + V 或祈使句]\n  REAL -->|否 與現在事實相反| U1[If 子句:<br/> 過去式 / be 動詞用 were]\n  U1 --> U2[主句: would <br/>/ could / might + V]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  IF[看到 If 條件句] --> REAL{情境是否為現在/未來可能發生?}\n  REAL -->|是 真實條件| R1[If 子句: 現在簡單式]\n  R1 --> R2[主句: will <br/>/ can + V 或祈使句]\n  REAL -->|否 與現在事實相反| U1[If 子句:<br/> 過去式 / be 動詞用 were]\n  U1 --> U2[主句: would <br/>/ could / might + V]",
+          "alt_text": "If 條件句真實與假設語氣快速判別樹"
         }
       ],
       "common_mistakes": [
@@ -162,7 +166,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：真實條件句與假設語氣對比判斷",
           "problem_md": "單選題：*If I ______ a million dollars right now, I ______ a big animal shelter for stray dogs. Sadly, I only have five hundred dollars in my bank account.*\n(A) have; will build  (B) had; would build  (C) had; built  (D) would have; built",
           "hint_md": "後句 `Sadly, I only have five hundred dollars...` 明確點出這與「現在事實相反」！",
@@ -170,7 +174,7 @@
           "answer_md": "(B)"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：`wish` 表達與現在事實相反的遺憾",
           "problem_md": "單選題：*It's raining heavily outside, and we forgot our umbrellas. I really wish it ______ sunny right now.*\n(A) is  (B) was being  (C) were  (D) will be",
           "hint_md": "外面正在下大雨，卻希望「現在是晴天」，明顯與現在事實相反。",
@@ -182,7 +186,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "By the time the firefighters arrived at the building, the fire ______ out by the neighbors.",
@@ -197,7 +201,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "If I ______ taller, I could reach the top shelf without using a chair.",
@@ -212,7 +216,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "Jason looked very tired at the meeting because he ______ on the report for twelve hours before it started.",
@@ -227,7 +231,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "In the story, the prince says to the frog, \"I wish I ______ understand your language, but I don't.\"",

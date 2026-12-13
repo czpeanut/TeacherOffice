@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "1",
@@ -22,8 +23,10 @@
       "除法原理",
       "108課綱"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -77,7 +80,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-poly-anatomy",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：多項式分類與次數樹狀結構圖",
           "alt_text": "多項式分為常數多項式與非常數多項式的分類樹狀圖",
@@ -96,7 +99,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：多項式加減與係數比較",
           "problem_md": "已知 $A = 3x^2 - 5x + 2$，$B = -x^2 + 4x - 7$，求 $2A - 3B$。",
           "hint_md": "先分別乘上倍數並注意去括號變號，再合併同類項。",
@@ -147,7 +150,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-poly-long-div",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-2-2：分離係數法長除法示範 $(2x^2 + 3x - 5) \\div (x - 1)$",
           "alt_text": "使用分離係數法計算 (2x^2 + 3x - 5) 除以 (x - 1) 得商式 2x+5 餘式 0 的直式步驟",
@@ -162,7 +165,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：利用除法原理反推除式或被除式",
           "problem_md": "已知多項式 $A$ 除以 $(2x + 1)$ 得商式為 $(x - 3)$，餘式為 $5$，求多項式 $A$；若改將 $A$ 除以 $(x + 2)$，則商式與餘式分別為何？",
           "hint_md": "先利用 $A = B \\times Q + R$ 還原出 $A$，再進行一次長除法。",
@@ -174,7 +177,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於多項式 $-4x^3 + 7x - 9$ 的敘述，下列何者**正確**？",
@@ -189,7 +192,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "計算 $(2x^2 - 5x + 4) - (x^2 - 3x - 2)$ 的結果為何？",
@@ -199,7 +202,7 @@
       "answer_display": "$x^{2} - 2x + 6$"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "多項式 $2x^3 - 3x^2 + ax + 6$ 能被 $(x - 2)$ 整除，求 $a$ 的值以及商式。",

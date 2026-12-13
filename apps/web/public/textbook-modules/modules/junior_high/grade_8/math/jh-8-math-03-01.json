@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "3",
@@ -23,8 +24,10 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -68,7 +71,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-arithmetic-seq",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：等差數列相鄰項公差間隔數示意圖（從 a₁ 到 aₙ 共經過 n-1 個公差 d）",
           "alt_text": "數線上標示 a1 到 a5 之間等距間隔 d，顯示第 n 項等於首項加 n 減 1 個公差",
@@ -87,7 +90,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：兩項求公差與特定項",
           "problem_md": "已知一個等差數列的第 $5$ 項為 $17$，第 $12$ 項為 $-4$，求公差 $d$ 與第 $20$ 項 $a_{20}$。",
           "hint_md": "直接利用 $a_{12} - a_5 = (12 - 5)d$ 求出公差。",
@@ -139,7 +142,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：求項數、級數和與級數極值",
           "problem_md": "已知等差數列 $25, 21, 17, \\dots$：\n1. 求前 $10$ 項的和 $S_{10}$。\n2. 問前幾項的和最大？最大值為何？",
           "hint_md": "先求出首項 $a_1$ 與公差 $d$，第 2 題找出最後一個正數是第幾項。",
@@ -151,7 +154,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "若 $5, x, 19$ 三數成等差數列，則 $x$ 的值為何？",
@@ -166,7 +169,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "已知等差數列 $3, 7, 11, \\dots, 79$，請問此數列共有幾項？",
@@ -175,7 +178,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "一個等差級數共有 $15$ 項，已知其總和 $S_{15} = 270$，且公差 $d = 3$，請求出此級數的首項 $a_1$ 與末項 $a_{15}$。",

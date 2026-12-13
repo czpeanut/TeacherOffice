@@ -1,0 +1,367 @@
+{
+  "id": "sh-11-math-02-05",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "下",
+    "course_type": "部定必修",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "2",
+    "unit_title": "第四冊（數A 理工 / 數B 商管分流）",
+    "section_code": "2-5",
+    "section_title": "數 B 專章：圓錐截痕、單點透視與球面經緯線應用",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 3,
+    "tags": [
+      "108課綱",
+      "高二數學",
+      "數B",
+      "圓錐截痕",
+      "丹德林雙球",
+      "單點透視",
+      "球面經緯線",
+      "大圓距離"
+    ],
+    "estimated_minutes": 70
+  },
+  "learning_objectives": [
+    "理解直圓錐面與截平面夾角關係，能判別圓、橢圓、拋物線、雙曲線及退化截痕",
+    "理解丹德林雙球（Dandelin Spheres）定理的幾何意義，並能推導橢圓焦點距離和為定值",
+    "掌握單點透視圖的空間幾何要素（視點、畫面、地平線、消失點），能利用相似三角形計算投影比例與位置",
+    "熟悉地球經緯線坐標與球面幾何，能計算同經線距離、同緯線距離及跨經緯度之大圓最短航線距離"
+  ],
+  "prerequisites": [
+    "sh-11-math-01-01",
+    "sh-11-math-02-01"
+  ],
+  "prerequisite_notes": [],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：直圓錐截痕與丹德林雙球定理",
+      "highlight_box": {
+        "label": "圓錐截痕角度判別準則",
+        "content_md": "設雙直圓錐的母線與中心軸的夾角（半頂角）為 $\\alpha$（$0^\\circ < \\alpha < 90^\\circ$），截平面 $E$ 與中心軸的夾角為 $\\beta$（$0^\\circ \\le \\beta \\le 90^\\circ$）。當平面 $E$ **不通過頂點**時：\n1. **圓**：$\\beta = 90^\\circ$（截平面垂直於軸）。\n2. **橢圓**：$\\alpha < \\beta < 90^\\circ$（截平面僅與單支圓錐面相交且不平行母線）。\n3. **拋物線**：$\\beta = \\alpha$（截平面恰好平行於某一條母線）。\n4. **雙曲線**：$0^\\circ \\le \\beta < \\alpha$（截平面同時截過上下兩支圓錐面）。"
+      },
+      "markdown_content": "古希臘數學家阿波羅尼斯發現，橢圓、拋物線與雙曲線皆源自於**直圓錐面**被不同傾角的平面所截出的曲線，統稱為**圓錐曲線（Conic Sections）**。\n\n### 一、非退化與退化圓錐截痕\n一直線 $L$（母線）繞另一定直線 $A$（中心軸）旋轉一圈，兩線交於頂點 $V$ 且夾角為 $\\alpha$，所形成的雙向無限延伸曲面稱為**直圓錐面**。\n- 若截平面 $E$ **不通過頂點 $V$**：依截平面與軸的夾角 $\\beta$ 大小，可截出圓、橢圓、拋物線或雙曲線。\n- 若截平面 $E$ **通過頂點 $V$**：所得圖形稱為**退化圓錐曲線**：\n  1. 當 $\\alpha < \\beta \\le 90^\\circ$ 時，截痕為**一點**（即頂點 $V$）。\n  2. 當 $\\beta = \\alpha$ 時，截平面與圓錐面相切於一條母線，截痕為**一直線**。\n  3. 當 $0^\\circ \\le \\beta < \\alpha$ 時，截痕為**相交於頂點 $V$ 的兩條直線**。\n\n### 二、丹德林雙球定理（Dandelin Spheres）\n在直圓錐內部放入兩個分別與圓錐側面相切、同時又與斜截平面 $E$ 相切的球體（位於平面 $E$ 上下兩側），設兩球與平面 $E$ 的切點分別為 $F_1$ 與 $F_2$：\n- 截痕橢圓上任意一點 $P$，過 $P$ 作圓錐母線分別交兩球切圓於 $Q_1, Q_2$。\n- 由**球外一點對球所作切線段等長**性質，得 $\\overline{PF_1} = \\overline{PQ_1}$ 且 $\\overline{PF_2} = \\overline{PQ_2}$。\n- 因此 $\\overline{PF_1} + \\overline{PF_2} = \\overline{PQ_1} + \\overline{PQ_2} = \\overline{Q_1 Q_2}$（兩切圓之間的母線段長，為固定常數），故截痕確為以 $F_1, F_2$ 為焦點的橢圓！",
+      "tables": [
+        {
+          "caption": "直圓錐截痕完整分類對照表（母線與軸夾角 α，截平面與軸夾角 β）",
+          "headers": [
+            "夾角條件",
+            "不通過頂點 $V$（標準截痕）",
+            "通過頂點 $V$（退化截痕）"
+          ],
+          "rows": [
+            [
+              "$\\beta = 90^\\circ$",
+              "圓",
+              "一點（頂點 $V$）"
+            ],
+            [
+              "$\\alpha < \\beta < 90^\\circ$",
+              "橢圓",
+              "一點（頂點 $V$）"
+            ],
+            [
+              "$\\beta = \\alpha$",
+              "拋物線",
+              "一直線（單條母線）"
+            ],
+            [
+              "$0^\\circ \\le \\beta < \\alpha$",
+              "雙曲線",
+              "相交兩直線"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 2-5-1：直圓錐半頂角 α、截平面夾角 β 與丹德林雙球切點焦點示意圖",
+          "alt_text": "直圓錐半頂角 α、截平面夾角 β 與丹德林雙球切點焦點示意圖",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 310\" width=\"540\" height=\"310\">\n  <rect width=\"540\" height=\"310\" fill=\"#ffffff\"/>\n  <!-- 左側：雙圓錐截痕角度示意 -->\n  <text x=\"32\" y=\"24\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">1. 雙圓錐與截角 α, β</text>\n  <!-- 中心軸 -->\n  <line x1=\"130\" y1=\"35\" x2=\"130\" y2=\"290\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"5,3\"/>\n  <!-- 上下圓錐輪廓 -->\n  <polygon points=\"130,160 65,48 195,48\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  <polygon points=\"130,160 65,272 195,272\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  <ellipse cx=\"130\" cy=\"48\" rx=\"65\" ry=\"10\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <ellipse cx=\"130\" cy=\"272\" rx=\"65\" ry=\"10\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <!-- 截平面 (橢圓截痕) -->\n  <line x1=\"55\" y1=\"238\" x2=\"215\" y2=\"198\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <!-- 角度弧線 -->\n  <path d=\"M 130 120 A 40 40 0 0 1 150 125\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"1.6\"/>\n  <text x=\"136\" y=\"114\" font-size=\"12\" fill=\"#0284c7\" font-family=\"sans-serif\">α</text>\n  <path d=\"M 130 202 A 18 18 0 0 1 146 215\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n  <text x=\"148\" y=\"206\" font-size=\"12\" fill=\"#dc2626\" font-family=\"sans-serif\">β</text>\n  <circle cx=\"130\" cy=\"160\" r=\"3.5\" fill=\"#0f172a\"/>\n  <text x=\"138\" y=\"164\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">V</text>\n  <text x=\"182\" y=\"192\" font-size=\"12\" fill=\"#dc2626\" font-family=\"sans-serif\">截平面 E</text>\n  <!-- 右側：丹德林雙球 -->\n  <text x=\"295\" y=\"24\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">2. 丹德林雙球證明橢圓性質</text>\n  <line x1=\"395\" y1=\"35\" x2=\"395\" y2=\"290\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"395\" y1=\"42\" x2=\"295\" y2=\"275\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <line x1=\"395\" y1=\"42\" x2=\"495\" y2=\"275\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <!-- 上小圓球與下大圓球 -->\n  <circle cx=\"395\" cy=\"112\" r=\"27\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <circle cx=\"395\" cy=\"212\" r=\"48\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <!-- 截平面線段與切點 F1, F2 -->\n  <line x1=\"320\" y1=\"145\" x2=\"475\" y2=\"185\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <!-- P點在截痕上 -->\n  <circle cx=\"352\" cy=\"153\" r=\"4\" fill=\"#dc2626\"/>\n  <circle cx=\"388\" cy=\"138\" r=\"3.8\" fill=\"#2563eb\"/>\n  <circle cx=\"407\" cy=\"166\" r=\"3.8\" fill=\"#16a34a\"/>\n  <text x=\"336\" y=\"143\" font-size=\"12\" fill=\"#dc2626\" font-family=\"sans-serif\">P</text>\n  <text x=\"375\" y=\"130\" font-size=\"12\" fill=\"#2563eb\" font-family=\"sans-serif\">F<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"414\" y=\"165\" font-size=\"12\" fill=\"#16a34a\" font-family=\"sans-serif\">F<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"></tspan></text>\n  <!-- 說明 -->\n  <text x=\"285\" y=\"296\" font-size=\"11\" fill=\"#334155\" font-family=\"sans-serif\">PF<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"> + PF</tspan><tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"> = PQ</tspan><tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"> + PQ</tspan><tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"> = 兩切圓間母線定長</tspan></text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "題目說「截平面與水平底面的夾角為 $60^\\circ$」，就直接代入 $\\beta = 60^\\circ$ 比較 $\\alpha$。",
+          "correction": "錯！圓錐半頂角 $\\alpha$ 是母線與**中心軸**的夾角，因此截平面夾角 $\\beta$ 也必須取**與中心軸的夾角**；若題目給的是與底面的夾角 $\\theta$，則 $\\beta = 90^\\circ - \\theta$。"
+        },
+        {
+          "myth": "以為圓錐被平面截出的曲線，只要不是封閉曲線（圓或橢圓），就一定是雙曲線。",
+          "correction": "錯！拋物線與雙曲線皆為**開放（無界）曲線**，只有圓與橢圓是封閉曲線。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：利用半頂角與底面傾角判定圓錐截痕",
+          "problem_md": "已知一直圓錐面（雙圓錐）的頂角為 $60^\\circ$（即中心軸與母線夾角 $\\alpha = 30^\\circ$），有一不通過頂點的平面 $E$ 與圓錐底面（垂直於軸的平面）夾角為 $50^\\circ$，則平面 $E$ 所截出的曲線為何種圓錐曲線？",
+          "hint_md": "先將「與底面的夾角 $50^\\circ$」換算為「與中心軸的夾角 $\\beta$」。",
+          "solution_md": "1. **求截平面與中心軸的夾角 $\\beta$**：\n   因底面垂直於中心軸，故平面 $E$ 與中心軸的夾角為：\n   $$\\beta = 90^\\circ - 50^\\circ = 40^\\circ$$\n2. **比較 $\\alpha$ 與 $\\beta$**：\n   已知半頂角 $\\alpha = 30^\\circ$，且 $30^\\circ < 40^\\circ < 90^\\circ$（即 $\\alpha < \\beta < 90^\\circ$），又平面不通過頂點，故截痕為**橢圓**。",
+          "answer_md": "橢圓"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：丹德林雙球與橢圓長軸長計算",
+          "problem_md": "一直圓錐面被一平面 $E$ 截出一個橢圓，已知位於平面 $E$ 上、下兩側的兩個丹德林內切球半徑分別為 $r_1 = 2$ 與 $r_2 = 6$，且圓錐母線與中心軸的夾角 $\\alpha = 30^\\circ$。求此橢圓的長軸長 $2a$。",
+          "hint_md": "畫出圓錐軸截面，利用球心到頂點距離與 $\\sin 30^\\circ$ 求兩球與頂點距離，進而求兩切圓之間的母線長。",
+          "solution_md": "1. **求兩球心到頂點 $V$ 的距離**：\n   設上下兩球心分別為 $O_1, O_2$，半徑 $r_1 = 2, r_2 = 6$。在軸截面的直角三角形中，球心到母線的半徑垂直於母線，且半頂角 $\\alpha = 30^\\circ$，故：\n   $$\\overline{VO_1} = \\dfrac{r_1}{\\sin 30^\\circ} = \\dfrac{2}{\\frac{1}{2}} = 4, \\qquad \\overline{VO_2} = \\dfrac{r_2}{\\sin 30^\\circ} = \\dfrac{6}{\\frac{1}{2}} = 12$$\n2. **求頂點 $V$ 到兩切圓的母線段長**：\n   $$\\overline{VQ_1} = \\overline{VO_1}\\cos 30^\\circ = 4 \\cdot \\dfrac{\\sqrt{3}}{2} = 2\\sqrt{3}, \\qquad \\overline{VQ_2} = \\overline{VO_2}\\cos 30^\\circ = 12 \\cdot \\dfrac{\\sqrt{3}}{2} = 6\\sqrt{3}$$\n3. **求橢圓長軸長 $2a$**：\n   由丹德林雙球定理，橢圓長軸長 $2a = \\overline{PF_1} + \\overline{PF_2} = \\overline{Q_1 Q_2} = \\overline{VQ_2} - \\overline{VQ_1} = 6\\sqrt{3} - 2\\sqrt{3} = 4\\sqrt{3}$。",
+          "answer_md": "$2a = 4\\sqrt{3}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：單點透視圖的空間幾何與投影縮放",
+      "highlight_box": {
+        "label": "單點透視投影三大原則",
+        "content_md": "設觀察者視點為 $E$、垂直地面的投影畫面為平面 $P$：\n1. **平行於畫面的線段**：在畫面上的投影仍保持原方向（水平線仍水平、鉛直線仍鉛直），長度依距離等比例縮放。\n2. **垂直於畫面的平行線**：在畫面上的延長線必交於同一個**消失點（Vanishing Point, $VP$）**，且消失點位於與視點等高的**地平線（Horizon Line, $HL$）**上。\n3. **投影縮放公式**：若視點 $E$ 到畫面 $P$ 的垂直距離為 $d$，物體位於畫面後方垂直距離 $z$ 處，則物體投影在畫面上的縮放倍率為 $\\dfrac{d}{d + z}$。"
+      },
+      "markdown_content": "文藝復興時期發展出的**單點透視法（One-Point Perspective）**，是將三維空間物體透過「中心投影（視點 $E$ 發出射線）」映射到二維畫面 $P$ 上的數學模型。\n\n### 一、單點透視的幾何構造\n- **地面與畫面**：地面為水平面，畫面 $P$ 垂直於地面，兩者交線稱為**基線（Ground Line）**。\n- **視點 $E$ 與心點（消失點 $VP$）**：過視點 $E$ 作畫面 $P$ 的垂線，垂足即為**主消失點 $VP$**。過 $VP$ 的水平線即為**地平線 $HL$**（代表與人眼等高的無限遠處）。\n\n### 二、相似三角形與透視縮放推導\n設畫面 $P$ 在視點 $E$ 前方距離 $d$ 處，有一垂直於地面的電線桿（實際高度為 $H$），距離畫面 $P$ 後方 $z$ 處（即距視點 $d + z$）：\n- 視點 $E$ 至電線桿頂端與底端的視線在畫面 $P$ 上截出投影高度 $h$。\n- 由側面圖的相似直角三角形可得：\n  $$\\dfrac{h}{H} = \\dfrac{d}{d + z} \\implies h = H \\cdot \\dfrac{d}{d + z}$$\n- **縱深等距的透視遞減**：若地面上有一排等間距（如每隔 $\\Delta z$）的電線桿，越遠的電線桿在畫面上與地平線 $HL$ 的距離 $y(z)$ 會依 $\\dfrac{d}{d+z}$ 遞減，因此相鄰兩桿在畫面上的間距會**越來越密集**。",
+      "tables": [
+        {
+          "caption": "單點透視圖空間直線與畫面投影對照表",
+          "headers": [
+            "空間中的直線類型",
+            "在單點透視畫面上的投影特徵",
+            "幾何計算方法"
+          ],
+          "rows": [
+            [
+              "平行於畫面且平行地面（橫向）",
+              "仍為水平線，無消失點",
+              "長度乘以縮放率 $\\dfrac{d}{d+z}$"
+            ],
+            [
+              "平行於畫面且垂直地面（鉛直）",
+              "仍為鉛直線，互相平行，無消失點",
+              "高度乘以縮放率 $\\dfrac{d}{d+z}$"
+            ],
+            [
+              "垂直於畫面（縱深方向）",
+              "所有平行縱深線皆會聚於消失點 $VP$",
+              "利用 $VP$ 與基準點連線及相似形定位"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 2-5-2：單點透視側面投影相似三角形關係圖（視距 d、物距 z 與投影高 h）",
+          "alt_text": "單點透視側面投影相似三角形關係圖（視距 d、物距 z 與投影高 h）",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 280\" width=\"540\" height=\"280\">\n  <rect width=\"540\" height=\"280\" fill=\"#ffffff\"/>\n  <!-- 地面線 -->\n  <line x1=\"30\" y1=\"230\" x2=\"510\" y2=\"230\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"475\" y=\"248\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">地面</text>\n  <!-- 視平線 (地平線高度) -->\n  <line x1=\"65\" y1=\"140\" x2=\"500\" y2=\"140\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"5,3\"/>\n  <text x=\"460\" y=\"132\" font-size=\"11\" fill=\"#64748b\" font-family=\"sans-serif\">視平線 HL</text>\n  <!-- 畫面 P -->\n  <line x1=\"210\" y1=\"45\" x2=\"210\" y2=\"240\" stroke=\"#0284c7\" stroke-width=\"2.5\"/>\n  <text x=\"195\" y=\"36\" font-size=\"12\" font-weight=\"bold\" fill=\"#0284c7\" font-family=\"sans-serif\">畫面 P</text>\n  <!-- 物體 (電線桿) -->\n  <line x1=\"410\" y1=\"80\" x2=\"410\" y2=\"230\" stroke=\"#0f172a\" stroke-width=\"3\"/>\n  <text x=\"418\" y=\"160\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">實物高 H</text>\n  <!-- 視點 E 與視線 -->\n  <circle cx=\"65\" cy=\"140\" r=\"4.5\" fill=\"#dc2626\"/>\n  <text x=\"45\" y=\"132\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">視點 E</text>\n  <line x1=\"65\" y1=\"140\" x2=\"410\" y2=\"80\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"65\" y1=\"140\" x2=\"410\" y2=\"230\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <!-- 畫面上的投影線段 h -->\n  <line x1=\"210\" y1=\"114.8\" x2=\"210\" y2=\"177.8\" stroke=\"#16a34a\" stroke-width=\"4\"/>\n  <circle cx=\"210\" cy=\"140\" r=\"3.5\" fill=\"#0284c7\"/>\n  <text x=\"218\" y=\"153\" font-size=\"11\" fill=\"#0284c7\" font-family=\"sans-serif\">VP</text>\n  <text x=\"218\" y=\"128\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\" font-family=\"sans-serif\">投影 h</text>\n  <!-- 距離標示 d 與 z -->\n  <line x1=\"65\" y1=\"255\" x2=\"210\" y2=\"255\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <line x1=\"210\" y1=\"255\" x2=\"410\" y2=\"255\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <line x1=\"65\" y1=\"250\" x2=\"65\" y2=\"260\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <line x1=\"210\" y1=\"250\" x2=\"210\" y2=\"260\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <line x1=\"410\" y1=\"250\" x2=\"410\" y2=\"260\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <text x=\"132\" y=\"271\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">d</text>\n  <text x=\"305\" y=\"271\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">z</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "地面上每隔 $10\\ \\text{m}$ 設一根路燈，在單點透視圖上相鄰兩根路燈的距離也等於固定比例（等比數列）。",
+          "correction": "錯！投影位置到消失點的距離與 $\\dfrac{1}{d + n\\Delta z}$ 成正比，這是一個**調和數列**而非等比數列，不能直接用公比估算。"
+        },
+        {
+          "myth": "人眼高度（視平線 $HL$）改變時，畫面上地平線的位置不會改變。",
+          "correction": "錯！地平線 $HL$ 的高度永遠與**觀察者的視點 $E$（眼睛高度）一致**；當攝影師蹲下或站高時，畫面上地平線與消失點的高度會隨之上下移動。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：單點透視畫面中的建築物投影高度計算",
+          "problem_md": "某攝影師站在平坦地面上，相機鏡頭（視點 $E$）距離垂直於地面的虛擬透明畫框 $P$ 為 $2\\ \\text{m}$。畫框後方 $18\\ \\text{m}$ 處有一棟高 $15\\ \\text{m}$ 的建築物。試問該建築物在畫框 $P$ 上的投影高度為多少公尺？",
+          "hint_md": "套用相似三角形縮放比例 $\\dfrac{h}{H} = \\dfrac{d}{d + z}$。",
+          "solution_md": "1. **確認參數**：\n   視點到畫框距離 $d = 2\\ \\text{m}$，建築物到畫框距離 $z = 18\\ \\text{m}$，實際高度 $H = 15\\ \\text{m}$。\n2. **代入投影縮放公式**：\n   $$h = H \\cdot \\dfrac{d}{d + z} = 15 \\cdot \\dfrac{2}{2 + 18} = 15 \\cdot \\dfrac{2}{20} = 1.5\\ (\\text{m})$$\n   **答**：投影高度為 $1.5\\ \\text{m}$。",
+          "answer_md": "$1.5\\ \\text{m}$"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：單點透視圖中道路寬度與等距路燈的畫面位置",
+          "problem_md": "一條筆直道路寬 $6\\ \\text{m}$，觀察者站在路中央，距離前方畫框 $P$ 為 $3\\ \\text{m}$。在畫框後方 $3\\ \\text{m}$ 處的路面（剛好在畫框基線後方）與畫框後方 $9\\ \\text{m}$ 處的路面，在畫框上投影出來的路面寬度分別為何？",
+          "hint_md": "路面寬度平行於畫框，因此直接套用縮放倍率 $\\dfrac{d}{d+z}$ 即可。",
+          "solution_md": "1. **畫面後方 $z_1 = 3\\ \\text{m}$ 處**：\n   縮放倍率 $= \\dfrac{3}{3 + 3} = \\dfrac{1}{2}$，故畫面上路面寬度為 $6 \\times \\dfrac{1}{2} = 3\\ \\text{m}$。\n2. **畫面後方 $z_2 = 9\\ \\text{m}$ 處**：\n   縮放倍率 $= \\dfrac{3}{3 + 9} = \\dfrac{1}{4}$，故畫面上路面寬度為 $6 \\times \\dfrac{1}{4} = 1.5\\ \\text{m}$。",
+          "answer_md": "分別為 $3\\ \\text{m}$ 與 $1.5\\ \\text{m}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：球面經緯線坐標與大圓最短航線",
+      "highlight_box": {
+        "label": "球面幾何與經緯線核心公式",
+        "content_md": "設地球視為半徑 $R$（通常取 $R \\approx 6400\\ \\text{km}$）的完美球體：\n1. **緯圓半徑**：北緯（或南緯）$\\theta$ 度的緯線圓半徑為 $r = R\\cos\\theta$。\n2. **同經線兩點距離**：沿經線（大圓弧）行走，距離為 $R|\\Delta\\theta|$（$\\Delta\\theta$ 須化為**弧度**）。\n3. **同緯線兩點距離（沿緯圓）**：距離為 $r|\\Delta\\phi| = R\\cos\\theta\\,|\\Delta\\phi|$（$\\Delta\\phi$ 為經度差弧度），**注意此路徑並非最短距離**。\n4. **球面最短距離（大圓航線）**：設兩點球坐標轉空間直角坐標對應單位方向向量為 $\\vec{u}_1, \\vec{u}_2$，球心角 $\\gamma$ 滿足 $\\cos\\gamma = \\vec{u}_1 \\cdot \\vec{u}_2$，大圓距離為 $R\\gamma$。"
+      },
+      "markdown_content": "在球面上，平面與球面相交皆得圓：通過球心的平面所截出的圓稱為**大圓（Great Circle）**（如赤道與所有經線圈）；不通過球心的平面所截出的圓稱為**小圓**（如除赤道以外的所有緯線）。\n\n### 一、經緯線與空間直角坐標系轉換\n以球心為原點 $O(0, 0, 0)$，赤道平面為 $xy$ 平面，本初經線（東經 $0^\\circ$）所在半平面過正 $x$ 軸，北極為正 $z$ 軸方向。若點 $P$ 位於**緯度 $\\theta$**（北緯取正、南緯取負）、**經度 $\\phi$**（東經取正、西經取負），則 $P$ 點的空間坐標為：\n$$P(R\\cos\\theta\\cos\\phi,\\ R\\cos\\theta\\sin\\phi,\\ R\\sin\\theta)$$\n\n### 二、球面上兩點的最短距離（大圓定理）\n球面上連接兩點 $A, B$ 的最短路徑，必為通過 $A, B$ 與球心 $O$ 的平面所截出的**大圓劣弧**。若 $\\angle AOB = \\gamma$（弧度），則最短距離為 $R\\gamma$。\n求 $\\gamma$ 的標準步驟：\n1. 寫出 $A, B$ 兩點的單位方向向量 $\\vec{u}_A = \\dfrac{\\overrightarrow{OA}}{R}$ 與 $\\vec{u}_B = \\dfrac{\\overrightarrow{OB}}{R}$。\n2. 利用內積求夾角餘弦：$\\cos\\gamma = \\vec{u}_A \\cdot \\vec{u}_B$。\n3. 由 $\\cos\\gamma$ 求得弧度 $\\gamma$，再乘以地球半徑 $R$ 即得最短航線距離。",
+      "tables": [
+        {
+          "caption": "球面上三種常見路徑距離比較表",
+          "headers": [
+            "路徑類型",
+            "所在圓性質",
+            "距離公式（角度差須轉弧度）",
+            "是否為最短路徑"
+          ],
+          "rows": [
+            [
+              "同經線兩點",
+              "大圓",
+              "$R \\cdot |\\Delta\\theta|$",
+              "是"
+            ],
+            [
+              "同緯線兩點（沿緯線）",
+              "小圓（赤道除外）",
+              "$R\\cos\\theta \\cdot |\\Delta\\phi|$",
+              "否（赤道除外）"
+            ],
+            [
+              "任意兩點（大圓航線）",
+              "大圓",
+              "$R \\cdot \\gamma$，其中 $\\cos\\gamma = \\vec{u}_A \\cdot \\vec{u}_B$",
+              "是"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 2-5-3：地球球面赤道、緯圓半徑 r = R cos θ 與大圓球心角 γ 示意圖",
+          "alt_text": "地球球面赤道、緯圓半徑 r = R cos θ 與大圓球心角 γ 示意圖",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 280\" width=\"500\" height=\"280\">\n  <rect width=\"500\" height=\"280\" fill=\"#ffffff\"/>\n  <!-- 地球圓輪廓 -->\n  <circle cx=\"190\" cy=\"145\" r=\"105\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <!-- 地軸 N-S -->\n  <line x1=\"190\" y1=\"25\" x2=\"190\" y2=\"268\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-dasharray=\"4,4\"/>\n  <text x=\"185\" y=\"20\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">N (北極)</text>\n  <text x=\"185\" y=\"278\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">S (南極)</text>\n  <!-- 赤道橢圓 -->\n  <ellipse cx=\"190\" cy=\"145\" rx=\"105\" ry=\"24\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"1.6\"/>\n  <text x=\"298\" y=\"150\" font-size=\"12\" fill=\"#0284c7\" font-family=\"sans-serif\">赤道 (緯度 0°)</text>\n  <!-- 北緯 θ 緯圓 (半徑 r = R cos θ) -->\n  <ellipse cx=\"190\" cy=\"92\" rx=\"91\" ry=\"18\" fill=\"#dbeafe\" fill-opacity=\"0.4\" stroke=\"#2563eb\" stroke-width=\"1.6\"/>\n  <line x1=\"190\" y1=\"92\" x2=\"281\" y2=\"92\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <text x=\"225\" y=\"85\" font-size=\"12\" fill=\"#2563eb\" font-family=\"sans-serif\">r = R cos θ</text>\n  <!-- 球心 O 與半徑 R -->\n  <circle cx=\"190\" cy=\"145\" r=\"3.5\" fill=\"#0f172a\"/>\n  <text x=\"176\" y=\"158\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">O</text>\n  <line x1=\"190\" y1=\"145\" x2=\"281\" y2=\"92\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"238\" y=\"129\" font-size=\"12\" fill=\"#dc2626\" font-family=\"sans-serif\">R</text>\n  <!-- 緯度角 θ -->\n  <line x1=\"190\" y1=\"145\" x2=\"295\" y2=\"145\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <path d=\"M 225 145 A 35 35 0 0 0 220 127\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n  <text x=\"228\" y=\"141\" font-size=\"12\" fill=\"#dc2626\" font-family=\"sans-serif\">θ</text>\n  <!-- 說明欄 -->\n  <rect x=\"325\" y=\"45\" width=\"160\" height=\"82\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"335\" y=\"68\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">球面距離要點</text>\n  <text x=\"335\" y=\"89\" font-size=\"11\" fill=\"#334155\" font-family=\"sans-serif\">• 緯圓半徑：r = R cos θ</text>\n  <text x=\"335\" y=\"109\" font-size=\"11\" fill=\"#16a34a\" font-family=\"sans-serif\">• 最短距離：必沿大圓弧</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算北緯 $60^\\circ$ 上兩城市沿緯線的距離時，直接用 $R \\cdot \\Delta\\phi$（忘記乘上 $\\cos 60^\\circ$）。",
+          "correction": "錯！只有赤道（$0^\\circ$）的半徑才是 $R$；北緯 $60^\\circ$ 的緯圓半徑僅為 $R\\cos 60^\\circ = \\dfrac{R}{2}$，因此沿緯線距離必須用 $r\\,\\Delta\\phi = (R\\cos 60^\\circ)\\Delta\\phi$。"
+        },
+        {
+          "myth": "誤以為兩城市位於同一緯度，飛機沿該緯線向東飛就是最短航線。",
+          "correction": "錯！除了赤道以外，緯線皆為「小圓」而非大圓。北半球同緯度的兩城市間最短航線（大圓弧）會向**高緯度（北方）彎曲**，這也是國際航班飛越北極圈附近的幾何原因。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：同緯度兩地沿緯線距離與大圓最短距離比較",
+          "problem_md": "設地球為半徑 $R$ 的球體，已知 $A, B$ 兩地皆位於北緯 $60^\\circ$ 上，且 $A$ 地在東經 $120^\\circ$、$B$ 地在西經 $60^\\circ$（兩地經度剛好相差 $180^\\circ$）。試求：\n(1) 沿北緯 $60^\\circ$ 緯線從 $A$ 到 $B$ 的距離。\n(2) 沿球面大圓從 $A$ 到 $B$ 的最短距離。",
+          "hint_md": "因兩地經度差 $180^\\circ$，恰好位於同一經線大圓的兩側（穿過北極點），可畫出經線大圓截面求球心角 $\\angle AOB$。",
+          "solution_md": "1. **沿北緯 $60^\\circ$ 緯線的距離**：\n   北緯 $60^\\circ$ 的緯圓半徑為 $r = R\\cos 60^\\circ = \\dfrac{1}{2}R$。\n   兩地經度差為 $120^\\circ + 60^\\circ = 180^\\circ = \\pi$ 弧度，故沿緯線距離為：\n   $$d_{\\text{緯}} = r \\cdot \\pi = \\dfrac{\\pi}{2}R$$\n2. **沿大圓的最短距離**：\n   因兩地經度差 $180^\\circ$，直線距離最捷徑即通過北極點 $N$ 的經線大圓。\n   $A$ 點與 $B$ 點到北極點 $N$ 的緯度差各為 $90^\\circ - 60^\\circ = 30^\\circ$，故球心角 $\\angle AOB = 30^\\circ + 30^\\circ = 60^\\circ = \\dfrac{\\pi}{3}$ 弧度。\n   因此大圓最短距離為：\n   $$d_{\\text{大圓}} = R \\cdot \\dfrac{\\pi}{3} = \\dfrac{\\pi}{3}R$$\n   （可見 $\\dfrac{\\pi}{3}R < \\dfrac{\\pi}{2}R$，大圓距離明顯更短！）",
+          "answer_md": "(1) $\\dfrac{\\pi}{2}R$；(2) $\\dfrac{\\pi}{3}R$"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：利用空間向量求跨經緯度兩城市的大圓距離",
+          "problem_md": "設地球半徑為 $R$，若甲城市位於北緯 $30^\\circ$、東經 $120^\\circ$，乙城市位於北緯 $30^\\circ$、東經 $60^\\circ$，試利用空間坐標向量內積求兩城市球心角 $\\gamma$ 的餘弦值 $\\cos\\gamma$。",
+          "hint_md": "先寫出甲、乙兩城市對應的單位方向向量 $\\vec{u}_1, \\vec{u}_2$，再計算 $\\vec{u}_1 \\cdot \\vec{u}_2$。",
+          "solution_md": "1. **寫出單位方向向量**：\n   - 甲（$\\theta = 30^\\circ, \\phi = 120^\\circ$）：\n     $$\\vec{u}_1 = (\\cos 30^\\circ\\cos 120^\\circ,\\ \\cos 30^\\circ\\sin 120^\\circ,\\ \\sin 30^\\circ) = \\left(-\\dfrac{\\sqrt{3}}{4},\\ \\dfrac{3}{4},\\ \\dfrac{1}{2}\\right)$$\n   - 乙（$\\theta = 30^\\circ, \\phi = 60^\\circ$）：\n     $$\\vec{u}_2 = (\\cos 30^\\circ\\cos 60^\\circ,\\ \\cos 30^\\circ\\sin 60^\\circ,\\ \\sin 30^\\circ) = \\left(\\dfrac{\\sqrt{3}}{4},\\ \\dfrac{3}{4},\\ \\dfrac{1}{2}\\right)$$\n2. **計算內積得 $\\cos\\gamma$**：\n   $$\\cos\\gamma = \\vec{u}_1 \\cdot \\vec{u}_2 = \\left(-\\dfrac{\\sqrt{3}}{4}\\right)\\left(\\dfrac{\\sqrt{3}}{4}\\right) + \\left(\\dfrac{3}{4}\\right)\\left(\\dfrac{3}{4}\\right) + \\left(\\dfrac{1}{2}\\right)\\left(\\dfrac{1}{2}\\right) = -\\dfrac{3}{16} + \\dfrac{9}{16} + \\dfrac{4}{16} = \\dfrac{10}{16} = \\dfrac{5}{8}$$",
+          "answer_md": "$\\cos\\gamma = \\dfrac{5}{8}$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "已知一直圓錐面的母線與中心軸夾角為 $35^\\circ$。若有一不通過頂點的平面 $E$ 與該圓錐的中心軸夾角為 $35^\\circ$，則平面 $E$ 所截出的曲線為何？",
+      "options": [
+        "(A) 圓",
+        "(B) 橢圓",
+        "(C) 拋物線",
+        "(D) 雙曲線"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "依圓錐截痕判別準則，母線與軸夾角 $\\alpha = 35^\\circ$，截平面與軸夾角 $\\beta = 35^\\circ$，因 $\\beta = \\alpha$ 且不通過頂點，截平面恰好平行於一條母線，故截痕為拋物線。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "在單點透視圖模型中，觀察者的視點距離透明畫面 $P$ 為 $1.5\\ \\text{m}$。已知在畫面後方 $4.5\\ \\text{m}$ 處有一根垂直地面的旗桿，實高為 $8\\ \\text{m}$，則該旗桿在畫面 $P$ 上的投影高度為何？",
+      "options": [
+        "(A) $1.2\\ \\text{m}$",
+        "(B) $1.5\\ \\text{m}$",
+        "(C) $2.4\\ \\text{m}$",
+        "(D) $2.0\\ \\text{m}$"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "由單點透視縮放比例公式：\n$$h = H \\cdot \\dfrac{d}{d + z} = 8 \\cdot \\dfrac{1.5}{1.5 + 4.5} = 8 \\cdot \\dfrac{1.5}{6} = 2.0\\ (\\text{m})$$"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "一直圓錐面被平面 $E$ 截出一個橢圓，若平面 $E$ 上、下兩側的丹德林內切球與圓錐母線分別相切於兩圓，兩切圓之間的母線段長為 $10\\ \\text{cm}$，且橢圓兩焦點間距離為 $6\\ \\text{cm}$，則此橢圓的短軸長為何？",
+      "options": [
+        "(A) $8\\ \\text{cm}$",
+        "(B) $6\\ \\text{cm}$",
+        "(C) $4\\ \\text{cm}$",
+        "(D) $5\\ \\text{cm}$"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "由丹德林雙球定理，兩切圓間的母線段長即為橢圓長軸長 $2a = 10\\ \\text{cm}$，故 $a = 5\\ \\text{cm}$。\n已知焦距 $2c = 6\\ \\text{cm}$，得 $c = 3\\ \\text{cm}$。\n由 $b^2 = a^2 - c^2 = 5^2 - 3^2 = 16$ 得 $b = 4\\ \\text{cm}$，因此短軸長為 $2b = 8\\ \\text{cm}$。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "將地球視為半徑 $R = 6400\\ \\text{km}$ 的球體，甲地為北緯 $60^\\circ$、東經 $110^\\circ$，乙地為北緯 $60^\\circ$、東經 $140^\\circ$。試求沿北緯 $60^\\circ$ 緯線從甲地到乙地的距離約為多少公里？",
+      "options": [
+        "(A) $\\dfrac{800\\pi}{3}$",
+        "(B) $\\dfrac{1600\\pi}{3}$",
+        "(C) $\\dfrac{3200\\pi}{3}$",
+        "(D) $1600\\pi$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "北緯 $60^\\circ$ 的緯圓半徑 $r = 6400 \\cdot \\cos 60^\\circ = 3200\\ \\text{km}$。\n甲、乙兩地經度差 $\\Delta\\phi = 140^\\circ - 110^\\circ = 30^\\circ = \\dfrac{\\pi}{6}$ 弧度。\n故沿緯線距離為 $r \\cdot \\Delta\\phi = 3200 \\cdot \\dfrac{\\pi}{6} = \\dfrac{1600\\pi}{3}\\ \\text{km}$。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "在單點透視圖中，設視點到畫面的距離為 $d$。若有一根立柱放在畫面後方距離 $z_1 = d$ 處，其畫面投影高度為 $h_1$；另一根相同高度的立柱放在畫面後方距離 $z_2 = 3d$ 處，其畫面投影高度為 $h_2$，則比值 $\\dfrac{h_1}{h_2}$ 為$\\underline{\\hspace{2.5cm}}$。",
+      "answer": "2",
+      "answer_display": "$2$",
+      "explanation_md": "設實物高為 $H$，則：\n$$h_1 = H \\cdot \\dfrac{d}{d + d} = \\dfrac{H}{2}, \\qquad h_2 = H \\cdot \\dfrac{d}{d + 3d} = \\dfrac{H}{4}$$\n因此比值 $\\dfrac{h_1}{h_2} = \\dfrac{H/2}{H/4} = 2$。"
+    },
+    {
+      "exercise_id": "ex6",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於圓錐截痕、單點透視與球面經緯線，下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 圓錐半頂角 $\\alpha = 30^\\circ$，以不過頂點、與中心軸夾角 $\\beta = 60^\\circ$ 的平面截之，截痕為橢圓",
+        "(B) 北緯 $60^\\circ$ 緯線圓的半徑為地球半徑的 $\\dfrac{\\sqrt{3}}{2}$ 倍",
+        "(C) 不過頂點的截平面與中心軸夾角 $\\beta$ 恰等於半頂角 $\\alpha$ 時，截痕為拋物線",
+        "(D) 北半球同緯度的兩城市，沿該緯線飛行即為兩地間的最短球面路徑",
+        "(E) 單點透視圖中，所有垂直於畫面的平行直線，投影後會聚於同一個消失點"
+      ],
+      "answer": "(A)(C)(E)",
+      "answer_display": "(A)(C)(E)",
+      "explanation_md": "(A) $\\beta > \\alpha$ 時截平面只與一葉圓錐相交成封閉曲線，為橢圓，正確。\n(B) 緯圓半徑為 $R\\cos 60^\\circ = \\dfrac{R}{2}$，錯誤。\n(C) $\\beta = \\alpha$ 時截平面與某條母線平行，截痕為拋物線，正確。\n(D) 除赤道外緯線皆為小圓，最短路徑是大圓弧（北半球會向高緯度彎曲），錯誤。\n(E) 垂直於畫面的平行線即縱深方向直線，皆會聚於消失點 $VP$，正確。"
+    },
+    {
+      "exercise_id": "ex7",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "設地球為半徑 $R = 6400\\ \\text{km}$ 的球體，已知 $A$ 地在北緯 $45^\\circ$、東經 $90^\\circ$，$B$ 地在北緯 $45^\\circ$、東經 $0^\\circ$。\n(1) 求 $A, B$ 兩地的空間單位方向向量 $\\vec{u}_A$ 與 $\\vec{u}_B$。\n(2) 求 $A, B$ 兩地大圓球心角 $\\gamma$ 的餘弦值 $\\cos\\gamma$，並判斷此大圓最短距離是否小於沿北緯 $45^\\circ$ 緯線的距離。",
+      "answer": "(1) u_A = (0, √2/2, √2/2), u_B = (√2/2, 0, √2/2)；(2) cos γ = 1/2，大圓距離 6400π/3 < 緯線距離 1600√2 π",
+      "answer_display": "(1) $\\vec{u}_A = \\left(0,\\ \\dfrac{\\sqrt{2}}{2},\\ \\dfrac{\\sqrt{2}}{2}\\right)$，$\\vec{u}_B = \\left(\\dfrac{\\sqrt{2}}{2},\\ 0,\\ \\dfrac{\\sqrt{2}}{2}\\right)$；(2) $\\cos\\gamma = \\dfrac{1}{2}$，大圓距離較短",
+      "explanation_md": "(1) 代入球面單位方向向量公式 $(\\cos\\theta\\cos\\phi,\\ \\cos\\theta\\sin\\phi,\\ \\sin\\theta)$：\n- $A$ 地（$\\theta = 45^\\circ, \\phi = 90^\\circ$）：$\\vec{u}_A = \\left(\\dfrac{\\sqrt{2}}{2} \\cdot 0,\\ \\dfrac{\\sqrt{2}}{2} \\cdot 1,\\ \\dfrac{\\sqrt{2}}{2}\\right) = \\left(0,\\ \\dfrac{\\sqrt{2}}{2},\\ \\dfrac{\\sqrt{2}}{2}\\right)$。\n- $B$ 地（$\\theta = 45^\\circ, \\phi = 0^\\circ$）：$\\vec{u}_B = \\left(\\dfrac{\\sqrt{2}}{2} \\cdot 1,\\ \\dfrac{\\sqrt{2}}{2} \\cdot 0,\\ \\dfrac{\\sqrt{2}}{2}\\right) = \\left(\\dfrac{\\sqrt{2}}{2},\\ 0,\\ \\dfrac{\\sqrt{2}}{2}\\right)$。\n(2) 計算內積：\n$$\\cos\\gamma = \\vec{u}_A \\cdot \\vec{u}_B = 0 + 0 + \\left(\\dfrac{\\sqrt{2}}{2}\\right)^2 = \\dfrac{1}{2} \\implies \\gamma = 60^\\circ = \\dfrac{\\pi}{3}$$\n大圓最短距離為 $R\\gamma = 6400 \\cdot \\dfrac{\\pi}{3} = \\dfrac{6400\\pi}{3} \\approx 2133.3\\pi\\ (\\text{km})$。\n而沿北緯 $45^\\circ$ 緯線（經度差 $90^\\circ = \\dfrac{\\pi}{2}$）距離為：\n$$(R\\cos 45^\\circ)\\dfrac{\\pi}{2} = 6400 \\cdot \\dfrac{\\sqrt{2}}{2} \\cdot \\dfrac{\\pi}{2} = 1600\\sqrt{2}\\pi \\approx 2262.7\\pi\\ (\\text{km})$$\n確實大圓最短距離小於沿緯線距離。"
+    }
+  ]
+}

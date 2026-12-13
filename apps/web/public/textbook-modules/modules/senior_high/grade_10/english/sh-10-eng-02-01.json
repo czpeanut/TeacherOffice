@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "2",
@@ -23,8 +24,10 @@
       "108課綱",
       "學測核心"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 45
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -106,7 +109,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-subjunctive-timeshift",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-1-1：假設語氣「時態往過去倒退一格」視覺化原理圖",
           "alt_text": "圖示顯示現在事實往左退一格成為過去簡單式與were，過去事實往左退一格成為過去完成式had加過去分詞",
@@ -125,7 +128,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：現在相反 vs. 過去相反時間線索判別",
           "problem_md": "填入適當的動詞形式：\n1. If I ______ (be) rich enough today, I ______ (donate) half of my money to animal shelters.\n2. If we ______ (book) the tickets last week, we ______ (get) front-row seats for the concert yesterday.",
           "hint_md": "第 1 題有 `today`（與現在相反）；第 2 題有 `last week` 與 `yesterday`（全發生於過去）。",
@@ -133,7 +136,7 @@
           "answer_md": "1. were／would donate；2. had booked／would have gotten"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：將直述句（真實事實）改寫為假設語氣",
           "problem_md": "將下列真實情況改寫為假設語氣：\n*Because David forgot to set his alarm clock, he didn't catch the early flight.*\n→ If David ______ ______ to set his alarm clock, he ______ ______ ______ the early flight.",
           "hint_md": "原句為過去式（`forgot`, `didn't catch`），因此改寫成「與過去事實相反」，且注意**正負相反原則**（原句肯定 → 假設變否定；原句否定 → 假設變肯定）。",
@@ -218,10 +221,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-advanced-subjunctive-flow",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 2-1-2：進階假設語氣解題判斷流程圖（混合假設／倒裝／含蓄假設）",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  Q[遇到非標準 If 假設考題] --> C1{句首出現 Were / Had / Should + S?}\n  C1 -->|是: 省略 If 倒裝| D1[確認否定詞 <br/>not 在 S 後方，依時態配主句]\n  C1 -->|否| C2{出現 Without / But for / otherwise?}\n  C2 -->|是: 含蓄假設| D2[看主要子句為現在 or 過去，<br/>推回對應時態]\n  C2 -->|否| C3{前後子句各有不同時間副詞?}\n  C3 -->|是: 過去因 + now/today| D3[混合假設:<br/> If had+p.p., S + would + V]\n  C3 -->|否: 屬 wish / as if 子句| D4[依與事實同時或更早，<br/>退一格用 V-ed 或 had+p.p.]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  Q[遇到非標準 If 假設考題] --> C1{句首出現 Were / Had / Should + S?}\n  C1 -->|是: 省略 If 倒裝| D1[確認否定詞 <br/>not 在 S 後方，依時態配主句]\n  C1 -->|否| C2{出現 Without / But for / otherwise?}\n  C2 -->|是: 含蓄假設| D2[看主要子句為現在 or 過去，<br/>推回對應時態]\n  C2 -->|否| C3{前後子句各有不同時間副詞?}\n  C3 -->|是: 過去因 + now/today| D3[混合假設:<br/> If had+p.p., S + would + V]\n  C3 -->|否: 屬 wish / as if 子句| D4[依與事實同時或更早，<br/>退一格用 V-ed 或 had+p.p.]",
+          "alt_text": "進階假設語氣解題判斷流程圖（混合假設／倒裝／含蓄假設）"
         }
       ],
       "common_mistakes": [
@@ -236,7 +240,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：混合假設與省略 If 倒裝綜合判別",
           "problem_md": "單選題：______ the doctor's warning years ago, Mr. Chen ______ still in good health now.\n(A) If he followed; would be  (B) Had he followed; would be  (C) Had he followed; would have been  (D) Were he to follow; will be",
           "hint_md": "注意前半句有 `years ago`（過去時間）、後半句有 `now`（現在時間），且選項 (B)(C) 使用了省略 `If` 的倒裝結構。",
@@ -244,7 +248,7 @@
           "answer_md": "(B)"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：含蓄假設（But for / Without）與倒裝改寫",
           "problem_md": "改寫句子：*If it had not been for the firefighter's courage, the trapped family wouldn't have survived.*\n1. 用 `But for` 改寫：______ the firefighter's courage, the trapped family wouldn't have survived.\n2. 省略 `If` 並倒裝改寫：______ ______ ______ ______ for the firefighter's courage, the trapped family wouldn't have survived.",
           "hint_md": "注意倒裝時 `not` 必須留在主詞 `it` 之後。",
@@ -256,7 +260,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "If I ______ the answer to that difficult math question right now, I ______ happily explain it to you.",
@@ -271,7 +275,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "If Sarah ______ more carefully when driving in the heavy rain last night, the accident ______.",
@@ -286,7 +290,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "______ the map before entering the forest, the hikers wouldn't be lost in the mountains right now.",
@@ -301,7 +305,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "advanced",
       "question_md": "將下列句子改寫為「省略 If 的倒裝假設語氣」（每格限填一字）：\n*If it had not been for the scholarship, Kevin could not have studied abroad.*\n→ ______ ______ ______ ______ for the scholarship, Kevin could not have studied abroad.",

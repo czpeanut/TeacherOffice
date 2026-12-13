@@ -1,0 +1,339 @@
+{
+  "id": "sh-12-che-01-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "下",
+    "course_type": "加深加廣選修",
+    "subject": "chemistry",
+    "subject_name": "化學",
+    "unit_code": "1",
+    "unit_title": "選修化學 III–V：電化學、有機與材料化學",
+    "section_code": "1-3",
+    "section_title": "配位化合物、無機材料與原子軌域（s, p, d 與混成軌域）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "選修化學",
+      "原子軌域",
+      "混成軌域",
+      "配位化合物",
+      "晶體場理論",
+      "無機材料"
+    ],
+    "estimated_minutes": 55
+  },
+  "learning_objectives": [
+    "理解四個量子數的物理意義與 $s, p, d$ 原子軌域之空間形狀，並能正確寫出過渡金屬原子與離子的電子組態",
+    "運用價鍵理論與立體數判斷分子中心原子的混成軌域類型（$sp, sp^2, sp^3, sp^3d, sp^3d^2$）與分子幾何形狀",
+    "掌握配位化合物的組成、配位數、異構物與晶體場 $d$ 軌域分裂原理，並認識現代無機功能材料之應用"
+  ],
+  "prerequisites": [],
+  "prerequisite_notes": [
+    "原子結構與週期表元素性質趨勢",
+    "路易斯結構與 VSEPR 價殼層電子對互斥理論",
+    "路易斯酸鹼定義與氧化數計算"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：量子數與 s, p, d 原子軌域之電子組態",
+      "highlight_box": {
+        "label": "核心規則",
+        "content_md": "1. **四個量子數**：主量子數 $n$（能層與大小，$1,2,3\\dots$）、角動量量子數 $\\ell$（形狀，$0 \\to s,\\ 1 \\to p,\\ 2 \\to d,\\ 3 \\to f$）、磁量子數 $m_\\ell$（空間方向，$-\\ell \\dots +\\ell$）、自旋量子數 $m_s = \\pm\\dfrac{1}{2}$。\n2. **電子組態三原則**：構築原則（能量由低到高填入）、包立不相容原理（同一軌域至多 2 個自旋相反電子）、洪德定則（簡併軌域優先以同向自旋單獨填入）。\n3. **過渡金屬游離規則**：形成陽離子時，**優先失去最外層 $ns$ 電子**，再失去 $(n-1)d$ 電子。"
+      },
+      "markdown_content": "### 一、原子軌域（$s, p, d$）的空間特徵\n量子力學以波函數描述電子出現的機率分布（電子雲）：\n- **$s$ 軌域（$\\ell = 0$）**：每個主能層僅有 $1$ 個，呈**球形對稱**，無方向性，主量子數 $n$ 愈大，軌域半徑愈大且含有 $n-1$ 個球形節面。\n- **$p$ 軌域（$\\ell = 1$）**：自 $n=2$ 起出現，每層有 $3$ 個能量相等的簡併軌域（$p_x, p_y, p_z$），呈**啞鈴形**並分別沿著 $x, y, z$ 軸分布，具有明確方向性。\n- **$d$ 軌域（$\\ell = 2$）**：自 $n=3$ 起出現，每層有 $5$ 個簡併軌域，可分為兩類：\n  1. 雙啞鈴瓣位於座標軸**之間**（$d_{xy}, d_{yz}, d_{xz}$）；\n  2. 電子雲集中於座標軸**之上**（$d_{x^2-y^2}$ 位於 $x, y$ 軸上；$d_{z^2}$ 沿 $z$ 軸分布且在 $xy$ 平面有一環狀節帶）。\n\n### 二、電子組態的例外與過渡金屬離子\n在第四週期過渡元素中，由於 $3d$ 與 $4s$ 軌域能量極為接近，且**半滿（$d^5$）與全滿（$d^{10}$）**組態具有額外交換能穩定性，故 $\\text{Cr}$ ($Z=24$) 與 $\\text{Cu}$ ($Z=29$) 的基態電子組態分別為 $[\\text{Ar}]3d^5 4s^1$ 與 $[\\text{Ar}]3d^{10} 4s^1$。當過渡金屬形成陽離子（如 $\\text{Fe}^{2+}$、$\\text{Cu}^{2+}$）時，外層 $4s$ 電子先被游離，例如 $\\text{Fe}$ ($[\\text{Ar}]3d^6 4s^2$) 失去兩個電子形成 $\\text{Fe}^{2+}$ ($[\\text{Ar}]3d^6$)。",
+      "tables": [
+        {
+          "caption": "s, p, d 原子軌域量子數與容納電子數對照表",
+          "headers": [
+            "副殼層",
+            "角動量量子數 $\\ell$",
+            "磁量子數 $m_\\ell$ 數目（軌域數）",
+            "最大容納電子數",
+            "幾何形狀與空間特性"
+          ],
+          "rows": [
+            [
+              "$s$",
+              "$0$",
+              "$1$ ($m_\\ell = 0$)",
+              "$2$",
+              "球形對稱，無方向性"
+            ],
+            [
+              "$p$",
+              "$1$",
+              "$3$ ($-1, 0, +1$)",
+              "$6$",
+              "啞鈴形，沿 $x, y, z$ 軸互垂"
+            ],
+            [
+              "$d$",
+              "$2$",
+              "$5$ ($-2, -1, 0, +1, +2$)",
+              "$10$",
+              "四瓣雙啞鈴形（$d_{z^2}$ 具環狀帶）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 1-3-1：s 軌域、px 軌域與 d 軌域（dxy 與 dz²）之空間幾何形狀比較",
+          "alt_text": "由左至右依序繪製球形 s 軌域、沿 x 軸之啞鈴形 px 軌域、位於象限間的四瓣 dxy 軌域與沿 z 軸帶環之 dz2 軌域",
+          "code": "<svg viewBox=\"0 0 560 190\" width=\"560\" height=\"190\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <g transform=\"translate(75,85)\">\n    <line x1=\"-50\" y1=\"0\" x2=\"50\" y2=\"0\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"34\" fill=\"#bae6fd\" fill-opacity=\"0.7\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n    <text x=\"0\" y=\"75\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">s 軌域（球形）</text>\n  </g>\n  <g transform=\"translate(210,85)\">\n    <line x1=\"-55\" y1=\"0\" x2=\"55\" y2=\"0\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <path d=\"M0,0 C18,-22 46,-18 46,0 C46,18 18,22 0,0 Z\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n    <path d=\"M0,0 C-18,-22 -46,-18 -46,0 C-46,18 -18,22 0,0 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n    <text x=\"0\" y=\"75\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">p<tspan dy=\"3\" font-size=\"80%\">x</tspan><tspan dy=\"-3\"> 軌域（沿軸）</tspan></text>\n  </g>\n  <g transform=\"translate(345,85)\">\n    <line x1=\"-55\" y1=\"0\" x2=\"55\" y2=\"0\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <path d=\"M0,0 C12,-35 35,-35 35,-12 C35,-5 15,-2 0,0 Z\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n    <path d=\"M0,0 C-12,35 -35,35 -35,12 C-35,5 -15,2 0,0 Z\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n    <path d=\"M0,0 C-12,-35 -35,-35 -35,-12 C-35,-5 -15,-2 0,0 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.6\"/>\n    <path d=\"M0,0 C12,35 35,35 35,12 C35,5 15,2 0,0 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.6\"/>\n    <text x=\"0\" y=\"75\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">d<tspan dy=\"3\" font-size=\"80%\">xy</tspan><tspan dy=\"-3\"> 軌域（軸間）</tspan></text>\n  </g>\n  <g transform=\"translate(480,85)\">\n    <line x1=\"-50\" y1=\"0\" x2=\"50\" y2=\"0\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <line x1=\"0\" y1=\"-55\" x2=\"0\" y2=\"55\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <path d=\"M0,0 C-18,-20 -16,-46 0,-46 C16,-46 18,-20 0,0 Z\" fill=\"#bbf7d0\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n    <path d=\"M0,0 C-18,20 -16,46 0,46 C16,46 18,20 0,0 Z\" fill=\"#bbf7d0\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n    <ellipse cx=\"0\" cy=\"0\" rx=\"26\" ry=\"9\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.2\"/>\n    <text x=\"0\" y=\"75\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">d<tspan dy=\"3\" font-size=\"80%\">z2</tspan><tspan dy=\"-3\"> 軌域（沿 z 軸）</tspan></text>\n  </g>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "第三能層的 $d$ 軌域共有 5 個方向，所以 $2d$ 軌域也存在於第二週期元素。",
+          "correction": "錯！角動量量子數受限於 $0 \\le \\ell \\le n-1$。當 $n=2$ 時，$\\ell$ 最大僅能為 $1$（$2p$ 軌域），故自然界不存在 $2d$ 或 $1p$ 軌域。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：過渡金屬離子電子組態與未成對電子數判斷",
+          "problem_md": "已知鉻（$\\text{Cr}, Z=24$）與鐵（$\\text{Fe}, Z=26$）均為第四週期過渡元素，試寫出 $\\text{Cr}$ 原子、$\\text{Cr}^{3+}$ 離子與 $\\text{Fe}^{3+}$ 離子的基態簡化電子組態，並比較三者的未成對電子數。",
+          "hint_md": "注意 $\\text{Cr}$ 原子的半滿穩定組態，以及陽離子必須先由 $4s$ 失去電子。",
+          "solution_md": "1. **$\\text{Cr}$ 原子（24 個電子）**：具半滿穩定性，組態為 $[\\text{Ar}]3d^5 4s^1$，共有 $5 + 1 = 6$ 個未成對電子。\n2. **$\\text{Cr}^{3+}$ 離子（21 個電子）**：先失去 $4s^1$ 再失去 $2$ 個 $3d$ 電子，組態為 $[\\text{Ar}]3d^3$，有 $3$ 個未成對電子。\n3. **$\\text{Fe}^{3+}$ 離子（23 個電子）**：$\\text{Fe}$ 原子為 $[\\text{Ar}]3d^6 4s^2$，失去 $4s^2$ 與 $1$ 個 $3d$ 電子後為 $[\\text{Ar}]3d^5$，有 $5$ 個未成對電子。",
+          "answer_md": "Cr：$[\\text{Ar}]3d^5 4s^1$（6 個）；$\\text{Cr}^{3+}$：$[\\text{Ar}]3d^3$（3 個）；$\\text{Fe}^{3+}$：$[\\text{Ar}]3d^5$（5 個）"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：混成軌域理論與分子幾何形狀",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "**中心原子立體數（$\\text{SN}$）** $= \\sigma\\text{ 鍵數} + \\text{孤電子對數（LP）}$\n- $\\text{SN} = 2 \\implies sp$ 混成（電子對幾何：直線形，$180^\\circ$）\n- $\\text{SN} = 3 \\implies sp^2$ 混成（電子對幾何：平面三角形，$120^\\circ$）\n- $\\text{SN} = 4 \\implies sp^3$ 混成（電子對幾何：正四面體，$109.5^\\circ$）\n- $\\text{SN} = 5 \\implies sp^3d$ 混成（三角雙錐）；$\\text{SN} = 6 \\implies sp^3d^2$ 混成（八面體）"
+      },
+      "markdown_content": "### 一、價鍵理論與軌域混成\n為了說明碳在甲烷（$\\text{CH}_4$）中為何能形成 $4$ 個完全等價的 $\\text{C–H}$ 鍵且鍵角為 $109.5^\\circ$，鮑林提出**混成軌域理論**：中心原子將能量相近的價軌域（如 $2s$ 與三個 $2p$）重新線性組合成數目相同、能量等價且具強烈方向性的混成軌域。\n- **$\\sigma$ 鍵與 $\\pi$ 鍵**：混成軌域以「頭對頭」方式重疊形成 $\\sigma$ 鍵（可自由旋轉）；未參與混成的 $p$ 軌域則以「肩並肩」重疊形成 $\\pi$ 鍵（限制鍵軸旋轉，如乙烯 $\\text{C}_2\\text{H}_4$ 呈平面結構）。\n- **孤電子對（$\\text{LP}$）斥力效應**：孤電子對僅受單一原子核吸引，電子雲較胖、斥力大於鍵結電子對（$\\text{LP–LP} > \\text{LP–BP} > \\text{BP–BP}$），因此同為 $sp^3$ 混成，鍵角依序為 $\\text{CH}_4\\ (109.5^\\circ) > \\text{NH}_3\\ (107^\\circ) > \\text{H}_2\\text{O}\\ (104.5^\\circ)$。",
+      "tables": [
+        {
+          "caption": "常見混成軌域與分子實際幾何形狀總整理表",
+          "headers": [
+            "立體數 (SN)",
+            "混成類型",
+            "電子對幾何",
+            "孤電子對數 (LP)",
+            "分子實際形狀與實例"
+          ],
+          "rows": [
+            [
+              "$2$",
+              "$sp$",
+              "直線形",
+              "$0$",
+              "直線形（$\\text{BeCl}_2, \\text{CO}_2, \\text{C}_2\\text{H}_2$）"
+            ],
+            [
+              "$3$",
+              "$sp^2$",
+              "平面三角形",
+              "$0$ / $1$",
+              "平面三角形（$\\text{BF}_3$）／彎曲形（$\\text{SO}_2, \\text{O}_3$）"
+            ],
+            [
+              "$4$",
+              "$sp^3$",
+              "正四面體",
+              "$0$ / $1$ / $2$",
+              "正四面體（$\\text{CH}_4$）／三角錐（$\\text{NH}_3$）／彎曲形（$\\text{H}_2\\text{O}$）"
+            ],
+            [
+              "$5$",
+              "$sp^3d$",
+              "三角雙錐",
+              "$0$ / $2$",
+              "三角雙錐（$\\text{PCl}_5$）／T 字形（$\\text{ClF}_3$）"
+            ],
+            [
+              "$6$",
+              "$sp^3d^2$",
+              "八面體",
+              "$0$ / $2$",
+              "八面體（$\\text{SF}_6$）／平面四方形（$\\text{XeF}_4$）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 1-3-2：由路易斯結構判別中心原子混成軌域與分子形狀流程圖",
+          "alt_text": "由路易斯結構判別中心原子混成軌域與分子形狀流程圖",
+          "code": "flowchart TD\n  A[畫出分子或離子<br/>之正確路易斯結構] --> B[計算中心原子連接的<br/>σ 鍵數與孤電子對數 LP]\n  B --> C[求總立體數<br/>SN = σ鍵數 + LP數]\n  C --> D{SN 值為何？}\n  D -->|SN = 2| E[sp 混成 / 直線形]\n  D -->|SN = 3| F[sp2 混成<br/>/ 平面三角或彎曲]\n  D -->|SN = 4| G[sp3 混成 / 四面體、<br/>三角錐或彎曲]\n  D -->|SN = 5 或 6| H[sp3d 三角雙錐<br/>/ sp3d2 八面體]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "乙炔（$\\text{C}_2\\text{H}_2$）的碳原子形成參鍵，所以是 $sp^3$ 混成。",
+          "correction": "錯！參鍵包含 $1$ 個 $\\sigma$ 鍵與 $2$ 個 $\\pi$ 鍵，每個碳原子僅有 $2$ 個 $\\sigma$ 鍵且無孤電子對（$\\text{SN}=2$），因此為 $sp$ 混成，留下兩個未混成 $p$ 軌域形成兩個 $\\pi$ 鍵。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：有機分子之混成軌域與鍵結數分析",
+          "problem_md": "醋酸分子結構簡式為 $\\text{CH}_3\\text{COOH}$。試問：\n(1) 甲基碳（$-\\text{CH}_3$）、羧基碳（$-\\text{COOH}$）與羥基氧（$-\\text{OH}$）的混成軌域各為何？\n(2) 整個醋酸分子共含有幾個 $\\sigma$ 鍵與幾個 $\\pi$ 鍵？",
+          "hint_md": "單鍵皆為 $\\sigma$ 鍵，雙鍵為 $1$ 個 $\\sigma$ 鍵加 $1$ 個 $\\pi$ 鍵，別忘了計算氧原子上的兩對孤電子對。",
+          "solution_md": "1. **混成軌域判斷**：\n   - 甲基碳接 $4$ 個單鍵（$\\text{SN}=4$）$\\implies sp^3$。\n   - 羧基碳接 $3$ 個 $\\sigma$ 鍵與 $1$ 個 $\\text{C=O}$ 雙鍵中的 $\\pi$ 鍵（$\\text{SN}=3$）$\\implies sp^2$。\n   - 羥基氧接 $2$ 個單鍵且有 $2$ 對孤電子對（$\\text{SN}=4$）$\\implies sp^3$。\n2. **$\\sigma$ 鍵與 $\\pi$ 鍵總數**：\n   單鍵共 $6$ 個（$3\\ \\text{C–H}$、$1\\ \\text{C–C}$、$1\\ \\text{C–O}$、$1\\ \\text{O–H}$），加上 $1$ 個 $\\text{C=O}$ 雙鍵（$1\\sigma + 1\\pi$），故總計為 **$7$ 個 $\\sigma$ 鍵、$1$ 個 $\\pi$ 鍵**。",
+          "answer_md": "(1) 甲基碳 $sp^3$、羧基碳 $sp^2$、羥基氧 $sp^3$；(2) $7$ 個 $\\sigma$ 鍵、$1$ 個 $\\pi$ 鍵"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：配位化合物、晶體場理論與無機材料簡介",
+      "highlight_box": {
+        "label": "核心概念",
+        "content_md": "1. **配位鍵**：中心金屬離子（路易斯酸）提供空軌域，配位基（路易斯鹼）提供孤電子對。\n2. **八面體晶體場分裂**：五個簡併 $d$ 軌域分裂為高能階 $e_g$（$d_{x^2-y^2}, d_{z^2}$）與低能階 $t_{2g}$（$d_{xy}, d_{yz}, d_{xz}$），能量差為**晶體場分裂能 $\\Delta_o$**。\n3. **配位場強弱順序（光譜化學序列）**：$\\text{I}^- < \\text{Br}^- < \\text{Cl}^- < \\text{F}^- < \\text{OH}^- < \\text{H}_2\\text{O} < \\text{NH}_3 < \\text{en} < \\text{CN}^- \\approx \\text{CO}$。"
+      },
+      "markdown_content": "### 一、配位化合物的結構與異構物\n由中心金屬原子或離子與周圍配位基（Ligands）以配位鍵結合而成的錯離子或中性分子稱為**配位化合物**（錯合物）。配位數（$\\text{CN}$）為中心金屬直接鍵結的配位原子總數，常見為 $2$（直線形）、$4$（正四面體或平面四方形）與 $6$（八面體）。\n- **螯合效應**：多牙配位基（如雙牙乙二胺 $\\text{en}$、六牙 $\\text{EDTA}^{4-}$）能與同一金屬形成環狀結構，熱力學穩定度遠高於單牙配位基。\n- **異構現象**：平面四方形 $[\\text{Pt}(\\text{NH}_3)_2\\text{Cl}_2]$ 與八面體 $[\\text{Co}(\\text{NH}_3)_4\\text{Cl}_2]^+$ 具有**順/反幾何異構物**；八面體 $[\\text{Co}(\\text{en})_3]^{3+}$ 則因不具對稱面而存在一對不可重疊的**光學（鏡像）異構物**。\n\n### 二、晶體場理論與無機功能材料\n當 $6$ 個配位基沿 $\\pm x, \\pm y, \\pm z$ 軸逼近形成八面體錯合物時，電子雲直接朝向軸上的 $e_g$ 軌域受到較大靜電排斥而能量升高，位於軸間的 $t_{2g}$ 軌域能量相對較低。部分填滿的 $d$ 電子吸收特定波長的可見光（$h\\nu = \\Delta_o$）發生 $d\\text{–}d$ 躍遷，錯合物便呈現該吸收光的**互補色**。此外，無機材料如**高溫超導體**（如 $\\text{YBa}_2\\text{Cu}_3\\text{O}_7$）、**二氧化鈦光觸媒**（$\\text{TiO}_2$）及壓電陶瓷，均仰賴過渡金屬離子與晶格軌域的特殊電子結構。",
+      "tables": [
+        {
+          "caption": "常見配位數之錯合物幾何構型與典型代表對照表",
+          "headers": [
+            "配位數 (CN)",
+            "幾何構型",
+            "中心混成（價鍵觀點）",
+            "典型代表錯合物"
+          ],
+          "rows": [
+            [
+              "$2$",
+              "直線形",
+              "$sp$",
+              "$[\\text{Ag}(\\text{NH}_3)_2]^+$, $[\\text{CuCl}_2]^-$"
+            ],
+            [
+              "$4$",
+              "正四面體",
+              "$sp^3$",
+              "$[\\text{Zn}(\\text{NH}_3)_4]^{2+}$, $[\\text{Ni}(\\text{CO})_4]$"
+            ],
+            [
+              "$4$",
+              "平面四方形",
+              "$dsp^2$",
+              "$[\\text{Pt}(\\text{NH}_3)_2\\text{Cl}_2]$, $[\\text{Ni}(\\text{CN})_4]^{2-}$"
+            ],
+            [
+              "$6$",
+              "正八面體",
+              "$d^2sp^3$ / $sp^3d^2$",
+              "$[\\text{Fe}(\\text{CN})_6]^{3-}$, $[\\text{Co}(\\text{NH}_3)_6]^{3+}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 1-3-3：八面體配位場中金屬離子 d 軌域之能階分裂示意圖",
+          "alt_text": "左側為自由金屬離子五個等能階 d 軌域，右側在八面體配位場作用下分裂為上方的兩個 eg 軌域與下方的三個 t2g 軌域，兩者能量差為 Δo",
+          "code": "<svg viewBox=\"0 0 520 230\" width=\"520\" height=\"230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrUp\" markerWidth=\"6\" markerHeight=\"6\" refX=\"3\" refY=\"3\" orient=\"auto\"><path d=\"M0,6 L3,0 L6,6 z\" fill=\"#dc2626\"/></marker>\n    <marker id=\"arrDn\" markerWidth=\"6\" markerHeight=\"6\" refX=\"3\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L3,6 L6,0 z\" fill=\"#dc2626\"/></marker>\n  </defs>\n  <line x1=\"40\" y1=\"200\" x2=\"40\" y2=\"25\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <polygon points=\"40,20 35,30 45,30\" fill=\"#334155\"/>\n  <text x=\"25\" y=\"25\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">E</text>\n  <line x1=\"70\" y1=\"115\" x2=\"200\" y2=\"115\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <text x=\"135\" y=\"135\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e40af\">自由離子五個簡併 d 軌域</text>\n  <line x1=\"200\" y1=\"115\" x2=\"310\" y2=\"60\" stroke=\"#94a3b8\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"200\" y1=\"115\" x2=\"310\" y2=\"160\" stroke=\"#94a3b8\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"200\" y1=\"115\" x2=\"470\" y2=\"115\" stroke=\"#cbd5e1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"315\" y1=\"60\" x2=\"355\" y2=\"60\" stroke=\"#059669\" stroke-width=\"2.8\"/>\n  <line x1=\"365\" y1=\"60\" x2=\"405\" y2=\"60\" stroke=\"#059669\" stroke-width=\"2.8\"/>\n  <text x=\"360\" y=\"45\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#047857\">e<tspan dy=\"3\" font-size=\"80%\">g</tspan><tspan dy=\"-3\"> (d</tspan><tspan dy=\"3\" font-size=\"80%\">x2-y2</tspan><tspan dy=\"-3\">, d</tspan><tspan dy=\"3\" font-size=\"80%\">z2</tspan><tspan dy=\"-3\">)</tspan></text>\n  <line x1=\"300\" y1=\"160\" x2=\"335\" y2=\"160\" stroke=\"#0284c7\" stroke-width=\"2.8\"/>\n  <line x1=\"345\" y1=\"160\" x2=\"380\" y2=\"160\" stroke=\"#0284c7\" stroke-width=\"2.8\"/>\n  <line x1=\"390\" y1=\"160\" x2=\"425\" y2=\"160\" stroke=\"#0284c7\" stroke-width=\"2.8\"/>\n  <text x=\"362\" y=\"182\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">t<tspan dy=\"3\" font-size=\"80%\">2g</tspan><tspan dy=\"-3\"> (d</tspan><tspan dy=\"3\" font-size=\"80%\">xy</tspan><tspan dy=\"-3\">, d</tspan><tspan dy=\"3\" font-size=\"80%\">yz</tspan><tspan dy=\"-3\">, d</tspan><tspan dy=\"3\" font-size=\"80%\">xz</tspan><tspan dy=\"-3\">)</tspan></text>\n  <line x1=\"448\" y1=\"65\" x2=\"448\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"460\" y=\"114\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">Δ<tspan dy=\"3\" font-size=\"80%\">o</tspan><tspan dy=\"-3\"></tspan></text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "配位化合物 $[\\text{Co}(\\text{NH}_3)_4\\text{Cl}_2]\\text{Cl}$ 溶於水後，全部 $3$ 個氯離子都會解離出來並與 $\\text{Ag}^+$ 生成 $\\text{AgCl}$ 沉澱。",
+          "correction": "錯！只有位於配位內界 $[\\cdots]$ **之外**的 $\\text{Cl}^-$ 才會解離；內界的 $2$ 個 $\\text{Cl}^-$ 與鈷以配位鍵結合不會解離。因此 $1\\ \\text{mol}$ 該錯合物溶於水僅產生 $2\\ \\text{mol}$ 總離子與 $1\\ \\text{mol}$ $\\text{AgCl}$ 沉澱。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：錯合物之中心金屬氧化數、配位數與莫耳電導度比較",
+          "problem_md": "實驗室有四瓶未知鈷錯合物水溶液（濃度皆為 $0.01\\ \\text{M}$）：\n甲：$[\\text{Co}(\\text{NH}_3)_6]\\text{Cl}_3$、乙：$[\\text{Co}(\\text{NH}_3)_5\\text{Cl}]\\text{Cl}_2$、丙：$[\\text{Co}(\\text{NH}_3)_4\\text{Cl}_2]\\text{Cl}$、丁：$[\\text{Co}(\\text{NH}_3)_3\\text{Cl}_3]$。\n試求各錯合物中心鈷的氧化數與配位數，並比較四者水溶液的莫耳電導度大小順序。",
+          "hint_md": "$\\text{NH}_3$ 為電中性單牙配位基，$\\text{Cl}^-$ 為 $-1$ 價單牙配位基；僅外界離子會解離導電。",
+          "solution_md": "1. **氧化數與配位數**：四者內界均鍵結 $6$ 個單牙配位基，故配位數皆為 **$6$**；整體需搭配 $3$ 個 $\\text{Cl}^-$ 平衡電荷，故鈷的氧化數皆為 **$+3$**。\n2. **解離總離子數與莫耳電導度**：\n   - 甲解離出 $1$ 個錯陽離子 $+\\ 3$ 個 $\\text{Cl}^-$（共 $4$ 個離子）；\n   - 乙解離出 $1 + 2 = 3$ 個離子；\n   - 丙解離出 $1 + 1 = 2$ 個離子；\n   - 丁為電中性分子，不解離（$0$ 個離子）。\n   故莫耳電導度大小順序為：**甲 $>$ 乙 $>$ 丙 $>$ 丁**。",
+          "answer_md": "氧化數皆 $+3$、配位數皆 $6$；莫耳電導度：甲 $>$ 乙 $>$ 丙 $>$ 丁"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：八面體錯合物之幾何與光學異構物判別",
+          "problem_md": "已知乙二胺（$\\text{en}$）為雙牙配位基，試判斷八面體錯離子 $[\\text{Co}(\\text{en})_2\\text{Cl}_2]^+$ 共有幾種立體異構物？其中哪些具有光學活性（旋光性）？",
+          "hint_md": "先依兩個 $\\text{Cl}^-$ 的相對位置區分為順式（cis）與反式（trans），再檢查各構型是否具有對稱面。",
+          "solution_md": "1. **反式（trans）構型**：兩個 $\\text{Cl}^-$ 位於相對兩端（夾角 $180^\\circ$），兩個 $\\text{en}$ 位於赤道平面，分子具備對稱面與對稱中心，與鏡像可重疊，**無光學活性**（$1$ 種）。\n2. **順式（cis）構型**：兩個 $\\text{Cl}^-$ 相鄰（夾角 $90^\\circ$），兩個 $\\text{en}$ 呈螺旋狀排列且無任何對稱面，因此存在一對互為鏡像但不可重疊的**光學異構物**（$d$-型與 $l$-型，共 $2$ 種）。\n3. 總計共有 **$3$ 種立體異構物**，其中順式一對具光學活性。",
+          "answer_md": "共 3 種立體異構物；順式的一對鏡像異構物具光學活性，反式無"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列各基態原子或離子的電子組態與未成對電子數敘述，何者正確？",
+      "options": [
+        "(A) $\\text{Cr}\\ (Z=24)$ 的基態電子組態為 $[\\text{Ar}]3d^4 4s^2$",
+        "(B) $\\text{Cu}^+\\ (Z=29)$ 離子含有 $2$ 個未成對電子",
+        "(C) $\\text{Mn}^{2+}\\ (Z=25)$ 離子的電子組態為 $[\\text{Ar}]3d^5$，含有 $5$ 個未成對電子",
+        "(D) $\\text{Ti}^{2+}\\ (Z=22)$ 離子的電子組態為 $[\\text{Ar}]4s^2$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "(A) $\\text{Cr}$ 為 $[\\text{Ar}]3d^5 4s^1$；(B) $\\text{Cu}$ 為 $[\\text{Ar}]3d^{10} 4s^1$，失去 $4s^1$ 後 $\\text{Cu}^+$ 為 $[\\text{Ar}]3d^{10}$，無未成對電子；(C) $\\text{Mn}$ 為 $[\\text{Ar}]3d^5 4s^2$，失去 $4s^2$ 得 $\\text{Mn}^{2+}$ 為 $[\\text{Ar}]3d^5$，依洪德定則有 $5$ 個未成對電子；(D) $\\text{Ti}^{2+}$ 應先失去 $4s$ 電子而為 $[\\text{Ar}]3d^2$。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "下列哪一組分子或離子的中心原子皆採用 **$sp^2$ 混成軌域**，且實際分子（離子）幾何形狀均為**平面三角形**？",
+      "options": [
+        "(A) $\\text{NH}_3$、$\\text{BF}_3$",
+        "(B) $\\text{BF}_3$、$\\text{CO}_3^{2-}$",
+        "(C) $\\text{SO}_2$、$\\text{NO}_3^-$",
+        "(D) $\\text{CO}_2$、$\\text{H}_2\\text{CO}$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "(A) $\\text{NH}_3$ 為 $sp^3$ 三角錐形；(B) $\\text{BF}_3$ 與 $\\text{CO}_3^{2-}$ 中心原子均為 $\\text{SN}=3$（$3$ 個 $\\sigma$ 鍵、$0$ 個孤電子對），皆為 $sp^2$ 混成且平面三角形；(C) $\\text{SO}_2$ 有 $1$ 對孤電子對，形狀為彎曲形；(D) $\\text{CO}_2$ 為 $sp$ 直線形。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於配位化合物與晶體場理論的敘述，下列哪些正確？（應選三項）",
+      "options": [
+        "(A) 六牙配位基 $\\text{EDTA}^{4-}$ 與單一 $\\text{Ca}^{2+}$ 離子螯合後形成配位數為 $6$ 的錯離子",
+        "(B) 所有過渡金屬錯離子皆具有鮮豔的顏色",
+        "(C) 平面四方形錯合物 $[\\text{Pt}(\\text{NH}_3)_2\\text{Cl}_2]$ 具有順反異構物，其中順鉑（cisplatin）可用於抗癌化療",
+        "(D) 在八面體配位場中，$t_{2g}$ 軌域的能量高於 $e_g$ 軌域",
+        "(E) 對於同一金屬離子，強場配位基（如 $\\text{CN}^-$）所造成的分裂能 $\\Delta_o$ 大於弱場配位基（如 $\\text{H}_2\\text{O}$）"
+      ],
+      "answer": "(A)(C)(E)",
+      "answer_display": "(A)(C)(E)",
+      "explanation_md": "(A) $\\text{EDTA}^{4-}$ 有 $2$ 個氮與 $4$ 個氧配位原子，共佔 $6$ 個配位位置；(B) $d^0$ 或 $d^{10}$ 組態無法進行 $d\\text{–}d$ 躍遷，通常無色；(C) 順鉑為臨床重要抗癌藥物；(D) $e_g$ 軌域沿軸受斥力較大，能量高於 $t_{2g}$；(E) $\\text{CN}^-$ 屬強場配位基，分裂能 $\\Delta_o$ 較大。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "請分別寫出錯合物 $[\\text{Pt}(\\text{NH}_3)_2\\text{Cl}_2]$ 中鉑的氧化數與配位數，以及赤血鹽 $\\text{K}_3[\\text{Fe}(\\text{CN})_6]$ 中鐵的氧化數與配位數。（格式：鉑氧化數, 配位數；鐵氧化數, 配位數）",
+      "answer": "+2, 4；+3, 6",
+      "answer_display": "$+2,\\ 4$；$+3,\\ 6$",
+      "explanation_md": "$[\\text{Pt}(\\text{NH}_3)_2\\text{Cl}_2]$ 中 $2$ 個 $\\text{Cl}^-$ 帶 $-2$ 電荷，故 $\\text{Pt}$ 氧化數為 $+2$，配位數為 $2+2=4$；$\\text{K}_3[\\text{Fe}(\\text{CN})_6]$ 中錯陰離子帶 $-3$ 電荷，內有 $6$ 個 $-1$ 價的 $\\text{CN}^-$，故 $\\text{Fe}$ 氧化數為 $+3$，配位數為 $6$。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "short_answer",
+      "level": "advanced",
+      "question_md": "水溶液中 $[\\text{Ti}(\\text{H}_2\\text{O})_6]^{3+}$ 呈現紫紅色，而 $[\\text{Sc}(\\text{H}_2\\text{O})_6]^{3+}$ 與 $[\\text{Zn}(\\text{H}_2\\text{O})_6]^{2+}$ 均呈無色。請從 $d$ 軌域電子組態與晶體場理論解釋原因；並說明若將 $[\\text{Ti}(\\text{H}_2\\text{O})_6]^{3+}$ 的配位基更換為分裂能較大的 $\\text{NH}_3$，其吸收光波長會如何變化？",
+      "answer": "Ti3+ 為 d1 組態可進行 d-d 躍遷吸光呈色，Sc3+ (d0) 與 Zn2+ (d10) 無法進行 d-d 躍遷故無色；換成 NH3 後 Δo 變大，吸收光波長變短",
+      "answer_display": "$\\text{Ti}^{3+}$ ($3d^1$) 可進行 $d\\text{–}d$ 躍遷呈色；$\\text{Sc}^{3+}$ ($3d^0$) 與 $\\text{Zn}^{2+}$ ($3d^{10}$) 無 $d\\text{–}d$ 躍遷故無色；換成 $\\text{NH}_3$ 使 $\\Delta_o$ 變大，吸收光波長變短",
+      "explanation_md": "1. **呈色機制**：$\\text{Ti}^{3+}$ ($Z=22$) 具有 $3d^1$ 組態，唯一電子位於 $t_{2g}$ 軌域，可吸收綠黃色可見光躍遷至 $e_g$ 軌域，因而呈現互補色紫紅色。$\\text{Sc}^{3+}$ 為 $3d^0$（無 $d$ 電子）、$\\text{Zn}^{2+}$ 為 $3d^{10}$（$d$ 軌域全滿無空位），兩者皆無法發生 $d\\text{–}d$ 躍遷，故不吸收可見光而呈無色。\n2. **波長變化**：$\\text{NH}_3$ 屬於比 $\\text{H}_2\\text{O}$ 更強的配位基，使晶體場分裂能 $\\Delta_o$ 增大。由 $\\Delta_o = \\dfrac{hc}{\\lambda}$ 可知，能量增大會導致吸收光波長 $\\lambda$ 變短。"
+    }
+  ]
+}

@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "1",
@@ -22,9 +23,10 @@
       "時態辨析",
       "108課綱"
     ],
-    "estimated_minutes": 40
+    "estimated_minutes": 50
   },
-  "prerequisites": [
+  "prerequisites": [],
+  "prerequisite_notes": [
     "現在進行式",
     "過去簡單式"
   ],
@@ -80,7 +82,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：過去進行式基本句型與時間點判斷",
           "problem_md": "根據句意填入適當的動詞形式：\n1. A: What ______ your brother ______ (do) at 10 p.m. last Sunday?\n   B: He ______ (take) a shower then.\n2. At that time, I ______ (know) the answer, so I raised my hand.",
           "hint_md": "第 1 題有明確過去時間點 `at 10 p.m. last Sunday` 與 `then`；第 2 題動詞 `know` 屬於認知狀態動詞。",
@@ -127,17 +129,18 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-when-while-timeline",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-1-1：過去進行式與過去簡單式的時間軸關係（長動作被短動作打斷）",
           "alt_text": "一條過去時間軸，上方長條波浪代表 was/were V-ing 持續動作，中間垂直箭頭代表 when + V-ed 瞬間打斷動作",
           "code": "<svg viewBox=\"0 0 560 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n    <marker id=\"arrow-red\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <!-- Main Timeline -->\n  <line x1=\"35\" y1=\"150\" x2=\"525\" y2=\"150\" stroke=\"#334155\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/>\n  <text x=\"65\" y=\"174\" font-size=\"13\" font-weight=\"bold\" fill=\"#475569\" text-anchor=\"middle\">過去</text>\n  <text x=\"460\" y=\"174\" font-size=\"13\" font-weight=\"bold\" fill=\"#475569\" text-anchor=\"middle\">現在 (Now)</text>\n  <circle cx=\"460\" cy=\"150\" r=\"5\" fill=\"#334155\"/>\n  <!-- Long action bar -->\n  <rect x=\"85\" y=\"92\" width=\"260\" height=\"28\" rx=\"14\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"215\" y=\"111\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">持續長動作：was / were + V-ing</text>\n  <!-- While bracket -->\n  <text x=\"215\" y=\"80\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"middle\">While I was sleeping (期間)</text>\n  <!-- Interrupting short action -->\n  <line x1=\"215\" y1=\"36\" x2=\"215\" y2=\"142\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"4,3\" marker-end=\"url(#arrow-red)\"/>\n  <circle cx=\"215\" cy=\"150\" r=\"5\" fill=\"#dc2626\"/>\n  <rect x=\"125\" y=\"10\" width=\"180\" height=\"24\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"215\" y=\"27\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">瞬間打斷：when the phone rang</text>\n  <text x=\"280\" y=\"198\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\" text-anchor=\"middle\">I was sleeping when the phone rang. ＝ While I was sleeping, the phone rang.</text>\n</svg>"
         },
         {
-          "visual_id": "vis-when-while-mermaid",
+          "visual_id": "v2-2",
           "kind": "mermaid",
           "caption": "圖 1-1-2：when 與 while 子句時態判斷流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[連接兩個過去動作] --> B{是否為兩者同時持續進行?}\n  B -->|是| C[主句用過去進行式 <br/>+ while + 子句用過去進行式]\n  B -->|否| D{是一長一短互相交會嗎?}\n  D -->|是| E[長動作: <br/>was/were + V-ing]\n  D -->|是| F[短動作: <br/>V-ed 過去簡單式]\n  E --> G[用 while <br/>帶出長動作 / 用 when 帶出短動作]\n  D -->|否：連續短動作| H[兩句皆用過去簡單式 <br/>+ when]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[連接兩個過去動作] --> B{是否為兩者同時持續進行?}\n  B -->|是| C[主句用過去進行式 <br/>+ while + 子句用過去進行式]\n  B -->|否| D{是一長一短互相交會嗎?}\n  D -->|是| E[長動作: <br/>was/were + V-ing]\n  D -->|是| F[短動作: <br/>V-ed 過去簡單式]\n  E --> G[用 while <br/>帶出長動作 / 用 when 帶出短動作]\n  D -->|否：連續短動作| H[兩句皆用過去簡單式 <br/>+ when]",
+          "alt_text": "when 與 while 子句時態判斷流程圖"
         }
       ],
       "common_mistakes": [
@@ -152,7 +155,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：when 與 while 的句型轉換與時態填空",
           "problem_md": "請依提示完成句子：\n1. I was walking in the park when I met my old friend.（用 `While` 放句首改寫，句意不變）\n2. While my sister ______ (listen) to music, my brother ______ (play) video games.",
           "hint_md": "第 1 題注意 `While` 必須引導持續動作；第 2 題為兩個同時進行的動作。",
@@ -209,7 +212,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：對話情境中的時態判別",
           "problem_md": "A: I called you at eight last night, but nobody answered. Where were you?\nB: Sorry, I ______ in the kitchen, so I didn't hear the phone.\n(A) cook  (B) cooked  (C) was cooking  (D) am cooking",
           "hint_md": "A 問的是「昨晚八點打電話給你那瞬間」，B 正在做什麼才沒聽到電話。",
@@ -221,7 +224,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "Lisa ______ the piano in her room at five yesterday afternoon.",
@@ -236,7 +239,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "______ my brother was taking a nap on the sofa, Mom came home with some fruit.",
@@ -251,7 +254,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "A: Why didn't you join our online meeting at 3 p.m.?\nB: Oh, I ______ a heavy box into my room then and ______ my phone.\n",
@@ -266,7 +269,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "依提示改寫句子（請注意標點符號與大小寫）：\nWhen the earthquake hit, Kevin was brushing his teeth.\n（請用 `While` 置於句首改寫，維持原意）",

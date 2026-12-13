@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "1",
@@ -22,9 +23,10 @@
       "絕對值",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 55
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -83,7 +85,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：以基準量表示正負數",
           "problem_md": "某次數學小考以 $80$ 分為基準，高於基準的記為正，低於基準的記為負。已知甲生得 $92$ 分，乙生記為 $-7$ 分，丙生得 $80$ 分。請分別寫出甲生的記法、乙生的實際分數，以及丙生的記法。",
           "hint_md": "實際分數 $=$ 基準分數 $+$ 記法數值。",
@@ -91,7 +93,7 @@
           "answer_md": "甲 $+12$；乙 $73$ 分；丙 $0$"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：相對方向的行程紀錄",
           "problem_md": "小宇從教室出發，規定向東走記為正，向西走記為負。若他先向東走 $15$ 公尺，記為 $+15$ 公尺，接著他走到記為 $-22$ 公尺的位置（相對於教室），請問他的最終位置在教室的哪一方、距離幾公尺？",
           "solution_md": "因為向東為正，所以「$-22$ 公尺」表示在**向西**方向，距離教室 **$22$ 公尺**處。",
@@ -140,7 +142,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-number-line-elements",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-1-1：數線三要素（原點、正向、單位長）與小數點位標示",
           "alt_text": "一條水平數線標示原點 O、向右箭頭正向、0到1之間的單位長，以及點 A(-2.5) 與點 B(1.5)",
@@ -159,7 +161,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：多個正負數的大小排列",
           "problem_md": "請將下列五個數由小到大排列：$-3.2$、$0$、$-\\frac{7}{2}$、$1.5$、$-3$。",
           "hint_md": "先把分數化成小數：$-\\frac{7}{2} = -3.5$，再依負數、$0$、正數排列。",
@@ -210,7 +212,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-abs-opposite",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-1-2：相反數（-3 與 3）對稱於原點，且絕對值皆等於距離 3",
           "alt_text": "數線上標示 -3 與 3 互為相反數，各有弧線連回原點 O 標示 |-3|=3 與 |3|=3",
@@ -229,7 +231,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-04",
+          "example_id": "e3-1",
           "title": "範例 4：絕對值計算與解整數個數",
           "problem_md": "(1) 計算 $|-8| + |5| - |-3|$ 的值。\n(2) 滿足 $|a| < 4.5$ 的整數 $a$ 共有多少個？",
           "hint_md": "先求出每個絕對值再加減；第 (2) 題列出所有距離原點小於 $4.5$ 的正負整數與 $0$。",
@@ -241,7 +243,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於正數、負數與 $0$ 的敘述，下列何者**正確**？",
@@ -256,7 +258,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "請比較大小：$-3\\frac{1}{4}$ ____ $-3.2$（請填入 `>`、`=` 或 `<`）。",
@@ -265,7 +267,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "在數線上，若甲數的絕對值大於乙數的絕對值，且甲數 $< 0$、乙數 $< 0$，則下列敘述何者正確？",
@@ -280,7 +282,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "已知 $|甲 - 3| + |乙 + 5| = 0$，求甲 $+$ 乙的相反數為何？",

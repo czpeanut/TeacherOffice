@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "science",
     "subject_name": "自然（理化／地科）",
     "unit_code": "1",
@@ -30,6 +31,7 @@
     "jh-9-sci-01-01",
     "jh-9-sci-01-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -78,7 +80,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-work-cases",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-3-1：施力方向與位移方向對作功正負及零功的判別",
           "alt_text": "三個方塊分別顯示推力與位移同向作正功、垂直時不作功、摩擦力與位移反向作負功",
@@ -93,7 +95,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：起重機作功與功率計算",
           "problem_md": "某電動起重機在 $10$ 秒內，將質量 $500\\ \\text{kg}$ 的貨物由地面鉛直等速吊升至 $8\\ \\text{m}$ 高的平台（取重力加速度 $g = 9.8\\ \\text{m/s}^2$）。求起重機至少作了多少功？平均功率為何？",
           "hint_md": "貨物等速上升時，拉力大小等於物重 $mg$。",
@@ -151,7 +153,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-mechanical-energy",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-3-2：單擺擺動過程的動能與重力位能轉換示意圖",
           "alt_text": "單擺在左側最高點動能為零、位能最大，在最低點動能最大、位能最小，滿足力學能守恆",
@@ -166,7 +168,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：光滑曲面滑下的速度計算",
           "problem_md": "質量 $2\\ \\text{kg}$ 的滑車從高度 $5\\ \\text{m}$ 的光滑曲面頂端由靜止滑下（取 $g = 10\\ \\text{m/s}^2$，不計摩擦與空氣阻力），求滑車到達地面（高度 $0\\ \\text{m}$）時的速率。",
           "hint_md": "全程只有重力作功，利用力學能守恆：$mgh = \\frac{1}{2}mv^2$。",
@@ -227,7 +229,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-pulleys-lever",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-3-3：定滑輪、動滑輪與槓桿力臂結構對照圖",
           "alt_text": "左側定滑輪不省力但改變施力方向，中間動滑輪兩條繩分擔重量可省力一半，右側槓桿標示支點與力臂關係",
@@ -242,7 +244,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：動滑輪與作功計算（含滑輪重）",
           "problem_md": "如圖所示，若使用一個質量 $2\\ \\text{kg}$ 的動滑輪，將質量 $18\\ \\text{kg}$ 的貨物等速垂直吊起 $3\\ \\text{m}$（不計繩重與摩擦力，取 $g = 10\\ \\text{m/s}^2$），求：(1) 至少需施向上拉力 $F$ 為多少牛頓？(2) 繩端需向上拉動幾公尺？(3) 施力者共作功多少焦耳？",
           "hint_md": "動滑輪上升時，動滑輪本身的重量也必須由兩段繩子一起分擔。",
@@ -254,7 +256,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一種日常生活中的現象，施力對物體**有作功**？",
@@ -269,7 +271,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "將一顆質量 $0.5\\ \\text{kg}$ 的球從距離地面 $20\\ \\text{m}$ 高的陽台由靜止自由落下（不計空氣阻力，取 $g = 10\\ \\text{m/s}^2$）。當球落至距離地面 $5\\ \\text{m}$ 高處時，其動能為多少焦耳？",
@@ -284,7 +286,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "利用長 $5\\ \\text{m}$、高 $2\\ \\text{m}$ 的斜面，以平行於斜面向上、大小為 $120\\ \\text{N}$ 的推力，將重量 $250\\ \\text{N}$ 的木箱等速推上斜面頂端。請問：(1) 推力共作功多少焦耳？(2) 過程中克服摩擦力消耗了多少焦耳的能量？",

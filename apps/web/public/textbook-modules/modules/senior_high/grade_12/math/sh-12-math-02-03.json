@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 12,
-    "semester": "選修下",
+    "semester": "下",
+    "course_type": "加深加廣選修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "2",
@@ -24,8 +25,10 @@
       "選修數甲數乙",
       "108課綱"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "sh-12-math-02-03-c-01",
@@ -68,7 +71,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-math-2-3-binomial-hist",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-3-1：二項分布 X ~ B(6, 0.5) 的機率分布長條圖——對稱於期望值 μ = np = 3，總面積和為 1",
           "alt_text": "橫軸為成功次數 k=0 到 6，縱軸為機率 P(X=k)，呈現左右對稱的鐘形階梯長條圖，在 k=3 處最高為 20/64",
@@ -87,7 +90,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-12-math-02-03-ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：二項分布的機率與線性變換後之期望值、標準差",
           "problem_md": "某次線上測驗共有 $20$ 題單選題，每題皆有 $4$ 個選項，其中僅 $1$ 個正確。若小華完全隨機猜題，令 $X$ 表示他答對的題數，總得分為 $Y = 5X$（每答對一題得 $5$ 分，答錯不倒扣）。試求：\n(1) 小華答對題數 $X$ 的期望值 $E(X)$ 與標準差 $\\sigma(X)$。\n(2) 總得分 $Y$ 的期望值 $E(Y)$ 與變異數 $\\operatorname{Var}(Y)$。",
           "hint_md": "每題獨立且答對機率均為 $p = \\frac{1}{4}$，故 $X \\sim B(20, \\frac{1}{4})$；再利用線性變換公式求 $Y = 5X$ 的統計量。",
@@ -149,7 +152,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-math-2-3-normal-curve",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-3-2：常態分布 N(μ, σ²) 的鐘形曲線與 68-95-99.7 經驗法則分段面積示意圖",
           "alt_text": "鐘形常態分布曲線圖，橫軸標示 μ-3σ 到 μ+3σ，以不同深淺藍色區分 ±1σ 佔 68%、±2σ 佔 95% 與 ±3σ 佔 99.7% 的面積比例",
@@ -168,7 +171,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-12-math-02-03-ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：利用常態分布與 68-95-99.7 法則估計及格與高分人數",
           "problem_md": "某校高三數學模擬考共有 $2000$ 名學生參加，已知成績 $X$ 近似服從常態分布 $N(62, 10^2)$（即平均數 $\\mu = 62$ 分、標準差 $\\sigma = 10$ 分）。試依 68-95-99.7 經驗法則估計：\n(1) 成績介於 $52$ 分至 $82$ 分之間的學生約有多少人？\n(2) 若該校將前 $2.5\\%$ 列為「頂標」，則頂標分數約為幾分？",
           "hint_md": "(1) 將端點 $52$ 與 $82$ 轉為距離平均數幾個標準差（$z = \\frac{x-62}{10}$）；(2) 前 $2.5\\%$ 位於右尾，對應對稱區間 $95\\%$ 的右側邊界 $\\mu + 2\\sigma$。",
@@ -180,7 +183,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "sh-12-math-02-03-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "投擲一枚均勻硬幣 $400$ 次，令隨機變數 $X$ 代表出現正面的次數，則 $X$ 的期望值與標準差分別為何？",
@@ -195,7 +198,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "sh-12-math-02-03-q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "設隨機變數 $X$ 的期望值 $E(X) = 4$，且 $E(X^2) = 25$。若令 $Y = 3X - 7$，則 $Y$ 的變異數 $\\operatorname{Var}(Y)$ 為何？",
@@ -204,7 +207,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "sh-12-math-02-03-q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "advanced",
       "question_md": "某工廠生產的螺絲長度近似服從常態分布 $N(50.0, 0.2^2)$（單位：mm）。若品管規定長度落在 $[49.6, 50.2]$ mm 之間為合格品，依 68-95-99.7 經驗法則，在抽檢的 $1000$ 支螺絲中，預計約有幾支為合格品？",

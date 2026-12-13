@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "3",
@@ -22,8 +23,10 @@
       "期望值",
       "108課綱"
     ],
-    "estimated_minutes": 60
+    "estimated_minutes": 40
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -72,7 +75,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-stars-and-bars-grid",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 3-1-1：隔板法（相同物分配）與棋盤捷徑（不盡相異物排列）示意圖",
           "alt_text": "左圖顯示 5 個相同球以 2 根隔板分成 3 堆對應 x+y+z=5 的解 (2,1,2)；右圖顯示 3×2 棋盤從左下到右上的捷徑為 3 個右移與 2 個上移的排列",
@@ -91,7 +94,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：相鄰與不相鄰排列問題",
           "problem_md": "甲、乙、丙、丁、戊、己 $6$ 人排成一列，若規定「甲、乙必須相鄰，且丙、丁不得相鄰」，共有多少種排法？",
           "hint_md": "先將甲、乙綁成一個整體，與戊、己先排好；再將丙、丁插入產生的空隙中。",
@@ -99,7 +102,7 @@
           "answer_md": "$144$ 種"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：二項式定理求指定項係數",
           "problem_md": "求 $\\left(2x^2 - \\frac{1}{x}\\right)^6$ 展開式中 $x^3$ 項的係數。",
           "hint_md": "寫出通項 $T_{k+1} = C_k^6 (2x^2)^{6-k} \\left(-\\frac{1}{x}\\right)^k$，整理 $x$ 的次方令其等於 $3$。",
@@ -150,7 +153,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-venn-probability",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 3-1-2：樣本空間 S 中事件 A、B 的文氏圖與排容原理 P(A∪B) = P(A) + P(B) - P(A∩B)",
           "alt_text": "矩形樣本空間 S 內有交疊的圓 A 與圓 B，標示只有 A 的區域 A-B、交集區域 A∩B、只有 B 的區域 B-A 與外部餘集區域",
@@ -169,7 +172,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：反面思考求古典機率",
           "problem_md": "袋中有大小相同的紅球 $4$ 顆、白球 $3$ 顆、黑球 $2$ 顆。今從袋中一次同時任取 $3$ 顆球，求「至少有 $1$ 顆紅球」的機率。",
           "hint_md": "「至少 $1$ 顆紅球」包含 $1$ 紅、$2$ 紅、$3$ 紅，改用全部扣掉「沒有紅球（全由白球與黑球選出）」較快。",
@@ -177,7 +180,7 @@
           "answer_md": "$\\dfrac{37}{42}$"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：抽球遊戲的數學期望值",
           "problem_md": "箱中有 $2$ 顆金球（每顆價值 $100$ 元）與 $3$ 顆銀球（每顆價值 $20$ 元），共 $5$ 顆球。每次同時任取 $2$ 顆球，可得兩球總價值的獎金。試求參加一次遊戲所得獎金的期望值。",
           "hint_md": "列出「$2$ 金」、「$1$ 金 $1$ 銀」、「$2$ 銀」三種情況的獎金與機率再加權平均。",
@@ -189,7 +192,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "將 $8$ 個完全相同的蘋果全部分給甲、乙、丙三人，若規定甲至少得 $1$ 個、乙至少得 $2$ 個、丙至少得 $1$ 個，則共有多少種分法？",
@@ -204,7 +207,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "已知集合 $A$ 與集合 $B$ 滿足 $P(A) = \\frac{1}{2}$、$P(B) = \\frac{2}{5}$ 且 $P(A' \\cap B') = \\frac{3}{10}$，則 $P(A \\cap B)$ 的值為何？（以最簡分數作答）",
@@ -214,7 +217,7 @@
       "answer_display": "$\\dfrac{1}{5}$"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "投擲兩枚公正的六面骰子（點數為 $1$ 至 $6$），點數較大者為 $M$（若兩枚點數相同則 $M$ 即為該點數）。\n(1) 求 $M = 4$ 的機率。\n(2) 若規則規定可得「$M \\times 10$ 元」獎金，試求期望值為多少元？（需寫出計算過程）",

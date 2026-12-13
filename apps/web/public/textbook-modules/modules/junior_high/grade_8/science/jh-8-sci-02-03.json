@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "science",
     "subject_name": "自然（理化／地科）",
     "unit_code": "2",
@@ -24,12 +25,13 @@
       "聚合物",
       "108課綱"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 50
   },
   "prerequisites": [
     "jh-8-sci-02-01",
     "jh-8-sci-02-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -84,7 +86,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-catalyst-curve",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-3-1：雙氧水分解實驗中「有無加入催化劑（MnO₂）」之氧氣產量對時間曲線圖",
           "alt_text": "兩條曲線最終氧氣總產量相同，但有加催化劑的曲線斜率較陡、更快達到最大產量平台",
@@ -99,7 +101,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：硫代硫酸鈉與鹽酸反應的溫度與速率計算",
           "problem_md": "在燒杯下放置一張畫有黑色「十」字的白紙，進行硫代硫酸鈉（$\\text{Na}_2\\text{S}_2\\text{O}_3$）與鹽酸反應產生黃色硫沉澱的實驗（反應生成硫沉澱遮住十字即停止計時）：\n- $20{}^\\circ\\text{C}$ 時，經 $40$ 秒遮住十字；\n- $30{}^\\circ\\text{C}$ 時，經 $20$ 秒遮住十字；\n- $40{}^\\circ\\text{C}$ 時，經 $10$ 秒遮住十字。\n試問反應速率與溫度、遮住時間有何關係？若在 $50{}^\\circ\\text{C}$ 進行相同實驗，約需幾秒？",
           "solution_md": "1. 每次反應產生遮住十字所需的硫沉澱量相同，故反應速率 $R$ 與時間 $t$ 成反比（$R \\propto \\frac{1}{t}$）。\n2. 觀察數據：溫度每上升 $10{}^\\circ\\text{C}$，反應時間減半（$40 \\rightarrow 20 \\rightarrow 10$ 秒），即**速率加倍**。\n3. 推估在 $50{}^\\circ\\text{C}$ 時，所需時間約為 $\\frac{10}{2} = \\mathbf{5\\ \\text{秒}}$。",
@@ -149,10 +151,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-chromate-equilibrium",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 2-3-2：鉻酸根與二鉻酸根水溶液平衡移動流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 32, 'padding': 8}}}%%\ngraph LR\n  Y[鉻酸根 CrO₄²⁻：黃色] -->|加入酸 H⁺ 增加，向右移動| O[二鉻酸根 Cr₂O₇²⁻：<br/>橘紅色]\n  O -->|加入鹼 OH⁻ 減少 H⁺，向左移動| Y"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 32, 'padding': 8}}}%%\ngraph LR\n  Y[鉻酸根 CrO₄²⁻：黃色] -->|加入酸 H⁺ 增加，向右移動| O[二鉻酸根 Cr₂O₇²⁻：<br/>橘紅色]\n  O -->|加入鹼 OH⁻ 減少 H⁺，向左移動| Y",
+          "alt_text": "鉻酸根與二鉻酸根水溶液平衡移動流程圖"
         }
       ],
       "common_mistakes": [
@@ -163,7 +166,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：氣體反應的溫度與壓力平衡移動",
           "problem_md": "工業上哈柏法製氨的可逆反應為：$\\text{N}_2\\text{(g)} + 3\\text{H}_2\\text{(g)} \\rightleftharpoons 2\\text{NH}_3\\text{(g)} + \\text{熱量}$。若在密閉容器中已達化學平衡，請問下列操作會使平衡朝哪一方移動？(1) 縮小容器體積增大壓力；(2) 升高系統溫度；(3) 加入鐵粉作為催化劑。",
           "solution_md": "1. **加壓（縮小體積）**：系統朝氣體莫耳數較少的方向移動以減壓。左側氣體係數總和 $1+3=4$，右側為 $2$，故平衡**向右移動**（氨產量增加）。\n2. **升溫**：反應向右為放熱，向左為吸熱。升溫有利於吸熱反應，故平衡**向左移動**。\n3. **加催化劑**：正、逆反應速率同時等比例加快，平衡**不移動**。",
@@ -218,7 +221,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-soap-cleaning",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 2-3-3：肥皂分子構造與包裹油污的去污原理示意圖",
           "alt_text": "肥皂分子具有親油端長尾與親水端圓頭，多個肥皂分子以親油端插入油滴、親水端朝向水中形成微胞帶走油污",
@@ -237,7 +240,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：酯化反應實驗操作與產物性質分析",
           "problem_md": "實驗室將「冰醋酸（乙酸）」與「乙醇」混合於試管中，並滴入數滴濃硫酸進行水浴加熱（$60\\text{–}70{}^\\circ\\text{C}$）。反應結束後將液體倒入裝有飽和食鹽水的燒杯中，發現燒杯液體分層且散發水果香氣。請問：(1) 濃硫酸在此實驗中扮演什麼角色？(2) 具香味的產物名稱為何？它位於燒杯的上層還是下層？",
           "solution_md": "1. **濃硫酸的角色**：同時作為**催化劑**（加速酯化反應）與**脫水劑**（吸收生成的水，使可逆反應平衡向右移動，提高酯的產量）。\n2. **產物與位置**：乙酸與乙醇反應生成**乙酸乙酯**（酯類）與水。因乙酸乙酯**難溶於水且密度小於水**，故會浮在飽和食鹽水的**上層**。",
@@ -248,7 +251,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "將同質量的塊狀大理石與粉末狀大理石，分別投入兩杯相同濃度且足量的稀鹽酸中，則下列敘述何者**正確**？",
@@ -263,7 +266,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列四種化合物中，哪一種屬於「**無機化合物**」？",
@@ -278,7 +281,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "密閉玻璃針筒內裝有紅棕色的二氧化氮（$\\text{NO}_2$）與無色的四氧化二氮（$\\text{N}_2\\text{O}_4$）混合氣體，其平衡反應為：$\\text{N}_2\\text{O}_4\\ (\\text{無色}) + \\text{熱量} \\rightleftharpoons 2\\text{NO}_2\\ (\\text{紅棕色})$。若將此針筒放入**冰水**中冷卻，一段時間後針筒內氣體顏色會如何變化？",
@@ -293,7 +296,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "製作手工肥皂的實驗中，將椰子油、氫氧化鈉水溶液與少許酒精混合加熱反應後，再倒入飽和食鹽水中。關於此實驗步驟的敘述，下列何者**錯誤**？",

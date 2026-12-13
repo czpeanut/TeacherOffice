@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "全",
+    "course_type": "部定必修",
     "subject": "physics",
     "subject_name": "物理",
     "unit_code": "1",
@@ -24,6 +25,8 @@
     ],
     "estimated_minutes": 45
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "sh-10-phy-01-01-c-01",
@@ -108,14 +111,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-phy-01-01-method",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-1-1：科學探究與理論修正循環流程圖",
           "alt_text": "觀察現象到提出假說、設計實驗、數據分析與建立修正理論的循環流程圖",
           "code": "flowchart TD\n  A[觀察自然現象] --> B[提出問題與假說]\n  B --> C[設計與執行實驗]\n  C --> D[數據分析與驗證]\n  D -->|符合假說| E[建立定律與理論]\n  D -->|與實驗矛盾| F[修正或捨棄假說]\n  F --> B\n  E -->|新觀測挑戰| A"
         },
         {
-          "visual_id": "vis-phy-01-01-timeline",
+          "visual_id": "v1-2",
           "kind": "timeline",
           "caption": "圖 1-1-2：物理學發展與科學方法演進重要里程碑",
           "events": [
@@ -144,7 +147,8 @@
               "title": "相對論與量子力學革命",
               "description": "愛因斯坦與普朗克等人突破古典物理限制，揭示高速（接近光速）與微觀（原子尺度）世界的新規律。"
             }
-          ]
+          ],
+          "alt_text": "物理學發展與科學方法演進重要里程碑"
         }
       ],
       "common_mistakes": [
@@ -159,7 +163,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-10-phy-01-01-ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：因次分析檢驗物理公式",
           "problem_md": "某同學背誦單擺週期 $T$ 與擺長 $L$、重力加速度 $g$、擺錘質量 $m$ 的公式時，寫出下列四個式子，請利用「因次分析」判斷哪一個才可能是正確的：\n(A) $T = 2\\pi\\sqrt{\\frac{g}{L}}$　(B) $T = 2\\pi\\sqrt{\\frac{L}{g}}$　(C) $T = 2\\pi\\frac{L}{g}$　(D) $T = 2\\pi\\sqrt{\\frac{mL}{g}}$",
           "hint_md": "週期 $T$ 的因次為時間 $T$（單位 $\\text{s}$），$L$ 的單位為 $\\text{m}$，$g$ 的單位為 $\\text{m/s}^2$，常數 $2\\pi$ 無單位。",
@@ -167,7 +171,7 @@
           "answer_md": "(B)"
         },
         {
-          "example_id": "sh-10-phy-01-01-ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：數量級估算（費米問題）",
           "problem_md": "已知水分子的分子量為 $18$（即 $1\\text{ mol}$ 水的質量為 $18\\text{ g}$），水的密度約為 $1.0\\text{ g/cm}^3$，亞佛加厥數 $N_A \\approx 6.02 \\times 10^{23}\\text{ mol}^{-1}$。試估算 $1$ 個水分子所佔體積的「直徑（線性尺度）」數量級約為多少公尺？",
           "hint_md": "先求 $1\\text{ mol}$ 水的體積，除以 $N_A$ 得到單個水分子的體積 $V$，再開立方根（$d \\approx V^{1/3}$）換算成公尺。",
@@ -228,14 +232,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-phy-01-01-scale",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-1-3：微觀到宏觀的空間尺度對數階梯圖（10⁻¹⁸ m 至 10⁷ m）",
           "alt_text": "從夸克 10 的負 18 次方公尺、原子核負 15 次方、原子負 10 次方、人類 1 公尺到地球 10 的 7 次方公尺的尺度對比圖",
           "code": "<svg viewBox=\"0 0 640 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"620\" height=\"190\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <!-- Horizontal scale axis -->\n  <line x1=\"45\" y1=\"112\" x2=\"595\" y2=\"112\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <polygon points=\"595,107 608,112 595,117\" fill=\"#334155\"/>\n  <text x=\"320\" y=\"32\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">自然界物質空間尺度（對數尺度，單位：公尺 m）</text>\n  <!-- Ticks and nodes -->\n  <!-- 1. Quark 10^-18 -->\n  <circle cx=\"75\" cy=\"112\" r=\"6\" fill=\"#dc2626\"/>\n  <line x1=\"75\" y1=\"112\" x2=\"75\" y2=\"78\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n  <text x=\"75\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">夸克 / 電子</text>\n  <text x=\"75\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">&lt; 10⁻¹⁸ m</text>\n  <!-- 2. Nucleus 10^-15 -->\n  <circle cx=\"175\" cy=\"112\" r=\"6\" fill=\"#ea580c\"/>\n  <line x1=\"175\" y1=\"112\" x2=\"175\" y2=\"148\" stroke=\"#ea580c\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n  <text x=\"175\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">~ 10⁻¹⁵ m</text>\n  <text x=\"175\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ea580c\">原子核 (1 fm)</text>\n  <!-- 3. Atom 10^-10 -->\n  <circle cx=\"285\" cy=\"112\" r=\"6\" fill=\"#2563eb\"/>\n  <line x1=\"285\" y1=\"112\" x2=\"285\" y2=\"78\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n  <text x=\"285\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">原子 (1 Å)</text>\n  <text x=\"285\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">~ 10⁻¹⁰ m</text>\n  <!-- 4. Cell/Virus 10^-6 -->\n  <circle cx=\"390\" cy=\"112\" r=\"6\" fill=\"#0d9488\"/>\n  <line x1=\"390\" y1=\"112\" x2=\"390\" y2=\"148\" stroke=\"#0d9488\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n  <text x=\"390\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">~ 10⁻⁶ m</text>\n  <text x=\"390\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0d9488\">細胞 (1 μm)</text>\n  <!-- 5. Human 10^0 -->\n  <circle cx=\"485\" cy=\"112\" r=\"6\" fill=\"#16a34a\"/>\n  <line x1=\"485\" y1=\"112\" x2=\"485\" y2=\"78\" stroke=\"#16a34a\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n  <text x=\"485\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">人類尺度</text>\n  <text x=\"485\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">~ 10⁰ m</text>\n  <!-- 6. Earth 10^7 -->\n  <circle cx=\"570\" cy=\"112\" r=\"6\" fill=\"#7c3aed\"/>\n  <line x1=\"570\" y1=\"112\" x2=\"570\" y2=\"148\" stroke=\"#7c3aed\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n  <text x=\"570\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">~ 10⁷ m</text>\n  <text x=\"570\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#7c3aed\">地球直徑</text>\n</svg>"
         },
         {
-          "visual_id": "vis-phy-01-01-quarks",
+          "visual_id": "v2-2",
           "kind": "svg",
           "caption": "圖 1-1-4：質子 (uud) 與中子 (udd) 的夸克組成及 β 衰變微觀機制",
           "alt_text": "左側為質子由兩個上夸克與一個下夸克組成，中間為中子由一個上夸克與兩個下夸克組成，右側顯示弱核力使中子內的下夸克轉變為上夸克並放出電子與反微中子",
@@ -254,7 +258,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-10-phy-01-01-ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：四大基本交互作用力與接觸力本質判別",
           "problem_md": "下列各種物理現象或作用力中，請分類指出其主要涉及的「基本交互作用力」為何：\n(1) 彈簧拉長後產生回復力。\n(2) 碳-14（$^{14}_{6}\\text{C}$）衰變為氮-14（$^{14}_{7}\\text{N}$）並放出高速電子。\n(3) 氦-4（$^{4}_{2}\\text{He}$）原子核內的兩個質子雖然帶同性正電卻能緊密結合在一起。\n(4) 月球繞地球公轉。",
           "hint_md": "區分接觸力（微觀電子交互作用）、核子束縛、$\\beta$ 衰變（改變核子種類）與天體運動。",
@@ -262,7 +266,7 @@
           "answer_md": "(1) 電磁力；(2) 弱核力；(3) 強核力；(4) 重力"
         },
         {
-          "example_id": "sh-10-phy-01-01-ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：夸克電量組合計算",
           "problem_md": "已知上夸克（$u$）帶電量為 $+\\frac{2}{3}e$，下夸克（$d$）帶電量為 $-\\frac{1}{3}e$。科學家在高能對撞機中發現一種由三個 $u$ 或 $d$ 夸克組成的不穩定粒子 $\\Delta^{++}$（帶電量為 $+2e$）與另一種由兩個夸克（一個夸克與一個反夸克）組成的 $\\pi^+$ 介子（帶電量為 $+1e$，反上夸克 $\\bar{u}$ 帶電 $-\\frac{2}{3}e$，反下夸克 $\\bar{d}$ 帶電 $+\\frac{1}{3}e$）。試寫出 $\\Delta^{++}$ 與 $\\pi^+$ 各自的夸克組成。",
           "hint_md": "利用電荷守恆將夸克電量相加，檢查是否等於總電量。",
@@ -274,7 +278,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "sh-10-phy-01-01-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一組物理量的單位「全部」屬於國際單位制（SI 制）的七大基本單位？",
@@ -289,7 +293,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "sh-10-phy-01-01-q-02",
+      "exercise_id": "ex2",
       "type": "multi_choice",
       "level": "intermediate",
       "question_md": "關於自然界四大基本交互作用力的敘述，下列哪些正確？（應選兩項）",
@@ -305,7 +309,7 @@
       "answer_type": "multi_choice"
     },
     {
-      "exercise_id": "sh-10-phy-01-01-q-03",
+      "exercise_id": "ex3",
       "type": "fill_in",
       "level": "basic",
       "question_md": "已知光在真空中的速率為 $c \\approx 3.0 \\times 10^8\\text{ m/s}$，若 $1$ 年約等於 $3.15 \\times 10^7\\text{ s}$，試求「$1$ 光年」距離的數量級為多少公尺？（請以 $10^n$ 形式作答）",
@@ -315,7 +319,7 @@
       "answer_display": "$10^{16}\\ \\text{m}$"
     },
     {
-      "exercise_id": "sh-10-phy-01-01-q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "在流體力學中，物體在流體中高速運動時所受的空氣阻力 $f$ 可表示為 $f = \\frac{1}{2} C_d \\rho A v^2$，其中 $C_d$ 為無單位的阻力係數、$\\rho$ 為流體密度（單位 $\\text{kg/m}^3$）、$A$ 為迎風截面積（單位 $\\text{m}^2$）、$v$ 為速率（單位 $\\text{m/s}$）。請利用 SI 制基本單位推導此公式右側的單位，並驗證其是否與「力（牛頓 $\\text{N}$）」的單位一致。",

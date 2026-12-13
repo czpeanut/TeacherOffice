@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 11,
-    "semester": "選修上",
+    "semester": "上",
+    "course_type": "加深加廣選修",
     "subject": "physics",
     "subject_name": "物理",
     "unit_code": "1",
@@ -26,6 +27,8 @@
     ],
     "estimated_minutes": 60
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -72,14 +75,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-1-1-graphs",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：等加速度折返運動（v₀ > 0, a < 0）的 x-t、v-t、a-t 圖形對齊關係，t₀ 為折返時刻",
           "alt_text": "並排展示等加速度折返運動的位置對時間拋物線、速度對時間斜直線與加速度對時間負值水平線，並以虛線對齊折返時刻 t₀",
           "code": "<svg viewBox=\"0 0 540 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Panel 1: x-t -->\n  <line x1=\"35\" y1=\"180\" x2=\"165\" y2=\"180\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <line x1=\"35\" y1=\"180\" x2=\"35\" y2=\"32\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <polygon points=\"165,176 173,180 165,184\" fill=\"#1f2937\"/>\n  <polygon points=\"31,32 35,24 39,32\" fill=\"#1f2937\"/>\n  <polyline points=\"35,180 46,140.4 57,109.6 68,87.6 79,74.4 90,70 101,74.4 112,87.6 123,109.6 134,140.4 145,180\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <line x1=\"90\" y1=\"70\" x2=\"90\" y2=\"180\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"90\" cy=\"70\" r=\"3.5\" fill=\"#dc2626\"/>\n  <text x=\"42\" y=\"28\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">x</text>\n  <text x=\"176\" y=\"184\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">t</text>\n  <text x=\"90\" y=\"197\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">t₀</text>\n  <text x=\"90\" y=\"54\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">折返點 (v=0)</text>\n  <text x=\"98\" y=\"214\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">x-t 圖（斜率=v）</text>\n  <!-- Panel 2: v-t -->\n  <line x1=\"210\" y1=\"110\" x2=\"345\" y2=\"110\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <line x1=\"210\" y1=\"185\" x2=\"210\" y2=\"32\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <polygon points=\"345,106 353,110 345,114\" fill=\"#1f2937\"/>\n  <polygon points=\"206,32 210,24 214,32\" fill=\"#1f2937\"/>\n  <polygon points=\"210,110 210,50 265,110\" fill=\"#dbeafe\"/>\n  <polygon points=\"265,110 320,170 320,110\" fill=\"#fee2e2\"/>\n  <line x1=\"210\" y1=\"50\" x2=\"320\" y2=\"170\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n  <circle cx=\"265\" cy=\"110\" r=\"3.5\" fill=\"#dc2626\"/>\n  <text x=\"217\" y=\"28\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">v</text>\n  <text x=\"356\" y=\"114\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">t</text>\n  <text x=\"196\" y=\"54\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">v₀</text>\n  <text x=\"265\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">t₀</text>\n  <text x=\"232\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e40af\">+Δx</text>\n  <text x=\"298\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">-Δx</text>\n  <text x=\"278\" y=\"214\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">v-t 圖（斜率=a）</text>\n  <!-- Panel 3: a-t -->\n  <line x1=\"385\" y1=\"70\" x2=\"515\" y2=\"70\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <line x1=\"385\" y1=\"185\" x2=\"385\" y2=\"32\" stroke=\"#1f2937\" stroke-width=\"1.8\"/>\n  <polygon points=\"515,66 523,70 515,74\" fill=\"#1f2937\"/>\n  <polygon points=\"381,32 385,24 389,32\" fill=\"#1f2937\"/>\n  <rect x=\"385\" y=\"70\" width=\"110\" height=\"60\" fill=\"#fef3c7\"/>\n  <line x1=\"385\" y1=\"130\" x2=\"495\" y2=\"130\" stroke=\"#d97706\" stroke-width=\"2.6\"/>\n  <text x=\"392\" y=\"28\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">a</text>\n  <text x=\"526\" y=\"74\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">t</text>\n  <text x=\"440\" y=\"104\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">面積 = Δv</text>\n  <text x=\"440\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">a = 定值 &lt; 0</text>\n  <text x=\"452\" y=\"214\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">a-t 圖（面積=Δv）</text>\n</svg>"
         },
         {
-          "visual_id": "vis-1-1-flow",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 1-1-2：運動學圖形斜率與面積之雙向推算關係",
           "alt_text": "由 x-t 圖切線斜率得 v-t 圖再得 a-t 圖；反向由面積求變化量",
@@ -98,7 +101,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-1-1-01",
+          "example_id": "e1-1",
           "title": "範例 1：折返直線運動的位移與路徑長",
           "problem_md": "一車沿直線道路行駛，取向東為正方向，其初速度為 $v_0 = +12\\text{ m/s}$，並以等加速度 $a = -3\\text{ m/s}^2$ 運動。求在 $t = 0$ 至 $t = 6\\text{ s}$ 期間，車子的「位移」與「總路徑長」。",
           "hint_md": "先找出速度為零的折返時刻 $t_0$，確認該時刻是否落在 $[0, 6]$ 區間內，再分別計算向東與向西兩段的距離。",
@@ -106,7 +109,7 @@
           "answer_md": "位移 $+18\\text{ m}$（向東），總路徑長 $30\\text{ m}$"
         },
         {
-          "example_id": "ex-1-1-02",
+          "example_id": "e1-2",
           "title": "範例 2：利用相對運動解空中相遇問題",
           "problem_md": "從高 $H = 45\\text{ m}$ 的塔頂自由釋放一石塊 $A$，同時在塔底地面以初速率 $v_0 = 15\\text{ m/s}$ 鉛直上拋另一石塊 $B$（取 $g = 10\\text{ m/s}^2$，忽略空氣阻力）。求兩石塊經過幾秒在空中相遇？相遇時距離地面多高？",
           "hint_md": "兩石塊皆僅受重力作用，相對加速度為零，可用相對速度計算相遇時間。",
@@ -162,7 +165,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-1-1-projectile",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-1-3：斜向拋射軌跡拋物線——展示初速分量、最高點速度、重力加速度 g、最大高度 H 與水平射程 R",
           "alt_text": "斜向拋射的對稱拋物線軌跡圖，標出初速分量 v0x 與 v0y、最高點水平速度、任意點切線速度與恆向下的 g",
@@ -181,7 +184,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-1-1-03",
+          "example_id": "e2-1",
           "title": "範例 3：水平拋射落於斜面上",
           "problem_md": "在傾角為 $\\theta = 37^\\circ$ 的長斜面頂端，以水平初速率 $v_0 = 20\\text{ m/s}$ 拋出一顆小球（已知 $\\sin 37^\\circ = 0.6,\\ \\cos 37^\\circ = 0.8,\\ g = 10\\text{ m/s}^2$）。求：\n(1) 小球經幾秒後落於斜面上？\n(2) 落於斜面上時，小球的速度量值為何？",
           "hint_md": "小球落回斜面時，其水平位移 $x$ 與鉛直下落距離 $h$ 滿足幾何關係 $\\frac{h}{x} = \\tan 37^\\circ$。",
@@ -189,7 +192,7 @@
           "answer_md": "(1) $3\\text{ s}$；(2) $10\\sqrt{13}\\text{ m/s}$"
         },
         {
-          "example_id": "ex-1-1-04",
+          "example_id": "e2-2",
           "title": "範例 4：斜向拋射的高與射程比值",
           "problem_md": "一砲彈從水平地面以仰角 $\\theta$ 斜向發射，若測得其最大高度 $H$ 恰好等於水平射程 $R$ 的 $\\frac{1}{4}$ 倍（即 $H = \\frac{1}{4}R$），則發射仰角 $\\theta$ 為何？",
           "hint_md": "列出斜拋的最大高度 $H$ 與水平射程 $R$ 公式，將兩式相除消去 $v_0$ 與 $g$。",
@@ -251,7 +254,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-1-1-circular",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-1-4：等速率圓周運動軌跡上的速度向量、向心加速度（左）與向量三角形 Δv 推導（右）",
           "alt_text": "左側為圓周上兩點 P1、P2 與切線速度 v1、v2 及指向圓心的向心加速度 ac；右側為速度向量差 Δv = v2 - v1 的幾何三角形",
@@ -270,7 +273,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-1-1-05",
+          "example_id": "e3-1",
           "title": "範例 5：等速率圓周運動經四分之一週期的平均物理量",
           "problem_md": "一質點沿半徑 $R = 4\\text{ m}$ 的圓周作等速率逆時針運動，已知週期為 $T = 2\\text{ s}$。試求質點在經過 $\\frac{1}{4}$ 週期（$\\Delta t = 0.5\\text{ s}$）的過程中：\n(1) 切線速率 $v$ 與瞬時向心加速度量值 $a_c$。\n(2) 這段期間的「平均速度量值」與「平均加速度量值」。",
           "hint_md": "經 $T/4$ 圓心角為 $90^\\circ$，位移向量與速度變化向量分別構成等腰直角三角形的斜邊。",
@@ -282,7 +285,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "sh-11-phy-01-01-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "一質點沿直線運動，從靜止開始以等加速度前進。若其在第 $1\\text{ s}$ 內、第 $2\\text{ s}$ 內與第 $3\\text{ s}$ 內通過的位移分別為 $\\Delta x_1$、$\\Delta x_2$、$\\Delta x_3$，則 $\\Delta x_1 : \\Delta x_2 : \\Delta x_3$ 為何？",
@@ -297,7 +300,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "sh-11-phy-01-01-q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "甲、乙兩球分別從高度 $4h$ 與 $h$ 處同時以相同的水平初速率 $v_0$ 水平拋出，忽略空氣阻力，則甲、乙兩球的水平射程比 $R_\\text{甲} : R_\\text{乙}$ 為何？",
@@ -312,7 +315,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "sh-11-phy-01-01-q-03",
+      "exercise_id": "ex3",
       "type": "multi_choice",
       "level": "intermediate",
       "question_md": "關於平面運動與等速率圓周運動的敘述，下列哪些正確？（應選兩項）",
@@ -328,7 +331,7 @@
       "answer_type": "multi_choice"
     },
     {
-      "exercise_id": "sh-11-phy-01-01-q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "某人造衛星繞地球作半徑為 $R = 7.2 \\times 10^6\\text{ m}$ 的等速率圓周運動，若繞行週期約為 $T = 6000\\text{ s}$，取 $\\pi^2 \\approx 10$，則該衛星的向心加速度量值約為多少 $\\text{m/s}^2$？",
@@ -338,7 +341,7 @@
       "answer_display": "$8 m/s^{2}$"
     },
     {
-      "exercise_id": "sh-11-phy-01-01-q-05",
+      "exercise_id": "ex5",
       "type": "calculation",
       "level": "advanced",
       "question_md": "從地面同一位置以相同初速率 $v_0 = 50\\text{ m/s}$ 分別以仰角 $\\theta_1 = 37^\\circ$ 與 $\\theta_2 = 53^\\circ$ 斜向拋射兩球（取 $g = 10\\text{ m/s}^2$，$\\sin 37^\\circ = 0.6$，$\\cos 37^\\circ = 0.8$）。求：\n(1) 兩球各自的飛行時間與最大高度。\n(2) 驗證兩球的水平射程是否相等，並求該水平射程。",

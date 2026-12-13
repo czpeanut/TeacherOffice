@@ -1,0 +1,303 @@
+{
+  "id": "sh-12-bio-01-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "下",
+    "course_type": "加深加廣選修",
+    "subject": "biology",
+    "subject_name": "生物",
+    "unit_code": "1",
+    "unit_title": "選修生物 III–IV：分子生物與演化生態",
+    "section_code": "1-3",
+    "section_title": "生物技術（PCR、重組 DNA、電泳）與人類基因體應用",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "選修生物",
+      "重組DNA",
+      "PCR",
+      "凝膠電泳",
+      "CRISPR",
+      "人類基因體"
+    ],
+    "estimated_minutes": 50
+  },
+  "learning_objectives": [
+    "熟悉重組 DNA 技術所需之限制酶、DNA 連接酶與載體構造，並能判讀抗生素與藍白篩選結果",
+    "掌握聚合酶連鎖反應（PCR）的三階段溫度循環與原理，並能結合瓊脂糖凝膠電泳分析 DNA 片段大小",
+    "了解人類基因體計畫的核心發現、Sanger 定序原理與 CRISPR-Cas9 基因編輯技術在醫藥與農業上的應用"
+  ],
+  "prerequisites": [],
+  "prerequisite_notes": [
+    "DNA 雙股螺旋結構與鹼基互補配對原則",
+    "DNA 半保留複製與中心法則（轉錄與轉譯）",
+    "原核生物質體與操縱組基本概念"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：重組 DNA 技術、限制酶與基因選殖",
+      "highlight_box": {
+        "label": "核心工具",
+        "content_md": "1. **限制酶（Restriction Enzyme）**：辨識雙股 DNA 上特定的**迴文序列**（4–8 bp），切割磷酸二酯鍵產生**黏性端**或平端。\n2. **DNA 連接酶（DNA Ligase）**：催化相鄰核苷酸之 $3'\\text{-OH}$ 與 $5'\\text{-PO}_4^{3-}$ 形成磷酸二酯鍵，將外源基因與載體接合成**重組 DNA**。\n3. **基因選殖載體必備條件**：複製起點（`ori`）、多重選殖位點（`MCS`）、篩選標記（如抗氨苄青黴素基因 `ampR` 與 `lacZ` 基因）。"
+      },
+      "markdown_content": "### 一、限制酶與重組質體的建構\n限制酶原為細菌防禦噬菌體的武器，能專一性辨識 $5' \\to 3'$ 與互補股反向相同（即**迴文序列**）的核苷酸片段，例如 *Eco*RI 辨識 `5'-GAATTC-3'` 並交錯切割產生單股突出之**黏性端**。使用相同的限制酶（或產生相同黏性端的限制酶）分別切割目標基因與質體載體後，兩者黏性端可透過氫鍵互補配對，再加入 **DNA 連接酶**修補骨架缺口。\n\n### 二、轉形作用與藍白篩選法（Blue-White Screening）\n將重組質體送入大腸桿菌（宿主細胞）的過程稱為**轉形作用（Transformation）**。為了區分「未轉形菌」、「含空載體菌」與「含重組質體菌」，實驗上常採用**雙重篩選**：\n1. **抗生素篩選**：培養基加入氨苄青黴素（Ampicillin），僅含有質體（具 `ampR` 基因）的菌株能存活。\n2. **藍白篩選**：質體的多重選殖位點設計於 `lacZ` 基因（編碼 $\\beta$-半乳糖苷酶）內部。未接入外源基因的空載體可表現完整的 $\\beta$-半乳糖苷酶，分解培養基中的 `X-gal` 呈**藍色菌落**；若外源基因成功插入 `lacZ` 內造成**插入失活**，則無法分解 `X-gal`，因此呈現**白色菌落**即為目標重組菌株。",
+      "tables": [
+        {
+          "caption": "重組 DNA 藍白篩選實驗結果與菌株狀態對照表",
+          "headers": [
+            "菌株種類",
+            "是否含 `ampR` 基因",
+            "lacZ 基因狀態",
+            "在含 Amp + X-gal 培養基表現"
+          ],
+          "rows": [
+            [
+              "未轉形大腸桿菌",
+              "無",
+              "無（或無載體）",
+              "無法生長（死亡）"
+            ],
+            [
+              "含自連空載體菌",
+              "有",
+              "完整可表現",
+              "存活，呈**藍色**菌落"
+            ],
+            [
+              "含目標重組質體菌",
+              "有",
+              "遭插入破壞（失活）",
+              "存活，呈**白色**菌落（目標菌）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "mermaid",
+          "caption": "圖 1-3-1：重組 DNA 製作、轉形與藍白篩選流程圖",
+          "alt_text": "重組 DNA 製作、轉形與藍白篩選流程圖",
+          "code": "flowchart TD\n  A[以同一限制酶切割外源基因與質體<br/>MCS] --> B[DNA 連接酶催<br/>化接合形成重組質體]\n  B --> C[CaCl2<br/>熱休克促使質體轉形進入大腸桿菌]\n  C --> D[塗抹於含 Ampicillin<br/>與 X-gal 平板]\n  D --> E{菌落是否存活？}\n  E -->|死亡| F[未轉形大腸桿菌]\n  E -->|存活| G{菌落顏色為何？}\n  G -->|藍色菌落| H[空載體自連菌]\n  G -->|白色菌落| I[成功接入外源基因之目標菌]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "藍白篩選平板上，長出來的藍色菌落才是成功接入外源基因的重組菌株。",
+          "correction": "錯！外源基因插入並破壞 `lacZ` 基因後，細菌失去分解 `X-gal` 產生藍色產物的能力，因此**白色菌落**才是含有目標重組質體的菌株。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：限制酶切割位點與抗藥性篩選判讀",
+          "problem_md": "某質體同時帶有四環黴素抗藥基因（`tetR`）與氨苄青黴素抗藥基因（`ampR`），且限制酶 *Bam*HI 的唯一切位位於 `tetR` 基因內部。若將外源基因以 *Bam*HI 接入該質體並轉形至大腸桿菌，試問：(1) 成功接入外源基因的菌株對兩種抗生素的耐受性為何？(2) 如何利用影印平板法從混雜菌落中挑選出目標菌株？",
+          "hint_md": "外源基因插入處的基因會失去功能（插入失活），另一完好的抗藥基因則保持功能。",
+          "solution_md": "1. **抗藥性表現**：`ampR` 基因保持完整，故具抗氨苄青黴素能力；`tetR` 基因被外源基因打斷而失活，故**對四環黴素敏感**。\n2. **篩選步驟**：\n   - 先將菌液塗抹於含氨苄青黴素的平板，淘汰未轉形菌（存活者包含空載體與重組質體）。\n   - 再以影印平板法將存活菌落轉印至含四環黴素的平板：**無法在四環黴素平板生長、但在氨苄青黴素平板存活**的對應菌落即為目標重組菌株。",
+          "answer_md": "(1) 抗氨苄青黴素、對四環黴素敏感；(2) 先在含氨苄青黴素平板篩選，再影印至含四環黴素平板，不能生長的對應菌落即為目標"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：聚合酶連鎖反應（PCR）與凝膠電泳技術",
+      "highlight_box": {
+        "label": "核心流程",
+        "content_md": "1. **PCR 三階段溫度循環**：\n   - **變性（Denaturation）**：$94\\text{–}96^\\circ\\text{C}$，破壞氫鍵使雙股 DNA 分離為單股。\n   - **黏合（Annealing）**：$50\\text{–}65^\\circ\\text{C}$，正、反向引子（Primers）依互補原則與模板結合。\n   - **延長（Extension）**：$72^\\circ\\text{C}$，耐熱 *Taq* DNA 聚合酶由 $5' \\to 3'$ 方向合成新股。\n2. **片段擴增數量**：經 $n$ 次循環後，共產生 $2^n$ 個雙股 DNA，其中長度精確符合引子間距的**目標片段**為 $2^n - 2n$ 個（當 $n$ 大時近似 $2^n$）。"
+      },
+      "markdown_content": "### 一、聚合酶連鎖反應（PCR）之原理與反應要素\nPCR 是一種在體外於數小時內將微量特定 DNA 片段放大百萬倍的技術。反應管內必須包含五大要素：(1) 待擴增的**模板 DNA**、(2) 一對專一性人工合成的單股 DNA **引子**（提供自由 $3'\\text{-OH}$ 端）、(3) 四種去氧核苷三磷酸 **dNTPs**（作為原料與能量來源）、(4) 源自溫泉嗜熱菌的耐熱 ***Taq* DNA 聚合酶**（高溫變性時不會失活），以及 (5) 含 $\\text{Mg}^{2+}$ 的緩衝溶液。\n\n### 二、瓊脂糖凝膠電泳（Agarose Gel Electrophoresis）\n由於 DNA 骨架的磷酸基在中性緩衝液中帶有**負電荷**，置於電場中會由**負極向正極**移動。瓊脂糖凝膠內部具有網狀孔隙，對 DNA 產生篩分效應：**片段愈短（分子量愈小）受到的阻力愈小、移動速度愈快**；片段愈長則停留於愈靠近加樣孔的位置。實驗上藉由並排電泳的已知長度 **DNA 階梯標記（Ladder）**，即可比對待測條帶的鹼基對（bp）長度，廣泛應用於基因檢測與法醫 **STR（短相連重複序列）親子鑑定**。",
+      "tables": [
+        {
+          "caption": "PCR 單一循環三步驟之溫度、分子機制與時間對照表",
+          "headers": [
+            "步驟名稱",
+            "典型溫度範圍",
+            "主要分子機制",
+            "典型耗時"
+          ],
+          "rows": [
+            [
+              "1. 變性 (Denaturation)",
+              "$94^\\circ\\text{C} \\text{–} 96^\\circ\\text{C}$",
+              "打斷雙股間氫鍵，解旋為兩條單股模板",
+              "15–30 秒"
+            ],
+            [
+              "2. 黏合 (Annealing)",
+              "$50^\\circ\\text{C} \\text{–} 65^\\circ\\text{C}$",
+              "正反向引子分別與模板 $3'$ 端互補結合",
+              "20–40 秒"
+            ],
+            [
+              "3. 延長 (Extension)",
+              "$72^\\circ\\text{C}$",
+              "*Taq* DNA 聚合酶消耗 dNTPs 由 $5' \\to 3'$ 延伸新股",
+              "約 1 分鐘 / kb"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 1-3-2：DNA 瓊脂糖凝膠電泳原理與 STR 親子鑑定條帶判讀示意圖",
+          "alt_text": "展示負極頂端加樣孔與正極底部方向，包含標準 Ladder、母親 M、孩子 C 與兩位待測父親 F1、F2 的 DNA 條帶比較",
+          "code": "<svg viewBox=\"0 0 540 240\" width=\"540\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrEl\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#334155\"/></marker>\n  </defs>\n  <rect x=\"100\" y=\"30\" width=\"350\" height=\"185\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <text x=\"60\" y=\"45\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">(-) 負極</text>\n  <text x=\"60\" y=\"205\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">(+) 正極</text>\n  <line x1=\"82\" y1=\"55\" x2=\"82\" y2=\"185\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arrEl)\"/>\n  <text x=\"35\" y=\"125\" font-size=\"12\" fill=\"#475569\">移動方向</text>\n  <text x=\"145\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\">Ladder</text>\n  <text x=\"215\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\">母親 M</text>\n  <text x=\"285\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\">孩子 C</text>\n  <text x=\"355\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\">男 F<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"415\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\">男 F<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"></tspan></text>\n  <rect x=\"125\" y=\"38\" width=\"40\" height=\"7\" fill=\"#334155\"/>\n  <rect x=\"195\" y=\"38\" width=\"40\" height=\"7\" fill=\"#334155\"/>\n  <rect x=\"265\" y=\"38\" width=\"40\" height=\"7\" fill=\"#334155\"/>\n  <rect x=\"335\" y=\"38\" width=\"40\" height=\"7\" fill=\"#334155\"/>\n  <rect x=\"395\" y=\"38\" width=\"40\" height=\"7\" fill=\"#334155\"/>\n  <rect x=\"125\" y=\"70\" width=\"40\" height=\"5\" fill=\"#64748b\"/><text x=\"115\" y=\"76\" text-anchor=\"end\" font-size=\"11\" fill=\"#475569\">1000</text>\n  <rect x=\"125\" y=\"110\" width=\"40\" height=\"5\" fill=\"#64748b\"/><text x=\"115\" y=\"116\" text-anchor=\"end\" font-size=\"11\" fill=\"#475569\">500</text>\n  <rect x=\"125\" y=\"155\" width=\"40\" height=\"5\" fill=\"#64748b\"/><text x=\"115\" y=\"161\" text-anchor=\"end\" font-size=\"11\" fill=\"#475569\">200</text>\n  <rect x=\"195\" y=\"70\" width=\"40\" height=\"6\" fill=\"#0284c7\"/>\n  <rect x=\"195\" y=\"135\" width=\"40\" height=\"6\" fill=\"#0284c7\"/>\n  <rect x=\"265\" y=\"70\" width=\"40\" height=\"6\" fill=\"#0284c7\"/>\n  <rect x=\"265\" y=\"155\" width=\"40\" height=\"6\" fill=\"#dc2626\"/>\n  <rect x=\"335\" y=\"90\" width=\"40\" height=\"6\" fill=\"#475569\"/>\n  <rect x=\"335\" y=\"110\" width=\"40\" height=\"6\" fill=\"#475569\"/>\n  <rect x=\"395\" y=\"90\" width=\"40\" height=\"6\" fill=\"#475569\"/>\n  <rect x=\"395\" y=\"155\" width=\"40\" height=\"6\" fill=\"#dc2626\"/>\n  <text x=\"275\" y=\"230\" text-anchor=\"middle\" font-size=\"12\" fill=\"#b91c1c\">孩子 C 的 200 bp 條帶遺傳自 F<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">（生父為 F</tspan><tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">）</tspan></text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "PCR 過程中使用人體正常的 DNA 聚合酶就可以完成 30 次循環。",
+          "correction": "錯！人體 DNA 聚合酶在 $95^\\circ\\text{C}$ 變性步驟會因蛋白質變性而永久失活，因此必須使用耐高溫的 ***Taq* DNA 聚合酶**（最適溫度約 $72^\\circ\\text{C}$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：PCR 循環數與目標片段擴增倍率計算",
+          "problem_md": "若以單一個雙股基因體 DNA 作為起始模板進行 PCR 擴增，經過 $5$ 次完整循環後，總共會產生幾個雙股 DNA 分子？其中長度恰等於正、反向引子之間距離的「目標雙股片段」共有幾個？",
+          "hint_md": "總雙股數為 $2^n$；第 $1$、$2$ 循環產生的片段均較長，自第 $3$ 循環起出現目標片段，可用 $2^n - 2n$ 計算。",
+          "solution_md": "1. **總雙股 DNA 數**：每次循環倍增，經 $n = 5$ 次循環後共有 $2^5 = 32$ 個雙股 DNA。\n2. **目標雙股片段數**：其中帶有原始長模板或單端齊平的較長片段共佔 $2n = 2 \\times 5 = 10$ 個，因此長度完全吻合的目標雙股片段有：\n   $$32 - 10 = 22\\text{ 個}$$",
+          "answer_md": "共 32 個雙股 DNA，其中目標片段 22 個"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：人類基因體計畫、基因編輯與生物技術應用",
+      "highlight_box": {
+        "label": "核心概念",
+        "content_md": "1. **人類基因體計畫（HGP）**：人類單倍體基因體約含 $3.2 \\times 10^9\\ \\text{bp}$，編碼蛋白質的基因僅約 $20,000$ 個（外顯子佔比不到 $2\\%$）。\n2. **Sanger 雙去氧鏈終止定序法**：加入少量缺乏 $3'\\text{-OH}$ 的 **ddNTP**，使 DNA 合成隨機終止並透過電泳判讀序列。\n3. **CRISPR-Cas9 基因編輯**：由 **gRNA（引導 RNA）** 導引辨識靶序列旁的 `5'-NGG-3'`（PAM 序列），並由 **Cas9** 核酸酶切斷雙股 DNA。"
+      },
+      "markdown_content": "### 一、人類基因體定序與表觀遺傳\n1990–2003 年完成的**人類基因體計畫**揭示出人類基因數目遠少於預期（與線蟲相近），但透過**選擇性剪接（Alternative Splicing）**，單一基因可產生多種不同的蛋白質異構體。定序技術從早期的 **Sanger 鏈終止定序法**（依賴雙去氧核苷三磷酸 ddNTP 阻斷 $3'$ 端延伸），演進至今日高通量、低成本的**次世代定序（NGS）**，帶動精準醫療與個人化用藥（藥物基因體學）的發展。\n\n### 二、CRISPR-Cas9 精準基因編輯與生技應用\n源自細菌免疫機制的 **CRISPR-Cas9** 系統是當代最強大的基因編輯工具：研究人員僅需設計一段約 $20$ 個核苷酸的 **gRNA**，即可帶領 **Cas9 蛋白**精準切割目標基因（需鄰近 PAM 序列 `5'-NGG-3'`）。細胞偵測到雙股斷裂（DSB）後，會啟動兩種修復途徑：\n- **非同源末端接合（NHEJ）**：易產生隨機插入或缺失（Indels），常導致移碼突變而達成**基因剔除（Knock-out）**。\n- **同源導向修復（HDR）**：若同時提供修復模板 DNA，可將正確或外源序列精準嵌入，達成**基因修正或置換**。\n此外，生物技術已廣泛應用於基因工程藥物（重組胰島素、mRNA 疫苗）、轉基因抗蟲作物及分子法醫鑑識，但也需同步關注基因改造生物（GMO）的生態安全與人類生殖系編輯的倫理規範。",
+      "tables": [
+        {
+          "caption": "傳統育種、重組 DNA 轉殖與 CRISPR-Cas9 基因編輯技術比較表",
+          "headers": [
+            "比較項目",
+            "傳統雜交育種",
+            "重組 DNA 基因轉殖",
+            "CRISPR-Cas9 基因編輯"
+          ],
+          "rows": [
+            [
+              "物種限制",
+              "受限於同種或近緣種",
+              "可跨物種轉入外源基因",
+              "可精準修改自身或嵌入外源序列"
+            ],
+            [
+              "修改精準度",
+              "低（整組染色體重組）",
+              "隨機插入基因體，易受位置效應影響",
+              "極高（單鹼基對等級定點切割）"
+            ],
+            [
+              "育種／研發週期",
+              "極長（需多世代篩選）",
+              "中（數月至數年）",
+              "短且操作簡便"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 1-3-3：CRISPR-Cas9 基因編輯之標靶切割與細胞修復途徑流程圖",
+          "alt_text": "CRISPR-Cas9 基因編輯之標靶切割與細胞修復途徑流程圖",
+          "code": "flowchart TD\n  A[設計與目標<br/>DNA 互補之 gRNA 並與 Cas9 結合] --> B[複合體辨識目標旁的<br/>PAM 序列 5'-NGG-3']\n  B --> C[Cas9 進行雙股<br/>DNA 定點切割產生 DSB]\n  C --> D{細胞啟動何種修復機制？}\n  D -->|非同源末端接合 NHEJ| E[易產生小片段缺失或插入<br/>造成目標基因剔除 Knock-out]\n  D -->|同源導向修復 HDR| F[依據外加同源模板進行精準修補<br/>達成基因修正或序列置換]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "人類基因體約 32 億個鹼基對，其中絕大多數序列都在編碼人體所需的蛋白質。",
+          "correction": "錯！人類基因體中真正編碼蛋白質的外顯子僅佔不到 $2\\%$，其餘超過 $98\\%$ 包含內含子、基因調控序列、轉位子與重複序列等非編碼 DNA。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：Sanger 定序電泳膠片判讀與互補股推導",
+          "problem_md": "利用 Sanger 雙去氧鏈終止定序法測定某單股 DNA 模板序列，四管反應分別加入 ddATP、ddTTP、ddCTP、ddGTP，電泳結果由膠片**底部（正極，最短片段）往頂部（負極，最長片段）**依序出現的條帶對應為：`A → G → C → T → A → C`。\n試問：(1) 新合成股由 $5' \\to 3'$ 的鹼基序列為何？(2) 原單股 DNA 模板由 $3' \\to 5'$ 的鹼基序列為何？",
+          "hint_md": "DNA 合成方向為 $5' \\to 3'$，因此最先終止（最短、跑最快、位於膠片最底部）的條帶代表新股的 $5'$ 端第一個鹼基。",
+          "solution_md": "1. **判讀新合成股序列**：膠片由底（短）到頂（長）直接對應新合成股的 $5' \\to 3'$ 方向，故新股序列為：**`5'-AGCTAC-3'`**。\n2. **推導原模板序列**：依鹼基互補配對原則（A–T、G–C）且兩股反向平行，原單股 DNA 模板為：**`3'-TCGATG-5'`**。",
+          "answer_md": "(1) 5'-AGCTAC-3'；(2) 3'-TCGATG-5'"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "某實驗室將外源目標基因插入質體的 `lacZ` 基因內部，該質體另含有完整的氨苄青黴素抗藥性基因（`ampR`）。將反應液轉形至大腸桿菌後，塗抹於含有氨苄青黴素與 `X-gal` 的固體培養基上，則成功含有「目標重組質體」的菌落應呈現何種外觀？",
+      "options": [
+        "(A) 無法生長",
+        "(B) 藍色菌落，且對氨苄青黴素敏感",
+        "(C) 藍色菌落，且具氨苄青黴素抗性",
+        "(D) 白色菌落，且具氨苄青黴素抗性"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "`ampR` 基因保持完整，因此轉形菌可於含氨苄青黴素的培養基存活；而 `lacZ` 基因因外源基因插入而失去活性，無法分解 `X-gal` 呈藍色，故目標重組菌株呈白色菌落。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "關於聚合酶連鎖反應（PCR）各步驟的敘述，下列何者正確？",
+      "options": [
+        "(A) 變性步驟將溫度升至約 $95^\\circ\\text{C}$，主要目的是打斷雙股 DNA 之間的氫鍵",
+        "(B) 黏合步驟通常維持在 $72^\\circ\\text{C}$，讓引子與模板快速結合",
+        "(C) 延長步驟由 *Taq* DNA 聚合酶催化，沿著新股的 $3' \\to 5'$ 方向合成 DNA",
+        "(D) 反應管中不需加入 dNTPs，僅需模板與引子即可進行擴增"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "(A) $94\\text{–}96^\\circ\\text{C}$ 破壞互補鹼基間的氫鍵使雙股分離，共價的磷酸二酯鍵不斷裂；(B) 黏合步驟通常在 $50\\text{–}65^\\circ\\text{C}$，$72^\\circ\\text{C}$ 為延長步驟溫度；(C) 所有 DNA 聚合酶合成新股方向皆為 $5' \\to 3'$；(D) dNTPs 為合成新股必需之原料。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於 DNA 瓊脂糖凝膠電泳與 STR 親子鑑定的敘述，下列哪些正確？（應選兩項）",
+      "options": [
+        "(A) DNA 分子因含氮鹼基帶正電，在電場中會由正極向負極移動",
+        "(B) 分子長度愈短的 DNA 片段在膠體中移動速率愈快，距離加樣孔愈遠",
+        "(C) 若無 DNA Ladder 作為標準品，仍可單憑條帶顏色深淺精確得知片段鹼基對數",
+        "(D) 子女的每一條 STR 電泳條帶，在生父或生母的電泳圖譜中至少必有一方具有相同位置的條帶",
+        "(E) 凝膠電泳無法分離線性雙股 DNA，只能分離環狀質體"
+      ],
+      "answer": "(B)(D)",
+      "answer_display": "(B)(D)",
+      "explanation_md": "(A) DNA 因磷酸基帶負電，由負極移向正極；(B) 短片段阻力小、跑較快；(C) 必須對照 DNA Ladder 才能估算片段長度，條帶深淺僅反映 DNA 含量多寡；(D) 子女一對染色體分別來自生父與生母，故每條條帶必可在生父或生母中找到吻合者；(E) 電泳最常用於分離線性雙股 DNA 片段。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "在 CRISPR-Cas9 基因編輯系統中，負責與目標 DNA 序列互補配對以導引複合體定位的元件名稱為何？",
+      "answer": "gRNA（引導 RNA）",
+      "answer_display": "gRNA（引導 RNA）",
+      "explanation_md": "CRISPR-Cas9 由兩大核心組成：負責辨識靶序列的 **gRNA（guide RNA，引導 RNA）** 與負責切割雙股 DNA 的 **Cas9 核酸酶**。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "short_answer",
+      "level": "advanced",
+      "question_md": "請說明 Sanger 雙去氧鏈終止定序法中，原料 dNTP 與終止劑 ddNTP 在五碳糖化學結構上的關鍵差異，並解釋為何加入少量 ddNTP 即可達成「鏈終止」且能透過電泳由底至頂讀出 DNA 序列？",
+      "answer": "ddNTP 五碳糖 3' 端缺乏羥基（-OH），無法再與下一個 dNTP 形成磷酸二酯鍵而終止延伸；不同長度片段經電泳依大小分離，最短者位於膠片底部對應 5' 端首個鹼基",
+      "answer_display": "ddNTP 於五碳糖 $3'$ 碳上缺乏 $-\\text{OH}$ 基，無法形成下一個磷酸二酯鍵而終止合成；最短片段跑最快位於底部，故由底至頂對應 $5' \\to 3'$ 序列",
+      "explanation_md": "1. **結構差異**：正常 dNTP 的去氧核糖在 $3'$ 位置具有 $-\\text{OH}$ 基，而 ddNTP（雙去氧核苷三磷酸）在 $2'$ 與 $3'$ 位置皆缺乏 $-\\text{OH}$ 基（僅有 $-\\text{H}$）。\n2. **終止與判讀機制**：當 DNA 聚合酶隨機將 ddNTP 接入新股後，因缺乏自由 $3'\\text{-OH}$ 端，無法與下一個 dNTP 形成磷酸二酯鍵，導致鏈延長立即終止。由於反應隨機發生，將產生各個單鹼基長度差異的片段，經高解析電泳分離後，最短片段（最接近 $5'$ 端）移動最快而位於膠片最底部，因此由膠片底部至頂部即可依序讀出新合成股的 $5' \\to 3'$ 序列。"
+    }
+  ]
+}

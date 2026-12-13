@@ -1,0 +1,352 @@
+{
+  "id": "sh-12-eng-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "上",
+    "course_type": "部定必修",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第五冊：高三進階閱讀與學測英文作文",
+    "section_code": "1-2",
+    "section_title": "學測混合題與長篇閱讀推論技巧（主旨、語氣、推論）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "高三英文",
+      "第五冊",
+      "學測閱讀",
+      "混合題",
+      "主旨推論",
+      "作者語氣"
+    ],
+    "estimated_minutes": 65
+  },
+  "learning_objectives": [
+    "能運用主題句定位與轉折詞訊號，快速判讀長篇學術與科普文章的核心主旨，並排除「過度推論」與「以偏概全」的誘答選項",
+    "能從字彙褒貶、情態修飾語（hedging）與對比結構中，精準推論作者的態度、語氣與寫作目的",
+    "能掌握大考中心學測混合題三大常考題型（圖表資訊配對、詞性轉換填空、簡答與多選定位）的標準答題策略"
+  ],
+  "prerequisites": [],
+  "prerequisite_notes": [
+    "高一至高二核心文法與子句結構判讀能力",
+    "英文段落組織（Topic Sentence 與 Supporting Details）基礎概念"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：長篇閱讀主旨判讀與誘答選項排除法",
+      "highlight_box": {
+        "label": "破題黃金律",
+        "content_md": "**「首段定基調，轉折見真章，尾段收結論。」**\n當文章開頭先提出「多數人的普遍看法（*Traditionally, people believe...*）」並在第二句或第二段出現 **`However / Yet / In fact / Contrary to...`** 時，**轉折詞之後才是作者真正要談的主旨**！"
+      },
+      "markdown_content": "學測長篇閱讀測驗每篇約 300–450 字，主旨題（Main Idea / Best Title / Primary Purpose）考驗的是「宏觀架構掌握度」，而非單一細節記憶。\n\n1. **三大快速定位主旨的線索**：\n   - **首尾段呼應法**：英文說明文與議論文多採「演繹法」（首段末句為 Thesis Statement）或「沙漏型」（首段引出問題，尾段提出解答與展望）。\n   - **轉折翻轉訊號**：`However`, `Nevertheless`, `Yet`, `Despite...`, `While...` 後方通常推翻舊觀念，帶出新發現或核心論點。\n   - **高頻關鍵詞群（Word Cluster）**：反覆出現的名詞或同義替換詞群（如 `urban heat island`, `mitigation`, `green roofs`）必定出現在正確主旨選項中。\n\n2. **學測主旨題四大典型誘答陷阱（Distractors）**：\n   - **以偏概全（Too Narrow）**：只描述某一段的例子（如文章講都市降溫的多種方法，選項只寫「種植屋頂植物」）。\n   - **過度放大（Too Broad）**：範圍遠大於文章所討論（如文章講「日本高齡化對便利商店的影響」，選項寫「全球人口危機」）。\n   - **無中生有／過度推論（Out of Scope / Over-inference）**：加入原文未提及的因果或絕對字眼（`all`, `never`, `completely`, `solely`）。\n   - **張冠李戴／是非顛倒（Distortion）**：把原文 A 導致 B 改寫成 B 導致 A，或把正反兩方立場互換。",
+      "tables": [
+        {
+          "caption": "學測閱讀主旨題常見誘答選項特徵與排除策略表",
+          "headers": [
+            "誘答類型",
+            "選項常見特徵",
+            "快速排除口訣"
+          ],
+          "rows": [
+            [
+              "以偏概全（Too Narrow）",
+              "只出現某一段落中的單一案例、數據或人名",
+              "只能當「論據」不能當「標題」者刪"
+            ],
+            [
+              "過度放大（Too Broad）",
+              "出現過於宏大的抽象詞（如 `human civilization`, `world economy`）",
+              "範圍超出文章討論邊界者刪"
+            ],
+            [
+              "絕對化／過度推論",
+              "包含 `always`, `never`, `impossible`, `only`, `prove` 等極端詞",
+              "學術文章語氣通常保留，極端詞多為錯"
+            ],
+            [
+              "偷換概念（Distortion）",
+              "使用原文單字拼湊，但主詞、受詞或因果方向相反",
+              "逐字核對「誰對誰做了什麼」"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "mermaid",
+          "caption": "圖 1-2-1：長篇閱讀主旨快篩與選項驗證流程圖",
+          "alt_text": "長篇閱讀主旨快篩與選項驗證流程圖",
+          "code": "flowchart TD\n  A[掃描首段末句＋各段首句＋尾段] --> B{是否出現轉折詞？<br/>However / Yet / Contrary to}\n  B -->|是| C[核心主旨位於轉折後方]\n  B -->|否| D[歸納各段共同高頻關鍵詞]\n  C --> E[檢視選項：排除過窄<br/>/ 過廣 / 絕對詞]\n  D --> E"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要選項中出現越多原文看過的單字，就直覺認為它是正確主旨。",
+          "correction": "出題者常把原文不同段落的單字拼湊成一個「張冠李戴」的錯誤選項；正確主旨通常是原文核心概念的**同義改寫（Paraphrasing）**。"
+        },
+        {
+          "myth": "讀到第一段第一句的「傳統看法（*Many people assume that...*）」就停下來選主旨。",
+          "correction": "學測極常採用「先破後立」結構，第一句往往只是用來引出後面 `However` 要反駁的舊觀念，務必讀完首段與第二段開頭再定案。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：轉折結構文章之主旨判讀",
+          "problem_md": "閱讀以下節錄段落並選出最適當的主旨：\n*For decades, urban planners treated stray cats merely as a nuisance to be removed. However, recent ecological surveys in several port cities reveal a more complex picture: controlled populations of neutered stray cats actually curb rodent outbreaks without relying on toxic pesticides. Rather than total eradication, city officials are now exploring Trap-Neuter-Return (TNR) programs as a sustainable compromise.*\n(A) The dangers of toxic pesticides in port cities\n(B) How TNR programs fail to control stray cat populations\n(C) A shift from removal to sustainable management of stray cats\n(D) Why urban planners dislike rodent outbreaks",
+          "hint_md": "注意 `However` 與 `Rather than total eradication, ...` 帶出的政策轉向。",
+          "solution_md": "**正解：(C) A shift from removal to sustainable management of stray cats**\n\n**解析：** 文章開頭指出過去主張移除（nuisance to be removed），`However` 後轉折說明結紮流浪貓能抑制鼠患，最後提出採行 TNR 作為永續折衷方案，完美對應 (C)「從移除轉向永續管理」。(A)(D) 過窄且非重點，(B) 與文意相反（`fail` 錯）。",
+          "answer_md": "(C)"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：同義改寫（Paraphrasing）選項辨識",
+          "problem_md": "若原文提到：*While vertical farming slashes water usage by 90%, its sky-high electricity bills still prevent it from replacing conventional agriculture anytime soon.*\n下列哪一項敘述最能準確總結此句？\n(A) Vertical farming has completely replaced traditional farming.\n(B) High energy costs remain a major hurdle for vertical farming despite its water efficiency.\n(C) Conventional agriculture uses less water than vertical farming.\n(D) Electricity bills are the only reason people build vertical farms.",
+          "hint_md": "將 `slashes water usage` 與 `sky-high electricity bills` 對應到選項的同義替換詞。",
+          "solution_md": "**正解：(B) High energy costs remain a major hurdle for vertical farming despite its water efficiency.**\n\n**解析：** `sky-high electricity bills` 同義改寫為 `high energy costs`；`prevent it from replacing...` 對應 `remain a major hurdle`；`slashes water usage by 90%` 對應 `water efficiency`。其餘選項皆曲解文意。",
+          "answer_md": "(B)"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：作者語氣、態度與寫作目的推論",
+      "highlight_box": {
+        "label": "高頻考點",
+        "content_md": "**「區分作者本人立場 vs. 引述他人觀點！」**\n當文中出現 `Critics argue...`、`Proponents claim...` 時，這只是他人聲音；唯有觀察作者使用的**評價性形容詞／副詞**（如 `promising`, `questionable`, `ironically`）及**讓步轉折句尾段**，才能看清作者真實態度。"
+      },
+      "markdown_content": "學測高階題常問：*What is the author's attitude toward...?* 或 *Which of the following best describes the tone of the passage?* 作答時須掌握三大線索：\n\n1. **詞彙褒貶與保留語氣（Diction & Hedging）**：\n   - **正面支持（Positive / Supportive / Optimistic）**：`promising`, `groundbreaking`, `viable`, `undeniably beneficial`\n   - **審慎樂觀（Cautiously optimistic）**：`encouraging, though challenges remain`, `shows potential if regulated`\n   - **懷疑批判（Skeptical / Critical / Doubtful）**：`flawed`, `overstated`, `questionable`, `merely a temporary fix`\n   - **客觀中立（Objective / Neutral / Informative）**：大量使用數據、引述正反兩方意見且不帶強烈褒貶形容詞。\n\n2. **學測高頻語氣形容詞必背清單**：\n   - `cautious`（審慎的）、`skeptical`（懷疑的）、`objective`（客觀的）、`concerned`（擔憂的）、`enthusiastic`（熱切的）、`indifferent`（漠不關心的）、`satirical`（諷刺的）、`ambivalent`（矛盾猶疑的）。\n\n3. **小心「正反並陳」的最終偏向**：\n   - 若作者說 *Although the app offers convenience, its hidden privacy risks outweigh the benefits.*，重心在主句（`outweigh`），故態度偏向**擔憂或批判（concerned / critical）**。",
+      "tables": [
+        {
+          "caption": "作者態度／語氣詞彙光譜與文本線索對照表",
+          "headers": [
+            "態度分類",
+            "常用英文選項詞彙",
+            "原文常見字詞線索"
+          ],
+          "rows": [
+            [
+              "肯定／樂觀",
+              "`optimistic`, `supportive`, `favorable`",
+              "`remarkable`, `effective`, `pave the way for`"
+            ],
+            [
+              "審慎／保留",
+              "`cautious`, `cautiously optimistic`, `reserved`",
+              "`promising yet...`, `remains to be seen`, `to some extent`"
+            ],
+            [
+              "懷疑／批判",
+              "`skeptical`, `critical`, `doubtful`",
+              "`unlikely`, `exaggerated`, `overlook`, `fail to address`"
+            ],
+            [
+              "客觀／中立",
+              "`objective`, `neutral`, `analytical`",
+              "`according to data`, `on the one hand... on the other hand`"
+            ],
+            [
+              "擔憂／警示",
+              "`concerned`, `alarmed`, `warning`",
+              "`pose a threat`, `urgent`, `if left unchecked`"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 1-2-2：作者語氣與態度判讀三步驟",
+          "alt_text": "作者語氣與態度判讀三步驟",
+          "code": "flowchart TD\n  A[剝離引述句<br/>Critics/Some say] --> B[鎖定作者自身評價詞與轉折詞]\n  B --> C{是否同時有優缺點或保留詞？}\n  C -->|純正面或純負面| D[選明確正向/負向態度<br/>optimistic / critical]\n  C -->|肯定優點但點出限制| E[選審慎或客觀態度<br/>cautious / objective]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到文章討論一個嚴重的問題（例如氣候變遷），就誤以為作者語氣是 `pessimistic`（悲觀的）或 `indifferent`（冷漠的）。",
+          "correction": "科普或社論文章即便討論危機，若作者提出可行解方或客觀分析數據，語氣多為 **`concerned`（關切擔憂）**、**`objective`（客觀）** 或 **`cautiously optimistic`（審慎樂觀）**；學測極少出現極端消極的 `pessimistic` 或 `indifferent`。"
+        },
+        {
+          "myth": "把文章中「反對派批評者」的負面用詞當成作者本人的看法。",
+          "correction": "必須看清主詞歸屬：`Opponents dismiss the plan as impractical.` 只是轉述反對者的話，作者態度要看後面有沒有反駁或支持。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：作者態度推論（審慎保留 vs. 完全否定）",
+          "problem_md": "閱讀以下段落，判斷作者對「AI 批改作文」的態度：\n*Automated essay-scoring tools have undoubtedly reduced teachers' grading workloads and can spot grammatical errors in seconds. Nevertheless, because current algorithms still struggle to appreciate subtle humor, cultural nuance, and original reasoning, educators should treat them as helpful assistants rather than replacements for human judgment.*\n(A) Completely hostile　(B) Cautiously supportive　(C) Totally indifferent　(D) Unconditionally enthusiastic",
+          "hint_md": "作者先肯定優點（`undoubtedly reduced...`），再用 `Nevertheless` 點出限制，最後建議當成「輔助工具而非取代」。",
+          "solution_md": "**正解：(B) Cautiously supportive**\n\n**解析：** 作者明確肯定 AI 工具有助減輕負擔（`helpful assistants`），但同時提醒其限制，不主張完全取代人類教師，屬於「審慎支持／有條件肯定」（cautiously supportive）。(A) 過於敵視，(C) 漠不關心，(D) 無條件狂熱，均與文意不符。",
+          "answer_md": "(B) Cautiously supportive"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：寫作目的（Author's Purpose）判別",
+          "problem_md": "若某篇文章開頭描述「消費者購買標榜『100% 環保』的商品卻不知背後碳足跡」，接著分析三種常見的「漂綠（greenwashing）」行銷手法，最後教導讀者如何查驗認證標章。請問作者的主要寫作目的為何？\n(A) To promote eco-friendly luxury brands\n(B) To warn readers against deceptive green marketing and offer tips\n(C) To argue that recycling is completely useless\n(D) To praise corporations for their environmental efforts",
+          "hint_md": "綜合文章後半段的「拆解手法」與「教導查驗標章」判斷目的。",
+          "solution_md": "**正解：(B) To warn readers against deceptive green marketing and offer tips**\n\n**解析：** 文章揭示漂綠手法並提供辨識方法，核心目的即是「提醒讀者留意欺騙性環保行銷並提供實用建議」。",
+          "answer_md": "(B)"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：學測混合題實戰攻略（填空、多選與簡答）",
+      "highlight_box": {
+        "label": "混合題作答鐵則",
+        "content_md": "1. **填空題務必檢查「字數限制」與「詞性轉換」**：題目常規定 *Use ONE word from the passage* 或 *Change the word form if necessary*（名詞複數、動詞時態、被動 p.p. 最常出錯）。\n2. **簡答題「照抄關鍵詞群＋精簡刪除贅字」**：切勿自行過度發揮或寫出原文沒有的單字；注意題目問的是 **What / Why / How** 對應不同回答形式。"
+      },
+      "markdown_content": "108 課綱學測英文新增的**混合題（Mixed Questions）**結合選擇題與非選擇題，考驗「資訊檢索、統整轉譯與精準表達」：\n\n1. **題型一：圖表／表格摘要填空（Gap-filling in Tables / Summaries）**：\n   - 先看表格欄位標題（如 *Cause / Effect*, *Advantage / Drawback*），鎖定原文對應段落。\n   - 檢查空格前後的文法結構：例如空格前是 `by`，後方往往需要 **`V-ing` 或名詞**；空格前是 `are`，可能需填**複數名詞**或**被動 `p.p.`**。\n   - 特別留意題目是否允許**改變詞性**（如原文寫 `effectively`，表格需填 `effective`）。\n\n2. **題型二：代名詞指涉與多選題（Reference & Multiple-Select）**：\n   - 遇到 *What does \"this trend\" refer to?*，往該詞**前一句或前兩句**尋找具體事件。\n   - 複選／多選題必須**逐一選項回原文劃線驗證**，不可憑印象跳過。\n\n3. **題型三：簡答題（Short Answer）**：\n   - 問 `Why...` $\\rightarrow$ 可用 `Because...` 或精簡名詞片語（視題目要求完整句或片語而定）。\n   - 問 `List TWO ways...` $\\rightarrow$ 明確分點列出兩項，避免將兩項混寫在一起導致閱卷辨識困難。",
+      "tables": [
+        {
+          "caption": "學測混合題常見非選題型與失分防雷檢核表",
+          "headers": [
+            "混合題型",
+            "常見扣分原因",
+            "考場必做檢核動作"
+          ],
+          "rows": [
+            [
+              "單字填空（限填一字）",
+              "詞性未配合空格文法、漏加複數 `-s` 或過去分詞 `-ed`",
+              "將填入字放回摘要句整句默念一次檢查文法"
+            ],
+            [
+              "詞性轉換填空",
+              "只照抄原文原字而未依空格結構改為名詞／形容詞",
+              "確認題幹有無 `in its proper form` 字樣"
+            ],
+            [
+              "代名詞指涉簡答",
+              "回答過於籠統，未寫出具體對象",
+              "向前追溯至該名詞第一次完整出現的段落"
+            ],
+            [
+              "列舉多項條件",
+              "只寫出一項，或寫出兩項卻意思重疊",
+              "確認兩點分別來自原文不同論點或句子"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 1-2-3：學測混合題圖表填空四步檢核流程",
+          "alt_text": "學測混合題圖表填空四步檢核流程",
+          "code": "flowchart TD\n  A[讀懂題幹與字數限制] --> B[依表格標題回原文定位]\n  B --> C[鎖定對應單字或片語]\n  C --> D[依空格前後介系詞/be動詞<br/>調整詞性與單複數]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "混合題填空時，只要在文章裡找到意思相近的字就直接抄進去，不檢查空格前後的文法。",
+          "correction": "例如原文為 *The policy **encourages** citizens to recycle.*，但摘要表寫 *The ______ of recycling*，此時必須將動詞 `encourages` 轉換為名詞 **`encouragement`** 才能得分。"
+        },
+        {
+          "myth": "簡答題直接整段抄寫 30 幾個字，以為「有寫到關鍵字就會給分」。",
+          "correction": "大考中心評分標準若出現過多無關贅字（顯示考生無法精準定位），可能會被扣分；應精準擷取回答問題所需的核心片語或短句。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：混合題表格填空與詞性轉換",
+          "problem_md": "閱讀以下短文，並依空格文法從文中挑選最適當的單字（必要時須調整詞性，每格限填一字）：\n*Microplastics—tiny plastic fragments less than five millimeters wide—enter oceans mainly through synthetic clothing fibers and degraded packaging. Once ingested by marine species, these particles accumulate in the food chain, posing potential health risks to humans.*\n\n摘要表：\n- Major sources: synthetic clothing fibers & degraded packaging\n- Impact: ______ in the food chain $\\rightarrow$ potential health risks for humans.",
+          "hint_md": "表格 `Impact:` 後方與 `potential health risks` 平行，通常使用名詞片語，原文動詞為 `accumulate`。",
+          "solution_md": "**參考答案：Accumulation（或 accumulation）**\n\n**解析：** 原文動詞為 `accumulate`（累積），但表格摘要欄位需要名詞作為標題化陳述（對應下方的 `risks`），故將 `accumulate` 轉換為名詞 **`Accumulation`**。",
+          "answer_md": "Accumulation"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：代名詞指涉（Reference）精準作答",
+          "problem_md": "閱讀以下短文，回答問題：\n*Many libraries now lend out not only books, but also sewing machines, baking pans, and power tools. Supporters say this \"Library of Things\" model reduces household waste by allowing neighbors to share rarely used items instead of buying new ones.*\nQuestion: According to the passage, what does **this \"Library of Things\" model** help reduce?",
+          "hint_md": "鎖定 `reduces` 後方的受詞即可，無須冗長改寫。",
+          "solution_md": "**參考答案：Household waste.**\n\n**解析：** 題目問「減少什麼」，直接定位原文 `reduces household waste`，精簡作答 `Household waste.` 即可拿滿分。",
+          "answer_md": "Household waste."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "請閱讀下列短文並選出最適當的主旨：\n*In traditional classrooms, students spend class time listening to lectures and do homework alone at home. In contrast, the \"flipped classroom\" model reverses this routine: students watch recorded lectures at home and use class time for interactive problem-solving with teachers. While it requires reliable internet access at home, many educators report higher student engagement.*\n\nWhat is the main idea of this passage?",
+      "options": [
+        "(A) How the flipped classroom model works and its main benefit and limitation",
+        "(B) Why traditional lectures should be completely banned in high schools",
+        "(C) How to improve home internet speeds for rural students",
+        "(D) Why students dislike doing homework alone at home"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "短文先對比傳統教室與翻轉教室的運作方式，接著指出其限制（需要穩定網路）與優點（提升學生參與度），故 `(A)` 最全面準確。(B) 過度極端，(C)(D) 皆偏離主題。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "延續上題短文，若作者接著寫道：*\"Nevertheless, without proper teacher training, merely uploading videos online will not automatically transform learning outcomes.\"* 請問作者對翻轉教室的態度最接近下列何者？",
+      "options": [
+        "(A) Totally dismissive",
+        "(B) Cautiously realistic",
+        "(C) Blindly enthusiastic",
+        "(D) Completely indifferent"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "作者一方面肯定翻轉教室能提升參與度，另一方面務實指出「若缺乏教師培訓，光靠上傳影片無法自動改善成效」，屬於 `(B) Cautiously realistic`（審慎務實）。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "請閱讀下列段落並推論正確資訊：\n*Bioluminescent streetlights—trees engineered to glow softly using marine bacteria genes—were once hailed as a zero-electricity replacement for streetlamps. Yet lab trials showed their brightness is currently only as strong as a dim nightlight, meaning they may serve better as decorative park markers than main road lighting for the foreseeable future.*\n\nWhat can be inferred from the passage?",
+      "options": [
+        "(A) Glowing trees have already replaced most streetlamps in major cities.",
+        "(B) Marine bacteria genes are harmful to park visitors at night.",
+        "(C) Decorative park markers consume more electricity than main road lighting.",
+        "(D) Bioluminescent trees are not bright enough yet for highway or street illumination."
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "原文指出實驗顯示其亮度僅如微弱小夜燈（dim nightlight），目前較適合當公園裝飾標記而非主要道路照明，可合理推論出 `(D)`（亮度尚不足以擔綱主要街道照明）。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "multi_choice",
+      "level": "advanced",
+      "question_md": "【學測混合題型式多選題】請根據上題關於「發光行道樹（Bioluminescent streetlights）」的短文，選出**兩項**符合原文描述的敘述：",
+      "options": [
+        "(A) The glowing ability comes from genes taken from marine bacteria.",
+        "(B) Lab trials proved that the trees can light up busy highways effectively.",
+        "(C) At this stage, the trees produce light comparable to a dim nightlight.",
+        "(D) Scientists have abandoned the project due to high electricity costs.",
+        "(E) The project is currently funded solely by private automobile manufacturers."
+      ],
+      "answer": "(A)(C)",
+      "answer_display": "(A)(C)",
+      "explanation_md": "回原文定位：(A) 對應 `using marine bacteria genes`，正確；(B) 與原文 `rather than main road lighting` 相反；(C) 對應 `only as strong as a dim nightlight`，正確；(D) 原文未提放棄專案或高電費。；(E) 原文未提及汽車製造商贊助。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "short_answer",
+      "level": "advanced",
+      "question_md": "【學測混合題型式填空】請根據第 3 題短文，在下列摘要空格中填入**一個**原文出現過的單字（須符合文法與詞性，不得改變字義）：\n*Because bioluminescent trees produce relatively weak light, researchers suggest using them as ______ markers in parks rather than main road lamps.*",
+      "answer": "decorative",
+      "answer_display": "decorative",
+      "explanation_md": "空格位於名詞 `markers` 之前，需要形容詞修飾；定位原文 `serve better as decorative park markers`，故填入 `decorative`（裝飾性的）。"
+    }
+  ]
+}

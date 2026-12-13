@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "延伸補充",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "EXT-G",
@@ -27,6 +28,7 @@
   "prerequisites": [
     "jh-9-math-01-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "ext-c-01",
@@ -38,7 +40,7 @@
       "markdown_content": "孟氏定理是處理「**三角形內部交叉線段比例**」的神器！在科學班、資優班與高中向量分點題型中極為常見。\n\n### 記憶口訣：「繞一圈：頂 → 截點 → 頂」\n從三角形的任一頂點（例如 $A$）出發，沿著邊（或延長線）依序經過**截點**再到下一個**頂點**，最後回到原點 $A$：\n$$A \\xrightarrow{\\text{截點 } F} B \\xrightarrow{\\text{截點 } D} C \\xrightarrow{\\text{截點 } E} A$$\n每一段比值都是「**起點到截點**」除以「**截點到終點**」：\n$$\\frac{\\overline{AF}}{\\overline{FB}} \\cdot \\frac{\\overline{BD}}{\\overline{DC}} \\cdot \\frac{\\overline{CE}}{\\overline{EA}} = 1$$\n\n> 💡 **逆定理（三點共線判別）**：若 $D, E, F$ 分別在 $\\triangle ABC$ 的三邊（其中兩點在邊上、一點在延長線上，或三點皆在延長線上）且滿足上述乘積為 $1$，則 $D, E, F$ **三點共線**。",
       "visuals": [
         {
-          "visual_id": "vis-menelaus-diagram",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 EXT-M1-1：孟氏定理標準幾何圖形（截線 L 交 AB 於 F、AC 於 E、BC 延長線於 D）",
           "alt_text": "三角形 ABC 與截線 L，交 AB 於 F，交 AC 於 E，交 BC 延長線於 D，並標示輔助平行線 CG",
@@ -84,7 +86,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e2-1",
           "title": "範例 1：秒殺三角形內部截線比例",
           "problem_md": "在 $\\triangle ABC$ 中，$F$ 在 $\\overline{AB}$ 上且 $\\overline{AF} : \\overline{FB} = 2 : 3$；$D$ 在 $\\overline{BC}$ 的延長線上且 $\\overline{BC} : \\overline{CD} = 4 : 1$。若直線 $DF$ 交 $\\overline{AC}$ 於 $E$，求 $\\overline{AE} : \\overline{EC}$。",
           "visual": {
@@ -97,7 +99,7 @@
           "answer_md": "$\\overline{AE}:\\overline{EC}=10:3$"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e2-2",
           "title": "範例 2：證明三點共線（逆定理應用）",
           "problem_md": "在 $\\triangle ABC$ 中，$F$ 在 $\\overline{AB}$ 上且 $\\overline{AF}:\\overline{FB}=1:2$，$E$ 在 $\\overline{AC}$ 上且 $\\overline{AE}:\\overline{EC}=3:4$，$D$ 在 $\\overline{BC}$ 延長線上且 $\\overline{BC}:\\overline{CD}=5:3$。試判斷 $D, E, F$ 是否共線？",
           "solution_md": "檢驗孟氏乘積：\n$$\\dfrac{\\overline{AF}}{\\overline{FB}} \\times \\dfrac{\\overline{BD}}{\\overline{DC}} \\times \\dfrac{\\overline{CE}}{\\overline{EA}} = \\dfrac{1}{2} \\times \\dfrac{5+3}{3} \\times \\dfrac{4}{3} = \\dfrac{16}{9} \\neq 1$$\n因乘積不等於 $1$，故 $D, E, F$ **不共線**。",
@@ -114,7 +116,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "ext-q-01",
+      "exercise_id": "ex1",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "在 $\\triangle ABC$ 中，$D$ 為 $\\overline{BC}$ 中點，$E$ 在 $\\overline{AC}$ 上且 $\\overline{AE} : \\overline{EC} = 1 : 2$。若直線 $BE$ 與直線 $AD$ 交於 $P$ 點，求 $\\overline{AP} : \\overline{PD}$。",
@@ -123,7 +125,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "ext-q-02",
+      "exercise_id": "ex2",
       "type": "calculation",
       "level": "advanced",
       "question_md": "在 $\\triangle ABC$ 中，$F$ 在 $\\overline{AB}$ 上，$E$ 在 $\\overline{AC}$ 上，已知 $\\overline{AF}=1, \\overline{FB}=2, \\overline{AE}=4, \\overline{EC}=3$。延長 $\\overline{FE}$ 交 $\\overline{BC}$ 延長線於 $D$，若 $\\overline{BC}=10$，求 $\\overline{CD}$ 的長度。",
@@ -132,7 +134,7 @@
       "answer_type": "calculation"
     },
     {
-      "exercise_id": "ext-q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",
@@ -147,7 +149,7 @@
       "explanation_md": "由孟氏定理 $\\dfrac{3}{2} \\times \\dfrac{\\overline{BD}}{\\overline{DC}} \\times \\dfrac{1}{3} = 1 \\implies \\dfrac{1}{2} \\cdot \\dfrac{\\overline{BD}}{\\overline{DC}} = 1 \\implies \\overline{BD}:\\overline{DC} = 2 : 1$。"
     },
     {
-      "exercise_id": "ext-q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "answer_type": "fill_in",
       "level": "advanced",

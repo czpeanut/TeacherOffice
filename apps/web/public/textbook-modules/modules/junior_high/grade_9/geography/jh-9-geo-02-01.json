@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "geography",
     "subject_name": "地理",
     "unit_code": "2",
@@ -25,8 +26,10 @@
       "會考總複習",
       "108課綱"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 55
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -69,17 +72,18 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-greenhouse-svg",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-1-1：太陽短波穿透與地表長波輻射之溫室效應機制示意圖",
           "alt_text": "太陽短波輻射穿透大氣層加熱地表，地表釋放的長波紅外線輻射部分散逸太空，部分被大氣層溫室氣體吸收並折返地表產生保溫效果",
           "code": "<svg viewBox=\"0 0 640 280\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arrowOrange\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#e67e22\"/>\n    </marker>\n    <marker id=\"arrowRed\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\">\n      <path d=\"M0,0 L0,6 L7,3 z\" fill=\"#c0392b\"/>\n    </marker>\n  </defs>\n  <!-- Sky background -->\n  <rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#f0f7ff\"/>\n  <!-- Ground -->\n  <rect x=\"0\" y=\"220\" width=\"640\" height=\"60\" fill=\"#c8e6c9\" stroke=\"#558b2f\" stroke-width=\"1.5\"/>\n  <text x=\"320\" y=\"255\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#2e5d20\">地球表面（吸收太陽短波後升溫，並向外釋放長波紅外線）</text>\n  <!-- Greenhouse gas layer -->\n  <rect x=\"20\" y=\"75\" width=\"600\" height=\"44\" rx=\"10\" fill=\"#fff3cd\" fill-opacity=\"0.9\" stroke=\"#d48806\" stroke-width=\"1.8\" stroke-dasharray=\"6,4\"/>\n  <text x=\"320\" y=\"102\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#874d00\">大氣層溫室氣體（CO₂、CH₄、水氣等）— 讓短波通過、吸收長波輻射</text>\n  <!-- Sun -->\n  <circle cx=\"75\" cy=\"38\" r=\"24\" fill=\"#f39c12\" stroke=\"#d35400\" stroke-width=\"1.5\"/>\n  <text x=\"75\" y=\"43\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\">太陽</text>\n  <!-- Incoming shortwave arrow -->\n  <line x1=\"105\" y1=\"48\" x2=\"155\" y2=\"214\" stroke=\"#e67e22\" stroke-width=\"3\" marker-end=\"url(#arrowOrange)\"/>\n  <text x=\"18\" y=\"152\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#b85400\">太陽短波輻射</text>\n  <text x=\"18\" y=\"170\" font-size=\"11.5\" fill=\"#b85400\">（穿透大氣層）</text>\n  <!-- Escaping longwave arrow -->\n  <line x1=\"265\" y1=\"216\" x2=\"265\" y2=\"32\" stroke=\"#d35400\" stroke-width=\"2.5\" stroke-dasharray=\"5,3\" marker-end=\"url(#arrowOrange)\"/>\n  <text x=\"265\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#a04000\">部分長波散逸至太空</text>\n  <text x=\"274\" y=\"166\" font-size=\"11.5\" fill=\"#a04000\">直接散逸</text>\n  <!-- Absorbed & re-radiated longwave arrows -->\n  <line x1=\"415\" y1=\"216\" x2=\"415\" y2=\"125\" stroke=\"#c0392b\" stroke-width=\"3\" marker-end=\"url(#arrowRed)\"/>\n  <line x1=\"455\" y1=\"122\" x2=\"455\" y2=\"214\" stroke=\"#c0392b\" stroke-width=\"3\" marker-end=\"url(#arrowRed)\"/>\n  <text x=\"472\" y=\"152\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#96281b\">地表長波輻射</text>\n  <text x=\"472\" y=\"170\" font-size=\"11.5\" fill=\"#96281b\">被溫室氣體吸收後</text>\n  <text x=\"472\" y=\"188\" font-size=\"11.5\" fill=\"#96281b\">折返地表（保溫作用）</text>\n</svg>"
         },
         {
-          "visual_id": "vis-climate-impact-mermaid",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 2-1-2：全球暖化因果連鎖路徑圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[化石燃料與毀林] --> B[溫室氣體增加]\n  B --> C[全球均溫上升]\n  C --> D[冰川與冰蓋融化]\n  C --> E[極端天氣頻傳]\n  C --> F[海水升溫與酸化]\n  D --> D1[海平面上升 / 環境難民]\n  E --> E1[熱浪乾旱 / 強降雨洪災]\n  F --> F1[珊瑚白化 / 漁獲分布改變]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[化石燃料與毀林] --> B[溫室氣體增加]\n  B --> C[全球均溫上升]\n  C --> D[冰川與冰蓋融化]\n  C --> E[極端天氣頻傳]\n  C --> F[海水升溫與酸化]\n  D --> D1[海平面上升 / 環境難民]\n  E --> E1[熱浪乾旱 / 強降雨洪災]\n  F --> F1[珊瑚白化 / 漁獲分布改變]",
+          "alt_text": "全球暖化因果連鎖路徑圖"
         }
       ],
       "common_mistakes": [
@@ -94,7 +98,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：跨科（地科＋地理）聖嬰現象區域災害判讀",
           "problem_md": "某年冬季，新聞報導南美洲祕魯沿岸海水溫度異常偏高，當地漁業因鯷魚大量減少而重創，同時豪雨引發土石流；同一時期，位於西太平洋的印尼與澳洲東部卻出現嚴重乾旱與森林野火。請問此現象最可能為何？當地平時盛行哪一風向減弱所致？",
           "hint_md": "比較正常年與異常年的東西太平洋乾濕反轉情形，並聯想南半球低緯度信風風向。",
@@ -150,7 +154,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-sustainability-timeline",
+          "visual_id": "v2-1",
           "kind": "timeline",
           "caption": "圖 2-1-3：全球氣候治理與永續發展里程碑時間軸",
           "events": [
@@ -179,13 +183,15 @@
               "title": "臺灣《氣候變遷因應法》",
               "description": "將「2050 淨零排放」入法，並建立碳費徵收與氣候調適機制。"
             }
-          ]
+          ],
+          "alt_text": "全球氣候治理與永續發展里程碑時間軸"
         },
         {
-          "visual_id": "vis-sdgs-mermaid",
+          "visual_id": "v2-2",
           "kind": "mermaid",
           "caption": "圖 2-1-4：永續發展與減碳策略心智圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[永續發展三大面向] --> B[環境保護]\n  A --> C[經濟成長]\n  A --> D[社會公平]\n  B --> B1[能源轉型與淨零排放]\n  B --> B2[減少碳足跡與食物里程]\n  C --> C1[循環經濟與綠色產業]\n  C --> C2[因應碳關稅 CBAM]\n  D --> D1[照顧氣候弱勢與公正轉型]\n  D --> D2[保障基本水資源與糧食權]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[永續發展三大面向] --> B[環境保護]\n  A --> C[經濟成長]\n  A --> D[社會公平]\n  B --> B1[能源轉型與淨零排放]\n  B --> B2[減少碳足跡與食物里程]\n  C --> C1[循環經濟與綠色產業]\n  C --> C2[因應碳關稅 CBAM]\n  D --> D1[照顧氣候弱勢與公正轉型]\n  D --> D2[保障基本水資源與糧食權]",
+          "alt_text": "永續發展與減碳策略心智圖"
         }
       ],
       "common_mistakes": [
@@ -200,7 +206,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：碳足跡生命週期與綠色消費判讀",
           "problem_md": "某食品公司欲降低瓶裝飲料的「產品碳足跡」，下列四項措施中，何者涵蓋了產品生命週期中的「原料與製造」減碳，而非僅著重於「運輸」或「廢棄」階段？\n(A) 改用電動貨車配送至超商\n(B) 採用輕量化再生塑膠瓶並以太陽能供電生產\n(C) 在瓶身印製回收分類宣導標語\n(D) 減少跨縣市調貨距離",
           "hint_md": "依序對照生命週期五階段：原料開採 $\\rightarrow$ 製造加工 $\\rightarrow$ 運輸配送 $\\rightarrow$ 使用 $\\rightarrow$ 廢棄回收。",
@@ -256,17 +262,18 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-contour-profile-svg",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 2-1-5：等高線地形圖（上）與沿 A—B 剖面線地形剖面圖（下）對照",
           "alt_text": "上方為橢圓形閉合等高線圖，左側等高線密集、右側稀疏，並標示 A 到 B 剖面線；下方為對應的地形剖面圖，顯示左側陡坡與右側緩坡",
           "code": "<svg viewBox=\"0 0 640 315\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Top section title -->\n  <text x=\"320\" y=\"16\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1f2937\">【俯視圖】等高線地形圖（單位：公尺）</text>\n  <rect x=\"40\" y=\"24\" width=\"560\" height=\"128\" rx=\"8\" fill=\"#fafafa\" stroke=\"#9ca3af\" stroke-width=\"1.2\"/>\n  <!-- Projection guide lines (drawn behind contours) -->\n  <line x1=\"125\" y1=\"88\" x2=\"125\" y2=\"261\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"150\" y1=\"88\" x2=\"150\" y2=\"242\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"175\" y1=\"88\" x2=\"175\" y2=\"223\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"200\" y1=\"88\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"260\" y1=\"88\" x2=\"260\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"325\" y1=\"88\" x2=\"325\" y2=\"223\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"400\" y1=\"88\" x2=\"400\" y2=\"242\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"475\" y1=\"88\" x2=\"475\" y2=\"261\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <!-- Contours (steep left, gentle right) -->\n  <ellipse cx=\"300\" cy=\"88\" rx=\"175\" ry=\"52\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"1.8\"/>\n  <ellipse cx=\"275\" cy=\"88\" rx=\"125\" ry=\"38\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\"/>\n  <ellipse cx=\"250\" cy=\"88\" rx=\"75\" ry=\"25\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"1.8\"/>\n  <ellipse cx=\"230\" cy=\"88\" rx=\"30\" ry=\"13\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"1.8\"/>\n  <!-- Elevation labels on contours -->\n  <rect x=\"378\" y=\"36\" width=\"24\" height=\"14\" fill=\"#fafafa\" rx=\"2\"/>\n  <text x=\"390\" y=\"47\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">100</text>\n  <rect x=\"328\" y=\"48\" width=\"24\" height=\"14\" fill=\"#f0fdf4\" rx=\"2\"/>\n  <text x=\"340\" y=\"59\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">200</text>\n  <rect x=\"273\" y=\"58\" width=\"24\" height=\"14\" fill=\"#dcfce7\" rx=\"2\"/>\n  <text x=\"285\" y=\"69\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">300</text>\n  <text x=\"230\" y=\"73\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#14532d\">400</text>\n  <!-- Cross section line A-B -->\n  <line x1=\"90\" y1=\"88\" x2=\"510\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n  <circle cx=\"90\" cy=\"88\" r=\"3.5\" fill=\"#dc2626\"/>\n  <circle cx=\"510\" cy=\"88\" r=\"3.5\" fill=\"#dc2626\"/>\n  <text x=\"76\" y=\"93\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">A</text>\n  <text x=\"522\" y=\"93\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">B</text>\n  <!-- Bottom section title -->\n  <text x=\"320\" y=\"174\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1f2937\">【側視圖】沿 A—B 剖面線之地形剖面圖</text>\n  <!-- Axes -->\n  <line x1=\"90\" y1=\"185\" x2=\"90\" y2=\"282\" stroke=\"#374151\" stroke-width=\"1.8\"/>\n  <line x1=\"90\" y1=\"282\" x2=\"515\" y2=\"282\" stroke=\"#374151\" stroke-width=\"1.8\"/>\n  <!-- Horizontal grid lines and Y labels -->\n  <line x1=\"90\" y1=\"261\" x2=\"510\" y2=\"261\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"90\" y1=\"242\" x2=\"510\" y2=\"242\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"90\" y1=\"223\" x2=\"510\" y2=\"223\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"90\" y1=\"204\" x2=\"510\" y2=\"204\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <text x=\"82\" y=\"286\" text-anchor=\"end\" font-size=\"12\" fill=\"#4b5563\">0</text>\n  <text x=\"82\" y=\"265\" text-anchor=\"end\" font-size=\"12\" fill=\"#4b5563\">100</text>\n  <text x=\"82\" y=\"246\" text-anchor=\"end\" font-size=\"12\" fill=\"#4b5563\">200</text>\n  <text x=\"82\" y=\"227\" text-anchor=\"end\" font-size=\"12\" fill=\"#4b5563\">300</text>\n  <text x=\"82\" y=\"208\" text-anchor=\"end\" font-size=\"12\" fill=\"#4b5563\">400m</text>\n  <!-- Terrain profile -->\n  <polygon points=\"90,282 90,272 125,261 150,242 175,223 200,204 230,198 260,204 325,223 400,242 475,261 510,268 510,282\" fill=\"#bbf7d0\" fill-opacity=\"0.75\" stroke=\"#15803d\" stroke-width=\"2.5\"/>\n  <!-- Annotations -->\n  <text x=\"102\" y=\"200\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">等高線密集</text>\n  <text x=\"102\" y=\"215\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">→ 陡坡</text>\n  <text x=\"395\" y=\"205\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">等高線稀疏</text>\n  <text x=\"395\" y=\"220\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">→ 緩坡</text>\n  <text x=\"90\" y=\"300\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">A</text>\n  <text x=\"510\" y=\"300\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">B</text>\n</svg>"
         },
         {
-          "visual_id": "vis-chart-steps-mermaid",
+          "visual_id": "v3-2",
           "kind": "mermaid",
           "caption": "圖 2-1-6：會考地理圖表判讀標準流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  S1[1.看圖名與單位] --> S2[2.定比例尺/軸線極值]\n  S2 --> S3[3.鎖定空間與季節特徵]\n  S3 --> S4[4.推論人地互動與因果]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  S1[1.看圖名與單位] --> S2[2.定比例尺/軸線極值]\n  S2 --> S3[3.鎖定空間與季節特徵]\n  S3 --> S4[4.推論人地互動與因果]",
+          "alt_text": "會考地理圖表判讀標準流程圖"
         }
       ],
       "common_mistakes": [
@@ -281,7 +288,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：比例尺面積換算與坡度比較（跨數學科）",
           "problem_md": "某正方形校地在比例尺為 $1 : 10{,}000$ 的地圖上，圖上面積為 $4\\text{ cm}^2$。若將此校地改繪於比例尺為 $1 : 5{,}000$ 的新地圖上，則新地圖上該校地的圖上面積為多少 $\\text{cm}^2$？",
           "hint_md": "先算比例尺放大倍率 $k$，再記住「相似圖形面積比 $=$ 邊長比的平方」。",
@@ -289,7 +296,7 @@
           "answer_md": "$16\\text{ cm}^2$"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e3-2",
           "title": "範例 4：南半球與北半球氣候圖綜合判讀",
           "problem_md": "某港口都市的氣候資料如下：1 月均溫 $22^\\circ\\text{C}$、月雨量 $15\\text{ mm}$；7 月均溫 $12^\\circ\\text{C}$、月雨量 $140\\text{ mm}$。請判斷該都市位於南半球或北半球，並指出其最可能的氣候類型與代表作物。",
           "hint_md": "先比較 1 月與 7 月的溫度決定南北半球，再看「高溫期」與「多雨期」是否一致。",
@@ -301,7 +308,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "聯合國《巴黎協定》致力於控制全球均溫升幅，各國也紛紛提出「2050 淨零排放」目標。下列哪一項措施**最直接**有助於減少二氧化碳（$\\text{CO}_2$）的淨排放量？",
@@ -316,7 +323,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "小華計畫在週末進行登山健行，他攤開比例尺 $1 : 25{,}000$ 的等高線地形圖規劃路線。下列關於判圖的敘述，何者正確？",
@@ -331,7 +338,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "近年歐盟實施「碳邊境調整機制（CBAM）」，要求進口鋼鐵、鋁、水泥等產品必須申報製造過程的碳排放量並購買憑證，若出口國已課徵相等碳價則可抵減。此政策最主要希望達成哪一項目標？",
@@ -346,7 +353,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "臺灣於 2025 年正式邁入世界衛生組織定義的「超高齡社會」，這同時也呼應了政府近年重視的社會與經濟轉型議題。依據臺灣人口結構推估表，若某縣市 2026 年的「$0\\sim14$ 歲人口」佔 $11\\%$、「$15\\sim64$ 歲人口」佔 $66\\%$、「$65$ 歲以上人口」佔 $23\\%$，下列敘述何者**正確**？",
@@ -361,7 +368,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-05",
+      "exercise_id": "ex5",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "請結合地理與地球科學觀念回答：當赤道東太平洋發生「聖嬰現象（El Niño）」時，為何原本乾燥且漁業發達的祕魯沿海，會轉變成「漁獲量銳減且豪雨成災」？請簡述其海氣交互作用過程（約 40–70 字）。",

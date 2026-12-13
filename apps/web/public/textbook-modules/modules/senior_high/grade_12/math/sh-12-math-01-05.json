@@ -1,0 +1,371 @@
+{
+  "id": "sh-12-math-01-05",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "上",
+    "course_type": "加深加廣選修",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "1",
+    "unit_title": "選修數甲/數乙：極限與微積分",
+    "section_code": "1-5",
+    "section_title": "積分應用：旋轉體體積、變力作功與分部／變數代換概念",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "高三數學",
+      "選修數甲",
+      "積分應用",
+      "旋轉體體積",
+      "變力作功",
+      "變數代換法",
+      "分部積分法"
+    ],
+    "estimated_minutes": 70
+  },
+  "learning_objectives": [
+    "理解定積分的分割、近似、求和與取極限（微元法）思想，並能應用圓盤法與墊圈法計算旋轉體體積",
+    "能利用定積分計算變力作功（含虎克定律彈簧作功），並區分速度函數積分中的「位移」與「總路徑長」",
+    "掌握變數代換法（換元積分法）與連鎖律之逆運算關係，並能於定積分中同步轉換積分上下限",
+    "理解分部積分法的推導來源與選取 u、dv 的策略，能完成多項式與三角／指數函數乘積之基本積分"
+  ],
+  "prerequisites": [
+    "sh-12-math-01-03",
+    "sh-12-math-01-04"
+  ],
+  "prerequisite_notes": [],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：定積分求旋轉體體積（圓盤法與墊圈法）",
+      "highlight_box": {
+        "label": "旋轉體體積核心公式",
+        "content_md": "1. **圓盤法（Disk Method）**：由 $y = f(x) \\ge 0$、$x$ 軸與 $x=a, x=b$ 所圍區域繞 $x$ 軸旋轉一圈：\n   $$V = \\pi \\int_a^b [f(x)]^2\\,dx$$\n2. **墊圈法（Washer Method）**：在 $[a, b]$ 上 $0 \\le g(x) \\le f(x)$，兩曲線所圍區域繞 $x$ 軸旋轉一圈（外半徑 $R = f(x)$，內半徑 $r = g(x)$）：\n   $$V = \\pi \\int_a^b \\left([f(x)]^2 - [g(x)]^2\\right)\\,dx$$"
+      },
+      "markdown_content": "利用定積分計算立體體積的核心在於「**微元累加**」：將旋轉軸方向切分為無數個厚度為 $dx$（或 $dy$）的極薄圓片，每個圓片的體積約為「截面積 $\\times$ 厚度」，再透過定積分將所有微元體積累加。\n\n### 一、圓盤法（Disk Method）\n當區域緊貼旋轉軸時，垂直於旋轉軸的截面是一個實心圓盤：\n- **繞 $x$ 軸旋轉**：截面積為 $A(x) = \\pi [f(x)]^2$，體積為 $V = \\pi \\int_a^b [f(x)]^2\\,dx$。\n- **繞 $y$ 軸旋轉**：將曲線改寫為 $x = g(y)$，在 $y \\in [c, d]$ 上對 $y$ 積分，體積為 $V = \\pi \\int_c^d [g(y)]^2\\,dy$。\n\n### 二、墊圈法（Washer Method）\n當區域與旋轉軸之間存在空隙（由外曲線 $y = f(x)$ 與內曲線 $y = g(x)$ 所夾）時，垂直於旋轉軸的截面為環形「墊圈」，截面積為外圓面積減去內圓面積：\n$$A(x) = \\pi R(x)^2 - \\pi r(x)^2 = \\pi \\left([f(x)]^2 - [g(x)]^2\\right)$$\n\n### 三、繞平行於坐標軸之直線旋轉\n若區域繞水平直線 $y = k$ 旋轉，則每個位置到旋轉軸的距離（半徑）改為 $|f(x) - k|$，代入圓盤或墊圈公式即可：\n$$V = \\pi \\int_a^b \\left([f(x) - k]^2 - [g(x) - k]^2\\right)\\,dx$$",
+      "tables": [
+        {
+          "caption": "旋轉體體積圓盤法與墊圈法公式對照表",
+          "headers": [
+            "旋轉軸與區域型態",
+            "積分變數",
+            "截面積 $A$",
+            "體積積分式"
+          ],
+          "rows": [
+            [
+              "繞 $x$ 軸（緊貼 $x$ 軸）",
+              "$x \\in [a, b]$",
+              "$\\pi [f(x)]^2$",
+              "$\\pi \\int_a^b [f(x)]^2\\,dx$"
+            ],
+            [
+              "繞 $y$ 軸（緊貼 $y$ 軸）",
+              "$y \\in [c, d]$",
+              "$\\pi [g(y)]^2$",
+              "$\\pi \\int_c^d [g(y)]^2\\,dy$"
+            ],
+            [
+              "繞 $x$ 軸（兩曲線間）",
+              "$x \\in [a, b]$",
+              "$\\pi ([f(x)]^2 - [g(x)]^2)$",
+              "$\\pi \\int_a^b ([f(x)]^2 - [g(x)]^2)\\,dx$"
+            ],
+            [
+              "繞直線 $y = k$（外 $f$ 內 $g$）",
+              "$x \\in [a, b]$",
+              "$\\pi ([f(x)-k]^2 - [g(x)-k]^2)$",
+              "$\\pi \\int_a^b ([f(x)-k]^2 - [g(x)-k]^2)\\,dx$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 1-5-1：墊圈法幾何示意圖（外半徑 f(x)、內半徑 g(x) 與微元圓環厚度 Δx）",
+          "alt_text": "墊圈法幾何示意圖（外半徑 f(x)、內半徑 g(x) 與微元圓環厚度 Δx）",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 300\" width=\"560\" height=\"300\">\n  <defs>\n    <marker id=\"arrow4\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"560\" height=\"300\" fill=\"#ffffff\"/>\n  <!-- 坐標軸 -->\n  <line x1=\"40\" y1=\"170\" x2=\"520\" y2=\"170\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#arrow4)\"/>\n  <line x1=\"75\" y1=\"280\" x2=\"75\" y2=\"20\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#arrow4)\"/>\n  <text x=\"526\" y=\"174\" font-size=\"14\" fill=\"#334155\" font-family=\"sans-serif\">x</text>\n  <text x=\"70\" y=\"14\" font-size=\"14\" fill=\"#334155\" font-family=\"sans-serif\">y</text>\n  <!-- 陰影區域在 [130, 370] 上 -->\n  <path d=\"M 130 135 C 200 105, 290 60, 370 50 L 370 115 C 290 125, 200 140, 130 135 Z\" fill=\"#dbeafe\" opacity=\"0.65\"/>\n  <!-- 外曲線 y=f(x) 與對稱下輪廓 -->\n  <path d=\"M 130 135 C 200 105, 290 60, 370 50\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <path d=\"M 130 205 C 200 235, 290 280, 370 290\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>\n  <!-- 內曲線 y=g(x) 與對稱下輪廓 -->\n  <path d=\"M 130 135 C 200 140, 290 125, 370 115\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <path d=\"M 130 205 C 200 200, 290 215, 370 225\" fill=\"none\" stroke=\"#fca5a5\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/>\n  <!-- 墊圈微元橢圓 (於 x=275 處) -->\n  <ellipse cx=\"275\" cy=\"170\" rx=\"26\" ry=\"96\" fill=\"#bfdbfe\" fill-opacity=\"0.45\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n  <ellipse cx=\"275\" cy=\"170\" rx=\"13\" ry=\"42\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <!-- 厚度與半徑標示 -->\n  <line x1=\"275\" y1=\"170\" x2=\"275\" y2=\"74\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n  <line x1=\"288\" y1=\"170\" x2=\"288\" y2=\"128\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <!-- 端點標示 -->\n  <line x1=\"130\" y1=\"135\" x2=\"130\" y2=\"170\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"370\" y1=\"50\" x2=\"370\" y2=\"170\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <!-- 文字標籤 -->\n  <text x=\"125\" y=\"186\" font-size=\"13\" fill=\"#0f172a\" font-family=\"sans-serif\">a</text>\n  <text x=\"366\" y=\"186\" font-size=\"13\" fill=\"#0f172a\" font-family=\"sans-serif\">b</text>\n  <text x=\"378\" y=\"52\" font-size=\"13\" fill=\"#2563eb\" font-family=\"sans-serif\">y = f(x)</text>\n  <text x=\"378\" y=\"118\" font-size=\"13\" fill=\"#dc2626\" font-family=\"sans-serif\">y = g(x)</text>\n  <text x=\"222\" y=\"96\" font-size=\"12\" fill=\"#1d4ed8\" font-family=\"sans-serif\">外半徑 R</text>\n  <text x=\"294\" y=\"148\" font-size=\"12\" fill=\"#dc2626\" font-family=\"sans-serif\">內半徑 r</text>\n  <text x=\"268\" y=\"284\" font-size=\"12\" fill=\"#1e293b\" font-family=\"sans-serif\">厚度 Δx</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "兩曲線間旋轉體體積可直接套用 $\\pi \\int_a^b [f(x) - g(x)]^2\\,dx$。",
+          "correction": "錯！墊圈面積是外圓面積減內圓面積，應為 $\\pi\\left([f(x)]^2 - [g(x)]^2\\right)$；若誤寫成 $[f(x)-g(x)]^2$ 會少算兩倍交乘項且幾何意義完全錯誤。"
+        },
+        {
+          "myth": "只要繞 $y$ 軸旋轉，就直接寫成 $\\pi \\int_a^b y^2\\,dx$。",
+          "correction": "錯！圓盤法／墊圈法的積分變數必須沿著「旋轉軸方向」，因此繞 $y$ 軸旋轉時，必須將函數改寫為 $x = g(y)$ 並對 $y$ 積分。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：圓盤法推導球體體積公式",
+          "problem_md": "將上半圓 $y = \\sqrt{R^2 - x^2}$（$-R \\le x \\le R$）與 $x$ 軸所圍成的半圓區域繞 $x$ 軸旋轉一圈，試利用定積分推導半徑為 $R$ 的球體體積公式。",
+          "hint_md": "直接代入繞 $x$ 軸的圓盤法公式 $V = \\pi \\int_{-R}^{R} [f(x)]^2\\,dx$。",
+          "solution_md": "1. **列旋轉體體積積分式**：\n   $$V = \\pi \\int_{-R}^{R} \\left(\\sqrt{R^2 - x^2}\\right)^2\\,dx = \\pi \\int_{-R}^{R} (R^2 - x^2)\\,dx$$\n2. **利用偶函數對稱性簡化計算**：\n   因被積函數為偶函數，故：\n   $$V = 2\\pi \\int_0^R (R^2 - x^2)\\,dx = 2\\pi \\left[R^2 x - \\dfrac{x^3}{3}\\right]_0^R$$\n   $$= 2\\pi \\left(R^3 - \\dfrac{R^3}{3}\\right) = 2\\pi \\cdot \\dfrac{2}{3}R^3 = \\dfrac{4}{3}\\pi R^3$$\n   由此嚴格證明出球體體積公式為 $\\dfrac{4}{3}\\pi R^3$。",
+          "answer_md": "$V = \\dfrac{4}{3}\\pi R^3$"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：墊圈法求兩曲線圍成區域繞 x 軸旋轉的體積",
+          "problem_md": "求直線 $y = x$ 與拋物線 $y = x^2$ 在第一象限所圍成的封閉區域，繞 $x$ 軸旋轉一圈所得旋轉體的體積。",
+          "hint_md": "先解聯立方程式找出兩曲線交點，確認區間內哪一條在上方（外半徑）。",
+          "solution_md": "1. **求交點與上下位置**：\n   解 $x = x^2 \\implies x(x - 1) = 0$，得交點為 $(0, 0)$ 與 $(1, 1)$。\n   在區間 $[0, 1]$ 上，$x \\ge x^2$，故外半徑 $R(x) = x$，內半徑 $r(x) = x^2$。\n2. **代入墊圈法公式**：\n   $$V = \\pi \\int_0^1 \\left(x^2 - (x^2)^2\\right)\\,dx = \\pi \\int_0^1 (x^2 - x^4)\\,dx$$\n   $$= \\pi \\left[\\dfrac{x^3}{3} - \\dfrac{x^5}{5}\\right]_0^1 = \\pi \\left(\\dfrac{1}{3} - \\dfrac{1}{5}\\right) = \\dfrac{2\\pi}{15}$$",
+          "answer_md": "$\\dfrac{2\\pi}{15}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：積分的物理應用——變力作功與移動距離",
+      "highlight_box": {
+        "label": "物理積分兩大核心",
+        "content_md": "1. **變力作功**：物體沿直線由 $x = a$ 移至 $x = b$，受同方向變力 $F(x)$ 作用，所作的功為：\n   $$W = \\int_a^b F(x)\\,dx$$\n2. **位移與總路徑長**：質點速度為 $v(t)$，在時間 $[t_1, t_2]$ 內：\n   - **位移**：$\\Delta s = \\int_{t_1}^{t_2} v(t)\\,dt$（有正負方向）\n   - **總路徑長**：$L = \\int_{t_1}^{t_2} |v(t)|\\,dt$（必先拆解 $v(t)=0$ 的折返時刻）"
+      },
+      "markdown_content": "國中物理僅能處理「定力作功 $W = F \\cdot s$」與「等速度運動 $s = v \\cdot t$」。進入微積分後，當力隨位置改變或速度隨時間改變時，我們便能以定積分求得精確總量。\n\n### 一、變力作功與虎克定律（Hooke's Law）\n將位移 $[a, b]$ 細分為極小段 $\\Delta x$，每小段內力 $F(x)$ 幾乎不變，作功微元為 $dW = F(x)\\,dx$，總功即為 $W = \\int_a^b F(x)\\,dx$。\n- **彈簧作功**：根據虎克定律，將彈簧自自然長度伸長（或壓縮）$x$ 單位時，所需的恢復抗力為 $F(x) = kx$（$k$ 為彈力常數，單位常為 $\\text{N/m}$）。\n- 從自然長度伸長 $x_1$ 至 $x_2$ 所作之功為：\n  $$W = \\int_{x_1}^{x_2} kx\\,dx = \\dfrac{1}{2}k(x_2^2 - x_1^2)$$\n  （注意：$x$ 的起點**永遠是自然長度**，換算單位時須統一為公尺 $\\text{m}$ 與牛頓 $\\text{N}$，功的單位為焦耳 $\\text{J}$。）\n\n### 二、直線運動之位移與總路徑長\n已知速度函數 $v(t)$ 是位置函數 $s(t)$ 的導數（$s'(t) = v(t)$），由微積分基本定理：\n- **淨位移**直接計算定積分 $\\int_{t_1}^{t_2} v(t)\\,dt$。\n- **總路徑長（總路程）**計算質點實際走過的距離，遇到 $v(t) < 0$（反方向折返）的時段必須加上負號使其轉正，即求面積總和 $\\int_{t_1}^{t_2} |v(t)|\\,dt$。",
+      "tables": [
+        {
+          "caption": "積分物理應用核心量與運算細節對照表",
+          "headers": [
+            "物理量",
+            "積分表示式",
+            "單位換算與注意事項"
+          ],
+          "rows": [
+            [
+              "變力作功 $W$",
+              "$\\int_a^b F(x)\\,dx$",
+              "$F$ 用牛頓 $\\text{N}$、$x$ 用公尺 $\\text{m}$，結果為焦耳 $\\text{J}$"
+            ],
+            [
+              "彈簧拉伸作功",
+              "$\\int_{x_1}^{x_2} kx\\,dx$",
+              "$x_1, x_2$ 均為「相對於自然長度的形變量」"
+            ],
+            [
+              "淨位移 $\\Delta s$",
+              "$\\int_{t_1}^{t_2} v(t)\\,dt$",
+              "結果可正可負，正負代表方向"
+            ],
+            [
+              "總路徑長 $L$",
+              "$\\int_{t_1}^{t_2} |v(t)|\\,dt$",
+              "先解 $v(t)=0$ 找出折返時刻，分段取絕對值相加"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 1-5-2：變力 F(x) 與位移 x 關係圖（曲線下積分面積即為總作功 W）",
+          "alt_text": "變力 F(x) 與位移 x 關係圖（曲線下積分面積即為總作功 W）",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 590 280\" width=\"590\" height=\"280\">\n  <defs>\n    <marker id=\"arrow5\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"590\" height=\"280\" fill=\"#ffffff\"/>\n  <!-- 坐標軸 -->\n  <line x1=\"45\" y1=\"235\" x2=\"505\" y2=\"235\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#arrow5)\"/>\n  <line x1=\"65\" y1=\"255\" x2=\"65\" y2=\"20\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#arrow5)\"/>\n  <text x=\"512\" y=\"239\" font-size=\"14\" fill=\"#334155\" font-family=\"sans-serif\">x (位移)</text>\n  <text x=\"45\" y=\"14\" font-size=\"14\" fill=\"#334155\" font-family=\"sans-serif\">F(x)</text>\n  <!-- 陰影面積 [130, 420] -->\n  <path d=\"M 130 235 L 130 165 C 210 140, 310 70, 420 60 L 420 235 Z\" fill=\"#fef3c7\" opacity=\"0.85\"/>\n  <!-- 微元矩形條 (於 x=275 處) -->\n  <rect x=\"265\" y=\"105\" width=\"24\" height=\"130\" fill=\"#f59e0b\" fill-opacity=\"0.55\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <!-- 變力曲線 -->\n  <path d=\"M 95 175 C 190 155, 310 68, 455 56\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"2.6\"/>\n  <!-- 邊界線 -->\n  <line x1=\"130\" y1=\"235\" x2=\"130\" y2=\"165\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"420\" y1=\"235\" x2=\"420\" y2=\"60\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <!-- 文字標籤 -->\n  <text x=\"125\" y=\"253\" font-size=\"13\" fill=\"#0f172a\" font-family=\"sans-serif\">a</text>\n  <text x=\"416\" y=\"253\" font-size=\"13\" fill=\"#0f172a\" font-family=\"sans-serif\">b</text>\n  <text x=\"268\" y=\"253\" font-size=\"13\" fill=\"#d97706\" font-family=\"sans-serif\">x<tspan dy=\"3\" font-size=\"80%\">i</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"165\" y=\"205\" font-size=\"13\" fill=\"#92400e\" font-family=\"sans-serif\">W = ∫ F(x) dx</text>\n  <text x=\"295\" y=\"165\" font-size=\"12\" fill=\"#b45309\" font-family=\"sans-serif\">微元功 F(x<tspan dy=\"3\" font-size=\"80%\">i</tspan><tspan dy=\"-3\">)Δx</tspan></text>\n  <text x=\"458\" y=\"60\" font-size=\"13\" fill=\"#b45309\" font-family=\"sans-serif\">y = F(x)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "彈簧原本已伸長 $2\\ \\text{cm}$，若要再拉長至 $5\\ \\text{cm}$（共拉長 $3\\ \\text{cm}$），作功就是 $\\int_0^3 kx\\,dx$。",
+          "correction": "錯！彈簧的恢復力 $F(x) = kx$ 是由「自然長度」起算的，因此從伸長 $2\\ \\text{cm}$ 拉到 $5\\ \\text{cm}$ 的作功應為 $\\int_{0.02}^{0.05} kx\\,dx$，遠大於從 $0$ 拉到 $0.03$。"
+        },
+        {
+          "myth": "求質點在 $[t_1, t_2]$ 內的總路徑長，直接計算 $\\int_{t_1}^{t_2} v(t)\\,dt$ 即可。",
+          "correction": "錯！直接積分得到的是「位移」，正負會互相抵銷；求「總路徑長」必須在 $v(t) = 0$ 處分段並將負值段取絕對值。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：彈簧拉伸的變力作功問題",
+          "problem_md": "一彈簧的自然長度為 $20\\ \\text{cm}$，若施力 $10\\ \\text{N}$ 可將它拉長至 $25\\ \\text{cm}$。試問將此彈簧從長度 $25\\ \\text{cm}$ 再拉長至 $30\\ \\text{cm}$，至少需作功多少焦耳（$\\text{J}$）？",
+          "hint_md": "先將長度單位換算為公尺 $\\text{m}$，求出彈力常數 $k$，再確定伸長量的積分上下限。",
+          "solution_md": "1. **求彈力常數 $k$**：\n   彈簧拉長至 $25\\ \\text{cm}$ 時，伸長量為 $x = 25 - 20 = 5\\ \\text{cm} = 0.05\\ \\text{m}$。\n   由虎克定律 $F = kx$ 得：\n   $$10 = k \\times 0.05 \\implies k = 200\\ (\\text{N/m})$$\n2. **設定積分上下限並計算作功**：\n   長度 $25\\ \\text{cm}$ 對應伸長量 $x_1 = 0.05\\ \\text{m}$；長度 $30\\ \\text{cm}$ 對應伸長量 $x_2 = 0.10\\ \\text{m}$。\n   $$W = \\int_{0.05}^{0.10} 200x\\,dx = \\Big[100x^2\\Big]_{0.05}^{0.10} = 100(0.01 - 0.0025) = 0.75\\ (\\text{J})$$",
+          "answer_md": "$0.75\\ \\text{J}$"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：變速直線運動的位移與總路徑長",
+          "problem_md": "一質點沿直線運動，時刻 $t$（秒）的速度函數為 $v(t) = t^2 - 4t + 3\\ (\\text{m/s})$。試求該質點在 $t = 0$ 秒到 $t = 4$ 秒之間的：（1）位移；（2）總路徑長。",
+          "hint_md": "先因式分解 $v(t) = (t-1)(t-3)$，找出速度變號的折返點。",
+          "solution_md": "1. **求位移**：\n   $$\\Delta s = \\int_0^4 (t^2 - 4t + 3)\\,dt = \\left[\\dfrac{t^3}{3} - 2t^2 + 3t\\right]_0^4 = \\dfrac{64}{3} - 32 + 12 = \\dfrac{4}{3}\\ (\\text{m})$$\n2. **求總路徑長**：\n   由 $v(t) = (t - 1)(t - 3) = 0$ 得折返點為 $t = 1, 3$。\n   在 $[0, 1]$ 與 $[3, 4]$ 上 $v(t) \\ge 0$；在 $[1, 3]$ 上 $v(t) \\le 0$。\n   - $\\int_0^1 (t^2 - 4t + 3)\\,dt = \\left[\\dfrac{t^3}{3} - 2t^2 + 3t\\right]_0^1 = \\dfrac{1}{3} - 2 + 3 = \\dfrac{4}{3}$\n   - $\\int_1^3 |t^2 - 4t + 3|\\,dt = -\\left[\\dfrac{t^3}{3} - 2t^2 + 3t\\right]_1^3 = -\\left(0 - \\dfrac{4}{3}\\right) = \\dfrac{4}{3}$\n   - $\\int_3^4 (t^2 - 4t + 3)\\,dt = \\left[\\dfrac{t^3}{3} - 2t^2 + 3t\\right]_3^4 = \\dfrac{4}{3} - 0 = \\dfrac{4}{3}$\n\n   總路徑長為 $L = \\dfrac{4}{3} + \\dfrac{4}{3} + \\dfrac{4}{3} = 4\\ (\\text{m})$。",
+          "answer_md": "(1) 位移 $\\dfrac{4}{3}\\ \\text{m}$；(2) 總路徑長 $4\\ \\text{m}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：進階積分技巧概念——變數代換法與分部積分法",
+      "highlight_box": {
+        "label": "兩大積分技巧核心公式",
+        "content_md": "1. **變數代換法（對應連鎖律）**：令 $u = g(x)$，則 $du = g'(x)\\,dx$：\n   $$\\int_a^b f(g(x))g'(x)\\,dx = \\int_{g(a)}^{g(b)} f(u)\\,du$$\n2. **分部積分法（對應乘法微分律）**：\n   $$\\int u\\,dv = uv - \\int v\\,du \\quad \\text{或} \\quad \\int_a^b u\\,dv = \\Big[uv\\Big]_a^b - \\int_a^b v\\,du$$"
+      },
+      "markdown_content": "當被積函數不是單純的多項式展開，而是「複合函數」或「兩不同類型函數的乘積」時，微積分的兩大核心積分技巧——**變數代換法**與**分部積分法**——分別對應了微分的**連鎖律**與**乘法法則**。\n\n### 一、變數代換法（Substitution Rule）\n根據連鎖律 $\\dfrac{d}{dx}F(g(x)) = F'(g(x))g'(x)$，反向積分即可得變數代換法。\n- **操作步驟**：\n  1. 觀察被積函數中是否有某個內層函數 $u = g(x)$，且其導數 $g'(x)$（或其常數倍）剛好出現在乘積項中。\n  2. 令 $u = g(x)$，寫出微分關係 $du = g'(x)\\,dx$。\n  3. **定積分務必同步更換上下限**：當 $x = a$ 時 $u = g(a)$；當 $x = b$ 時 $u = g(b)$，直接對 $u$ 積分即可，不必再換回 $x$。\n\n### 二、分部積分法（Integration by Parts）\n由乘積微分公式 $(uv)' = u'v + uv'$ 兩邊同時積分並移項，得：\n$$\\int u\\,dv = uv - \\int v\\,du$$\n此法的核心在於將較難積分的 $\\int u\\,dv$ 轉化為較容易計算的 $\\int v\\,du$。\n- **選取 $u$ 與 $dv$ 的策略（LIATE 原則）**：\n  排在越前面的函數越適合作為 $u$（進行微分以簡化），越後面的越適合作為 $dv$（進行積分）：\n  **對數（Logarithmic, 如 $\\ln x$）$\\to$ 反三角（Inverse trig）$\\to$ 代數多項式（Algebraic, 如 $x^n$）$\\to$ 三角（Trigonometric, 如 $\\sin x$）$\\to$ 指數（Exponential, 如 $e^x$）**。",
+      "tables": [
+        {
+          "caption": "變數代換法與分部積分法比較表",
+          "headers": [
+            "方法名稱",
+            "對應微分法則",
+            "適用被積函數特徵",
+            "關鍵注意事項"
+          ],
+          "rows": [
+            [
+              "變數代換法",
+              "連鎖律 (Chain Rule)",
+              "複合函數 $f(g(x))$ 乘以內導數 $g'(x)$",
+              "定積分須同步將上下限 $a, b$ 換成 $g(a), g(b)$"
+            ],
+            [
+              "分部積分法",
+              "乘法微分律 (Product Rule)",
+              "兩不同類型函數相乘，如 $x\\cos x$、$x e^x$",
+              "依 LIATE 原則選 $u$，注意公式中的減號與定積分邊界"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 1-5-3：定積分與不定積分技巧選擇決策流程圖",
+          "alt_text": "定積分與不定積分技巧選擇決策流程圖",
+          "code": "flowchart TD\n  A[觀察被積函數結構] --> B{能否直接展開<br/>或套用基本公式?}\n  B -->|是| C[直接逐項積分]\n  B -->|否| D{是否含複合函數<br/>及內層導數因子?}\n  D -->|是| E[變數代換法<br/>令 u = g x 並換上下限]\n  D -->|否| F{是否為兩不同類<br/>函數之乘積?}\n  F -->|是| G[分部積分法<br/>依 LIATE 選 u 與 dv]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "用變數代換法計算定積分 $\\int_a^b f(g(x))g'(x)\\,dx$ 時，直接寫成 $\\int_a^b f(u)\\,du$。",
+          "correction": "錯！更換積分變數後，原本的 $a, b$ 是 $x$ 的範圍而非 $u$ 的範圍，必須同步替換為 $g(a)$ 與 $g(b)$（或先求出 $x$ 的反導函數再代回 $a, b$）。"
+        },
+        {
+          "myth": "分部積分時隨意選取 $u$ 與 $dv$，結果讓 $\\int v\\,du$ 比原本更複雜。",
+          "correction": "錯！若積分 $\\int x e^x\\,dx$ 時誤令 $u = e^x$、$dv = x\\,dx$，會得到次方更高的 $\\int \\frac{1}{2}x^2 e^x\\,dx$；應依 LIATE 原則令多項式 $u = x$ 使其微分後降次。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：定積分的變數代換法",
+          "problem_md": "試利用變數代換法計算下列兩定積分：\n（1）$\\displaystyle \\int_0^1 3x^2 (x^3 + 1)^4\\,dx$\n（2）$\\displaystyle \\int_0^3 x\\sqrt{x + 1}\\,dx$",
+          "hint_md": "第（1）題令 $u = x^3 + 1$；第（2）題令 $u = x + 1$，並將 $x$ 改寫為 $u - 1$。",
+          "solution_md": "（1）令 $u = x^3 + 1$，則 $du = 3x^2\\,dx$。\n     當 $x = 0$ 時 $u = 1$；當 $x = 1$ 時 $u = 2$。\n     $$\\int_0^1 3x^2(x^3 + 1)^4\\,dx = \\int_1^2 u^4\\,du = \\left[\\dfrac{u^5}{5}\\right]_1^2 = \\dfrac{32 - 1}{5} = \\dfrac{31}{5}$$\n\n（2）令 $u = x + 1$，則 $x = u - 1$ 且 $du = dx$。\n     當 $x = 0$ 時 $u = 1$；當 $x = 3$ 時 $u = 4$。\n     $$\\int_0^3 x\\sqrt{x+1}\\,dx = \\int_1^4 (u - 1) u^{\\frac{1}{2}}\\,du = \\int_1^4 \\left(u^{\\frac{3}{2}} - u^{\\frac{1}{2}}\\right)\\,du$$\n     $$= \\left[\\dfrac{2}{5}u^{\\frac{5}{2}} - \\dfrac{2}{3}u^{\\frac{3}{2}}\\right]_1^4 = \\left(\\dfrac{2}{5}(32) - \\dfrac{2}{3}(8)\\right) - \\left(\\dfrac{2}{5} - \\dfrac{2}{3}\\right) = \\dfrac{62}{5} - \\dfrac{14}{3} = \\dfrac{116}{15}$$",
+          "answer_md": "(1) $\\dfrac{31}{5}$；(2) $\\dfrac{116}{15}$"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：分部積分法概念演練",
+          "problem_md": "試利用分部積分法計算定積分 $\\displaystyle \\int_0^{\\frac{\\pi}{2}} x \\cos x\\,dx$ 之值。",
+          "hint_md": "依 LIATE 原則，令多項式 $u = x$，三角函數 $dv = \\cos x\\,dx$。",
+          "solution_md": "1. **設定 $u$ 與 $dv$**：\n   令 $u = x$，$dv = \\cos x\\,dx$，則 $du = dx$，$v = \\sin x$。\n2. **套用分部積分公式**：\n   $$\\int_0^{\\frac{\\pi}{2}} x\\cos x\\,dx = \\Big[x\\sin x\\Big]_0^{\\frac{\\pi}{2}} - \\int_0^{\\frac{\\pi}{2}} \\sin x\\,dx$$\n   $$= \\left(\\dfrac{\\pi}{2} \\cdot 1 - 0\\right) - \\Big[-\\cos x\\Big]_0^{\\frac{\\pi}{2}}$$\n   $$= \\dfrac{\\pi}{2} + \\left(\\cos\\dfrac{\\pi}{2} - \\cos 0\\right) = \\dfrac{\\pi}{2} + (0 - 1) = \\dfrac{\\pi}{2} - 1$$",
+          "answer_md": "$\\dfrac{\\pi}{2} - 1$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "將拋物線 $y = x^2$、$x$ 軸與直線 $x = 2$ 所圍成的區域，繞 $x$ 軸旋轉一圈，所得旋轉體的體積為何？",
+      "options": [
+        "(A) $\\dfrac{16\\pi}{5}$",
+        "(B) $\\dfrac{32\\pi}{5}$",
+        "(C) $\\dfrac{8\\pi}{3}$",
+        "(D) $4\\pi$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "利用圓盤法繞 $x$ 軸旋轉體積公式：\n$$V = \\pi \\int_0^2 (x^2)^2\\,dx = \\pi \\int_0^2 x^4\\,dx = \\pi \\left[\\dfrac{x^5}{5}\\right]_0^2 = \\dfrac{32\\pi}{5}$$"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "一彈簧的自然長度為 $10\\ \\text{cm}$，將它拉長到 $14\\ \\text{cm}$ 需要 $8\\ \\text{N}$ 的力。若要將此彈簧從自然長度拉長到 $15\\ \\text{cm}$，至少需作功多少焦耳（$\\text{J}$）？",
+      "options": [
+        "(A) $0.16\\ \\text{J}$",
+        "(B) $0.20\\ \\text{J}$",
+        "(C) $0.40\\ \\text{J}$",
+        "(D) $0.25\\ \\text{J}$"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "拉長到 $14\\ \\text{cm}$ 時伸長量為 $0.04\\ \\text{m}$，由 $F = kx$ 得 $8 = k(0.04) \\implies k = 200\\ \\text{N/m}$。\n拉長到 $15\\ \\text{cm}$ 即伸長 $0.05\\ \\text{m}$，所需作功為：\n$$W = \\int_0^{0.05} 200x\\,dx = \\Big[100x^2\\Big]_0^{0.05} = 100 \\times 0.0025 = 0.25\\ (\\text{J})$$"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "利用變數代換法計算定積分 $\\displaystyle \\int_0^2 x\\sqrt{x^2 + 5}\\,dx$ 之值為何？",
+      "options": [
+        "(A) $\\dfrac{27 - 5\\sqrt{5}}{3}$",
+        "(B) $\\dfrac{27 + 5\\sqrt{5}}{3}$",
+        "(C) $\\dfrac{9 - \\sqrt{5}}{3}$",
+        "(D) $27 - 5\\sqrt{5}$"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "令 $u = x^2 + 5$，則 $du = 2x\\,dx \\implies x\\,dx = \\dfrac{1}{2}\\,du$。\n當 $x = 0$ 時 $u = 5$；當 $x = 2$ 時 $u = 9$。\n$$\\int_0^2 x\\sqrt{x^2 + 5}\\,dx = \\dfrac{1}{2} \\int_5^9 u^{\\frac{1}{2}}\\,du = \\dfrac{1}{2} \\cdot \\dfrac{2}{3} \\left[u^{\\frac{3}{2}}\\right]_5^9 = \\dfrac{1}{3}(27 - 5\\sqrt{5})$$"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "由曲線 $y = \\sqrt{x}$ 與直線 $y = x$ 在第一象限所圍成的封閉區域，繞 $x$ 軸旋轉一圈所得的旋轉體體積為何？",
+      "options": [
+        "(A) $\\dfrac{\\pi}{3}$",
+        "(B) $\\dfrac{\\pi}{4}$",
+        "(C) $\\dfrac{\\pi}{6}$",
+        "(D) $\\dfrac{\\pi}{12}$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "兩曲線交點為 $(0, 0)$ 與 $(1, 1)$，在 $[0, 1]$ 上 $\\sqrt{x} \\ge x$。\n利用墊圈法計算旋轉體體積：\n$$V = \\pi \\int_0^1 \\left((\\sqrt{x})^2 - x^2\\right)\\,dx = \\pi \\int_0^1 (x - x^2)\\,dx = \\pi \\left[\\dfrac{x^2}{2} - \\dfrac{x^3}{3}\\right]_0^1 = \\dfrac{\\pi}{6}$$"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "已知一質點沿直線運動的速度函數為 $v(t) = 6t - 3t^2\\ (\\text{m/s})$，則此質點在 $t = 0$ 秒到 $t = 3$ 秒內的總路徑長為$\\underline{\\hspace{2cm}}$公尺。",
+      "answer": "8",
+      "answer_display": "$8\\ \\text{m}$",
+      "explanation_md": "先解 $v(t) = 3t(2 - t) = 0$ 得折返時刻 $t = 2$（於 $[0, 2]$ 上 $v(t) \\ge 0$；於 $[2, 3]$ 上 $v(t) \\le 0$）。\n分段計算絕對值積分：\n- $\\int_0^2 (6t - 3t^2)\\,dt = \\Big[3t^2 - t^3\\Big]_0^2 = 12 - 8 = 4$\n- $\\int_2^3 (3t^2 - 6t)\\,dt = \\Big[t^3 - 3t^2\\Big]_2^3 = (27 - 27) - (8 - 12) = 4$\n\n故總路徑長為 $4 + 4 = 8\\ (\\text{m})$。"
+    },
+    {
+      "exercise_id": "ex6",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於積分的應用，下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 由 $y = x^2$、$x$ 軸與直線 $x = 1$ 所圍區域繞 $x$ 軸旋轉，所得旋轉體體積為 $\\dfrac{\\pi}{3}$",
+        "(B) 由 $y = \\sqrt{x}$、$x$ 軸與直線 $x = 4$ 所圍區域繞 $x$ 軸旋轉，所得旋轉體體積為 $8\\pi$",
+        "(C) 彈力常數 $k = 200\\ \\text{N/m}$ 的彈簧，由原長緩慢拉長 $0.1\\ \\text{m}$，外力作功 $2\\ \\text{J}$",
+        "(D) $\\displaystyle\\int_0^1 x e^x\\,dx = 1$",
+        "(E) $\\displaystyle\\int_0^1 2x(x^2 + 1)^3\\,dx = \\dfrac{15}{4}$"
+      ],
+      "answer": "(B)(D)(E)",
+      "answer_display": "(B)(D)(E)",
+      "explanation_md": "(A) $V = \\pi\\displaystyle\\int_0^1 (x^2)^2\\,dx = \\pi\\left[\\dfrac{x^5}{5}\\right]_0^1 = \\dfrac{\\pi}{5}$，錯誤。\n(B) $V = \\pi\\displaystyle\\int_0^4 x\\,dx = \\pi\\left[\\dfrac{x^2}{2}\\right]_0^4 = 8\\pi$，正確。\n(C) $W = \\displaystyle\\int_0^{0.1} 200x\\,dx = 100 \\times 0.01 = 1\\ \\text{J}$，錯誤。\n(D) 分部積分：$\\displaystyle\\int_0^1 x e^x\\,dx = \\left[x e^x - e^x\\right]_0^1 = (e - e) - (0 - 1) = 1$，正確。\n(E) 令 $u = x^2 + 1$，$du = 2x\\,dx$，原式 $= \\displaystyle\\int_1^2 u^3\\,du = \\left[\\dfrac{u^4}{4}\\right]_1^2 = \\dfrac{16 - 1}{4} = \\dfrac{15}{4}$，正確。"
+    },
+    {
+      "exercise_id": "ex7",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "利用分部積分法計算定積分 $\\displaystyle \\int_0^{\\pi} x \\sin x\\,dx$ 之值，並簡要寫出 $u$ 與 $dv$ 的選取及推導過程。",
+      "answer": "π",
+      "answer_display": "$\\pi$",
+      "explanation_md": "依 LIATE 原則，令 $u = x$、$dv = \\sin x\\,dx$，則 $du = dx$、$v = -\\cos x$。\n代入分部積分公式：\n$$\\int_0^{\\pi} x\\sin x\\,dx = \\Big[-x\\cos x\\Big]_0^{\\pi} - \\int_0^{\\pi} (-\\cos x)\\,dx$$\n$$= \\big(-\\pi\\cos\\pi - 0\\big) + \\Big[\\sin x\\Big]_0^{\\pi} = \\pi + (\\sin\\pi - \\sin 0) = \\pi$$"
+    }
+  ]
+}

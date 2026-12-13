@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "biology",
     "subject_name": "生物",
     "unit_code": "1",
@@ -23,11 +24,12 @@
       "滲透作用",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 55
   },
   "prerequisites": [
     "jh-7-bio-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -76,10 +78,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-life-phenomena",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：四大生命現象與代謝作用分類心智圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[生命現象] --> B[代謝：體內化學反應]\n  A --> C[生長：體積與細胞數增加]\n  A --> D[感應：對環境刺激反應]\n  A --> E[生殖：繁衍後代延續物種]\n  B --> B1[同化合成：光合作用]\n  B --> B2[異化分解：呼吸作用]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[生命現象] --> B[代謝：體內化學反應]\n  A --> C[生長：體積與細胞數增加]\n  A --> D[感應：對環境刺激反應]\n  A --> E[生殖：繁衍後代延續物種]\n  B --> B1[同化合成：光合作用]\n  B --> B2[異化分解：呼吸作用]",
+          "alt_text": "四大生命現象與代謝作用分類心智圖"
         }
       ],
       "common_mistakes": [
@@ -94,7 +97,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：生命現象判別",
           "problem_md": "下列敘述分別對應哪一種生命現象？\n(1) 綠色植物吸收二氧化碳與水製造養分。\n(2) 豆芽菜在黑暗環境中莖變得細長。\n(3) 飛蛾在夜間朝向路燈飛行。\n(4) 落地生根的葉片邊緣長出小芽並獨立成長。",
           "hint_md": "先分辨是體內物質轉換（代謝）、外型成長（生長）、對外界刺激的反應（感應），還是產生新個體（生殖）。",
@@ -185,7 +188,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-microscope-image",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-2-2：複式顯微鏡成像方向（旋轉 180°）、移動規律與解剖顯微鏡比較",
           "alt_text": "左側顯示玻片上的 b 在複式顯微鏡下呈 q 且偏右上時需將玻片往右上移動；右側顯示解剖顯微鏡成像維持 b 且整理目鏡與物鏡長度規律",
@@ -204,7 +207,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：顯微鏡鏡頭倍率與視野變化計算",
           "problem_md": "實驗室有兩支目鏡（甲：長 $3\\ \\text{cm}$ 標示 $10\\times$；乙：短 $2\\ \\text{cm}$ 標示 $15\\times$）與兩支物鏡（丙：短標示 $10\\times$；丁：長標示 $40\\times$）。\n(1) 若想看到**視野最亮且細胞數目最多**的影像，應選用哪一組鏡頭組合？\n(2) 若使用 $10\\times$ 目鏡與 $10\\times$ 物鏡觀察單排排列的洋蔥表皮細胞，直徑上共看到 $20$ 個細胞；當換成 $40\\times$ 物鏡後，直徑上約可看到幾個細胞？",
           "hint_md": "線性放大倍率變為幾倍，視野直徑能容納的細胞數目就會變為原來的幾分之一。",
@@ -212,7 +215,7 @@
           "answer_md": "(1) 甲＋丙（目鏡 $10\\times$、物鏡 $10\\times$）；(2) $5$ 個"
         },
         {
-          "example_id": "ex-03",
+          "example_id": "e2-2",
           "title": "範例 3：載玻片成像與移動方向",
           "problem_md": "小華將寫有「pd」的透明紙片放在**複式顯微鏡**下觀察，發現影像出現在視野的**左下方**，則：\n(1) 他在視野中看到的字母影像為何？\n(2) 他應將玻片往哪個方向移動，才能使影像回到視野中央？",
           "solution_md": "(1) 將「pd」在紙面上旋轉 $180^\\circ$，仍為 **pd**（p 轉 $180^\\circ$ 變 d，d 轉 $180^\\circ$ 變 p，且左右順序互換後仍是 pd）。\n(2) 複式顯微鏡成像上下左右相反，影像偏左下方，玻片應往**左下方**移動。",
@@ -286,7 +289,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-osmosis-cells",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-2-3：紅血球與植物細胞在不同濃度溶液中的滲透變化對照圖",
           "alt_text": "比較紅血球與植物細胞在濃食鹽水、生理食鹽水與清水中水分進出及細胞形態的變化",
@@ -305,7 +308,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-04",
+          "example_id": "e3-1",
           "title": "範例 4：未知濃度溶液對紅血球與鴨跖草細胞的影響",
           "problem_md": "將人體紅血球與鴨跖草下表皮細胞分別放入甲、乙兩種未知濃度的食鹽水中。十分鐘後於顯微鏡下觀察：在甲溶液中，紅血球維持雙凹圓盤狀；在乙溶液中，紅血球破裂消失，而鴨跖草細胞體積略微膨大且未破裂。試判斷甲、乙兩杯溶液的濃度關係。",
           "solution_md": "1. 在甲溶液中紅血球維持正常形狀，表示甲為與細胞質濃度相等的**生理食鹽水（等張溶液）**，濃度約為 $0.9\\%$。\n2. 在乙溶液中紅血球吸水破裂、植物細胞吸水膨大不破裂，表示乙溶液中水的比例高於細胞內，屬於**低張溶液**（如清水）。\n3. 故溶液濃度大小：**甲 $>$ 乙**。",
@@ -316,7 +319,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "使用複式顯微鏡觀察水中小生物時，發現有一隻草履蟲正往視野的**右上方**游出視野外，若想繼續追蹤這隻草履蟲，載玻片應往哪一個方向移動？",
@@ -331,7 +334,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一組物質「**無法**」直接通過細胞膜，必須先經分解或透過特殊蛋白質才能進出細胞？",
@@ -346,7 +349,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "小安使用複式顯微鏡觀察口腔皮膜細胞，原本使用 $10\\times$ 目鏡與 $10\\times$ 物鏡觀察，若他旋轉物鏡更換為 $40\\times$ 物鏡後，下列關於視野與操作變化的敘述何者正確？",
@@ -361,7 +364,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "將人的紅血球細胞與洋蔥表皮細胞同時放入蒸餾水（清水）中，數分鐘後觀察：紅血球會吸水膨脹而________，而洋蔥表皮細胞因具有________的保護與支持，只會膨脹而不會破裂。（兩格答案請以頓號「、」分隔）",

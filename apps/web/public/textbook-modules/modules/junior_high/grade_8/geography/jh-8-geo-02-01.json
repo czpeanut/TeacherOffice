@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "geography",
     "subject_name": "地理",
     "unit_code": "2",
@@ -30,6 +31,7 @@
   "prerequisites": [
     "jh-8-geo-01-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -73,10 +75,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-sea-mermaid",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-1-1：東南亞地理位置、自然環境與產業宗教關聯圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[東南亞：十字路口位置] --> B[麻六甲海峽：印太航運樞紐]\n  B --> B1[新加坡：轉口貿易與金融中心]\n  A --> C[中南半島]\n  A --> D[南洋群島]\n  C --> C1[山河相間 + 熱帶季風<br/>稻米農業・佛教為主]\n  D --> D1[火山島鏈 + 熱帶雨林<br/>熱帶栽培業・伊斯蘭/天主教]\n  A --> E[東協 ASEAN 區域整合<br/>人口紅利承接製造業外移]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[東南亞：十字路口位置] --> B[麻六甲海峽：印太航運樞紐]\n  B --> B1[新加坡：轉口貿易與金融中心]\n  A --> C[中南半島]\n  A --> D[南洋群島]\n  C --> C1[山河相間 + 熱帶季風<br/>稻米農業・佛教為主]\n  D --> D1[火山島鏈 + 熱帶雨林<br/>熱帶栽培業・伊斯蘭/天主教]\n  A --> E[東協 ASEAN 區域整合<br/>人口紅利承接製造業外移]",
+          "alt_text": "東南亞地理位置、自然環境與產業宗教關聯圖"
         }
       ],
       "common_mistakes": [
@@ -91,7 +94,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：東南亞城市與宗教文化、產業特徵配對",
           "problem_md": "某國際物流公司計畫在東南亞規劃三座分部：\n1. 甲城：緊鄰歐亞航線最窄的麻六甲海峽東端，缺乏腹地與自然資源，卻是全球最繁忙的貨櫃轉口港。\n2. 乙國：曾受歐洲殖民並發展出世界產量第一的油棕與天然橡膠種植園，全國多數民眾每日朝向麥加方向禮拜，並有嚴格的清真飲食規範。\n3. 丙國：位於中南半島核心，三角洲盛產香米外銷全球，境內佛寺林立且每年四月舉行潑水節。\n\n請依序寫出甲城、乙國與丙國最可能對應的國家／城市名稱，並指出乙國的殖民與產業轉變背景。",
           "hint_md": "從麻六甲海峽轉口港、油棕＋伊斯蘭教、中南半島香米＋佛教潑水節三個線索切入。",
@@ -141,7 +144,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-south-asia-monsoon",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-1-2：南亞南北地形剖面與喜馬拉雅山對冬夏季風的影響",
           "alt_text": "南亞自南向北地形剖面圖，標示印度洋、德干高原、恆河平原、喜馬拉雅山脈與青藏高原，顯示夏季西南季風受阻降雨及冬季冷空氣被阻隔",
@@ -160,7 +163,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：孟加拉洪災成因與印度德干高原農業區位",
           "problem_md": "孟加拉國土面積僅約臺灣的四倍，人口卻高達約 1.7 億人，且幾乎每年夏季都遭受嚴重水患威脅。請說明造成孟加拉夏季洪災頻仍的兩項自然因素。",
           "hint_md": "從「地形位置（三角洲海拔）」與「氣候水文（西南季風＋喜馬拉雅山融雪＋熱帶氣旋）」思考。",
@@ -219,7 +222,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "位於馬來半島與蘇門答臘島之間，連結太平洋與印度洋、全球貨輪往來最頻繁的關鍵海峽為何？",
@@ -234,7 +237,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "印度與巴基斯坦自 1947 年獨立以來，在北部的「喀什米爾」地區長期爆發武裝衝突。造成兩國分治與衝突的核心文化及資源因素分別為何？",
@@ -249,7 +252,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "南亞許多地區的農民最期待每年 6 月的來臨，卻也同時擔心 7～8 月可能發生災情。這種又愛又怕的矛盾心態，與下列哪一項自然現象關係最密切？",
@@ -264,7 +267,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "美國矽谷某科技公司將部分軟體測試與程式撰寫工作外包給印度「班加羅爾」的工程團隊，使專案能達到「24 小時不間斷接力開發」。該跨國合作主要利用了印度的哪兩項優勢？",

@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "5",
@@ -21,12 +22,13 @@
       "兩直線交點",
       "108課綱"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 35
   },
   "prerequisites": [
     "jh-7-math-04-02",
     "jh-7-math-05-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -70,7 +72,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-linear-graphs",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-2-1：斜直線 2x + y = 4（含與兩軸圍成面積）、鉛垂線 x = -2 與水平線 y = -1",
           "alt_text": "坐標平面繪有直線 2x+y=4 交於 (2,0) 與 (0,4)、鉛垂線 x=-2 與水平線 y=-1",
@@ -85,7 +87,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：求通過兩點的直線方程式與軸圍面積",
           "problem_md": "已知一直線 $L$ 通過 $A(1, 5)$ 與 $B(-2, -1)$ 兩點。\n(1) 求直線 $L$ 的方程式。\n(2) 求直線 $L$ 與兩坐標軸所圍成的三角形面積。",
           "solution_md": "(1) 設直線 $L$ 為 $y = ax + b$，分別代入 $A(1, 5)$ 與 $B(-2, -1)$：\n$$\\begin{cases} 5 = a + b \\\\ -1 = -2a + b \\end{cases}$$\n兩式相減得 $6 = 3a \\implies a = 2$，代回得 $b = 3$。故直線方程式為 **$y = 2x + 3$**。\n(2) 求與兩軸交點：\n- 令 $x = 0 \\implies y = 3$，交 $y$ 軸於 $(0, 3)$\n- 令 $y = 0 \\implies 2x + 3 = 0 \\implies x = -\\frac{3}{2}$，交 $x$ 軸於 $(-\\frac{3}{2}, 0)$\n面積 $= \\frac{1}{2} \\times \\left|-\\frac{3}{2}\\right| \\times |3| = \\frac{1}{2} \\times \\frac{3}{2} \\times 3 = \\frac{9}{4}$。",
@@ -134,7 +136,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-two-lines-intersect",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-2-2：直線 x + y = 4 與 x - y = 2 交於 P(3, 1) 的幾何意義",
           "alt_text": "坐標平面繪有 x+y=4 與 x-y=2 兩條直線，明確相交於點 P(3, 1)",
@@ -149,7 +151,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：求兩直線交點與三線共點問題",
           "problem_md": "已知三條直線 $L_1: x + 2y = 7$、$L_2: 3x - y = 7$ 與 $L_3: kx + y = 11$ 相交於同一點，求 $k$ 的值。",
           "solution_md": "1. 先解 $L_1$ 與 $L_2$ 的交點：\n$$\\begin{cases} x + 2y = 7 \\\\ 3x - y = 7 \\end{cases}$$\n第二式 $\\times 2$ 得 $6x - 2y = 14$，與第一式相加得 $7x = 21 \\implies x = 3$，代回得 $y = 2$，交點為 $(3, 2)$。\n2. 因 $L_3$ 也通過 $(3, 2)$，代入 $L_3$：\n$$k(3) + 2 = 11 \\implies 3k = 9 \\implies k = 3$$",
@@ -160,7 +162,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一點**在**二元一次方程式 $3x - 2y = 8$ 的圖形上？",
@@ -175,7 +177,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "直線 $3x + 4y = 12$ 與 $x$ 軸、$y$ 軸所圍成的三角形面積為多少平方單位？",
@@ -184,7 +186,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "關於直線 $x = -4$ 的敘述，下列何者**正確**？",
@@ -199,7 +201,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "求通過 $(0, -2)$ 與 $(3, 4)$ 兩點的直線方程式。",

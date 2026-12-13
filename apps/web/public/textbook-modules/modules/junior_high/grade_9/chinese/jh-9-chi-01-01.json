@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "chinese",
     "subject_name": "國文",
     "unit_code": "1",
@@ -25,8 +26,10 @@
       "格律比較",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 50
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -75,7 +78,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-ci-qu-timeline",
+          "visual_id": "v1-1",
           "kind": "timeline",
           "caption": "圖 1-1-1：唐詩、宋詞、元曲古典韻文發展時間軸",
           "events": [
@@ -104,10 +107,11 @@
               "title": "元曲興盛",
               "description": "散曲（馬致遠）與雜劇（關漢卿）流行，加入襯字、口語化達高峰。"
             }
-          ]
+          ],
+          "alt_text": "唐詩、宋詞、元曲古典韻文發展時間軸"
         },
         {
-          "visual_id": "vis-ci-classification",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 1-1-2：宋詞體製與派別心智圖",
           "alt_text": "展示宋詞依字數分為小令中調長調，依風格分為婉約派與豪放派的心智圖",
@@ -126,7 +130,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：詞牌與詞題辨識、詞派風格判讀",
           "problem_md": "閱讀下列兩闋宋詞，回答問題：\n\n**（甲）**「常記溪亭日暮，沉醉不知歸路。興盡晚回舟，誤入藕花深處。爭渡，爭渡，驚起一灘鷗鷺。」（李清照〈如夢令〉）\n\n**（乙）**「醉裡挑燈看劍，夢回吹角連營。八百里分麾下炙，五十弦翻塞外聲，沙場秋點兵。」（辛棄疾〈破陣子·為陳同甫賦壯詞以寄之〉）\n\n1. 指出（甲）、（乙）兩詞分別屬於哪一詞派？\n2. 指出（乙）詞的「詞牌」與「詞題」各為何？",
           "hint_md": "先觀察兩詞的意象與情感（出遊輕快 vs. 軍營沙場），再依「詞牌在前、詞題在後」的規則拆解題目。",
@@ -182,7 +186,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-qu-structure",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-1-3：元曲體製分類樹狀圖",
           "alt_text": "元曲分為散曲（小令、套數）與雜劇（四折一楔子、唱白科）的結構圖",
@@ -201,7 +205,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：馬致遠〈越調·天淨沙·秋思〉格律與意象賞析",
           "problem_md": "閱讀元曲名作：\n> 「枯藤老樹昏鴉，小橋流水人家，古道西風瘦馬。夕陽西下，斷腸人在天涯。」——馬致遠〈越調·天淨沙·秋思〉\n\n1. 請依序寫出標題中「越調」、「天淨沙」、「秋思」的名稱屬性。\n2. 本曲前兩句「枯藤老樹昏鴉，小橋流水人家」呈現什麼樣的對比效果？全曲點出主旨的「詩眼／曲眼」是哪一句？",
           "hint_md": "先看前三句全為名詞並列（白描手法），再比較「小橋流水人家」與遊子處境的落差。",
@@ -285,7 +289,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：會考實戰——古典韻文體裁綜合判別",
           "problem_md": "以下三段古典韻文作品皆未標示出處，請判斷它們分別屬於「近體詩」、「宋詞」或「元曲」，並說明判斷理由：\n\n- **（一）**「白日依山盡，黃河入海流。欲窮千里目，更上一層樓。」\n- **（二）**「大江東去，浪淘盡，千古風流人物。故壘西邊，人道是，三國周郎赤壁。……」\n- **（三）**「想人生，七十猶稀，百歲光陰，先過了三十。七十年來，十歲頑童，十載尪羸。……」",
           "hint_md": "依序檢查「句式整齊度」、「語言典雅或口語算字數」、「是否具備襯字或上下闋長調風格」。",
@@ -297,7 +301,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於「宋詞」與「元曲」的文學常識敘述，下列何者**正確**？",
@@ -312,7 +316,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在元曲標題〈雙調·沉醉東風·漁夫〉中，「雙調」、「沉醉東風」、「漁夫」依序分別代表什麼？",
@@ -327,7 +331,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "下列各詞句中，哪一項的情感與風格最接近「豪放派」？",
@@ -342,7 +346,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "請說明「近體詩（律詩）」、「宋詞」與「元曲（散曲）」在**押韻規則**上有何不同？（請比較是否能換韻及聲調限制）",

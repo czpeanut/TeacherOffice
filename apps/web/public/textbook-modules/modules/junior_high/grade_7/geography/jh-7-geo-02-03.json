@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "geography",
     "subject_name": "地理",
     "unit_code": "2",
@@ -26,6 +27,7 @@
   "prerequisites": [
     "jh-7-geo-02-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -74,10 +76,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-tw-regions",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-3-1：臺灣區域環境問題與永續國土保育對應圖",
-          "code": "flowchart TD\n  A[臺灣環境問題] --> B[沿海養殖超抽地下水<br/>→ 地層下陷]\n  A --> C[山坡地過度開發<br/>→ 土石流災害]\n  A --> D[冬季背風面擴散差<br/>→ PM2.5 空氣汙染]\n  B --> E[建立保育區與循環水養殖]\n  C --> F[國土分級管理與水土保持]\n  D --> G[減煤減碳與大眾運輸]"
+          "code": "flowchart TD\n  A[臺灣環境問題] --> B[沿海養殖超抽地下水<br/>→ 地層下陷]\n  A --> C[山坡地過度開發<br/>→ 土石流災害]\n  A --> D[冬季背風面擴散差<br/>→ PM2.5 空氣汙染]\n  B --> E[建立保育區與循環水養殖]\n  C --> F[國土分級管理與水土保持]\n  D --> G[減煤減碳與大眾運輸]",
+          "alt_text": "臺灣區域環境問題與永續國土保育對應圖"
         }
       ],
       "common_mistakes": [
@@ -92,14 +95,14 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：區域氣候與水資源課題分析",
           "problem_md": "為何臺灣南部地區（如臺南、高雄）雖然年雨量並不少，卻比北部更容易在每年 11 月至隔年 4 月面臨缺水危機？",
           "solution_md": "臺灣北部全年有雨（夏有颱風對流雨、冬有東北季風迎風雨）；南部則位於中央山脈**冬季背風側**，降雨高度集中於 5–10 月（夏雨型），冬春兩季為顯著乾季，因此枯水期易缺水。",
           "answer_md": "南部位於冬季東北季風背風側，降雨集中夏季，冬春為乾季"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：國土保育與山坡地災害防治",
           "problem_md": "臺灣中部山區（如清境、梨山周邊）部分高冷蔬菜與高山茶園位於陡峭順向坡，豪雨期間常發生崩塌。依國土永續原則應如何改善？",
           "solution_md": "應劃設為「國土保育地區」，限制超限利用與不當開發，逐步輔導退耕還林以恢復深根植被的水土保持功能。",
@@ -150,7 +153,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：離島傳統建築的氣候適應",
           "problem_md": "澎湖農民常使用珊瑚礁岩（咾咕石）在農田周圍砌成矮牆，稱為「菜宅」。這主要是為了適應當地哪一種氣候特徵？",
           "solution_md": "澎湖地勢平坦無高山屏障，冬季**東北季風**極為強勁且夾帶海風鹽分，砌築「菜宅」可**擋風防鹽霧**，保護農作物生長。",
@@ -161,7 +164,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "basic",
@@ -176,7 +179,7 @@
       "explanation_md": "沿海地區因地面水不足，養殖漁業大量抽取地下水，導致地下含水層壓密而地層下陷，選 (A)。"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",
@@ -191,7 +194,7 @@
       "explanation_md": "北部區域包含臺北市、新北市、基隆市、桃園市、新竹市、新竹縣及宜蘭縣，選 (C)。"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "fill_in",
       "answer_type": "fill_in",
       "level": "basic",
@@ -200,7 +203,7 @@
       "explanation_md": "南投縣位於臺灣中部內陸，是全臺唯一不臨海的縣市。"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",

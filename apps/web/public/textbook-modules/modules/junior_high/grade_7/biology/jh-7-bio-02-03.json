@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "biology",
     "subject_name": "生物",
     "unit_code": "2",
@@ -30,6 +31,7 @@
   "prerequisites": [
     "jh-7-bio-02-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -108,7 +110,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-cell-vs-meiosis",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-3-1：細胞分裂（上）與減數分裂（下）染色體數目及變化比較示意圖（以 2n=4 為例）",
           "alt_text": "上圖顯示 2n=4 母細胞複製一次分裂一次產生兩個 2n=4 子細胞；下圖顯示 2n=4 複製一次連續分裂兩次產生四個 n=2 配子",
@@ -127,7 +129,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：果蠅細胞分裂與減數分裂染色體計算",
           "problem_md": "果蠅體細胞內共有 $8$ 條染色體（$4$ 對同源染色體）。今取果蠅一顆精母細胞進行**減數分裂**產生精子，以及一顆體細胞進行 $1$ 次**細胞分裂**。\n(1) 該精母細胞共產生幾個精子？每個精子內含有幾條染色體？\n(2) 該體細胞分裂後產生幾個子細胞？每個子細胞內含有幾對同源染色體？",
           "solution_md": "(1) 精母細胞經減數分裂會產生 **$4$ 個精子**，染色體數目減半為 $8 \\div 2 = \\mathbf{4}$ **條**（不成對）。\n(2) 體細胞經 $1$ 次細胞分裂產生 **$2$ 個子細胞**，染色體套數不變，仍含有 $8$ 條染色體，即 **$4$ 對同源染色體**。",
@@ -187,7 +189,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-punnett-square",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-3-2：棋盤方格法推算子代基因型與表現型比例（Tt × Tt 與 Tt × tt）",
           "alt_text": "左側為 Tt 乘以 Tt 的棋盤方格得出 TT:Tt:tt 為 1:2:1 且高莖比矮莖為 3:1；右側為 Tt 乘以 tt 得出 1:1",
@@ -206,7 +208,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：由子代性狀反推親代基因型與機率",
           "problem_md": "已知人類美人窩為顯性性狀（以 $A$ 表示），無美人窩為隱性性狀（以 $a$ 表示）。小明的爸爸和媽媽都有美人窩，但小明沒有美人窩。\n(1) 請寫出爸爸、媽媽與小明的基因型。\n(2) 若父母再生第二胎，生出「有美人窩女生」的機率為多少？",
           "hint_md": "「無中生有」是判斷隱性性狀與親代雜合子（$Aa$）的黃金關鍵；性別機率與性狀機率彼此獨立，需相乘。",
@@ -282,10 +284,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-biotech-flow",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 2-3-3：桃莉羊細胞核移植（無性生殖）與基因轉殖技術流程比較",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 24, 'padding': 6}}}%%\nflowchart TD\n  A[甲羊乳腺細胞核] --> C[融合為重組細胞]\n  B[乙羊去核卵細胞質] --> C\n  C --> D[植入丙羊子宮發育]\n  D --> E[桃莉羊：性狀完全同甲羊]\n  F[人類胰島素基因] --> G[轉殖入大腸桿菌]\n  G --> H[大量合成人類胰島素]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 24, 'padding': 6}}}%%\nflowchart TD\n  A[甲羊乳腺細胞核] --> C[融合為重組細胞]\n  B[乙羊去核卵細胞質] --> C\n  C --> D[植入丙羊子宮發育]\n  D --> E[桃莉羊：性狀完全同甲羊]\n  F[人類胰島素基因] --> G[轉殖入大腸桿菌]\n  G --> H[大量合成人類胰島素]",
+          "alt_text": "桃莉羊細胞核移植（無性生殖）與基因轉殖技術流程比較"
         }
       ],
       "common_mistakes": [
@@ -300,7 +303,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：ABO 血型與性別複合機率計算",
           "problem_md": "一對夫妻中，先生血型為 A 型，太太血型為 B 型，他們的第一個孩子是 **O 型女孩**。\n(1) 請推算先生與太太的血型基因型。\n(2) 若他們再生第二胎，生出 **AB 型男孩** 的機率是多少？",
           "solution_md": "(1) 第一個孩子為 O 型，基因型必為 $ii$，兩個 $i$ 基因分別來自父母雙方；又先生為 A 型、太太為 B 型，故先生基因型為 **$I^A i$**，太太基因型為 **$I^B i$**。\n(2) 繪製棋盤方格，$I^A i \\times I^B i$ 產生四種血型（$I^A I^B$、$I^A i$、$I^B i$、$ii$）機率各佔 $\\frac{1}{4}$，故為 AB 型的機率為 $\\frac{1}{4}$；生出男孩的機率為 $\\frac{1}{2}$。同時為 AB 型男孩的機率為：\n$$\\frac{1}{4} \\times \\frac{1}{2} = \\frac{1}{8}$$",
@@ -311,7 +314,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "某生物體細胞的染色體數目為 $24$ 條（$12$ 對），請問該生物經過減數分裂產生的正常卵細胞中，染色體數目與形式為何？",
@@ -326,7 +329,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "人類女性正常未受精的**卵細胞**中，其染色體組成應如何表示？",
@@ -341,7 +344,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "關於複製羊「桃莉」的培育過程與結果，下列敘述何者**正確**？",
@@ -356,7 +359,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "豌豆紫花（$P$）對白花（$p$）為顯性。若將基因型為 $Pp$ 的紫花豌豆與白花豌豆（$pp$）進行雜交，子代中出現白花豌豆的機率為________。（請以最簡分數如 1/2 表示）",

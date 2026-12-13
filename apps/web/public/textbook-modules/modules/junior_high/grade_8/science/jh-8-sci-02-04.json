@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "science",
     "subject_name": "自然（理化／地科）",
     "unit_code": "2",
@@ -24,11 +25,12 @@
       "浮力",
       "108課綱"
     ],
-    "estimated_minutes": 60
+    "estimated_minutes": 50
   },
   "prerequisites": [
     "jh-8-sci-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -71,7 +73,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-friction-graph",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-4-1：木塊所受摩擦力 f 與水平推力 F 的關係圖",
           "alt_text": "橫軸為水平推力 F，縱軸為摩擦力 f；靜止區為過原點 45 度斜線至最大靜摩擦力頂點，滑動後下降並維持動摩擦力水平線",
@@ -90,7 +92,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：虎克定律求彈簧原長與未知物重",
           "problem_md": "某輕質彈簧下端懸掛 $20\\ \\text{gw}$ 砝碼時全長為 $14\\ \\text{cm}$；改掛 $50\\ \\text{gw}$ 砝碼時全長為 $20\\ \\text{cm}$（皆在彈性限度內）。試求：(1) 彈簧原長 $L_0$；(2) 若改掛某未知物體後彈簧全長變為 $17\\ \\text{cm}$，該物體重多少克重？",
           "solution_md": "1. 利用力差與長度差求彈簧伸長比例：\n$$\\frac{\\Delta F}{\\Delta L} = \\frac{50 - 20}{20 - 14} = \\frac{30\\ \\text{gw}}{6\\ \\text{cm}} = 5\\ \\text{gw/cm}$$（每增加 $5\\ \\text{gw}$ 伸長 $1\\ \\text{cm}$）。\n2. 掛 $20\\ \\text{gw}$ 時伸長 $\\frac{20}{5} = 4\\ \\text{cm}$，故原長 $L_0 = 14 - 4 = \\mathbf{10\\ \\text{cm}}$。\n3. 全長 $17\\ \\text{cm}$ 時伸長量 $= 17 - 10 = 7\\ \\text{cm}$，故物重 $= 7 \\times 5 = \\mathbf{35\\ \\text{gw}}$。",
@@ -139,7 +141,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-pascal-press",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-4-2：帕斯卡原理（液壓千斤頂：小面積施小力，大面積獲得大舉力）",
           "alt_text": "連通密閉液體裝置，左側小活塞面積 A1 施向下力 F1，右側大活塞面積 A2 產生向上舉力 F2，兩側液體壓強相等",
@@ -154,7 +156,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：帕斯卡原理液壓機計算",
           "problem_md": "某液壓千斤頂的小活塞面積為 $5\\ \\text{cm}^2$，大活塞面積為 $250\\ \\text{cm}^2$。若想在大活塞上舉起一輛重 $1500\\ \\text{kgw}$ 的汽車，需要在小活塞上至少施加多少公斤重（$\\text{kgw}$）的向下推力？",
           "solution_md": "1. 由帕斯卡原理 $\\frac{F_1}{A_1} = \\frac{F_2}{A_2}$ 列式：\n$$\\frac{F_1}{5} = \\frac{1500}{250}$$\n2. 化簡求解：\n$$\\frac{F_1}{5} = 6 \\implies F_1 = 30\\ \\text{kgw}$$",
@@ -207,10 +209,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-buoyancy-strategy",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 2-4-3：國中浮力題型快速解題決策樹",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  Q[浮力計算問題] --> C{已知條件為何?}\n  C -->|浮體 靜止浮在液面| F[直接用 B = W物]\n  C -->|已知空氣重與液中視重| S[直接用 B <br/>= W空 - W液]\n  C -->|已知液面下體積與液體密度| A[阿基米德 <br/>B = V下 × D液]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  Q[浮力計算問題] --> C{已知條件為何?}\n  C -->|浮體 靜止浮在液面| F[直接用 B = W物]\n  C -->|已知空氣重與液中視重| S[直接用 B <br/>= W空 - W液]\n  C -->|已知液面下體積與液體密度| A[阿基米德 <br/>B = V下 × D液]",
+          "alt_text": "國中浮力題型快速解題決策樹"
         }
       ],
       "common_mistakes": [
@@ -225,7 +228,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：彈簧秤測沉體體積與密度",
           "problem_md": "一塊金屬塊掛在彈簧秤下，在空氣中測得重量為 $270\\ \\text{gw}$；將金屬塊完全浸入純水中（$D_{\\text{水}} = 1.0\\ \\text{g/cm}^3$）測得重量為 $170\\ \\text{gw}$；若改將此金屬塊完全浸入某未知液體中，測得重量為 $190\\ \\text{gw}$。試求：(1) 金屬塊在水中所受浮力與金屬塊體積；(2) 金屬塊密度；(3) 未知液體的密度。",
           "solution_md": "1. **水中浮力與體積**：\n$$B_{\\text{水}} = W_{\\text{空}} - W_{\\text{水}} = 270 - 170 = 100\\ \\text{gw}$$\n因完全沒入水中，由 $B_{\\text{水}} = V_{\\text{物}} \\cdot D_{\\text{水}}$ 得 $100 = V_{\\text{物}} \\times 1.0 \\implies V_{\\text{物}} = \\mathbf{100\\ \\text{cm}^3}$。\n2. **金屬塊密度**：\n$$D_{\\text{物}} = \\frac{M_{\\text{物}}}{V_{\\text{物}}} = \\frac{270}{100} = \\mathbf{2.7\\ \\text{g/cm}^3}$$\n3. **未知液體密度**：\n$$B_{\\text{液}} = 270 - 190 = 80\\ \\text{gw} = V_{\\text{物}} \\cdot D_{\\text{液}} = 100 \\cdot D_{\\text{液}} \\implies D_{\\text{液}} = \\mathbf{0.8\\ \\text{g/cm}^3}$$",
@@ -236,7 +239,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "質量 $2\\ \\text{kg}$ 的木塊靜置於水平桌面上，已知木塊與桌面間的最大靜摩擦力為 $800\\ \\text{gw}$，動摩擦力為 $600\\ \\text{gw}$。若小華用 $500\\ \\text{gw}$ 的水平向右推力推此木塊，則木塊所受的摩擦力大小與方向為何？",
@@ -251,7 +254,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "一艘貨輪從淡水河（密度 $1.0\\ \\text{g/cm}^3$）滿載貨物駛入海水（密度 $1.03\\ \\text{g/cm}^3$）中（假設貨物總重不變）。下列關於貨輪所受浮力與吃水深度的變化，何者**正確**？",
@@ -266,7 +269,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "一長方體實心磚塊的長、寬、高分別為 $20\\ \\text{cm}$、$10\\ \\text{cm}$、$5\\ \\text{cm}$，總質量為 $2\\ \\text{kg}$。將此磚塊平放在水平桌面上，試問磚塊對桌面造成的最大壓力與最小壓力分別為多少 $\\text{gw/cm}^2$？",
@@ -281,7 +284,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "有一木塊體積為 $100\\ \\text{cm}^3$、密度為 $0.6\\ \\text{g/cm}^3$，將其輕輕放入裝滿純水（密度 $1.0\\ \\text{g/cm}^3$）的大燒杯中。待木塊靜止平衡後，請問木塊「露出水面」的體積為多少立方公分（$\\text{cm}^3$）？",

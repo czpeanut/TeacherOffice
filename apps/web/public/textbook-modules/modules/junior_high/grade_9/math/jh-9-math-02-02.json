@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "2",
@@ -23,11 +24,12 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 35
   },
   "prerequisites": [
     "jh-9-math-02-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -70,7 +72,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-central-inscribed",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-2-1：圓心角與圓周角（左）及直徑所對半圓圓周角（右）",
           "alt_text": "左圖顯示同弧 AB 的圓周角等於圓心角的一半；右圖顯示直徑 AB 所對的圓周角 APB 為直角",
@@ -85,7 +87,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：弧度比例與圓周角計算",
           "problem_md": "圓周上依序有 $A$、$B$、$C$ 三點，將圓周分成三段劣弧，已知 $\\widehat{AB} : \\widehat{BC} : \\widehat{CA} = 2 : 3 : 4$，求 $\\triangle ABC$ 三個內角的度數。",
           "hint_md": "圓周總度數為 $360^\\circ$，先依比例分配各弧度數，再除以 $2$ 得對應圓周角。",
@@ -136,7 +138,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-tangent-cyclic",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-2-2：弦切角等於同弧圓周角（左）與圓內接四邊形對角互補／外角等於內對角（右）",
           "alt_text": "左圖顯示切線與弦所夾弦切角等於所夾弧上的圓周角；右圖顯示圓內接四邊形對角互補且外角等於內對角",
@@ -151,7 +153,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：圓內接四邊形與弦切角綜合計算",
           "problem_md": "四邊形 $ABCD$ 內接於圓 $O$，直線 $L$ 切圓 $O$ 於 $A$ 點（$T$ 為 $L$ 上一點，與 $B$ 在 $\\overline{AC}$ 同側）。若 $\\angle B = 105^\\circ$，且劣弧 $\\widehat{AB} = 80^\\circ$，求 $\\angle D$ 與弦切角 $\\angle TAB$ 的度數。",
           "hint_md": "利用圓內接四邊形對角互補求 $\\angle D$，再利用弦切角等於所夾弧的一半求 $\\angle TAB$。",
@@ -163,7 +165,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "已知 $\\overline{AB}$ 為圓 $O$ 的直徑，$C$ 為圓上一點。若 $\\angle CAB = 32^\\circ$，則 $\\angle CBA$ 的度數為何？",
@@ -178,7 +180,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "已知四邊形 $ABCD$ 內接於一圓，若 $\\angle A = (2x + 10)^\\circ$，$\\angle C = (3x + 20)^\\circ$，則 $x = $？",
@@ -187,7 +189,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "如幾何關係所示，$\\overline{PA}$ 切圓 $O$ 於 $A$ 點，$P$ 在圓外，割線 $PBC$ 交圓於 $B$、$C$ 兩點（$B$ 在 $P$、$C$ 之間）。若 $\\widehat{AC} = 130^\\circ$、$\\widehat{AB} = 50^\\circ$（劣弧），求：\n1. 弦切角 $\\angle PAB$ 的度數。\n2. $\\angle P$ 的度數。",

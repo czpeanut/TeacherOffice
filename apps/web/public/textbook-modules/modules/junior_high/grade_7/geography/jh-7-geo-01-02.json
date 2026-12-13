@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "geography",
     "subject_name": "地理",
     "unit_code": "1",
@@ -21,11 +22,12 @@
       "離島成因",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 35
   },
   "prerequisites": [
     "jh-7-geo-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -80,7 +82,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-taiwan-profile",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-2-1：臺灣中南部東西向地形剖面與板塊擠壓示意圖",
           "alt_text": "臺灣由西向東橫剖面圖，依序顯示臺灣海峽、西部平原、丘陵臺地、玉山與中央山脈、花東縱谷、海岸山脈與太平洋",
@@ -99,7 +101,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：臺灣橫越公路地形判讀",
           "problem_md": "某自行車隊計畫從臺南（嘉南平原）出發，向東橫越臺灣本島抵達臺東市區。沿途依序會經過哪些主要地形與山脈？",
           "hint_md": "參考臺灣由西向東的地形剖面順序，注意中央山脈與花東縱谷的位置。",
@@ -160,10 +162,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-island-mindmap",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-2-2：臺灣周邊離島依地質成因分類心智圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[臺灣離島成因分類] --> B[大陸島：原與大陸相連]\n  A --> C[火山島：海底火山噴發]\n  A --> D[珊瑚礁島：珊瑚骨骼堆積]\n  B --> B1[金門、馬祖：花崗岩地質]\n  C --> C1[澎湖群島：<br/>玄武岩方山與柱狀節理]\n  C --> C2[龜山島、綠島、蘭嶼：火山島弧]\n  D --> D1[小琉球、東沙島、太平島]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[臺灣離島成因分類] --> B[大陸島：原與大陸相連]\n  A --> C[火山島：海底火山噴發]\n  A --> D[珊瑚礁島：珊瑚骨骼堆積]\n  B --> B1[金門、馬祖：花崗岩地質]\n  C --> C1[澎湖群島：<br/>玄武岩方山與柱狀節理]\n  C --> C2[龜山島、綠島、蘭嶼：火山島弧]\n  D --> D1[小琉球、東沙島、太平島]",
+          "alt_text": "臺灣周邊離島依地質成因分類心智圖"
         }
       ],
       "common_mistakes": [
@@ -178,7 +181,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：離島地質與海岸特徵配對",
           "problem_md": "暑假期間，大雄參觀了壯觀的「玄武岩柱狀節理」與傳統「石滬」捕魚文化；小靜則去看了著名的「花崗岩戰地坑道」與「閩東聚落」。請問他們分別去了哪兩座離島？這兩座島的成因為何？",
           "hint_md": "回想「玄武岩」與「花崗岩坑道」分別對應臺灣哪兩大離島群。",
@@ -190,7 +193,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "臺灣本島的高山林立，主要是由於下列哪兩個板塊長期擠壓碰撞抬升所造成？",
@@ -205,7 +208,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "臺灣面積最大的平原，同時也是重要水稻與甘蔗產區的「臺灣穀倉」為何？",
@@ -220,7 +223,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "下列關於臺灣四大海岸的地理特徵與經濟活動配對，何者**正確**？",
@@ -235,7 +238,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "請寫出臺灣離島依成因分類的三種類型，並各舉出一個臺灣離島為例。",

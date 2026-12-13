@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "4",
@@ -23,8 +24,10 @@
       "三角測量",
       "108課綱"
     ],
-    "estimated_minutes": 60
+    "estimated_minutes": 40
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -73,7 +76,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-law-of-sines",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 4-3-1：利用外接圓直徑 BD = 2R 與圓周角性質證明正弦定理 a / sinA = 2R",
           "alt_text": "圓內接三角形 ABC 與直徑 BD 構成直角三角形 BCD，標示角 A 等於角 D 及直角角 BCD，說明 sinA = sinD = a / 2R",
@@ -92,7 +95,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：正弦定理與外接圓半徑應用",
           "problem_md": "在 $\\triangle ABC$ 中，已知 $\\angle B = 45^\\circ$、$\\angle C = 75^\\circ$ 且 $b = \\overline{AC} = 4\\sqrt{2}$。試求：\n(1) $\\triangle ABC$ 的外接圓半徑 $R$。\n(2) 邊長 $a = \\overline{BC}$。",
           "hint_md": "先利用三角形內角和 $180^\\circ$ 求出 $\\angle A$，再套用正弦定理 $\\frac{b}{\\sin B} = \\frac{a}{\\sin A} = 2R$。",
@@ -100,7 +103,7 @@
           "answer_md": "(1) $R=4$；(2) $a=4\\sqrt{3}$"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：角平分線與面積分割法",
           "problem_md": "在 $\\triangle ABC$ 中，已知 $\\overline{AB} = 6$、$\\overline{AC} = 4$ 且 $\\angle BAC = 120^\\circ$。若 $\\angle BAC$ 的內角平分線交 $\\overline{BC}$ 於 $D$ 點，求線段 $\\overline{AD}$ 的長度。",
           "hint_md": "利用「大三角形面積 $= \\triangle ABD$ 面積 $+ \\triangle ACD$ 面積」列式即可直接求出 $\\overline{AD}$。",
@@ -151,7 +154,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-law-of-cosines",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 4-3-2：作底邊高 AH 推導餘弦定理 c² = a² + b² - 2ab cosC",
           "alt_text": "三角形 ABC 底邊為 BC = a，從頂點 A 作垂線高 h = b sinC 交 BC 於 H，標示 HC = b cosC 與 BH = a - b cosC",
@@ -170,7 +173,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：餘弦定理與最大角求解",
           "problem_md": "已知 $\\triangle ABC$ 的三邊長分別為 $a = 3,\\ b = 5,\\ c = 7$，試求：\n(1) $\\triangle ABC$ 的最大內角度數。\n(2) $\\triangle ABC$ 的面積與外接圓半徑 $R$。",
           "hint_md": "大邊對大角，最大邊 $c=7$ 所對的 $\\angle C$ 即為最大內角。",
@@ -178,7 +181,7 @@
           "answer_md": "(1) $120^\\circ$；(2) 面積 $\\dfrac{15\\sqrt{3}}{4}$，$R=\\dfrac{7\\sqrt{3}}{3}$"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：圓內接四邊形的餘弦定理連用",
           "problem_md": "圓內接四邊形 $ABCD$ 中，已知 $\\overline{AB} = 2$、$\\overline{BC} = 3$、$\\overline{CD} = 4$、$\\overline{DA} = 5$，試求對角線 $\\overline{AC}$ 的長度與 $\\cos B$。",
           "hint_md": "在 $\\triangle ABC$ 與 $\\triangle ADC$ 中分別對 $\\overline{AC}^2$ 列餘弦定理，並利用圓內接四邊形對角互補 $\\cos D = -\\cos B$。",
@@ -190,7 +193,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在 $\\triangle ABC$ 中，已知三邊長滿足 $\\sin A : \\sin B : \\sin C = 3 : 5 : 7$，則 $\\cos C$ 的值為何？",
@@ -205,7 +208,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "已知 $\\triangle ABC$ 的三邊長分別為 $5, 6, 7$，則其內切圓半徑 $r$ 為 ______。（以最簡根式作答）",
@@ -215,7 +218,7 @@
       "answer_display": "$\\dfrac{2\\sqrt{6}}{3}$"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "海岸線上東西向相距 $100$ 公尺的兩觀測站 $A, B$ 同時測得海面上一艘船 $P$。觀測站 $A$ 測得船在北偏東 $30^\\circ$ 方向，觀測站 $B$（在 $A$ 的正東方）測得船在北偏西 $15^\\circ$ 方向。\n(1) 求 $\\triangle ABP$ 中 $\\angle P$ 的度數。\n(2) 求觀測站 $B$ 與船 $P$ 的距離 $\\overline{BP}$。",

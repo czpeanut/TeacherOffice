@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 11,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "2",
@@ -23,8 +24,10 @@
       "篇章結構",
       "108課綱"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 60
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -73,10 +76,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-compound-rel-decision",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-1-1：複合關係代名詞「功能辨識與格位判斷」決策樹",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[\"遇到 Wh-ever 子句\"] --> Q1{\"遮住該子句，主句仍完整嗎？\"}\n  Q1 -->|\"是（主句完整，多有逗號）\"| A1[\"讓步副詞子句：<br/>可換成 no matter + Wh-\"]\n  Q1 -->|\"否（主句缺主詞或受詞）\"| A2[\"名詞子句：<br/>不可用 no matter，當主詞用單數動詞\"]\n  A2 --> Q2{\"若為人，子句內部缺主詞嗎？\"}\n  Q2 -->|\"是\"| B1[\"選主格 whoever\"]\n  Q2 -->|\"否（缺受詞）\"| B2[\"選受格 whomever\"]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[\"遇到 Wh-ever 子句\"] --> Q1{\"遮住該子句，主句仍完整嗎？\"}\n  Q1 -->|\"是（主句完整，多有逗號）\"| A1[\"讓步副詞子句：<br/>可換成 no matter + Wh-\"]\n  Q1 -->|\"否（主句缺主詞或受詞）\"| A2[\"名詞子句：<br/>不可用 no matter，當主詞用單數動詞\"]\n  A2 --> Q2{\"若為人，子句內部缺主詞嗎？\"}\n  Q2 -->|\"是\"| B1[\"選主格 whoever\"]\n  Q2 -->|\"否（缺受詞）\"| B2[\"選受格 whomever\"]",
+          "alt_text": "複合關係代名詞「功能辨識與格位判斷」決策樹"
         }
       ],
       "common_mistakes": [
@@ -91,7 +95,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：名詞子句與讓步副詞子句的判斷（`whatever` vs. `no matter what`）",
           "problem_md": "單選題：*______ happens during the experiment, researchers must record every single detail accurately.*\n(A) Whatever  (B) No matter  (C) However  (D) Whichever",
           "hint_md": "先遮住逗號前的子句，觀察主要子句 `researchers must record every single detail accurately` 是否已文法完整；再看空格後面緊接動詞 `happens`。",
@@ -99,7 +103,7 @@
           "answer_md": "(A)"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：介系詞後方名詞子句的主格 / 受格陷阱",
           "problem_md": "單選題：*The scholarship will be awarded to ______ demonstrates the greatest improvement in community service.*\n(A) whomever  (B) whoever  (C) no matter who  (D) anyone",
           "hint_md": "1. 介系詞 `to` 後方需要一個名詞子句作受詞（因此排除不可引導名詞子句的 `no matter who`）。\n2. 檢查空格在後方子句 `______ demonstrates...` 中擔任主詞還是受詞。",
@@ -165,7 +169,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：`however` 讓步子句語序與名詞修飾辨析",
           "problem_md": "單選題：*______ tempting the offer seemed, the experienced investor refused to sign the contract without checking the details.*\n(A) Whatever  (B) However  (C) No matter what  (D) Whichever",
           "hint_md": "觀察空格緊鄰的詞彙 `tempting`（誘人的）是什麼詞性，以及後面結構 `the offer seemed` 是否完整。",
@@ -221,10 +225,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-cloze-discourse-logic",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 2-1-2：克漏字與篇章結構「跨句線索鎖定」解題流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  P1[\"讀取空格前後完整兩句\"] --> P2{\"判斷考點類型\"}\n  P2 -->|\"句子結構／連接詞\"| G1[\"數動詞數量與標點，<br/>刪去詞性錯誤選項\"]\n  P2 -->|\"邏輯語意／轉折詞\"| G2[\"比對前後句正負態度：<br/>同向選因果遞進，反向選轉折\"]\n  P2 -->|\"篇章結構還原\"| G3[\"鎖定選項代名詞、<br/>定冠詞 the 與轉折詞回溯前文\"]\n  G1 --> V[\"代入原文默讀，<br/>驗證文法與語意連貫\"]\n  G2 --> V\n  G3 --> V"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  P1[\"讀取空格前後完整兩句\"] --> P2{\"判斷考點類型\"}\n  P2 -->|\"句子結構／連接詞\"| G1[\"數動詞數量與標點，<br/>刪去詞性錯誤選項\"]\n  P2 -->|\"邏輯語意／轉折詞\"| G2[\"比對前後句正負態度：<br/>同向選因果遞進，反向選轉折\"]\n  P2 -->|\"篇章結構還原\"| G3[\"鎖定選項代名詞、<br/>定冠詞 the 與轉折詞回溯前文\"]\n  G1 --> V[\"代入原文默讀，<br/>驗證文法與語意連貫\"]\n  G2 --> V\n  G3 --> V",
+          "alt_text": "克漏字與篇章結構「跨句線索鎖定」解題流程圖"
         }
       ],
       "common_mistakes": [
@@ -239,7 +244,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-04",
+          "example_id": "e3-1",
           "title": "範例 4：克漏字綜合實戰（詞性＋轉折＋複合關係詞）",
           "problem_md": "請閱讀以下短文並選出最適當的答案：\n> Urban rooftop gardens are becoming increasingly popular in densely populated cities. __(1)__ limited space on the ground, city planners have turned flat rooftops into productive green zones. __(2)__ lives near these elevated parks can enjoy fresher air and locally grown vegetables.\n\n(1) (A) Although  (B) Despite  (C) However  (D) Because of\n(2) (A) Anyone  (B) No matter who  (C) Whoever  (D) Whomever",
           "hint_md": "(1) 觀察空格後方的 `limited space on the ground` 是名詞片語，不是完整子句；且語意上「空間有限」與「屋頂變成綠地」是讓步對比關係。\n(2) 觀察第二句的動詞是 `can enjoy`，空格必須擔任「整個主詞子句的複合連接詞」。",
@@ -247,7 +252,7 @@
           "answer_md": "(1) (B)；(2) (C)"
         },
         {
-          "example_id": "ex-05",
+          "example_id": "e3-2",
           "title": "範例 5：篇章結構「代名詞與邏輯詞」三明治定錨練習",
           "problem_md": "請為下列短文空格選出最適合的句子：\n> Microplastics have been detected in everything from deep-sea fish to bottled water. ____(1)____ Once inside the human bloodstream, these tiny particles may trigger chronic inflammation and disrupt hormone levels. Therefore, reducing single-use plastic is no longer merely an environmental slogan.\n\n選項：\n(A) In contrast, glass bottles are widely recycled around the world.\n(B) Recent studies even confirm that people unknowingly consume thousands of plastic fibers each week.\n(C) However, governments have already banned all plastic packaging.",
           "hint_md": "特別留意空格**後一句**的開頭：`Once inside the human bloodstream, these tiny particles...`（一旦進入人體血液，這些微粒……），思考空格必須先交代「微粒如何進入人體」。",
@@ -259,7 +264,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "______ wins the final match will represent our school in the national tournament next month.",
@@ -274,7 +279,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "______ busy Professor Lin is with her laboratory research, she always spares half an hour every Friday to mentor freshmen.",
@@ -289,7 +294,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "Students may sign up for ______ of the three workshops best suits their career goals before Friday.",
@@ -304,7 +309,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "克漏字邏輯判讀：*Many shoppers assume that eco-friendly products are always more expensive. ______, a recent consumer survey reveals that reusable items often save households hundreds of dollars each year.*",
@@ -319,7 +324,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-05",
+      "exercise_id": "ex5",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "句型改寫：請利用 `No matter...` 改寫下列句子，維持原意不變。\n原句：*Whatever difficulties you may encounter in a foreign country, remember to stay optimistic.*",

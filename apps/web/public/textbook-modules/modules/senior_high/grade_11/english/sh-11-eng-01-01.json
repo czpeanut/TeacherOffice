@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 11,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "1",
@@ -23,8 +24,10 @@
       "Not until",
       "108課綱"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 65
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -85,10 +88,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-partial-inversion-flow",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-1-1：句首出現否定詞或 Only 時的部分倒裝判斷流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[\"句首出現否定詞或 Only\"] --> B{\"後方直接接名詞當主詞嗎？\"}\n  B -->|\"是（如 Only Tom / No student）\"| C[\"不倒裝：直接接動詞\"]\n  B -->|\"否（副詞、片語或子句）\"| D{\"是否為 Not until 或 Only+子句？\"}\n  D -->|\"是\"| E[\"從屬子句不倒，主要子句倒裝\"]\n  D -->|\"否\"| F[\"立刻檢查助動詞/Be並移至主<br/>詞前\"]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[\"句首出現否定詞或 Only\"] --> B{\"後方直接接名詞當主詞嗎？\"}\n  B -->|\"是（如 Only Tom / No student）\"| C[\"不倒裝：直接接動詞\"]\n  B -->|\"否（副詞、片語或子句）\"| D{\"是否為 Not until 或 Only+子句？\"}\n  D -->|\"是\"| E[\"從屬子句不倒，主要子句倒裝\"]\n  D -->|\"否\"| F[\"立刻檢查助動詞/Be並移至主<br/>詞前\"]",
+          "alt_text": "句首出現否定詞或 Only 時的部分倒裝判斷流程圖"
         }
       ],
       "common_mistakes": [
@@ -107,7 +111,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：Not only... but also... 與時態助動詞判斷",
           "problem_md": "單選題：*Not only ______ the deadline, but she also submitted a report full of creative ideas.*\n(A) did Mia meet  (B) Mia met  (C) met Mia  (D) had Mia meet",
           "hint_md": "1. 句首出現 `Not only` 連接兩個獨立子句，須採用「前倒後不倒」的部分倒裝。\n2. 觀察後方子句 `submitted` 為過去簡單式，且 `meet` 為一般動詞，須借用過去式助動詞。",
@@ -115,7 +119,7 @@
           "answer_md": "(A)"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：Not until 的主從倒裝改寫",
           "problem_md": "句型改寫：請將下列句子改以 `Not until` 開頭，維持原意。\n*The rescue team did not find the missing hiker until the storm died down.*",
           "hint_md": "將 `not until the storm died down` 移至句首，注意從屬子句 `the storm died down` 維持正常語序，僅主要子句倒裝並移除 `not`。",
@@ -181,7 +185,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：地方副詞倒裝的主詞單複數與代名詞陷阱",
           "problem_md": "單選題：*Out of the dark cave ______, which startled the explorers.*\n(A) rushed a dozen bats  (B) a dozen bats rushed  (C) did a dozen bats rush  (D) rushed they",
           "hint_md": "1. 句首 `Out of the dark cave` 為地方副詞片語，觸發「全部倒裝」。\n2. 全部倒裝不可借用 `did`，且若主詞為代名詞 `they` 則不可倒裝。",
@@ -189,7 +193,7 @@
           "answer_md": "(A)"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：So... that... 強調倒裝句改寫",
           "problem_md": "句型改寫：*The lecture was so boring that half of the audience fell asleep.*\n請以 `So boring...` 開頭改寫此句。",
           "hint_md": "將 `So boring` 移至句首，後方接 `Be 動詞 + 主詞`。",
@@ -240,10 +244,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-cleft-vs-dummy-it",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 1-1-2：It is/was... that... 句型辨識「去頭去尾還原法」流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[\"遇到 It <br/>is/was + X + that + Y\"] --> T[\"暫時刪去 <br/>It is/was 與 that\"]\n  T --> C{\"X + Y 能否直接拼回完整句？\"}\n  C -->|\"可以（且語意完整）\"| R1[\"是強調句：X 為名詞或副詞\"]\n  C -->|\"不可以（缺少動詞或結構殘缺）\"| R2[\"是虛主詞句型：<br/>X 多為形容詞，that Y 為真主詞\"]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[\"遇到 It <br/>is/was + X + that + Y\"] --> T[\"暫時刪去 <br/>It is/was 與 that\"]\n  T --> C{\"X + Y 能否直接拼回完整句？\"}\n  C -->|\"可以（且語意完整）\"| R1[\"是強調句：X 為名詞或副詞\"]\n  C -->|\"不可以（缺少動詞或結構殘缺）\"| R2[\"是虛主詞句型：<br/>X 多為形容詞，that Y 為真主詞\"]",
+          "alt_text": "It is/was... that... 句型辨識「去頭去尾還原法」流程圖"
         }
       ],
       "common_mistakes": [
@@ -258,7 +263,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-05",
+          "example_id": "e3-1",
           "title": "範例 5：強調句連接詞與主詞動詞一致",
           "problem_md": "單選題：*It is you, rather than your younger brother, who ______ responsible for locking the laboratory door every evening.*\n(A) is  (B) are  (C) was  (D) were",
           "hint_md": "1. 這是一個強調句，`rather than your younger brother` 是插入的補充片語，真正被強調的主詞是 `you`。\n2. 注意後方時間副詞 `every evening` 顯示時態為現在簡單式。",
@@ -266,7 +271,7 @@
           "answer_md": "(B)"
         },
         {
-          "example_id": "ex-06",
+          "example_id": "e3-2",
           "title": "範例 6：去頭去尾還原法辨識強調句",
           "problem_md": "請判斷下列兩句何者為「強調句」，何者為「虛主詞 `It` 句型」？\n1. *It is clear that everyone needs enough sleep to stay focused.*\n2. *It is only through constant communication that a team can build trust.*",
           "hint_md": "試著將兩句中的 `It is` 和 `that` 遮住，檢查剩下的詞組是否能成為一個獨立完整的英文句子。",
@@ -278,7 +283,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "Rarely ______ such dedication from a young athlete, so the coach decided to invite her to the national training camp.",
@@ -293,7 +298,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "Look! On the top of the ancient tower ______ a golden bell that has been there for over three centuries.",
@@ -308,7 +313,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "It was not until the electricity went out during the typhoon ______ how much modern life relies on digital devices.",
@@ -323,7 +328,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "No sooner ______ the concert hall than the lights dimmed and the symphony began.",
@@ -338,7 +343,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-05",
+      "exercise_id": "ex5",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "句型轉換：請將以下句子改寫為以 `Only when...` 開頭的倒裝句。\n原句：*People truly value their freedom only when they are deprived of it.*",

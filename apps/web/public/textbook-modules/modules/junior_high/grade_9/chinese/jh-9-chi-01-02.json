@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "chinese",
     "subject_name": "國文",
     "unit_code": "1",
@@ -25,6 +26,8 @@
     ],
     "estimated_minutes": 50
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -73,7 +76,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-classical-syntax-flow",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：文言文句法拆解三步驟流程圖",
           "alt_text": "閱讀文言文時依序補出省略主詞、辨識特殊句式、調整語序並翻譯的步驟流程圖",
@@ -92,7 +95,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：特殊句式辨識與精準譯寫",
           "problem_md": "請判別下列四個文言文句子的**句式類型**，並將其還原為通順的白話文：\n1. 「牡丹，花之富貴者也。」（周敦頤〈愛蓮說〉）\n2. 「何陋之有？」（劉禹錫〈陋室銘〉）\n3. 「舌一吐而二蟲盡為所吞。」（沈復〈兒時記趣〉）\n4. 「（先帝）三顧臣於草廬之中，諮臣以當世之事。」（諸葛亮〈出師表〉）",
           "hint_md": "檢查句末「者……也」、疑問詞「何……之」、被動標誌「為……所」以及介詞結構位置。",
@@ -164,7 +167,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：虛詞「以」與「之」跨篇章詞義辨析",
           "problem_md": "比較下列各組文言文句子中「**以**」與「**之**」的意義是否相同：\n\n**（一）比較「以」字：**\n- 甲：不**以**物喜，不以己悲。（〈岳陽樓記〉）\n- 乙：愚**以**為宮中之事，事無大小，悉以咨之。（〈出師表〉）\n- 丙：屬予作文**以**記之。（〈岳陽樓記〉）\n\n**（二）比較「之」字：**\n- 丁：予獨愛蓮**之**出淤泥而不染。（〈愛蓮說〉）\n- 戊：何陋**之**有？（〈陋室銘〉）",
           "hint_md": "將選項代入白話文翻譯：試著替換為「因為」、「認為」、「用來/來」、「的」、「助詞(無義)」。",
@@ -224,7 +227,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：〈出師表〉選段文意推論與古今異義判讀",
           "problem_md": "閱讀下列〈出師表〉節錄文字，回答問題：\n> 「親賢臣，遠小人，此先漢所以興隆也；親小人，遠賢臣，此後漢所以傾頹也。先帝在時，每與臣論此事，未嘗不歎息痛恨於桓、靈也。」\n\n1. 文中的「痛恨」與「所以」應如何正確翻譯？\n2. 諸葛亮提出「先漢」與「後漢」歷史對比的主要用意為何？",
           "hint_md": "注意「痛恨」的古今異義，並思考諸葛亮寫給後主劉禪看的勸諫目的。",
@@ -236,7 +239,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列文言文句子中，何者屬於**「賓語提前」的倒裝句**？",
@@ -251,7 +254,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列各句「　」中的詞語，何者的意義**與現代白話文差異最大**（古今異義）？",
@@ -266,7 +269,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "下列各組句子中，「以」字的意義與用法，哪一組**前後相同**？",
@@ -281,7 +284,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "在范仲淹〈岳陽樓記〉中，「微斯人，吾誰與歸？」一句包含了一個**特殊句式**與一個**特殊詞義**，請寫出「微」字的字義，並將全句翻譯成通順的白話文。",

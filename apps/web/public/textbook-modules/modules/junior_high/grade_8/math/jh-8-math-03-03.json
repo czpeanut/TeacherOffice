@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "3",
@@ -21,11 +22,12 @@
       "線型函數",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 40
   },
   "prerequisites": [
     "jh-7-math-05-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -74,7 +76,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-linear-functions",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-1-1：一次函數 f(x) = 2x - 2（斜直線）與常數函數 g(x) = 3（水平線）",
           "alt_text": "坐標平面繪有斜直線 f(x)=2x-2 與水平線 g(x)=3 交於 (2.5, 3)",
@@ -93,14 +95,14 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：由兩點求線型函數解析式",
           "problem_md": "已知線型函數 $f(x) = ax + b$ 的圖形通過 $(1, 5)$ 與 $(-2, -4)$ 兩點，求 $f(x)$ 與 $f(3)$。",
           "solution_md": "1. 代入兩點得聯立方程式：$a + b = 5$ 與 $-2a + b = -4$。\n2. 兩式相減得 $3a = 9 \\implies a = 3$，代回得 $b = 2$。\n3. 故 $f(x) = 3x + 2$，$f(3) = 3(3) + 2 = 11$。",
           "answer_md": "$f(x)=3x+2$，$f(3)=11$"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：彈簧伸長量線型函數模型",
           "problem_md": "一彈簧原長 $10\\ \\text{cm}$，在彈性限度內掛 $4\\ \\text{kg}$ 重物時全長為 $18\\ \\text{cm}$。寫出全長 $y$ 與掛重 $x$ 的線型函數關係，並求掛 $7\\ \\text{kg}$ 時的全長。",
           "solution_md": "每 $1\\ \\text{kg}$ 伸長 $\\dfrac{18 - 10}{4} = 2\\ \\text{cm}$，故 $y = 2x + 10$；當 $x = 7$ 時，$y = 2(7) + 10 = 24\\ \\text{cm}$。",
@@ -161,7 +163,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：線型函數與兩軸圍成三角形面積",
           "problem_md": "求一次函數 $f(x) = -2x + 6$ 的圖形與 $x$ 軸、$y$ 軸所圍成的三角形面積。",
           "solution_md": "1. 令 $x = 0 \\implies y = 6$，交 $y$ 軸於 $(0, 6)$。\n2. 令 $y = 0 \\implies -2x + 6 = 0 \\implies x = 3$，交 $x$ 軸於 $(3, 0)$。\n3. 所圍三角形面積 $= \\dfrac{1}{2} \\times 3 \\times 6 = 9$。",
@@ -172,7 +174,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "basic",
@@ -187,7 +189,7 @@
       "explanation_md": "$f(3) = -6 + 7 = 1$，$f(1) = -2 + 7 = 5$，故 $f(3) - f(1) = 1 - 5 = -4$，選 (A)。"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",
@@ -202,7 +204,7 @@
       "explanation_md": "常數函數對任何 $x$ 輸出值皆為 $k$，故 $k + k = 16 \\implies k = 8$，因此 $g(0) = 8$，選 (B)。"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "fill_in",
       "answer_type": "fill_in",
       "level": "intermediate",
@@ -211,7 +213,7 @@
       "explanation_md": "圖形平行於 $y = 4x - 1$ 表示 $a = 4$；代入 $(2, 11)$ 得 $4(2) + b = 11 \\implies b = 3$。"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",

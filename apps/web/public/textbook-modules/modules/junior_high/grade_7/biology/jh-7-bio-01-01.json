@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "biology",
     "subject_name": "生物",
     "unit_code": "1",
@@ -21,9 +22,10 @@
       "胞器",
       "108課綱"
     ],
-    "estimated_minutes": 40
+    "estimated_minutes": 30
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -90,17 +92,18 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-cell-diagram",
+          "visual_id": "v1-1",
           "kind": "image_file",
           "caption": "圖 1-1-1：動物細胞（左）與植物細胞（右）構造比較示意圖",
           "asset_path": "assets/biology/animal_plant_cell.jpg",
           "alt_text": "左側為圓形不規則的動物細胞，右側為多邊形具細胞壁、葉綠體與大液胞的植物細胞"
         },
         {
-          "visual_id": "vis-cell-mermaid",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 1-1-2：植物細胞與動物細胞構造歸納心智圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[真核細胞] --> B[共同基本構造]\n  A --> C[植物細胞特有構造]\n  B --> B1[細胞膜：門戶控制進<br/>出]\n  B --> B2[細胞質：代謝反應場<br/>所]\n  B --> B3[細胞核：遺傳控制中<br/>心]\n  B --> B4[粒線體：呼吸作用發<br/>電廠]\n  C --> C1[細胞壁：纖維素支持<br/>保護]\n  C --> C2[葉綠體：光合作用製<br/>造葡萄糖]\n  C --> C3[大型中央液胞：維持<br/>膨壓與儲水]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[真核細胞] --> B[共同基本構造]\n  A --> C[植物細胞特有構造]\n  B --> B1[細胞膜：門戶控制進<br/>出]\n  B --> B2[細胞質：代謝反應場<br/>所]\n  B --> B3[細胞核：遺傳控制中<br/>心]\n  B --> B4[粒線體：呼吸作用發<br/>電廠]\n  C --> C1[細胞壁：纖維素支持<br/>保護]\n  C --> C2[葉綠體：光合作用製<br/>造葡萄糖]\n  C --> C3[大型中央液胞：維持<br/>膨壓與儲水]",
+          "alt_text": "植物細胞與動物細胞構造歸納心智圖"
         }
       ],
       "common_mistakes": [
@@ -115,14 +118,14 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：動植物細胞構造判別",
           "problem_md": "下表列出甲、乙、丙三種細胞的構造有無（「＋」表示有，「－」表示無）：\n- 甲：細胞壁（＋）、葉綠體（＋）、粒線體（＋）\n- 乙：細胞壁（＋）、葉綠體（－）、粒線體（＋）\n- 丙：細胞壁（－）、葉綠體（－）、粒線體（＋）\n請問甲、乙、丙依序最可能是哪種細胞？",
           "solution_md": "1. **甲**同時具有細胞壁與葉綠體，必為**植物綠色部位細胞**（如葉肉細胞）。\n2. **乙**有細胞壁但無葉綠體，應為**植物非綠色部位細胞**（如洋蔥表皮細胞或根部細胞）。\n3. **丙**無細胞壁與葉綠體但有粒線體，應為**動物細胞**（如口腔皮膜細胞）。",
           "answer_md": "甲：植物綠色部位細胞；乙：植物非綠色部位細胞；丙：動物細胞"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：細胞胞器功能配對",
           "problem_md": "植物在陽光下能製造葡萄糖，而所有細胞在夜間仍需分解葡萄糖以釋放能量維持生命。這兩個過程分別主要在哪兩種胞器中進行？",
           "solution_md": "1. 利用光能製造葡萄糖（光合作用）：**葉綠體**。\n2. 分解葡萄糖產生能量（呼吸作用）：**粒線體**（動、植物細胞皆具有粒線體）。",
@@ -133,7 +136,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "小美用顯微鏡觀察洋蔥表皮細胞與口腔皮膜細胞，下列哪一項構造是**兩者都看得到**的？",
@@ -148,7 +151,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "被稱為「細胞的發電廠」，負責進行呼吸作用以產生能量的胞器為何？",
@@ -163,7 +166,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",
@@ -178,7 +181,7 @@
       "explanation_md": "植物細胞外層有纖維素構成的細胞壁，能提供支撐與保護，防止細胞吸水過度而脹破。"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "answer_type": "fill_in",
       "level": "basic",

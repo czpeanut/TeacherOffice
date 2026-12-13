@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "4",
@@ -14,10 +15,21 @@
     "module_type": "core",
     "parent_section_id": null,
     "difficulty": 3,
-    "tags": ["銳角三角比", "正弦", "餘弦", "正切", "特別角", "平方關係", "108課綱"],
-    "estimated_minutes": 45
+    "tags": [
+      "銳角三角比",
+      "正弦",
+      "餘弦",
+      "正切",
+      "特別角",
+      "平方關係",
+      "108課綱"
+    ],
+    "estimated_minutes": 40
   },
-  "prerequisites": ["jh-9-math-01-02"],
+  "prerequisites": [
+    "jh-9-math-01-02"
+  ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -30,17 +42,37 @@
       "tables": [
         {
           "caption": "銳角特別角（30°、45°、60°）三角比速查表",
-          "headers": ["角度 $\\theta$", "$30{}^\\circ$", "$45{}^\\circ$", "$60{}^\\circ$"],
+          "headers": [
+            "角度 $\\theta$",
+            "$30{}^\\circ$",
+            "$45{}^\\circ$",
+            "$60{}^\\circ$"
+          ],
           "rows": [
-            ["$\\sin\\theta$", "$\\dfrac{1}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{3}}{2}$"],
-            ["$\\cos\\theta$", "$\\dfrac{\\sqrt{3}}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{1}{2}$"],
-            ["$\\tan\\theta$", "$\\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$", "$1$", "$\\sqrt{3}$"]
+            [
+              "$\\sin\\theta$",
+              "$\\dfrac{1}{2}$",
+              "$\\dfrac{\\sqrt{2}}{2}$",
+              "$\\dfrac{\\sqrt{3}}{2}$"
+            ],
+            [
+              "$\\cos\\theta$",
+              "$\\dfrac{\\sqrt{3}}{2}$",
+              "$\\dfrac{\\sqrt{2}}{2}$",
+              "$\\dfrac{1}{2}$"
+            ],
+            [
+              "$\\tan\\theta$",
+              "$\\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$",
+              "$1$",
+              "$\\sqrt{3}$"
+            ]
           ]
         }
       ],
       "visuals": [
         {
-          "visual_id": "vis-acute-trig-def",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 4-1-1：直角三角形對邊 a、鄰邊 b 與斜邊 c 的對應關係",
           "alt_text": "直角三角形 ABC，直角在 C，角 A 為 θ，標出對邊 a、鄰邊 b、斜邊 c",
@@ -55,14 +87,14 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：已知一邊與三角比求其餘兩邊",
           "problem_md": "在直角 $\\triangle ABC$ 中，$\\angle C = 90{}^\\circ$，已知 $\\sin A = \\dfrac{5}{13}$ 且 $\\overline{AB} = 26$，求 $\\overline{BC}$ 與 $\\cos A$、$\\tan A$。",
           "solution_md": "1. 由 $\\sin A = \\dfrac{\\overline{BC}}{\\overline{AB}} = \\dfrac{5}{13}$，得 $\\overline{BC} = 26 \\times \\dfrac{5}{13} = 10$。\n2. 由畢氏定理：$\\overline{AC} = \\sqrt{26^2 - 10^2} = 24$。\n3. 故 $\\cos A = \\dfrac{24}{26} = \\dfrac{12}{13}$，$\\tan A = \\dfrac{10}{24} = \\dfrac{5}{12}$。",
           "answer_md": "$\\overline{BC}=10$，$\\cos A=\\dfrac{12}{13}$，$\\tan A=\\dfrac{5}{12}$"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：仰角測量應用問題",
           "problem_md": "小宇在平地上測得某大樓頂端的仰角為 $30{}^\\circ$，朝大樓前進 $40$ 公尺後，再測得頂端仰角為 $60{}^\\circ$。若忽略測量者身高，求此大樓的高度。",
           "solution_md": "設大樓高為 $h$，前進後與大樓的水平距離為 $x$：\n1. 在 $60{}^\\circ$ 直角三角形中，$\\tan 60{}^\\circ = \\dfrac{h}{x} = \\sqrt{3} \\implies x = \\dfrac{h}{\\sqrt{3}}$。\n2. 在 $30{}^\\circ$ 直角三角形中，$\\tan 30{}^\\circ = \\dfrac{h}{40 + x} = \\dfrac{1}{\\sqrt{3}} \\implies \\sqrt{3}h = 40 + \\dfrac{h}{\\sqrt{3}}$。\n3. 整理得 $\\dfrac{2h}{\\sqrt{3}} = 40 \\implies h = 20\\sqrt{3}$ 公尺。",
@@ -81,17 +113,41 @@
       "tables": [
         {
           "caption": "銳角三角比變化趨勢與大小比較表",
-          "headers": ["函數", "$0{}^\\circ < \\theta < 45{}^\\circ$", "$\\theta = 45{}^\\circ$", "$45{}^\\circ < \\theta < 90{}^\\circ$", "單調性"],
+          "headers": [
+            "函數",
+            "$0{}^\\circ < \\theta < 45{}^\\circ$",
+            "$\\theta = 45{}^\\circ$",
+            "$45{}^\\circ < \\theta < 90{}^\\circ$",
+            "單調性"
+          ],
           "rows": [
-            ["$\\sin\\theta$", "$0 < \\sin\\theta < \\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{2}}{2} < \\sin\\theta < 1$", "嚴格遞增"],
-            ["$\\cos\\theta$", "$\\dfrac{\\sqrt{2}}{2} < \\cos\\theta < 1$", "$\\dfrac{\\sqrt{2}}{2}$", "$0 < \\cos\\theta < \\dfrac{\\sqrt{2}}{2}$", "嚴格遞減"],
-            ["$\\tan\\theta$", "$0 < \\tan\\theta < 1$", "$1$", "$\\tan\\theta > 1$", "嚴格遞增"]
+            [
+              "$\\sin\\theta$",
+              "$0 < \\sin\\theta < \\dfrac{\\sqrt{2}}{2}$",
+              "$\\dfrac{\\sqrt{2}}{2}$",
+              "$\\dfrac{\\sqrt{2}}{2} < \\sin\\theta < 1$",
+              "嚴格遞增"
+            ],
+            [
+              "$\\cos\\theta$",
+              "$\\dfrac{\\sqrt{2}}{2} < \\cos\\theta < 1$",
+              "$\\dfrac{\\sqrt{2}}{2}$",
+              "$0 < \\cos\\theta < \\dfrac{\\sqrt{2}}{2}$",
+              "嚴格遞減"
+            ],
+            [
+              "$\\tan\\theta$",
+              "$0 < \\tan\\theta < 1$",
+              "$1$",
+              "$\\tan\\theta > 1$",
+              "嚴格遞增"
+            ]
           ]
         }
       ],
       "visuals": [
         {
-          "visual_id": "vis-trig-monotone",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 4-1-2：0° 至 90° 間 sin θ、cos θ 與 tan θ 大小變化示意圖",
           "alt_text": "0度到90度區間內 sin 遞增、cos 遞減並於45度交會，tan 遞增且大於 sin",
@@ -106,7 +162,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：利用平方關係與完全平方求值",
           "problem_md": "設 $\\theta$ 為銳角，且 $\\sin\\theta + \\cos\\theta = \\dfrac{7}{5}$，求 $\\sin\\theta \\cos\\theta$ 與 $\\tan\\theta + \\dfrac{1}{\\tan\\theta}$ 之值。",
           "solution_md": "1. 將等式兩邊平方：$\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\dfrac{49}{25}$。\n2. 代入 $\\sin^2\\theta + \\cos^2\\theta = 1$，得 $1 + 2\\sin\\theta\\cos\\theta = \\dfrac{49}{25} \\implies \\sin\\theta\\cos\\theta = \\dfrac{12}{25}$。\n3. 由商數關係：$\\tan\\theta + \\dfrac{1}{\\tan\\theta} = \\dfrac{\\sin\\theta}{\\cos\\theta} + \\dfrac{\\cos\\theta}{\\sin\\theta} = \\dfrac{\\sin^2\\theta + \\cos^2\\theta}{\\sin\\theta\\cos\\theta} = \\dfrac{1}{12/25} = \\dfrac{25}{12}$。",
@@ -117,37 +173,52 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "basic",
       "question_md": "計算 $\\sin 30{}^\\circ \\cos 60{}^\\circ + \\tan 45{}^\\circ \\sin^2 45{}^\\circ$ 之值為何？",
-      "options": ["(A) $\\dfrac{3}{4}$", "(B) $1$", "(C) $\\dfrac{1}{2}$", "(D) $\\dfrac{5}{4}$"],
+      "options": [
+        "(A) $\\dfrac{3}{4}$",
+        "(B) $1$",
+        "(C) $\\dfrac{1}{2}$",
+        "(D) $\\dfrac{5}{4}$"
+      ],
       "answer": "(A)",
       "explanation_md": "原式 $= \\dfrac{1}{2} \\times \\dfrac{1}{2} + 1 \\times \\left(\\dfrac{\\sqrt{2}}{2}\\right)^2 = \\dfrac{1}{4} + \\dfrac{1}{2} = \\dfrac{3}{4}$，選 (A)。"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",
       "question_md": "比較 $a = \\sin 50{}^\\circ$、$b = \\cos 50{}^\\circ$、$c = \\tan 50{}^\\circ$ 三數的大小關係為何？",
-      "options": ["(A) $a > b > c$", "(B) $c > b > a$", "(C) $c > a > b$", "(D) $b > a > c$"],
+      "options": [
+        "(A) $a > b > c$",
+        "(B) $c > b > a$",
+        "(C) $c > a > b$",
+        "(D) $b > a > c$"
+      ],
       "answer": "(C)",
       "explanation_md": "$\\tan 50{}^\\circ > \\tan 45{}^\\circ = 1$；在 $45{}^\\circ < \\theta < 90{}^\\circ$ 時 $\\sin\\theta > \\cos\\theta$，故 $c > a > b$，選 (C)。"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",
       "question_md": "若 $\\theta$ 為銳角且 $\\tan\\theta = \\dfrac{3}{4}$，則 $\\dfrac{2\\sin\\theta - \\cos\\theta}{\\sin\\theta + 2\\cos\\theta}$ 之值為何？",
-      "options": ["(A) $\\dfrac{1}{5}$", "(B) $\\dfrac{2}{11}$", "(C) $\\dfrac{3}{10}$", "(D) $\\dfrac{5}{11}$"],
+      "options": [
+        "(A) $\\dfrac{1}{5}$",
+        "(B) $\\dfrac{2}{11}$",
+        "(C) $\\dfrac{3}{10}$",
+        "(D) $\\dfrac{5}{11}$"
+      ],
       "answer": "(B)",
       "explanation_md": "分子分母同除以 $\\cos\\theta$ 得 $\\dfrac{2\\tan\\theta - 1}{\\tan\\theta + 2} = \\dfrac{2(\\frac{3}{4}) - 1}{\\frac{3}{4} + 2} = \\dfrac{1/2}{11/4} = \\dfrac{2}{11}$，選 (B)。"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "answer_type": "fill_in",
       "level": "basic",

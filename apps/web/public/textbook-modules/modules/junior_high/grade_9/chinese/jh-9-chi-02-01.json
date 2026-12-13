@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "chinese",
     "subject_name": "國文",
     "unit_code": "2",
@@ -24,6 +25,8 @@
     ],
     "estimated_minutes": 50
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -72,14 +75,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-chart-reading-example",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-1-1：會考高頻陷阱示範——「閱讀總人數」與「年成長率」雙軸對照圖",
           "alt_text": "2021至2024年閱讀總人數長條圖逐年上升，但年成長率折線圖從25%下降至12%的雙軸示意圖",
           "code": "<svg viewBox=\"0 0 600 280\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <text x=\"300\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1f2937\">2021–2024 年閱讀總人數與年成長率對照圖</text>\n  <!-- Legend -->\n  <rect x=\"165\" y=\"32\" width=\"14\" height=\"10\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1\"/>\n  <text x=\"184\" y=\"41\" font-size=\"12\" fill=\"#374151\">閱讀總人數(萬人)</text>\n  <line x1=\"325\" y1=\"37\" x2=\"349\" y2=\"37\" stroke=\"#ea580c\" stroke-width=\"2.5\"/>\n  <circle cx=\"337\" cy=\"37\" r=\"3.5\" fill=\"#ea580c\"/>\n  <text x=\"355\" y=\"41\" font-size=\"12\" fill=\"#374151\">年成長率(%)</text>\n  <!-- Axis Titles -->\n  <text x=\"75\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">總人數(萬人)</text>\n  <text x=\"515\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#c2410c\">年成長率(%)</text>\n  <!-- Horizontal Gridlines (aligned to right axis 0%, 10%, 20%, 30%) -->\n  <line x1=\"75\" y1=\"70\" x2=\"515\" y2=\"70\" stroke=\"#e5e7eb\" stroke-width=\"1\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"75\" y1=\"120\" x2=\"515\" y2=\"120\" stroke=\"#e5e7eb\" stroke-width=\"1\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"75\" y1=\"170\" x2=\"515\" y2=\"170\" stroke=\"#e5e7eb\" stroke-width=\"1\" stroke-dasharray=\"4,4\"/>\n  <!-- Axes -->\n  <line x1=\"75\" y1=\"70\" x2=\"75\" y2=\"220\" stroke=\"#4b5563\" stroke-width=\"1.5\"/>\n  <line x1=\"515\" y1=\"70\" x2=\"515\" y2=\"220\" stroke=\"#4b5563\" stroke-width=\"1.5\"/>\n  <line x1=\"75\" y1=\"220\" x2=\"515\" y2=\"220\" stroke=\"#4b5563\" stroke-width=\"1.5\"/>\n  <!-- Left Y-axis Ticks (0 to 400) -->\n  <text x=\"67\" y=\"224\" text-anchor=\"end\" font-size=\"11\" fill=\"#1d4ed8\">0</text>\n  <text x=\"67\" y=\"186\" text-anchor=\"end\" font-size=\"11\" fill=\"#1d4ed8\">100</text>\n  <text x=\"67\" y=\"149\" text-anchor=\"end\" font-size=\"11\" fill=\"#1d4ed8\">200</text>\n  <text x=\"67\" y=\"111\" text-anchor=\"end\" font-size=\"11\" fill=\"#1d4ed8\">300</text>\n  <text x=\"67\" y=\"74\" text-anchor=\"end\" font-size=\"11\" fill=\"#1d4ed8\">400</text>\n  <!-- Right Y-axis Ticks (0% to 30%) -->\n  <text x=\"523\" y=\"224\" text-anchor=\"start\" font-size=\"11\" fill=\"#c2410c\">0%</text>\n  <text x=\"523\" y=\"174\" text-anchor=\"start\" font-size=\"11\" fill=\"#c2410c\">10%</text>\n  <text x=\"523\" y=\"124\" text-anchor=\"start\" font-size=\"11\" fill=\"#c2410c\">20%</text>\n  <text x=\"523\" y=\"74\" text-anchor=\"start\" font-size=\"11\" fill=\"#c2410c\">30%</text>\n  <!-- Bars (Reading Population) -->\n  <rect x=\"111\" y=\"190\" width=\"48\" height=\"30\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <text x=\"135\" y=\"209\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">80萬</text>\n  <rect x=\"221\" y=\"184\" width=\"48\" height=\"36\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <text x=\"245\" y=\"206\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">96萬</text>\n  <rect x=\"331\" y=\"179\" width=\"48\" height=\"41\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <text x=\"355\" y=\"203\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">110萬</text>\n  <rect x=\"441\" y=\"174\" width=\"48\" height=\"46\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <text x=\"465\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">123萬</text>\n  <!-- Line (Annual Growth Rate: 25%, 20%, 15%, 12%) -->\n  <polyline points=\"135,95 245,120 355,145 465,160\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\"/>\n  <circle cx=\"135\" cy=\"95\" r=\"4.5\" fill=\"#ea580c\"/>\n  <text x=\"135\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#c2410c\">25%</text>\n  <circle cx=\"245\" cy=\"120\" r=\"4.5\" fill=\"#ea580c\"/>\n  <text x=\"245\" y=\"109\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#c2410c\">20%</text>\n  <circle cx=\"355\" cy=\"145\" r=\"4.5\" fill=\"#ea580c\"/>\n  <text x=\"355\" y=\"134\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#c2410c\">15%</text>\n  <circle cx=\"465\" cy=\"160\" r=\"4.5\" fill=\"#ea580c\"/>\n  <text x=\"465\" y=\"149\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#c2410c\">12%</text>\n  <!-- X-axis Labels -->\n  <text x=\"135\" y=\"238\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">2021年</text>\n  <text x=\"245\" y=\"238\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">2022年</text>\n  <text x=\"355\" y=\"238\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">2023年</text>\n  <text x=\"465\" y=\"238\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">2024年</text>\n  <!-- Bottom Takeaway -->\n  <text x=\"300\" y=\"266\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">關鍵結論：年成長率雖逐年下滑，但因仍為正值，閱讀總人數持續攀升！</text>\n</svg>"
         },
         {
-          "visual_id": "vis-noncontinuous-steps",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 2-1-2：非連續文本圖表題解題流程圖",
           "alt_text": "依序閱讀題幹關鍵詞、掃描圖表標題與單位、比對數據趨勢與註解、排除過度推論選項的流程圖",
@@ -98,7 +101,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：雙軸統計圖真偽判讀演練",
           "problem_md": "依據上方的上方的雙軸對照圖，下列哪一項敘述**最符合**圖表資訊？\n\n- (A) 2021 年至 2024 年間，全國閱讀總人數呈現逐年減少的趨勢。\n- (B) 2023 年的年成長率低於 2022 年，因此 2023 年閱讀人數比 2022 年少。\n- (C) 2024 年的閱讀總人數為四年來最高，但其年成長率為四年來最低。\n- (D) 圖表顯示因為政府推動數位閱讀，促使 2024 年閱讀人數突破 120 萬。",
           "hint_md": "逐一比對長條圖（總人數）與折線圖（年成長率），並檢查選項是否出現圖表未提及的原因（無中生有）。",
@@ -164,7 +167,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：「先破後立」長文脈絡定位與主旨判讀",
           "problem_md": "閱讀下列短文，判斷作者的核心觀點為何：\n\n> 「在數位時代，許多家長認為讓孩子多看『短影音』科普知識，能快速累積龐大資訊量，比閱讀紙本長文更有效率。**然而**，認知心理學家的實驗指出，短影音高頻率的聲光切換雖能瞬間吸引注意力，卻會剝奪大腦『深度連結』與『停頓思考』的緩衝時間。久而久之，學習者看似接收了海量片段，實則難以建立完整的知識脈絡。**因此**，培養長文閱讀的耐性，正是守住深度思考力的關鍵防線。」\n\n1. 文中兩個粗體訊號詞（「然而」、「因此」）各自發揮什麼作用？\n2. 下列哪一句最能代表作者的真正主張？\n   - (A) 短影音科普比紙本長文更有效率。\n   - (B) 認知心理學實驗證明紙本長文缺乏聲光吸引力。\n   - (C) 短影音雖能快速吸睛，卻不利於建立完整知識脈絡，應重視長文閱讀以培養深度思考。",
           "hint_md": "先找出作者在「然而」之後提出的反駁依據，再看「因此」之後的結論句。",
@@ -214,7 +217,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-cross-text-matrix",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 2-1-3：跨文本比較分析流程圖",
           "alt_text": "先個別提煉甲文與乙文的立場和論據，再交叉比對共識分歧或互補關係，最後驗證跨文本選項的流程圖",
@@ -233,7 +236,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：雙文本（獨立書店轉型）立場比較與推論",
           "problem_md": "閱讀下列甲、乙兩段關於「獨立書店經營」的短文，回答問題：\n\n- **【甲文】**：面對網路書店折扣戰，獨立書店若仍只靠單純賣書，利潤根本不足以支付房租。因此，結合咖啡餐飲、手作課程與文創選物，打造「複合式空間體驗」，吸引年輕族群拍照打卡並延長停留時間，才是實體書店存活的務實之道。\n- **【乙文】**：近年不少書店轉型為網美咖啡廳，書架退居牆角淪為裝飾背景，令人憂心。真正能留住讀者的，不是拿鐵的拉花，而是店主精準的選書眼光，以及為社區居民舉辦讀書會、地方走讀所建立的人際信任與公共對話空間。\n\n1. 甲、乙兩文對於「實體書店結合餐飲與空間轉型」的態度有何差異？\n2. 兩文共同的前提或共識為何？",
           "hint_md": "先看甲文主張「複合式空間體驗」，再看乙文對「書架淪為背景」的擔憂，最後找出兩人都面對的共同處境。",
@@ -245,7 +248,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "閱讀統計圖表時，某市公布 2020 至 2024 年「大眾運輸使用人次年成長率」依序為 `+18%`、`+12%`、`+6%`、`+3%`。依據此數據，下列推論何者**正確**？",
@@ -260,7 +263,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "閱讀議論文或科普長文時，作者常在段落中寫出「一般人往往以為……，**殊不知**……」。請問「殊不知」在文章結構中扮演什麼角色？",
@@ -275,7 +278,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "閱讀下列甲、乙兩段文字，選出**最符合**兩文意旨的比較選項：\n\n- **【甲】**：生成式 AI 能在一分鐘內產出結構完整的文章草稿，大幅縮短資料彙整的時間，讓創作者把精力集中在創意發想與價值判斷上。\n- **【乙】**：若學習者過度依賴 AI 代筆，跳過了反覆構思、推敲字句與修改邏輯的「卡關過程」，大腦將難以內化組織語言的能力，最終只會產出千篇一律的平庸文字。",
@@ -290,7 +293,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "某新聞報導引述調查指出：「A 區有 70% 的國中生每週運動達三次，B 區僅有 45% 的國中生每週運動達三次，可見 A 區每週運動達三次的國中生『實際人數』一定比 B 區多。」請問這項推論有何邏輯漏洞？我們還需要什麼額外數據才能比較實際人數？",

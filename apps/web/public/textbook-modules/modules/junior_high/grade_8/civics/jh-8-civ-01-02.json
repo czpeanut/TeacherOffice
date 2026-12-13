@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "civics",
     "subject_name": "公民與社會",
     "unit_code": "1",
@@ -24,11 +25,12 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 35
   },
   "prerequisites": [
     "jh-8-civ-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -106,7 +108,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-five-powers-checks",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-2-1：總統、行政院與立法院之憲政互動與制衡關係圖",
           "alt_text": "總統、行政院與立法院三方箭頭互動圖，標示直接任命、覆議、不信任案與被動解散立法院",
@@ -129,7 +131,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：五院職權與制衡機制實務判斷",
           "problem_md": "某公立醫院院長疑似收受廠商回扣遭檢舉違法失職，同時審計報告指出衛生福利部在醫療器材採購流程上有嚴重行政疏失。此外，立法院日前三讀通過一項法律案，行政院認為該法窒礙難行。請分別指出：\n(1) 針對該醫院院長違法失職與衛福部採購疏失，監察院應分別行使何種職權？\n(2) 行政院對窒礙難行的法律案，經總統核可後可採取何種憲政程序？立法院若要維持原案，門檻為何？",
           "hint_md": "區分監察院對「人」與對「機關」的職權，並回想《憲法增修條文》第 3 條的覆議門檻。",
@@ -191,10 +193,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-local-gov-hierarchy",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-2-2：我國中央與地方政府架構層級圖（含地方自治團體判別）",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[中央政府：行政院與立法院] --> B[直轄市：市政府／市議會]\n  A --> C[縣：縣政府／縣議會]\n  A --> D[市：市政府／市議會]\n  B --> B1[一般區：區長官派，非自治團體]\n  B --> B2[山地原住民區：<br/>區長與代表民選，為自治團體]\n  C --> C1[鄉、鎮、縣轄市：<br/>公所／代表會，為自治團體]\n  D --> D1[一般區：區長官派，非自治團體]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[中央政府：行政院與立法院] --> B[直轄市：市政府／市議會]\n  A --> C[縣：縣政府／縣議會]\n  A --> D[市：市政府／市議會]\n  B --> B1[一般區：區長官派，非自治團體]\n  B --> B2[山地原住民區：<br/>區長與代表民選，為自治團體]\n  C --> C1[鄉、鎮、縣轄市：<br/>公所／代表會，為自治團體]\n  D --> D1[一般區：區長官派，非自治團體]",
+          "alt_text": "我國中央與地方政府架構層級圖（含地方自治團體判別）"
         }
       ],
       "common_mistakes": [
@@ -209,7 +212,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：均權制度與地方自治組織判斷",
           "problem_md": "小琪設籍於「彰化縣員林市」，她的表哥設籍於「新北市板橋區」，表姊則設籍於「新北市烏來區」。年底地方公職人員選舉時，三人各自戶籍所在地所能選舉產生的「基層行政首長與民意代表」（不含縣市層級）有何不同？",
           "hint_md": "先判別「縣轄市」、「一般直轄市區」與「直轄市山地原住民區」是否具有地方自治團體地位。",
@@ -221,7 +224,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "面對某位高階公務員被檢舉長期收受廠商賄賂且情節嚴重，有某中央機關經審查決議對該公務員提出「彈劾案」，並移送司法機關懲戒。請問提出彈劾案的機關與負責審理懲戒的機關分別為何？",
@@ -236,7 +239,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "依據我國《憲法》規定，若中央政府與地方政府對於某一項公共事務（例如河川跨縣市整治或地方稅目徵收）應由誰管轄發生爭議時，應交由哪一個機關解決？",
@@ -251,7 +254,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "當立法院因朝野對立，依《憲法增修條文》對行政院院長提出不信任案並獲得半數以上立法委員贊成通過時，接下來依法會發生下列哪一項程序？",
@@ -266,7 +269,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "我國現行地方自治制度中，下列哪一個行政區的行政首長是「由當地選民投票直接選出」，而非由上級政府市長或縣長指派？",

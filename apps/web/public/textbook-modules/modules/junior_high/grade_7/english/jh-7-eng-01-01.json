@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "1",
@@ -22,9 +23,10 @@
       "Wh問句",
       "108課綱"
     ],
-    "estimated_minutes": 40
+    "estimated_minutes": 50
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -124,10 +126,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-be-verb-choice",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-1-1：主詞判斷 Be 動詞（am / is / are）流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[檢查句子的主詞] --> Q1{主詞是 I 嗎?}\n  Q1 -->|是| A1[使用 am]\n  Q1 -->|否| Q2{主詞是 you 或 複數嗎?}\n  Q2 -->|是| A2[使用 are]\n  Q2 -->|否: 第三人稱單數 he/she/it/單數名詞| A3[使用 is]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[檢查句子的主詞] --> Q1{主詞是 I 嗎?}\n  Q1 -->|是| A1[使用 am]\n  Q1 -->|否| Q2{主詞是 you 或 複數嗎?}\n  Q2 -->|是| A2[使用 are]\n  Q2 -->|否: 第三人稱單數 he/she/it/單數名詞| A3[使用 is]",
+          "alt_text": "主詞判斷 Be 動詞（am / is / are）流程圖"
         }
       ],
       "common_mistakes": [
@@ -146,7 +149,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：人稱代名詞與 Be 動詞填空",
           "problem_md": "請填入正確的代名詞或 Be 動詞：\n1. Look at the boy. ____ name is Eric. ____ is my classmate.\n2. Amy and I ____ in Class 702. ____ teacher is Miss Lin.",
           "hint_md": "先判斷空格後面是否有「名詞」（有名詞通常填所有格），再判斷主詞是單數還是複數（`Amy and I` 代表「我們」）。",
@@ -218,7 +221,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：Be 動詞句型改寫",
           "problem_md": "依提示改寫句子：\n1. `Mr. Wang is a math teacher.`（改為否定句，用縮寫）\n2. `Are you from Taiwan?`（肯定簡答後再詳答）",
           "hint_md": "第 1 題在 `is` 後加 `not` 並縮寫；第 2 題注意肯定簡答不可縮寫。",
@@ -290,7 +293,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：依畫線部分造原問句",
           "problem_md": "請針對畫線部分造出正確的疑問句：\n1. My English teacher is **in the library**.\n2. Kevin is **twelve years old**.",
           "hint_md": "先判斷畫線部分是「地點」還是「年齡」，選出對應的疑問詞，再將 Be 動詞移到主詞前面。",
@@ -302,7 +305,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "A: Is that cute girl your cousin?\nB: Yes, ____. ____ name is Cindy.",
@@ -317,7 +320,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "A: ____ are your sisters?\nB: They are 10 and 15.",
@@ -332,7 +335,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "下列哪一個英文句子完全正確？",
@@ -347,7 +350,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "依提示改寫句子：`Jack and Leo are good friends.`（改為 Yes/No 疑問句並做**否定簡答**）",

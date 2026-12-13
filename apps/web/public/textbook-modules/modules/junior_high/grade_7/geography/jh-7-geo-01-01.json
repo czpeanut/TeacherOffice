@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "geography",
     "subject_name": "地理",
     "unit_code": "1",
@@ -23,9 +24,10 @@
       "等高線",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 35
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -94,7 +96,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-lat-lon-taiwan",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：地球經緯網、半區劃分與臺灣絕對位置示意圖",
           "alt_text": "地球經緯網圖，標示赤道、北回歸線、本初經線，以及位於北半球東半球的臺灣位置",
@@ -113,7 +115,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：跨時區飛機抵達時間計算",
           "problem_md": "臺灣（使用 $120^\\circ\\text{E}$ 時間）的小華於 10 月 1 日上午 $9:00$ 搭機前往英國倫敦（使用 $0^\\circ$ 時間），飛行時間為 $14$ 小時。請問飛機抵達倫敦時，倫敦當地時間為何？",
           "hint_md": "先算出臺灣與倫敦的時差（注意：倫敦在臺灣的西方），再加上飛行時間。",
@@ -164,7 +166,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-contour-profile",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-1-2：等高線地形圖（上）與沿 AB 剖面線地形側視圖（下）對照",
           "alt_text": "上方為閉合等高線圖，左側較疏右側較密，兩峰間為鞍部；下方為對應的緩坡、陡坡與雙峰剖面圖",
@@ -183,7 +185,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：比例尺實地距離換算",
           "problem_md": "在比例尺為 $1:50{,}000$ 的登山地圖上，小美量得登山口到山頂步道的圖上距離為 $6$ 公分。請問這段路程的實際水平距離為多少公里？",
           "hint_md": "先利用比例尺求出實際距離的公分數，再將公分換算為公尺（除以 $100$）與公里（再除以 $1{,}000$）。",
@@ -195,7 +197,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "臺灣本島有「北回歸線」通過下列哪兩個縣市，將臺灣分為熱帶與副熱帶氣候區？",
@@ -210,7 +212,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "小宇想規劃一次臺北西門町徒步美食之旅，希望在地圖上看到每一條巷弄與商家位置。他應該選擇下列哪一種比例尺的地圖最合適？",
@@ -225,7 +227,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "2026 年世界盃足球賽某場比賽在美國紐約（西五區，$75^\\circ\\text{W}$）當地時間 6 月 15 日 $20:00$ 開踢。住在臺灣（東八區，$120^\\circ\\text{E}$）的阿哲想觀看現場直播，他應該在臺灣時間幾月幾日幾點打開電視？",
@@ -240,7 +242,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "某登山地圖的比例尺為「圖上 $1$ 公分代表實際距離 $2$ 公里」，則改寫為數字法比例尺應為 $1 :$ ____。",

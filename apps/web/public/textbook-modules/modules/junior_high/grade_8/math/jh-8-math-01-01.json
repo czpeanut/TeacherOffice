@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "1",
@@ -23,8 +24,10 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 40
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -67,7 +70,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-square-of-sum",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：和的平方 $(a+b)^2 = a^2 + 2ab + b^2$ 面積幾何證明圖",
           "alt_text": "邊長為 a+b 的正方形分割為 a^2、b^2 兩個正方形與兩個 ab 長方形",
@@ -86,7 +89,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：利用和平方與差平方速算",
           "problem_md": "利用乘法公式計算下列各式的值：\n1. $203^2$\n2. $(99.5)^2$",
           "hint_md": "將底數拆成最接近的整百數與小數的加減。",
@@ -94,7 +97,7 @@
           "answer_md": "(1) $41209$；(2) $9900.25$"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：知二求一變形題",
           "problem_md": "已知 $a + b = 8$ 且 $ab = 12$，求：\n1. $a^2 + b^2$\n2. $(a - b)^2$",
           "hint_md": "善用 $a^2 + b^2 = (a+b)^2 - 2ab$ 與 $(a-b)^2 = (a+b)^2 - 4ab$。",
@@ -140,7 +143,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-diff-of-squares",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-1-2：數值計算題乘法公式選用流程圖",
           "alt_text": "判斷題目形式為單數平方或兩數相乘或兩平方相減的決策流程圖",
@@ -155,7 +158,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：利用平方差計算分數與大數乘積",
           "problem_md": "計算下列各式的值：\n1. $2005 \\times 1995 - 1999^2$\n2. $\\frac{397^2 - 203^2}{397 - 203}$",
           "hint_md": "先觀察兩數的平均數，或直接對分子使用 $a^2 - b^2 = (a+b)(a-b)$ 約分。",
@@ -167,7 +170,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一個等式是**正確**的？",
@@ -182,7 +185,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "利用乘法公式計算 $204^2 - 196^2 =$ ？",
@@ -191,7 +194,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "已知 $x - y = 5$ 且 $xy = 6$，請求出 $(1)\\ x^2 + y^2$ 與 $(2)\\ (x+y)^2$ 的值。",

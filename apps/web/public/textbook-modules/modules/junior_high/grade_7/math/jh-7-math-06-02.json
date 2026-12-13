@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "6",
@@ -21,12 +22,13 @@
       "不等式應用",
       "108課綱"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 40
   },
   "prerequisites": [
     "jh-7-math-03-02",
     "jh-7-math-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -75,7 +77,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-inequality-line",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 6-2-1：不等式 x > -1（空心向右）與 x ≤ 2（實心向左）的數線圖示",
           "alt_text": "上數線標示 x > -1 在 -1 畫空心圈向右，下數線標示 x <= 2 在 2 畫實心點向左",
@@ -90,7 +92,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：不等式列式與檢驗解",
           "problem_md": "某遊樂設施規定：「身高須滿 $110$ 公分（含）以上，且未滿 $190$ 公分才能搭乘」。\n(1) 設身高為 $x$ 公分，請用不等式表示可搭乘的範圍。\n(2) 身高 $110$ 公分與 $190$ 公分的人是否都能搭乘？",
           "solution_md": "(1) 「$110$ 公分（含）以上」為 $x \\ge 110$；「未滿 $190$ 公分」為 $x < 190$，合併記為 **$110 \\le x < 190$**。\n(2) $110$ 公分符合（可搭）；$190$ 公分不符合（因未滿不含 $190$，不可搭）。",
@@ -145,7 +147,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：去分母與負係數變號求解",
           "problem_md": "解不等式 $\\frac{x - 1}{2} - \\frac{2x + 3}{3} \\ge 1$。",
           "hint_md": "先兩邊同乘正數 $6$ 去分母（方向不變），最後除以負係數時才轉向！",
@@ -153,7 +155,7 @@
           "answer_md": "$x\\le-15$"
         },
         {
-          "example_id": "ex-03",
+          "example_id": "e2-2",
           "title": "範例 3：生活購物優惠比較應用題",
           "problem_md": "某風景區門票每人 $150$ 元，若一次購買 $20$ 人（含）以上的團體票，全部門票可打八折。請問至少要多少人（少於 $20$ 人時）去買團體票，才會比買個人票更便宜？",
           "solution_md": "1. 設共有 $x$ 人（$x < 20$）。\n   - 買個人票總價：$150x$ 元。\n   - 改買 $20$ 張團體票打八折總價：$150 \\times 20 \\times 0.8 = 2400$ 元。\n2. 題意要求「買團體票**更便宜**」（即團體票總價 $<$ 個人票總價）：\n$$2400 < 150x \\implies 150x > 2400 \\implies x > 16$$\n3. 因為 $x$ 必須是正整數且大於 $16$（不含 $16$，因 $16$ 人買個人票剛好也是 $2400$ 元），所以最少需 **$17$ 人**。",
@@ -164,7 +166,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "解一元一次不等式 $-4x + 7 > 19$，其解為何？",
@@ -179,7 +181,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "不等式 $5x - 3 \\le 2x + 11$ 的最大整數解為何？",
@@ -188,7 +190,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "小銘前三次數學小考成績分別為 $78, 84, 82$ 分。若他希望四次小考的平均分數**至少**達到 $85$ 分，則第四次小考最少要考幾分？",
@@ -203,7 +205,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "滿足不等式 $2(x - 3) < 5x + 3$ 的**最小負整數**為何？",

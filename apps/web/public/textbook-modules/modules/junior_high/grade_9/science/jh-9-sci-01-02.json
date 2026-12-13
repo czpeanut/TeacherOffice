@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "science",
     "subject_name": "自然（理化／地科）",
     "unit_code": "1",
@@ -22,11 +23,12 @@
       "作用力與反作用力",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 30
   },
   "prerequisites": [
     "jh-9-sci-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -90,7 +92,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-newton-2nd-law",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-2-1：水平拉力 F 與摩擦力 f 共同作用下的力圖與 F-a 關係圖",
           "alt_text": "物體 m 受向右拉力 F 與向左摩擦力 f，右側繪製合力 F 與加速度 a 的正比斜線圖",
@@ -99,14 +101,14 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：含摩擦力的牛頓第二定律計算",
           "problem_md": "質量 $2\\ \\text{kg}$ 的木塊靜置於水平桌面上，今施以水平向右 $10\\ \\text{N}$ 的拉力，若木塊與桌面間的動摩擦力為 $4\\ \\text{N}$，求木塊獲得的加速度大小。",
           "solution_md": "1. 計算水平方向合力：$\\text{合力} = F - f = 10 - 4 = 6\\ \\text{N}$（向右）。\n2. 代入 $\\text{合力} = ma$：\n$$6 = 2 \\times a \\implies a = 3\\ \\text{m/s}^2$$",
           "answer_md": "$3\\ \\text{m/s}^2$"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：F-a 關係圖判讀質量",
           "problem_md": "甲、乙兩物體在光滑水平面上受不同水平定力作用，若甲質量為 $3\\ \\text{kg}$，施力 $12\\ \\text{N}$；乙質量為 $6\\ \\text{kg}$，施力 $12\\ \\text{N}$，試比較兩者加速度之比。",
           "solution_md": "依 $a = \\dfrac{F}{m}$：\n1. 甲之加速度 $a_甲 = \\dfrac{12}{3} = 4\\ \\text{m/s}^2$。\n2. 乙之加速度 $a_乙 = \\dfrac{12}{6} = 2\\ \\text{m/s}^2$。\n3. 故 $a_甲 : a_乙 = 4 : 2 = 2 : 1$（受力相同時，加速度與質量成反比）。",
@@ -127,7 +129,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "一本書靜置在水平桌面上，下列哪一對力屬於「作用力與反作用力」？",
@@ -142,7 +144,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "質量 $5\\ \\text{kg}$ 的物體在光滑水平面上受 $20\\ \\text{N}$ 的水平定力作用，若從靜止開始運動，則 $4$ 秒後的速度為多少 $\\text{m/s}$？",
@@ -151,7 +153,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "basic",
@@ -166,7 +168,7 @@
       "explanation_md": "(A)(B)(C) 皆為物體保持原運動狀態的慣性現象；(D) 為牛頓第三運動定律（作用力與反作用力）。"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "answer_type": "calculation",
       "level": "intermediate",

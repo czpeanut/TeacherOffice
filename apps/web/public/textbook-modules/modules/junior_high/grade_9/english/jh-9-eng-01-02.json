@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "1",
@@ -22,8 +23,10 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 45
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -84,10 +87,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-passive-transform",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：主動語態改寫被動語態判斷與轉換流程",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[主動句 S + V + O] --> B{動詞是否為及物動詞?}\n  B -->|否 e.g. happen, die| X[無被動語態!]\n  B -->|是| C[1. 原受詞 O 移作新主詞]\n  C --> D[2. 依時態將 <br/>V 改為 be + p.p.]\n  D --> E{原動詞為使役/感官?}\n  E -->|是| F[後方原形 V 須補上 to]\n  E -->|否| G[3. 原主詞依需要改為 <br/>by S]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[主動句 S + V + O] --> B{動詞是否為及物動詞?}\n  B -->|否 e.g. happen, die| X[無被動語態!]\n  B -->|是| C[1. 原受詞 O 移作新主詞]\n  C --> D[2. 依時態將 <br/>V 改為 be + p.p.]\n  D --> E{原動詞為使役/感官?}\n  E -->|是| F[後方原形 V 須補上 to]\n  E -->|否| G[3. 原主詞依需要改為 <br/>by S]",
+          "alt_text": "主動語態改寫被動語態判斷與轉換流程"
         }
       ],
       "common_mistakes": [
@@ -102,7 +106,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：時態與被動語態綜合判別",
           "problem_md": "單選題：*Look! A new bridge ______ across the river right now, and it ______ next year.*\n(A) is building; will finish  (B) is being built; will be finished  (C) has built; finishes  (D) was built; is finished",
           "hint_md": "注意主詞「橋 (`bridge`)」是「被建造 / 被完成」，且前後有時間提示 `right now` 與 `next year`。",
@@ -110,7 +114,7 @@
           "answer_md": "(B)"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：使役動詞被動還原 to",
           "problem_md": "改寫為被動語態：*The coach made the players run five kilometers every morning.*",
           "hint_md": "主動句中的使役動詞 `made` 後接原形動詞 `run`，改為被動時須將不定詞 `to` 還原。",
@@ -160,10 +164,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-noun-clause-order",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-2-2：間接問句轉換與語序檢核流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  Q[將疑問句放入主要子句] --> YN{原句是 Yes/No 問句?}\n  YN -->|是| W[加上 whether <br/>或 if + S + V]\n  YN -->|否 Wh- 問句| SUB{疑問詞本身是主詞?}\n  SUB -->|是 e.g. Who broke it| KEEP[語序不變 直接嵌入]\n  SUB -->|否| FIX[改成 wh- <br/>+ S + V 並移除 do/does/did]\n  FIX --> INS{主句含 Do you think/guess?}\n  INS -->|是| FRONT[將疑問詞移至全句最前面]\n  INS -->|否| END[依主句句尾決定標點符號]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  Q[將疑問句放入主要子句] --> YN{原句是 Yes/No 問句?}\n  YN -->|是| W[加上 whether <br/>或 if + S + V]\n  YN -->|否 Wh- 問句| SUB{疑問詞本身是主詞?}\n  SUB -->|是 e.g. Who broke it| KEEP[語序不變 直接嵌入]\n  SUB -->|否| FIX[改成 wh- <br/>+ S + V 並移除 do/does/did]\n  FIX --> INS{主句含 Do you think/guess?}\n  INS -->|是| FRONT[將疑問詞移至全句最前面]\n  INS -->|否| END[依主句句尾決定標點符號]",
+          "alt_text": "間接問句轉換與語序檢核流程圖"
         }
       ],
       "common_mistakes": [
@@ -178,7 +183,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：間接問句語序與助動詞還原",
           "problem_md": "單選題：*Could you tell me ______?*\n(A) what time does the movie start  (B) what time the movie starts  (C) when will the movie start  (D) how did you get to the theater",
           "hint_md": "名詞子句必須符合「疑問詞 + 主詞 + 動詞」，不可保留問句助動詞 `does / did` 或將 `will` 置於主詞前。",
@@ -186,7 +191,7 @@
           "answer_md": "(B)"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：雙重 `if` 辨析（是否 vs. 如果）",
           "problem_md": "單選題：*I am not sure if Jenny ______ to the party tonight. If she ______, I will tell you right away.*\n(A) comes; comes  (B) will come; will come  (C) will come; comes  (D) comes; will come",
           "hint_md": "第一個 `if` 在 `not sure` 之後，意為「是否」；第二個 `if` 在條件子句，意為「如果」。",
@@ -198,7 +203,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "These photos ______ by my uncle when he traveled in Europe ten years ago.",
@@ -213,7 +218,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "Nobody knows ______ happened to the old house last night.",
@@ -228,7 +233,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "Because of the heavy rain, all the students were made ______ inside the classroom during the break.",
@@ -243,7 +248,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "______ worries the teacher most is ______ some students spend too much time on smartphones.",

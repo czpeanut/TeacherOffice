@@ -1,0 +1,325 @@
+{
+  "id": "sh-12-phy-02-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "下",
+    "course_type": "加深加廣選修",
+    "subject": "physics",
+    "subject_name": "物理",
+    "unit_code": "2",
+    "unit_title": "選修物理 IV–V：電磁現象與量子現象",
+    "section_code": "2-3",
+    "section_title": "近代物理專題（光電效應、康普頓散射、物質波與能階躍遷）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "選修物理V",
+      "光電效應",
+      "康普頓散射",
+      "物質波",
+      "波耳氫原子",
+      "能階躍遷"
+    ],
+    "estimated_minutes": 60
+  },
+  "learning_objectives": [
+    "理解古典波動理論在解釋光電效應時的困境，並能運用愛因斯坦光量子論與光電方程式計算截止電壓、功函數與底限頻率",
+    "掌握康普頓散射的動量與能量守恆分析，了解波長偏移與散射角的關係及光子的粒子性證據",
+    "應用德布羅意物質波公式計算粒子波長，並能以波耳氫原子模型與駐波條件解析原子能階躍遷與光譜系"
+  ],
+  "prerequisites": [],
+  "prerequisite_notes": [
+    "電磁波譜與光速、頻率、波長關係",
+    "動量守恆與能量守恆定律",
+    "圓周運動與駐波共振條件"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：光電效應、愛因斯坦光量子論與康普頓散射",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **光子能量與動量**：$E = hf = \\dfrac{hc}{\\lambda}$，$p = \\dfrac{h}{\\lambda} = \\dfrac{E}{c}$，常用換算 $hc \\approx 1240\\ \\text{eV}\\cdot\\text{nm}$。\n2. **愛因斯坦光電方程式**：\n   $$K_{\\max} = hf - W = hf - hf_0 = eV_s$$\n其中 $W = hf_0 = \\dfrac{hc}{\\lambda_0}$ 為金屬**功函數**，$f_0$ 為**底限頻率**，$V_s$ 為**截止電壓**。\n3. **康普頓散射波長偏移**：\n   $$\\Delta\\lambda = \\lambda' - \\lambda = \\frac{h}{m_e c}(1 - \\cos\\theta)$$\n其中電子康普頓波長 $\\lambda_C = \\dfrac{h}{m_e c} \\approx 2.43 \\times 10^{-3}\\ \\text{nm}$。"
+      },
+      "markdown_content": "### 一、光電效應與光量子假說\n當頻率夠高的光照射金屬表面時，會使金屬中的電子逸出成為**光電子**。實驗觀測結果無法以古典電磁波理論解釋，愛因斯坦於 1905 年提出**光量子論**成功破解三大難題：\n- **存在底限頻率 $f_0$**：單顆光子僅能將全部能量 $hf$ 一次交給單顆電子，只有當 $hf \\ge W$（即 $f \\ge f_0$）時，電子才能克服金屬束縛而逸出。\n- **最大動能與光強度無關**：提高照射光頻率會線性增加光電子最大動能 $K_{\\max}$；在 $f > f_0$ 前提下，增加**光強度**代表單位時間光子數增加，僅會成比例增加**飽和光電流**（每秒逸出的光電子數），不影響 $K_{\\max}$。\n- **瞬間發射**：只要 $f > f_0$，即使極微弱的光線照射，光子與電子碰撞幾乎瞬間發生（$< 10^{-9}\\ \\text{s}$），無需累積能量。\n\n### 二、康普頓散射（Compton Scattering）\n1923 年康普頓以單色 X 射線照射石墨靶，發現散射後的 X 射線除了原波長 $\\lambda$ 外，還出現波長較長的 $\\lambda'$，且波長差 $\\Delta\\lambda$ 僅取決於**散射角 $\\theta$**。將此現象視為「**光子與靜止自由電子發生彈性碰撞**」，同時滿足能量守恆與動量守恆，即可推導出 $\\Delta\\lambda = \\dfrac{h}{m_e c}(1 - \\cos\\theta)$。由於電子獲得反衝動能，散射光子能量減少、波長變長，直接證明光子具有動量 $p = \\dfrac{h}{\\lambda}$。",
+      "tables": [
+        {
+          "caption": "古典電磁波理論與愛因斯坦光量子論對光電效應預測之比較表",
+          "headers": [
+            "物理現象",
+            "古典電磁波理論預測",
+            "愛因斯坦光量子論預測與實驗事實"
+          ],
+          "rows": [
+            [
+              "照射光頻率門檻",
+              "任何頻率只要強度夠大皆可逸出",
+              "必須滿足 $f \\ge f_0$（與強度無關）"
+            ],
+            [
+              "光電子最大動能 $K_{\\max}$",
+              "光強度愈強，電場振幅愈大，$K_{\\max}$ 愈大",
+              "$K_{\\max} = hf - W$，僅與頻率有關，與強度無關"
+            ],
+            [
+              "發射延遲時間",
+              "弱光下需長時間累積能量",
+              "瞬間發射（約 $10^{-9}\\ \\text{s}$ 內）"
+            ],
+            [
+              "飽和光電流大小",
+              "隨光強度增加而變大",
+              "光子數愈多，飽和光電流愈大（$f \\ge f_0$ 時）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 2-3-1：不同金屬之光電子最大動能與入射光頻率關係圖（斜率均為普朗克常數 h）",
+          "alt_text": "繪製金屬 A 與金屬 B 的 Kmax 對頻率 f 直線圖，兩條直線平行斜率皆為 h，與橫軸交點為底限頻率 f0A 與 f0B，延伸至縱軸交於負功函數 -WA 與 -WB",
+          "code": "<svg viewBox=\"0 0 540 260\" width=\"540\" height=\"260\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrowAxis\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#334155\"/></marker>\n  </defs>\n  <line x1=\"70\" y1=\"130\" x2=\"500\" y2=\"130\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arrowAxis)\"/>\n  <line x1=\"90\" y1=\"245\" x2=\"90\" y2=\"20\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arrowAxis)\"/>\n  <text x=\"508\" y=\"135\" font-size=\"13\" fill=\"#1e293b\">f</text>\n  <text x=\"96\" y=\"25\" font-size=\"13\" fill=\"#1e293b\">K<tspan dy=\"3\" font-size=\"80%\">max</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"76\" y=\"145\" font-size=\"12\" fill=\"#475569\">0</text>\n  <line x1=\"90\" y1=\"185\" x2=\"200\" y2=\"130\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"200\" y1=\"130\" x2=\"400\" y2=\"30\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <line x1=\"90\" y1=\"225\" x2=\"280\" y2=\"130\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"280\" y1=\"130\" x2=\"460\" y2=\"40\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <circle cx=\"200\" cy=\"130\" r=\"4\" fill=\"#2563eb\"/>\n  <circle cx=\"280\" cy=\"130\" r=\"4\" fill=\"#dc2626\"/>\n  <text x=\"200\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\">f<tspan dy=\"3\" font-size=\"80%\">0A</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"280\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"#dc2626\">f<tspan dy=\"3\" font-size=\"80%\">0B</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"78\" y=\"189\" text-anchor=\"end\" font-size=\"12\" fill=\"#2563eb\">-W<tspan dy=\"3\" font-size=\"80%\">A</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"78\" y=\"229\" text-anchor=\"end\" font-size=\"12\" fill=\"#dc2626\">-W<tspan dy=\"3\" font-size=\"80%\">B</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"340\" y=\"48\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">金屬 A</text>\n  <text x=\"420\" y=\"78\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">金屬 B</text>\n  <rect x=\"290\" y=\"178\" width=\"210\" height=\"46\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"302\" y=\"198\" font-size=\"12\" fill=\"#1e293b\">兩直線平行，斜率皆等於 h</text>\n  <text x=\"302\" y=\"216\" font-size=\"12\" fill=\"#475569\">功函數關係：W<tspan dy=\"3\" font-size=\"80%\">B</tspan><tspan dy=\"-3\"> &gt; W</tspan><tspan dy=\"3\" font-size=\"80%\">A</tspan><tspan dy=\"-3\"></tspan></text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "入射光波長愈長或強度愈強，逸出的光電子最大動能就愈大。",
+          "correction": "錯！光子能量 $E = \\dfrac{hc}{\\lambda}$，波長愈長代表頻率愈低，光子能量反而變小；而光強度僅決定光子數目，不影響單顆光子能量，故最大動能僅隨頻率 $f$ 線性增加。"
+        },
+        {
+          "myth": "康普頓散射中，無論入射光為紅外線或 X 射線，波長偏移量百分比都一樣顯著。",
+          "correction": "錯！絕對波長偏移量 $\\Delta\\lambda = \\lambda_C(1 - \\cos\\theta)$ 最大僅約 $0.00486\\ \\text{nm}$，僅對波長相近的 X 射線或 $\\gamma$ 射線才明顯；對數百奈米的可見光而言，相對變化微乎其微。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：光電效應之截止電壓與底限波長計算",
+          "problem_md": "某金屬的功函數為 $W = 2.2\\ \\text{eV}$。今以波長 $\\lambda = 310\\ \\text{nm}$ 的單色紫外光照射此金屬表面（取 $hc \\approx 1240\\ \\text{eV}\\cdot\\text{nm}$），試求：\n(1) 該金屬的底限波長 $\\lambda_0$ 為多少奈米？\n(2) 逸出光電子的最大動能 $K_{\\max}$ 與截止電壓 $V_s$ 各為多少？",
+          "hint_md": "利用 $W = \\dfrac{hc}{\\lambda_0}$ 求底限波長，再由 $K_{\\max} = \\dfrac{hc}{\\lambda} - W = eV_s$ 求解。",
+          "solution_md": "1. **求底限波長 $\\lambda_0$**：\n   $$\\lambda_0 = \\frac{hc}{W} = \\frac{1240}{2.2} \\approx 563.6\\ \\text{nm}$$\n2. **求光電子最大動能與截止電壓**：\n入射光子能量 $E = \\dfrac{1240}{310} = 4.0\\ \\text{eV}$。\n   $$K_{\\max} = E - W = 4.0 - 2.2 = 1.8\\ \\text{eV}$$\n由 $K_{\\max} = eV_s$，得截止電壓 $V_s = 1.8\\ \\text{V}$。",
+          "answer_md": "(1) $\\lambda_0 \\approx 563.6\\ \\text{nm}$；(2) $K_{\\max} = 1.8\\ \\text{eV}$，$V_s = 1.8\\ \\text{V}$"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：康普頓散射之波長偏移與電子反衝動能",
+          "problem_md": "波長為 $\\lambda = 0.0500\\ \\text{nm}$ 的 X 射線光子與靜止自由電子發生康普頓散射，測得散射角為 $\\theta = 60^\\circ$（已知電子康普頓波長 $\\lambda_C = \\dfrac{h}{m_e c} \\approx 2.43 \\times 10^{-3}\\ \\text{nm}$）。試求散射後光子的波長 $\\lambda'$，並判斷散射後光子能量與波長的變化趨勢。",
+          "hint_md": "直接代入康普頓散射公式 $\\Delta\\lambda = \\lambda_C (1 - \\cos\\theta)$。",
+          "solution_md": "1. **計算波長偏移量 $\\Delta\\lambda$**：\n   $$\\Delta\\lambda = \\lambda_C (1 - \\cos 60^\\circ) = (2.43 \\times 10^{-3}) \\times (1 - 0.5) = 1.215 \\times 10^{-3}\\ \\text{nm}$$\n2. **求散射後波長 $\\lambda'$**：\n   $$\\lambda' = \\lambda + \\Delta\\lambda = 0.0500 + 0.001215 \\approx 0.0512\\ \\text{nm}$$\n因電子獲得反衝動能，散射光子能量下降、波長變長。",
+          "answer_md": "$\\lambda' \\approx 0.0512\\ \\text{nm}$；散射後光子能量下降、波長變長"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：德布羅意物質波與電子繞射實驗",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **德布羅意物質波波長**：$\\lambda = \\dfrac{h}{p} = \\dfrac{h}{mv} = \\dfrac{h}{\\sqrt{2mK}}$\n2. **電子經電位差 $V$ 由靜止加速後之物質波波長**：\n   $$\\lambda = \\frac{h}{\\sqrt{2m_e eV}} \\approx \\frac{1.226}{\\sqrt{V}}\\ \\text{nm} \\quad (V\\ \\text{單位為伏特})$$\n3. **波耳圓軌道駐波條件**：$2\\pi r = n\\lambda \\quad (n = 1, 2, 3, \\dots)$"
+      },
+      "markdown_content": "### 一、波粒二象性與物質波假說\n1924 年德布羅意（de Broglie）提出對稱性假設：既然光波具有粒子性，那麼所有具有動量 $p$ 的實物粒子（如電子、質子、中子）也應具有波動性，其對應波長為 $\\lambda = \\dfrac{h}{p}$。\n- **實驗驗證**：1927 年戴維森與革末（Davisson & Germer）以低速電子束垂直射向鎳單晶表面，發現散射電子強度在特定角度出現明顯的極大與極小值，完全符合布拉格繞射條件 $2d\\sin\\theta = n\\lambda$，證實電子確實具有波動性。\n- **應用實例**：**電子顯微鏡**利用高壓加速電子產生極短的物質波波長（遠小於可見光波長 $400\\text{–}700\\ \\text{nm}$），大幅突破光學繞射極限，使解析度提升至原子尺度。\n\n### 二、物質波與原子穩定軌道\n若將電子在原子核外圓周運動視為駐波，為了不因自我干涉相消而輻射能量，圓周長必須恰為物質波波長的整數倍：\n$$2\\pi r = n\\lambda = n\\frac{h}{mv} \\implies mvr = n\\frac{h}{2\\pi}$$\n此式恰與波耳提出的**角動量量子化條件**完全吻合，為原子能階的離散性提供了波動物理基礎。",
+      "tables": [
+        {
+          "caption": "光子（電磁波）與非相對論實物粒子之能量、動量與波長公式對照表",
+          "headers": [
+            "物理量",
+            "光子（靜止質量為 0）",
+            "非相對論實物粒子（質量 m）"
+          ],
+          "rows": [
+            [
+              "能量與動量關係",
+              "$E = pc$",
+              "$K = \\dfrac{p^2}{2m}$"
+            ],
+            [
+              "波長與能量關係",
+              "$\\lambda = \\dfrac{hc}{E}$",
+              "$\\lambda = \\dfrac{h}{\\sqrt{2mK}}$"
+            ],
+            [
+              "能量變為 4 倍時波長變化",
+              "波長變為原來的 $\\dfrac{1}{4}$",
+              "波長變為原來的 $\\dfrac{1}{2}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 2-3-2：圓形軌道上電子物質波形成穩定駐波（n = 4 示意）與破壞性相消對比",
+          "alt_text": "左側展示 n=4 時圓周長恰等於四個物質波波長而形成閉合駐波，右側展示非整數波長時波首尾不相接而自我相消",
+          "code": "<svg viewBox=\"0 0 540 230\" width=\"540\" height=\"230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <circle cx=\"145\" cy=\"110\" r=\"70\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <circle cx=\"145\" cy=\"110\" r=\"6\" fill=\"#0284c7\"/>\n  <path d=\"M 145,28 C 165,28 175,55 194,61 C 213,67 227,90 227,110 C 227,130 213,153 194,159 C 175,165 165,192 145,192 C 125,192 115,165 96,159 C 77,153 63,130 63,110 C 63,90 77,67 96,61 C 115,55 125,28 145,28 Z\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n  <text x=\"145\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\">2πr = 4λ（穩定駐波）</text>\n  <circle cx=\"395\" cy=\"110\" r=\"70\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <circle cx=\"395\" cy=\"110\" r=\"6\" fill=\"#64748b\"/>\n  <path d=\"M 395,28 C 420,28 430,60 450,70 C 470,80 475,115 455,135 C 435,155 415,190 385,185 C 355,180 335,145 330,115 C 325,85 350,45 380,45\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-dasharray=\"5,3\"/>\n  <circle cx=\"380\" cy=\"45\" r=\"3.5\" fill=\"#dc2626\"/>\n  <text x=\"395\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">非整數波長（干涉相消）</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要電子與光子的能量相同，兩者的物質波波長也相等。",
+          "correction": "錯！光子沒有靜止質量，動量 $p = E/c$；非相對論電子的動量 $p = \\sqrt{2m_e K}$。相同能量（例如 $100\\ \\text{eV}$）下，電子動量遠大於光子，因此電子的物質波波長遠小於光子波長。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：加速電位差對電子物質波波長之影響",
+          "problem_md": "某電子顯微鏡原本使用 $V_1 = 10\\ \\text{kV}$ 的加速電壓使靜止電子加速；若為了提高解析度而將加速電壓提升至 $V_2 = 40\\ \\text{kV}$（不考慮相對論效應），則加速後電子的物質波波長變為原來的幾倍？",
+          "hint_md": "利用關係式 $\\lambda = \\dfrac{h}{\\sqrt{2m_e eV}} \\propto \\dfrac{1}{\\sqrt{V}}$ 進行比例運算。",
+          "solution_md": "因電子由靜止經電位差 $V$ 加速後動能 $K = eV$，物質波波長滿足：\n$$\\lambda = \\frac{h}{\\sqrt{2m_e eV}} \\propto V^{-1/2}$$\n故波長比為：\n$$\\frac{\\lambda_2}{\\lambda_1} = \\sqrt{\\frac{V_1}{V_2}} = \\sqrt{\\frac{10}{40}} = \\frac{1}{2}$$\n波長減半，繞射效應減弱，解析度提高為原本的 $2$ 倍。",
+          "answer_md": "變為原來的 $\\dfrac{1}{2}$ 倍"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：波耳氫原子模型、能階躍遷與原子光譜",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **氫原子軌道半徑與能階**（主量子數 $n = 1, 2, 3, \\dots$）：\n   $$r_n = n^2 r_1 \\ (r_1 \\approx 0.0529\\ \\text{nm}), \\qquad E_n = -\\frac{13.6}{n^2}\\ \\text{eV}$$\n2. **能階躍遷輻射或吸收條件**：\n   $$\\Delta E = |E_i - E_f| = hf = \\frac{hc}{\\lambda}$$\n3. **氫原子光譜波數公式（芮得柏公式）**：$\\dfrac{1}{\\lambda} = R\\left(\\dfrac{1}{n_f^2} - \\dfrac{1}{n_i^2}\\right)$，$R \\approx 1.097 \\times 10^7\\ \\text{m}^{-1}$。"
+      },
+      "markdown_content": "### 一、波耳氫原子模型與量子化能階\n波耳結合庫侖靜電力與圓周運動、並假設角動量量子化 $L = mvr = n\\dfrac{h}{2\\pi}$，推導出氫原子只能處於特定離散能階 $E_n = -\\dfrac{13.6}{n^2}\\ \\text{eV}$：\n- **基態（$n=1$）**：$E_1 = -13.6\\ \\text{eV}$，將電子完全移至無窮遠處（$E_\\infty = 0$）所需的最小能量稱為**游離能**（$13.6\\ \\text{eV}$）。\n- **激發態（$n \\ge 2$）**：如 $E_2 = -3.40\\ \\text{eV}$、$E_3 = -1.51\\ \\text{eV}$、$E_4 = -0.85\\ \\text{eV}$。能階愈高，相鄰兩能階的能量差愈小。\n\n### 二、氫原子發射光譜系與譜線數\n當電子由高能階 $n_i$ 躍遷至低能階 $n_f$ 時，釋放出單一光子，形成特徵明線光譜：\n- **法蘭克–赫茲實驗**：以加速電子撞擊汞蒸氣，觀測到電流隨電壓呈現週期性驟降（每隔 $4.9\\ \\text{V}$），直接證實原子內部能階是不連續的。\n- **最大譜線數計算**：若**一大群**處於第 $N$ 激發能階的氫原子向低能階躍遷，總共可發出 $\\text{C}^N_2 = \\dfrac{N(N-1)}{2}$ 條不同頻率的譜線；若僅有**單一**氫原子，則從 $n=N$ 最多只能逐級躍遷發出 $N-1$ 條譜線。",
+      "tables": [
+        {
+          "caption": "氫原子三大主要發射光譜系對照表",
+          "headers": [
+            "光譜系名稱",
+            "終態能階 ($n_f$)",
+            "電磁波波段",
+            "最短波長躍遷 ($\\lambda_{\\min}$)",
+            "最長波長躍遷 ($\\lambda_{\\max}$)"
+          ],
+          "rows": [
+            [
+              "來曼系 (Lyman)",
+              "$n_f = 1$",
+              "紫外光",
+              "$\\infty \\to 1$ ($91.2\\ \\text{nm}$)",
+              "$2 \\to 1$ ($121.6\\ \\text{nm}$)"
+            ],
+            [
+              "巴耳末系 (Balmer)",
+              "$n_f = 2$",
+              "主要為可見光",
+              "$\\infty \\to 2$ ($364.7\\ \\text{nm}$)",
+              "$3 \\to 2$ ($656.3\\ \\text{nm}$，紅光)"
+            ],
+            [
+              "帕申系 (Paschen)",
+              "$n_f = 3$",
+              "紅外光",
+              "$\\infty \\to 3$ ($820.6\\ \\text{nm}$)",
+              "$4 \\to 3$ ($1875\\ \\text{nm}$)"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 2-3-3：入射光子與電子撞擊基態氫原子之激發判斷流程圖",
+          "alt_text": "入射光子與電子撞擊基態氫原子之激發判斷流程圖",
+          "code": "flowchart TD\n  A[入射粒子撞擊<br/>基態氫原子<br/>E₁ = −13.6 eV] --> B{光子或電子？}\n  B -->|光子| C{E ≥ 13.6 eV<br/>或恰等於<br/>某能階差？}\n  C -->|是| D[完全吸收<br/>游離或躍遷]\n  C -->|否| E[不被吸收<br/>直接穿透]\n  B -->|電子| F{動能 K ≥<br/>10.2 eV？}\n  F -->|是| G[轉移部分能量<br/>激發原子<br/>保留剩餘動能]\n  F -->|否| H[彈性碰撞<br/>原子不被激發]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "用能量為 $12.5\\ \\text{eV}$ 的光子照射基態氫原子，電子會吸收 $12.09\\ \\text{eV}$ 跳到 $n=3$，剩下的 $0.41\\ \\text{eV}$ 繼續前進。",
+          "correction": "錯！光子被吸收時遵循「全有或全無」原則，無法僅吸收部分能量。因 $12.5\\ \\text{eV}$ 不等於任何 $E_n - E_1$ 且小於游離能 $13.6\\ \\text{eV}$，光子將完全不被吸收。唯有**電子碰撞**才能轉移部分動能激發原子。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：氫原子能階躍遷與可見光譜線波長計算",
+          "problem_md": "已知氫原子第 $n$ 能階能量為 $E_n = -\\dfrac{13.6}{n^2}\\ \\text{eV}$。若一大群處於基態的氫原子被能量為 $12.75\\ \\text{eV}$ 的電子撞擊激發後，試求：\n(1) 氫原子最高可被激發至第幾能階？\n(2) 隨後向低能階躍遷時，共可輻射出幾條不同波長的譜線？其中屬於可見光（巴耳末系前幾條）的最小能量光子為多少電子伏特？",
+          "hint_md": "先由 $\\Delta E = E_n - E_1 \\le 12.75\\ \\text{eV}$ 找出最大整數 $n$，再以 $\\text{C}^n_2$ 計算譜線總數。",
+          "solution_md": "1. **判斷最高激發能階**：\n$E_1 = -13.6\\ \\text{eV}$，$E_2 = -3.40\\ \\text{eV}$，$E_3 = -1.51\\ \\text{eV}$，$E_4 = -0.85\\ \\text{eV}$。\n激發至 $n=4$ 所需能量為 $E_4 - E_1 = -0.85 - (-13.6) = 12.75\\ \\text{eV}$，故最高可達 $n = 4$ 能階。\n2. **輻射譜線總數與最小可見光能量**：\n總譜線數為 $\\text{C}^4_2 = \\dfrac{4 \\times 3}{2} = 6$ 條。\n躍遷至 $n_f = 2$（巴耳末系）有 $4 \\to 2$ 與 $3 \\to 2$ 兩條，其中能量最小者為 $3 \\to 2$：\n   $$\\Delta E_{3\\to 2} = E_3 - E_2 = -1.51 - (-3.40) = 1.89\\ \\text{eV}$$",
+          "answer_md": "(1) $n = 4$；(2) 共 6 條，可見光最小能量 $1.89\\ \\text{eV}$（$3 \\to 2$）"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "在光電效應實驗中，以固定頻率 $f$（大於底限頻率 $f_0$）的單色光照射某金屬靶，若僅將入射光的強度增強為原來的 $2$ 倍，則下列物理量的變化何者正確？",
+      "options": [
+        "(A) 飽和光電流變為原來的 $2$ 倍，截止電壓不變",
+        "(B) 飽和光電流不變，截止電壓變為原來的 $2$ 倍",
+        "(C) 飽和光電流與截止電壓均變為原來的 $2$ 倍",
+        "(D) 金屬的功函數變為原來的一半"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "光強度加倍代表單位時間入射光子數加倍，因此單位時間逸出的光電子數加倍（飽和光電流變為 $2$ 倍）。因入射光頻率 $f$ 與金屬種類（功函數 $W$）均未改變，光電子最大動能 $K_{\\max} = hf - W$ 不變，故截止電壓 $V_s$ 保持不變。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "若一個電子與一個質子具有相同的動能 $K$（均為非相對論性運動），且已知質子質量約為電子質量的 $1836$ 倍，則電子的物質波波長 $\\lambda_e$ 與質子的物質波波長 $\\lambda_p$ 之比值 $\\lambda_e / \\lambda_p$ 約為多少？",
+      "options": [
+        "(A) $1$",
+        "(B) $\\dfrac{1}{1836}$",
+        "(C) $\\dfrac{1}{\\sqrt{1836}}$",
+        "(D) $\\sqrt{1836}$"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "由物質波波長公式 $\\lambda = \\dfrac{h}{\\sqrt{2mK}}$，在相同動能 $K$ 下，波長與質量的平方根成反比：$\\dfrac{\\lambda_e}{\\lambda_p} = \\sqrt{\\dfrac{m_p}{m_e}} \\approx \\sqrt{1836}$。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "依據波耳氫原子模型（$E_n = -\\dfrac{13.6}{n^2}\\ \\text{eV}$），關於氫原子內電子能階與躍遷的敘述，下列哪些正確？（應選兩項）",
+      "options": [
+        "(A) 電子從 $n=1$ 躍遷到 $n=2$ 時，會放出能量為 $10.2\\ \\text{eV}$ 的光子",
+        "(B) 氫原子處於 $n=2$ 能階時，其軌道半徑為基態半徑的 $4$ 倍",
+        "(C) 當電子處於 $n=3$ 能階時，至少需吸收 $13.6\\ \\text{eV}$ 的能量才能游離",
+        "(D) 來曼系所有譜線的波長皆比巴耳末系所有譜線的波長更長",
+        "(E) 單一氫原子處於 $n=4$ 能階，向低能階躍遷最多可輻射出 $3$ 顆光子"
+      ],
+      "answer": "(B)(E)",
+      "answer_display": "(B)(E)",
+      "explanation_md": "(A) 由低能階到高能階需**吸收**光子；(B) $r_n = n^2 r_1$，故 $r_2 = 4 r_1$ 正確；(C) $E_3 = -1.51\\ \\text{eV}$，游離僅需吸收 $1.51\\ \\text{eV}$；(D) 來曼系能量差較大，波長較短；(E) 單一原子每次只能沿一條路徑躍遷，經 $4 \\to 3 \\to 2 \\to 1$ 最多發出 $3$ 顆光子。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "某光電管陰極金屬的底限波長為 $\\lambda_0 = 620\\ \\text{nm}$。今以波長 $\\lambda = 310\\ \\text{nm}$ 的紫外光照射該陰極，則逸出光電子的最大動能為多少電子伏特？（取 $hc \\approx 1240\\ \\text{eV}\\cdot\\text{nm}$）",
+      "answer": "2.0 eV",
+      "answer_display": "$2.0\\ \\text{eV}$",
+      "explanation_md": "功函數 $W = \\dfrac{1240}{620} = 2.0\\ \\text{eV}$，入射光子能量 $E = \\dfrac{1240}{310} = 4.0\\ \\text{eV}$，故最大動能 $K_{\\max} = E - W = 4.0 - 2.0 = 2.0\\ \\text{eV}$。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "一群處於基態的氫原子（$E_n = -\\dfrac{13.6}{n^2}\\ \\text{eV}$）吸收能量為 $12.09\\ \\text{eV}$ 的單色光子後發生躍遷，隨後再輻射出各種不同波長的光子。試求：(1) 氫原子被激發至第幾能階？(2) 所輻射出的所有光子中，最長波長與最短波長各約為多少奈米？（取 $hc \\approx 1240\\ \\text{eV}\\cdot\\text{nm}$）",
+      "answer": "n = 3；最長波長約 656.1 nm、最短波長約 102.6 nm",
+      "answer_display": "(1) $n = 3$；(2) 最長波長約 $656.1\\ \\text{nm}$、最短波長約 $102.6\\ \\text{nm}$",
+      "explanation_md": "1. **判斷激發能階**：$E_1 = -13.6\\ \\text{eV}$，吸收 $12.09\\ \\text{eV}$ 後總能量為 $-13.6 + 12.09 = -1.51\\ \\text{eV} = -\\dfrac{13.6}{3^2}\\ \\text{eV}$，故激發至 $n = 3$ 能階。\n2. **求最長與最短波長**：由 $n = 3$ 躍遷時，可能路徑為 $3 \\to 2$、$2 \\to 1$、$3 \\to 1$。\n   - 能量最小（波長最長）為 $3 \\to 2$：$\\Delta E_{\\min} = -1.51 - (-3.40) = 1.89\\ \\text{eV}$，故 $\\lambda_{\\max} = \\dfrac{1240}{1.89} \\approx 656.1\\ \\text{nm}$。\n   - 能量最大（波長最短）為 $3 \\to 1$：$\\Delta E_{\\max} = 12.09\\ \\text{eV}$，故 $\\lambda_{\\min} = \\dfrac{1240}{12.09} \\approx 102.6\\ \\text{nm}$。"
+    },
+    {
+      "exercise_id": "ex6",
+      "type": "short_answer",
+      "level": "advanced",
+      "question_md": "在光電效應實驗中，金屬板受頻率高於底限頻率的單色光照射。請以光子說分別說明：(1) 頻率不變、提高光的強度；(2) 強度不變、提高光的頻率，這兩種改變對「光電子最大動能」與「飽和光電流」各有何影響？",
+      "answer": "(1) 最大動能不變，飽和光電流增加；(2) 最大動能增加，飽和光電流略減（光子數變少）",
+      "answer_display": "(1) $K_{\\max}$ 不變、光電流增加；(2) $K_{\\max}$ 增加、光電流略減",
+      "explanation_md": "光子說：每個光子能量 $E = hf$，一個光子只能被一個電子吸收，$K_{\\max} = hf - W$（$W$ 為功函數）。\n(1) 頻率不變時每個光子能量不變，故 $K_{\\max}$ 不變；強度提高代表每秒入射的光子數增加，被打出的電子數增加，飽和光電流增加。\n(2) 頻率提高使每個光子能量 $hf$ 變大，$K_{\\max}$ 隨之增加；但強度（每秒入射能量）不變時，光子能量變大，每秒光子數 $N = \\dfrac{P}{hf}$ 反而變少，因此飽和光電流略為減少。"
+    }
+  ]
+}
