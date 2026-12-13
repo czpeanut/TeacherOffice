@@ -345,7 +345,7 @@ export async function generateAiPlan(params: {
 
         return {
           source: 'gemini',
-          model: data.model ?? 'gemini-2.5-flash-lite',
+          model: data.model ?? 'gemini-3.5-flash-lite',
           usage: data.usage,
           docMode: p.docMode === 'exam' ? 'exam' : 'handout',
           title: String(p.title || 'AI 規劃講義'),

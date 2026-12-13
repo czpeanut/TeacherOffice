@@ -27,7 +27,7 @@
 
 ## Edge Function：`ai-plan`（一句話 AI 組卷／出講義）
 
-前端會透過 Supabase Edge Function `functions/ai-plan/index.ts` 呼叫 Gemini API（預設 `gemini-2.5-flash-lite`），並驗證登入者與 `pageout.beta_allow` 白名單。部署指令：
+前端會透過 Supabase Edge Function `functions/ai-plan/index.ts` 呼叫 Gemini API（預設 `gemini-3.5-flash-lite`），並驗證登入者與 `pageout.beta_allow` 白名單。部署指令：
 
 ```bash
 supabase secrets set GEMINI_API_KEY="你的_GEMINI_API_KEY"

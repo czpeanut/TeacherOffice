@@ -107,7 +107,7 @@ Deno.serve(async (req) => {
     const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
     const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
     const geminiKey = Deno.env.get('GEMINI_API_KEY') ?? '';
-    const geminiModel = Deno.env.get('GEMINI_MODEL') ?? 'gemini-2.5-flash-lite';
+    const geminiModel = Deno.env.get('GEMINI_MODEL') ?? 'gemini-3.5-flash-lite';
 
     if (!geminiKey) {
       return new Response(JSON.stringify({ error: 'gemini_not_configured' }), {
@@ -180,9 +180,12 @@ Deno.serve(async (req) => {
       bankText || '（未登入雲端題庫或無候選章節）',
     ].join('\n');
 
-    const candidateModels = [geminiModel, 'gemini-2.5-flash', 'gemini-2.0-flash'].filter(
-      (m, i, arr) => m && arr.indexOf(m) === i,
-    );
+    const candidateModels = [
+      geminiModel,
+      'gemini-3.1-flash-lite',
+      'gemini-3.8-flash',
+      'gemini-2.5-flash-lite',
+    ].filter((m, i, arr) => m && arr.indexOf(m) === i);
 
     let geminiRes: Response | null = null;
     let usedModel = geminiModel;
