@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "1",
@@ -27,6 +28,7 @@
   "prerequisites": [
     "sh-10-math-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -75,7 +77,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-section-and-abs",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-2-1：數線分點公式與 |x - a| ≤ r 幾何區間示意圖",
           "alt_text": "上圖顯示 A(a) 與 B(b) 之間分點 P 的比例 m:n，下圖顯示以 a 為中心左右距離 r 的區間",
@@ -94,7 +96,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：直線上的內分點與外分點",
           "problem_md": "設數線上兩點 $A(-3)$、$B(12)$，若點 $P$ 在**直線 $AB$** 上，且滿足 $\\overline{AP} : \\overline{PB} = 2 : 3$，求 $P$ 點所有可能的坐標。",
           "hint_md": "題目說「直線 $AB$」而非「線段 $\\overline{AB}$」，因此有內分點與外分點兩種位置！",
@@ -102,7 +104,7 @@
           "answer_md": "$P(3)$ 或 $P(-33)$"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：由不等式解集反求未知數",
           "problem_md": "已知絕對值不等式 $|ax + b| \\le 5$ 的解為 $-2 \\le x \\le 8$，且 $a > 0$，求數對 $(a, b)$。",
           "hint_md": "先找出區間 $[-2, 8]$ 的中心點與半徑，寫成 $|x - \\text{中心}| \\le \\text{半徑}$ 再同乘係數對照。",
@@ -153,7 +155,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-abs-sum-graph",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-2-2：折線函數 y = |x - 1| + |x - 4| 圖形（平底區間 1 ≤ x ≤ 4 取得最小值 3）",
           "alt_text": "坐標平面上繪製 y=|x-1|+|x-4| 的折線圖，在 x=1 到 x=4 之間水平高度為 3，左側斜率 -2、右側斜率 +2",
@@ -172,7 +174,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：分段討論法解雙絕對值方程式",
           "problem_md": "解方程式 $|x + 1| + |x - 3| = 6$。",
           "hint_md": "找出兩個折點 $x = -1$ 與 $x = 3$，將數線分成 $x < -1$、$-1 \\le x < 3$、$x \\ge 3$ 三段討論。",
@@ -180,7 +182,7 @@
           "answer_md": "$x=4$ 或 $x=-2$"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：多絕對值和的最小值與範圍",
           "problem_md": "求函數 $f(x) = |x - 1| + |x - 2| + |x - 5| + |x - 8|$ 的最小值，並寫出發生最小值時 $x$ 的範圍。",
           "hint_md": "共有 4 個（偶數個）絕對值相加，依順序由外而內兩兩配對。",
@@ -192,7 +194,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "數線上兩點 $A(-4)$、$B(11)$，若點 $P$ 在線段 $\\overline{AB}$ 上且 $\\overline{AP} : \\overline{PB} = 2 : 1$，則 $P$ 點的坐標為何？",
@@ -207,7 +209,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "不等式 $|2x - 3| \\le 7$ 的整數解共有幾個？",
@@ -216,7 +218,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "試求不等式 $|x - 2| + |x + 4| < 8$ 的解為何？",
@@ -231,7 +233,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "求函數 $f(x) = |x + 3| + |x - 1| + |x - 6|$ 的最小值，並求此時 $x$ 的值。",

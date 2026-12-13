@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "civics",
     "subject_name": "公民與社會",
     "unit_code": "1",
@@ -26,6 +27,7 @@
     "estimated_minutes": 45
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -69,10 +71,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-state-elements",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-1-1：現代民主國家組成要素與核心運作精神",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[現代民主國家] --> B[構成四要素]\n  A --> C[民主法治核心]\n  B --> B1[人民：具國籍者]\n  B --> B2[領土：領陸、12浬<br/>領海、領空]\n  B --> B3[政府：對內統治與對<br/>外代表]\n  B --> B4[主權：最高且獨立自<br/>主]\n  C --> C1[民意政治：主權在民]\n  C --> C2[法治政治：依法行政]\n  C --> C3[責任政治：政黨輪替<br/>與問責]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[現代民主國家] --> B[構成四要素]\n  A --> C[民主法治核心]\n  B --> B1[人民：具國籍者]\n  B --> B2[領土：領陸、12浬<br/>領海、領空]\n  B --> B3[政府：對內統治與對<br/>外代表]\n  B --> B4[主權：最高且獨立自<br/>主]\n  C --> C1[民意政治：主權在民]\n  C --> C2[法治政治：依法行政]\n  C --> C3[責任政治：政黨輪替<br/>與問責]",
+          "alt_text": "現代民主國家組成要素與核心運作精神"
         }
       ],
       "common_mistakes": [
@@ -87,7 +90,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：國家構成要素與領土範圍判別",
           "problem_md": "我國海巡署艦艇在台灣本島西方距領海基線 $150$ 浬處，發現外國籍漁船非法越界捕魚並依法驅離；另在台北松山機場上空攔截未經許可闖入的航空器。上述兩個事件分別涉及哪一種海域或國家主權範圍？",
           "hint_md": "區分「$12$ 浬領海」與「$200$ 浬專屬經濟海域」，並確認領空的空間界線。",
@@ -219,7 +222,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-ly-113",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-1-2：我國立法委員 113 席「單一選區兩票制」席次組成圖",
           "alt_text": "長條比例與兩票制結構圖，顯示區域立委73席、原住民立委6席、全國不分區34席，合計113席",
@@ -238,7 +241,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e3-1",
           "title": "範例 2：單一選區兩票制之席次計算練習",
           "problem_md": "某次立法委員選舉中，甲、乙、丙、丁四政黨皆提出不分區候選人名單。開票後政黨票有效票總計 $1{,}000$ 萬票，四黨得票數分別為：甲黨 $400$ 萬票、乙黨 $350$ 萬票、丙黨 $210$ 萬票、丁黨 $40$ 萬票。請問丁黨可分配到幾席不分區立委？甲、乙、丙三黨又如何分配？",
           "hint_md": "先計算各政黨得票率是否跨越 $5\\%$ 門檻，剔除未達門檻政黨後再以有效得票數重新計算比例。",
@@ -250,7 +253,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "台灣各地有許多社區發展協會、環境保護聯盟與勞工工會，它們平時會舉辦公聽會、向立法院陳情，希望促使政府修改相關法規，但**不會**推派候選人爭取執政權。這類組織屬於下列何者？",
@@ -265,7 +268,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "小宇今年剛滿 $19$ 歲且設籍台北市滿一年，在沒有任何法定限制事由的情況下，今年年底他可以依法參與下列哪一項投票？",
@@ -280,7 +283,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "為了防止候選人在投票日後對未投給自己的選民秋後算帳，並避免買票者事後核對選票，現代民主國家的選舉制度設計主要透過落實哪一項選舉原則來保障選民？",
@@ -295,7 +298,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "某國國會長期由四至五個政黨共同競爭，選舉後往往沒有任何一個政黨單獨取得過半數席次，必須由其中兩三個立場相近的政黨協商組成「聯合政府」。關於該國政黨制度的敘述，下列何者正確？",

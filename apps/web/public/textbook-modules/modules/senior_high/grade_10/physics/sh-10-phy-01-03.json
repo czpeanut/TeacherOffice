@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "全",
+    "course_type": "部定必修",
     "subject": "physics",
     "subject_name": "物理",
     "unit_code": "1",
@@ -25,8 +26,10 @@
       "量子現象",
       "光電效應"
     ],
-    "estimated_minutes": 65
+    "estimated_minutes": 60
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "sh-10-phy-01-03-c-01",
@@ -85,7 +88,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-phy-01-03-em-timeline",
+          "visual_id": "v1-1",
           "kind": "timeline",
           "caption": "圖 1-3-1：電、磁、光大統一的科學史里程碑",
           "events": [
@@ -114,10 +117,11 @@
               "title": "赫茲實驗證實電磁波",
               "description": "在實驗室成功發射並接收無線電波，測得其波速等於光速且具反射、干涉等波動性。"
             }
-          ]
+          ],
+          "alt_text": "電、磁、光大統一的科學史里程碑"
         },
         {
-          "visual_id": "vis-phy-01-03-interference",
+          "visual_id": "v1-2",
           "kind": "svg",
           "caption": "圖 1-3-2：雙狹縫干涉實驗幾何與波程差 ΔL = |S₁P - S₂P| 示意圖",
           "alt_text": "左側單色光通過雙狹縫 S1 與 S2 後在右側屏幕 P 點相遇，標示路徑差 ΔL 與中央亮紋位置",
@@ -136,7 +140,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-10-phy-01-03-ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：冷次定律與電磁感應判斷",
           "problem_md": "如圖所示概念：一水平放置的封閉圓形銅線圈固定不動，今有一條形磁鐵的 **N 極朝下**，由線圈正上方鉛直向下**迅速靠近**線圈。請問：\n(1) 從線圈正上方往下看（俯視），線圈內產生的感應電流為順時針還是逆時針方向？\n(2) 磁鐵向下靠近線圈的過程中，線圈與磁鐵之間的作用力是吸引力還是排斥力？",
           "hint_md": "依冷次定律，線圈會產生感應電流來「反抗」向下增加的磁通量（產生向上的感應磁場）。",
@@ -144,7 +148,7 @@
           "answer_md": "(1) 逆時針；(2) 排斥力"
         },
         {
-          "example_id": "sh-10-phy-01-03-ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：雙狹縫干涉波程差與亮暗紋判別",
           "problem_md": "在楊格雙狹縫干涉實驗中，使用波長 $\\lambda = 600\\text{ nm}$ 的單色紅光垂直照射雙狹縫。在光屏上某處 $P$ 點距離兩狹縫 $S_1$、$S_2$ 的距離分別為 $r_1 = 2.0000\\text{ m}$ 與 $r_2 = 2.0009\\text{ m}$ 嗎？請注意單位換算：若兩狹縫到 $P$ 點的波程差 $|r_2 - r_1| = 1.5 \\times 10^{-6}\\text{ m}$，請問 $P$ 點處會出現第幾亮紋或第幾暗紋？",
           "hint_md": "計算波程差 $\\Delta L$ 是波長 $\\lambda = 6.0 \\times 10^{-7}\\text{ m}$ 的幾倍。",
@@ -206,14 +210,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-phy-01-03-energy-bar",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-3-3：光滑曲面滑下過程中的動能 K、位能 U 與總力學能 E 守恆對照圖",
           "alt_text": "左側為球在光滑曲面高點 A、中點 B、低點 C 的位置圖，右側顯示 A、B、C 三點各自的動能與位能長條圖相加恆等於總力學能 E",
           "code": "<svg viewBox=\"0 0 560 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"540\" height=\"200\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <!-- Left: Smooth Curved Track -->\n  <line x1=\"30\" y1=\"175\" x2=\"260\" y2=\"175\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <path d=\"M 45,55 C 85,55 110,175 185,175 L 245,175\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n  <!-- Points A (h=H), B (h=H/2), C (h=0) -->\n  <circle cx=\"45\" cy=\"47\" r=\"8\" fill=\"#2563eb\"/>\n  <text x=\"45\" y=\"33\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">A (v=0, h=H)</text>\n  <circle cx=\"103\" cy=\"112\" r=\"8\" fill=\"#2563eb\"/>\n  <text x=\"152\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">B (h=H/2)</text>\n  <circle cx=\"210\" cy=\"167\" r=\"8\" fill=\"#2563eb\"/>\n  <text x=\"210\" y=\"193\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">C (h=0, 最快)</text>\n  <!-- Divider -->\n  <line x1=\"278\" y1=\"25\" x2=\"278\" y2=\"195\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <!-- Right: Energy Bar Chart -->\n  <text x=\"410\" y=\"34\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">能量柱狀圖（E = K + U = 定值）</text>\n  <line x1=\"300\" y1=\"175\" x2=\"525\" y2=\"175\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <!-- Reference max energy line -->\n  <line x1=\"300\" y1=\"55\" x2=\"525\" y2=\"55\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <text x=\"295\" y=\"59\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">E</text>\n  <!-- A bar: 100% U -->\n  <rect x=\"325\" y=\"55\" width=\"38\" height=\"120\" fill=\"#3b82f6\" rx=\"2\"/>\n  <text x=\"344\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">U=E</text>\n  <text x=\"344\" y=\"193\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">A點</text>\n  <!-- B bar: 50% U + 50% K -->\n  <rect x=\"395\" y=\"115\" width=\"38\" height=\"60\" fill=\"#3b82f6\"/>\n  <rect x=\"395\" y=\"55\" width=\"38\" height=\"60\" fill=\"#f59e0b\"/>\n  <text x=\"414\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">U=½E</text>\n  <text x=\"414\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">K=½E</text>\n  <text x=\"414\" y=\"193\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">B點</text>\n  <!-- C bar: 100% K -->\n  <rect x=\"465\" y=\"55\" width=\"38\" height=\"120\" fill=\"#f59e0b\" rx=\"2\"/>\n  <text x=\"484\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">K=E</text>\n  <text x=\"484\" y=\"193\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">C點</text>\n</svg>"
         },
         {
-          "visual_id": "vis-phy-01-03-energy-flow",
+          "visual_id": "v2-2",
           "kind": "mermaid",
           "caption": "圖 1-3-4：自然界與人類生活中的能量轉換鏈",
           "alt_text": "太陽核融合的核能轉為電磁波輻射，驅動植物光合作用成為化學能，以及推動大氣水循環成風能與水力位能，最終皆可轉為電能與熱能",
@@ -232,7 +236,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-10-phy-01-03-ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：含摩擦力損耗的能量轉換計算",
           "problem_md": "一質量 $m = 2.0\\text{ kg}$ 的滑塊從高 $h = 5.0\\text{ m}$ 的光滑曲面頂端由靜止滑下，到達底端後進入一段粗糙水平地面，滑行 $d = 8.0\\text{ m}$ 後停下（取重力加速度 $g = 10\\text{ m/s}^2$）。求：\n(1) 滑塊剛到達光滑曲面底端時的速率為何？\n(2) 滑塊在粗糙水平地面滑行期間，摩擦力共作了多少功？轉換成多少焦耳的熱能？",
           "hint_md": "在光滑曲面上力學能守恆（$mgh = \\frac{1}{2}mv^2$）；進入粗糙平面後，全部動能皆被摩擦力作負功消耗轉為熱能。",
@@ -240,7 +244,7 @@
           "answer_md": "(1) $10\\text{ m/s}$；(2) 摩擦力作功 $-100\\text{ J}$，轉換 $100\\text{ J}$ 熱能"
         },
         {
-          "example_id": "sh-10-phy-01-03-ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：太陽輻射與質能互換估算",
           "problem_md": "太陽每秒鐘向宇宙輻射約 $3.6 \\times 10^{26}\\text{ J}$ 的能量。已知光速 $c = 3.0 \\times 10^8\\text{ m/s}$，試估算太陽內部透過核融合反應，**每秒鐘**大約損失多少公斤的質量？",
           "hint_md": "直接套用愛因斯坦質能互換公式 $\\Delta E = \\Delta m\\,c^2$ 反解 $\\Delta m$。",
@@ -294,14 +298,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-phy-01-03-photoelectric",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-3-5：不同金屬 A 與 B 之光電子最大動能 最大動能 K 與入射光頻率 f 關係圖（兩直線 // 且斜率皆為 h）",
           "alt_text": "橫軸為入射光頻率 f，縱軸為光電子最大動能 K_max，兩條斜率相同、互相平行的斜直線分別代表金屬 A 與金屬 B，標出各自的截止頻率 f0A、f0B 與功函數",
           "code": "<svg viewBox=\"0 0 460 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"440\" height=\"225\" rx=\"8\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1.2\"/>\n  <!-- Axes: Origin at (75, 130) -->\n  <line x1=\"55\" y1=\"130\" x2=\"415\" y2=\"130\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <line x1=\"75\" y1=\"215\" x2=\"75\" y2=\"30\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <polygon points=\"415,126 424,130 415,134\" fill=\"#1e293b\"/>\n  <polygon points=\"71,30 75,21 79,30\" fill=\"#1e293b\"/>\n  <!-- Metal A: intercept f0A at x=165 (y=130), y-intercept at (75, 175) -> slope = -0.5 in screen coords => at x=345, y=40 -->\n  <line x1=\"75\" y1=\"175\" x2=\"165\" y2=\"130\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"165\" y1=\"130\" x2=\"345\" y2=\"40\" stroke=\"#2563eb\" stroke-width=\"2.8\"/>\n  <circle cx=\"165\" cy=\"130\" r=\"4\" fill=\"#2563eb\"/>\n  <!-- Metal B (parallel): intercept f0B at x=235 (y=130), y-intercept at (75, 210) -> at x=405, y=45 -->\n  <line x1=\"75\" y1=\"210\" x2=\"235\" y2=\"130\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"235\" y1=\"130\" x2=\"405\" y2=\"45\" stroke=\"#dc2626\" stroke-width=\"2.8\"/>\n  <circle cx=\"235\" cy=\"130\" r=\"4\" fill=\"#dc2626\"/>\n  <!-- Labels -->\n  <text x=\"428\" y=\"134\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">f</text>\n  <text x=\"83\" y=\"28\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">K<tspan baseline-shift=\"sub\" font-size=\"70%\">max</tspan></text>\n  <text x=\"165\" y=\"147\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">f₀A</text>\n  <text x=\"235\" y=\"147\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">f₀B</text>\n  <text x=\"68\" y=\"179\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">-W₀A</text>\n  <text x=\"68\" y=\"214\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">-W₀B</text>\n  <text x=\"290\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">金屬 A</text>\n  <text x=\"398\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">金屬 B</text>\n  <text x=\"315\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">兩直線 // ，斜率皆等於普朗克常數 h</text>\n</svg>"
         },
         {
-          "visual_id": "vis-phy-01-03-energy-levels",
+          "visual_id": "v3-2",
           "kind": "svg",
           "caption": "圖 1-3-6：氫原子能階與電子躍遷發出特定頻率光子示意圖",
           "alt_text": "四條水平能階線 n=1 到 n=4，標示能量由低至高，並以向下的箭頭表示電子從高能階躍遷至低能階時釋放光子 hf",
@@ -320,7 +324,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-10-phy-01-03-ex-05",
+          "example_id": "e3-1",
           "title": "範例 5：光電效應最大動能與功函數計算",
           "problem_md": "某金屬的功函數為 $W_0 = 2.1\\text{ eV}$。今分別以波長為 $\\lambda_1 = 620\\text{ nm}$ 的橘紅光與 $\\lambda_2 = 310\\text{ nm}$ 的紫外光照射該金屬表面（取 $hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$）。請問：\n(1) 這兩種光是否都能打出光電子？\n(2) 若能打出光電子，其最大動能為多少電子伏特（$\\text{eV}$）？",
           "hint_md": "先用速算公式 $E(\\text{eV}) \\approx \\frac{1240}{\\lambda(\\text{nm})}$ 算出兩者光子能量，再與功函數 $W_0$ 比較。",
@@ -328,7 +332,7 @@
           "answer_md": "(1) 只有紫外光能打出光電子；(2) $1.9\\text{ eV}$"
         },
         {
-          "example_id": "sh-10-phy-01-03-ex-06",
+          "example_id": "e3-2",
           "title": "範例 6：氫原子能階躍遷與光譜線計算",
           "problem_md": "已知氫原子的電子在各主量子數 $n$ 的能階能量為 $E_n = -\\frac{13.6}{n^2}\\text{ eV}$。現有一群處於 $n = 3$ 激發態的氫原子，當它們向低能階躍遷回到基態（$n = 1$）的過程中：\n(1) 最多能發出幾種不同頻率的光子？\n(2) 所發出能量最小的光子，其能量與波長大約各為何？（取 $hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$）",
           "hint_md": "從 $n = 3$ 往下躍遷共有 $C^3_2 = 3$ 種組合；能量最小的光子對應能階差最小的那一次躍遷（$n=3 \\to n=2$）。",
@@ -340,7 +344,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "sh-10-phy-01-03-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪位科學家首度建立完整的電磁場方程式，將電、磁與光學統一起來，並在理論上預言了電磁波的存在？",
@@ -355,7 +359,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "sh-10-phy-01-03-q-02",
+      "exercise_id": "ex2",
       "type": "multi_choice",
       "level": "intermediate",
       "question_md": "在光電效應實驗中，若使用頻率高於金屬底限頻率 $f_0$ 的單色紫光照射金屬板並已成功產生光電流。在其他條件不變下，下列敘述哪些正確？（應選兩項）",
@@ -371,7 +375,7 @@
       "answer_type": "multi_choice"
     },
     {
-      "exercise_id": "sh-10-phy-01-03-q-03",
+      "exercise_id": "ex3",
       "type": "fill_in",
       "level": "basic",
       "question_md": "一電子與一質子以相同的「速率 $v$」運動，已知質子質量約為電子質量的 $1836$ 倍，則電子的德布羅意物質波波長 $\\lambda_e$ 與質子的物質波波長 $\\lambda_p$ 之比值 $\\lambda_e : \\lambda_p$ 約為多少？",
@@ -380,7 +384,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "sh-10-phy-01-03-q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "一質量 $m = 4.0\\text{ kg}$ 的物體靜置於光滑水平面上，今對物體施以一個方向不變的水平定力 $F = 12\\text{ N}$，使其沿直線移動 $d = 6.0\\text{ m}$。求：\n(1) 該定力對物體所作的功 $W$。\n(2) 物體移動 $6.0\\text{ m}$ 後的瞬時速率 $v$。\n(3) 若此過程耗時 $t = 2.0\\text{ s}$，則定力在此期間的平均功率 $P$ 為何？",

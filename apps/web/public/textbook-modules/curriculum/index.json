@@ -14,6 +14,7 @@
               "unit_code": "1",
               "unit_title": "第一冊：古典詩詞與記敘散文",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-chi-01-01",
@@ -42,6 +43,7 @@
               "unit_code": "2",
               "unit_title": "第二冊：寓言、筆記小說與抒情散文",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-chi-02-01",
@@ -69,6 +71,7 @@
               "unit_code": "1",
               "unit_title": "第一冊：基礎句型與現在簡單式",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-eng-01-01",
@@ -97,6 +100,7 @@
               "unit_code": "2",
               "unit_title": "第二冊：現在進行式與過去簡單式",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-eng-02-01",
@@ -131,6 +135,7 @@
               "unit_code": "1",
               "unit_title": "第一冊 Ch1：數與數線",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-math-01-01",
@@ -159,6 +164,7 @@
               "unit_code": "2",
               "unit_title": "第一冊 Ch2：分數的運算與指數",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-math-02-01",
@@ -187,6 +193,7 @@
               "unit_code": "3",
               "unit_title": "第一冊 Ch3：代數式與一元一次方程式",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-math-03-01",
@@ -215,6 +222,7 @@
               "unit_code": "4",
               "unit_title": "第二冊 Ch1：二元一次聯立方程式",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-math-04-01",
@@ -243,6 +251,7 @@
               "unit_code": "5",
               "unit_title": "第二冊 Ch2：直角坐標平面與二元一次方程式的圖形",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-math-05-01",
@@ -264,6 +273,7 @@
               "unit_code": "6",
               "unit_title": "第二冊 Ch3–5：比例式、不等式與統計圖表",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-math-06-01",
@@ -298,6 +308,7 @@
               "unit_code": "1",
               "unit_title": "第一冊：科學方法、細胞與養分",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-bio-01-01",
@@ -326,6 +337,7 @@
               "unit_code": "2",
               "unit_title": "第二冊：運輸、協調、生殖遺傳與演化生態",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-bio-02-01",
@@ -367,6 +379,7 @@
               "unit_code": "1",
               "unit_title": "第一冊：臺灣史（上）— 史前至清帝國時期",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-his-01-01",
@@ -395,6 +408,7 @@
               "unit_code": "2",
               "unit_title": "第二冊：臺灣史（下）— 日治至當代臺灣",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-his-02-01",
@@ -422,6 +436,7 @@
               "unit_code": "1",
               "unit_title": "第一冊：臺灣的環境與地理特徵",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-geo-01-01",
@@ -450,6 +465,7 @@
               "unit_code": "2",
               "unit_title": "第二冊：臺灣的人文環境與區域特色",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-geo-02-01",
@@ -484,6 +500,7 @@
               "unit_code": "1",
               "unit_title": "第一冊：個人、家庭與校園生活",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-civ-01-01",
@@ -505,6 +522,7 @@
               "unit_code": "2",
               "unit_title": "第二冊：社會秩序、團體與多元文化",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-7-civ-02-01",
@@ -539,6 +557,7 @@
               "unit_code": "1",
               "unit_title": "第三冊：古體詩、樂府詩與修辭",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-chi-01-01",
@@ -560,6 +579,7 @@
               "unit_code": "2",
               "unit_title": "第四冊：論說文與古典章回小說",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-chi-02-01",
@@ -587,6 +607,7 @@
               "unit_code": "1",
               "unit_title": "第三冊：過去進行式、不定詞/動名詞與未來式",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-eng-01-01",
@@ -615,6 +636,7 @@
               "unit_code": "2",
               "unit_title": "第四冊：比較級最高級、感官與使役動詞",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-eng-02-01",
@@ -642,6 +664,7 @@
               "unit_code": "1",
               "unit_title": "第三冊 Ch1–2：乘法公式、多項式、平方根與畢氏定理",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-math-01-01",
@@ -670,6 +693,7 @@
               "unit_code": "2",
               "unit_title": "第三冊 Ch3–4：因式分解與一元二次方程式",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-math-02-01",
@@ -698,6 +722,7 @@
               "unit_code": "3",
               "unit_title": "第四冊 Ch1–2：數列級數與線型函數",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-math-03-01",
@@ -726,6 +751,7 @@
               "unit_code": "4",
               "unit_title": "第四冊 Ch3–4：平面幾何（三角形與平行）",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-math-04-01",
@@ -760,6 +786,7 @@
               "unit_code": "1",
               "unit_title": "第三冊：基本測量、物質世界、波動光學與熱學",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-sci-01-01",
@@ -795,6 +822,7 @@
               "unit_code": "2",
               "unit_title": "第四冊：化學反應、酸鹼鹽、有機物與力與壓力",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-sci-02-01",
@@ -836,6 +864,7 @@
               "unit_code": "1",
               "unit_title": "第三冊：中國史與東亞史（上）— 先秦至晚清",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-his-01-01",
@@ -864,6 +893,7 @@
               "unit_code": "2",
               "unit_title": "第四冊：中國史與東亞史（下）— 民國至當代東亞",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-his-02-01",
@@ -891,6 +921,7 @@
               "unit_code": "1",
               "unit_title": "第三冊：中國地理與東北亞",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-geo-01-01",
@@ -912,6 +943,7 @@
               "unit_code": "2",
               "unit_title": "第四冊：亞洲其他區域（東南亞、南亞與西亞北非）",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-geo-02-01",
@@ -939,6 +971,7 @@
               "unit_code": "1",
               "unit_title": "第三冊：國家、民主政治與政府體制",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-civ-01-01",
@@ -960,6 +993,7 @@
               "unit_code": "2",
               "unit_title": "第四冊：民事、刑事與少年法律生活",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-8-civ-02-01",
@@ -994,6 +1028,7 @@
               "unit_code": "1",
               "unit_title": "第五冊：詞曲選讀與經典古文",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-chi-01-01",
@@ -1015,6 +1050,7 @@
               "unit_code": "2",
               "unit_title": "第六冊：會考閱讀素養與寫作總整理",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-chi-02-01",
@@ -1035,6 +1071,7 @@
               "unit_code": "1",
               "unit_title": "第五冊：現在完成式、被動語態與關係子句",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-eng-01-01",
@@ -1063,6 +1100,7 @@
               "unit_code": "2",
               "unit_title": "第六冊：進階時態與會考閱讀克漏字總整理",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-eng-02-01",
@@ -1083,6 +1121,7 @@
               "unit_code": "1",
               "unit_title": "第五冊 Ch1：相似形",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-math-01-01",
@@ -1125,6 +1164,7 @@
               "unit_code": "2",
               "unit_title": "第五冊 Ch2–3：圓性質、幾何推理與三角形的心",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-math-02-01",
@@ -1167,6 +1207,7 @@
               "unit_code": "3",
               "unit_title": "第六冊 Ch1–3：二次函數、機率統計與立體圖形",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-math-03-01",
@@ -1201,6 +1242,7 @@
               "unit_code": "1",
               "unit_title": "第五冊（九上）：直線運動、牛頓定律、功與能、基本電學與地科上",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-sci-01-01",
@@ -1243,6 +1285,7 @@
               "unit_code": "2",
               "unit_title": "第六冊（九下）：電與磁、大氣海洋、天文與全球變遷",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-sci-02-01",
@@ -1277,6 +1320,7 @@
               "unit_code": "1",
               "unit_title": "第五冊：世界史（上）— 古文明至近代歐洲",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-his-01-01",
@@ -1298,6 +1342,7 @@
               "unit_code": "2",
               "unit_title": "第六冊：世界史（下）— 近代革命至當代世界",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-his-02-01",
@@ -1325,6 +1370,7 @@
               "unit_code": "1",
               "unit_title": "第五冊：世界區域地理（歐、非、美、大洋洲與極地）",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-geo-01-01",
@@ -1346,6 +1392,7 @@
               "unit_code": "2",
               "unit_title": "第六冊：跨領域環境議題與會考總複習",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-geo-02-01",
@@ -1366,6 +1413,7 @@
               "unit_code": "1",
               "unit_title": "第五冊：經濟生活與資源分配",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-civ-01-01",
@@ -1387,6 +1435,7 @@
               "unit_code": "2",
               "unit_title": "第六冊：跨科統整與會考素養題型",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "jh-9-civ-02-01",
@@ -1414,6 +1463,7 @@
               "unit_code": "1",
               "unit_title": "第一冊：核心古文入門與現代散文",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-chi-01-01",
@@ -1435,6 +1485,7 @@
               "unit_code": "2",
               "unit_title": "第二冊：唐宋古文與韻文基礎",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-chi-02-01",
@@ -1449,6 +1500,13 @@
                   "section_title": "禮記選讀（大同與小康）與近體詩賞析",
                   "module_path": "modules/senior_high/grade_10/chinese/sh-10-chi-02-02.json",
                   "status": "ready"
+                },
+                {
+                  "id": "sh-10-chi-02-03",
+                  "section_code": "2-3",
+                  "section_title": "宋代散文與貶謫文學（岳陽樓記、醉翁亭記）",
+                  "module_path": "modules/senior_high/grade_10/chinese/sh-10-chi-02-03.json",
+                  "status": "ready"
                 }
               ]
             }
@@ -1462,6 +1520,7 @@
               "unit_code": "1",
               "unit_title": "第一冊：五大基本句型、時態與分詞構句",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-eng-01-01",
@@ -1483,12 +1542,20 @@
               "unit_code": "2",
               "unit_title": "第二冊：假設語氣與關係子句進階",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-eng-02-01",
                   "section_code": "2-1",
                   "section_title": "與現在/過去事實相反的假設語氣",
                   "module_path": "modules/senior_high/grade_10/english/sh-10-eng-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-10-eng-02-02",
+                  "section_code": "2-2",
+                  "section_title": "關係子句進階（限定/非限定、介系詞+關代、關係副詞）",
+                  "module_path": "modules/senior_high/grade_10/english/sh-10-eng-02-02.json",
                   "status": "ready"
                 }
               ]
@@ -1503,6 +1570,7 @@
               "unit_code": "1",
               "unit_title": "第一冊 Ch1：數與式",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-math-01-01",
@@ -1531,6 +1599,7 @@
               "unit_code": "2",
               "unit_title": "第一冊 Ch2–3：直線與圓、多項式函數",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-math-02-01",
@@ -1559,6 +1628,7 @@
               "unit_code": "3",
               "unit_title": "第二冊 Ch1–3：數列級數、數據分析與排列組合機率",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-math-03-01",
@@ -1587,6 +1657,7 @@
               "unit_code": "4",
               "unit_title": "第二冊 Ch4：三角比",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-math-04-01",
@@ -1629,6 +1700,7 @@
               "unit_code": "1",
               "unit_title": "必修物理 Ch1–6",
               "semester": "全",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-phy-01-01",
@@ -1663,6 +1735,7 @@
               "unit_code": "1",
               "unit_title": "必修化學 Ch1–4",
               "semester": "全",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-che-01-01",
@@ -1697,6 +1770,7 @@
               "unit_code": "1",
               "unit_title": "必修生物 Ch1–4",
               "semester": "全",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-bio-01-01",
@@ -1731,6 +1805,7 @@
               "unit_code": "1",
               "unit_title": "必修地科 Ch1–6",
               "semester": "全",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-ear-01-01",
@@ -1765,6 +1840,7 @@
               "unit_code": "1",
               "unit_title": "第一冊：臺灣史",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-his-01-01",
@@ -1786,6 +1862,7 @@
               "unit_code": "2",
               "unit_title": "第二冊：東亞史",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-his-02-01",
@@ -1813,6 +1890,7 @@
               "unit_code": "1",
               "unit_title": "第一冊：地理技能與地理系統（通論上）",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-geo-01-01",
@@ -1834,6 +1912,7 @@
               "unit_code": "2",
               "unit_title": "第二冊：人文與經濟系統（通論下）",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-geo-02-01",
@@ -1861,6 +1940,7 @@
               "unit_code": "1",
               "unit_title": "第一冊：自我、社會、文化與法律制度",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-civ-01-01",
@@ -1882,6 +1962,7 @@
               "unit_code": "2",
               "unit_title": "第二冊：政治參與與政府體制",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-10-civ-02-01",
@@ -1909,6 +1990,7 @@
               "unit_code": "1",
               "unit_title": "第三冊：唐宋賦文與明清小品",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-11-chi-01-01",
@@ -1923,6 +2005,13 @@
                   "section_title": "明清散文（項脊軒志、晚遊六橋待月記）",
                   "module_path": "modules/senior_high/grade_11/chinese/sh-11-chi-01-02.json",
                   "status": "ready"
+                },
+                {
+                  "id": "sh-11-chi-01-03",
+                  "section_code": "1-3",
+                  "section_title": "魏晉名士與生命關懷（蘭亭集序、歸去來兮辭）",
+                  "module_path": "modules/senior_high/grade_11/chinese/sh-11-chi-01-03.json",
+                  "status": "ready"
                 }
               ]
             },
@@ -1930,12 +2019,20 @@
               "unit_code": "2",
               "unit_title": "第四冊：經典史論與臺灣古典文學",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-11-chi-02-01",
                   "section_code": "2-1",
                   "section_title": "出師表、諫逐客書與虯髯客傳",
                   "module_path": "modules/senior_high/grade_11/chinese/sh-11-chi-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-chi-02-02",
+                  "section_code": "2-2",
+                  "section_title": "古典小說與傳奇專題（虯髯客傳、紅樓夢／聊齋選讀）",
+                  "module_path": "modules/senior_high/grade_11/chinese/sh-11-chi-02-02.json",
                   "status": "ready"
                 }
               ]
@@ -1948,8 +2045,9 @@
           "units": [
             {
               "unit_code": "1",
-              "unit_title": "第三冊：倒裝句型與強調句",
+              "unit_title": "第三冊：倒裝句型與名詞子句",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-11-eng-01-01",
@@ -1957,19 +2055,41 @@
                   "section_title": "倒裝句型與強調句 (It is... that...)",
                   "module_path": "modules/senior_high/grade_11/english/sh-11-eng-01-01.json",
                   "status": "ready"
+                },
+                {
+                  "id": "sh-11-eng-01-02",
+                  "section_code": "1-2",
+                  "section_title": "名詞子句、間接問句與同位語子句",
+                  "module_path": "modules/senior_high/grade_11/english/sh-11-eng-01-02.json",
+                  "status": "ready"
                 }
               ]
             },
             {
               "unit_code": "2",
-              "unit_title": "第四冊：複合關係代名詞與篇章結構",
+              "unit_title": "第四冊：複合關係代名詞與特殊構句",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-11-eng-02-01",
                   "section_code": "2-1",
                   "section_title": "複合關係代名詞與克漏字解題邏輯",
                   "module_path": "modules/senior_high/grade_11/english/sh-11-eng-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-eng-02-02",
+                  "section_code": "2-2",
+                  "section_title": "特殊構句（感官/使役動詞被動、S + V + O + OC 進階）",
+                  "module_path": "modules/senior_high/grade_11/english/sh-11-eng-02-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-eng-02-03",
+                  "section_code": "2-3",
+                  "section_title": "閱讀理解策略：文意選填與篇章結構邏輯線索",
+                  "module_path": "modules/senior_high/grade_11/english/sh-11-eng-02-03.json",
                   "status": "ready"
                 }
               ]
@@ -1984,6 +2104,7 @@
               "unit_code": "1",
               "unit_title": "第三冊（數A / 數B 共通主軸）",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-11-math-01-01",
@@ -2005,6 +2126,13 @@
                   "section_title": "平面向量（線性組合、內積與正射影）",
                   "module_path": "modules/senior_high/grade_11/math/sh-11-math-01-03.json",
                   "status": "ready"
+                },
+                {
+                  "id": "sh-11-math-01-04",
+                  "section_code": "1-4",
+                  "section_title": "三角函數和差角、倍角、半角公式與正餘弦疊合專題",
+                  "module_path": "modules/senior_high/grade_11/math/sh-11-math-01-04.json",
+                  "status": "ready"
                 }
               ]
             },
@@ -2012,6 +2140,7 @@
               "unit_code": "2",
               "unit_title": "第四冊（數A 理工 / 數B 商管分流）",
               "semester": "下",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-11-math-02-01",
@@ -2043,11 +2172,18 @@
                   "extensions": [
                     {
                       "id": "ext-math-menelaus",
-                      "title": "【課外補充】孟氏定理（向量分點公式與幾何雙重證明）",
+                      "title": "【課外補充】孟氏定理 (Menelaus's Theorem) 與共線判別",
                       "module_path": "modules/extensions/math/ext-math-menelaus.json",
                       "status": "ready"
                     }
                   ]
+                },
+                {
+                  "id": "sh-11-math-02-05",
+                  "section_code": "2-5",
+                  "section_title": "數 B 專章：圓錐截痕、單點透視與球面經緯線應用",
+                  "module_path": "modules/senior_high/grade_11/math/sh-11-math-02-05.json",
+                  "status": "ready"
                 }
               ]
             }
@@ -2060,7 +2196,8 @@
             {
               "unit_code": "1",
               "unit_title": "選修物理 I（力學一）",
-              "semester": "選修上",
+              "semester": "上",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-11-phy-01-01",
@@ -2089,7 +2226,8 @@
             {
               "unit_code": "2",
               "unit_title": "選修物理 II（力學二與熱學）",
-              "semester": "選修下",
+              "semester": "下",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-11-phy-02-01",
@@ -2104,6 +2242,13 @@
                   "section_title": "功與能、重力位能、熱學與理想氣體方程式",
                   "module_path": "modules/senior_high/grade_11/physics/sh-11-phy-02-02.json",
                   "status": "ready"
+                },
+                {
+                  "id": "sh-11-phy-02-03",
+                  "section_code": "2-3",
+                  "section_title": "熱力學與分子動力論（氣體方均根速率與內能）",
+                  "module_path": "modules/senior_high/grade_11/physics/sh-11-phy-02-03.json",
+                  "status": "ready"
                 }
               ]
             }
@@ -2116,7 +2261,8 @@
             {
               "unit_code": "1",
               "unit_title": "選修化學 I（物質與反應）",
-              "semester": "選修上",
+              "semester": "上",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-11-che-01-01",
@@ -2124,19 +2270,42 @@
                   "section_title": "理想氣體方程式、道爾頓分壓定律與溶液依數性質",
                   "module_path": "modules/senior_high/grade_11/chemistry/sh-11-che-01-01.json",
                   "status": "ready"
+                },
+                {
+                  "id": "sh-11-che-01-02",
+                  "section_code": "1-2",
+                  "section_title": "反應熱（赫斯定律）與化學平衡常數 Kc、Kp 計算",
+                  "module_path": "modules/senior_high/grade_11/chemistry/sh-11-che-01-02.json",
+                  "status": "ready",
+                  "extensions": [
+                    {
+                      "id": "ext-che-gibbs-free-energy",
+                      "title": "【課外補充】吉布斯自由能（ΔG）、熵變與反應自發性判別",
+                      "module_path": "modules/extensions/chemistry/ext-che-gibbs-free-energy.json",
+                      "status": "ready"
+                    }
+                  ]
                 }
               ]
             },
             {
               "unit_code": "2",
               "unit_title": "選修化學 II（反應速率與平衡）",
-              "semester": "選修下",
+              "semester": "下",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-11-che-02-01",
                   "section_code": "2-1",
                   "section_title": "反應級數、速率定律式、勒沙特列原理與酸鹼滴定",
                   "module_path": "modules/senior_high/grade_11/chemistry/sh-11-che-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-che-02-02",
+                  "section_code": "2-2",
+                  "section_title": "水溶液中的酸鹼平衡（弱酸游離、緩衝溶液與難溶鹽 Ksp）",
+                  "module_path": "modules/senior_high/grade_11/chemistry/sh-11-che-02-02.json",
                   "status": "ready"
                 }
               ]
@@ -2150,7 +2319,8 @@
             {
               "unit_code": "1",
               "unit_title": "選修生物 I（細胞與能量代謝）",
-              "semester": "選修上",
+              "semester": "上",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-11-bio-01-01",
@@ -2158,19 +2328,34 @@
                   "section_title": "光合作用光反應與卡爾文循環、有氧呼吸",
                   "module_path": "modules/senior_high/grade_11/biology/sh-11-bio-01-01.json",
                   "status": "ready"
+                },
+                {
+                  "id": "sh-11-bio-01-02",
+                  "section_code": "1-2",
+                  "section_title": "細胞的化學組成、酵素動力學與膜運輸機制",
+                  "module_path": "modules/senior_high/grade_11/biology/sh-11-bio-01-02.json",
+                  "status": "ready"
                 }
               ]
             },
             {
               "unit_code": "2",
               "unit_title": "選修生物 II（動植物生理學）",
-              "semester": "選修下",
+              "semester": "下",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-11-bio-02-01",
                   "section_code": "2-1",
                   "section_title": "植物激素與動物循環、消化、神經與免疫系統",
                   "module_path": "modules/senior_high/grade_11/biology/sh-11-bio-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-bio-02-02",
+                  "section_code": "2-2",
+                  "section_title": "動物的排泄（腎元過濾再吸收）與免疫防禦（專一性/非專一性）",
+                  "module_path": "modules/senior_high/grade_11/biology/sh-11-bio-02-02.json",
                   "status": "ready"
                 }
               ]
@@ -2185,6 +2370,7 @@
               "unit_code": "1",
               "unit_title": "第三冊：世界史",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-11-his-01-01",
@@ -2201,6 +2387,28 @@
                   "status": "ready"
                 }
               ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第四冊：近現代世界史",
+              "semester": "下",
+              "course_type": "部定必修",
+              "sections": [
+                {
+                  "id": "sh-11-his-02-01",
+                  "section_code": "2-1",
+                  "section_title": "近代歐洲的政治變革（啟蒙、工業革命）與帝國主義擴張",
+                  "module_path": "modules/senior_high/grade_11/history/sh-11-his-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-his-02-02",
+                  "section_code": "2-2",
+                  "section_title": "兩次世界大戰、冷戰格局與戰後世界秩序重組",
+                  "module_path": "modules/senior_high/grade_11/history/sh-11-his-02-02.json",
+                  "status": "ready"
+                }
+              ]
             }
           ]
         },
@@ -2212,12 +2420,42 @@
               "unit_code": "1",
               "unit_title": "第三冊：區域地理（臺灣與中國、世界區域）",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-11-geo-01-01",
                   "section_code": "1-1",
                   "section_title": "臺灣與中國區域發展差異及兩岸互動",
                   "module_path": "modules/senior_high/grade_11/geography/sh-11-geo-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-geo-01-02",
+                  "section_code": "1-2",
+                  "section_title": "東南亞與南亞的文化交會與產業轉型",
+                  "module_path": "modules/senior_high/grade_11/geography/sh-11-geo-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第四冊：世界區域地理（西亞北非、歐美）",
+              "semester": "下",
+              "course_type": "部定必修",
+              "sections": [
+                {
+                  "id": "sh-11-geo-02-01",
+                  "section_code": "2-1",
+                  "section_title": "西亞與北非（伊斯蘭文化、石油資源與水資源衝突）",
+                  "module_path": "modules/senior_high/grade_11/geography/sh-11-geo-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-11-geo-02-02",
+                  "section_code": "2-2",
+                  "section_title": "歐洲與美國的區域發展、經濟整合與全球化角色",
+                  "module_path": "modules/senior_high/grade_11/geography/sh-11-geo-02-02.json",
                   "status": "ready"
                 }
               ]
@@ -2232,6 +2470,7 @@
               "unit_code": "1",
               "unit_title": "第三冊：經濟與全球關連",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-11-civ-01-01",
@@ -2245,6 +2484,21 @@
                   "section_code": "1-2",
                   "section_title": "國際貿易、WTO 與科技倫理衝擊",
                   "module_path": "modules/senior_high/grade_11/civics/sh-11-civ-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第四冊：勞動、分配與社會安全",
+              "semester": "下",
+              "course_type": "部定必修",
+              "sections": [
+                {
+                  "id": "sh-11-civ-02-01",
+                  "section_code": "2-1",
+                  "section_title": "勞動市場、所得分配不均與社會安全制度",
+                  "module_path": "modules/senior_high/grade_11/civics/sh-11-civ-02-01.json",
                   "status": "ready"
                 }
               ]
@@ -2266,6 +2520,7 @@
               "unit_code": "1",
               "unit_title": "第五冊：明清小說與臺灣古典選文",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-12-chi-01-01",
@@ -2280,6 +2535,35 @@
                   "section_title": "國學常識與學測國寫（知性/情意）實戰",
                   "module_path": "modules/senior_high/grade_12/chinese/sh-12-chi-01-02.json",
                   "status": "ready"
+                },
+                {
+                  "id": "sh-12-chi-01-03",
+                  "section_code": "1-3",
+                  "section_title": "臺灣現代散文與現代詩選讀（地景書寫、社會關懷）",
+                  "module_path": "modules/senior_high/grade_12/chinese/sh-12-chi-01-03.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "高三加深加廣：學測國寫與現代文學選讀",
+              "semester": "下",
+              "course_type": "加深加廣選修",
+              "sections": [
+                {
+                  "id": "sh-12-chi-02-01",
+                  "section_code": "2-1",
+                  "section_title": "學測國寫「知性題」圖表判讀與立場論證",
+                  "module_path": "modules/senior_high/grade_12/chinese/sh-12-chi-02-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-chi-02-02",
+                  "section_code": "2-2",
+                  "section_title": "學測國寫「情意題」審題立意、意象經營與結構設計",
+                  "module_path": "modules/senior_high/grade_12/chinese/sh-12-chi-02-02.json",
+                  "status": "ready"
                 }
               ]
             }
@@ -2293,12 +2577,35 @@
               "unit_code": "1",
               "unit_title": "第五冊：高三進階閱讀與學測英文作文",
               "semester": "上",
+              "course_type": "部定必修",
               "sections": [
                 {
                   "id": "sh-12-eng-01-01",
                   "section_code": "1-1",
                   "section_title": "論說文轉承詞、主題句與高級句型替換",
                   "module_path": "modules/senior_high/grade_12/english/sh-12-eng-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-eng-01-02",
+                  "section_code": "1-2",
+                  "section_title": "學測混合題與長篇閱讀推論技巧（主旨、語氣、推論）",
+                  "module_path": "modules/senior_high/grade_12/english/sh-12-eng-01-02.json",
+                  "status": "ready"
+                }
+              ]
+            },
+            {
+              "unit_code": "2",
+              "unit_title": "第六冊：學測英文翻譯與作文實戰",
+              "semester": "下",
+              "course_type": "部定必修",
+              "sections": [
+                {
+                  "id": "sh-12-eng-02-01",
+                  "section_code": "2-1",
+                  "section_title": "高中英文翻譯與看圖／引導式作文結構實戰",
+                  "module_path": "modules/senior_high/grade_12/english/sh-12-eng-02-01.json",
                   "status": "ready"
                 }
               ]
@@ -2312,7 +2619,8 @@
             {
               "unit_code": "1",
               "unit_title": "選修數甲/數乙：極限與微積分",
-              "semester": "選修上",
+              "semester": "上",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-12-math-01-01",
@@ -2334,13 +2642,28 @@
                   "section_title": "黎曼和、定積分與曲線下面積",
                   "module_path": "modules/senior_high/grade_12/math/sh-12-math-01-03.json",
                   "status": "ready"
+                },
+                {
+                  "id": "sh-12-math-01-04",
+                  "section_code": "1-4",
+                  "section_title": "微分應用：極值最佳化問題與牛頓法／切線近似",
+                  "module_path": "modules/senior_high/grade_12/math/sh-12-math-01-04.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-math-01-05",
+                  "section_code": "1-5",
+                  "section_title": "積分應用：旋轉體體積、變力作功與分部／變數代換概念",
+                  "module_path": "modules/senior_high/grade_12/math/sh-12-math-01-05.json",
+                  "status": "ready"
                 }
               ]
             },
             {
               "unit_code": "2",
               "unit_title": "選修數甲/數乙：複數平面、二次曲線與機率統計二",
-              "semester": "選修下",
+              "semester": "下",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-12-math-02-01",
@@ -2354,13 +2677,28 @@
                   "section_code": "2-2",
                   "section_title": "拋物線、橢圓與雙曲線標準式（數甲）",
                   "module_path": "modules/senior_high/grade_12/math/sh-12-math-02-02.json",
-                  "status": "ready"
+                  "status": "ready",
+                  "extensions": [
+                    {
+                      "id": "ext-math-conic-optical",
+                      "title": "【課外補充】圓錐曲線光學性質與切線統一公式",
+                      "module_path": "modules/extensions/math/ext-math-conic-optical.json",
+                      "status": "ready"
+                    }
+                  ]
                 },
                 {
                   "id": "sh-12-math-02-03",
                   "section_code": "2-3",
                   "section_title": "隨機變數、二項分布與常態分布（數甲/數乙）",
                   "module_path": "modules/senior_high/grade_12/math/sh-12-math-02-03.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-math-02-04",
+                  "section_code": "2-4",
+                  "section_title": "數乙應用：線性規劃、複利年金與商業決策模型",
+                  "module_path": "modules/senior_high/grade_12/math/sh-12-math-02-04.json",
                   "status": "ready"
                 }
               ]
@@ -2374,7 +2712,8 @@
             {
               "unit_code": "1",
               "unit_title": "選修物理 III：波動、光及聲音",
-              "semester": "選修上",
+              "semester": "上",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-12-phy-01-01",
@@ -2382,26 +2721,49 @@
                   "section_title": "波動、都普勒效應、雙狹縫干涉與單狹縫繞射",
                   "module_path": "modules/senior_high/grade_12/physics/sh-12-phy-01-01.json",
                   "status": "ready"
+                },
+                {
+                  "id": "sh-12-phy-01-02",
+                  "section_code": "1-2",
+                  "section_title": "幾何光學（折射、全反射、薄透鏡成像）與水波干涉",
+                  "module_path": "modules/senior_high/grade_12/physics/sh-12-phy-01-02.json",
+                  "status": "ready"
                 }
               ]
             },
             {
               "unit_code": "2",
               "unit_title": "選修物理 IV–V：電磁現象與量子現象",
-              "semester": "選修下",
+              "semester": "下",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-12-phy-02-01",
                   "section_code": "2-1",
                   "section_title": "靜電學、電場電位與電流磁效應（安培定律）",
                   "module_path": "modules/senior_high/grade_12/physics/sh-12-phy-02-01.json",
-                  "status": "ready"
+                  "status": "ready",
+                  "extensions": [
+                    {
+                      "id": "ext-phy-gauss-ampere",
+                      "title": "【課外補充】高斯定律與安培環路定律（對稱場計算）",
+                      "module_path": "modules/extensions/physics/ext-phy-gauss-ampere.json",
+                      "status": "ready"
+                    }
+                  ]
                 },
                 {
                   "id": "sh-12-phy-02-02",
                   "section_code": "2-2",
                   "section_title": "法拉第電磁感應、交流電與量子論/原子結構",
                   "module_path": "modules/senior_high/grade_12/physics/sh-12-phy-02-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-phy-02-03",
+                  "section_code": "2-3",
+                  "section_title": "近代物理專題（光電效應、康普頓散射、物質波與能階躍遷）",
+                  "module_path": "modules/senior_high/grade_12/physics/sh-12-phy-02-03.json",
                   "status": "ready"
                 }
               ]
@@ -2415,7 +2777,8 @@
             {
               "unit_code": "1",
               "unit_title": "選修化學 III–V：電化學、有機與材料化學",
-              "semester": "選修下",
+              "semester": "下",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-12-che-01-01",
@@ -2430,6 +2793,13 @@
                   "section_title": "有機化合物官能基、異構物與聚合物",
                   "module_path": "modules/senior_high/grade_12/chemistry/sh-12-che-01-02.json",
                   "status": "ready"
+                },
+                {
+                  "id": "sh-12-che-01-03",
+                  "section_code": "1-3",
+                  "section_title": "配位化合物、無機材料與原子軌域（s, p, d 與混成軌域）",
+                  "module_path": "modules/senior_high/grade_12/chemistry/sh-12-che-01-03.json",
+                  "status": "ready"
                 }
               ]
             }
@@ -2442,7 +2812,8 @@
             {
               "unit_code": "1",
               "unit_title": "選修生物 III–IV：分子生物與演化生態",
-              "semester": "選修下",
+              "semester": "下",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-12-bio-01-01",
@@ -2457,6 +2828,13 @@
                   "section_title": "演化歷程、系統分類與族群群聚生態",
                   "module_path": "modules/senior_high/grade_12/biology/sh-12-bio-01-02.json",
                   "status": "ready"
+                },
+                {
+                  "id": "sh-12-bio-01-03",
+                  "section_code": "1-3",
+                  "section_title": "生物技術（PCR、重組 DNA、電泳）與人類基因體應用",
+                  "module_path": "modules/senior_high/grade_12/biology/sh-12-bio-01-03.json",
+                  "status": "ready"
                 }
               ]
             }
@@ -2469,13 +2847,21 @@
             {
               "unit_code": "1",
               "unit_title": "族群、性別與科技環境史專題",
-              "semester": "加深加廣",
+              "semester": "上",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-12-his-01-01",
                   "section_code": "1-1",
                   "section_title": "族群、性別與現代科技環境史專題探究",
                   "module_path": "modules/senior_high/grade_12/history/sh-12-his-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-his-01-02",
+                  "section_code": "1-2",
+                  "section_title": "現代國家的形成與人權、轉型正義專題探究",
+                  "module_path": "modules/senior_high/grade_12/history/sh-12-his-01-02.json",
                   "status": "ready"
                 }
               ]
@@ -2489,13 +2875,21 @@
             {
               "unit_code": "1",
               "unit_title": "空間資訊科技與環境變遷",
-              "semester": "加深加廣",
+              "semester": "上",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-12-geo-01-01",
                   "section_code": "1-1",
                   "section_title": "遙感探測與全球氣候變遷調適策略",
                   "module_path": "modules/senior_high/grade_12/geography/sh-12-geo-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-geo-01-02",
+                  "section_code": "1-2",
+                  "section_title": "空間資訊科技（GIS 圖層疊圖分析）與災害風險評估",
+                  "module_path": "modules/senior_high/grade_12/geography/sh-12-geo-01-02.json",
                   "status": "ready"
                 }
               ]
@@ -2509,13 +2903,28 @@
             {
               "unit_code": "1",
               "unit_title": "現代社會與經濟、民主政治與法律",
-              "semester": "加深加廣",
+              "semester": "上",
+              "course_type": "加深加廣選修",
               "sections": [
                 {
                   "id": "sh-12-civ-01-01",
                   "section_code": "1-1",
                   "section_title": "總體經濟指標（GDP/物價）與中央銀行貨幣政策",
                   "module_path": "modules/senior_high/grade_12/civics/sh-12-civ-01-01.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-civ-01-02",
+                  "section_code": "1-2",
+                  "section_title": "民主政治與憲政體制深化（政黨體系、利益團體與公民投票）",
+                  "module_path": "modules/senior_high/grade_12/civics/sh-12-civ-01-02.json",
+                  "status": "ready"
+                },
+                {
+                  "id": "sh-12-civ-01-03",
+                  "section_code": "1-3",
+                  "section_title": "民法（契約與侵權）、刑法（犯罪構成與正當程序）與行政救濟",
+                  "module_path": "modules/senior_high/grade_12/civics/sh-12-civ-01-03.json",
                   "status": "ready"
                 }
               ]

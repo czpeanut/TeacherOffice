@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "全",
+    "course_type": "部定必修",
     "subject": "physics",
     "subject_name": "物理",
     "unit_code": "1",
@@ -25,6 +26,8 @@
     ],
     "estimated_minutes": 60
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "sh-10-phy-01-02-c-01",
@@ -67,14 +70,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-phy-01-02-graphs",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-2-1：正等加速度運動（v₀ > 0, a > 0）之 x-t、v-t、a-t 三聯對照圖",
           "alt_text": "三個並列坐標圖，左圖為開口向上的拋物線 x-t 圖，中圖為斜向上的直線 v-t 圖並標示梯形面積為位移，右圖為正的水平直線 a-t 圖",
           "code": "<svg viewBox=\"0 0 640 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Panel 1: x-t -->\n  <rect x=\"10\" y=\"10\" width=\"195\" height=\"190\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <line x1=\"40\" y1=\"165\" x2=\"185\" y2=\"165\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <line x1=\"40\" y1=\"165\" x2=\"40\" y2=\"35\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <polygon points=\"185,161 193,165 185,169\" fill=\"#334155\"/>\n  <polygon points=\"36,35 40,27 44,35\" fill=\"#334155\"/>\n  <path d=\"M 40,165 Q 110,145 170,50\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <text x=\"188\" y=\"180\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">t</text>\n  <text x=\"48\" y=\"34\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">x</text>\n  <text x=\"107\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">x-t 圖：拋物線</text>\n  <text x=\"105\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">斜率漸增</text>\n  <!-- Panel 2: v-t -->\n  <rect x=\"222\" y=\"10\" width=\"195\" height=\"190\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <polygon points=\"252,165 252,125 382,55 382,165\" fill=\"#dcfce7\" stroke=\"none\"/>\n  <line x1=\"252\" y1=\"165\" x2=\"397\" y2=\"165\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <line x1=\"252\" y1=\"165\" x2=\"252\" y2=\"35\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <polygon points=\"397,161 405,165 397,169\" fill=\"#334155\"/>\n  <polygon points=\"248,35 252,27 256,35\" fill=\"#334155\"/>\n  <line x1=\"252\" y1=\"125\" x2=\"382\" y2=\"55\" stroke=\"#16a34a\" stroke-width=\"2.6\"/>\n  <line x1=\"382\" y1=\"55\" x2=\"382\" y2=\"165\" stroke=\"#15803d\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <text x=\"240\" y=\"129\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">v₀</text>\n  <text x=\"400\" y=\"180\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">t</text>\n  <text x=\"260\" y=\"34\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">v</text>\n  <text x=\"325\" y=\"138\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#166534\">面積 = Δx</text>\n  <text x=\"315\" y=\"68\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">斜率 = a</text>\n  <text x=\"320\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">v-t 圖：斜直線</text>\n  <!-- Panel 3: a-t -->\n  <rect x=\"434\" y=\"10\" width=\"195\" height=\"190\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <rect x=\"464\" y=\"85\" width=\"130\" height=\"80\" fill=\"#fee2e2\" stroke=\"none\"/>\n  <line x1=\"464\" y1=\"165\" x2=\"609\" y2=\"165\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <line x1=\"464\" y1=\"165\" x2=\"464\" y2=\"35\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <polygon points=\"609,161 617,165 609,169\" fill=\"#334155\"/>\n  <polygon points=\"460,35 464,27 468,35\" fill=\"#334155\"/>\n  <line x1=\"464\" y1=\"85\" x2=\"594\" y2=\"85\" stroke=\"#dc2626\" stroke-width=\"2.6\"/>\n  <line x1=\"594\" y1=\"85\" x2=\"594\" y2=\"165\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <text x=\"454\" y=\"89\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">a</text>\n  <text x=\"612\" y=\"180\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">t</text>\n  <text x=\"472\" y=\"34\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">a</text>\n  <text x=\"530\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#991b1b\">面積 = Δv</text>\n  <text x=\"532\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">a-t 圖：水平線</text>\n</svg>"
         },
         {
-          "visual_id": "vis-phy-01-02-kinematics-map",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 1-2-2：運動學物理量定義與圖形轉換關係",
           "alt_text": "位置變化量為位移，位移除以時間為平均速度，速度變化量除以時間為平均加速度；以及圖形斜率與面積的對應關係",
@@ -93,7 +96,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-10-phy-01-02-ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：等加速度煞車與平均速度巧解",
           "problem_md": "一輛汽車以 $72\\text{ km/h}$ 的速度在平直道路上行駛，駕駛見前方號誌轉紅燈後立即煞車，使汽車作等減速度直線運動，經過 $5.0\\text{ s}$ 後完全停下。求：\n(1) 煞車期間的加速度大小。\n(2) 從開始煞車到停止，汽車滑行的煞車距離。",
           "hint_md": "先將時速 $\\text{km/h}$ 除以 $3.6$ 換算成 SI 制 $\\text{m/s}$，再搭配等加速度公式求解。",
@@ -101,7 +104,7 @@
           "answer_md": "(1) $4.0\\text{ m/s}^2$；(2) $50\\text{ m}$"
         },
         {
-          "example_id": "sh-10-phy-01-02-ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：追及問題與 v-t 圖應用",
           "problem_md": "甲車在直線道路上以 $12\\text{ m/s}$ 的等速度行駛，當甲車經過靜止的乙車旁（$t = 0$，同位置）的瞬間，乙車立即從靜止開始以 $3.0\\text{ m/s}^2$ 的等加速度同向追趕甲車。請問：\n(1) 經過多少秒後，兩車「相距最遠」？此時兩車相距多遠？\n(2) 乙車從出發後需要幾秒才能追上甲車？",
           "hint_md": "兩車速度相等前，甲比乙快、距離不斷拉開；兩車速度相等時相距最遠；當兩車 $v$-$t$ 圖下面積（位移）相等時即追上。",
@@ -152,14 +155,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-phy-01-02-incline",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-2-3：斜面上木塊之自由體圖（重力分解為 // 斜面與 ⊥ 斜面兩分量）",
           "alt_text": "傾角 theta 的斜面上有一木塊，標示向下的重力 mg、沿斜面向下的分力 mgsin(theta)、垂直斜面向下的分力 mgcos(theta)、正向力 N 與沿斜面向上的摩擦力 f",
           "code": "<svg viewBox=\"0 0 460 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"440\" height=\"230\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <!-- Incline triangle: base (70,210) to (390,210), top (390,70) => angle approx 23.6 deg -->\n  <polygon points=\"70,210 390,210 390,70\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <text x=\"125\" y=\"202\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">θ</text>\n  <!-- Block center around (245, 114) rotated -23.6 deg -->\n  <g transform=\"translate(245,114) rotate(-23.6)\">\n    <rect x=\"-26\" y=\"-20\" width=\"52\" height=\"32\" rx=\"3\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/>\n    <text x=\"0\" y=\"2\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#92400e\">m</text>\n    <!-- Normal force N (upwards along local -y) -->\n    <line x1=\"0\" y1=\"-4\" x2=\"0\" y2=\"-72\" stroke=\"#16a34a\" stroke-width=\"2.4\"/>\n    <polygon points=\"-4,-72 0,-82 4,-72\" fill=\"#16a34a\"/>\n    <text x=\"12\" y=\"-70\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">正向力 N</text>\n    <!-- Friction f (up incline along local +x) -->\n    <line x1=\"0\" y1=\"12\" x2=\"62\" y2=\"12\" stroke=\"#7c3aed\" stroke-width=\"2.4\"/>\n    <polygon points=\"62,8 72,12 62,16\" fill=\"#7c3aed\"/>\n    <text x=\"78\" y=\"16\" font-size=\"12\" font-weight=\"bold\" fill=\"#7c3aed\">摩擦力 f</text>\n    <!-- Gravity components (local coords) -->\n    <line x1=\"0\" y1=\"-4\" x2=\"-48\" y2=\"-4\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,2\"/>\n    <polygon points=\"-48,-8 -57,-4 -48,0\" fill=\"#2563eb\"/>\n    <line x1=\"0\" y1=\"-4\" x2=\"0\" y2=\"64\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,2\"/>\n    <polygon points=\"-4,64 0,73 4,64\" fill=\"#2563eb\"/>\n  </g>\n  <!-- True vertical gravity mg from (245,110) -->\n  <line x1=\"245\" y1=\"110\" x2=\"245\" y2=\"188\" stroke=\"#dc2626\" stroke-width=\"2.6\"/>\n  <polygon points=\"241,188 245,198 249,188\" fill=\"#dc2626\"/>\n  <text x=\"255\" y=\"196\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">重力 mg</text>\n  <!-- Labels for decomposed components in global space -->\n  <text x=\"118\" y=\"130\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">// 斜面：mg sinθ</text>\n  <text x=\"292\" y=\"174\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">⊥ 斜面：mg cosθ</text>\n</svg>"
         },
         {
-          "visual_id": "vis-phy-01-02-friction",
+          "visual_id": "v2-2",
           "kind": "svg",
           "caption": "圖 1-2-4：水平施力 外力 F 與物體所受摩擦力 f 的關係曲線",
           "alt_text": "摩擦力隨水平外力先以 45 度直線上升至最大靜摩擦力 f_s,max，隨後驟降至穩定的動摩擦力 f_k 水平線",
@@ -178,7 +181,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-10-phy-01-02-ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：連接體的牛頓第二與第三定律分析",
           "problem_md": "在光滑水平桌面上，有質量分別為 $m_1 = 4.0\\text{ kg}$ 與 $m_2 = 2.0\\text{ kg}$ 的 A、B 兩木塊緊密靠在一起。今以 $F = 18\\text{ N}$ 的水平力向右推 A 木塊，使兩木塊一起向右加速運動。求：\n(1) 兩木塊共同的加速度大小 $a$。\n(2) A、B 兩木塊之間的作用力大小 $N_{\\text{AB}}$。",
           "hint_md": "先將 A 與 B 視為一個整體系統求加速度 $a$；再單獨隔離 B 木塊，分析水平方向只有 A 對 B 的推力使 B 加速。",
@@ -186,7 +189,7 @@
           "answer_md": "(1) $3.0\\text{ m/s}^2$；(2) $6.0\\text{ N}$"
         },
         {
-          "example_id": "sh-10-phy-01-02-ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：靜摩擦力與動摩擦力的判斷",
           "problem_md": "一質量為 $5.0\\text{ kg}$ 的木塊靜置於水平桌面上，已知木塊與桌面間的靜摩擦係數 $\\mu_s = 0.40$、動摩擦係數 $\\mu_k = 0.30$（取重力加速度 $g = 10\\text{ m/s}^2$）。試求：\n(1) 若以 $15\\text{ N}$ 的水平力向右推木塊，木塊所受的摩擦力為何？\n(2) 若改以 $25\\text{ N}$ 的水平力向右推木塊，木塊產生的加速度大小為何？",
           "hint_md": "先計算正向力 $N = mg$ 與最大靜摩擦力 $f_{s,\\max} = \\mu_s N$，判斷外力是否足以讓木塊開始滑動。",
@@ -236,14 +239,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-phy-01-02-kepler",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-2-5：克卜勒第一與第二定律示意圖（太陽位於焦點 S，近日點與遠日點在等時間內掃過相等面積）",
           "alt_text": "橢圓軌道示意圖，太陽位於右側焦點 S，行星在近日點 P 速度箭頭較長、遠日點 A 速度箭頭較短，兩側扇形面積相等",
           "code": "<svg viewBox=\"0 0 540 240\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"520\" height=\"220\" rx=\"10\" fill=\"#0f172a\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <!-- Ellipse centered at (270, 120), rx=190, ry=82 => c = sqrt(190^2 - 82^2) approx 171 -->\n  <!-- Focus S at (270+120, 120) = (390, 120) visually clear -->\n  <!-- Equal area wedges (schematic) -->\n  <path d=\"M 390,120 L 80,104 A 190,82 0 0,0 80,136 Z\" fill=\"#38bdf8\" fill-opacity=\"0.35\" stroke=\"#38bdf8\" stroke-width=\"1.2\"/>\n  <path d=\"M 390,120 L 444,82 A 190,82 0 0,1 444,158 Z\" fill=\"#fbbf24\" fill-opacity=\"0.35\" stroke=\"#fbbf24\" stroke-width=\"1.2\"/>\n  <!-- Orbit -->\n  <ellipse cx=\"270\" cy=\"120\" rx=\"190\" ry=\"82\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <!-- Major axis -->\n  <line x1=\"80\" y1=\"120\" x2=\"460\" y2=\"120\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <!-- Sun at focus -->\n  <circle cx=\"390\" cy=\"120\" r=\"14\" fill=\"#f59e0b\" stroke=\"#fef3c7\" stroke-width=\"2\"/>\n  <text x=\"390\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#fde68a\">太陽 S（焦點）</text>\n  <!-- Aphelion A (left) -->\n  <circle cx=\"80\" cy=\"120\" r=\"5.5\" fill=\"#38bdf8\"/>\n  <line x1=\"80\" y1=\"120\" x2=\"80\" y2=\"156\" stroke=\"#38bdf8\" stroke-width=\"2.4\"/>\n  <polygon points=\"76,156 80,165 84,156\" fill=\"#38bdf8\"/>\n  <text x=\"72\" y=\"94\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#bae6fd\">遠日點</text>\n  <text x=\"72\" y=\"179\" text-anchor=\"middle\" font-size=\"11\" fill=\"#38bdf8\">v<tspan baseline-shift=\"sub\" font-size=\"70%\">遠</tspan>（較慢）</text>\n  <!-- Perihelion P (right) -->\n  <circle cx=\"460\" cy=\"120\" r=\"5.5\" fill=\"#fbbf24\"/>\n  <line x1=\"460\" y1=\"120\" x2=\"460\" y2=\"60\" stroke=\"#fbbf24\" stroke-width=\"2.4\"/>\n  <polygon points=\"456,60 460,51 464,60\" fill=\"#fbbf24\"/>\n  <text x=\"468\" y=\"144\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#fde68a\">近日點</text>\n  <text x=\"460\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#fbbf24\">v<tspan baseline-shift=\"sub\" font-size=\"70%\">近</tspan>（最快）</text>\n  <!-- Area labels -->\n  <text x=\"215\" y=\"113\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#bae6fd\">相等時間 Δt 掃過面積 A₁ = A₂</text>\n</svg>"
         },
         {
-          "visual_id": "vis-phy-01-02-kepler-timeline",
+          "visual_id": "v3-2",
           "kind": "timeline",
           "caption": "圖 1-2-6：天體運行理論的演進（地心說到萬有引力）",
           "events": [
@@ -272,7 +275,8 @@
               "title": "牛頓萬有引力定律",
               "description": "提出 F = GMm/r²，證明行星向心力即萬有引力，完美推導並統一克卜勒三大定律。"
             }
-          ]
+          ],
+          "alt_text": "天體運行理論的演進（地心說到萬有引力）"
         }
       ],
       "common_mistakes": [
@@ -287,7 +291,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-10-phy-01-02-ex-05",
+          "example_id": "e3-1",
           "title": "範例 5：克卜勒第二與第三定律綜合計算",
           "problem_md": "某彗星繞太陽作橢圓軌道運行，已知其近日點距離太陽 $r_{\\text{近}} = 0.5\\text{ AU}$，遠日點距離太陽 $r_{\\text{遠}} = 3.5\\text{ AU}$（$1\\text{ AU}$ 為日地平均距離）。求：\n(1) 彗星在近日點與遠日點的速率比 $v_{\\text{近}} : v_{\\text{遠}}$。\n(2) 此彗星公轉一圈的週期為多少年？",
           "hint_md": "第 (1) 題利用克卜勒第二定律推論 $r_{\\text{近}} v_{\\text{近}} = r_{\\text{遠}} v_{\\text{遠}}$；第 (2) 題先算出半長軸 $a = \\frac{r_{\\text{近}} + r_{\\text{遠}}}{2}$，再與地球（$a_{\\text{地}} = 1\\text{ AU}, T_{\\text{地}} = 1\\text{ 年}$）套用克卜勒第三定律。",
@@ -295,7 +299,7 @@
           "answer_md": "(1) $7:1$；(2) $2\\sqrt{2}\\approx2.83$ 年"
         },
         {
-          "example_id": "sh-10-phy-01-02-ex-06",
+          "example_id": "e3-2",
           "title": "範例 6：高空重力加速度與萬有引力比較",
           "problem_md": "設地球半徑為 $R$，地表附近的重力加速度為 $g$。今有一顆人造衛星在距離地面高度 $h = 2R$ 的軌道上繞地球運行，請問：\n(1) 該衛星所在位置的重力加速度大小為多少 $g$？\n(2) 該衛星的公轉週期為地表附近近地衛星週期 $T_0$ 的幾倍？",
           "hint_md": "注意距離地心為 $r = R + h = 3R$！重力加速度與 $1/r^2$ 成正比；週期則可利用克卜勒第三定律 $T^2 \\propto r^3$。",
@@ -307,7 +311,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "sh-10-phy-01-02-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "一質點沿直線運動，前 $4\\text{ s}$ 以 $6\\text{ m/s}$ 向東等速前進，接著折返以 $4\\text{ m/s}$ 向西等速前進 $4\\text{ s}$。請問這 $8\\text{ s}$ 內質點的「平均速度大小」與「平均速率」各為多少？",
@@ -322,7 +326,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "sh-10-phy-01-02-q-02",
+      "exercise_id": "ex2",
       "type": "multi_choice",
       "level": "intermediate",
       "question_md": "關於牛頓運動定律與萬有引力的敘述，下列哪些正確？（應選兩項）",
@@ -338,7 +342,7 @@
       "answer_type": "multi_choice"
     },
     {
-      "exercise_id": "sh-10-phy-01-02-q-03",
+      "exercise_id": "ex3",
       "type": "fill_in",
       "level": "basic",
       "question_md": "已知太陽系中某小行星繞太陽公轉的週期為 $8$ 年，則此小行星繞太陽運行的軌道半長軸為地球軌道半長軸（$1\\text{ AU}$）的多少倍？",
@@ -347,7 +351,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "sh-10-phy-01-02-q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "一質量 $m = 2.0\\text{ kg}$ 的木塊靜置在傾角 $\\theta = 30^\\circ$ 的粗糙斜面上，若將木塊釋放後，發現木塊沿斜面向下作加速度 $a = 2.0\\text{ m/s}^2$ 的等加速度運動（取重力加速度 $g = 10\\text{ m/s}^2$）。試求木塊與斜面間的動摩擦力大小 $f_k$ 與動摩擦係數 $\\mu_k$（可保留根號）。",

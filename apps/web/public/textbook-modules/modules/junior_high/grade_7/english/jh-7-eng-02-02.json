@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "2",
@@ -22,11 +23,12 @@
       "There is/are",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 50
   },
   "prerequisites": [
     "jh-7-eng-01-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -97,7 +99,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：不可數名詞與單位詞動詞搭配",
           "problem_md": "請選出或填入正確的形式：\n1. There ____ (be) some rice in the bowl, and there ____ (be) two bowls of rice on the table.\n2. Mom needs three ____ (box) of ____ (chocolate) for the party.",
           "hint_md": "第 1 題前句看 `rice`（不可數），後句看單位詞 `bowls`（複數）；第 2 題複數變化加在單位詞 `box` 上，不可數名詞 `chocolate` 保持原形。",
@@ -159,10 +161,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-quantifier-tree",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 2-2-1：數量詞與名詞單複數搭配選擇圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  N[判斷名詞屬性] --> C[複數可數名詞: books]\n  N --> U[不可數名詞: water]\n  C --> Q1[many <br/>/ a few / some / any / a lot of]\n  U --> Q2[much <br/>/ a little / some / any / a lot of]\n  Q1 --> V1[搭配複數動詞 are]\n  Q2 --> V2[搭配單數動詞 is]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  N[判斷名詞屬性] --> C[複數可數名詞: books]\n  N --> U[不可數名詞: water]\n  C --> Q1[many <br/>/ a few / some / any / a lot of]\n  U --> Q2[much <br/>/ a little / some / any / a lot of]\n  Q1 --> V1[搭配複數動詞 are]\n  Q2 --> V2[搭配單數動詞 is]",
+          "alt_text": "數量詞與名詞單複數搭配選擇圖"
         }
       ],
       "common_mistakes": [
@@ -177,7 +180,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：There is / There are 與數量詞選擇",
           "problem_md": "填入適當的詞語：\n1. There ____ (is/are) some juice and three apples in the fridge.\n2. We don't have ____ (some/any) sugar at home, so let's buy ____ (some/any).",
           "hint_md": "第 1 題適用「就近原則」，看離空格最近的 `some juice`；第 2 題前半是否定句，後半是肯定祈使句。",
@@ -237,7 +240,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：依畫線部分造 How many / How much 問句",
           "problem_md": "針對畫線部分造原問句：\n1. There are **twenty-eight** students in Class 701.\n2. Mom needs **two bags of** flour to make the cake.\n3. The pair of sneakers is **two thousand dollars**.",
           "hint_md": "第 1 題問學生人數（可數）；第 2 題畫線包含可數單位詞 `two bags of`，注意疑問詞選用！第 3 題問價錢，且主詞核心為 `The pair`（單數）。",
@@ -249,7 +252,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "A: Do we have ____ milk in the kitchen?\nB: No, we don't have ____. Let's buy ____ at the supermarket.",
@@ -264,7 +267,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "____ a banana and two apples on the plate.",
@@ -279,7 +282,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "A: ____ cups of coffee does your dad drink every day?\nB: Only one cup. He doesn't drink ____ coffee.",
@@ -294,7 +297,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "請填入適當的 Be 動詞或動詞形式：\nTwo glasses of orange juice ____ (be) NT$100, and my sister ____ (want) to buy them.",

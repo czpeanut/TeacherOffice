@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "2",
@@ -23,8 +24,10 @@
       "對稱中心",
       "108課綱"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -68,7 +71,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-synthetic-division-taylor",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 3-1-1：連續綜合除法將三次多項式 f(x) 改寫為 (x - h) 展開式之係數讀取順序",
           "alt_text": "示意連續三次綜合除法除以 x-h，將三次式化為 a(x-h)^3 + b(x-h)^2 + c(x-h) + d，餘數由下往上依序對應係數",
@@ -87,7 +90,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：階梯假設法求高次除式餘式",
           "problem_md": "設多項式 $f(x)$ 除以 $x - 1$ 餘 $5$，除以 $(x - 2)^2$ 的餘式為 $2x + 1$，求 $f(x)$ 除以 $(x - 1)(x - 2)^2$ 的餘式。",
           "hint_md": "將餘式設為 $a(x - 2)^2 + (2x + 1)$，即可自動滿足「除以 $(x - 2)^2$ 餘 $2x + 1$」的條件。",
@@ -143,7 +146,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-cubic-symmetry-center",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 3-1-2：三次函數標準式圖形對比（藍：a 與 p 異號有轉折；綠：a 與 p 同號單調遞增）",
           "alt_text": "比較兩條以對稱中心 (h,k) 旋轉對稱的三次函數曲線，藍色為 S 型波浪並附紅色虛線局部近似直線，綠色為單調遞增曲線",
@@ -162,7 +165,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：三次函數化標準式、對稱中心與局部近似",
           "problem_md": "已知三次函數 $f(x) = x^3 - 6x^2 + 9x + 1$。\n(1) 將 $f(x)$ 化為 $(x - h)^3 + p(x - h) + k$ 的形式，並求其圖形對稱中心。\n(2) 求 $f(x)$ 在對稱中心附近的局部近似直線，並藉此估算 $f(2.001)$ 的近似值（準確至小數點後第三位）。",
           "hint_md": "先用公式 $h = -\\frac{b}{3a}$ 算出 $h = 2$，再對 $2$ 做連續綜合除法即可一次求出 $p$ 與 $k$。",
@@ -174,7 +177,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "設多項式 $f(x) = 2x^3 - 5x^2 + ax + 6$ 能被 $x - 2$ 整除，則實數 $a$ 的值為何？",
@@ -189,7 +192,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "設三次函數 $f(x) = 2x^3 + 12x^2 + 19x + 5$ 的圖形對稱中心為 $(h, k)$，求 $h + k$ 的值。",
@@ -199,7 +202,7 @@
       "answer_display": "$-3$"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "已知多項式 $f(x)$ 除以 $x^2 - 3x + 2$ 的餘式為 $3x - 1$，除以 $x - 3$ 的餘式為 $10$，求 $f(x)$ 除以 $(x - 1)(x - 2)(x - 3)$ 的餘式。",

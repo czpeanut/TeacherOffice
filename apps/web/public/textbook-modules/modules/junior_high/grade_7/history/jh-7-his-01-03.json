@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "history",
     "subject_name": "歷史",
     "unit_code": "1",
@@ -24,11 +25,12 @@
       "劉銘傳",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 40
   },
   "prerequisites": [
     "jh-7-his-01-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -95,7 +97,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-qing-timeline",
+          "visual_id": "v1-1",
           "kind": "timeline",
           "caption": "圖 1-3-1：清帝國統治臺灣（1683–1895）關鍵轉折時間軸",
           "events": [
@@ -129,13 +131,15 @@
               "title": "甲午戰敗與《馬關條約》",
               "description": "清廷將臺灣與澎湖割讓給日本，結束 212 年清領時期。"
             }
-          ]
+          ],
+          "alt_text": "清帝國統治臺灣（1683–1895）關鍵轉折時間軸"
         },
         {
-          "visual_id": "vis-qing-policy-mermaid",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 1-3-2：清領前期消極治臺政策與社會現象因果圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"消極政策：為防臺而治臺\"] --> B[\"渡臺禁令（須照單、禁攜眷）\"]\n  A --> C[\"劃界封山（土牛紅線）\"]\n  B --> D[\"大量單身男性偷渡（羅漢腳）\"]\n  D --> E[\"性別失衡、社會治安動盪\"]\n  E --> F[\"民變與分類械鬥頻傳\"]\n  F --> G[\"祖籍神明凝聚與在地化認同\"]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"消極政策：為防臺而治臺\"] --> B[\"渡臺禁令（須照單、禁攜眷）\"]\n  A --> C[\"劃界封山（土牛紅線）\"]\n  B --> D[\"大量單身男性偷渡（羅漢腳）\"]\n  D --> E[\"性別失衡、社會治安動盪\"]\n  E --> F[\"民變與分類械鬥頻傳\"]\n  F --> G[\"祖籍神明凝聚與在地化認同\"]",
+          "alt_text": "清領前期消極治臺政策與社會現象因果圖"
         }
       ],
       "common_mistakes": [
@@ -150,7 +154,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：清領前期民間信仰與移民祖籍推論",
           "problem_md": "小華整理臺灣各地百年古廟的祭祀圈資料，發現彰化員林與屏東萬巒部分客家族群聚落普遍建有「三山國王廟」，而臺北大稻埕與萬華早期泉州移民則常至「清水祖師廟」祭拜。造成清代臺灣各地守護神明顯呈現區域差異的主要歷史背景為何？\n(A) 荷蘭傳教士在各地推廣不同宗教　(B) 移民來臺時攜帶原鄉守護神並於分類械鬥中凝聚族群　(C) 清廷下令規定各縣只能祭拜指定神明　(D) 劉銘傳建省時依行政區重新分配廟宇",
           "hint_md": "回想清領前期「分類械鬥」與移民祖籍信仰的功能。",
@@ -201,10 +205,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-open-port-mermaid",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-3-3：1860 年開港通商對臺灣經濟與社會的影響",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"1860 年開港通商\"] --> B[\"四大港：淡水、<br/>雞籠、安平、打狗\"]\n  B --> C[\"出口主力：茶、糖、樟腦\"]\n  C --> D[\"茶與樟腦產於中北部\"]\n  D --> E[\"大稻埕興起，經濟重心北移\"]\n  A --> F[\"西方傳教士來臺\"]\n  F --> G[\"馬雅各（南）、馬偕<br/>（北）推動醫療與新式教育\"]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"1860 年開港通商\"] --> B[\"四大港：淡水、<br/>雞籠、安平、打狗\"]\n  B --> C[\"出口主力：茶、糖、樟腦\"]\n  C --> D[\"茶與樟腦產於中北部\"]\n  D --> E[\"大稻埕興起，經濟重心北移\"]\n  A --> F[\"西方傳教士來臺\"]\n  F --> G[\"馬雅各（南）、馬偕<br/>（北）推動醫療與新式教育\"]",
+          "alt_text": "1860 年開港通商對臺灣經濟與社會的影響"
         }
       ],
       "common_mistakes": [
@@ -219,7 +224,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：開港前後臺灣進出口與城市興衰判讀",
           "problem_md": "1870 年代的臺北淡水河畔，洋行林立，碼頭工人正忙著將剛從大稻埕烘焙包裝好的貨箱搬上外國輪船。請問這批準備從淡水港出口銷往歐美的貨物，最主要包含下列哪兩項商品？\n(A) 鹿皮與稻米　(B) 茶葉與樟腦　(C) 蔗糖與鴉片　(D) 瓷器與生絲",
           "hint_md": "注意時間為「1870 年代（開港後）」與地點「北部大稻埕、淡水港」。",
@@ -227,7 +232,7 @@
           "answer_md": "(B)"
         },
         {
-          "example_id": "ex-03",
+          "example_id": "e2-2",
           "title": "範例 3：沈葆楨與劉銘傳治臺政績區辨",
           "problem_md": "下列哪一組建設或政策皆是在**劉銘傳**擔任臺灣巡撫期間所推動？\n(A) 興建億載金城、廢除渡臺禁令\n(B) 設置臺北府、開闢八通關古道\n(C) 修築基隆至新竹鐵路、推行清賦丈量土地\n(D) 設高雄加工出口區、興建嘉南大圳",
           "hint_md": "區分 1874 年沈葆楨（海防與開山撫番）與 1885 年後劉銘傳（建省後的交通與近代化建設）。",
@@ -239,7 +244,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "清領前期官府為了防止漢人與原住民發生土地糾紛，於山區與平原交界處挖掘溝渠並劃設紅線，嚴禁漢人越界開墾。這項措施稱為什麼？",
@@ -254,7 +259,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "19 世紀後半葉，有一位西方傳教士在淡水設立「偕醫館」與「牛津學堂」，不僅免費為臺灣民眾拔牙看病，也推廣新式教育與女子受教權，並喊出「寧願燒盡，不願鏽壞」的名言。這位人物是？",
@@ -269,7 +274,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "清代臺灣民間流傳一句俗諺：「有唐山公，無唐山媽。」這句俗諺最能反映清領前期臺灣社會的哪一種現象？",
@@ -284,7 +289,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "清廷對臺灣的統治政策從早期的消極防範轉變為積極建設與籌辦海防，最關鍵的歷史轉折事件與接續發生的結果為何？",

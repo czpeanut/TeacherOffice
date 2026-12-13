@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "1",
@@ -24,6 +25,8 @@
     ],
     "estimated_minutes": 45
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -113,7 +116,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-present-perfect-timeline",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：過去簡單式（過去單點）與現在完成式（延續至現在）時間軸對照",
           "alt_text": "時間軸顯示過去簡單式為過去單一時間點，現在完成式則由過去延續或影響到現在 Now",
@@ -132,7 +135,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：現在完成式與過去簡單式的時態判別",
           "problem_md": "填入適當的動詞形式：\n1. Amy ______ (be) to Japan three times, and she wants to go there again.\n2. Amy ______ (go) to Japan last summer with her family.",
           "hint_md": "觀察時間副詞或次數副詞：`three times` 表截至目前的「經驗」；`last summer` 為「明確過去時間」。",
@@ -140,7 +143,7 @@
           "answer_md": "1. has been；2. went"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：since 引導的子句與主要子句時態搭配",
           "problem_md": "改寫句子：*Mr. Lin moved to Tainan in 2018. He still lives there now.*\n請用 `since` 合併為一句現在完成式：",
           "hint_md": "`since` 後方接「過去時間點」或「過去簡單式子句」，主要子句用現在完成式。",
@@ -213,10 +216,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-pp-decision-tree",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-1-2：現在完成式常見高頻考點判斷流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  Q[判斷現在完成式考點] --> T1{問時間長度或起點?}\n  T1 -->|一段時間 e.g. 3 years| F[用 for]\n  T1 -->|過去起點 / 過去式子句| S[用 since]\n  Q --> T2{判斷地點狀態?}\n  T2 -->|去過已回 / 接次數| B[have/has <br/>been to]\n  T2 -->|去了未回 / 限第三人稱| G[have/has <br/>gone to]\n  T2 -->|持續待在某地多久| I[have/has <br/>been in]\n  Q --> T3{句尾表已經或尚未?}\n  T3 -->|肯定句| A[already]\n  T3 -->|疑問 / 否定句| Y[yet]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  Q[判斷現在完成式考點] --> T1{問時間長度或起點?}\n  T1 -->|一段時間 e.g. 3 years| F[用 for]\n  T1 -->|過去起點 / 過去式子句| S[用 since]\n  Q --> T2{判斷地點狀態?}\n  T2 -->|去過已回 / 接次數| B[have/has <br/>been to]\n  T2 -->|去了未回 / 限第三人稱| G[have/has <br/>gone to]\n  T2 -->|持續待在某地多久| I[have/has <br/>been in]\n  Q --> T3{句尾表已經或尚未?}\n  T3 -->|肯定句| A[already]\n  T3 -->|疑問 / 否定句| Y[yet]",
+          "alt_text": "現在完成式常見高頻考點判斷流程圖"
         }
       ],
       "common_mistakes": [
@@ -231,7 +235,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：have been to 與 have gone to 情境判斷",
           "problem_md": "對話填空：\nA: Where is Brian? I can't find him anywhere.\nB: He ______ the library. He said he needed to borrow some books.",
           "hint_md": "A 找不到 Brian，代表 Brian 目前「人不在現場，去了還沒回來」。",
@@ -239,7 +243,7 @@
           "answer_md": "has gone to"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：瞬間動詞與持續時間轉換",
           "problem_md": "單選題：*How long ______ your brother ______ this new bike?*\n(A) has; bought  (B) did; buy  (C) has; had  (D) was; buying",
           "hint_md": "`How long` 詢問「持續多久」，`buy`（買）是瞬間動作，不能持續！",
@@ -251,7 +255,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "A: Have you finished reading the novel ______?\nB: No, I haven't. I've ______ read ten pages.",
@@ -266,7 +270,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "Susan ______ in this hospital ______ she graduated from college five years ago.",
@@ -281,7 +285,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "A: ______ your parents ever ______ to Hualien?\nB: Yes, they ______ there last month and loved the ocean view.",
@@ -296,7 +300,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "依提示改寫句子（將過去事件改寫為持續至今的現在完成式）：\n*The old man left his hometown twenty years ago.*\n$\\rightarrow$ The old man ______ ______ ______ from his hometown for twenty years.",

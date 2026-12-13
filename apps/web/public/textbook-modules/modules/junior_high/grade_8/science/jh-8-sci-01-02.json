@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "science",
     "subject_name": "自然（理化／地科）",
     "unit_code": "1",
@@ -23,11 +24,12 @@
       "超聲波",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 40
   },
   "prerequisites": [
     "jh-8-sci-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -71,7 +73,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-transverse-wave",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-2-1：橫波波形圖（標示平衡位置、波峰、波谷、振幅 A 與波長 λ）",
           "alt_text": "一個完整的正弦波橫波示意圖，標示波長 λ、振幅 A、波峰、波谷以及波前進方向與質點振動方向垂直",
@@ -90,7 +92,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：波速、波長與質點移動距離計算",
           "problem_md": "一條長繩在 $2$ 秒內連續產生 $4$ 個完整波形，量得兩相鄰波峰間的距離為 $30\\ \\text{cm}$，波峰與波谷的垂直高度差為 $12\\ \\text{cm}$。試求：(1) 波的頻率與波速；(2) 繩上某質點在 $2$ 秒內振動的總路徑長。",
           "solution_md": "1. **頻率與週期**：$2$ 秒產生 $4$ 個全波，故 $f = \\frac{4}{2} = 2\\ \\text{Hz}$，$T = \\frac{1}{2} = 0.5\\ \\text{s}$。\n2. **波長與波速**：相鄰波峰距即波長 $\\lambda = 30\\ \\text{cm}$，故波速：\n$$v = f \\cdot \\lambda = 2 \\times 30 = 60\\ \\text{cm/s}$$\n3. **質點總路徑長**：波峰至波谷高度差 $= 2A = 12\\ \\text{cm} \\implies A = 6\\ \\text{cm}$。每 $1$ 個全波質點走 $4A = 24\\ \\text{cm}$，因此 $2$ 秒（$4$ 個全波）共移動 $4 \\times 24 = 96\\ \\text{cm}$（但質點位移為 $0$）。",
@@ -139,10 +141,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-sound-elements",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-2-2：聲音三要素與決定因素心智圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 30, 'padding': 7}}}%%\nflowchart TD\n  S[聲音三要素] --> L[響度：大小聲]\n  S --> P[音調：高低音]\n  S --> T[音色：音質特色]\n  L --> L1[決定於 振幅 與 距離]\n  L1 --> L2[單位：分貝 dB]\n  P --> P1[決定於 頻率]\n  P1 --> P2[輕薄短細緊 <br/>→ 頻率高 → 單位：Hz]\n  T --> T1[決定於 波形]\n  T1 --> T2[分辨不同樂器或人聲]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 30, 'padding': 7}}}%%\nflowchart TD\n  S[聲音三要素] --> L[響度：大小聲]\n  S --> P[音調：高低音]\n  S --> T[音色：音質特色]\n  L --> L1[決定於 振幅 與 距離]\n  L1 --> L2[單位：分貝 dB]\n  P --> P1[決定於 頻率]\n  P1 --> P2[輕薄短細緊 <br/>→ 頻率高 → 單位：Hz]\n  T --> T1[決定於 波形]\n  T1 --> T2[分辨不同樂器或人聲]",
+          "alt_text": "聲音三要素與決定因素心智圖"
         }
       ],
       "common_mistakes": [
@@ -161,7 +164,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：船隻向山壁行駛時的回聲測距計算",
           "problem_md": "當時氣溫為 $15{}^\\circ\\text{C}$（聲速 $340\\ \\text{m/s}$），一艘船以 $20\\ \\text{m/s}$ 的等速度垂直朝向懸崖行駛。當船在距離懸崖某處鳴笛後，經過 $4$ 秒船員聽到懸崖傳來的回聲。試問：(1) 鳴笛時船與懸崖的距離為何？(2) 聽到回聲時船與懸崖的距離為何？",
           "hint_md": "注意船與聲音在這 $4$ 秒內同時在移動，畫出位置圖：聲音走的距離 $+$ 船走的距離 $= 2 \\times$ 鳴笛時距離。",
@@ -169,7 +172,7 @@
           "answer_md": "(1) $720\\ \\text{m}$；(2) $640\\ \\text{m}$"
         },
         {
-          "example_id": "ex-03",
+          "example_id": "e2-2",
           "title": "範例 3：管樂器與弦樂器的音調比較",
           "problem_md": "將四支相同試管分別裝入不同高度的水：甲（裝水最多，空氣柱最短）、乙、丙、丁（裝水最少，空氣柱最長）。(1) 若用嘴對試管口**吹氣**，哪一支音調最高？(2) 若用玻璃棒輕輕**敲擊**試管壁，哪一支音調最高？",
           "solution_md": "1. **用嘴吹氣**：振動發聲的主體是「管內**空氣柱**」。空氣柱越短，振動頻率越高，故**甲**音調最高。\n2. **用棒敲擊**：振動發聲的主體是「**試管壁與水柱**」。裝水越少者整體質量越輕、越易高頻振動，故**丁**音調最高。",
@@ -180,7 +183,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在 $25{}^\\circ\\text{C}$ 的空氣中（聲速約為 $346\\ \\text{m/s}$），小宇敲擊音叉產生頻率為 $173\\ \\text{Hz}$ 的聲波，則此聲波在空氣中的波長約為多少公尺？",
@@ -195,7 +198,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在無風的夜晚，某人對著遠方高牆拍手，經 $0.8$ 秒後聽到回聲。若當時氣溫為 $15{}^\\circ\\text{C}$（聲速 $340\\ \\text{m/s}$），則此人距離高牆多少公尺？",
@@ -210,7 +213,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "同一時刻在音樂廳內，小提琴手用力拉高音 Do，而長笛手輕輕吹低音 Do。下列關於兩者發出聲波的比較，何者**正確**？",
@@ -225,7 +228,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "已知地震產生縱波（P 波，波速約 $6\\ \\text{km/s}$）與橫波（S 波，波速約 $3.5\\ \\text{km/s}$）。若某測站測得 P 波比 S 波提早 $10$ 秒到達，則震央距離該測站約多少公里（$\\text{km}$）？",

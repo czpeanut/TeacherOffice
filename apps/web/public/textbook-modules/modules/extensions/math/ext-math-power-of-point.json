@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "延伸補充",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "EXT-G",
@@ -29,6 +30,7 @@
     "jh-9-math-01-02",
     "jh-9-math-02-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "ext-pop-c-01",
@@ -71,7 +73,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-pop-all",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 EXT-M4-1：相交弦定理（左）與切割線／割線定理（右）精確幾何圖解",
           "alt_text": "左圖顯示圓內兩弦 AB 與 CD 相交於 P；右圖顯示圓外點 P 引切線 PT 與兩條割線 PAB、PCD",
@@ -86,7 +88,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ext-pop-ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：相交弦定理求弦長與點到圓心距離",
           "problem_md": "圓 $O$ 的半徑為 $7$，兩弦 $\\overline{AB}$ 與 $\\overline{CD}$ 相交於圓內一點 $P$。已知 $\\overline{AP} = 4, \\overline{PB} = 9, \\overline{CP} = 3$，求：\n(1) $\\overline{PD}$ 的長度\n(2) 線段 $\\overline{OP}$ 的長度",
           "hint_md": "第 (1) 題直接套用相交弦定理；第 (2) 題可過 $P$ 作直徑 $\\overline{EF}$，再對弦 $\\overline{AB}$ 與直徑 $\\overline{EF}$ 套用相交弦定理！",
@@ -94,7 +96,7 @@
           "answer_md": "(1) $\\overline{PD}=12$；(2) $\\overline{OP}=\\sqrt{13}$"
         },
         {
-          "example_id": "ext-pop-ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：切割線定理求弦長與圓半徑",
           "problem_md": "從圓 $O$ 外一點 $P$ 作圓的切線切圓於 $T$ 點，另作一割線交圓於 $A, B$ 兩點（$A$ 在 $P, B$ 之間）。已知 $\\overline{PT} = 6$，$\\overline{PA} = 4$：\n(1) 求弦 $\\overline{AB}$ 的長度。\n(2) 若割線 $PAB$ 恰好通過圓心 $O$，求圓 $O$ 的半徑 $R$。",
           "hint_md": "注意切割線定理是 $\\overline{PT}^2 = \\overline{PA}\\cdot\\overline{PB}$，其中 $\\overline{PB} = \\overline{PA} + \\overline{AB}$。",
@@ -113,7 +115,7 @@
       "markdown_content": "上述「相交弦」、「割線」、「切割線」三個看似不同的公式，其實全都是同一個代數不變量 $|d^2 - R^2|$ 的不同幾何表現！\n\n### 圓冪逆定理（四點共圓的重要判別法）\n除了「對角互補」與「同側張角相等」之外，圓冪逆定理提供了直接利用**線段長度**判斷四點共圓的利器：\n- 若兩線段 $\\overline{AB}$ 與 $\\overline{CD}$ 相交於 $P$，且 $\\overline{PA}\\cdot\\overline{PB} = \\overline{PC}\\cdot\\overline{PD}$，則 **$A, B, C, D$ 四點共圓**。\n- 若射線 $PA$ 與射線 $PC$ 分別有 $B, D$ 兩點（$A$ 在 $P, B$ 間；$C$ 在 $P, D$ 間），且 $\\overline{PA}\\cdot\\overline{PB} = \\overline{PC}\\cdot\\overline{PD}$，則 **$A, B, C, D$ 四點共圓**。",
       "visuals": [
         {
-          "visual_id": "vis-pop-decision-flow",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 EXT-M4-2：圓冪性質解題與四點共圓判別流程圖",
           "alt_text": "依點 P 在圓內或圓外選擇相交弦、割線或切割線公式，或依乘積相等反推四點共圓",
@@ -128,7 +130,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ext-pop-ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：利用圓冪逆定理判別四點共圓並求切線長",
           "problem_md": "在 $\\triangle ABC$ 中，$D$ 在 $\\overline{AB}$ 上，$E$ 在 $\\overline{AC}$ 上。已知 $\\overline{AD} = 4, \\overline{DB} = 5, \\overline{AE} = 3, \\overline{EC} = 9$：\n(1) 試說明 $B, C, E, D$ 四點共圓。\n(2) 若延長 $\\overline{BC}$ 與過 $A$ 點的某切線交於同一圓外（或過 $A$ 作四點所在圓的切線 $\\overline{AT}$），求切線段 $\\overline{AT}$ 的長度。",
           "hint_md": "計算 $\\overline{AD}\\cdot\\overline{AB}$ 與 $\\overline{AE}\\cdot\\overline{AC}$ 是否相等；若四點共圓，再從圓外點 $A$ 套用切割線定理。",
@@ -140,7 +142,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "ext-pop-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "圓內兩弦 $\\overline{AB}$ 與 $\\overline{CD}$ 相交於 $P$ 點。若 $\\overline{PA} = 6, \\overline{PB} = 8, \\overline{PC} = 4$，則弦 $\\overline{CD}$ 的長度為何？",
@@ -155,7 +157,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "ext-pop-q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "從圓外一點 $P$ 作圓的切線切圓於 $T$ 點，另作一割線交圓於 $A, B$ 兩點（$A$ 在 $P, B$ 之間）。若 $\\overline{PT} = 12$ 且弦長 $\\overline{AB} = 7$，求 $\\overline{PA}$ 的長度。",
@@ -164,7 +166,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "ext-pop-q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "advanced",
       "question_md": "已知圓 $O$ 半徑為 $13$，圓內一點 $P$ 與圓心距離 $\\overline{OP} = 5$。若過 $P$ 點作一弦 $\\overline{AB}$ 使 $\\overline{AP} : \\overline{PB} = 9 : 16$，求弦 $\\overline{AB}$ 的長度。",

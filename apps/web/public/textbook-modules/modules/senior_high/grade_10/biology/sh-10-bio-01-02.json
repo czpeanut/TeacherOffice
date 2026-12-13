@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "全",
+    "course_type": "部定必修",
     "subject": "biology",
     "subject_name": "生物",
     "unit_code": "1",
@@ -24,8 +25,10 @@
       "血糖與體溫恆定",
       "108課綱"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 65
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -114,17 +117,18 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-action-potential",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-2-1：神經元軸突產生動作電位時之膜電位變化曲線",
           "alt_text": "神經元膜電位隨時間變化圖，顯示從靜止膜電位 -70 mV 達閾值 -55 mV 後快速去極化至 +30 mV，再經再極化與過極化回復至 -70 mV",
           "code": "<svg viewBox=\"0 0 500 260\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"0\" y=\"0\" width=\"500\" height=\"260\" fill=\"#ffffff\"/>\n  <line x1=\"65\" y1=\"25\" x2=\"65\" y2=\"220\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"65\" y1=\"220\" x2=\"475\" y2=\"220\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"16\" y=\"24\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">膜電位 (mV)</text>\n  <text x=\"425\" y=\"245\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">時間 (ms)</text>\n  <line x1=\"65\" y1=\"45\" x2=\"465\" y2=\"45\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"65\" y1=\"90\" x2=\"465\" y2=\"90\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"65\" y1=\"155\" x2=\"465\" y2=\"155\" stroke=\"#f59e0b\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"65\" y1=\"175\" x2=\"465\" y2=\"175\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"2,3\"/>\n  <text x=\"58\" y=\"49\" text-anchor=\"end\" font-size=\"11\" fill=\"#334155\">+30</text>\n  <text x=\"58\" y=\"94\" text-anchor=\"end\" font-size=\"11\" fill=\"#334155\">0</text>\n  <text x=\"58\" y=\"159\" text-anchor=\"end\" font-size=\"11\" fill=\"#d97706\">-55</text>\n  <text x=\"58\" y=\"179\" text-anchor=\"end\" font-size=\"11\" fill=\"#334155\">-70</text>\n  <path d=\"M 65 175 L 130 175 L 165 155 C 180 120, 192 45, 205 45 C 218 45, 238 140, 265 192 C 280 205, 315 175, 355 175 L 455 175\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n  <text x=\"210\" y=\"34\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">動作電位峰值 (+30 mV)</text>\n  <text x=\"176\" y=\"96\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">去極化 (Na+ 內流)</text>\n  <text x=\"248\" y=\"96\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">再極化 (K+ 外流)</text>\n  <text x=\"460\" y=\"149\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#d97706\">閾電位 (-55 mV)</text>\n  <text x=\"405\" y=\"169\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">靜止膜電位 (-70 mV)</text>\n  <text x=\"268\" y=\"212\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7c3aed\">過極化 (K+ 通道關閉較慢)</text>\n</svg>"
         },
         {
-          "visual_id": "vis-reflex-arc",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 1-2-2：手遇高溫時的縮手反射弧與大腦痛覺傳導路徑",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"皮膚痛覺受器\"] --> B[\"感覺神經元\"]\n  B --> C[\"脊髓聯絡神經元\"]\n  C --> D[\"運動神經元\"]\n  D --> E[\"手臂骨骼肌收縮縮手\"]\n  C --> F[\"脊髓上行神經束\"]\n  F --> G[\"大腦皮層產生痛覺\"]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"皮膚痛覺受器\"] --> B[\"感覺神經元\"]\n  B --> C[\"脊髓聯絡神經元\"]\n  C --> D[\"運動神經元\"]\n  D --> E[\"手臂骨骼肌收縮縮手\"]\n  C --> F[\"脊髓上行神經束\"]\n  F --> G[\"大腦皮層產生痛覺\"]",
+          "alt_text": "手遇高溫時的縮手反射弧與大腦痛覺傳導路徑"
         }
       ],
       "common_mistakes": [
@@ -139,7 +143,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：縮手反射與感覺／運動神經路徑異常分析",
           "problem_md": "某患者因車禍導致脊髓某處傳出神經路徑受損，進行手部針刺測試時發現：「患者能明確感覺到手指刺痛，但手臂無法做出縮手動作。」\n請問受損的神經元最可能屬於反射弧中的哪一個部分？並說明為何仍能感覺到痛？",
           "hint_md": "區分感覺上行路徑（受器 $\\rightarrow$ 感覺神經元 $\\rightarrow$ 脊髓 $\\rightarrow$ 大腦）與運動下行路徑（中樞 $\\rightarrow$ 運動神經元 $\\rightarrow$ 動器）。",
@@ -147,7 +151,7 @@
           "answer_md": "運動神經元；感覺神經元仍可將訊息傳至大腦產生痛覺"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：自律神經系統的拮抗調節應用",
           "problem_md": "小明上台演講前因過度緊張，出現心跳加速、瞳孔放大、口乾舌燥且胃口全失等現象。請問這是哪一組自律神經活性大幅提升所致？當演講結束放鬆後，又由哪一組神經主導使身體恢復平靜？",
           "hint_md": "緊張應急為「戰或逃（Fight or Flight）」，放鬆消化為「休息與消化（Rest and Digest）」。",
@@ -250,10 +254,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-hpt-axis",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-2-3：下視丘—腦垂腺—甲狀腺調控軸與負回饋抑制路徑",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"下視丘分泌 TRH\"] --> B[\"腦垂腺前葉分泌 TSH\"]\n  B --> C[\"甲狀腺分泌甲狀腺素\"]\n  C --> D[\"提升全身細胞代謝率與產熱\"]\n  C -.->|\"血中濃度過高時負回饋抑制\"| A\n  C -.->|\"負回饋抑制\"| B"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"下視丘分泌 TRH\"] --> B[\"腦垂腺前葉分泌 TSH\"]\n  B --> C[\"甲狀腺分泌甲狀腺素\"]\n  C --> D[\"提升全身細胞代謝率與產熱\"]\n  C -.->|\"血中濃度過高時負回饋抑制\"| A\n  C -.->|\"負回饋抑制\"| B",
+          "alt_text": "下視丘—腦垂腺—甲狀腺調控軸與負回饋抑制路徑"
         }
       ],
       "common_mistakes": [
@@ -268,7 +273,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：缺碘導致甲狀腺腫大的負回饋機制分析",
           "problem_md": "過去內陸山區居民若長期飲食缺乏「碘」，容易出現頸部腫大（俗稱大脖子病）。請利用「下視丘—腦垂腺—甲狀腺調控軸」與負回饋機制，解釋為何缺乏碘反而會造成甲狀腺組織異常增生腫大？",
           "hint_md": "碘是合成甲狀腺素的必要元素；缺少原料時甲狀腺素濃度偏低，負回饋抑制減弱。",
@@ -276,7 +281,7 @@
           "answer_md": "缺碘使甲狀腺素不足，負回饋減弱，TSH 持續大量分泌刺激甲狀腺增生"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：內分泌系統與神經系統的作用差異",
           "problem_md": "當我們突然聽到身後傳來巨響時，會瞬間嚇一跳並快速轉頭（反應甲），幾秒後仍感覺心跳劇烈加速、手心冒汗且持續數分鐘才平復（反應乙）。請問反應甲與反應乙分別主要透過何種系統主導？",
           "hint_md": "比較反應速度、傳遞路徑與持續時間。",
@@ -326,7 +331,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-blood-glucose",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-2-4：胰島素與升糖素維持人體血糖恆定的拮抗與負回饋雙迴圈",
           "alt_text": "血糖過高時經胰島素降低血糖，血糖過低時經升糖素升高血糖，共同維持 70 至 110 mg/dL 正常範圍的負回饋雙迴圈示意圖",
@@ -345,7 +350,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-05",
+          "example_id": "e3-1",
           "title": "範例 5：餐後血糖、胰島素與升糖素變化關係",
           "problem_md": "某健康受試者空腹 12 小時後，於時間 $t = 0$ 時攝取一杯含 75 公克葡萄糖的溶液，隨後每隔 30 分鐘抽血檢測血糖、胰島素與升糖素濃度。\n請問：\n(1) 在 $t = 30\\text{–}60$ 分鐘血糖上升期間，血中「胰島素」與「升糖素」濃度分別有何變化？\n(2) 約 2 小時後血糖逐漸降回空腹正常值，體內為何不會無限度降血糖導致低血糖昏迷？",
           "hint_md": "利用胰島素與升糖素的拮抗關係以及負回饋控制思考。",
@@ -353,7 +358,7 @@
           "answer_md": "(1) 胰島素上升、升糖素下降；(2) 負回饋調節，胰島素分泌減少、升糖素回升"
         },
         {
-          "example_id": "ex-06",
+          "example_id": "e3-2",
           "title": "範例 6：吃重鹹食物與大量飲水後之滲透壓與尿量變化",
           "problem_md": "比較以下兩種情境下，健康人體內的**血液滲透壓**、**抗利尿激素（ADH）分泌量**及**排尿量**變化：\n- 情境甲：運動流汗過多且未補充水分，並吃了一碗重鹹拉麵。\n- 情境乙：在短時間內飲用 1500 mL 純水。",
           "hint_md": "ADH 的核心功能是「促腎臟集尿管再吸收水分 $\\rightarrow$ 減少排尿」。",
@@ -365,7 +370,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列關於人體「縮手反射」的敘述，何者正確？",
@@ -380,7 +385,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於人體自律神經系統的敘述，下列何者正確？",
@@ -395,7 +400,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "某患者被診斷為「腦垂腺後葉受損導致無法正常釋放抗利尿激素（ADH）」，此患者最可能出現下列哪一組生理症狀？",
@@ -410,7 +415,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "multi_choice",
       "level": "intermediate",
       "question_md": "下列哪些激素具有「升高血中葡萄糖濃度」的作用？（應選兩項）",
@@ -426,7 +431,7 @@
       "answer_type": "multi_choice"
     },
     {
-      "exercise_id": "q-05",
+      "exercise_id": "ex5",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "已知動物在寒冷環境中可透過神經與內分泌系統共同維持體溫恆定。請列舉人體在寒流來襲時（1）兩項「減少散熱」的生理反應，以及（2）兩項「增加產熱」的生理或激素調節機制。",

@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "1",
@@ -23,8 +24,10 @@
       "108課綱",
       "學測核心"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 45
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -120,10 +123,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-five-patterns-flow",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-1-1：三步驟快速判定英文五大基本句型流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  V[找出主要動詞] --> Q1{動詞後是否需要名詞作受詞?}\n  Q1 -->|否| Q2{是否需要形容詞/名詞補充說明主詞?}\n  Q2 -->|否: 語意已完整| P1[第一句型: S + Vi]\n  Q2 -->|是: 連綴動詞| P2[第二句型:<br/> S + LV + SC]\n  Q1 -->|是| Q3{後方有幾個概念成分?}\n  Q3 -->|單一受詞 O| P3[第三句型:<br/> S + Vt + O]\n  Q3 -->|雙名詞且人≠物| P4[第四句型:<br/> S + Vt + IO + DO]\n  Q3 -->|O 後有詞補充說明 O| P5[第五句型:<br/> S + Vt + O + OC]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  V[找出主要動詞] --> Q1{動詞後是否需要名詞作受詞?}\n  Q1 -->|否| Q2{是否需要形容詞/名詞補充說明主詞?}\n  Q2 -->|否: 語意已完整| P1[第一句型: S + Vi]\n  Q2 -->|是: 連綴動詞| P2[第二句型:<br/> S + LV + SC]\n  Q1 -->|是| Q3{後方有幾個概念成分?}\n  Q3 -->|單一受詞 O| P3[第三句型:<br/> S + Vt + O]\n  Q3 -->|雙名詞且人≠物| P4[第四句型:<br/> S + Vt + IO + DO]\n  Q3 -->|O 後有詞補充說明 O| P5[第五句型:<br/> S + Vt + O + OC]",
+          "alt_text": "三步驟快速判定英文五大基本句型流程圖"
         }
       ],
       "common_mistakes": [
@@ -142,7 +146,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：連綴動詞與及物／不及物動詞高頻陷阱",
           "problem_md": "選出文法完全正確的選項：\nAt the meeting, the manager ______ the budget issue, and his tone sounded ______.\n(A) discussed about; seriously  (B) discussed; serious  (C) discussed about; serious  (D) discussed; seriously",
           "hint_md": "先判斷 `discuss` 是否為及物動詞；再判斷 `sound`（聽起來）是否為連綴動詞。",
@@ -150,7 +154,7 @@
           "answer_md": "(B)"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：第五句型使役與感官動詞的主被動補語判斷",
           "problem_md": "填入適當的動詞形式：\n1. Because his car broke down, Leo had it ______ (repair) at the garage.\n2. When I walked past the classroom, I heard someone ______ (play) the piano inside.",
           "hint_md": "判斷「受詞」與「補語動詞」之間是主動還是被動關係。",
@@ -241,7 +245,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-twelve-tenses-timeline",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-1-2：三大完成式（過去完成、現在完成、未來完成）時間軸基準對照圖",
           "alt_text": "時間軸顯示過去完成式在過去基準點之前，現在完成式跨足過去到現在，未來完成式跨至未來基準點",
@@ -260,7 +264,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：過去完成式與未來完成式的基準時間判別",
           "problem_md": "填入適當的動詞時態：\n1. By the time the firefighters arrived, the fire ______ (destroy) half of the warehouse.\n2. By the end of this semester, we ______ (learn) more than 1,500 new words.",
           "hint_md": "第 1 題基準點 `arrived` 是過去式；第 2 題基準點 `the end of this semester` 尚未到來（未來時間）。",
@@ -268,7 +272,7 @@
           "answer_md": "1. had destroyed；2. will have learned"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：when / if 名詞子句與副詞子句的時態陷阱",
           "problem_md": "單選題：*Nobody knows when the typhoon ______ Taiwan, but we will cancel the trip if it ______ tomorrow.*\n(A) hits; comes  (B) will hit; will come  (C) hits; will come  (D) will hit; comes",
           "hint_md": "判斷兩個子句分別是 `knows` 的受詞（名詞子句）還是表達條件的副詞子句。",
@@ -280,7 +284,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "The newly invented medicine ______ very effective, so many patients look forward to trying it.",
@@ -295,7 +299,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "The noisy construction outside kept the residents ______ all night, which made everyone very ______.",
@@ -310,7 +314,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "Before Sarah moved to Taipei last year, she ______ in Tainan for nearly ten years.",
@@ -325,7 +329,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "依句意與主動／被動關係改寫句子：\n*The strict coach made the players run five kilometers every morning.*\n→ The players ______ ______ ______ ______ five kilometers every morning by the strict coach.",

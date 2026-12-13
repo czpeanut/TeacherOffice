@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "4",
@@ -22,8 +23,10 @@
       "坐標轉換",
       "108課綱"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 40
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -91,7 +94,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-general-angle-quadrants",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 4-2-1：標準位置角終邊點 P(x, y) 定義與四象限三角比正負口訣示意圖",
           "alt_text": "左圖顯示第二象限標準位置角 θ 與終邊點 P(x, y) 及距離 r；右圖顯示一全正、二 sin 正、三 tan 正、四 cos 正的象限口訣",
@@ -110,7 +113,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：已知三角比值與象限求其他三角比",
           "problem_md": "已知 $\\theta$ 為第三象限角，且 $\\cos\\theta = -\\frac{5}{13}$，求 $\\sin\\theta$ 與 $\\tan\\theta$ 的值。",
           "hint_md": "由定義 $\\cos\\theta = \\frac{x}{r} = \\frac{-5}{13}$ 可設 $x=-5, r=13$，再依第三象限 $y<0$ 求出 $y$。",
@@ -118,7 +121,7 @@
           "answer_md": "$\\sin\\theta=-\\dfrac{12}{13}$，$\\tan\\theta=\\dfrac{12}{5}$"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：廣義角三角比與轉換公式化簡",
           "problem_md": "計算 $\\sin 210^\\circ \\cdot \\cos(-300^\\circ) + \\tan 135^\\circ \\cdot \\sin 90^\\circ$ 的值。",
           "hint_md": "分別利用負角性質與同界角／參考角算出每一項的三角比值。",
@@ -179,7 +182,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-polar-coordinates",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 4-2-2：極坐標 P[r, θ] 與直角坐標 P(x, y) 幾何轉換關係圖",
           "alt_text": "展示極點 O、極軸與點 P 的距離 r 及極角 θ，並虛線標示 x = r cosθ 與 y = r sinθ",
@@ -198,7 +201,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：極坐標與直角坐標的雙向轉換",
           "problem_md": "(1) 將極坐標 $A[6, 150^\\circ]$ 轉換為直角坐標 $(x, y)$。\n(2) 將直角坐標 $B(2\\sqrt{3}, -2)$ 轉換為極坐標 $[r, \\theta]$（其中 $r > 0,\\ 0^\\circ \\le \\theta < 360^\\circ$）。",
           "hint_md": "(1) 直接代入 $x=r\\cos\\theta, y=r\\sin\\theta$；(2) 先算 $r$，再依點 $B$ 在第四象限求極角。",
@@ -210,7 +213,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "若廣義角 $\\theta$ 滿足 $\\sin\\theta < 0$ 且 $\\tan\\theta > 0$，則 $\\theta$ 為第幾象限角？",
@@ -225,7 +228,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "化簡並求值：$\\cos^2 25^\\circ + \\cos^2 65^\\circ + \\sin 150^\\circ + \\cos 180^\\circ = $ ______。（以最簡分數作答）",
@@ -235,7 +238,7 @@
       "answer_display": "$\\dfrac{1}{2}$"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "在極坐標平面上，極點為 $O$，已知兩點 $P[4, 30^\\circ]$ 與 $Q[6, 150^\\circ]$。\n(1) 試求 $\\triangle OPQ$ 的面積。\n(2) 將點 $Q$ 化為直角坐標 $(x, y)$。",

@@ -1,0 +1,378 @@
+{
+  "id": "sh-12-math-01-04",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "上",
+    "course_type": "加深加廣選修",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "1",
+    "unit_title": "選修數甲/數乙：極限與微積分",
+    "section_code": "1-4",
+    "section_title": "微分應用：極值最佳化問題與牛頓法／切線近似",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "高三數學",
+      "選修數甲",
+      "選修數乙",
+      "微分應用",
+      "極值最佳化",
+      "切線近似",
+      "牛頓法"
+    ],
+    "estimated_minutes": 70
+  },
+  "learning_objectives": [
+    "理解極值定理與臨界點的意義，能熟練求解閉區間上的絕對極值與開區間最佳化問題",
+    "能將幾何、物理或經濟應用問題轉化為單變數函數，設定正確定義域並以一階、二階導數求取最佳解",
+    "掌握切線近似（線性近似）公式，並能利用二階導數判斷線性近似值屬於高估或低估",
+    "理解牛頓法（Newton's Method）的幾何意義與遞迴公式，能計算多項式方程式的近似根並判別失效條件"
+  ],
+  "prerequisites": [
+    "sh-12-math-01-02",
+    "sh-12-math-01-03"
+  ],
+  "prerequisite_notes": [],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：閉區間極值與應用最佳化問題",
+      "highlight_box": {
+        "label": "核心定理與解題 SOP",
+        "content_md": "**極值定理（Extreme Value Theorem）**：若 $f(x)$ 在閉區間 $[a, b]$ 上連續，則 $f(x)$ 在 $[a, b]$ 上必有**最大值**與**最小值**，且必發生於以下兩種位置之一：\n1. **區間端點**：$x = a$ 或 $x = b$。\n2. **內部臨界點（Critical Point）**：滿足 $f'(c) = 0$（水平切線）或 $f'(c)$ 不存在（尖點／垂直切線）的內點 $c \\in (a, b)$。"
+      },
+      "markdown_content": "在選修微積分中，**極值問題**分為「尋找局部極值（相對極值）」與「尋找全域極值（絕對最大／最小值）」。實際生活與大考應用題多要求**全域極值**（最佳化問題），解題時必須依循嚴謹的步驟：\n\n### 一、閉區間 $[a, b]$ 求絕對極值標準流程\n1. **確認連續性**：確認目標函數 $f(x)$ 在 $[a, b]$ 上處處連續。\n2. **求所有臨界點**：解方程式 $f'(x) = 0$，並找出 $(a, b)$ 內使 $f'(x)$ 不存在的點。\n3. **比較函數值**：將所有臨界點函數值 $f(c_1), f(c_2), \\dots$ 與兩端點函數值 $f(a), f(b)$ 一併計算並比較，最大者即為最大值，最小者即為最小值。\n\n### 二、開區間單峰極值與二階導數判別法\n若應用問題的定義域為開區間 $(a, b)$（例如幾何邊長 $x > 0$ 且無上界），當區間內僅有**唯一臨界點** $c$ 且 $f'(c) = 0$ 時，可利用二階導數快速判定：\n- 若 $f''(c) < 0$（圖形凹向下），則 $f(c)$ 為局部極大值，亦即該區間上的**唯一最大值**。\n- 若 $f''(c) > 0$（圖形凹向上），則 $f(c)$ 為局部極小值，亦即該區間上的**唯一最小值**。\n\n### 三、應用問題建模四步驟\n1. **設未知數與列限制**：畫出幾何示意圖，設定主變數 $x$ 並務必寫出合理的**定義域**（如長度大於 $0$、總長限制等）。\n2. **消元建立單變數目標函數**：利用幾何關係（如畢氏定理、相似三角形、體積或表面積公式）將目標量表為 $f(x)$。\n3. **微分求臨界點**：令 $f'(x) = 0$ 解出在定義域內的 $x$。\n4. **檢驗極值性質與作答**：以一階導數正負變化表或 $f''(x)$ 確認為最大或最小值，並留意題目所問為「變數值」或「極值本身」。",
+      "tables": [
+        {
+          "caption": "閉區間極值法與開區間二階導數判別法比較表",
+          "headers": [
+            "比較項目",
+            "閉區間絕對極值法",
+            "開區間單峰二階導數判別法"
+          ],
+          "rows": [
+            [
+              "適用定義域",
+              "有界閉區間 $[a, b]$",
+              "開區間 $(a, b)$ 或 $(0, \\infty)$ 且僅單一臨界點"
+            ],
+            [
+              "必檢驗點",
+              "所有內部臨界點 + 兩端點 $a, b$",
+              "滿足 $f'(c) = 0$ 之內部臨界點 $c$"
+            ],
+            [
+              "判定依據",
+              "直接比較 $f(a), f(b), f(c_i)$ 大小",
+              "$f''(c) < 0 \\Rightarrow$ 最大；$f''(c) > 0 \\Rightarrow$ 最小"
+            ],
+            [
+              "常見題型",
+              "多項式在有限區間之最大／最小值",
+              "最大容積、最短距離、最小表面積"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 1-4-1：閉區間 [a, b] 上的端點、水平切線臨界點、尖點與絕對極值位置",
+          "alt_text": "閉區間 [a, b] 上的端點、水平切線臨界點、尖點與絕對極值位置",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 300\" width=\"560\" height=\"300\">\n  <defs>\n    <marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"560\" height=\"300\" fill=\"#ffffff\"/>\n  <!-- 坐標軸 -->\n  <line x1=\"45\" y1=\"250\" x2=\"530\" y2=\"250\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#arrow)\"/>\n  <line x1=\"65\" y1=\"270\" x2=\"65\" y2=\"25\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#arrow)\"/>\n  <text x=\"536\" y=\"254\" font-size=\"14\" fill=\"#334155\" font-family=\"sans-serif\">x</text>\n  <text x=\"60\" y=\"18\" font-size=\"14\" fill=\"#334155\" font-family=\"sans-serif\">y</text>\n  <!-- 輔助虛線 -->\n  <line x1=\"105\" y1=\"250\" x2=\"105\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"210\" y1=\"250\" x2=\"210\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"335\" y1=\"250\" x2=\"335\" y2=\"215\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"455\" y1=\"250\" x2=\"455\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <!-- 函數曲線 (含 c1 水平切線與 c2 尖點) -->\n  <path d=\"M 105 195 C 145 180, 175 95, 210 95 C 250 95, 295 185, 335 215 L 455 60\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <!-- c1 水平切線 -->\n  <line x1=\"165\" y1=\"95\" x2=\"255\" y2=\"95\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\"/>\n  <!-- 關鍵點 -->\n  <circle cx=\"105\" cy=\"195\" r=\"4.5\" fill=\"#0f172a\"/>\n  <circle cx=\"210\" cy=\"95\" r=\"4.5\" fill=\"#dc2626\"/>\n  <circle cx=\"335\" cy=\"215\" r=\"4.5\" fill=\"#16a34a\"/>\n  <circle cx=\"455\" cy=\"60\" r=\"4.5\" fill=\"#9333ea\"/>\n  <!-- x 軸刻度標籤 -->\n  <text x=\"100\" y=\"268\" font-size=\"13\" fill=\"#0f172a\" font-family=\"sans-serif\">a</text>\n  <text x=\"202\" y=\"268\" font-size=\"13\" fill=\"#0f172a\" font-family=\"sans-serif\">c<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"327\" y=\"268\" font-size=\"13\" fill=\"#0f172a\" font-family=\"sans-serif\">c<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"450\" y=\"268\" font-size=\"13\" fill=\"#0f172a\" font-family=\"sans-serif\">b</text>\n  <!-- 說明標註 -->\n  <text x=\"168\" y=\"78\" font-size=\"12\" fill=\"#dc2626\" font-family=\"sans-serif\">局部極大 f'(c<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\">)=0</tspan></text>\n  <text x=\"285\" y=\"233\" font-size=\"12\" fill=\"#16a34a\" font-family=\"sans-serif\">尖點 (不可微) = 最小值</text>\n  <text x=\"398\" y=\"48\" font-size=\"12\" fill=\"#9333ea\" font-family=\"sans-serif\">右端點 f(b) = 最大值</text>\n  <text x=\"75\" y=\"184\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">f(a)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要令 $f'(x) = 0$ 解出臨界點，就一定是函數的最大值或最小值。",
+          "correction": "錯！在閉區間 $[a, b]$ 上，絕對極值可能出現在端點 $x=a, b$ 或不可微的尖點處；此外 $f'(c)=0$ 也可能是反曲點（例如 $f(x)=x^3$ 在 $x=0$），必須比較端點與臨界點函數值才能確定。"
+        },
+        {
+          "myth": "解最佳化應用題時，直接對代數式微分即可，不需寫出變數的範圍。",
+          "correction": "錯！若不先寫出實際定義域（例如裁切正方形邊長 $x$ 需滿足 $0 < x < 6$），有時解出的臨界點會落在邊界外或使其他邊長為負，導致選錯答案。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：無蓋長方體容器的最大容積問題",
+          "problem_md": "將一塊邊長為 $12\\ \\text{cm}$ 的正方形鐵片，從四個角落各剪去一個邊長為 $x\\ \\text{cm}$ 的小正方形，再將四邊摺起做成一個無蓋長方體容器。試問 $x$ 為多少時，此容器有最大容積？最大容積為何？",
+          "hint_md": "先寫出底面邊長與高所限制的 $x$ 範圍，再建立容積函數 $V(x)$。",
+          "solution_md": "1. **建立定義域與目標函數**：\n   剪去邊長 $x$ 後，底面為邊長 $(12 - 2x)\\ \\text{cm}$ 的正方形，高為 $x\\ \\text{cm}$。\n   因邊長須為正，故定義域為 $0 < x < 6$。\n   容積函數為：\n   $$V(x) = x(12 - 2x)^2 = 4x^3 - 48x^2 + 144x$$\n2. **求臨界點**：\n   $$V'(x) = 12x^2 - 96x + 144 = 12(x^2 - 8x + 12) = 12(x - 2)(x - 6)$$\n   令 $V'(x) = 0$，得 $x = 2$ 或 $x = 6$（不合，$6 \\notin (0, 6)$）。\n3. **以二階導數檢驗**：\n   $$V''(x) = 24x - 96 \\implies V''(2) = 48 - 96 = -48 < 0$$\n   故 $x = 2$ 時 $V(x)$ 有唯一極大值，亦為 $(0, 6)$ 上的最大值。\n4. **計算最大容積**：\n   $$V(2) = 2 \\times (12 - 4)^2 = 2 \\times 64 = 128\\ (\\text{cm}^3)$$\n   **答**：當 $x = 2\\ \\text{cm}$ 時，最大容積為 $128\\ \\text{cm}^3$。",
+          "answer_md": "$x = 2\\ \\text{cm}$ 時，最大容積 $128\\ \\text{cm}^3$"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：正圓錐內接正圓柱的最大體積",
+          "problem_md": "已知一個底面半徑為 $6\\ \\text{cm}$、高為 $12\\ \\text{cm}$ 的正圓錐，在其內部作一個內接正圓柱（圓柱下底面貼合圓錐底面，上底面圓周落於圓錐側面上）。求此內接正圓柱的最大體積。",
+          "hint_md": "取圓錐的軸截面，利用相似三角形找出圓柱半徑 $r$ 與高 $h$ 的關係。",
+          "solution_md": "1. **相似三角形列關係式**：\n   設內接正圓柱的底面半徑為 $r$、高為 $h$（其中 $0 < r < 6$，$0 < h < 12$）。\n   由軸截面上的相似直角三角形比例可得：\n   $$\\dfrac{12 - h}{12} = \\dfrac{r}{6} \\implies 12 - h = 2r \\implies h = 12 - 2r$$\n2. **建立體積函數**：\n   $$V(r) = \\pi r^2 h = \\pi r^2 (12 - 2r) = \\pi (12r^2 - 2r^3), \\quad r \\in (0, 6)$$\n3. **微分求極值**：\n   $$V'(r) = \\pi (24r - 6r^2) = 6\\pi r(4 - r)$$\n   令 $V'(r) = 0$，得 $r = 4$（$r = 0$ 不合）。\n   又 $V''(r) = \\pi(24 - 12r) \\implies V''(4) = -24\\pi < 0$，故 $r = 4$ 時有最大值。\n4. **代入求最大體積**：\n   此時 $h = 12 - 2(4) = 4\\ \\text{cm}$，最大體積為：\n   $$V(4) = \\pi \\cdot 4^2 \\cdot 4 = 64\\pi\\ (\\text{cm}^3)$$",
+          "answer_md": "$r = 4$、$h = 4$ 時，最大體積 $64\\pi\\ \\text{cm}^3$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：切線近似（線性近似）與誤差估計",
+      "highlight_box": {
+        "label": "線性近似與高低估判別",
+        "content_md": "設 $f(x)$ 在 $x = a$ 處可微，則在 $x = a$ 附近可用過 $(a, f(a))$ 的切線 $L(x)$ 逼近 $f(x)$：\n$$f(x) \\approx L(x) = f(a) + f'(a)(x - a)$$\n若令增量 $\\Delta x = x - a$，則函數增量可近似為 $\\Delta y \\approx f'(a)\\,\\Delta x$。\n- **低估**：區間內 $f''(x) > 0$（凹向上，切線在曲線下方）。\n- **高估**：區間內 $f''(x) < 0$（凹向下，切線在曲線上方）。"
+      },
+      "markdown_content": "當我們需要估算難以直接手算的函數值（例如 $\\sqrt{9.06}$、$(1.003)^5$ 或測量誤差對體積的影響）時，可利用導數即為「局部變化率」的性質，將曲線局部視為直線，此即**切線近似（Linear Approximation）**。\n\n### 一、切線近似的推導與選點原則\n在 $(a, f(a))$ 處的切線方程式為 $y - f(a) = f'(a)(x - a)$，改寫為線性函數 $L(x) = f(a) + f'(a)(x - a)$。當 $x$ 與 $a$ 足夠接近時，$f(x) \\approx L(x)$。\n- **基準點 $a$ 的選擇**：必須挑選**最靠近目標值 $x$**，且 $f(a)$ 與 $f'(a)$ 皆容易精確計算的數值（例如估算 $\\sqrt[3]{8.12}$ 應選 $a = 8$）。\n\n### 二、誤差方向判別（凹凸性檢驗）\n切線近似究竟高估或低估真實值，取決於曲線在 $a$ 與 $x$ 之間的**凹凸性**：\n1. 若 $f''(t) > 0$（曲線凹向上），切線恆位於曲線下方，故 $L(x) < f(x)$（**低估**）。\n2. 若 $f''(t) < 0$（曲線凹向下），切線恆位於曲線上方，故 $L(x) > f(x)$（**高估**）。\n\n### 三、科學與工程中的誤差傳播估計\n若量測物理量 $x$ 時產生微小誤差 $\\Delta x$，則計算出的衍生量 $y = f(x)$ 所產生的**絕對誤差**約為 $|\\Delta y| \\approx |f'(x)\\,\\Delta x|$，**相對誤差**則約為 $\\left|\\dfrac{\\Delta y}{y}\\right| \\approx \\left|\\dfrac{f'(x)\\,\\Delta x}{f(x)}\\right|$。",
+      "tables": [
+        {
+          "caption": "常用函數在 x = 0 附近的一階線性近似公式（|x| 很小時）",
+          "headers": [
+            "原函數 $f(x)$",
+            "導數 $f'(0)$",
+            "線性近似式 $L(x)$",
+            "誤差方向（$x \\neq 0$）"
+          ],
+          "rows": [
+            [
+              "$(1 + x)^n$",
+              "$n$",
+              "$1 + nx$",
+              "$n(n-1) > 0$ 時低估；$n(n-1) < 0$ 時高估"
+            ],
+            [
+              "$\\sqrt{1 + x}$",
+              "$\\dfrac{1}{2}$",
+              "$1 + \\dfrac{1}{2}x$",
+              "因 $f''(x) < 0$，恆高估"
+            ],
+            [
+              "$\\dfrac{1}{1 + x}$",
+              "$-1$",
+              "$1 - x$",
+              "在 $x > -1$ 時 $f''(x) > 0$，恆低估"
+            ],
+            [
+              "$\\sin x$（$x$ 為弧度）",
+              "$1$",
+              "$x$",
+              "$x > 0$ 時高估；$x < 0$ 時低估"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 1-4-2：曲線 y = f(x) 與切線 y = L(x) 的線性近似及增量比較（以凹向上低估為例）",
+          "alt_text": "曲線 y = f(x) 與切線 y = L(x) 的線性近似及增量比較（以凹向上低估為例）",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 290\" width=\"540\" height=\"290\">\n  <defs>\n    <marker id=\"arrow2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"540\" height=\"290\" fill=\"#ffffff\"/>\n  <!-- 坐標軸 -->\n  <line x1=\"40\" y1=\"250\" x2=\"510\" y2=\"250\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#arrow2)\"/>\n  <line x1=\"60\" y1=\"270\" x2=\"60\" y2=\"25\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#arrow2)\"/>\n  <text x=\"515\" y=\"254\" font-size=\"14\" fill=\"#334155\" font-family=\"sans-serif\">x</text>\n  <text x=\"55\" y=\"18\" font-size=\"14\" fill=\"#334155\" font-family=\"sans-serif\">y</text>\n  <!-- 凹向上曲線 y=f(x) -->\n  <path d=\"M 90 218 Q 250 185, 430 45\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <!-- 切線 y=L(x) 過 (170, 188) 與 (360, 108) -->\n  <line x1=\"85\" y1=\"224\" x2=\"445\" y2=\"72\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"6,3\"/>\n  <!-- 垂直與水平輔助線 -->\n  <line x1=\"170\" y1=\"250\" x2=\"170\" y2=\"188\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"360\" y1=\"250\" x2=\"360\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"170\" y1=\"188\" x2=\"360\" y2=\"188\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <!-- 增量標示線 -->\n  <line x1=\"368\" y1=\"188\" x2=\"368\" y2=\"108\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <line x1=\"382\" y1=\"188\" x2=\"382\" y2=\"92\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <!-- 關鍵點 -->\n  <circle cx=\"170\" cy=\"188\" r=\"4.5\" fill=\"#0f172a\"/>\n  <circle cx=\"360\" cy=\"108\" r=\"4.5\" fill=\"#dc2626\"/>\n  <circle cx=\"360\" cy=\"92\" r=\"4.5\" fill=\"#2563eb\"/>\n  <!-- 文字標註 -->\n  <text x=\"166\" y=\"268\" font-size=\"13\" fill=\"#0f172a\" font-family=\"sans-serif\">a</text>\n  <text x=\"355\" y=\"268\" font-size=\"13\" fill=\"#0f172a\" font-family=\"sans-serif\">x</text>\n  <text x=\"255\" y=\"204\" font-size=\"12\" fill=\"#475569\" font-family=\"sans-serif\">Δx = x - a</text>\n  <text x=\"110\" y=\"176\" font-size=\"12\" fill=\"#0f172a\" font-family=\"sans-serif\">(a, f(a))</text>\n  <text x=\"315\" y=\"78\" font-size=\"12\" fill=\"#2563eb\" font-family=\"sans-serif\">真實值 f(x)</text>\n  <text x=\"392\" y=\"114\" font-size=\"12\" fill=\"#dc2626\" font-family=\"sans-serif\">近似值 L(x)</text>\n  <text x=\"392\" y=\"155\" font-size=\"12\" fill=\"#2563eb\" font-family=\"sans-serif\">真實增量 Δy</text>\n  <text x=\"272\" y=\"152\" font-size=\"12\" fill=\"#dc2626\" font-family=\"sans-serif\">f'(a)Δx</text>\n  <text x=\"435\" y=\"48\" font-size=\"13\" fill=\"#2563eb\" font-family=\"sans-serif\">y = f(x)</text>\n  <text x=\"450\" y=\"76\" font-size=\"13\" fill=\"#dc2626\" font-family=\"sans-serif\">y = L(x)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要用切線近似，算出來的值一定會比真實值小。",
+          "correction": "錯！只有當曲線「凹向上」（$f''(x) > 0$）時切線才在曲線下方（低估）；若曲線「凹向下」（$f''(x) < 0$，如 $y = \\sqrt{x}$），切線位於曲線上方，結果反而會「高估」。"
+        },
+        {
+          "myth": "不管 $x$ 離基準點 $a$ 多遠，都能套用 $L(x)$ 估算。",
+          "correction": "錯！切線近似屬於局部線性化，只有當 $|x - a|$ 足夠小時誤差才可忽略；若間隔過大，誤差會隨 $(x-a)^2$ 迅速放大。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：利用切線近似估算無理數與判別高估／低估",
+          "problem_md": "試利用切線近似公式估算 $\\sqrt[3]{8.12}$ 的近似值，並判斷此估計值比真實值高估或低估。",
+          "hint_md": "設 $f(x) = x^{\\frac{1}{3}}$，取易於開立方的基準點 $a = 8$。",
+          "solution_md": "1. **設定函數與基準點**：\n   令 $f(x) = x^{\\frac{1}{3}}$，選取 $a = 8$，則 $f(8) = 2$。\n2. **求一階導數**：\n   $$f'(x) = \\dfrac{1}{3} x^{-\\frac{2}{3}} \\implies f'(8) = \\dfrac{1}{3} \\cdot 8^{-\\frac{2}{3}} = \\dfrac{1}{3} \\cdot \\dfrac{1}{4} = \\dfrac{1}{12}$$\n3. **計算線性近似值**：\n   $$f(8.12) \\approx f(8) + f'(8)(8.12 - 8) = 2 + \\dfrac{1}{12} \\times 0.12 = 2 + 0.01 = 2.01$$\n4. **判別高估或低估**：\n   計算二階導數：\n   $$f''(x) = -\\dfrac{2}{9} x^{-\\frac{5}{3}}$$\n   在區間 $[8, 8.12]$ 上，$f''(x) < 0$，表示曲線凹向下，切線位於曲線上方，因此估計值 $2.01$ 為**高估**。",
+          "answer_md": "$\\sqrt[3]{8.12} \\approx 2.01$，為高估"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：球體半徑測量誤差與體積誤差估計",
+          "problem_md": "測量一金屬球半徑為 $10\\ \\text{cm}$，已知量測最大誤差為 $\\pm 0.02\\ \\text{cm}$。試以微分近似法估計該球體積的（1）最大絕對誤差；（2）最大相對誤差。",
+          "hint_md": "球體體積公式為 $V(r) = \\dfrac{4}{3}\\pi r^3$，利用 $\\Delta V \\approx V'(r)\\,\\Delta r$。",
+          "solution_md": "1. **求導數與最大絕對誤差**：\n   由 $V(r) = \\dfrac{4}{3}\\pi r^3$，微分得 $V'(r) = 4\\pi r^2$。\n   當 $r = 10\\ \\text{cm}$ 且 $|\\Delta r| \\le 0.02\\ \\text{cm}$ 時：\n   $$|\\Delta V| \\approx |V'(10)\\,\\Delta r| = 4\\pi (10)^2 \\times 0.02 = 8\\pi \\approx 25.13\\ (\\text{cm}^3)$$\n2. **求最大相對誤差**：\n   此時球體積為 $V(10) = \\dfrac{4}{3}\\pi (10)^3 = \\dfrac{4000\\pi}{3}\\ \\text{cm}^3$，故相對誤差為：\n   $$\\left|\\dfrac{\\Delta V}{V}\\right| \\approx \\dfrac{8\\pi}{\\frac{4000\\pi}{3}} = \\dfrac{24}{4000} = 0.006 = 0.6\\%$$\n   （亦可直接由 $\\dfrac{\\Delta V}{V} \\approx 3\\dfrac{\\Delta r}{r} = 3 \\times \\dfrac{0.02}{10} = 0.006$ 快速驗算。）",
+          "answer_md": "(1) $8\\pi \\approx 25.13\\ \\text{cm}^3$；(2) $0.6\\%$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：牛頓法（Newton's Method）求方程式近似根",
+      "highlight_box": {
+        "label": "牛頓法遞迴公式",
+        "content_md": "欲求 $f(x) = 0$ 的實根，選定初始估計值 $x_0$ 後，重複作切線求其與 $x$ 軸的交點：\n$$x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)} \\quad (n = 0, 1, 2, \\dots,\\ f'(x_n) \\neq 0)$$"
+      },
+      "markdown_content": "面對高次多項式或超越方程式（如 $x^3 - 2x - 5 = 0$）無法直接因式分解求根時，**牛頓法（Newton's Method）**利用切線快速逼近真實根，是數值分析與工程計算中最經典的演算法之一。\n\n### 一、幾何推導\n設 $r$ 為 $f(x) = 0$ 的一個實根，我們先猜測一個靠近 $r$ 的起始點 $x_0$：\n1. 過曲線上點 $(x_0, f(x_0))$ 作切線，切線方程式為：\n   $$y - f(x_0) = f'(x_0)(x - x_0)$$\n2. 若 $f'(x_0) \\neq 0$，令 $y = 0$ 求此切線與 $x$ 軸的交點 $x_1$：\n   $$-f(x_0) = f'(x_0)(x_1 - x_0) \\implies x_1 = x_0 - \\dfrac{f(x_0)}{f'(x_0)}$$\n3. 以 $x_1$ 取代 $x_0$ 重複上述步驟，即可得數列 $x_0, x_1, x_2, \\dots$ 逐步收斂至實根 $r$。\n\n### 二、收斂特性與失效條件\n- **極快收斂（二次收斂）**：只要初始值 $x_0$ 足夠靠近單根且 $f'(r) \\neq 0$，每次迭代的有效小數位數大約會加倍，遠快於二分法（十分逼近法）。\n- **可能失效的情況**：\n  1. **切線水平**：若某步遇到 $f'(x_n) = 0$，切線與 $x$ 軸平行，無法產生下一個交點，演算法立即中斷。\n  2. **發散或振盪**：若初始值 $x_0$ 離根太遠或附近有反曲點，數列可能越跑越遠，或在兩個數值之間來回跳動。\n  3. **跳到另一個根**：若函數有多個實根，選錯 $x_0$ 可能收斂到非預期的根。",
+      "tables": [
+        {
+          "caption": "牛頓法與十分逼近法（二分法）特性比較",
+          "headers": [
+            "比較項目",
+            "牛頓法 (Newton's Method)",
+            "二分法／十分逼近法"
+          ],
+          "rows": [
+            [
+              "數學依據",
+              "切線方程式求 $x$ 軸截距（需可微）",
+              "勘根定理（僅需函數連續）"
+            ],
+            [
+              "收斂速度",
+              "極快（二次收斂，有效位數倍增）",
+              "較慢（線性收斂，每次縮小區間）"
+            ],
+            [
+              "初始條件",
+              "需適當選取單一初始值 $x_0$",
+              "需找一異號區間 $[a, b]$ 滿足 $f(a)f(b) < 0$"
+            ],
+            [
+              "風險與限制",
+              "可能因 $f'(x_n)=0$ 中斷或發散",
+              "保證收斂，不會發散"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 1-4-3：牛頓法幾何迭代示意圖（由 x0 作切線交 x 軸得 x1，再作切線得 x2 逼近真根 r）",
+          "alt_text": "牛頓法幾何迭代示意圖（由 x0 作切線交 x 軸得 x1，再作切線得 x2 逼近真根 r）",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 290\" width=\"540\" height=\"290\">\n  <defs>\n    <marker id=\"arrow3\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"540\" height=\"290\" fill=\"#ffffff\"/>\n  <!-- x 軸 -->\n  <line x1=\"40\" y1=\"230\" x2=\"510\" y2=\"230\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#arrow3)\"/>\n  <text x=\"515\" y=\"234\" font-size=\"14\" fill=\"#334155\" font-family=\"sans-serif\">x</text>\n  <!-- 曲線 y = f(x) 過真根 r=(120, 230) -->\n  <path d=\"M 80 265 Q 250 185, 460 35\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <!-- x0 = 420 對應曲線點 (420, 72)，切線交 x 軸於 x1 = 275 -->\n  <line x1=\"420\" y1=\"230\" x2=\"420\" y2=\"72\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"445\" y1=\"45\" x2=\"260\" y2=\"246\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <!-- x1 = 275 對應曲線點 (275, 165)，切線交 x 軸於 x2 = 165 -->\n  <line x1=\"275\" y1=\"230\" x2=\"275\" y2=\"165\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"315\" y1=\"141\" x2=\"150\" y2=\"239\" stroke=\"#16a34a\" stroke-width=\"1.8\"/>\n  <!-- 關鍵點 -->\n  <circle cx=\"124\" cy=\"230\" r=\"4.5\" fill=\"#0f172a\"/>\n  <circle cx=\"165\" cy=\"230\" r=\"4\" fill=\"#16a34a\"/>\n  <circle cx=\"275\" cy=\"230\" r=\"4\" fill=\"#dc2626\"/>\n  <circle cx=\"420\" cy=\"230\" r=\"4\" fill=\"#0f172a\"/>\n  <circle cx=\"420\" cy=\"72\" r=\"4.5\" fill=\"#dc2626\"/>\n  <circle cx=\"275\" cy=\"165\" r=\"4.5\" fill=\"#16a34a\"/>\n  <!-- x 軸標籤 -->\n  <text x=\"120\" y=\"250\" font-size=\"13\" fill=\"#0f172a\" font-family=\"sans-serif\">r</text>\n  <text x=\"158\" y=\"250\" font-size=\"13\" fill=\"#16a34a\" font-family=\"sans-serif\">x<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"268\" y=\"250\" font-size=\"13\" fill=\"#dc2626\" font-family=\"sans-serif\">x<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"413\" y=\"250\" font-size=\"13\" fill=\"#0f172a\" font-family=\"sans-serif\">x<tspan dy=\"3\" font-size=\"80%\">0</tspan><tspan dy=\"-3\"></tspan></text>\n  <!-- 頂點標籤 -->\n  <text x=\"340\" y=\"65\" font-size=\"12\" fill=\"#dc2626\" font-family=\"sans-serif\">(x<tspan dy=\"3\" font-size=\"80%\">0</tspan><tspan dy=\"-3\">, f(x</tspan><tspan dy=\"3\" font-size=\"80%\">0</tspan><tspan dy=\"-3\">))</tspan></text>\n  <text x=\"185\" y=\"152\" font-size=\"12\" fill=\"#16a34a\" font-family=\"sans-serif\">(x<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\">, f(x</tspan><tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\">))</tspan></text>\n  <text x=\"465\" y=\"35\" font-size=\"13\" fill=\"#2563eb\" font-family=\"sans-serif\">y = f(x)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "牛頓法公式記成 $x_{n+1} = x_n - \\dfrac{f'(x_n)}{f(x_n)}$。",
+          "correction": "錯！由切線方程式 $0 - f(x_n) = f'(x_n)(x_{n+1} - x_n)$ 可知，分母必須是導數 $f'(x_n)$，分子是函數值 $f(x_n)$，切勿寫反。"
+        },
+        {
+          "myth": "只要代進牛頓法公式，無論 $x_0$ 選多少都一定會收斂到實根。",
+          "correction": "錯！若選到使 $f'(x_n) = 0$ 的點會導致無解；若 $x_0$ 距離根太遠，甚至可能發散或陷入振盪循環。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：以牛頓法估算多項式方程式實根",
+          "problem_md": "已知方程式 $x^3 - 2x - 5 = 0$ 在區間 $[2, 3]$ 內有一實根。若取初始估計值 $x_0 = 2$，試利用牛頓法計算 $x_1$ 與 $x_2$（$x_2$ 請以分數表示）。",
+          "hint_md": "令 $f(x) = x^3 - 2x - 5$，先求出 $f'(x)$，再代入公式 $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$。",
+          "solution_md": "1. **求導函數**：\n   令 $f(x) = x^3 - 2x - 5$，則 $f'(x) = 3x^2 - 2$。\n2. **計算 $x_1$**：\n   將 $x_0 = 2$ 代入：\n   $$f(2) = 8 - 4 - 5 = -1, \\quad f'(2) = 12 - 2 = 10$$\n   $$x_1 = 2 - \\dfrac{-1}{10} = 2.1 = \\dfrac{21}{10}$$\n3. **計算 $x_2$**：\n   將 $x_1 = 2.1$ 代入：\n   $$f(2.1) = (2.1)^3 - 2(2.1) - 5 = 9.261 - 4.2 - 5 = 0.061$$\n   $$f'(2.1) = 3(2.1)^2 - 2 = 3(4.41) - 2 = 11.23$$\n   $$x_2 = 2.1 - \\dfrac{0.061}{11.23} = \\dfrac{23.583 - 0.061}{11.23} = \\dfrac{23522}{11230} = \\dfrac{11761}{5615} \\approx 2.09457$$",
+          "answer_md": "$x_1 = \\dfrac{21}{10}$，$x_2 = \\dfrac{11761}{5615} \\approx 2.09457$"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：利用牛頓法估算平方根",
+          "problem_md": "試利用牛頓法求 $\\sqrt{7}$ 的近似值：設 $f(x) = x^2 - 7$，取初始值 $x_0 = 3$，計算第一次與第二次迭代值 $x_1, x_2$。",
+          "hint_md": "化簡 $x_{n+1} = x_n - \\dfrac{x_n^2 - 7}{2x_n} = \\dfrac{1}{2}\\left(x_n + \\dfrac{7}{x_n}\\right)$。",
+          "solution_md": "1. **建立迭代關係式**：\n   $f(x) = x^2 - 7$，$f'(x) = 2x$，故\n   $$x_{n+1} = x_n - \\dfrac{x_n^2 - 7}{2x_n} = \\dfrac{x_n^2 + 7}{2x_n} = \\dfrac{1}{2}\\left(x_n + \\dfrac{7}{x_n}\\right)$$\n2. **計算 $x_1$**：\n   $$x_1 = \\dfrac{1}{2}\\left(3 + \\dfrac{7}{3}\\right) = \\dfrac{8}{3} \\approx 2.6667$$\n3. **計算 $x_2$**：\n   $$x_2 = \\dfrac{1}{2}\\left(\\dfrac{8}{3} + \\dfrac{7}{8/3}\\right) = \\dfrac{1}{2}\\left(\\dfrac{8}{3} + \\dfrac{21}{8}\\right) = \\dfrac{1}{2} \\cdot \\dfrac{64 + 63}{24} = \\dfrac{127}{48} \\approx 2.64583$$\n   （真實值 $\\sqrt{7} \\approx 2.64575$，僅兩次迭代誤差已小於 $10^{-4}$。）",
+          "answer_md": "$x_1 = \\dfrac{8}{3}$，$x_2 = \\dfrac{127}{48} \\approx 2.64583$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "設函數 $f(x) = x^3 - 3x^2 + 2$ 定義在閉區間 $[0, 3]$ 上，則 $f(x)$ 在此區間上的最大值與最小值之和為何？",
+      "options": [
+        "(A) $0$",
+        "(B) $2$",
+        "(C) $4$",
+        "(D) $-2$"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "先求導數 $f'(x) = 3x^2 - 6x = 3x(x - 2)$，令 $f'(x) = 0$ 得臨界點 $x = 0, 2$。\n比較端點與臨界點之函數值：\n$f(0) = 2$，$f(2) = 8 - 12 + 2 = -2$，$f(3) = 27 - 27 + 2 = 2$。\n故最大值為 $2$，最小值為 $-2$，兩者之和為 $2 + (-2) = 0$。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "已知函數 $f(x)$ 二階可微，且 $f(2) = 5$、$f'(2) = -3$，又在區間 $[2, 2.1]$ 上恆有 $f''(x) > 0$。若利用在 $x = 2$ 處的切線近似估算 $f(2.04)$，則估計值與誤差情形為何？",
+      "options": [
+        "(A) $5.12$，且為高估",
+        "(B) $4.88$，且為高估",
+        "(C) $4.88$，且為低估",
+        "(D) $5.12$，且為低估"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "在 $x = 2$ 處的切線近似為 $L(x) = f(2) + f'(2)(x - 2) = 5 - 3(x - 2)$。\n代入 $x = 2.04$ 得 $L(2.04) = 5 - 3(0.04) = 4.88$。\n因 $f''(x) > 0$ 表示圖形凹向上，切線位於曲線下方，故估計值 $4.88$ 比真實值小（低估）。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "利用牛頓法求方程式 $x^3 - 3x + 1 = 0$ 的近似實根。若取初始估計值 $x_0 = 2$，則第一次迭代所得的近似值 $x_1$ 為何？",
+      "options": [
+        "(A) $\\dfrac{4}{3}$",
+        "(B) $\\dfrac{3}{2}$",
+        "(C) $\\dfrac{7}{4}$",
+        "(D) $\\dfrac{5}{3}$"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "令 $f(x) = x^3 - 3x + 1$，則 $f'(x) = 3x^2 - 3$。\n代入 $x_0 = 2$ 得 $f(2) = 8 - 6 + 1 = 3$，$f'(2) = 3(4) - 3 = 9$。\n由牛頓法公式：\n$$x_1 = x_0 - \\dfrac{f(x_0)}{f'(x_0)} = 2 - \\dfrac{3}{9} = \\dfrac{5}{3}$$"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "已知一個扇形的周長固定為 $20\\ \\text{cm}$，試問當此扇形的半徑為多少 $\\text{cm}$ 時，其面積有最大值？",
+      "options": [
+        "(A) $4$",
+        "(B) $5$",
+        "(C) $\\dfrac{10}{3}$",
+        "(D) $10$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "設扇形半徑為 $r$、弧長為 $s$，則 $2r + s = 20 \\implies s = 20 - 2r$（其中 $0 < r < 10$）。\n扇形面積為 $A(r) = \\dfrac{1}{2} r s = \\dfrac{1}{2} r(20 - 2r) = 10r - r^2$。\n微分得 $A'(r) = 10 - 2r = 0 \\implies r = 5$（此時圓心角 $\\theta = \\dfrac{s}{r} = 2\\ \\text{rad} \\in (0, 2\\pi)$，符合幾何意義）。\n因 $A''(5) = -2 < 0$，故 $r = 5\\ \\text{cm}$ 時面積最大。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "在坐標平面上，拋物線 $y = 4 - x^2$ 與 $x$ 軸所圍成的區域內，欲內接一個底邊在 $x$ 軸上的矩形（其上方兩頂點落於拋物線上），則此矩形的最大面積為$\\underline{\\hspace{2.5cm}}$。",
+      "answer": "32√3/9",
+      "answer_display": "$\\dfrac{32\\sqrt{3}}{9}$",
+      "explanation_md": "設矩形在第一象限的頂點為 $(x, 4 - x^2)$，其中 $0 < x < 2$。由對稱性可知矩形底邊長為 $2x$，高為 $4 - x^2$。\n面積函數為 $A(x) = 2x(4 - x^2) = 8x - 2x^3$。\n令 $A'(x) = 8 - 6x^2 = 0 \\implies x^2 = \\dfrac{4}{3} \\implies x = \\dfrac{2}{\\sqrt{3}}$。\n因 $A''(x) = -12x < 0$，故此時面積最大，最大值為：\n$$A\\left(\\dfrac{2}{\\sqrt{3}}\\right) = \\dfrac{4}{\\sqrt{3}}\\left(4 - \\dfrac{4}{3}\\right) = \\dfrac{32}{3\\sqrt{3}} = \\dfrac{32\\sqrt{3}}{9}$$"
+    },
+    {
+      "exercise_id": "ex6",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "設 $f(x) = x^3 - 3x$，下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) $f(x)$ 在 $x = -1$ 處有極大值 $2$",
+        "(B) $f(x)$ 在 $x = 1$ 處有極小值 $-2$",
+        "(C) $f(x)$ 在閉區間 $[0, 2]$ 上的最大值為 $0$",
+        "(D) $y = f(x)$ 圖形的反曲點為 $(1, -2)$",
+        "(E) 以牛頓法求 $f(x) = 0$ 的正根，若取初始值 $x_0 = 2$，則 $x_1 = \\dfrac{16}{9}$"
+      ],
+      "answer": "(A)(B)(E)",
+      "answer_display": "(A)(B)(E)",
+      "explanation_md": "$f'(x) = 3x^2 - 3 = 3(x+1)(x-1)$，$f''(x) = 6x$。\n(A) $f''(-1) = -6 < 0$，極大值 $f(-1) = -1 + 3 = 2$，正確。\n(B) $f''(1) = 6 > 0$，極小值 $f(1) = 1 - 3 = -2$，正確。\n(C) 比較 $f(0) = 0$、$f(1) = -2$、$f(2) = 8 - 6 = 2$，最大值為 $2$，錯誤。\n(D) 令 $f''(x) = 0$ 得 $x = 0$，反曲點為 $(0, 0)$，錯誤。\n(E) $x_1 = x_0 - \\dfrac{f(x_0)}{f'(x_0)} = 2 - \\dfrac{2}{9} = \\dfrac{16}{9}$，正確。"
+    },
+    {
+      "exercise_id": "ex7",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "在坐標平面上，求定點 $P(0, 3)$ 到拋物線 $y = x^2$ 上動點 $Q(x, x^2)$ 的最短距離，並求此時 $Q$ 點的坐標。",
+      "answer": "最短距離為 √11/2，Q 點坐標為 (±√10/2, 5/2)",
+      "answer_display": "最短距離 $\\dfrac{\\sqrt{11}}{2}$，$Q\\left(\\pm\\dfrac{\\sqrt{10}}{2},\\ \\dfrac{5}{2}\\right)$",
+      "explanation_md": "設距離平方函數為：\n$$D(x) = \\overline{PQ}^2 = (x - 0)^2 + (x^2 - 3)^2 = x^4 - 5x^2 + 9$$\n對 $D(x)$ 微分得：\n$$D'(x) = 4x^3 - 10x = 2x(2x^2 - 5)$$\n令 $D'(x) = 0$，得臨界點 $x = 0$ 或 $x = \\pm\\sqrt{\\dfrac{5}{2}} = \\pm\\dfrac{\\sqrt{10}}{2}$。\n比較函數值：\n- $D(0) = 9$\n- $D\\left(\\pm\\dfrac{\\sqrt{10}}{2}\\right) = \\left(\\dfrac{5}{2}\\right)^2 - 5\\left(\\dfrac{5}{2}\\right) + 9 = \\dfrac{25}{4} - \\dfrac{25}{2} + 9 = \\dfrac{11}{4}$\n\n因 $\\dfrac{11}{4} < 9$ 且當 $|x| \\to \\infty$ 時 $D(x) \\to \\infty$，故最短距離為 $\\sqrt{\\dfrac{11}{4}} = \\dfrac{\\sqrt{11}}{2}$，此時 $Q$ 點坐標為 $\\left(\\pm\\dfrac{\\sqrt{10}}{2},\\ \\dfrac{5}{2}\\right)$。"
+    }
+  ]
+}

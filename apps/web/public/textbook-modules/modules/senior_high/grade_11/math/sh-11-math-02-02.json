@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 11,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "2",
@@ -25,8 +26,10 @@
       "圓錐曲線",
       "拋物線橢圓雙曲線"
     ],
-    "estimated_minutes": 70
+    "estimated_minutes": 40
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -70,7 +73,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-point-plane-projection",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-2-1：點 P 對平面 E 的正射影點 H、對稱點 P' 與平面法向量關係",
           "alt_text": "平面 E 上標出法向量 n 與垂足 H，點 P 位於平面上方，對稱點 P' 位於平面下方且 PH 等於 HP'，PH 平行法向量 n",
@@ -89,7 +92,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：點到平面的距離、投影點與對稱點（數A）",
           "problem_md": "已知空間中一點 $P(5, -2, 3)$ 與平面 $E: 2x - y + 2z = 0$，試求：\n(1) 點 $P$ 到平面 $E$ 的距離。\n(2) 點 $P$ 在平面 $E$ 上的正射影點 $H$，以及關於平面 $E$ 的對稱點 $P'$。",
           "hint_md": "過 $P$ 且垂直平面 $E$ 的直線方向向量即為法向量 $\\vec{n} = (2, -1, 2)$，列出參數式代入平面 $E$。",
@@ -97,7 +100,7 @@
           "answer_md": "(1) $6$；(2) $H(1,0,-1)$，$P'(-3,2,-5)$"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：空間兩歪斜線之距離計算（數A）",
           "problem_md": "設空間中兩歪斜線 $L_1: \\begin{cases} x = 1 + t \\\\ y = 2 + t \\\\ z = 1 \\end{cases}$ ($t \\in \\mathbb{R}$) 與 $L_2: \\begin{cases} x = 2 + s \\\\ y = -2 + 2s \\\\ z = 3 + 2s \\end{cases}$ ($s \\in \\mathbb{R}$)，試求 $L_1$ 與 $L_2$ 之間的距離。",
           "hint_md": "先用外積 $\\vec{n} = \\vec{v}_1 \\times \\vec{v}_2$ 求出公垂方向向量，再求 $\\overrightarrow{P_1 P_2}$ 在 $\\vec{n}$ 方向上的正射影長。",
@@ -151,7 +154,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-conic-definitions",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-2-2：橢圓（左，距離和 PF₁+PF₂=2a）與拋物線（右，衛星碟聚焦性質）幾何示意圖",
           "alt_text": "左側繪出橢圓及兩焦點 F1、F2 與點 P，顯示光線從 F1 反射至 F2；右側繪出拋物線開口向右，平行主軸的入射線反射後皆匯聚於焦點 F",
@@ -170,7 +173,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：橢圓反射與雙曲線導航定位計算（數B）",
           "problem_md": "(1) 某大型橢圓形廣場長軸長為 $26\\text{ m}$、短軸長為 $10\\text{ m}$，若將甲、乙兩人分別安排站在橢圓的兩個焦點 $F_1, F_2$ 上對話，請問兩人之間的直線距離為何？若甲說話的聲波經廣場邊緣 $P$ 點反射傳給乙，聲波總路徑長為何？\n(2) 海上兩座導航發射站 $A, B$ 相距 $10\\text{ km}$，同時發出無線電訊號（速率 $3 \\times 10^5\\text{ km/s}$）。某船隻測得收到 $A$ 站訊號的時間比 $B$ 站早 $2 \\times 10^{-5}\\text{ s}$，請問此船隻所在的軌跡為何種曲線的一支？且該曲線的貫軸長 $2a$ 與共軛軸長 $2b$ 各為何？",
           "hint_md": "橢圓滿足 $a^2 = b^2 + c^2$ 且反射總路徑為 $2a$；雙曲線滿足 $|PA - PB| = 2a$ 且 $c^2 = a^2 + b^2$。",
@@ -182,7 +185,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "（數A）在空間坐標系中，通過點 $A(1, 2, -1)$ 且與向量 $\\vec{n} = (3, -2, 1)$ 垂直的平面方程式為何？",
@@ -198,7 +201,7 @@
       "track": "數A"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "（數A）設空間直線 $L: \\begin{cases} x = 1 + 2t \\\\ y = -2 + t \\\\ z = 3 - t \\end{cases}$ ($t \\in \\mathbb{R}$) 與平面 $E: 2x + 3y + z = 11$ 相交於一點 $Q(x_0, y_0, z_0)$，則 $x_0 + y_0 + z_0$ 之值為何？",
@@ -208,7 +211,7 @@
       "track": "數A"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "（數B）某拋物面衛星接收碟的縱剖面為一拋物線，若盤面開口寬度（直徑）為 $12\\text{ cm}$，從頂點到底部中心的深度為 $3\\text{ cm}$。為了讓平行主軸入射的衛星訊號經反射後全部精準匯聚，訊號接收器應安裝在距離拋物面頂點多少公分處？",

@@ -1,0 +1,341 @@
+{
+  "id": "sh-11-che-02-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "下",
+    "course_type": "加深加廣選修",
+    "subject": "chemistry",
+    "subject_name": "化學",
+    "unit_code": "2",
+    "unit_title": "選修化學 II（反應速率與平衡）",
+    "section_code": "2-2",
+    "section_title": "水溶液中的酸鹼平衡（弱酸游離、緩衝溶液與難溶鹽 Ksp）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "選修化學II",
+      "弱酸游離",
+      "緩衝溶液",
+      "溶解度積Ksp",
+      "共同離子效應"
+    ],
+    "estimated_minutes": 55
+  },
+  "learning_objectives": [
+    "理解弱酸／弱鹼的游離平衡常數 Ka、Kb 與游離度 α 的關係，並能判斷共軛酸鹼對的強弱",
+    "掌握緩衝溶液的組成條件、抗酸鹼原理及亨德森－哈塞爾巴赫方程式的 pH 計算",
+    "熟練難溶鹽的溶解度積 Ksp 與莫耳溶解度 s 的換算，並運用離子積 Qsp 判別沉澱生成與共同離子效應"
+  ],
+  "prerequisites": [],
+  "prerequisite_notes": [
+    "布朗斯特－羅瑞酸鹼學說與共軛酸鹼對",
+    "水的離子積 Kw 與 pH、pOH 計算",
+    "勒沙特列原理與平衡移動"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：弱酸弱鹼的游離平衡（Ka、Kb）與近似計算",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **單質子弱酸游離平衡**（$\\text{HA}(aq) + \\text{H}_2\\text{O}(l) \\rightleftharpoons \\text{H}_3\\text{O}^+(aq) + \\text{A}^-(aq)$）：\n   $$K_a = \\frac{[\\text{H}^+][\\text{A}^-]}{[\\text{HA}]} = \\frac{C_0 \\alpha^2}{1 - \\alpha} \\approx C_0 \\alpha^2 \\quad (\\text{當 } \\alpha < 5\\%)$$\n2. **近似氫離子濃度**：$[\\text{H}^+] \\approx \\sqrt{K_a C_0}$\n3. **共軛酸鹼對關係**：$K_a \\times K_b = K_w = 1.0 \\times 10^{-14}$ ($25^\\circ\\text{C}$)，即 $\\text{p}K_a + \\text{p}K_b = 14$。"
+      },
+      "markdown_content": "### 一、弱酸與弱鹼的游離常數\n強酸（如 $\\text{HCl}$、$\\text{HNO}_3$）在水中幾乎 100% 游離，而弱酸（如 $\\text{CH}_3\\text{COOH}$、$\\text{HF}$）僅部分游離並建立動態平衡。酸的游離常數 $K_a$ 越大，代表該酸越容易釋出質子，酸性越強，其共軛鹼的鹼性則越弱。\n\n### 二、奧斯瓦爾德稀釋定律與 5% 檢驗法則\n設弱酸初濃度為 $C_0$、游離度為 $\\alpha$：\n- **稀釋效應**：當弱酸水溶液加水稀釋（$C_0$ 下降）時，平衡向右移動，**游離度 $\\alpha$ 增大**（$\\alpha \\approx \\sqrt{\\dfrac{K_a}{C_0}}$），但溶液中的 $[\\text{H}^+]$ 仍因體積變大而下降（pH 上升）。\n- **近似條件（5% 法則）**：若 $\\dfrac{C_0}{K_a} \\ge 400$（或算出的 $\\alpha \\le 5\\%$），分母 $1 - \\alpha \\approx 1$ 成立，可直接用 $[\\text{H}^+] \\approx \\sqrt{K_a C_0}$；若 $\\alpha > 5\\%$ 或 $C_0$ 極稀（接近 $10^{-6}\\ \\text{M}$ 以下），則須解一元二次方程式或計入水的自偶游離。",
+      "tables": [
+        {
+          "caption": "25°C 下弱酸、弱鹼游離與共軛鹽類水解對照表",
+          "headers": [
+            "系統類型",
+            "平衡反應式",
+            "平衡常數關係",
+            "溶液酸鹼性 ($25^\\circ\\text{C}$)"
+          ],
+          "rows": [
+            [
+              "弱酸 $\\text{HA}$",
+              "$\\text{HA} \\rightleftharpoons \\text{H}^+ + \\text{A}^-$",
+              "$K_a = \\dfrac{[\\text{H}^+][\\text{A}^-]}{[\\text{HA}]}$",
+              "酸性（$\\text{pH} < 7$）"
+            ],
+            [
+              "弱鹼 $\\text{B}$",
+              "$\\text{B} + \\text{H}_2\\text{O} \\rightleftharpoons \\text{BH}^+ + \\text{OH}^-$",
+              "$K_b = \\dfrac{[\\text{BH}^+][\\text{OH}^-]}{[\\text{B}]}$",
+              "鹼性（$\\text{pH} > 7$）"
+            ],
+            [
+              "共軛鹼水解 ($\\text{A}^-$)",
+              "$\\text{A}^- + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HA} + \\text{OH}^-$",
+              "$K_h = K_b(\\text{A}^-) = \\dfrac{K_w}{K_a}$",
+              "鹼性（$\\text{pH} > 7$）"
+            ],
+            [
+              "共軛酸水解 ($\\text{BH}^+$)",
+              "$\\text{BH}^+ + \\text{H}_2\\text{O} \\rightleftharpoons \\text{B} + \\text{H}_3\\text{O}^+$",
+              "$K_h = K_a(\\text{BH}^+) = \\dfrac{K_w}{K_b}$",
+              "酸性（$\\text{pH} < 7$）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "mermaid",
+          "caption": "圖 2-2-1：弱酸溶液氫離子濃度 [H⁺] 標準求解決策樹",
+          "alt_text": "弱酸溶液氫離子濃度 [H⁺] 標準求解決策樹",
+          "code": "flowchart TD\n  A[已知弱酸初濃度<br/>C0 與 Ka] --> B{C0 / Ka<br/>是否大於等於 400？}\n  B -->|是：游離度小於 5%| C[直接近似 H+<br/>= √Ka·C0]\n  B -->|否：游離度較大| D[解一元二次方程式<br/>x² + Ka·x - Ka·C0 = 0]\n  C --> E{算出的 H+<br/>是否大於 10⁻⁶ M？}\n  E -->|是| F[直接取 pH<br/>= -log H+]\n  E -->|否：極稀溶液| G[需併入水的自偶游離<br/>10⁻⁷ M 計算]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "將 $0.1\\ \\text{M}$ 的醋酸加水稀釋 100 倍後，溶液中的游離度變小，且 pH 值增加 2。",
+          "correction": "錯！加水稀釋會使平衡向粒子數增多（右方）移動，故**游離度反而變大**；且因多游離出 $\\text{H}^+$，稀釋 100 倍後 pH 增加量**小於 2**（強酸才會剛好增加 2）。"
+        },
+        {
+          "myth": "多元酸（如 $\\text{H}_2\\text{CO}_3$）的 $K_{a1}$ 與 $K_{a2}$ 數值相近，計算 $[\\text{H}^+]$ 時必須同時計算兩段游離。",
+          "correction": "錯！多數多元弱酸滿足 $K_{a1} \\gg K_{a2}$（相差 $10^4$ 倍以上），因此溶液中的 $[\\text{H}^+]$ 幾乎完全由**第一段游離 $K_{a1}$** 決定，而第二段游離出的二價陰離子濃度 $[\\text{A}^{2-}] \\approx K_{a2}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：弱酸游離度與共軛鹼水解 pH 計算",
+          "problem_md": "在 $25^\\circ\\text{C}$ 下，已知醋酸（$\\text{CH}_3\\text{COOH}$）的 $K_a = 1.8 \\times 10^{-5}$。試求：\n(1) $0.20\\ \\text{M}$ 醋酸水溶液中的 $[\\text{H}^+]$ 與游離度 $\\alpha$（以百分比表示）。\n(2) $0.20\\ \\text{M}$ 醋酸鈉（$\\text{CH}_3\\text{COONa}$）水溶液中的 $[\\text{OH}^-]$ 約為多少 $\\text{M}$？",
+          "hint_md": "先檢驗 $C_0/K_a$ 是否大於 $400$ 以使用近似公式；第 (2) 小題先由 $K_b = K_w / K_a$ 求醋酸根的水解常數。",
+          "solution_md": "1. **求醋酸的 $[\\text{H}^+]$ 與游離度**：\n檢驗 $\\dfrac{C_0}{K_a} = \\dfrac{0.20}{1.8 \\times 10^{-5}} \\approx 1.1 \\times 10^4 \\ge 400$，可用近似法：\n   $$[\\text{H}^+] \\approx \\sqrt{K_a C_0} = \\sqrt{1.8 \\times 10^{-5} \\times 0.20} = \\sqrt{3.6 \\times 10^{-6}} \\approx 1.9 \\times 10^{-3}\\ \\text{M}$$\n游離度 $\\alpha = \\dfrac{[\\text{H}^+]}{C_0} = \\dfrac{1.9 \\times 10^{-3}}{0.20} = 0.0095 = 0.95\\%$（$< 5\\%$，近似有效）。\n2. **求醋酸鈉溶液的 $[\\text{OH}^-]$**：\n醋酸根為弱酸的共軛鹼，其鹼游離（水解）常數為：\n   $$K_b = \\frac{K_w}{K_a} = \\frac{1.0 \\times 10^{-14}}{1.8 \\times 10^{-5}} \\approx 5.56 \\times 10^{-10}$$\n   $$[\\text{OH}^-] \\approx \\sqrt{K_b C_0} = \\sqrt{5.56 \\times 10^{-10} \\times 0.20} = \\sqrt{1.11 \\times 10^{-10}} \\approx 1.05 \\times 10^{-5}\\ \\text{M}$$",
+          "answer_md": "(1) $[\\text{H}^+] \\approx 1.9 \\times 10^{-3}\\ \\text{M}$，$\\alpha \\approx 0.95\\%$；(2) $[\\text{OH}^-] \\approx 1.05 \\times 10^{-5}\\ \\text{M}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：緩衝溶液原理與 pH 計算",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "**亨德森－哈塞爾巴赫方程式（Henderson-Hasselbalch Equation）**：\n- 弱酸／共軛鹼緩衝系統（$\\text{HA} / \\text{A}^-$）：\n$$\\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{A}^-]}{[\\text{HA}]} = \\text{p}K_a + \\log\\frac{n_{\\text{A}^-}}{n_{\\text{HA}}}$$\n- 最佳緩衝範圍：$\\text{pH} = \\text{p}K_a \\pm 1$（即 $0.1 \\le \\dfrac{[\\text{A}^-]}{[\\text{HA}]} \\le 10$）。"
+      },
+      "markdown_content": "### 一、緩衝溶液的定義與組成\n**緩衝溶液（Buffer Solution）**是指在加入少量強酸、強鹼或適度加水稀釋時，溶液的 **pH 值仍能維持幾乎不變**的混合溶液。其標準組成必須同時含有大量且濃度相近的：\n1. **弱酸 ＋ 該弱酸的共軛鹼鹽**（如 $\\text{CH}_3\\text{COOH} + \\text{CH}_3\\text{COONa}$、人體血液中的 $\\text{H}_2\\text{CO}_3 / \\text{HCO}_3^-$）。\n2. **弱鹼 ＋ 該弱鹼的共軛酸鹽**（如 $\\text{NH}_3 + \\text{NH}_4\\text{Cl}$）。\n3. **製備途徑**：除直接混合外，將**過量弱酸與少量強鹼**（或過量弱鹼與少量強酸）中和反應，只要反應後同時殘留弱酸與其共軛鹼，亦構成緩衝溶液。\n\n### 二、抗酸鹼與抗稀釋機制\n- **加入少量強酸（$\\text{H}^+$）**：共軛鹼 $\\text{A}^-$ 會立即結合 $\\text{H}^+$ 轉化為弱酸 $\\text{HA}$（$\\text{A}^- + \\text{H}^+ \\to \\text{HA}$），抑制 $[\\text{H}^+]$ 劇增。\n- **加入少量強鹼（$\\text{OH}^-$）**：弱酸 $\\text{HA}$ 會中和 $\\text{OH}^-$ 轉化為共軛鹼 $\\text{A}^-$（$\\text{HA} + \\text{OH}^- \\to \\text{A}^- + \\text{H}_2\\text{O}$），抑制 $[\\text{OH}^-]$ 劇增。\n- **抗稀釋性**：由於 $\\dfrac{[\\text{A}^-]}{[\\text{HA}]} = \\dfrac{n_{\\text{A}^-}}{n_{\\text{HA}}}$，總體積在分子與分母中相互消去，故適度稀釋時 pH 幾乎不變（但緩衝容量會下降）。",
+      "tables": [
+        {
+          "caption": "常見溶液組合是否構成緩衝溶液之判別表",
+          "headers": [
+            "混合溶液成分",
+            "反應後主要物種",
+            "是否為緩衝溶液",
+            "判斷理由"
+          ],
+          "rows": [
+            [
+              "$0.1\\ \\text{M}\\ \\text{HCl} + 0.1\\ \\text{M}\\ \\text{NaCl}$",
+              "$\\text{H}^+, \\text{Cl}^-, \\text{Na}^+$",
+              "否",
+              "$\\text{HCl}$ 為強酸，$\\text{Cl}^-$ 無接受質子能力"
+            ],
+            [
+              "$0.2\\ \\text{M}\\ \\text{CH}_3\\text{COOH} + 0.2\\ \\text{M}\\ \\text{CH}_3\\text{COONa}$",
+              "$\\text{CH}_3\\text{COOH}$ 與 $\\text{CH}_3\\text{COO}^-$",
+              "是",
+              "典型的弱酸與共軛鹼鹽共存"
+            ],
+            [
+              "$100\\ \\text{mL}\\ 0.2\\ \\text{M}\\ \\text{CH}_3\\text{COOH} + 100\\ \\text{mL}\\ 0.1\\ \\text{M}\\ \\text{NaOH}$",
+              "$0.01\\ \\text{mol}\\ \\text{HA} + 0.01\\ \\text{mol}\\ \\text{A}^-$",
+              "是",
+              "強鹼不足，部分中和後形成等莫耳緩衝液"
+            ],
+            [
+              "$100\\ \\text{mL}\\ 0.1\\ \\text{M}\\ \\text{CH}_3\\text{COOH} + 100\\ \\text{mL}\\ 0.1\\ \\text{M}\\ \\text{NaOH}$",
+              "僅剩 $0.01\\ \\text{mol}\\ \\text{CH}_3\\text{COONa}$",
+              "否",
+              "恰好完全中和（當量點），僅剩共軛鹼"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 2-2-2：緩衝溶液對抗外加強酸與強鹼之離子轉化機制圖",
+          "alt_text": "中央為 HA 與 A- 平衡池，加入 H+ 消耗 A- 生成 HA，加入 OH- 消耗 HA 生成 A-",
+          "code": "<svg viewBox=\"0 0 540 210\" width=\"540\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"ar\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#334155\"/></marker>\n  </defs>\n  <rect x=\"175\" y=\"35\" width=\"190\" height=\"140\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"270\" y=\"60\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e40af\">緩衝溶液儲庫</text>\n  <rect x=\"195\" y=\"75\" width=\"150\" height=\"35\" rx=\"6\" fill=\"#dbeafe\"/>\n  <text x=\"270\" y=\"97\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e3a8a\">大量弱酸 HA</text>\n  <rect x=\"195\" y=\"122\" width=\"150\" height=\"35\" rx=\"6\" fill=\"#dcfce7\"/>\n  <text x=\"270\" y=\"144\" text-anchor=\"middle\" font-size=\"13\" fill=\"#166534\">大量共軛鹼 A⁻</text>\n  <rect x=\"15\" y=\"80\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"75\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">加入強酸 H⁺</text>\n  <text x=\"75\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7f1d1d\">A⁻ + H⁺ → HA</text>\n  <line x1=\"135\" y1=\"105\" x2=\"172\" y2=\"135\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n  <rect x=\"405\" y=\"80\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text x=\"465\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">加入強鹼 OH⁻</text>\n  <text x=\"465\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#78350f\">HA + OH⁻ → A⁻ + H<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">O</tspan></text>\n  <line x1=\"405\" y1=\"105\" x2=\"368\" y2=\"95\" stroke=\"#d97706\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "緩衝溶液的 pH 值永遠維持在 7 左右。",
+          "correction": "錯！緩衝溶液的 pH 取決於所選弱酸的 $\\text{p}K_a$（$\\text{pH} \\approx \\text{p}K_a$），例如醋酸緩衝液維持在 $\\text{pH} \\approx 4.7$，氨水緩衝液則維持在 $\\text{pH} \\approx 9.25$。"
+        },
+        {
+          "myth": "強酸加入緩衝溶液後，直接用原本的 $\\text{HA}$ 與 $\\text{A}^-$ 濃度代入公式計算 pH，忽略強酸中和共軛鹼所造成的莫耳數消長。",
+          "correction": "錯！加入 $x\\ \\text{mol}$ 的 $\\text{H}^+$ 會消耗 $x\\ \\text{mol}$ 的 $\\text{A}^-$，同時**生成 $x\\ \\text{mol}$ 的 $\\text{HA}$**，因此兩者莫耳數是「一消一長」。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：計算緩衝溶液加入強酸後的 pH 變化",
+          "problem_md": "將 $0.20\\ \\text{mol}$ 的 $\\text{CH}_3\\text{COOH}$（$K_a = 1.8 \\times 10^{-5}, \\text{p}K_a = 4.74$）與 $0.20\\ \\text{mol}$ 的 $\\text{CH}_3\\text{COONa}$ 溶於水配成 $1.0\\ \\text{L}$ 緩衝溶液。若向此溶液中加入 $0.04\\ \\text{mol}$ 的 $\\text{HCl}(g)$（體積變化忽略），試求加入 $\\text{HCl}$ 後溶液的 $\\text{pH}$ 值。（已知 $\\log 2 = 0.30, \\log 3 = 0.48$）",
+          "hint_md": "加入強酸 $\\text{H}^+$ 會與 $\\text{CH}_3\\text{COO}^-$ 反應生成 $\\text{CH}_3\\text{COOH}$，分別更新兩者莫耳數後代入亨德森方程式。",
+          "solution_md": "1. **計算反應後莫耳數**：\n反應式：$\\text{CH}_3\\text{COO}^- + \\text{H}^+ \\to \\text{CH}_3\\text{COOH}$\n   - 剩餘 $n_{\\text{CH}_3\\text{COO}^-} = 0.20 - 0.04 = 0.16\\ \\text{mol}$\n   - 生成後 $n_{\\text{CH}_3\\text{COOH}} = 0.20 + 0.04 = 0.24\\ \\text{mol}$\n2. **代入亨德森方程式**：\n   $$\\text{pH} = \\text{p}K_a + \\log\\frac{n_{\\text{CH}_3\\text{COO}^-}}{n_{\\text{CH}_3\\text{COOH}}} = 4.74 + \\log\\frac{0.16}{0.24} = 4.74 + \\log\\frac{2}{3}$$\n   $$\\text{pH} = 4.74 + (0.30 - 0.48) = 4.74 - 0.18 = 4.56$$\n（僅下降 $0.18$ 單位，展現顯著緩衝效果）。",
+          "answer_md": "$\\text{pH} \\approx 4.56$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：難溶鹽的溶解度積 Ksp 與沉澱判別",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "對難溶鹽 $\\text{A}_a\\text{B}_b(s) \\rightleftharpoons a\\text{A}^{b+}(aq) + b\\text{B}^{a-}(aq)$：\n- **溶解度積常數**：$K_{sp} = [\\text{A}^{b+}]^a [\\text{B}^{a-}]^b$\n- 若純水中莫耳溶解度為 $s$（$\\text{M}$），則 $[\\text{A}^{b+}] = as$、$[\\text{B}^{a-}] = bs$：\n$$K_{sp} = (as)^a (bs)^b = a^a b^b s^{a+b}$$\n- **沉澱判別（離子積 $Q_{sp}$）**：$Q_{sp} > K_{sp}$ 有沉澱；$Q_{sp} = K_{sp}$ 飽和平衡；$Q_{sp} < K_{sp}$ 未飽和無沉澱。"
+      },
+      "markdown_content": "### 一、$K_{sp}$ 與莫耳溶解度 $s$ 的區別\n- **$K_{sp}$ 是平衡常數**：僅受**溫度**影響，與外加離子濃度無關。\n- **莫耳溶解度 $s$**：飽和溶液中每公升所能溶解難溶鹽的莫耳數（單位：$\\text{M}$），會受到**共同離子效應**與**酸鹼度（pH）**影響。\n- **比較不同難溶鹽的溶解度**：只有**同型鹽類**（如同為 $\\text{AB}$ 型：$\\text{AgCl}, \\text{AgBr}$）才能直接以 $K_{sp}$ 大小比較溶解度 $s$；若為不同型鹽類（如 $\\text{AgCl}$ 與 $\\text{Ag}_2\\text{CrO}_4$），必須先分別算出 $s$ 再比較。\n\n### 二、共同離子效應與選擇性沉澱\n在難溶鹽飽和溶液中加入含相同離子的強電解質（例如在 $\\text{AgCl}$ 飽和液中加入 $\\text{NaCl}$），依勒沙特列原理，溶解平衡 $\\text{AgCl}(s) \\rightleftharpoons \\text{Ag}^+ + \\text{Cl}^-$ **向左移動**，導致 $\\text{AgCl}$ 的溶解度 $s$ 顯著降低，此即**共同離子效應**。在混合陽離子溶液中逐漸滴加沉澱劑時，**所需沉澱劑濃度較低者會先沉澱**（選擇性沉澱／分步沉澱）。",
+      "tables": [
+        {
+          "caption": "常見難溶鹽化學計量型態與 Ksp、莫耳溶解度 s 換算表",
+          "headers": [
+            "化學計量型態",
+            "代表實例",
+            "Ksp 與 s 關係式",
+            "莫耳溶解度 $s$ 表示式"
+          ],
+          "rows": [
+            [
+              "$\\text{AB}$ 型（1:1）",
+              "$\\text{AgCl}, \\text{BaSO}_4$",
+              "$K_{sp} = s^2$",
+              "$s = \\sqrt{K_{sp}}$"
+            ],
+            [
+              "$\\text{AB}_2$ 或 $\\text{A}_2\\text{B}$ 型（1:2 / 2:1）",
+              "$\\text{CaF}_2, \\text{Ag}_2\\text{CrO}_4$",
+              "$K_{sp} = 4s^3$",
+              "$s = \\sqrt[3]{\\dfrac{K_{sp}}{4}}$"
+            ],
+            [
+              "$\\text{AB}_3$ 型（1:3）",
+              "$\\text{Fe(OH)}_3, \\text{Al(OH)}_3$",
+              "$K_{sp} = 27s^4$",
+              "$s = \\sqrt[4]{\\dfrac{K_{sp}}{27}}$"
+            ],
+            [
+              "$\\text{A}_3\\text{B}_2$ 型（3:2）",
+              "$\\text{Ca}_3(\\text{PO}_4)_2$",
+              "$K_{sp} = 108s^5$",
+              "$s = \\sqrt[5]{\\dfrac{K_{sp}}{108}}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 2-2-3：混合兩電解質溶液是否產生沉澱之 Qsp 判別流程圖",
+          "alt_text": "混合兩電解質溶液是否產生沉澱之 Qsp 判別流程圖",
+          "code": "flowchart TD\n  A[兩溶液混合：<br/>先計算混合後總體積 V總] --> B[依稀釋公式求混<br/>合瞬間離子初濃度]\n  B --> C[代入溶解度積形式計算離子積<br/>Qsp]\n  C --> D{比較 Qsp<br/>與 Ksp 大小}\n  D -->|Qsp > Ksp| E[過飽和：有沉澱析出直到<br/>Qsp = Ksp]\n  D -->|Qsp = Ksp| F[剛好飽和：無沉澱析出]\n  D -->|Qsp < Ksp| G[未飽和：無沉澱產生]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "$\\text{Ag}_2\\text{CrO}_4$ 的 $K_{sp} = 1.1 \\times 10^{-12}$ 小於 $\\text{AgCl}$ 的 $K_{sp} = 1.8 \\times 10^{-10}$，所以 $\\text{Ag}_2\\text{CrO}_4$ 在純水中的溶解度比較小。",
+          "correction": "錯！兩者型態不同。$\\text{AgCl}$ 的 $s = \\sqrt{1.8 \\times 10^{-10}} \\approx 1.3 \\times 10^{-5}\\ \\text{M}$，而 $\\text{Ag}_2\\text{CrO}_4$ 的 $s = \\sqrt[3]{\\dfrac{1.1 \\times 10^{-12}}{4}} \\approx 6.5 \\times 10^{-5}\\ \\text{M}$，反而是 $\\text{Ag}_2\\text{CrO}_4$ 的莫耳溶解度較大。"
+        },
+        {
+          "myth": "計算兩溶液等體積混合後的離子積 $Q_{sp}$ 時，直接把混合前的濃度代入計算。",
+          "correction": "錯！兩溶液混合後總體積變大，各離子濃度會被稀釋（例如等體積混合則各濃度減半），必須先換算混合後濃度再計算 $Q_{sp}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：共同離子效應下的溶解度計算",
+          "problem_md": "已知 $25^\\circ\\text{C}$ 時，氟化鈣（$\\text{CaF}_2$）的溶解度積 $K_{sp} = 4.0 \\times 10^{-11}$。試求：\n(1) $\\text{CaF}_2$ 在純水中的莫耳溶解度 $s_1$。\n(2) $\\text{CaF}_2$ 在 $0.10\\ \\text{M}\\ \\text{NaF}$ 水溶液中的莫耳溶解度 $s_2$。",
+          "hint_md": "在 $\\text{NaF}$ 溶液中，$[\\text{F}^-] = 0.10 + 2s_2 \\approx 0.10\\ \\text{M}$，代入 $K_{sp} = [\\text{Ca}^{2+}][\\text{F}^-]^2$ 求解。",
+          "solution_md": "1. **純水中的莫耳溶解度 $s_1$**：\n$\\text{CaF}_2$ 為 $\\text{AB}_2$ 型，$K_{sp} = 4s_1^3 = 4.0 \\times 10^{-11} \\implies s_1^3 = 1.0 \\times 10^{-11} \\approx 10 \\times 10^{-12} \\implies s_1 \\approx 2.15 \\times 10^{-4}\\ \\text{M}$。\n2. **$0.10\\ \\text{M}\\ \\text{NaF}$ 中的莫耳溶解度 $s_2$**：\n設溶解 $s_2\\ \\text{M}$，則 $[\\text{Ca}^{2+}] = s_2$，$[\\text{F}^-] = 0.10 + 2s_2 \\approx 0.10\\ \\text{M}$。\n代入 $K_{sp}$：\n   $$s_2 \\times (0.10)^2 = 4.0 \\times 10^{-11} \\implies s_2 = 4.0 \\times 10^{-9}\\ \\text{M}$$\n（因共同離子效應，溶解度大幅下降為純水中的五萬分之一）。",
+          "answer_md": "(1) $s_1 \\approx 2.15 \\times 10^{-4}\\ \\text{M}$；(2) $s_2 = 4.0 \\times 10^{-9}\\ \\text{M}$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "在 $25^\\circ\\text{C}$ 下，將等體積的 $0.20\\ \\text{M}\\ \\text{NH}_3(aq)$ 與下列哪一種溶液混合後，可配製成有效的緩衝溶液？",
+      "options": [
+        "(A) $0.20\\ \\text{M}\\ \\text{NaOH}(aq)$",
+        "(B) $0.10\\ \\text{M}\\ \\text{HCl}(aq)$",
+        "(C) $0.20\\ \\text{M}\\ \\text{HCl}(aq)$",
+        "(D) $0.20\\ \\text{M}\\ \\text{NaCl}(aq)$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "等體積混合 $0.20\\ \\text{M}\\ \\text{NH}_3$（過量弱鹼）與 $0.10\\ \\text{M}\\ \\text{HCl}$（少量強酸）時，反應後溶液同時剩餘 $0.05\\ \\text{M}\\ \\text{NH}_3$ 與生成 $0.05\\ \\text{M}\\ \\text{NH}_4^+$，構成弱鹼與其共軛酸的緩衝溶液。(C) 恰好完全中和只剩 $\\text{NH}_4\\text{Cl}$，不具緩衝能力。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "某溶液中同時含有 $0.01\\ \\text{M}\\ \\text{Cl}^-$ 與 $0.01\\ \\text{M}\\ \\text{CrO}_4^{2-}$。今緩慢滴加 $\\text{AgNO}_3$ 溶液（忽略體積變化），已知 $K_{sp}(\\text{AgCl}) = 1.8 \\times 10^{-10}$，$K_{sp}(\\text{Ag}_2\\text{CrO}_4) = 1.1 \\times 10^{-12}$。則哪一種銀鹽會先沉澱？此時所需的 $[\\text{Ag}^+]$ 約為多少 $\\text{M}$？",
+      "options": [
+        "(A) $\\text{Ag}_2\\text{CrO}_4$ 先沉澱，$[\\text{Ag}^+] = 1.05 \\times 10^{-5}\\ \\text{M}$",
+        "(B) $\\text{Ag}_2\\text{CrO}_4$ 先沉澱，$[\\text{Ag}^+] = 1.1 \\times 10^{-10}\\ \\text{M}$",
+        "(C) $\\text{AgCl}$ 先沉澱，$[\\text{Ag}^+] = 1.8 \\times 10^{-10}\\ \\text{M}$",
+        "(D) $\\text{AgCl}$ 先沉澱，$[\\text{Ag}^+] = 1.8 \\times 10^{-8}\\ \\text{M}$"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "1. 使 $\\text{AgCl}$ 開始沉澱所需 $[\\text{Ag}^+] = \\dfrac{1.8 \\times 10^{-10}}{0.01} = 1.8 \\times 10^{-8}\\ \\text{M}$。\n2. 使 $\\text{Ag}_2\\text{CrO}_4$ 開始沉澱所需 $[\\text{Ag}^+] = \\sqrt{\\dfrac{1.1 \\times 10^{-12}}{0.01}} = \\sqrt{1.1 \\times 10^{-10}} \\approx 1.05 \\times 10^{-5}\\ \\text{M}$。\n因 $1.8 \\times 10^{-8} < 1.05 \\times 10^{-5}$，故 $\\text{AgCl}$ 需較少銀離子即先沉澱。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "在 $25^\\circ\\text{C}$ 時，關於 $0.10\\ \\text{M}$ 醋酸（$\\text{CH}_3\\text{COOH}, K_a = 1.8 \\times 10^{-5}$）水溶液的敘述，下列哪些正確？（應選三項）",
+      "options": [
+        "(A) 加入少量 $\\text{CH}_3\\text{COONa}$ 固體，會使醋酸的游離度減小",
+        "(B) 加水稀釋 10 倍後，醋酸的游離度會變大",
+        "(C) 加入少量 $\\text{HCl}(aq)$ 時，溶液的 $K_a$ 值會變小",
+        "(D) 該溶液的氫離子濃度約為 $1.34 \\times 10^{-3}\\ \\text{M}$",
+        "(E) 升溫時，因為醋酸游離為放熱反應，故 $K_a$ 會下降"
+      ],
+      "answer": "(A)(B)(D)",
+      "answer_display": "(A)(B)(D)",
+      "explanation_md": "(A) 共同離子 $\\text{CH}_3\\text{COO}^-$ 使平衡向左移動，游離度減小。(B) 加水稀釋平衡向右移動，游離度增大。(C) $K_a$ 僅受溫度影響。(D) $[\\text{H}^+] \\approx \\sqrt{1.8 \\times 10^{-5} \\times 0.10} = \\sqrt{1.8 \\times 10^{-6}} \\approx 1.34 \\times 10^{-3}\\ \\text{M}$。(E) 弱酸游離通常需斷裂共價鍵，多為吸熱反應。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "在 $25^\\circ\\text{C}$ 時，已知某單質子弱鹼 $\\text{B}$ 的 $K_b = 1.0 \\times 10^{-5}$，則其共軛酸 $\\text{BH}^+$ 在同溫下的酸游離常數 $K_a$ 為何？",
+      "answer": "1.0e-9",
+      "answer_display": "$1.0 \\times 10^{-9}$",
+      "explanation_md": "利用共軛酸鹼對關係 $K_a \\times K_b = K_w = 1.0 \\times 10^{-14}$，得 $K_a = \\dfrac{1.0 \\times 10^{-14}}{1.0 \\times 10^{-5}} = 1.0 \\times 10^{-9}$。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "在 $25^\\circ\\text{C}$ 下，將 $100\\ \\text{mL}$ 的 $0.02\\ \\text{M}\\ \\text{AgNO}_3(aq)$ 與 $100\\ \\text{mL}$ 的 $0.04\\ \\text{M}\\ \\text{K}_2\\text{SO}_4(aq)$ 混合。已知 $\\text{Ag}_2\\text{SO}_4$ 的 $K_{sp} = 1.2 \\times 10^{-5}$，試計算混合瞬間的離子積 $Q_{sp}$，並判斷是否會產生 $\\text{Ag}_2\\text{SO}_4$ 沉澱？",
+      "answer": "Qsp = 2.0e-6，無沉澱",
+      "answer_display": "$Q_{sp} = 2.0 \\times 10^{-6} < K_{sp}$，無沉澱產生",
+      "explanation_md": "1. **計算混合後瞬間濃度**（等體積混合，體積加倍故濃度減半）：\n$[\\text{Ag}^+] = \\dfrac{0.02}{2} = 0.01\\ \\text{M}$，$[\\text{SO}_4^{2-}] = \\dfrac{0.04}{2} = 0.02\\ \\text{M}$。\n2. **計算離子積 $Q_{sp}$**：\n   $$Q_{sp} = [\\text{Ag}^+]^2 [\\text{SO}_4^{2-}] = (0.01)^2 \\times 0.02 = 2.0 \\times 10^{-6}$$\n3. **判斷沉澱**：因 $Q_{sp} = 2.0 \\times 10^{-6} < K_{sp} = 1.2 \\times 10^{-5}$，溶液未飽和，故**無沉澱產生**。"
+    },
+    {
+      "exercise_id": "ex6",
+      "type": "short_answer",
+      "level": "advanced",
+      "question_md": "醋酸與醋酸鈉的混合溶液是常見的緩衝溶液。請寫出加入少量強酸（$\\text{H}^+$）與少量強鹼（$\\text{OH}^-$）時，溶液中分別發生的離子反應式，並說明為何溶液的 pH 變化很小。",
+      "answer": "加酸：H⁺ + CH₃COO⁻ → CH₃COOH；加鹼：OH⁻ + CH₃COOH → CH₃COO⁻ + H₂O；外加的 H⁺ 或 OH⁻ 被消耗，[CH₃COOH]/[CH₃COO⁻] 比值只小幅改變，pH 變化很小",
+      "answer_display": "加酸時共軛鹼吃掉 $\\text{H}^+$，加鹼時弱酸吃掉 $\\text{OH}^-$，濃度比只小幅改變",
+      "explanation_md": "1. 加入少量強酸：$\\text{H}^+ + \\text{CH}_3\\text{COO}^- \\rightarrow \\text{CH}_3\\text{COOH}$\n2. 加入少量強鹼：$\\text{OH}^- + \\text{CH}_3\\text{COOH} \\rightarrow \\text{CH}_3\\text{COO}^- + \\text{H}_2\\text{O}$\n3. 由 $\\text{pH} = \\text{p}K_a + \\log\\dfrac{[\\text{CH}_3\\text{COO}^-]}{[\\text{CH}_3\\text{COOH}]}$，外加的 $\\text{H}^+$ 或 $\\text{OH}^-$ 幾乎全被轉換掉，只使兩者濃度比小幅改變；比值改變後取對數，pH 變化更小，因此具有緩衝能力。"
+    }
+  ]
+}

@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 11,
-    "semester": "選修上",
+    "semester": "上",
+    "course_type": "加深加廣選修",
     "subject": "physics",
     "subject_name": "物理",
     "unit_code": "1",
@@ -24,8 +25,10 @@
       "克卜勒定律",
       "萬有引力"
     ],
-    "estimated_minutes": 65
+    "estimated_minutes": 40
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -69,7 +72,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-fbd-incline-conical",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-2-1：斜面滑動受力分解圖（左）與圓錐擺向心力來源示意圖（右）",
           "alt_text": "左側為傾角 theta 的斜面上木塊受重力 mg 分解為沿斜面 mgsin(theta) 與垂直斜面 mgcos(theta)、正向力 N 與摩擦力 f；右側為圓錐擺受張力 T 與重力 mg，張力水平分量提供指向圓心的合力 F",
@@ -88,7 +91,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：滑輪連接體的系統法與隔離法",
           "problem_md": "如將質量 $m_1 = 3\\text{ kg}$ 的滑車置於光滑水平桌面上，以不可伸長之輕繩繞過桌緣光滑定滑輪後，鉛直懸掛質量 $m_2 = 2\\text{ kg}$ 的重物（取 $g = 10\\text{ m/s}^2$）。靜止釋放後，求：\n(1) 系統的加速度量值 $a$。\n(2) 連接兩物體的輕繩張力 $T$。",
           "hint_md": "先取 $m_1 + m_2$ 為整體系統求加速度 $a$，再隔離光滑桌面上的 $m_1$ 求繩張力 $T$。",
@@ -96,7 +99,7 @@
           "answer_md": "(1) $a=4\\text{ m/s}^2$；(2) $T=12\\text{ N}$"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：圓錐擺動力學分析",
           "problem_md": "有一擺長為 $L = 1.5\\text{ m}$ 的圓錐擺，擺錘質量 $m = 0.6\\text{ kg}$。當擺錘在水平面內作等速率圓周運動時，擺線與鉛直線恆成 $\\theta = 53^\\circ$ 夾角（取 $g = 10\\text{ m/s}^2$，$\\sin 53^\\circ = 0.8,\\ \\cos 53^\\circ = 0.6$）。試求：\n(1) 擺線張力 $T$。\n(2) 擺錘的切線速率 $v$。",
           "hint_md": "鉛直方向力平衡 $T\\cos 53^\\circ = mg$；水平方向由 $T\\sin 53^\\circ$ 提供向心力，且圓周半徑 $r = L\\sin 53^\\circ$。",
@@ -158,7 +161,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-kepler-gravity",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-2-2：克卜勒面積定律（左，近日點快、遠日點慢）與均勻實心球體內外重力場分布（右）",
           "alt_text": "左側橢圓軌道圖標出焦點太陽 S、近日點與遠日點相等時間掃過的兩個等面積扇形；右側座標圖顯示球體內部 g 正比於 r 線性上升、外部依 1/r^2 衰減",
@@ -177,7 +180,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：高空軌道重力場與人造衛星速率",
           "problem_md": "設地球為半徑 $R$ 的均勻球體，地表處重力加速度量值為 $g$。今有一人造衛星在距地面高度 $h = 3R$ 的圓形軌道上繞地球運行，試以 $g$ 與 $R$ 表示：\n(1) 該衛星軌道處的重力加速度量值 $g'$。\n(2) 該衛星繞地球運行的切線速率 $v$。",
           "hint_md": "衛星到地心的軌道半徑為 $r = R + h = 4R$，並由軌道處重力提供向心力。",
@@ -189,7 +192,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "質量 $5\\text{ kg}$ 的靜止木塊置於水平地面上，已知木塊與地面間的靜摩擦係數 $\\mu_s = 0.4$、動摩擦係數 $\\mu_k = 0.3$（取 $g = 10\\text{ m/s}^2$）。今對木塊施以 $15\\text{ N}$ 的水平向右拉力，則木塊所受地面摩擦力為多少？",
@@ -204,7 +207,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "已知地球繞太陽公轉的週期為 $1$ 年。若某顆小行星繞太陽公轉的軌道平均半徑為地球公轉軌道半徑的 $4$ 倍，根據克卜勒第三定律，該小行星繞太陽公轉的週期為多少地球年？",
@@ -213,7 +216,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "advanced",
       "question_md": "宇宙中有兩顆質量分別為 $2M$ 與 $M$ 的雙星，相距為 $d$，僅受彼此萬有引力作用而繞共同質心作等速率圓周運動（萬有引力常數為 $G$）。試求：\n(1) 質量為 $M$ 的星球繞行之圓軌道半徑 $r_2$。\n(2) 此雙星系統互繞的週期 $T$（以 $G, M, d$ 表示）。",

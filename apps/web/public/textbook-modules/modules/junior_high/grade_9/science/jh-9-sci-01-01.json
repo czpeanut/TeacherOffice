@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "science",
     "subject_name": "自然（理化／地科）",
     "unit_code": "1",
@@ -24,9 +25,10 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 40
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -80,7 +82,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-displacement-distance",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：直線折返運動中「位移」與「路徑長」的差異比較",
           "alt_text": "數線上物體從 x=2 出發向右移動到 x=8，再向左折返到 x=-2，標示路徑長為16與位移為-4",
@@ -95,7 +97,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：往返運動的平均速度與平均速率",
           "problem_md": "小華沿筆直跑道慢跑，先以 $4\\ \\text{m/s}$ 的速率向東跑了 $100\\ \\text{m}$，隨即折返以 $2\\ \\text{m/s}$ 的速率向西走回起點。求全程的：(1) 平均速度；(2) 平均速率。",
           "hint_md": "分別算出「去程時間」與「回程時間」，再代入總位移與總路徑長。",
@@ -149,7 +151,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-xt-vt-graphs",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-1-2：x-t 圖斜率與 v-t 圖面積（位移）物理意義示意圖",
           "alt_text": "左側為x-t圖顯示斜率代表速度，右側為v-t圖顯示斜率代表加速度且梯形面積代表位移",
@@ -164,7 +166,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：利用 v-t 圖求加速度與煞車距離",
           "problem_md": "汽車以 $72\\ \\text{km/h}$ 的等速度行駛，駕駛發現前方路障後立刻踩煞車，歷時 $4$ 秒均勻減速至完全停止。求：(1) 煞車期間的加速度；(2) 煞車滑行距離。",
           "hint_md": "先將 $72\\ \\text{km/h}$ 換算為 $\\text{m/s}$，再畫出三角形的 $v\\text{-}t$ 圖求斜率與面積。",
@@ -172,7 +174,7 @@
           "answer_md": "(1) $-5\\ \\text{m/s}^2$；(2) $40\\ \\text{m}$"
         },
         {
-          "example_id": "ex-03",
+          "example_id": "e2-2",
           "title": "範例 3：打點計時器紙帶分析",
           "problem_md": "某打點計時器頻率為 $20\\ \\text{Hz}$，打出的紙帶相鄰兩點距離依序為 $4\\ \\text{cm}$、$7\\ \\text{cm}$、$10\\ \\text{cm}$、$13\\ \\text{cm}$，求物體運動的加速度大小（單位：$\\text{m/s}^2$）。",
           "hint_md": "先由頻率求出相鄰兩點時間間隔 $T = \\frac{1}{f}$，再利用 $\\Delta x_{\\text{差}} = a T^2$。",
@@ -184,7 +186,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "某車沿直線公路行駛，若於前 $2$ 秒向東移動 $16\\ \\text{m}$，接下來的 $2$ 秒靜止不動，最後 $4$ 秒向西移動 $32\\ \\text{m}$。請問這 $8$ 秒內汽車的平均速度與平均速率分別為何？",
@@ -199,7 +201,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在無空氣阻力的情況下，將質量 $1\\ \\text{kg}$ 的鐵球與質量 $100\\ \\text{g}$ 的羽毛從同一高度同時由靜止釋放，下列敘述何者正確？",
@@ -214,7 +216,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "一物體沿直線作等加速度運動，在 $t = 0$ 時的速度為 $+12\\ \\text{m/s}$，加速度為 $-3\\ \\text{m/s}^2$，則從 $t = 0$ 到 $t = 6$ 秒這段期間，物體移動的**路徑長**為多少公尺？",

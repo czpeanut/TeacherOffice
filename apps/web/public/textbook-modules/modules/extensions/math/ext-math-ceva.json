@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "延伸補充",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "EXT-G",
@@ -23,12 +24,13 @@
       "資優數學",
       "科學班"
     ],
-    "estimated_minutes": 40
+    "estimated_minutes": 50
   },
   "prerequisites": [
     "jh-9-math-01-02",
     "ext-math-menelaus"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "ext-ceva-c-01",
@@ -72,7 +74,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-ceva-standard",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 EXT-M2-1：西瓦定理標準幾何圖形（塞瓦線 AD, BE, CF 共點於 P）",
           "alt_text": "三角形 ABC 內部有一共點 P，分別連接 AP 延長交 BC 於 D，BP 延長交 AC 於 E，CP 延長交 AB 於 F",
@@ -100,7 +102,7 @@
       "markdown_content": "在國中階段，**面積比法**是最直覺、完全不需額外輔助線即可看懂的西瓦定理證明：\n\n1. **由 $\\overline{AD}$ 與 $\\overline{PD}$ 的同高性質**：\n   - $\\triangle ABD$ 與 $\\triangle ACD$ 同高，故 $\\frac{\\triangle ABD}{\\triangle ACD} = \\frac{\\overline{BD}}{\\overline{DC}}$。\n   - $\\triangle PBD$ 與 $\\triangle PCD$ 同高，故 $\\frac{\\triangle PBD}{\\triangle PCD} = \\frac{\\overline{BD}}{\\overline{DC}}$。\n   - 利用合分比性質（大三角形減去小三角形）：\n     $$\\frac{\\overline{BD}}{\\overline{DC}} = \\frac{\\triangle ABD - \\triangle PBD}{\\triangle ACD - \\triangle PCD} = \\frac{\\triangle PAB}{\\triangle PCA}$$\n2. **同理對另外兩邊寫出面積比**：\n   $$\\frac{\\overline{CE}}{\\overline{EA}} = \\frac{\\triangle PBC}{\\triangle PAB}, \\qquad \\frac{\\overline{AF}}{\\overline{FB}} = \\frac{\\triangle PCA}{\\triangle PBC}$$\n3. **三式連乘**，分子與分母的面積兩兩消去：\n   $$\\frac{\\overline{AF}}{\\overline{FB}} \\cdot \\frac{\\overline{BD}}{\\overline{DC}} \\cdot \\frac{\\overline{CE}}{\\overline{EA}} = \\frac{\\triangle PCA}{\\triangle PBC} \\cdot \\frac{\\triangle PAB}{\\triangle PCA} \\cdot \\frac{\\triangle PBC}{\\triangle PAB} = 1$$\n\n> 💡 **進階延伸（高中向量 / 質心法）**：此面積比正好對應到 $\\triangle ABC$ 內點 $P$ 的面積坐標（重心坐標）：若 $\\triangle PBC : \\triangle PCA : \\triangle PAB = \\alpha : \\beta : \\gamma$，則 $\\overrightarrow{OP} = \\frac{\\alpha\\overrightarrow{OA} + \\beta\\overrightarrow{OB} + \\gamma\\overrightarrow{OC}}{\\alpha + \\beta + \\gamma}$！",
       "visuals": [
         {
-          "visual_id": "vis-ceva-area-proof",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 EXT-M2-2：面積比法證明示意圖（P 點將 △ABC 分割為 △PAB、△PBC、△PCA 三塊）",
           "alt_text": "三角形 ABC 內部點 P 與三頂點連線形成三個彩色面積區塊，用來推導邊長比例與面積比關係",
@@ -109,7 +111,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ext-ceva-ex-01",
+          "example_id": "e2-1",
           "title": "範例 1：已知兩邊比例，求第三邊比例與塞瓦線段比",
           "problem_md": "在 $\\triangle ABC$ 中，$D, E, F$ 分別在 $\\overline{BC}, \\overline{CA}, \\overline{AB}$ 上，且 $\\overline{AD}, \\overline{BE}, \\overline{CF}$ 共點於 $P$。若 $\\overline{AF}:\\overline{FB} = 2:3$，$\\overline{BD}:\\overline{DC} = 3:4$，求：\n(1) $\\overline{AE}:\\overline{EC}$\n(2) $\\overline{AP}:\\overline{PD}$",
           "visual": {
@@ -122,7 +124,7 @@
           "answer_md": "(1) $\\overline{AE}:\\overline{EC}=1:2$；(2) $\\overline{AP}:\\overline{PD}=7:6$"
         },
         {
-          "example_id": "ext-ceva-ex-02",
+          "example_id": "e2-2",
           "title": "範例 2：利用西瓦逆定理證明「三角形三內角平分線共點（內心）」",
           "problem_md": "在 $\\triangle ABC$ 中，設三邊長分別為 $\\overline{BC}=a, \\overline{CA}=b, \\overline{AB}=c$。若 $\\overline{AD}, \\overline{BE}, \\overline{CF}$ 分別為 $\\angle A, \\angle B, \\angle C$ 的內角平分線，試利用西瓦定理證明 $\\overline{AD}, \\overline{BE}, \\overline{CF}$ 必交於一點。",
           "hint_md": "先回憶內角平分線性質：角平分線分對邊的線段比等於兩鄰邊之比。",
@@ -174,7 +176,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-ceva-decision-flow",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 EXT-M2-3：三角形交叉線段問題解題策略決策樹",
           "alt_text": "判斷題目特徵為三線共點或三點共線，進而選擇西瓦定理、孟氏定理或面積比法",
@@ -183,7 +185,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ext-ceva-ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：西瓦定理結合面積分割計算",
           "problem_md": "在 $\\triangle ABC$ 中，$D$ 在 $\\overline{BC}$ 上且 $\\overline{BD}:\\overline{DC} = 1:2$，$E$ 在 $\\overline{AC}$ 上且 $\\overline{AE}:\\overline{EC} = 3:1$。若 $\\overline{AD}, \\overline{BE}, \\overline{CF}$ 共點於 $P$，且 $\\triangle ABC$ 的面積為 $40$，求 $\\overline{AF}:\\overline{FB}$ 與 $\\triangle PAB$ 的面積。",
           "hint_md": "先用西瓦定理求出 $\\overline{AF}:\\overline{FB}$，再由面積比 $\\frac{\\triangle PAB}{\\triangle PCA} = \\frac{\\overline{BD}}{\\overline{DC}}$ 與 $\\frac{\\triangle PBC}{\\triangle PAB} = \\frac{\\overline{CE}}{\\overline{EA}}$ 設未知數求解。",
@@ -195,7 +197,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "ext-ceva-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在 $\\triangle ABC$ 中，$D, E, F$ 分別在 $\\overline{BC}, \\overline{CA}, \\overline{AB}$ 上，且 $\\overline{AD}, \\overline{BE}, \\overline{CF}$ 交於同一點 $P$。已知 $\\overline{AF}:\\overline{FB} = 3:2$，$\\overline{BD}:\\overline{DC} = 4:5$，則 $\\overline{CE}:\\overline{EA}$ 為何？",
@@ -210,7 +212,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "ext-ceva-q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "在 $\\triangle ABC$ 中，$D$ 為 $\\overline{BC}$ 中點，$E$ 在 $\\overline{AC}$ 上且 $\\overline{AE}:\\overline{EC} = 2:3$。若 $\\overline{AD}$ 與 $\\overline{BE}$ 交於 $P$ 點，且延長 $\\overline{CP}$ 交 $\\overline{AB}$ 於 $F$ 點，求 $\\overline{AF}:\\overline{FB}$。",
@@ -219,7 +221,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "ext-ceva-q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "在 $\\triangle ABC$ 中，已知 $\\overline{AB}=8, \\overline{BC}=8, \\overline{CA}=12$。點 $D$ 在 $\\overline{BC}$ 上且 $\\overline{BD}=2$，點 $E$ 在 $\\overline{AC}$ 上且 $\\overline{CE}=9$，點 $F$ 在 $\\overline{AB}$ 上。若 $\\overline{AD}, \\overline{BE}, \\overline{CF}$ 三線共點，求 $\\overline{AF}$ 的長度。",

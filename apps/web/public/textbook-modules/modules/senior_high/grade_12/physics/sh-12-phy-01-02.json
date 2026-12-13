@@ -1,0 +1,335 @@
+{
+  "id": "sh-12-phy-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "上",
+    "course_type": "加深加廣選修",
+    "subject": "physics",
+    "subject_name": "物理",
+    "unit_code": "1",
+    "unit_title": "選修物理 III：波動、光及聲音",
+    "section_code": "1-2",
+    "section_title": "幾何光學（折射、全反射、薄透鏡成像）與水波干涉",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "選修物理III",
+      "司乃耳定律",
+      "全反射",
+      "薄透鏡成像",
+      "水波干涉"
+    ],
+    "estimated_minutes": 55
+  },
+  "learning_objectives": [
+    "應用司乃耳定律分析光在不同介質交界處的折射路徑、波速變化與視深現象",
+    "掌握全反射發生的必要條件與臨界角計算，並能解釋光纖通訊與全反射稜鏡原理",
+    "熟練薄透鏡成像作圖與高斯公式之正負號慣例，及分析二維水波雙點波源干涉的腹線與節線分布"
+  ],
+  "prerequisites": [],
+  "prerequisite_notes": [
+    "波的反射與折射基本現象",
+    "三角函數正弦與餘弦運算",
+    "波的疊加原理與一維駐波概念"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：光的折射、司乃耳定律與全反射",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **絕對折射率**：$n = \\dfrac{c}{v}$（真空中 $n=1$，介質中 $n > 1$）。\n2. **司乃耳定律（Snell's Law）**：\n   $$n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2 \\implies \\frac{\\sin\\theta_1}{\\sin\\theta_2} = \\frac{v_1}{v_2} = \\frac{\\lambda_1}{\\lambda_2}$$\n3. **全反射臨界角**（光由**光密 $n_1$** 射向**光疏 $n_2$**）：\n   $$\\sin\\theta_c = \\frac{n_2}{n_1} \\quad (n_1 > n_2)$$"
+      },
+      "markdown_content": "### 一、折射定律與波速波長變化\n當光由介質 1 斜向射入介質 2 時，**頻率 $f$ 由光源決定保持不變**，但波速 $v = \\dfrac{c}{n}$ 改變，導致波長 $\\lambda = \\dfrac{v}{f} = \\dfrac{\\lambda_0}{n}$ 成反比改變並發生偏折：\n- 由光疏（$n_1$ 較小，波速較快）進入光密（$n_2$ 較大，波速較慢）：折射線**偏向法線**（$\\theta_2 < \\theta_1$）。\n- **近軸視深與實深**：當人眼幾乎垂直水面觀察水中物體時，$\\sin\\theta \\approx \\tan\\theta$，由司乃耳定律可得視深 $h'$ 與實深 $h$ 關係為：\n$$h' = h \\cdot \\frac{n_{\\text{觀察者}}}{n_{\\text{物體}}}$$ \n例如水中物體從空氣中觀察，視深約為實深的 $\\dfrac{3}{4}$ 倍（$n_{\\text{水}} \\approx \\dfrac{4}{3}$）。\n\n### 二、全反射現象（Total Internal Reflection）\n全反射必須**同時滿足兩項條件**：\n1. 光必須由**折射率較大的介質（光密）射向折射率較小的介質（光疏）**，即 $n_1 > n_2$。\n2. 入射角必須大於或等於臨界角：$\\theta_1 \\ge \\theta_c$，其中 $\\sin\\theta_c = \\dfrac{n_2}{n_1}$。\n\n當 $\\theta_1 > \\theta_c$ 時，不再有任何折射光進入介質 2，入射光能量 100% 反射回原介質，此現象廣泛應用於**光纖通訊**、內視鏡與雙筒望遠鏡中的全反射稜鏡。",
+      "tables": [
+        {
+          "caption": "光由光密介質（n₁）射向光疏介質（n₂）之角度行為對照表",
+          "headers": [
+            "入射角條件",
+            "折射角表現",
+            "能量分配",
+            "光學現象"
+          ],
+          "rows": [
+            [
+              "$\\theta_1 = 0^\\circ$",
+              "$\\theta_2 = 0^\\circ$",
+              "部分反射、多數透射",
+              "垂直入射不偏折"
+            ],
+            [
+              "$0^\\circ < \\theta_1 < \\theta_c$",
+              "$\\theta_1 < \\theta_2 < 90^\\circ$",
+              "部分反射、部分折射",
+              "一般折射（偏離法線）"
+            ],
+            [
+              "$\\theta_1 = \\theta_c$",
+              "$\\theta_2 = 90^\\circ$",
+              "折射光沿界面掠射",
+              "臨界狀態（$\\sin\\theta_c = n_2/n_1$）"
+            ],
+            [
+              "$\\theta_1 > \\theta_c$",
+              "無折射光",
+              "100% 反射回原介質",
+              "全反射"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 1-2-1：光由光密介質射向光疏介質之折射、臨界角與全反射示意圖",
+          "alt_text": "展示三條光線分別為小於臨界角折射、等於臨界角沿界面掠射、大於臨界角全反射",
+          "code": "<svg viewBox=\"0 0 560 240\" width=\"560\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"aB\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"aG\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#059669\"/></marker>\n    <marker id=\"aR\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#dc2626\"/></marker>\n  </defs>\n  <rect x=\"20\" y=\"120\" width=\"520\" height=\"105\" fill=\"#e0f2fe\"/>\n  <rect x=\"20\" y=\"15\" width=\"520\" height=\"105\" fill=\"#f8fafc\"/>\n  <line x1=\"20\" y1=\"120\" x2=\"540\" y2=\"120\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"30\" y=\"40\" text-anchor=\"start\" font-size=\"13\" fill=\"#475569\">光疏介質 n<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"28\" y=\"150\" font-size=\"13\" fill=\"#0369a1\">光密介質</text>\n  <text x=\"28\" y=\"168\" font-size=\"13\" fill=\"#0369a1\">n<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"> &gt; n</tspan><tspan dy=\"3\" font-size=\"80%\">2</tspan></text>\n  <line x1=\"120\" y1=\"30\" x2=\"120\" y2=\"210\" stroke=\"#94a3b8\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"280\" y1=\"30\" x2=\"280\" y2=\"210\" stroke=\"#94a3b8\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"420\" y1=\"30\" x2=\"420\" y2=\"210\" stroke=\"#94a3b8\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"85\" y1=\"205\" x2=\"120\" y2=\"120\" stroke=\"#2563eb\" stroke-width=\"2.2\" marker-end=\"url(#aB)\"/>\n  <line x1=\"120\" y1=\"120\" x2=\"185\" y2=\"55\" stroke=\"#2563eb\" stroke-width=\"2.2\" marker-end=\"url(#aB)\"/>\n  <text x=\"120\" y=\"222\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\">θ<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"> &lt; θ</tspan><tspan dy=\"3\" font-size=\"80%\">c</tspan><tspan dy=\"-3\">（折射）</tspan></text>\n  <line x1=\"225\" y1=\"205\" x2=\"280\" y2=\"120\" stroke=\"#059669\" stroke-width=\"2.2\" marker-end=\"url(#aG)\"/>\n  <line x1=\"280\" y1=\"120\" x2=\"360\" y2=\"120\" stroke=\"#059669\" stroke-width=\"2.4\" marker-end=\"url(#aG)\"/>\n  <text x=\"280\" y=\"222\" text-anchor=\"middle\" font-size=\"12\" fill=\"#059669\">θ<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"> = θ</tspan><tspan dy=\"3\" font-size=\"80%\">c</tspan><tspan dy=\"-3\">（掠射）</tspan></text>\n  <line x1=\"350\" y1=\"205\" x2=\"420\" y2=\"120\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#aR)\"/>\n  <line x1=\"420\" y1=\"120\" x2=\"490\" y2=\"205\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#aR)\"/>\n  <text x=\"420\" y=\"222\" text-anchor=\"middle\" font-size=\"12\" fill=\"#dc2626\">θ<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"> &gt; θ</tspan><tspan dy=\"3\" font-size=\"80%\">c</tspan><tspan dy=\"-3\">（全反射）</tspan></text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "入射角與折射角是指光線與兩介質交界面的夾角。",
+          "correction": "錯！司乃耳定律中的所有角度 $\\theta_1, \\theta_2$ 一律是**光線與法線的夾角**。若題目給定與界面的夾角 $\\alpha$，務必先轉換為 $90^\\circ - \\alpha$。"
+        },
+        {
+          "myth": "光只要以足夠大的角度入射任何界面，都會發生全反射。",
+          "correction": "錯！光從空氣（光疏）射入水或玻璃（光密）時，折射角恆小於入射角，無論入射角多大都不會發生全反射。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：水中點光源照亮水面的圓形亮區面積",
+          "problem_md": "在折射率為 $\\dfrac{4}{3}$ 的平靜水池底部，深度 $h = \\sqrt{7}\\ \\text{m}$ 處有一點光源向四面八方發光。假設空氣折射率為 $1$，試求從水面上方空氣中觀察，水面上能讓光線透射出去的圓形亮區半徑 $R$ 為多少公尺？",
+          "hint_md": "亮區邊界即為光線剛好發生全反射的臨界角 $\\theta_c$ 處，利用 $\\sin\\theta_c = \\dfrac{n_{\\text{空氣}}}{n_{\\text{水}}}$ 與幾何直角三角形求 $\\tan\\theta_c$。",
+          "solution_md": "1. **求臨界角正弦值**：\n   $$\\sin\\theta_c = \\frac{1}{4/3} = \\frac{3}{4}$$\n2. **求正切值與半徑 $R$**：\n在直角三角形中，對邊為 $3$、斜邊為 $4$，故鄰邊為 $\\sqrt{4^2 - 3^2} = \\sqrt{7}$，得 $\\tan\\theta_c = \\dfrac{3}{\\sqrt{7}}$。\n亮區半徑：\n   $$R = h \\tan\\theta_c = \\sqrt{7} \\times \\frac{3}{\\sqrt{7}} = 3\\ \\text{m}$$",
+          "answer_md": "$R = 3\\ \\text{m}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：薄透鏡成像作圖與高斯薄透鏡公式",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **高斯薄透鏡公式**：$\\dfrac{1}{p} + \\dfrac{1}{q} = \\dfrac{1}{f}$\n2. **橫向放大率**：$M = -\\dfrac{q}{p} = \\dfrac{h_i}{h_o}$（$M > 0$ 為正立，$M < 0$ 為倒立；$|M|$ 為放大倍率）。\n3. **正負號慣例**：實物 $p > 0$；實像 $q > 0$、虛像 $q < 0$；會聚（凸）透鏡 $f > 0$、發散（凹）透鏡 $f < 0$。"
+      },
+      "markdown_content": "### 一、薄透鏡三條特殊光線作圖法\n透過繪製物體頂端發出的任意兩條特殊光線交點，即可精準定位像的位置：\n1. **平行主軸入射**：通過凸透鏡後折向另一側焦點 $F$（凹透鏡則為折射光反向延長線通過同側虛焦點 $F$）。\n2. **通過鏡心 $O$**：光線不發生偏折，直線前進。\n3. **通過焦點 $F$ 入射**（或對準凹透鏡另側虛焦點）：折射後平行於主軸射出。\n\n### 二、實像與虛像的本質區別\n- **實像（$q > 0$）**：由**實際折射光線匯聚**而成，可投射於紙屏上，對單一透鏡而言恆為**倒立**，且與物體位於透鏡異側。\n- **虛像（$q < 0$）**：由折射光線的**反向延長線交會**而成，無法投射於紙屏（但可用眼睛直接透過透鏡看到），恆為**正立**，且與物體位於透鏡同側。",
+      "tables": [
+        {
+          "caption": "凸透鏡與凹透鏡成像性質總整理表",
+          "headers": [
+            "透鏡種類",
+            "物距 $p$ 範圍",
+            "像距 $q$ 位置",
+            "像的性質"
+          ],
+          "rows": [
+            [
+              "凸透鏡 ($f>0$)",
+              "$p > 2f$",
+              "$f < q < 2f$（異側）",
+              "倒立、縮小、實像（照相機）"
+            ],
+            [
+              "凸透鏡 ($f>0$)",
+              "$p = 2f$",
+              "$q = 2f$（異側）",
+              "倒立、等大、實像（物像距最小 $4f$）"
+            ],
+            [
+              "凸透鏡 ($f>0$)",
+              "$f < p < 2f$",
+              "$q > 2f$（異側）",
+              "倒立、放大、實像（投影機）"
+            ],
+            [
+              "凸透鏡 ($f>0$)",
+              "$p < f$",
+              "$q < 0$（同側，$|q| > p$）",
+              "正立、放大、虛像（放大鏡）"
+            ],
+            [
+              "凹透鏡 ($f<0$)",
+              "任意實物 $p > 0$",
+              "$-|f| < q < 0$（同側）",
+              "正立、縮小、虛像（近視眼鏡）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 1-2-2：凸透鏡成像三條特殊光線作圖（f < p < 2f 成倒立放大實像）",
+          "alt_text": "物體置於 f 與 2f 之間，三條特殊光線經凸透鏡折射後在 2f 外交會成倒立放大實像",
+          "code": "<svg viewBox=\"0 0 600 245\" width=\"600\" height=\"245\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"ray1\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#dc2626\"/></marker>\n    <marker id=\"rayB\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"rayG\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#059669\"/></marker>\n  </defs>\n  <line x1=\"20\" y1=\"110\" x2=\"575\" y2=\"110\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <path d=\"M260,20 Q275,110 260,205 Q245,110 260,20 Z\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n  <line x1=\"260\" y1=\"15\" x2=\"260\" y2=\"215\" stroke=\"#0284c7\" stroke-dasharray=\"3,3\"/>\n  <circle cx=\"180\" cy=\"110\" r=\"3\" fill=\"#334155\"/><text x=\"180\" y=\"127\" text-anchor=\"middle\" font-size=\"12\">F</text>\n  <circle cx=\"100\" cy=\"110\" r=\"3\" fill=\"#334155\"/><text x=\"100\" y=\"127\" text-anchor=\"middle\" font-size=\"12\">2F</text>\n  <circle cx=\"340\" cy=\"110\" r=\"3\" fill=\"#334155\"/><text x=\"340\" y=\"127\" text-anchor=\"middle\" font-size=\"12\">F'</text>\n  <circle cx=\"420\" cy=\"110\" r=\"3\" fill=\"#334155\"/><text x=\"420\" y=\"127\" text-anchor=\"middle\" font-size=\"12\">2F'</text>\n  <line x1=\"140\" y1=\"110\" x2=\"140\" y2=\"65\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n  <polygon points=\"140,60 135,70 145,70\" fill=\"#1e293b\"/>\n  <text x=\"140\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\">物</text>\n  <line x1=\"140\" y1=\"65\" x2=\"260\" y2=\"65\" stroke=\"#dc2626\" stroke-width=\"1.8\" marker-end=\"url(#ray1)\"/>\n  <line x1=\"260\" y1=\"65\" x2=\"500\" y2=\"200\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <line x1=\"140\" y1=\"65\" x2=\"260\" y2=\"110\" stroke=\"#2563eb\" stroke-width=\"1.8\" marker-end=\"url(#rayB)\"/>\n  <line x1=\"260\" y1=\"110\" x2=\"500\" y2=\"200\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <line x1=\"140\" y1=\"65\" x2=\"260\" y2=\"200\" stroke=\"#059669\" stroke-width=\"1.8\" marker-end=\"url(#rayG)\"/>\n  <line x1=\"260\" y1=\"200\" x2=\"500\" y2=\"200\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n  <line x1=\"500\" y1=\"110\" x2=\"500\" y2=\"200\" stroke=\"#b91c1c\" stroke-width=\"3\"/>\n  <polygon points=\"500,205 495,195 505,195\" fill=\"#b91c1c\"/>\n  <text x=\"500\" y=\"226\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">倒立放大實像</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "用黑紙遮住凸透鏡的上半部時，紙屏上的實像也會缺掉一半。",
+          "correction": "錯！物體每一點都會向整個透鏡表面發光，遮住上半部只是讓通過的光線數量減半，紙屏上仍會呈現**完整的像**，僅亮度變暗而已。"
+        },
+        {
+          "myth": "實像與物體之間的最小距離是 $2f$。",
+          "correction": "錯！物與實像距離 $L = p + q$，當 $p = q = 2f$ 時有最小值 $L_{\\min} = 4f$。若 $L < 4f$，無論如何移動透鏡都無法在紙屏上成實像。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：共軛成像法測量凸透鏡焦距",
+          "problem_md": "在光學實驗中，固定燭火與紙屏之間的距離為 $D = 90\\ \\text{cm}$。在兩者之間移動一凸透鏡，發現當透鏡位於兩處不同位置時皆可在紙屏上清晰成像，且此兩位置相距 $d = 30\\ \\text{cm}$。試求此凸透鏡的焦距 $f$ 與兩次成像的放大率之比。",
+          "hint_md": "由光路可逆性，兩次成像的物距與像距互換，且 $p_1 + q_1 = D$、$|p_1 - q_1| = d$；亦可套用共軛公式 $f = \\dfrac{D^2 - d^2}{4D}$。",
+          "solution_md": "1. **求第一次物距與像距**：\n設 $p_1 < q_1$，則：\n   $$p_1 + q_1 = 90, \\quad q_1 - p_1 = 30$$\n解得 $q_1 = 60\\ \\text{cm}$，$p_1 = 30\\ \\text{cm}$。\n2. **求焦距 $f$**：\n   $$\\frac{1}{f} = \\frac{1}{30} + \\frac{1}{60} = \\frac{3}{60} = \\frac{1}{20} \\implies f = 20\\ \\text{cm}$$\n3. **求放大率比**：\n兩次放大倍率分別為 $|M_1| = \\dfrac{60}{30} = 2$、$|M_2| = \\dfrac{30}{60} = \\dfrac{1}{2}$，故兩者比值為 $2 : \\dfrac{1}{2} = 4 : 1$。",
+          "answer_md": "$f = 20\\ \\text{cm}$；放大率比 $4:1$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：二維水波干涉與腹線、節線幾何條件",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "設兩點波源 $S_1, S_2$ 相距 $d$，發出波長為 $\\lambda$ 的水波，某點 $P$ 至兩波源的波程差為 $\\Delta r = |\\overline{PS_1} - \\overline{PS_2}|$：\n- **同相波源**：\n  - 腹線（建設性干涉）：$\\Delta r = n\\lambda \\quad (n = 0, 1, 2, \\dots)$\n  - 節線（破壞性干涉）：$\\Delta r = \\left(n - \\dfrac{1}{2}\\right)\\lambda \\quad (n = 1, 2, 3, \\dots)$"
+      },
+      "markdown_content": "### 一、雙點波源干涉的幾何意義\n在平面上，至兩定點 $S_1, S_2$ 距離差為定值 $\\Delta r$ 的軌跡為**雙曲線**（當 $\\Delta r = 0$ 時退化為兩波源連線的中垂線，即中央腹線）：\n- **腹線（Antinodal lines）**：波峰遇波峰或波谷遇波谷，振幅最大。\n- **節線（Nodal lines）**：波峰遇波谷，水面始終保持平靜（振幅為零）。\n\n### 二、腹線與節線數目的計算規則\n根據三角形兩邊之差小於第三邊，平面上雙曲線分支必滿足嚴格不等式：\n$$0 \\le |\\overline{PS_1} - \\overline{PS_2}| < d$$\n（注意：若 $\\Delta r = d$，對應兩波源連線的延長射線，不計入兩波源之間的獨立雙曲線；唯反相波源或題目特別指明時需留意端點）。計算步驟為找出滿足條件的最大整數 $n$，再考慮左右兩側對稱性乘以 $2$（中央線僅有 $1$ 條）。",
+      "tables": [
+        {
+          "caption": "同相與反相雙點波源之干涉條件對照表",
+          "headers": [
+            "波源相位關係",
+            "中央線 ($\\Delta r = 0$) 性質",
+            "腹線條件 ($\\Delta r$)",
+            "節線條件 ($\\Delta r$)"
+          ],
+          "rows": [
+            [
+              "同相波源（同時產生波峰）",
+              "中央腹線（$n=0$）",
+              "$n\\lambda \\ (n=0,1,2\\dots)$",
+              "$(n - \\frac{1}{2})\\lambda \\ (n=1,2,3\\dots)$"
+            ],
+            [
+              "反相波源（相差半週期）",
+              "中央節線（$n=0$）",
+              "$(n - \\frac{1}{2})\\lambda \\ (n=1,2,3\\dots)$",
+              "$n\\lambda \\ (n=0,1,2\\dots)$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 1-2-3：水波干涉腹線與節線數目判讀流程圖",
+          "alt_text": "水波干涉腹線與節線數目判讀流程圖",
+          "code": "flowchart TD\n  A[確認兩波源間距<br/>d 與波長 λ] --> B{波源為同相或反相？}\n  B -->|同相波源| C[中央為腹線 Δr = 0<br/>腹線 Δr = nλ / 節線 Δr = n-0.5 λ]\n  B -->|反相波源| D[中央為節線 Δr = 0<br/>節線 Δr = nλ / 腹線 Δr = n-0.5 λ]\n  C --> E[代入不等式<br/>Δr 小於 d 求最大正整數 n]\n  D --> E\n  E --> F[非中央線數目乘<br/>2 再加中央線 1 條]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "若兩同相波源間距 $d = 3\\lambda$，則 $n=3$ 對應的 $\\Delta r = 3\\lambda$ 也算兩條雙曲線腹線。",
+          "correction": "錯！當 $\\Delta r = d$ 時，點 $P$ 落在兩波源連線的外側射線上，並不穿過兩波源之間，因此計算兩波源**之間**的腹線／節線數時，必須嚴格遵守 $\\Delta r < d$。"
+        },
+        {
+          "myth": "節線上的水分子只是暫時靜止，過半個週期後還是會上下震盪。",
+          "correction": "錯！破壞性干涉是兩波在該處始終相位相反、振幅完全抵銷，因此節線上所有質點**永遠靜止不動**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：兩同相點波源間的腹線與節線總數",
+          "problem_md": "水波槽中有兩同相點波源 $S_1, S_2$，相距 $d = 12\\ \\text{cm}$，水波的波長為 $\\lambda = 3.5\\ \\text{cm}$。試求在 $S_1, S_2$ 之間共有幾條腹線與幾條節線？",
+          "hint_md": "列出不等式 $n\\lambda < d$ 與 $(n - 0.5)\\lambda < d$，求出兩側最大整數 $n$。",
+          "solution_md": "1. **計算間距與波長比值**：\n   $$\\frac{d}{\\lambda} = \\frac{12}{3.5} \\approx 3.43$$\n2. **腹線數目（$\\Delta r = n\\lambda < d$）**：\n滿足 $n < 3.43$ 的非負整數為 $n = 0, 1, 2, 3$。\n中央腹線（$n=0$）有 $1$ 條，兩側 $n=1,2,3$ 各有 $3$ 條，共 $1 + 2 \\times 3 = 7$ 條腹線。\n3. **節線數目（$\\Delta r = (n - 0.5)\\lambda < d$）**：\n滿足 $n - 0.5 < 3.43 \\implies n < 3.93$，正整數為 $n = 1, 2, 3$。\n兩側各有 $3$ 條，共 $2 \\times 3 = 6$ 條節線。",
+          "answer_md": "腹線 7 條、節線 6 條"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "一束單色光由折射率為 $1.5$ 的玻璃磚射向折射率為 $1.0$ 的空氣中，若要發生全反射，入射角 $\\theta$ 至少必須大於多少？",
+      "options": [
+        "(A) $\\sin^{-1}\\left(\\dfrac{1}{3}\\right)$",
+        "(B) $\\sin^{-1}\\left(\\dfrac{2}{3}\\right)$",
+        "(C) $\\sin^{-1}\\left(\\dfrac{3}{4}\\right)$",
+        "(D) $45^\\circ$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "臨界角滿足 $\\sin\\theta_c = \\dfrac{n_{\\text{空氣}}}{n_{\\text{玻璃}}} = \\dfrac{1.0}{1.5} = \\dfrac{2}{3}$，故 $\\theta_c = \\sin^{-1}\\left(\\dfrac{2}{3}\\right)$。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "一物體置於焦距為 $15\\ \\text{cm}$ 的凸透鏡前 $45\\ \\text{cm}$ 處，若將物體朝向透鏡移動 $20\\ \\text{cm}$（移至距透鏡 $25\\ \\text{cm}$ 處），則成像的變化為何？",
+      "options": [
+        "(A) 仍為倒立實像，且像距變小、像變小",
+        "(B) 變為正立虛像，且像距變大、像變大",
+        "(C) 仍為倒立實像，且像距變大、像變大",
+        "(D) 仍為倒立實像，且像距不變"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "原物距 $p_1 = 45\\ \\text{cm} > 2f$（$2f = 30\\ \\text{cm}$），成倒立縮小實像；移動後物距 $p_2 = 25\\ \\text{cm}$，落於 $f < p_2 < 2f$ 區間，成倒立放大實像。因物體靠近焦點，像距變大且像變大。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "水波槽內有兩個頻率相同、波長皆為 $\\lambda$ 的點波源 $S_1, S_2$，關於兩波源產生的干涉現象，下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 若兩波源同相，則兩波源連線的中垂線必為第一節線",
+        "(B) 若兩波源反相，則中央線（$\\Delta r = 0$）必為節線",
+        "(C) 節線上的質點振動振幅隨時間做週期性大小變化",
+        "(D) 當兩波源間距 $d$ 固定時，若提高波源振動頻率，則兩波源間的節線數目會增加",
+        "(E) 任一節線上的點，其至兩波源的距離差必為定值"
+      ],
+      "answer": "(B)(D)(E)",
+      "answer_display": "(B)(D)(E)",
+      "explanation_md": "(A) 同相時中垂線波程差為 0，應為中央腹線。(B) 反相時中垂線波程差為 0，相消為中央節線。(C) 節線振幅恆為 0。(D) 水波波速固定，頻率提高使波長 $\\lambda$ 變小，故 $d/\\lambda$ 變大，節線數目增加。(E) 雙曲線幾何定義即為距離差為定值。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "一發光物體置於焦距量值為 $20\\ \\text{cm}$ 的凹透鏡前 $30\\ \\text{cm}$ 處，試求成像的位置 $q$ 為多少公分？（請標明正負號或同側/異側）",
+      "answer": "-12 cm",
+      "answer_display": "$-12\\ \\text{cm}$（同側虛像）",
+      "explanation_md": "凹透鏡焦距 $f = -20\\ \\text{cm}$，物距 $p = 30\\ \\text{cm}$。代入高斯公式：$\\dfrac{1}{30} + \\dfrac{1}{q} = \\dfrac{1}{-20} \\implies \\dfrac{1}{q} = -\\dfrac{1}{20} - \\dfrac{1}{30} = -\\dfrac{5}{60} = -\\dfrac{1}{12}$，故 $q = -12\\ \\text{cm}$（鏡前同側 $12\\ \\text{cm}$ 處之正立縮小虛像）。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "水波槽中兩同相點波源 $S_1, S_2$ 相距 $d = 2.5\\lambda$。若點 $P$ 位於兩波源間的空間中，且 $\\overline{PS_1} = 5.2\\lambda$、$\\overline{PS_2} = 3.7\\lambda$，試問：(1) $P$ 點位於第幾節線或第幾腹線上？(2) 在 $S_1, S_2$ 之間共有幾條節線與幾條腹線？",
+      "answer": "第 2 節線；節線 4 條、腹線 5 條",
+      "answer_display": "(1) 第 2 節線；(2) 節線 4 條、腹線 5 條",
+      "explanation_md": "1. **判斷 $P$ 點位置**：$\\Delta r = |5.2\\lambda - 3.7\\lambda| = 1.5\\lambda = \\left(2 - \\dfrac{1}{2}\\right)\\lambda$，符合同相波源節線條件，故位於**第 2 節線**。\n2. **計算節線與腹線總數**：\n   - 腹線：$n\\lambda < 2.5\\lambda \\implies n = 0, 1, 2$，共 $1 + 2 \\times 2 = 5$ 條腹線。\n   - 節線：$(n - 0.5)\\lambda < 2.5\\lambda \\implies n < 3$，取 $n = 1, 2$，共 $2 \\times 2 = 4$ 條節線。"
+    },
+    {
+      "exercise_id": "ex6",
+      "type": "short_answer",
+      "level": "advanced",
+      "question_md": "光纖由折射率較大的纖芯與折射率較小的披覆層構成。請說明：(1) 為何纖芯折射率必須大於披覆層？(2) 光線在纖芯與披覆層界面上要滿足什麼角度條件才能被侷限在纖芯內傳遞？",
+      "answer": "(1) 全反射只發生在光由光密介質射向光疏介質時；(2) 入射角必須大於臨界角 θc，sin θc = n披覆 / n纖芯",
+      "answer_display": "(1) 全反射須由光密射向光疏；(2) 入射角 $> \\theta_c$，$\\sin\\theta_c = \\dfrac{n_{\\text{披覆}}}{n_{\\text{纖芯}}}$",
+      "explanation_md": "(1) 由司乃耳定律 $n_1\\sin\\theta_1 = n_2\\sin\\theta_2$，只有當 $n_1 > n_2$（光密射向光疏）時，折射角才會大於入射角，入射角增大到某一值時折射角達 $90^\\circ$，才可能發生全反射。因此纖芯折射率必須大於披覆層。\n(2) 令 $\\theta_2 = 90^\\circ$ 得臨界角 $\\sin\\theta_c = \\dfrac{n_{\\text{披覆}}}{n_{\\text{纖芯}}}$。光線在界面上的入射角大於 $\\theta_c$ 時發生全反射，能量不外漏，光線沿纖芯一路反射前進。"
+    }
+  ]
+}

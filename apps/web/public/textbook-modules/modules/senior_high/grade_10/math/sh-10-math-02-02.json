@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "2",
@@ -22,8 +23,10 @@
       "圓切線",
       "108課綱"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -67,7 +70,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-circle-standard-diameter",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-2-1：圓的標準式（圓心 C、半徑 r）與直徑式（∠APB = 90°）幾何圖解",
           "alt_text": "圓心為 C(h,k)，直徑 AB 兩端點連向圓周上一點 P 形成直角三角形",
@@ -86,7 +89,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：圓的一般式配方與參數條件",
           "problem_md": "設方程式 $x^2 + y^2 - 4x + 6y + k = 0$ 的圖形為一圓。\n(1) 求實數 $k$ 的範圍。\n(2) 若此圓的半徑為 $4$，求 $k$ 值與圓心坐標。",
           "hint_md": "將 $x$ 項與 $y$ 項分別配成完全平方，讓右側常數代表 $r^2$。",
@@ -132,7 +135,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-circle-line-tangent",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-2-2：圓的弦長公式（d < r）與過圓外一點 P 之雙切線幾何性質（d = r）",
           "alt_text": "圓心 C 到割線 AB 距離為 d 與半徑 r 構成直角三角形，另展示圓外一點 P 向圓作切線 CT 垂直 PT",
@@ -151,7 +154,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：弦長計算與過圓外一點求切線（含鉛直線）",
           "problem_md": "已知圓 $C: (x - 1)^2 + (y + 2)^2 = 25$。\n(1) 求直線 $L: 3x + 4y - 10 = 0$ 與圓 $C$ 所截出的弦長。\n(2) 求過點 $P(6, 3)$ 且與圓 $C$ 相切的切線方程式。",
           "hint_md": "第 (1) 題先算圓心到 $L$ 距離 $d$，再代 $2\\sqrt{r^2 - d^2}$；第 (2) 題設點斜式解 $m$ 後，若只剩一個解務必檢查鉛直線 $x = 6$。",
@@ -163,7 +166,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在坐標平面上，已知兩點 $A(-1, 4)$、$B(5, -4)$，則以線段 $\\overline{AB}$ 為直徑的圓方程式為何？",
@@ -178,7 +181,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "已知圓 $C: x^2 + y^2 - 6x + 4y + 4 = 0$，從圓外一點 $P(7, 1)$ 向圓 $C$ 作切線，求此切線段長。",
@@ -187,7 +190,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "已知圓 $C: x^2 + y^2 - 2x - 4y - 4 = 0$，求斜率為 $\\frac{3}{4}$ 且與圓 $C$ 相切的直線方程式。",

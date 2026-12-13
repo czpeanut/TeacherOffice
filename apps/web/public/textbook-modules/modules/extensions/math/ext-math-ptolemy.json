@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "延伸補充",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "EXT-G",
@@ -22,12 +23,13 @@
       "資優數學",
       "科學班"
     ],
-    "estimated_minutes": 40
+    "estimated_minutes": 35
   },
   "prerequisites": [
     "jh-9-math-01-02",
     "jh-9-math-02-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "ext-ptolemy-c-01",
@@ -71,7 +73,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-ptolemy-proof",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 EXT-M3-1：托勒密定理證明構造圖（在 AC 上取 K 使 ∠ABK = ∠DBC）",
           "alt_text": "圓內接四邊形 ABCD，連接對角線 AC 與 BD，在 AC 上標出分點 K 並標示相似三角形角關係",
@@ -95,14 +97,14 @@
       "markdown_content": "在三角函數尚未普及的古希臘時代，托勒密定理其實是天文學家建立「**弦表**」（即現代的 $\\sin$ 與 $\\cos$ 數值表）的關鍵工具！\n\n### 兩大資優必考經典題型\n1. **正三角形外接圓性質（Van Schooten 定理）**：\n   若 $P$ 為正 $\\triangle ABC$ 外接圓的劣弧 $\\widehat{BC}$ 上任一點，對圓內接四邊形 $ABPC$ 套用托勒密定理：\n   $$\\overline{PA}\\cdot\\overline{BC} = \\overline{PB}\\cdot\\overline{AC} + \\overline{PC}\\cdot\\overline{AB}$$\n   由於 $\\overline{AB}=\\overline{BC}=\\overline{CA}$，兩邊同除以邊長即得極簡結論：\n   $$\\overline{PA} = \\overline{PB} + \\overline{PC}$$\n2. **直徑搭配直角三角形求對角線**：\n   若題目給出兩個共斜邊（直徑）的直角三角形組成圓內接四邊形，可迅速透過托勒密定理求出另一條非直徑的對角線長。",
       "visuals": [
         {
-          "visual_id": "vis-ptolemy-equilateral",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 EXT-M3-2：正 △ABC 外接圓劣弧 BC 上一點 P 滿足 PA = PB + PC",
           "alt_text": "圓內接正三角形 ABC 與劣弧 BC 上的動點 P，連接 PA、PB、PC",
           "code": "<svg viewBox=\"0 0 360 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Circle center (150,115), R=82 -->\n  <circle cx=\"150\" cy=\"115\" r=\"82\" fill=\"#f4f8fb\" stroke=\"#1f4e78\" stroke-width=\"2.2\"/>\n  <!-- Equilateral ABC: A(150,33), B(78.99,156), C(221.01,156) -->\n  <polygon points=\"150,33 78.99,156 221.01,156\" fill=\"#eafaf1\" fill-opacity=\"0.7\" stroke=\"#1e8449\" stroke-width=\"2.3\"/>\n  <!-- P(164.24,195.75) on minor arc BC -->\n  <line x1=\"150\" y1=\"33\" x2=\"164.24\" y2=\"195.75\" stroke=\"#c0392b\" stroke-width=\"2.3\"/>\n  <line x1=\"78.99\" y1=\"156\" x2=\"164.24\" y2=\"195.75\" stroke=\"#d35400\" stroke-width=\"2\"/>\n  <line x1=\"221.01\" y1=\"156\" x2=\"164.24\" y2=\"195.75\" stroke=\"#d35400\" stroke-width=\"2\"/>\n  <!-- Points -->\n  <circle cx=\"150\" cy=\"33\" r=\"3.8\" fill=\"#1e8449\"/>\n  <circle cx=\"78.99\" cy=\"156\" r=\"3.8\" fill=\"#1e8449\"/>\n  <circle cx=\"221.01\" cy=\"156\" r=\"3.8\" fill=\"#1e8449\"/>\n  <circle cx=\"164.24\" cy=\"195.75\" r=\"4.2\" fill=\"#c0392b\"/>\n  <!-- Labels -->\n  <text x=\"150\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e8449\">A</text>\n  <text x=\"63\" y=\"164\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e8449\">B</text>\n  <text x=\"228\" y=\"164\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e8449\">C</text>\n  <text x=\"166\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#c0392b\">P</text>\n  <text x=\"265\" y=\"110\" font-size=\"13\" font-weight=\"bold\" fill=\"#c0392b\">PA = PB + PC</text>\n</svg>"
         },
         {
-          "visual_id": "vis-ptolemy-history",
+          "visual_id": "v2-2",
           "kind": "timeline",
           "caption": "托勒密定理與三角和角公式的演進脈絡",
           "events": [
@@ -121,12 +123,13 @@
               "title": "幾何極值與多邊形判別",
               "description": "結合托勒密不等式求線段和極值、利用黃金比例求解正五邊形對角線。"
             }
-          ]
+          ],
+          "alt_text": "托勒密定理與三角和角公式的演進脈絡"
         }
       ],
       "worked_examples": [
         {
-          "example_id": "ext-ptolemy-ex-01",
+          "example_id": "e2-1",
           "title": "範例 1：正三角形外接圓與托勒密定理",
           "problem_md": "正 $\\triangle ABC$ 內接於一圓，$P$ 為劣弧 $\\widehat{BC}$ 上一點。已知 $\\overline{PB} = 3$，$\\overline{PC} = 5$，求：\n(1) $\\overline{PA}$ 的長度\n(2) 正 $\\triangle ABC$ 的邊長",
           "hint_md": "第 (1) 題對圓內接四邊形 $ABPC$ 用托勒密定理；第 (2) 題在 $\\triangle BPC$ 中利用圓內接四邊形對角互補得 $\\angle BPC = 120^\\circ$，作高線配合 $30^\\circ$-$60^\\circ$-$90^\\circ$ 特殊直角三角形求解。",
@@ -134,7 +137,7 @@
           "answer_md": "(1) $\\overline{PA}=8$；(2) 邊長 $7$"
         },
         {
-          "example_id": "ext-ptolemy-ex-02",
+          "example_id": "e2-2",
           "title": "範例 2：共斜邊雙直角三角形求另一對角線",
           "problem_md": "在四邊形 $ABCD$ 中，$\\angle B = \\angle D = 90^\\circ$，且 $\\overline{AB} = 7, \\overline{BC} = 24, \\overline{AD} = 15$。求對角線 $\\overline{BD}$ 的長度。",
           "hint_md": "先用畢氏定理求出 $\\overline{AC}$ 與 $\\overline{CD}$，再由 $\\angle B + \\angle D = 180^\\circ$ 確認 $A, B, C, D$ 共圓，最後用托勒密定理求 $\\overline{BD}$。",
@@ -146,7 +149,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "ext-ptolemy-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一種四邊形**必定**滿足托勒密等式 $\\overline{AB}\\cdot\\overline{CD} + \\overline{AD}\\cdot\\overline{BC} = \\overline{AC}\\cdot\\overline{BD}$？",
@@ -161,7 +164,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "ext-ptolemy-q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "等腰梯形 $ABCD$ 中，$\\overline{AD} // \\overline{BC}$，已知上底 $\\overline{AD} = 9$、下底 $\\overline{BC} = 21$、兩腰 $\\overline{AB} = \\overline{CD} = 10$，求對角線 $\\overline{AC}$ 的長度。",
@@ -170,7 +173,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "ext-ptolemy-q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "advanced",
       "question_md": "正 $\\triangle ABC$ 內接於一圓，$P$ 為劣弧 $\\widehat{AC}$ 上一點。已知 $\\overline{PA} = 7$，$\\overline{PC} = 8$，求 $\\overline{PB}$ 與正 $\\triangle ABC$ 的邊長。",

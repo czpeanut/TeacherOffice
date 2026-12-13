@@ -1,0 +1,362 @@
+{
+  "id": "sh-11-eng-02-03",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "下",
+    "course_type": "部定必修",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "2",
+    "unit_title": "第四冊：複合關係代名詞與特殊構句",
+    "section_code": "2-3",
+    "section_title": "閱讀理解策略：文意選填與篇章結構邏輯線索",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "高二英文",
+      "第四冊",
+      "文意選填",
+      "篇章結構",
+      "閱讀策略",
+      "學測題型"
+    ],
+    "estimated_minutes": 65
+  },
+  "learning_objectives": [
+    "能運用詞性分類、句構定位與搭配詞線索，精準解讀大考「文意選填（Word Bank）」題型",
+    "能辨識指代詞（this, such, they）與邏輯轉折詞（however, consequently 等），掌握「篇章結構」的句間銜接關係",
+    "能透過同義改寫、上下義詞與「舊訊息接新訊息（Given-New）」推進模式，在無明顯連接詞時仍能判斷段落脈絡"
+  ],
+  "prerequisites": [],
+  "prerequisite_notes": [
+    "英文詞性辨識（名詞、動詞、形容詞、副詞與分詞變化）與基本五大句型",
+    "常見對等與從屬連接詞、轉折副詞之基本語意"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：文意選填（Word Bank）— 詞性分類與句構鎖定",
+      "highlight_box": {
+        "label": "解題黃金三步驟",
+        "content_md": "**「先分詞性，再看結構，最後比語意！」**\n1. **詞性歸類**：作答前先將選項依詞性（`N.` / `V.` / `Adj.` / `Adv.`）分組，並留意「一詞多性」（如 `address`, `approach`, `monitor`）及動詞時態與分詞（`V-ed` / `V-ing`）。\n2. **結構鎖定**：觀察空格前後的「文法邊界」（如冠詞 `a/the`、介系詞、助動詞、受詞或平行結構 `and/but`），直接將候選詞從 10 個縮小至 2–3 個。\n3. **搭配與語氣驗證**：檢核高頻搭配詞（Collocations，如 `pose a threat`, `bridge the gap`）與上下文正負向語氣。"
+      },
+      "markdown_content": "高中大考「文意選填」測驗的並非單純字彙量，而是**文法結構判斷與語境搭配能力**。若只靠中文翻譯逐一試填，不僅耗時且極易掉入詞性陷阱。建議依下列步驟系統化作答：\n\n1. **步驟一：選項詞性預判與形態拆解**\n   - 看到字尾線索即可快速歸類：`-tion / -ment / -ity / -ness` 多為**名詞**；`-ize / -ify / -ate` 多為**動詞**；`-ous / -ive / -al / -ble` 多為**形容詞**；`-ly` 多為**副詞**（少數例外如 `friendly`, `costly` 為形容詞）。\n   - 特別留意**兼類詞**與**分詞**：例如 `conduct` 可作名詞「行為」或動詞「進行」；`V-ing` 可能是動名詞、現在進行式或表主動的形容詞；`p.p.` 可能是被動語態或表被動的形容詞。\n\n2. **步驟二：利用空格前後的「文法錨點」縮小範圍**\n   - **冠詞／所有格／介系詞之後**（`the ______ of`、`their ______`、`without ______`）：若後方沒有名詞，此格必為**名詞**；若後方已有名詞（`a ______ approach`），此格多為**形容詞**（或複合名詞）。\n   - **助動詞／不定詞 `to` 之後**（`can ______`、`to ______`）：必為**原形動詞**（注意區分及物 `Vt.` 後接名詞，與不及物 `Vi.` 後無受詞或接介系詞）。\n   - **形容詞或動詞附近**（`is ______ different`、`______ increased`）：修飾形容詞、副詞、動詞或整句，必為**副詞**。\n   - **平行結構**（`A and B`、`not only A but also B`）：`A` 與 `B` 詞性與文法功能必須完全對稱。\n\n3. **步驟三：搭配詞（Collocations）與語意一致性檢核**\n   - 英文有固定的慣用搭配，如 `implement a policy`（執行政策）、`trigger a reaction`（引發反應）、`virtually impossible`（幾乎不可能）、`shed light on`（闡明）。\n   - 確認句意順暢、時態與主被動合理，且選項不重複使用。",
+      "tables": [
+        {
+          "caption": "文意選填空格文法線索與必選詞性對照表",
+          "headers": [
+            "空格前後結構特徵",
+            "應選詞性／形態",
+            "考題微結構範例"
+          ],
+          "rows": [
+            [
+              "`a / the / this / 介系詞 + ______ + of / 動詞`",
+              "名詞（N.，留意單複數）",
+              "*The rapid **expansion** of urban areas...*"
+            ],
+            [
+              "`a / the + ______ + 名詞` 或 `be / seem + ______`",
+              "形容詞（Adj. / V-ing / p.p.）",
+              "*Solar power offers a **viable** alternative.*"
+            ],
+            [
+              "`主詞 + ______ + 受詞（N.）` 或 `to + ______`",
+              "及物動詞（Vt.，留意時態）",
+              "*The new law aims to **curb** plastic waste.*"
+            ],
+            [
+              "`be + ______ + Adj./p.p.` 或 `句首, ______ , S + V`",
+              "副詞（Adv.）",
+              "*The plan was **widely** criticized by experts.*"
+            ],
+            [
+              "`A + and / or / rather than + ______`",
+              "與 `A` 同詞性／同形態",
+              "*She is both **ambitious** and **resilient**.*"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "mermaid",
+          "caption": "圖 2-3-1：文意選填三步驟快速解題流程圖",
+          "alt_text": "文意選填三步驟快速解題流程圖",
+          "code": "flowchart TD\n  A[閱讀選項並標記詞性<br/>N / V / Adj / Adv] --> B[掃描空格前後文法錨點<br/>冠詞 / 介系詞 / 助動詞 / and]\n  B --> C[鎖定唯一詞性候選群<br/>從 10 選 1 縮為 3 選 1]\n  C --> D{檢查搭配詞與語態<br/>主動/被動、單複數、語氣}\n  D -->|符合句構與語意| E[填入正解並劃掉選項]\n  D -->|語意不通| F[重新檢視兼類詞或分詞用法]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "一看到空格就直接把 10 個選項的中文意思逐一代入翻譯，覺得語意通順就選。",
+          "correction": "許多選項的中文翻譯相近，但詞性不同（如 `benefit` 名/動詞 vs. `beneficial` 形容詞 vs. `beneficially` 副詞）。**未先判斷詞性與及物性**，極易選出語意看似合理但文法錯誤的選項。"
+        },
+        {
+          "myth": "忽略分詞當形容詞時的主被動與感情對象差異，看到 `be` 動詞後就隨意選 `V-ing` 或 `p.p.`。",
+          "correction": "情緒與狀態分詞須區分「主動令人……（`V-ing`）」與「被動感到／處於……（`p.p.`）」，例如 *an **encouraging** result*（令人鼓舞的結果）與 *feel **encouraged***（感到受鼓舞）；且修飾不可數或單數名詞時仍須注意語意主詞。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：利用詞性與平行結構鎖定文意選填",
+          "problem_md": "請從下列四個選項中，選出最適合填入兩處空格的單字：\n選項：**(A) fragile　(B) dramatically　(C) preserve　(D) restoration**\n\n*Coral reefs are among the most __(1)__ ecosystems on Earth. Rising ocean temperatures and plastic pollution have __(2)__ accelerated their decline over the past two decades.*",
+          "hint_md": "第 (1) 格位於 `the most ______ ecosystems` 中間；第 (2) 格位於助動詞 `have` 與過去分詞 `accelerated` 之間。",
+          "solution_md": "**正解：(1) (A) fragile　(2) (B) dramatically**\n\n**解析：**\n1. **第 (1) 格**：結構為 `the most + ______ + ecosystems（複數名詞）`，`most` 後需接多音節**形容詞**來修飾名詞 `ecosystems`，四個選項中僅 `(A) fragile`（脆弱的）為形容詞，語意「最脆弱的生態系」亦完全符合上下文。\n2. **第 (2) 格**：位於完成式 `have + ______ + accelerated（動詞過去分詞）` 之間，需填入**副詞**修飾動詞 `accelerated`（加速），故選 `(B) dramatically`（劇烈地），表示「劇烈地加速了它們的衰退」。",
+          "answer_md": "(1) (A) fragile；(2) (B) dramatically"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：辨析搭配詞與介系詞後的名詞型態",
+          "problem_md": "請從下列四個選項中，選出最適合填入兩處空格的單字：\n選項：**(A) vulnerable　(B) implement　(C) reliance　(D) sustainable**\n\n*To reduce our heavy __(1)__ on fossil fuels, governments worldwide are urged to __(2)__ stricter regulations on industrial carbon emissions.*",
+          "hint_md": "第 (1) 格前有形容詞 `heavy`、後有介系詞 `on`；第 (2) 格位於不定詞 `to` 之後，且後方接有受詞 `stricter regulations`。",
+          "solution_md": "**正解：(1) (C) reliance　(2) (B) implement**\n\n**解析：**\n1. **第 (1) 格**：`our heavy ______ on fossil fuels` 中，`heavy`（形容詞）後方且介系詞 `on` 之前必須為**名詞**，故選 `(C) reliance`（依賴），形成固定搭配 `reliance on...`（對……的依賴）。\n2. **第 (2) 格**：`are urged to ______ stricter regulations` 中，`to` 為不定詞，後方須接**原形及物動詞**，選項中僅 `(B) implement`（實施、執行）為動詞，且 `implement regulations`（實施法規）為道地高頻搭配。",
+          "answer_md": "(1) (C) reliance；(2) (B) implement"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：篇章結構（Discourse Structure）— 指代詞與邏輯訊號線索",
+      "highlight_box": {
+        "label": "核心口訣",
+        "content_md": "**「上承指代詞，下啟邏輯詞，雙向卡榫最精準！」**\n篇章結構不是只看「前一句」，而是檢查空格是否像拼圖一樣同時咬合**前一句（上文）**與**後一句（下文）**：\n- **指代詞（Reference）**：`this / that / these / those + 名詞`、`such + N`、`it / they` 必指向**前文剛出現過**的具體名詞或事件。\n- **邏輯訊號詞（Transitions）**：`However`（語氣反轉）、`Therefore`（因果推論）、`For instance`（舉例說明）、`Furthermore`（同向補充）決定前後句的邏輯方向。"
+      },
+      "markdown_content": "大考「篇章結構」要求將抽離的句子或段落放回文章最適當的空格中。真正決定答案的往往不是整段大意，而是句首與句尾的**顯性邏輯卡榫（Cohesive Devices）**：\n\n1. **指代詞與指示限定詞線索（Forward & Backward Reference）**\n   - **`This / That / These / Those + 抽象名詞`**：如 `This finding`（這項發現）、`These measures`（這些措施）、`Such a shift`（這樣的轉變）。看到選項開頭有這類片語，**前一句必須明確提到對應的研究結果、措施或變化**。\n   - **代名詞 `It / They / Them` 與定冠詞 `The`**：若空格**後方**的句子開頭突然出現 `They argued that...` 或 `The device, however, failed to...`，那麼空格內填入的句子就必須先交代 `They`（複數人物）或 `a device`（首次提及的裝置）。\n\n2. **四大顯性邏輯訊號詞（Logical Connectors）**\n   - **轉折與對比（Contrast）**：`However`, `Nevertheless`, `Yet`, `On the contrary`, `In contrast`。若前句肯定某科技的便利，空格開頭為 `However, this convenience comes at a price.`，即構成標準的「正轉負」轉折。\n   - **因果與結果（Cause & Effect）**：`Consequently`, `Therefore`, `As a result`, `Thus`。前句為原因或條件，後句為必然推論或結果。\n   - **舉例與具體化（Exemplification）**：`For example`, `For instance`, `Specifically`, `In particular`。前句通常是較抽象的通則或論點，空格句則提供具體案例、數據或人名佐證。\n   - **遞進與強調（Addition）**：`Moreover`, `Furthermore`, `In addition`, `Worse still`。前後句語氣方向一致（同為正面或同為負面），且後句程度往往更進一層。",
+      "tables": [
+        {
+          "caption": "篇章結構高頻邏輯訊號詞與上下句對應檢核表",
+          "headers": [
+            "線索類別",
+            "常見英文關鍵字",
+            "前文必須具備的內容",
+            "常見誘答陷阱"
+          ],
+          "rows": [
+            [
+              "指示限定詞",
+              "`This / Such + N`、`These trends`",
+              "前句剛提及具體的單／複數概念或事件",
+              "單複數不合（前句單數卻接 `These`）"
+            ],
+            [
+              "轉折對比",
+              "`However`, `Nevertheless`, `In contrast`",
+              "與本句語氣、立場或時間點相反之敘述",
+              "兩句其實方向一致，卻誤選轉折句"
+            ],
+            [
+              "因果推論",
+              "`Consequently`, `Thus`, `As a result`",
+              "造成本句結果的原因、機制或條件",
+              "因果倒置（把原因放在 `As a result` 後）"
+            ],
+            [
+              "舉例具體化",
+              "`For instance`, `Specifically`",
+              "較為廣泛、抽象的原則或現象描述",
+              "前句已是細節，卻再接同層級無關例子"
+            ],
+            [
+              "人稱代名詞",
+              "空格後句出現 `They`, `He/She`, `It`",
+              "空格句中須出現該代名詞所指涉的對象",
+              "只顧著銜接前句，卻讓後句的代名詞懸空"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 2-3-2：篇章結構雙向卡榫檢核流程圖",
+          "alt_text": "篇章結構雙向卡榫檢核流程圖",
+          "code": "flowchart TD\n  A[定位目標空格] --> B[檢查前一句句尾<br/>語氣正負？出現何種核心名詞？]\n  A --> C[檢查後一句句首<br/>有無代名詞 They/It 或轉折詞？]\n  B --> D{比對候選選項開頭}\n  C --> D\n  D -->|含 This/Such 且單複數吻合| E[確認指代對象就在前句]\n  D -->|含 However/Therefore| F[檢驗前後句邏輯是否成立]\n  E --> G[再核對本句是否自然引出後一句]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "解篇章結構時只讀空格「前一句」，覺得語意順暢就直接作答。",
+          "correction": "大考命題極常在空格**後一句**埋設關鍵線索（例如後句開頭寫 `Despite these benefits, ...` 或 `This approach...`）。若未檢查後一句，往往會漏掉必須被指代的關鍵字而選錯。"
+        },
+        {
+          "myth": "看到選項開頭有 `However`，就以為只要文章前面看起來有點問題就可以放進去。",
+          "correction": "`However` 必須緊扣**緊鄰前一句**的語意形成對比（例如前句說「多數人認為……」，接 `However, recent studies reveal...`）。若前一句已經在講負面缺點，再接負面的 `However` 反而會造成邏輯矛盾。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：運用指示詞與轉折線索還原段落缺句",
+          "problem_md": "請閱讀下列短文並選出最適合填入空格的選項：\n*Many cities have invested heavily in building wider highways to ease traffic congestion. ______(1)______ Instead, wider roads often attract more drivers, eventually leading to even heavier gridlock within a few years.*\n\n(A) As a result, air quality in downtown areas has improved significantly.\n(B) However, urban planners warn that this strategy rarely solves the problem in the long run.\n(C) For example, Tokyo expanded its subway network in the 1960s.\n(D) These public transit projects require decades of careful budgeting.",
+          "hint_md": "空格前句談「城市興建更寬的高速公路以舒緩塞車」；空格後句開頭為 `Instead, wider roads often attract more drivers...`（相反地，更寬的道路反而吸引更多駕駛，導致更嚴重堵車）。",
+          "solution_md": "**正解：(B) However, urban planners warn that this strategy rarely solves the problem in the long run.**\n\n**解析：**\n1. **前句銜接**：選項 (B) 的 `this strategy` 精準指代前句的「興建更寬高速公路（building wider highways）」；且 `However` 帶出「長期而言很少解決問題」的反轉語氣。\n2. **後句銜接**：空格後句以 `Instead`（反而）進一步解釋為什麼該策略無效（因為吸引更多駕駛造成更嚴重塞車），前後邏輯嚴絲合縫。\n3. 選項 (A) 語氣與後句矛盾；(C) 主題跳至東京地鐵，偏離「寬馬路」；(D) 的 `These public transit projects` 在前文毫無指代對象。",
+          "answer_md": "(B)"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：根據「後一句的代名詞」反向鎖定空格句",
+          "problem_md": "請選出最適合填入空格的選項：\n*Vertical farming allows crops to be grown indoors in stacked layers under LED lights. ______(2)______ Consequently, they can harvest fresh vegetables year-round regardless of droughts or typhoons.*\n\n(A) Traditional farmers often worry about soil erosion during heavy rains.\n(B) By controlling temperature and humidity, operators create ideal growing conditions.\n(C) This agricultural method consumes far more electricity than open-field farming.\n(D) Nevertheless, consumers still prefer organic produce from local markets.",
+          "hint_md": "注意空格**後一句**開頭的 `Consequently, they can harvest...`——請問這個複數主詞 `they` 指的是誰？且 `Consequently` 表示前一句必須是「能夠全年收成」的原因！",
+          "solution_md": "**正解：(B) By controlling temperature and humidity, operators create ideal growing conditions.**\n\n**解析：**\n1. **後句代名詞鎖定**：空格後句的主詞是 `they`（他們可以全年採收新鮮蔬菜），前文只出現過 `Vertical farming` 與 `crops`，唯一能提供複數人稱主詞 `they` 的選項只有 (B) 中的 `operators`（操作者／經營者）。\n2. **因果邏輯鎖定**：後句開頭為 `Consequently`（因此），正因為 (B) 提到「控制溫濕度、創造理想生長環境」，才能合理推導出「不受乾旱與颱風影響、全年採收」的結果。選項 (C) 與 (D) 皆為負面轉折，無法導出 `Consequently` 的正面結果。",
+          "answer_md": "(B)"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：隱性篇章線索 — 同義改寫與「舊訊息接新訊息」推進",
+      "highlight_box": {
+        "label": "高階閱讀關鍵",
+        "content_md": "**「沒有連接詞時，看同義改寫與 Theme-Rheme 接龍！」**\n進階學測題常刻意拿掉 `However` 或 `Therefore` 等顯性訊號詞，改以兩大隱性結構測試理解力：\n1. **詞彙鏈（Lexical Cohesion）**：英文忌諱重複用字，常以**同義詞**（`obstacle` → `hurdle`）或**上下義詞**（`renewable energy` → `solar panels and wind turbines`）連接上下句。\n2. **訊息推進（Given-New Progression）**：前一句句尾引入的**新訊息（New）**，常成為下一句句首的**舊訊息主詞（Given）**，形成「A→B，B→C」的接龍鏈。"
+      },
+      "markdown_content": "當文章段落沒有出現明顯的轉折或因果副詞時，讀者必須靠**語意鏈（Semantic Chain）**與**段落功能結構**來判斷句子的正確位置：\n\n1. **同義替換與上下義詞（Synonymy & Hyponymy）**\n   - **同義改寫（Paraphrasing）**：前句出現 *rapid urbanization*，下句可能改寫為 *the fast growth of cities*；前句說 *mitigate the impact*，下句可能接 *reduce these harmful effects*。\n   - **總稱 ↔ 具體項目（上義詞與下義詞）**：前句提出上位概念（如 *cognitive benefits* 認知益處、*marine mammals* 海洋哺乳類），下句緊接著列舉具體實例（如 *improved memory and sharper focus*、*dolphins and whales*）。\n\n2. **舊訊息接新訊息（Theme-Rheme / Given-New Chain）**\n   - 英文資訊結構習慣「由舊帶新」：第一句介紹「概念 A 產生了**問題 B**（句尾新訊息）」；第二句句首便直接以「**這個問題 B**（舊訊息）促使科學家研發**技術 C**（句尾新訊息）」開展。\n   - 檢核方法：若發現某選項的**句首主詞**正好承接前一句**句尾的新概念**，且該選項**句尾**又引出後一句的主詞，這就是最穩固的「接龍式銜接」。\n\n3. **段落功能推進模板（Rhetorical Patterns）**\n   - **問題—解方模式（Problem-Solution）**：背景現況 → 問題浮現 → 提出解方 → 評估成效／限制。\n   - **時間／研究推進模式（Chronological / Research）**：早期觀點 → 新實驗方法 → 實驗發現 → 未來意義。切忌把「限制／結論」誤放回「背景介紹」中。",
+      "tables": [
+        {
+          "caption": "無顯性連接詞時的四大隱性銜接線索比較表",
+          "headers": [
+            "隱性線索類型",
+            "運作機制說明",
+            "英文段落實戰示範"
+          ],
+          "rows": [
+            [
+              "同義詞替換",
+              "避免重複用字，以近義詞或改寫片語指涉同一概念",
+              "*...pose a **threat** to wildlife.* → *To address this **danger**, ...*"
+            ],
+            [
+              "上下義詞展開",
+              "前句用「總稱／類別」，後句列舉「具體成員／實例」",
+              "*...various **learning tools**.* → ***Flashcards and mind maps** allow...*"
+            ],
+            [
+              "Given-New 接龍",
+              "前句句尾的新資訊成為後句句首的主詞（A→B，B→C）",
+              "*...triggers **sleep deprivation**. **Lack of sleep**, in turn, weakens...*"
+            ],
+            [
+              "段落功能定位",
+              "依「現象→問題→解方→展望」固定順序排列",
+              "解方句（`One promising solution is...`）必在問題描述之後"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 2-3-3：英文段落「舊訊息接新訊息（Given-New）」推進鏈示意圖",
+          "alt_text": "英文段落「舊訊息接新訊息（Given-New）」推進鏈示意圖",
+          "code": "flowchart LR\n  S1[句 1：舊主題 A<br/>引出新概念 B] -->|B 成為下一句起點| S2[句 2：承接 B（Given）<br/>引出新概念 C（New）]\n  S2 -->|C 成為下一句起點| S3[句 3：承接 C（Given）<br/>導出結論 D（New）]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到選項與空格前後出現「一模一樣的單字」，就認定兩者一定相連。",
+          "correction": "這正是命題老師最常設計的**「原字重現誘答陷阱」**。真正道地的英文銜接反而常使用**同義改寫**或**代名詞替換**；若兩句只是重複同一個單字但語意焦點跳躍（例如前句談該科技的「優點」，選項卻直接跳到無關的「歷史年份」），則不可選。"
+        },
+        {
+          "myth": "忽略段落「總—分—總」或「問題—解方」的層次感，把總結句放進細節例證的中間。",
+          "correction": "讀篇章結構時應先快速標記每段的功能角色（如「引入現象」、「提出問題」、「實驗過程」、「解方與限制」），確保填入句子的**概括層級**與所在位置相符。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：運用同義改寫與上下義詞破解無連接詞段落",
+          "problem_md": "請選出最適合填入空格的選項：\n*Bilingualism offers remarkable cognitive advantages to learners of all ages. ______(1)______ Over time, this constant mental workout strengthens the brain's executive control system.*\n\n(A) Learning a second language requires memorizing thousands of vocabulary words.\n(B) Switching between two languages forces the brain to filter out irrelevant information.\n(C) Many schools have cut funding for foreign language programs due to budget limits.\n(D) Brain scans have also revealed differences in how musicians process sound.",
+          "hint_md": "空格前句總稱「雙語能力提供顯著的認知優勢（cognitive advantages）」；空格後句開頭寫 `this constant mental workout`（這種持續的心智鍛鍊）。哪一個選項具體解釋了雙語如何進行「心智鍛鍊」？",
+          "solution_md": "**正解：(B) Switching between two languages forces the brain to filter out irrelevant information.**\n\n**解析：**\n1. **上下義展開**：前句提出上位總稱 `cognitive advantages`（認知優勢），選項 (B) 具體說明「在兩種語言間切換會迫使大腦過濾無關資訊」，正是認知優勢的具體運作機制。\n2. **同義改寫銜接**：後句開頭的 `this constant mental workout`（這種持續的心智鍛鍊），就是對 (B) 句中 `Switching between two languages forces the brain to filter out...` 的**同義改寫**，形成緊密的「舊訊息接新訊息」推進鏈。\n3. 選項 (A) 僅重複 `language` 一字卻偏離「認知優勢」焦點（原字重現陷阱）；(C) 與 (D) 主題皆已偏離。",
+          "answer_md": "(B)"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：綜合運用 Given-New 推進與段落功能判斷",
+          "problem_md": "請選出最適合填入空格的選項：\n*Fast fashion has made trendy clothing affordable, yet it generates mountains of textile waste each year. ______(2)______ By breaking down discarded polyester into raw chemical components, these facilities can spin brand-new fibers of identical quality.*\n\n(A) Consumers often donate unwanted shirts to local charity shops.\n(B) To tackle this environmental burden, startups are developing chemical recycling plants.\n(C) Synthetic fabrics were first invented in the twentieth century to lower production costs.\n(D) Cotton farming also consumes enormous amounts of freshwater in arid regions.",
+          "hint_md": "前句句尾提到「大量的紡織廢棄物（mountains of textile waste）」；後句句首出現 `these facilities`（這些設施）以及 `breaking down discarded polyester into raw chemical components`（將廢棄聚酯分解為原始化學成分）。",
+          "solution_md": "**正解：(B) To tackle this environmental burden, startups are developing chemical recycling plants.**\n\n**解析：**\n1. **承上（同義改寫＋問題解方）**：前句句尾提出問題 `mountains of textile waste`，(B) 句首以 `this environmental burden`（這個環境負擔）同義承接，並自然轉入「解方」（新創公司正在開發化學回收廠 `chemical recycling plants`）。\n2. **啟下（Given-New 接龍）**：(B) 句尾的新訊息 `chemical recycling plants` 成為後句句首 `these facilities`（這些設施）的直接指代對象，且「化學回收」與後句的 `raw chemical components` 完全呼應。",
+          "answer_md": "(B)"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "請運用**詞性與句構線索**，選出最適合填入下列文意選填空格的選項：\n*With the rapid ______ of artificial intelligence, many routine administrative tasks are now automated.*",
+      "options": [
+        "(A) advancement",
+        "(B) advantageous",
+        "(C) advanced",
+        "(D) advancingly"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "空格位於定冠詞 `the` 與形容詞 `rapid` 之後、介系詞 `of` 之前，必須填入**名詞**，構成 `the + Adj. + N. + of...` 結構。(A) `advancement`（進步、推進）為名詞，正確；(B) `advantageous`（有利的）為形容詞，詞性與語意皆不合；(C) `advanced`（先進的）為形容詞；(D) `advancingly` 為副詞。故選 `(A)`。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "請根據**指代詞與轉折邏輯線索**，選出最適合填入空格的句子：\n*Remote work gives employees greater flexibility and eliminates daily commuting. ______ Many workers report feeling isolated and struggling to separate office hours from personal time.*",
+      "options": [
+        "(A) Therefore, most companies have permanently closed their downtown offices.",
+        "(B) However, this arrangement also brings unexpected psychological challenges.",
+        "(C) For instance, video conferencing software allows teams to collaborate across time zones.",
+        "(D) These commuting expenses used to take up a large portion of monthly salaries."
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "空格前句強調遠距工作的優點（彈性、省去通勤），而空格後句立刻轉為負面描述（感到孤立、難以區分工作與私人時間）。選項 `(B)` 以 `However` 形成語氣轉折，並以 `this arrangement` 指代前句的 `Remote work`，同時以 `psychological challenges` 引出後句的「孤立感」，前後銜接最緊密。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "請綜合**動詞搭配與被動語意**，選出最適合填入下列兩處空格的選項：\n*Although the newly discovered virus does not ______ an immediate threat to humans, health officials remain ______ about its potential to mutate.*",
+      "options": [
+        "(A) cause / concerning",
+        "(B) pose / concerning",
+        "(C) pose / concerned",
+        "(D) take / concerned"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "第一格為固定搭配 `pose a threat to...`（對……構成威脅），`does not` 後接原形動詞 `pose`；第二格主詞為人（`health officials`），表示衛生官員「感到擔憂」，情緒分詞須用過去分詞形容詞 `concerned`（`be/remain concerned about...`；而 `concerning` 意為「令人擔憂的」或介系詞「關於」），故選 `(C) pose / concerned`。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "single_choice",
+      "level": "advanced",
+      "question_md": "請運用**同義改寫與 Given-New 訊息推進**原則，選出最適合填入空格的句子：\n*Urban heat islands occur when concrete buildings and asphalt roads absorb solar radiation throughout the day and release it slowly at night. ______ By reflecting sunlight rather than trapping it, these vegetated rooftops can lower surrounding air temperatures by up to three degrees Celsius.*",
+      "options": [
+        "(A) As a result, air conditioning usage spikes during summer heatwaves, straining power grids.",
+        "(B) Concrete and asphalt have been the primary materials in modern road construction for over a century.",
+        "(C) In contrast, rural areas surrounded by forests cool down rapidly once the sun sets.",
+        "(D) To counteract this warming effect, several major cities now subsidize the installation of green roofs."
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "空格後句的主詞為 `these vegetated rooftops`（這些有植栽的屋頂），這在空格前的句子並未出現，因此空格句必須先引進「綠屋頂」的概念！選項 `(D)` 句首以 `this warming effect` 承接前句的都市熱島效應，句尾引出新訊息 `green roofs`，恰好成為後句 `these vegetated rooftops` 的同義替換與指代對象。選項 (A)(B)(C) 雖都包含 `heat`、`concrete` 或 `cool down` 等相關字（原字重現干擾），但完全無法銜接後句的 `these vegetated rooftops`。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "【綜合文意選填】請從下列四個詞彙中，選出兩個最適合的字依序填入空格（請以半形逗號與空格分隔，例如 `word1, word2`）：\n詞庫：`disrupt`、`sustainable`、`reluctant`、`scarcity`\n\n*Extreme weather events can severely __(1)__ global food supply chains, leading to sudden price spikes. Therefore, agricultural scientists are working to develop __(2)__ farming techniques that require less water and chemical fertilizer.*",
+      "answer": "disrupt, sustainable",
+      "answer_display": "disrupt, sustainable",
+      "explanation_md": "1. **第 (1) 格**：位於情態助動詞 `can` 與副詞 `severely` 之後、受詞 `global food supply chains` 之前，須填**原形及物動詞**，詞庫中僅 `disrupt`（擾亂、中斷）為動詞，語意「嚴重擾亂全球糧食供應鏈」完全吻合。\n2. **第 (2) 格**：位於名詞片語 `______ farming techniques` 中，須填**形容詞**。雖然 `reluctant`（不情願的）也是形容詞，但通常修飾人；能修飾「耕作技術」且符合後半句「需要更少水與化學肥料」的環保語境者，唯有 `sustainable`（永續的）。"
+    }
+  ]
+}

@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "2",
@@ -21,12 +22,13 @@
       "Let's句型",
       "108課綱"
     ],
-    "estimated_minutes": 40
+    "estimated_minutes": 50
   },
   "prerequisites": [
     "jh-7-eng-01-01",
     "jh-7-eng-01-03"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -85,7 +87,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：現在進行式拼字與句型填空",
           "problem_md": "請依提示填入正確的動詞形式：\n1. Listen! The girl ____ (sing) an English song in the room.\n2. Look! Two boys ____ (swim) and ____ (run) by the pool now.",
           "hint_md": "句首出現 `Listen!`、`Look!` 與 `now`，代表動作正在發生，需用「Be 動詞 + V-ing」。注意 `swim` 與 `run` 的字尾重複規則。",
@@ -136,10 +138,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-tense-compare-1",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 2-1-1：現在簡單式與現在進行式快速判斷流程",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[看時間副詞或語境] --> Q1{是 Look/Listen/now 嗎?}\n  Q1 -->|是| Q2{動詞是 like/know/want/have擁有 嗎?}\n  Q2 -->|否| A1[用現在進行式:<br/> Be + V-ing]\n  Q2 -->|是| A2[改用現在簡單式:<br/> V / V-s]\n  Q1 -->|否: 表習慣 every day/always| A2"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[看時間副詞或語境] --> Q1{是 Look/Listen/now 嗎?}\n  Q1 -->|是| Q2{動詞是 like/know/want/have擁有 嗎?}\n  Q2 -->|否| A1[用現在進行式:<br/> Be + V-ing]\n  Q2 -->|是| A2[改用現在簡單式:<br/> V / V-s]\n  Q1 -->|否: 表習慣 every day/always| A2",
+          "alt_text": "現在簡單式與現在進行式快速判斷流程"
         }
       ],
       "common_mistakes": [
@@ -150,7 +153,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：時態混搭辨析",
           "problem_md": "填入適當的動詞形式：\n1. Eric ____ (have) a new watch, and he ____ (have) lunch with his friend right now.\n2. My mom ____ (cook) dinner every evening, so she ____ (cook) in the kitchen now.",
           "hint_md": "注意 `have` 的兩種意思（擁有 vs. 吃），以及 `every evening` 與 `now` 的差別。",
@@ -222,7 +225,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：祈使句標點與句型改寫",
           "problem_md": "依提示改寫句子：\n1. `You can't feed the animals at the zoo.`（改為否定祈使句，並加入 `please` 於句尾）\n2. `Let's go to the park.`（改為否定句，表示「咱們別去公園吧」）",
           "hint_md": "第 1 題省略主詞與助動詞，用 `Don't` 開頭，句尾 `please` 前加逗號；第 2 題直接在 `Let's` 後加 `not`。",
@@ -234,7 +237,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "Look! The dogs ____ after the ball in the park.",
@@ -249,7 +252,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "____ nice to your little sister, Ben. Don't make her cry.",
@@ -264,7 +267,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "下列哪一個句子在文法與標點符號上「完全正確」？",
@@ -279,7 +282,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "依提示改寫句子：`Jack is writing a letter to his friend now.`（請針對 `writing a letter` 造原問句）",

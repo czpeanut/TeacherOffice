@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "1",
@@ -23,8 +24,10 @@
       "108課綱",
       "學測核心"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 45
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -119,10 +122,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-participle-choice-flow",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：分詞構句解題與簡化四步驟決策樹",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  S[找逗號後的主要子句主詞 S] --> Q1{確認 S 與分詞動詞的關係?}\n  Q1 -->|主動: S 做這個動作| A1{動作是否明顯早於主句?}\n  Q1 -->|被動: S 被做這個動作| P1{強調先發生嗎?}\n  A1 -->|否: 同時或緊接| R1[V-ing <br/>/ Not V-ing]\n  A1 -->|是: 先完成再做主句| R2[Having <br/>+ p.p. / Not having + p.p.]\n  P1 -->|否: 一般狀態| R3[p.p. <br/>/ 省略 being]\n  P1 -->|是: 強調先被完成| R4[Having <br/>been + p.p.]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  S[找逗號後的主要子句主詞 S] --> Q1{確認 S 與分詞動詞的關係?}\n  Q1 -->|主動: S 做這個動作| A1{動作是否明顯早於主句?}\n  Q1 -->|被動: S 被做這個動作| P1{強調先發生嗎?}\n  A1 -->|否: 同時或緊接| R1[V-ing <br/>/ Not V-ing]\n  A1 -->|是: 先完成再做主句| R2[Having <br/>+ p.p. / Not having + p.p.]\n  P1 -->|否: 一般狀態| R3[p.p. <br/>/ 省略 being]\n  P1 -->|是: 強調先被完成| R4[Having <br/>been + p.p.]",
+          "alt_text": "分詞構句解題與簡化四步驟決策樹"
         }
       ],
       "common_mistakes": [
@@ -141,7 +145,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：基礎分詞構句主動／被動與否定判斷",
           "problem_md": "單選題：______ by the heavy workload, Emily decided to take a short break before continuing her report.\n(A) Exhausting  (B) Exhausted  (C) Being exhausting  (D) Having exhausting",
           "hint_md": "主句主詞為 `Emily`，判斷 Emily 是「使別人精疲力竭」還是「被繁重工作弄得精疲力竭」。",
@@ -149,7 +153,7 @@
           "answer_md": "(B)"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：完成式分詞構句與懸垂分詞陷阱",
           "problem_md": "選出文法正確且語意邏輯合理的句子：\n(A) Not finishing his lunch, the teacher told Kevin to stay in the classroom.\n(B) Having lived in Kyoto for five years, Mia knows many hidden alleys there.\n(C) Driven carefully, the icy road caused no accidents last night.\n(D) Knowing not what to bring, Jason called his teammate.",
           "hint_md": "逐一檢查：(1) 前後主詞是否一致；(2) `not` 的位置；(3) 主被動與完成式時序。",
@@ -235,10 +239,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-participle-restore-flow",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-2-2：分詞構句還原與主詞異同判斷流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[看到句首或句尾分詞結構] --> B{分詞前是否有獨立名詞主詞?}\n  B -->|無: 與主句同主詞| C[複製主句主詞當子句主詞]\n  B -->|有: 獨立分詞構句| D[保留該名詞當子句主詞]\n  C --> E{分詞是否為 Having + p.p.?}\n  D --> E\n  E -->|否: V-ing 或 p.p.| F[補邏輯連詞 <br/>+ 與主句同時態動詞]\n  E -->|是: 強調先發生| G[補連詞 + <br/>較主句退一格時態 / had + p.p.]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[看到句首或句尾分詞結構] --> B{分詞前是否有獨立名詞主詞?}\n  B -->|無: 與主句同主詞| C[複製主句主詞當子句主詞]\n  B -->|有: 獨立分詞構句| D[保留該名詞當子句主詞]\n  C --> E{分詞是否為 Having + p.p.?}\n  D --> E\n  E -->|否: V-ing 或 p.p.| F[補邏輯連詞 <br/>+ 與主句同時態動詞]\n  E -->|是: 強調先發生| G[補連詞 + <br/>較主句退一格時態 / had + p.p.]",
+          "alt_text": "分詞構句還原與主詞異同判斷流程圖"
         }
       ],
       "common_mistakes": [
@@ -253,7 +258,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：分詞構句還原為完整副詞子句",
           "problem_md": "將下列分詞構句還原為以 `Because` 或 `After` 引導的完整副詞子句：\n1. *Not having received any reply, Mark sent the email again.*\n2. *Guided by a local expert, the tourists explored the ancient temple safely.*",
           "hint_md": "注意主句時態皆為過去式，第 1 題有 `Not having + p.p.` 表示「先於主句發生」。",
@@ -261,7 +266,7 @@
           "answer_md": "1. Because Mark had not received any reply, he sent the email again.；2. Because the tourists were guided by a local expert, they explored the ancient temple safely."
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：獨立分詞構句與 with 附帶狀況綜合題",
           "problem_md": "單選題：1. ______ from the dark clouds gathering in the sky, a heavy storm is on the way.\n2. The little girl fell asleep on the couch with the TV ______ and her hands ______ a teddy bear.\n(A) Judged; turning on; held  (B) Judging; turned on; holding  (C) Judging; turning on; held  (D) Judged; turned on; holding",
           "hint_md": "判斷固定片語 `Judging from`，以及 `TV` 與「打開」、`hands` 與「抱著熊」的主被動關係。",
@@ -273,7 +278,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "______ in a small coastal town, the writer often draws inspiration from the sea in his novels.",
@@ -288,7 +293,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "______ how to solve the math problem, Jenny turned to her classmate for help.",
@@ -303,7 +308,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "______ all the assignments before Friday, Daniel was able to enjoy a relaxing weekend with his friends.",
@@ -318,7 +323,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "利用獨立分詞構句改寫下列句子（保留兩個不同主詞，不可用連接詞）：\n*Because there was no Wi-Fi in the mountain cabin, we played board games instead.*\n→ ______ ______ no Wi-Fi in the mountain cabin, we played board games instead.",

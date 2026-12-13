@@ -282,6 +282,19 @@ export function ScopedQuestionPickerDrawer({
               modulePath: sec.module_path,
               semester: unit.semester,
             });
+            for (const ext of sec.extensions ?? []) {
+              if (map.has(ext.id)) continue;
+              map.set(ext.id, {
+                id: ext.id,
+                code: '補充',
+                title: ext.title.replace(/^【課外補充】\s*/, ''),
+                unitTitle: unit.unit_title,
+                subjectName: sub.subject_name,
+                gradeLabel,
+                modulePath: ext.module_path,
+                semester: unit.semester,
+              });
+            }
           }
         }
       }

@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 11,
-    "semester": "選修下",
+    "semester": "下",
+    "course_type": "加深加廣選修",
     "subject": "physics",
     "subject_name": "物理",
     "unit_code": "2",
@@ -24,8 +25,10 @@
       "衝量",
       "彈性碰撞"
     ],
-    "estimated_minutes": 65
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -64,7 +67,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-ladder-equilibrium",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-1-1：均勻梯子斜靠光滑鉛直牆面的靜力平衡力圖（取梯腳 O 為支點最省力）",
           "alt_text": "梯子 AB 斜靠光滑鉛直牆面與粗糙水平地面，夾角 theta，標示重心處重力 W、牆壁水平正向力 Nw、地面鉛直正向力 Ng 與水平指向牆面的靜摩擦力 fs",
@@ -83,7 +86,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：均勻梯子靠光滑牆面之靜力平衡",
           "problem_md": "一根長度為 $L$、重量為 $W = 100\\text{ N}$ 的均勻長梯斜靠在光滑鉛直牆面上，梯子與水平地面夾角為 $\\theta = 53^\\circ$（已知 $\\sin 53^\\circ = 0.8,\\ \\cos 53^\\circ = 0.6$）。若梯子恰好維持靜止不滑動，求：\n(1) 光滑牆面給梯子的正向力 $N_w$。\n(2) 梯腳與地面間的最小靜摩擦係數 $\\mu_s$。",
           "hint_md": "取梯腳與地面的接觸點 $O$ 為支點列力矩平衡式，再分別列水平與鉛直方向合力為零。",
@@ -137,7 +140,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-elastic-collision",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-1-2：一維正面彈性碰撞三階段（碰撞前、最大壓縮共速瞬間、碰撞後分離）動量與能量轉換示意",
           "alt_text": "上排顯示質量 m1 以 v1 追撞靜止 m2；中排顯示兩球壓縮最緊瞬間共速 vc，系統動能達到最小值；下排顯示彈性碰撞分離後 v1' 與 v2' 的運動方向",
@@ -156,7 +159,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：一維正面彈性碰撞計算",
           "problem_md": "在光滑水平軌道上，質量 $m_1 = 2\\text{ kg}$ 的 A 球以 $v_1 = 6\\text{ m/s}$ 的速度向右運動，正面彈性碰撞前方靜止、質量 $m_2 = 4\\text{ kg}$ 的 B 球。求碰撞後 A 球與 B 球各自的速度（取向右為正）。",
           "hint_md": "直接套用一維彈性碰撞速解公式，或聯立動量守恆與「接近速率 = 分離速率」。",
@@ -168,7 +171,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "質量為 $0.2\\text{ kg}$ 的棒球以 $20\\text{ m/s}$ 的速率水平飛向打擊者，經球棒揮擊後，以 $30\\text{ m/s}$ 的速率沿原路徑**反向**水平飛出。若球與球棒的接觸時間為 $0.05\\text{ s}$，則球棒作用於棒球的平均力量值為何？",
@@ -183,7 +186,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "光滑水平面上，質量 $3\\text{ kg}$ 的甲木塊以 $8\\text{ m/s}$ 的速度向右運動，撞上靜止且質量為 $1\\text{ kg}$ 的乙木塊後黏合為一體一起運動，則此完全非彈性碰撞過程中系統總共損失了多少焦耳（$\\text{J}$）的動能？",
@@ -192,7 +195,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "一艘長 $4\\text{ m}$、質量 $150\\text{ kg}$ 的木船原本靜止於平靜無阻力的水面上，一位質量 $50\\text{ kg}$ 的人原站立於船尾。今此人從船尾走到船頭並靜止站定，則木船相對於水面移動了多少公尺？",

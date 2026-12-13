@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "geography",
     "subject_name": "地理",
     "unit_code": "1",
@@ -22,11 +23,12 @@
       "漠南非洲",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 50
   },
   "prerequisites": [
     "jh-8-geo-02-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -75,7 +77,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：南歐地中海型氣候與農業適應",
           "problem_md": "義大利與西班牙的橄欖樹與葡萄多具有厚蠟質葉片或深根構造，原因為何？",
           "solution_md": "南歐屬於**溫帶地中海型氣候**，夏季受副熱帶高氣壓籠罩而高溫乾燥，植物演化出厚葉、蠟質與深根以減少水分散失並吸收深層地下水。",
@@ -121,7 +123,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：摩爾曼斯克終年不凍港成因",
           "problem_md": "俄羅斯北部的摩爾曼斯克港位於北極圈內，為何卻能成為終年不凍港？",
           "solution_md": "因為受到**北大西洋暖流**的餘脈沿挪威北部海岸流入巴倫支海影響，海水溫度較高而不易結冰。",
@@ -158,10 +160,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-eu-africa",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 1-1-1：漠南非洲氣候南北對稱分布與經濟結構因果圖",
-          "code": "flowchart TD\n  A[赤道橫貫非洲中部] --> B[氣候呈南北對稱分布]\n  B --> C[熱帶雨林 → 莽原 → 沙漠]\n  D[歷史殖民遺緒] --> E[單一熱帶栽培業與礦產出口]\n  E --> F[易受國際原物料價格波動衝擊]"
+          "code": "flowchart TD\n  A[赤道橫貫非洲中部] --> B[氣候呈南北對稱分布]\n  B --> C[熱帶雨林 → 莽原 → 沙漠]\n  D[歷史殖民遺緒] --> E[單一熱帶栽培業與礦產出口]\n  E --> F[易受國際原物料價格波動衝擊]",
+          "alt_text": "漠南非洲氣候南北對稱分布與經濟結構因果圖"
         }
       ],
       "common_mistakes": [
@@ -172,7 +175,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：東非大裂谷與地形對氣候的影響",
           "problem_md": "同在赤道上，剛果盆地是茂密的熱帶雨林，但東側的肯亞與坦尚尼亞卻是遼闊的熱帶莽原（稀樹草原）。造成此差異的主要原因為何？",
           "solution_md": "主要是**地形高度差異**：剛果盆地地勢較低，終年對流旺盛多雨成雨林；東非高原海拔高，氣溫較涼爽且受印度洋季風影響，形成乾濕分明的莽原景觀。",
@@ -183,7 +186,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "basic",
@@ -198,7 +201,7 @@
       "explanation_md": "終年盛行的西風將北大西洋暖流的暖濕水氣帶入西歐陸地，形成冬暖夏涼的溫帶海洋性氣候，選 (B)。"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",
@@ -213,7 +216,7 @@
       "explanation_md": "殖民母國將非洲定位為原料供應地，形成單一栽培業與礦產出口經濟，選 (B)。"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "fill_in",
       "answer_type": "fill_in",
       "level": "basic",
@@ -222,7 +225,7 @@
       "explanation_md": "挪威峽灣為古冰河侵蝕形成 U 型谷後，海平面上升海水淹入而成。"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",

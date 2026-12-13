@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "history",
     "subject_name": "歷史",
     "unit_code": "1",
@@ -22,11 +23,12 @@
       "東寧王國",
       "108課綱"
     ],
-    "estimated_minutes": 40
+    "estimated_minutes": 30
   },
   "prerequisites": [
     "jh-7-his-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -75,14 +77,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-taiwan-trade-map",
+          "visual_id": "v1-1",
           "kind": "image_file",
           "caption": "圖 1-2-1：17 世紀臺灣在大航海時代的據點與東亞轉口貿易路線圖",
           "asset_path": "assets/history/taiwan_age_of_discovery_map.jpg",
           "alt_text": "17世紀臺灣歷史地圖，標示熱蘭遮城、基隆、淡水及連接中國、日本與東南亞的海上貿易路線"
         },
         {
-          "visual_id": "vis-his-timeline",
+          "visual_id": "v1-2",
           "kind": "timeline",
           "caption": "圖 1-2-2：17 世紀臺灣政權演變時間軸",
           "events": [
@@ -116,7 +118,8 @@
               "title": "鄭克塽降清",
               "description": "清廷派施琅攻臺（澎湖海戰），鄭氏投降，臺灣納入清朝版圖。"
             }
-          ]
+          ],
+          "alt_text": "17 世紀臺灣政權演變時間軸"
         }
       ],
       "common_mistakes": [
@@ -131,14 +134,14 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：大航海時代荷西據點辨識",
           "problem_md": "17 世紀上半葉，歐洲兩大強權先後在臺灣建立據點：甲勢力在臺南建立熱蘭遮城，乙勢力在基隆建立聖薩爾瓦多城。請問甲、乙分別為何？",
           "solution_md": "1. **甲**：1624 年進駐大員（臺南安平）建熱蘭遮城的是**荷蘭（聯合東印度公司）**。\n2. **乙**：1626 年佔領北臺灣雞籠（基隆）與淡水的是**西班牙**（1642 年遭荷蘭驅逐）。",
           "answer_md": "甲：荷蘭；乙：西班牙"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：鄭氏時期的國際貿易網絡",
           "problem_md": "清初實施海禁與遷界令以封鎖鄭氏政權，鄭經如何突破經濟封鎖？",
           "solution_md": "鄭經一方面持續進行對中國東南沿海的**走私貿易**，另一方面與**英國東印度公司**簽訂通商條約，並將臺灣的**蔗糖、鹿皮**輸往日本與南洋換取軍需物資。",
@@ -149,7 +152,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "荷蘭聯合東印度公司在臺灣統治期間，利用羅馬拼音拼寫原住民族語言，作為傳教與簽訂契約的工具，這種文字被稱為？",
@@ -164,7 +167,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "鄭氏時期為了徹底解決軍民糧食不足的問題，採取了哪一項重要的農業政策，並留下如「左營」、「新營」等地名？",
@@ -179,7 +182,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "basic",
@@ -194,7 +197,7 @@
       "explanation_md": "荷蘭時期臺灣以「鹿皮」（銷往日本作武士甲冑）與「蔗糖」（銷往日本與波斯等地）為最重要的本地出口商品。"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",

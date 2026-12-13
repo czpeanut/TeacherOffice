@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 12,
-    "semester": "選修下",
+    "semester": "下",
+    "course_type": "加深加廣選修",
     "subject": "physics",
     "subject_name": "物理",
     "unit_code": "2",
@@ -25,8 +26,10 @@
       "選修物理IV-V",
       "108課綱"
     ],
-    "estimated_minutes": 70
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "sh-12-phy-02-02-c-01",
@@ -81,7 +84,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-phy-2-2-faraday-motional",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-2-1：導棒以速率 v 向右切割垂直穿入紙面的均勻磁場 B —— 面積擴大導致穿入磁通量增加，依冷次定律產生逆時針感應電流 I，導棒受向左之磁力 磁力 F 阻礙運動",
           "alt_text": "U形金屬導軌左側接電阻 R，右側有一可滑動導棒以速度 v 向右移動，區域內布滿代表磁場垂直穿入紙面的叉號，標示逆時針感應電流 I 與向左的磁力 F_B",
@@ -100,7 +103,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-12-phy-02-02-ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：U 形導軌上的動生電動勢與能量守恆計算",
           "problem_md": "如圖 2-2-1 所示，水平放置的光滑 U 形金屬導軌寬度 $\\ell = 0.50\\text{ m}$，左端接有定值電阻 $R = 2.0\\ \\Omega$（導軌與導棒電阻均忽略不計）。整個裝置置於垂直穿入紙面的均勻磁場 $B = 0.80\\text{ T}$ 中。今以外力向右拉動一根跨接於導軌上的金屬棒，使其維持等速度 $v = 4.0\\text{ m/s}$ 向右滑行。試求：\n(1) 金屬棒兩端產生的動生電動勢 $\\varepsilon$ 及電路中的感應電流 $I$（含方向）；\n(2) 維持金屬棒等速滑行所需施加的外力量值 $F_{\\text{外}}$；\n(3) 外力作功的功率與電阻消耗的電功率是否相等？",
           "hint_md": "先以 $\\varepsilon = B\\ell v$ 求動生電動勢與感應電流，再由等速運動條件「合力為零」得知 $F_{\\text{外}} = F_B = I\\ell B$。",
@@ -150,7 +153,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-phy-2-2-photoelectric-bohr",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-2-2：(a) 光電效應光電子最大動能 最大動能 K 與入射光頻率 ν 之線性關係圖（斜率皆為普朗克常數 h）；(b) 波耳氫原子能階與常見光譜系躍遷示意圖",
           "alt_text": "左圖為光電子最大動能 K_max 對頻率 ν 作圖，橫軸截距為底限頻率 ν₀，縱軸延伸截距為負逸出功 -W₀，斜率為 h；右圖為氫原子從 n=1 到無窮大之能階橫線與向下躍遷箭頭",
@@ -169,7 +172,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-12-phy-02-02-ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：波耳氫原子能階躍遷與光電效應整合",
           "problem_md": "已知氫原子第 $n$ 能階的能量為 $E_n = -\\frac{13.6}{n^2}\\text{ eV}$。若大量處於 $n = 4$ 激發態的氫原子往低能階躍遷，試求：\n(1) 總共最多可發出幾種不同頻率的光譜線？\n(2) 其中從 $n = 4$ 直接躍遷至 $n = 2$ 所釋放的光子能量為何？此光子屬於哪一個光譜系？\n(3) 若將第 (2) 小題所釋放的光子照射在逸出功 $W_0 = 2.05\\text{ eV}$ 的金屬板上，測得光電子的截止電壓 $V_s$ 為多少伏特？",
           "hint_md": "(1) 大量原子取組合數 $C_2^N$；(2) 利用 $E_4 = -0.85\\text{ eV}$ 與 $E_2 = -3.40\\text{ eV}$ 求能量差；(3) 代入愛因斯坦光電方程式 $eV_s = h\\nu - W_0$。",
@@ -181,7 +184,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "sh-12-phy-02-02-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "某理想變壓器的主線圈匝數 $N_1 = 500$ 匝，副線圈匝數 $N_2 = 100$ 匝。若將主線圈接上有效值為 $110\\text{ V}$、頻率為 $60\\text{ Hz}$ 的交流電源，且副線圈接上一電阻為 $11\\ \\Omega$ 的純電阻電熱器，則主線圈中的有效電流為多少安培？",
@@ -196,7 +199,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "sh-12-phy-02-02-q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "以波長為 $310\\text{ nm}$ 的紫外光照射某金屬板時，測得光電子的截止電壓為 $1.80\\text{ V}$。若改以波長為 $400\\text{ nm}$ 的紫光照射同一金屬板，則光電子的最大動能為多少電子伏特（$\\text{eV}$）？（已知 $hc = 1240\\text{ eV}\\cdot\\text{nm}$）",
@@ -205,7 +208,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "sh-12-phy-02-02-q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "advanced",
       "question_md": "一單匝正方形導線框邊長 $L = 0.20\\text{ m}$、總電阻 $R = 0.50\\ \\Omega$，線框平面垂直於均勻磁場 $\\vec{B}$（方向垂直穿入紙面）。若磁場量值 $B$ 隨時間 $t$ 均勻增強，在 $t = 0$ 至 $t = 0.40\\text{ s}$ 期間由 $0.20\\text{ T}$ 線性增至 $1.00\\text{ T}$，試求：\n(1) 此期間線框內的感應電動勢量值；\n(2) 線框內感應電流的大小與方向（順時針或逆時針）；\n(3) 此期間通過線框截面的總感應電量。",

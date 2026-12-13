@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "4",
@@ -23,8 +24,10 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -73,7 +76,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-bisectors",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 3-2-1：中垂線性質（左：PA = PB）與角平分線性質（右：PD = PE）對照圖",
           "alt_text": "左圖顯示中垂線上一點 P 到線段 AB 兩端點距離相等，右圖顯示角平分線上一點 P 到兩邊垂直距離相等",
@@ -88,7 +91,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：中垂線與三角形周長轉換",
           "problem_md": "在 $\\triangle ABC$ 中，$\\overline{AB} = 10$，$\\overline{AC} = 14$，作 $\\overline{BC}$ 的中垂線 $L$ 交 $\\overline{AC}$ 於 $P$ 點，求 $\\triangle ABP$ 的周長。",
           "hint_md": "中垂線 $L$ 交 $\\overline{AC}$ 於 $P$，故 $\\overline{PB} = \\overline{PC}$。",
@@ -140,7 +143,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：角平分線與面積拆分法求距離",
           "problem_md": "在 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$，$\\overline{AC} = 6$，$\\overline{BC} = 8$。若 $\\overline{AD}$ 平分 $\\angle BAC$ 並交 $\\overline{BC}$ 於 $D$，求 $\\overline{CD}$ 的長度。",
           "hint_md": "先用畢氏定理求 $\\overline{AB} = 10$，再從 $D$ 向 $\\overline{AB}$ 作垂線 $\\overline{DE}$，並利用 $\\triangle ABC = \\triangle ACD + \\triangle ABD$ 面積相等求解。",
@@ -152,7 +155,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於線段與角平分線的性質，下列敘述何者**正確**？",
@@ -167,7 +170,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "在 $\\triangle ABC$ 中，$\\overline{AB} = 8$，$\\overline{AC} = 12$，且 $\\overline{AD}$ 為 $\\angle BAC$ 的角平分線（$D$ 在 $\\overline{BC}$ 上）。若 $\\triangle ABD$ 的面積為 $14$，則 $\\triangle ACD$ 的面積為多少？",
@@ -176,7 +179,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "在直角 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$，$\\overline{AC} = 6$，$\\overline{BC} = 8$。作斜邊 $\\overline{AB}$ 的中垂線交 $\\overline{BC}$ 於 $D$ 點，請求出 $\\overline{CD}$ 的長度。",

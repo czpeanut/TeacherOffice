@@ -1,0 +1,373 @@
+{
+  "id": "ext-math-conic-optical",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "下",
+    "course_type": "延伸補充",
+    "subject": "math",
+    "subject_name": "數學",
+    "unit_code": "ext",
+    "unit_title": "課外補充：進階幾何與圓錐曲線專題",
+    "section_code": "EXT-M4",
+    "section_title": "【課外補充】圓錐曲線光學性質與切線統一公式",
+    "module_type": "extension",
+    "parent_section_id": "sh-12-math-02-02",
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "高三數學",
+      "課外補充",
+      "圓錐曲線",
+      "光學性質",
+      "切線統一公式",
+      "極線",
+      "蒙日圓",
+      "資優競賽"
+    ],
+    "estimated_minutes": 65
+  },
+  "learning_objectives": [
+    "理解並能證明拋物線、橢圓與雙曲線的光學反射性質，掌握切線與法線在光路幾何中的角平分線角色",
+    "熟練運用一般二次曲線切線統一公式（對稱代換法則）求解任意圓錐曲線（含旋轉斜二次曲線）上定點的切線方程式",
+    "能區分「曲線上點代換得切線」與「曲線外點代換得極線（切點弦）」，並解決相關面積與共點問題",
+    "掌握圓錐曲線斜率式切線公式與存在條件，並能推導及應用兩垂直切線交點軌跡（蒙日圓與準線性質）"
+  ],
+  "prerequisites": [
+    "sh-12-math-02-02"
+  ],
+  "prerequisite_notes": [],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：圓錐曲線的光學反射性質",
+      "highlight_box": {
+        "label": "三大圓錐曲線光學反射核心定理",
+        "content_md": "設 $P$ 為圓錐曲線上任意一點，過 $P$ 的切線為 $T$、法線為 $N$：\n1. **拋物線**：由焦點 $F$ 發出的光線經拋物線反射後，必**平行對稱軸**射出；反之，平行對稱軸的入射光反射後必聚焦於 $F$（法線 $N$ 平分焦半徑 $PF$ 與平行軸射線的夾角）。\n2. **橢圓**：由一焦點 $F_1$ 發出的光線經橢圓反射後，必通過**另一焦點 $F_2$**（法線 $N$ 為 $\\angle F_1 P F_2$ 的內角平分線，切線 $T$ 為外角平分線）。\n3. **雙曲線**：由一焦點 $F_1$ 發出的光線經雙曲線同側支反射後，其反射線的**反向延長線**必通過**另一焦點 $F_2$**（切線 $T$ 為 $\\angle F_1 P F_2$ 的內角平分線，法線 $N$ 為外角平分線）。"
+      },
+      "markdown_content": "圓錐曲線的光學性質源自「入射角等於反射角」（即光線與表面法線所夾銳角相等），在天文望遠鏡、探照燈、衛星天線與醫用碎石機中有極為深遠的應用。\n\n### 一、拋物線的焦點聚光性質與幾何證明\n設拋物線 $\\Gamma: y^2 = 4cx$（$c > 0$），焦點 $F(c, 0)$，準線 $L: x = -c$。\n1. **證明思路（等腰三角形法）**：設 $P(x_0, y_0)$ 為 $\\Gamma$ 上一點（$y_0 \\ne 0$），過 $P$ 的切線 $T$ 方程式為 $y_0 y = 2c(x + x_0)$。令 $y = 0$，得切線與 $x$ 軸交點 $Q(-x_0, 0)$。\n2. 計算距離：$|QF| = c - (-x_0) = x_0 + c$；由拋物線定義，$|PF| = x_0 + c$。故 $|QF| = |PF|$，$\\triangle PQF$ 為等腰三角形，從而 $\\angle QPF = \\angle PQF$。\n3. 因平行於 $x$ 軸向右射出的射線 $PR$ 與 $x$ 軸平行，內錯角相等得 $\\angle PQF = \\angle RPT$（其中 $T$ 為切線延伸），故入射線 $FP$ 與反射線 $PR$ 與切線（進而與法線）所成角相等，證畢。\n4. **競賽推論**：過焦點弦 $AB$ 兩端點作切線，兩切線必**互相垂直**且**交於準線 $L$ 上**。\n\n### 二、橢圓的雙焦點反射性質與垂足圓\n設橢圓兩焦點為 $F_1, F_2$，長軸長 $2a$、短軸長 $2b$。任取橢圓上一點 $P$：\n1. **證明思路（費馬最短路徑／對稱點法）**：作 $F_1$ 關於過 $P$ 切線 $T$ 的對稱點 $F_1'$。若光線從 $F_1$ 經 $T$ 上任意點 $M$ 反射至 $F_2$，總路徑長為 $|MF_1| + |MF_2| = |MF_1'| + |MF_2| \\ge |F_1' F_2|$。另一方面，由橢圓外點性質，對 $T$ 上任何異於 $P$ 的點 $M$，必有 $|MF_1| + |MF_2| > 2a = |PF_1| + |PF_2|$，故 $P$ 點使路徑最短，從而 $F_2, P, F_1'$ 三點共線，即反射線必過 $F_2$！\n2. **重要光學推論（垂足圓與距離定值）**：\n   - 兩焦點 $F_1, F_2$ 在任一切線 $T$ 上的正射影（垂足），必落在以長軸為直徑的**輔助圓** $x^2 + y^2 = a^2$ 上。\n   - 兩焦點至任一切線 $T$ 的距離乘積恆為定值：$d(F_1, T) \\cdot d(F_2, T) = b^2$。\n\n### 三、雙曲線的虛擬焦點反射性質\n設雙曲線兩焦點為 $F_1, F_2$，貫軸長 $2a$。對雙曲線上任一點 $P$（不失一般性設 $P$ 在右支，較靠近 $F_2$），由對稱點法同理可證：過 $P$ 的切線 $T$ 平分 $\\angle F_1 P F_2$。\n因此從 $F_1$ 射向 $P$ 的光線反射後，會沿著射線 $F_2 P$ 的方向發散出去，其**反向延長線必通過 $F_2$**。將拋物面主鏡與雙曲面副鏡共焦點組合，即構成天文學著名的**卡塞格林望遠鏡（Cassegrain Telescope）**。",
+      "tables": [
+        {
+          "caption": "三大圓錐曲線光學性質與切線幾何關係比較表",
+          "headers": [
+            "曲線類型",
+            "光路反射結果",
+            "角平分線對應關係",
+            "經典幾何推論與應用"
+          ],
+          "rows": [
+            [
+              "拋物線",
+              "焦點出發 $\\leftrightarrow$ 平行對稱軸",
+              "法線平分焦半徑與平行軸射線夾角",
+              "焦點弦端點切線垂直且交於準線；衛星天線、探照燈"
+            ],
+            [
+              "橢圓",
+              "焦點 $F_1$ 出發 $\\to$ 聚焦於 $F_2$",
+              "法線為 $\\angle F_1 P F_2$ 內角平分線",
+              "$d(F_1, T)\\cdot d(F_2, T) = b^2$；輔助圓 $x^2+y^2=a^2$；碎石機"
+            ],
+            [
+              "雙曲線",
+              "焦點 $F_1$ 出發 $\\to$ 反向延長過 $F_2$",
+              "切線為 $\\angle F_1 P F_2$ 內角平分線",
+              "$d(F_1, T)\\cdot d(F_2, T) = b^2$；卡塞格林反射望遠鏡"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 EXT-M4-1：拋物線（焦點平行射出）、橢圓（雙焦點聚焦）與雙曲線（反向延長過異焦點）光學反射比較圖",
+          "alt_text": "拋物線（焦點平行射出）、橢圓（雙焦點聚焦）與雙曲線（反向延長過異焦點）光學反射比較圖",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 630 230\" width=\"630\" height=\"230\">\n  <defs>\n    <marker id=\"arrow-opt-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/>\n    </marker>\n    <marker id=\"arrow-opt-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2563eb\"/>\n    </marker>\n  </defs>\n  <rect width=\"630\" height=\"230\" fill=\"#ffffff\"/>\n  <!-- Panel 1: Parabola -->\n  <rect x=\"8\" y=\"8\" width=\"196\" height=\"214\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"106\" y=\"28\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">拋物線：焦點聚光／平行射出</text>\n  <line x1=\"20\" y1=\"125\" x2=\"192\" y2=\"125\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <path d=\"M 172 45 Q 15 125 172 205\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"2.2\"/>\n  <!-- Focus F(118, 125), Point P(118, 70) approx on curve -->\n  <circle cx=\"118\" cy=\"125\" r=\"3.5\" fill=\"#dc2626\"/>\n  <text x=\"114\" y=\"142\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">F</text>\n  <circle cx=\"124\" cy=\"72\" r=\"3.5\" fill=\"#0f172a\"/>\n  <text x=\"122\" y=\"62\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">P</text>\n  <!-- Tangent at P -->\n  <line x1=\"62\" y1=\"104\" x2=\"175\" y2=\"46\" stroke=\"#64748b\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <text x=\"176\" y=\"52\" font-size=\"11\" fill=\"#475569\" font-family=\"sans-serif\">T</text>\n  <!-- Rays: F to P, P to right -->\n  <line x1=\"118\" y1=\"125\" x2=\"123\" y2=\"76\" stroke=\"#dc2626\" stroke-width=\"1.8\" marker-end=\"url(#arrow-opt-r)\"/>\n  <line x1=\"124\" y1=\"72\" x2=\"190\" y2=\"72\" stroke=\"#dc2626\" stroke-width=\"1.8\" marker-end=\"url(#arrow-opt-r)\"/>\n  <text x=\"106\" y=\"212\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" font-family=\"sans-serif\">法線平分入射線與平行軸線夾角</text>\n\n  <!-- Panel 2: Ellipse -->\n  <rect x=\"217\" y=\"8\" width=\"196\" height=\"214\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"315\" y=\"28\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">橢圓：雙焦點反射</text>\n  <line x1=\"228\" y1=\"125\" x2=\"402\" y2=\"125\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <ellipse cx=\"315\" cy=\"125\" rx=\"78\" ry=\"54\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"2.2\"/>\n  <!-- Foci F1(265,125), F2(365,125), P(345,75) -->\n  <circle cx=\"265\" cy=\"125\" r=\"3.5\" fill=\"#dc2626\"/>\n  <circle cx=\"365\" cy=\"125\" r=\"3.5\" fill=\"#dc2626\"/>\n  <text x=\"255\" y=\"142\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">F<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"/></text>\n  <text x=\"362\" y=\"142\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">F<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"/></text>\n  <circle cx=\"345\" cy=\"75\" r=\"3.5\" fill=\"#0f172a\"/>\n  <text x=\"346\" y=\"64\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">P</text>\n  <!-- Tangent & Normal -->\n  <line x1=\"288\" y1=\"55\" x2=\"396\" y2=\"93\" stroke=\"#64748b\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"345\" y1=\"75\" x2=\"328\" y2=\"123\" stroke=\"#16a34a\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <text x=\"396\" y=\"104\" font-size=\"11\" fill=\"#475569\" font-family=\"sans-serif\">T</text>\n  <text x=\"320\" y=\"118\" font-size=\"11\" fill=\"#16a34a\" font-family=\"sans-serif\">N</text>\n  <!-- Rays: F1->P->F2 -->\n  <line x1=\"265\" y1=\"125\" x2=\"342\" y2=\"77\" stroke=\"#dc2626\" stroke-width=\"1.8\" marker-end=\"url(#arrow-opt-r)\"/>\n  <line x1=\"345\" y1=\"75\" x2=\"364\" y2=\"121\" stroke=\"#dc2626\" stroke-width=\"1.8\" marker-end=\"url(#arrow-opt-r)\"/>\n  <text x=\"315\" y=\"212\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" font-family=\"sans-serif\">法線 N 為內角平分線</text>\n\n  <!-- Panel 3: Hyperbola -->\n  <rect x=\"426\" y=\"8\" width=\"196\" height=\"214\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"524\" y=\"28\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">雙曲線：反向延長過焦點</text>\n  <line x1=\"436\" y1=\"125\" x2=\"612\" y2=\"125\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <!-- Left branch & Right branch -->\n  <path d=\"M 465 55 Q 505 125 465 195\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <path d=\"M 583 55 Q 543 125 583 195\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"2.2\"/>\n  <!-- Foci F2(465,125), F1(583,125) -->\n  <circle cx=\"465\" cy=\"125\" r=\"3.5\" fill=\"#2563eb\"/>\n  <circle cx=\"583\" cy=\"125\" r=\"3.5\" fill=\"#dc2626\"/>\n  <text x=\"452\" y=\"142\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\" font-family=\"sans-serif\">F<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"/></text>\n  <text x=\"580\" y=\"142\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">F<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"/></text>\n  <!-- Point P(568, 82) on right branch -->\n  <circle cx=\"568\" cy=\"82\" r=\"3.5\" fill=\"#0f172a\"/>\n  <text x=\"554\" y=\"76\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">P</text>\n  <!-- Tangent at P -->\n  <line x1=\"542\" y1=\"132\" x2=\"592\" y2=\"38\" stroke=\"#64748b\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <text x=\"594\" y=\"46\" font-size=\"11\" fill=\"#475569\" font-family=\"sans-serif\">T</text>\n  <!-- Incident ray F1 -> P -->\n  <line x1=\"583\" y1=\"125\" x2=\"569\" y2=\"86\" stroke=\"#dc2626\" stroke-width=\"1.8\" marker-end=\"url(#arrow-opt-r)\"/>\n  <!-- Virtual line F2 -> P (dashed) and reflected ray P -> outward -->\n  <line x1=\"465\" y1=\"125\" x2=\"568\" y2=\"82\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"568\" y1=\"82\" x2=\"610\" y2=\"64\" stroke=\"#2563eb\" stroke-width=\"1.8\" marker-end=\"url(#arrow-opt-b)\"/>\n  <text x=\"524\" y=\"212\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" font-family=\"sans-serif\">切線 T 為內角平分線</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "橢圓與雙曲線的切線都是 $\\angle F_1 P F_2$ 的內角平分線。",
+          "correction": "錯！在橢圓中，**法線**是 $\\angle F_1 P F_2$ 的內角平分線（切線是外角平分線）；而在雙曲線中，角色正好互換，**切線**才是 $\\angle F_1 P F_2$ 的內角平分線（法線為外角平分線）。"
+        },
+        {
+          "myth": "雙曲線由焦點 $F_1$ 發出的光線經同側支反射後，會直接聚焦到另一焦點 $F_2$。",
+          "correction": "錯！雙曲線的反射光線會向外發散，是其**反向延長線**通過另一焦點 $F_2$（相當於在 $F_2$ 處形成虛像），而非光線實際穿過 $F_2$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：拋物線光學反射與焦點弦切線垂直性質",
+          "problem_md": "已知拋物線 $\\Gamma: y^2 = 8x$ 的焦點為 $F$，準線為 $L$。一束光線由 $F$ 發出，射向 $\\Gamma$ 上第一象限內的點 $P(8, 8)$ 並反射後平行 $x$ 軸射出。\n(1) 求過 $P$ 點的切線方程式與法線方程式。\n(2) 設直線 $PF$ 與拋物線的另一交點為 $Q$，求過 $P, Q$ 兩點之切線交點坐標，並驗證兩切線互相垂直。",
+          "hint_md": "先求出焦點 $F(2, 0)$，再聯立直線 $PF$ 與拋物線求 $Q$ 點坐標，最後代入拋物線切線公式 $y_0 y = 4(x + x_0)$。",
+          "solution_md": "1. **求 $P$ 點切線與法線**：\n   由 $y^2 = 8x$ 得 $4c = 8 \\implies c = 2$，故焦點 $F(2, 0)$，準線 $L: x = -2$。\n   過 $P(8, 8)$ 的切線方程式為：\n   $$8y = 4(x + 8) \\implies x - 2y + 8 = 0$$\n   切線斜率 $m_T = \\dfrac{1}{2}$，故法線斜率 $m_N = -2$。\n   過 $P(8, 8)$ 的法線方程式為：\n   $$y - 8 = -2(x - 8) \\implies 2x + y - 24 = 0$$\n2. **求 $Q$ 點坐標與兩切線交點**：\n   直線 $PF$ 的斜率為 $\\dfrac{8 - 0}{8 - 2} = \\dfrac{4}{3}$，方程式為 $y = \\dfrac{4}{3}(x - 2)$。\n   代入 $y^2 = 8x$ 得：\n   $$\\dfrac{16}{9}(x - 2)^2 = 8x \\implies 2x^2 - 17x + 8 = 0 \\implies (2x - 1)(x - 8) = 0$$\n   解得 $x_Q = \\dfrac{1}{2}$，代入得 $y_Q = \\dfrac{4}{3}\\left(\\dfrac{1}{2} - 2\\right) = -2$，即 $Q\\left(\\dfrac{1}{2}, -2\\right)$。\n   過 $Q$ 的切線方程式為：\n   $$-2y = 4\\left(x + \\dfrac{1}{2}\\right) \\implies 2x + y + 1 = 0$$\n   此切線斜率為 $m_{T'} = -2$。因為 $m_T \\cdot m_{T'} = \\dfrac{1}{2} \\times (-2) = -1$，故兩切線互相垂直。\n   聯立 $\\begin{cases} x - 2y + 8 = 0 \\\\ 2x + y + 1 = 0 \\end{cases}$，解得交點坐標為 $(-2, 3)$，恰好落在準線 $L: x = -2$ 上。",
+          "answer_md": "(1) 切線 $x-2y+8=0$；(2) 兩切線交於 $(-2,3)$（在準線上），斜率積 $-1$ 故垂直"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：橢圓光學法線方程式與焦點至切線距離乘積",
+          "problem_md": "設橢圓 $\\Gamma: \\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$ 的兩焦點為 $F_1(-4, 0)$ 與 $F_2(4, 0)$。由 $F_1$ 發出的一道光線射向 $\\Gamma$ 上點 $P\\left(3, \\dfrac{12}{5}\\right)$，反射後必通過 $F_2$。\n(1) 求 $\\angle F_1 P F_2$ 的內角平分線方程式。\n(2) 求兩焦點 $F_1, F_2$ 至點 $P$ 處切線 $T$ 的距離乘積 $d_1 \\cdot d_2$。",
+          "hint_md": "橢圓中 $\\angle F_1 P F_2$ 的內角平分線即為點 $P$ 處的法線；兩焦點至切線距離乘積可直接計算並與 $b^2$ 對照。",
+          "solution_md": "1. **求內角平分線（法線）方程式**：\n   過 $P\\left(3, \\dfrac{12}{5}\\right)$ 的切線 $T$ 方程式為：\n   $$\\dfrac{3x}{25} + \\dfrac{\\frac{12}{5}y}{9} = 1 \\implies \\dfrac{3x}{25} + \\dfrac{4y}{15} = 1 \\implies 9x + 20y - 75 = 0$$\n   切線斜率 $m_T = -\\dfrac{9}{20}$，由光學性質知 $\\angle F_1 P F_2$ 的內角平分線即為法線，其斜率 $m_N = \\dfrac{20}{9}$。\n   故法線方程式為：\n   $$y - \\dfrac{12}{5} = \\dfrac{20}{9}(x - 3) \\implies 100x - 45y - 192 = 0$$\n2. **計算焦點至切線距離乘積**：\n   由點到直線距離公式：\n   $$d_1 = d(F_1, T) = \\dfrac{|9(-4) + 20(0) - 75|}{\\sqrt{9^2 + 20^2}} = \\dfrac{111}{\\sqrt{481}}$$\n   $$d_2 = d(F_2, T) = \\dfrac{|9(4) + 20(0) - 75|}{\\sqrt{9^2 + 20^2}} = \\dfrac{39}{\\sqrt{481}}$$\n   因為 $481 = 13 \\times 37$，$111 = 3 \\times 37$，$39 = 3 \\times 13$，故：\n   $$d_1 \\cdot d_2 = \\dfrac{111 \\times 39}{481} = \\dfrac{(3 \\times 37)(3 \\times 13)}{13 \\times 37} = 9$$\n   此結果恰好等於短半軸平方 $b^2 = 9$。",
+          "answer_md": "(2) $d_1 \\cdot d_2 = 9$（$=b^2$）"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：圓錐曲線切線統一公式與極線概念",
+      "highlight_box": {
+        "label": "一般二次曲線切線統一公式（對稱代換法則）",
+        "content_md": "設一般二元二次方程式為 $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$，若點 $P(x_0, y_0)$ 在曲線上，則過 $P$ 的切線方程式可由以下**對稱代換法則**直接寫出：\n$$x^2 \\to x_0 x,\\quad y^2 \\to y_0 y,\\quad xy \\to \\dfrac{x_0 y + x y_0}{2},\\quad x \\to \\dfrac{x + x_0}{2},\\quad y \\to \\dfrac{y + y_0}{2}$$\n即切線方程式為：\n$$A(x_0 x) + B\\left(\\dfrac{x_0 y + x y_0}{2}\\right) + C(y_0 y) + D\\left(\\dfrac{x + x_0}{2}\\right) + E\\left(\\dfrac{y + y_0}{2}\\right) + F = 0$$"
+      },
+      "markdown_content": "在高中基礎課程中，圓、拋物線、橢圓與雙曲線的切線常各自記憶；但在競賽與進階解析幾何中，所有非退化二次曲線皆遵循同一套**極化（Polarization）對稱代換結構**。\n\n### 一、隱函數微分證明（為何代換法則成立？）\n設曲線 $\\Gamma: f(x, y) = Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$，對 $x$ 作隱函數微分：\n$$(2Ax + By + D) + (Bx + 2Cy + E)\\dfrac{dy}{dx} = 0$$\n在非奇異點 $P(x_0, y_0) \\in \\Gamma$ 處，切線法向量即為梯度 $\\nabla f(x_0, y_0) = (2Ax_0 + By_0 + D,\\ Bx_0 + 2Cy_0 + E)$，故切線點法式為：\n$$(2Ax_0 + By_0 + D)(x - x_0) + (Bx_0 + 2Cy_0 + E)(y - y_0) = 0$$\n展開並除以 $2$，得：\n$$Ax_0 x + B\\dfrac{x_0 y + x y_0}{2} + Cy_0 y + D\\dfrac{x}{2} + E\\dfrac{y}{2} = Ax_0^2 + Bx_0 y_0 + Cy_0^2 + D\\dfrac{x_0}{2} + E\\dfrac{y_0}{2}$$\n因為 $P(x_0, y_0)$ 在曲線上，滿足 $Ax_0^2 + Bx_0 y_0 + Cy_0^2 = -Dx_0 - Ey_0 - F$，代入右側消去二次項後移項整理，立即得到統一公式：\n$$Ax_0 x + B\\dfrac{x_0 y + x y_0}{2} + Cy_0 y + D\\dfrac{x + x_0}{2} + E\\dfrac{y + y_0}{2} + F = 0$$\n\n### 二、課外進階：極點（Pole）與極線（Polar Line）\n若定點 $P(x_0, y_0)$ **不在曲線上**，將 $(x_0, y_0)$ 代入上述對稱代換公式仍會得到一條直線 $L_P$，稱為點 $P$ 關於該圓錐曲線的**極線（Polar Line）**：\n1. **當 $P(x_0, y_0)$ 在曲線外部**：自 $P$ 向曲線作兩條切線，切點分別為 $A, B$，則直線 $L_P$ 恰好就是通過兩切點的**切點弦 $AB$**。（證明：因 $P$ 在切線 $L_A$ 與 $L_B$ 上，故 $A, B$ 的坐標皆滿足代換後的線性方程式 $L_P$，而兩點決定唯一一直線！）\n2. **當 $P(x_0, y_0)$ 在曲線內部**：直線 $L_P$ 與曲線不相交，其幾何意義為「所有過 $P$ 點的割線，其兩端點切線交點所形成的軌跡直線」。",
+      "tables": [
+        {
+          "caption": "四大標準圓錐曲線切線統一公式一覽表（過曲線上點 P(x₀, y₀)）",
+          "headers": [
+            "圓錐曲線類型",
+            "標準方程式",
+            "代換後切線方程式"
+          ],
+          "rows": [
+            [
+              "圓",
+              "$(x - h)^2 + (y - k)^2 = r^2$",
+              "$(x_0 - h)(x - h) + (y_0 - k)(y - k) = r^2$"
+            ],
+            [
+              "拋物線（左右型）",
+              "$y^2 = 4cx$",
+              "$y_0 y = 2c(x + x_0)$"
+            ],
+            [
+              "拋物線（上下型）",
+              "$x^2 = 4cy$",
+              "$x_0 x = 2c(y + y_0)$"
+            ],
+            [
+              "橢圓",
+              "$\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$",
+              "$\\dfrac{x_0 x}{a^2} + \\dfrac{y_0 y}{b^2} = 1$"
+            ],
+            [
+              "雙曲線",
+              "$\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$",
+              "$\\dfrac{x_0 x}{a^2} - \\dfrac{y_0 y}{b^2} = 1$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 EXT-M4-2：統一公式的兩種幾何意義——左圖為曲線上點切線，右圖為曲線外極點對應的切點弦（極線）",
+          "alt_text": "統一公式的兩種幾何意義——左圖為曲線上點切線，右圖為曲線外極點對應的切點弦（極線）",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 230\" width=\"540\" height=\"230\">\n  <rect width=\"540\" height=\"230\" fill=\"#ffffff\"/>\n  <!-- Left Panel: Tangent at P0 on curve -->\n  <rect x=\"10\" y=\"10\" width=\"250\" height=\"210\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"135\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">1. 點 P<tspan dy=\"3\" font-size=\"80%\">0</tspan><tspan dy=\"-3\"> 在曲線上：得切線</tspan></text>\n  <ellipse cx=\"135\" cy=\"128\" rx=\"72\" ry=\"48\" fill=\"#dbeafe\" fill-opacity=\"0.35\" stroke=\"#1e40af\" stroke-width=\"2\"/>\n  <!-- Point P0(175, 88) -->\n  <circle cx=\"175\" cy=\"88\" r=\"4\" fill=\"#dc2626\"/>\n  <text x=\"182\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">P<tspan dy=\"3\" font-size=\"80%\">0</tspan><tspan dy=\"-3\">(x</tspan><tspan dy=\"3\" font-size=\"80%\">0</tspan><tspan dy=\"-3\">, y</tspan><tspan dy=\"3\" font-size=\"80%\">0</tspan><tspan dy=\"-3\">)</tspan></text>\n  <!-- Tangent line -->\n  <line x1=\"95\" y1=\"52\" x2=\"238\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <text x=\"98\" y=\"72\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">切線 T</text>\n  <text x=\"135\" y=\"204\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" font-family=\"sans-serif\">代換式與梯度法向量方向完全一致</text>\n\n  <!-- Right Panel: Polar line (Chord of Contact) from external P0 -->\n  <rect x=\"280\" y=\"10\" width=\"250\" height=\"210\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"405\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">2. 點 P<tspan dy=\"3\" font-size=\"80%\">0</tspan><tspan dy=\"-3\"> 在曲線外：得切點弦（極線）</tspan></text>\n  <ellipse cx=\"375\" cy=\"132\" rx=\"64\" ry=\"44\" fill=\"#dbeafe\" fill-opacity=\"0.35\" stroke=\"#1e40af\" stroke-width=\"2\"/>\n  <!-- External P0(488, 72) -->\n  <circle cx=\"488\" cy=\"72\" r=\"4\" fill=\"#dc2626\"/>\n  <text x=\"472\" y=\"62\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">P<tspan dy=\"3\" font-size=\"80%\">0</tspan><tspan dy=\"-3\">(極點)</tspan></text>\n  <!-- Tangent points A(385, 89), B(432, 150) -->\n  <circle cx=\"385\" cy=\"89\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"432\" cy=\"150\" r=\"3.5\" fill=\"#0f172a\"/>\n  <text x=\"374\" y=\"82\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">A</text>\n  <text x=\"438\" y=\"160\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" font-family=\"sans-serif\">B</text>\n  <!-- Two tangents from P0 -->\n  <line x1=\"488\" y1=\"72\" x2=\"360\" y2=\"93\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"488\" y1=\"72\" x2=\"418\" y2=\"170\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <!-- Chord of contact AB -->\n  <line x1=\"365\" y1=\"63\" x2=\"452\" y2=\"176\" stroke=\"#16a34a\" stroke-width=\"2.2\"/>\n  <text x=\"398\" y=\"128\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\" font-family=\"sans-serif\">極線 AB</text>\n  <text x=\"405\" y=\"204\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" font-family=\"sans-serif\">代換式即為過兩切點 A, B 之直線</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "代換一次項或交叉項時，忘記除以 $2$，直接寫成 $xy \\to x_0 y$ 或 $x \\to x + x_0$。",
+          "correction": "錯！統一公式必須保持**對稱性**：$xy \\to \\dfrac{x_0 y + x y_0}{2}$、$x \\to \\dfrac{x + x_0}{2}$、$y \\to \\dfrac{y + y_0}{2}$。若忘記除以 $2$，不僅斜率錯誤，甚至連原點 $(x_0, y_0)$ 都可能不在所得直線上！"
+        },
+        {
+          "myth": "只要把任意點 $(x_0, y_0)$ 代入統一公式，算出來的直線就是過 $(x_0, y_0)$ 的切線。",
+          "correction": "錯！只有當 $(x_0, y_0)$ **恰好在曲線上**時，代換所得才是切線。若 $(x_0, y_0)$ 在曲線外部，所得直線是兩切點連線（切點弦／極線），該直線根本不通過 $(x_0, y_0)$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：含 xy 交叉項的旋轉二次曲線切線求解",
+          "problem_md": "已知斜橢圓 $\\Gamma: 5x^2 - 6xy + 5y^2 - 8x + 8y - 16 = 0$。\n(1) 驗證點 $P(2, 2)$ 在曲線 $\\Gamma$ 上。\n(2) 試利用切線統一公式，求過 $P(2, 2)$ 的切線方程式。",
+          "hint_md": "先將 $(2, 2)$ 代入方程式驗證等號成立，再依序套用 $x^2 \\to x_0 x$、$y^2 \\to y_0 y$、$xy \\to \\dfrac{x_0 y + x y_0}{2}$、$x \\to \\dfrac{x + x_0}{2}$、$y \\to \\dfrac{y + y_0}{2}$。",
+          "solution_md": "1. **驗證點在曲線上**：\n   將 $x = 2,\\ y = 2$ 代入 $\\Gamma$ 左式：\n   $$5(2)^2 - 6(2)(2) + 5(2)^2 - 8(2) + 8(2) - 16 = 20 - 24 + 20 - 16 + 16 - 16 = 0$$\n   故 $P(2, 2)$ 確實在曲線 $\\Gamma$ 上。\n2. **套用統一公式求切線**：\n   將 $(x_0, y_0) = (2, 2)$ 代入對稱代換式：\n   $$5(2x) - 6\\left(\\dfrac{2y + 2x}{2}\\right) + 5(2y) - 8\\left(\\dfrac{x + 2}{2}\\right) + 8\\left(\\dfrac{y + 2}{2}\\right) - 16 = 0$$\n   化簡各項：\n   $$10x - 6(x + y) + 10y - 4(x + 2) + 4(y + 2) - 16 = 0$$\n   合併同類項：\n   $$(10 - 6 - 4)x + (-6 + 10 + 4)y + (-8 + 8 - 16) = 0$$\n   $$8y - 16 = 0 \\implies y = 2$$\n   **答**：過 $P(2, 2)$ 的切線方程式為 $y = 2$。",
+          "answer_md": "(1) 代入得 $0$，在曲線上；(2) 切線 $y = 2$"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：利用極線（切點弦）公式求切點弦與三角形面積",
+          "problem_md": "自橢圓 $\\Gamma: \\dfrac{x^2}{16} + \\dfrac{y^2}{9} = 1$ 外部一點 $P(4, 3)$ 向橢圓作兩條切線，切點分別為 $A, B$。\n(1) 求切點弦 $AB$ 的直線方程式。\n(2) 求 $\\triangle PAB$ 的面積。",
+          "hint_md": "先將 $P(4, 3)$ 代入極線公式求出直線 $AB$，再觀察 $P(4, 3)$ 與橢圓頂點的特殊位置關係（或聯立直線 $AB$ 與橢圓求 $A, B$ 坐標）。",
+          "solution_md": "1. **求切點弦 $AB$ 方程式**：\n   將極點 $P(4, 3)$ 代入橢圓的對稱代換公式：\n   $$\\dfrac{4x}{16} + \\dfrac{3y}{9} = 1 \\implies \\dfrac{x}{4} + \\dfrac{y}{3} = 1 \\implies 3x + 4y - 12 = 0$$\n   故切點弦 $AB$ 方程式為 $3x + 4y - 12 = 0$。\n2. **求切點 $A, B$ 與 $\\triangle PAB$ 面積**：\n   將 $y = \\dfrac{12 - 3x}{4}$ 代入 $\\dfrac{x^2}{16} + \\dfrac{y^2}{9} = 1$（或觀察 $x=4$ 與 $y=3$ 皆為橢圓在頂點處的切線）：\n   $$\\dfrac{x^2}{16} + \\dfrac{(4 - x)^2}{16} = 1 \\implies x^2 - 4x = 0 \\implies x = 0\\ \\text{或}\\ x = 4$$\n   得兩切點為 $A(4, 0)$ 與 $B(0, 3)$。\n   因此 $\\triangle PAB$ 的三頂點為 $P(4, 3),\\ A(4, 0),\\ B(0, 3)$，其為直角三角形（$\\angle APB = 90^\\circ$），兩股長為 $PA = 3,\\ PB = 4$。\n   故面積為：\n   $$\\triangle PAB = \\dfrac{1}{2} \\times 3 \\times 4 = 6$$",
+          "answer_md": "(1) $3x+4y=12$；(2) 面積 $6$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：斜率式切線與蒙日圓（Monge Circle）",
+      "highlight_box": {
+        "label": "斜率式切線與蒙日圓核心公式",
+        "content_md": "設切線斜率為 $m$：\n1. **拋物線 $y^2 = 4cx$**：切線為 $y = mx + \\dfrac{c}{m}$（$m \\ne 0$）；若為 $x^2 = 4cy$，則為 $y = mx - cm^2$。\n2. **橢圓 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$**：切線為 $y = mx \\pm \\sqrt{a^2 m^2 + b^2}$（對任意實數 $m$ 皆存在）。\n3. **雙曲線 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$**：切線為 $y = mx \\pm \\sqrt{a^2 m^2 - b^2}$（須滿足 $|m| > \\dfrac{b}{a}$）。\n4. **蒙日圓（兩垂直切線交點軌跡）**：\n   - 橢圓 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$ 的蒙日圓為 $x^2 + y^2 = a^2 + b^2$。\n   - 雙曲線 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$（當 $a > b$）的蒙日圓為 $x^2 + y^2 = a^2 - b^2$。\n   - 拋物線 $y^2 = 4cx$ 兩垂直切線的交點軌跡為**準線** $x = -c$。"
+      },
+      "markdown_content": "當題目給定切線斜率、平行／垂直條件或要求兩曲線的**公切線**時，使用**斜率式切線**遠比設切點坐標更為迅速。\n\n### 一、斜率式切線推導（判別式法）\n以橢圓 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$ 為例，設切線為 $y = mx + k$，代入橢圓方程式：\n$$(b^2 + a^2 m^2)x^2 + 2a^2 mk x + a^2(k^2 - b^2) = 0$$\n相切條件為判別式 $\\Delta = 0$：\n$$4a^4 m^2 k^2 - 4(b^2 + a^2 m^2)a^2(k^2 - b^2) = 0 \\implies k^2 = a^2 m^2 + b^2 \\implies k = \\pm\\sqrt{a^2 m^2 + b^2}$$\n同理，將雙曲線視為將橢圓中的 $b^2$ 替換為 $-b^2$，即得 $k = \\pm\\sqrt{a^2 m^2 - b^2}$，且根號內須大於 $0$（若等於 $0$ 則退化為漸近線），故必須滿足 $|m| > \\dfrac{b}{a}$。\n\n### 二、蒙日圓（Monge Circle / Director Circle）推導\n法國數學家蒙日（Gaspard Monge）發現：圓錐曲線兩條互相垂直的切線，其交點 $P(x, y)$ 的軌跡是一個同心圓（或拋物線的準線）。\n以橢圓為例，設交點 $P(x, y)$ 所引兩切線斜率分別為 $m_1, m_2$（假設皆非鉛直線）：\n1. 由 $(y - mx)^2 = a^2 m^2 + b^2$，整理成關於 $m$ 的一元二次方程式：\n   $$(x^2 - a^2)m^2 - 2xy m + (y^2 - b^2) = 0$$\n2. 當 $x \\ne \\pm a$ 且兩切線互相垂直時，兩根乘積 $m_1 m_2 = -1$，由韋達定理：\n   $$\\dfrac{y^2 - b^2}{x^2 - a^2} = -1 \\implies x^2 + y^2 = a^2 + b^2$$\n3. 補檢驗鉛直切線情形：若兩切線為 $x = \\pm a$ 與 $y = \\pm b$，其交點 $(\\pm a, \\pm b)$ 顯然亦滿足 $x^2 + y^2 = a^2 + b^2$！\n4. **幾何意義**：圓 $x^2 + y^2 = a^2 + b^2$ 稱為橢圓的**蒙日圓**，其半徑為 $\\sqrt{a^2 + b^2}$，恰好等於橢圓外接矩形（四邊與坐標軸平行）的半對角線長。",
+      "tables": [
+        {
+          "caption": "圓錐曲線斜率式切線與蒙日圓（垂直切線軌跡）總整理",
+          "headers": [
+            "曲線標準式",
+            "斜率為 m 的切線",
+            "斜率限制",
+            "兩垂直切線交點軌跡（蒙日圓）"
+          ],
+          "rows": [
+            [
+              "$y^2 = 4cx$",
+              "$y = mx + \\dfrac{c}{m}$",
+              "$m \\ne 0$",
+              "準線 $x = -c$"
+            ],
+            [
+              "$x^2 = 4cy$",
+              "$y = mx - cm^2$",
+              "$m \\in \\mathbb{R}$",
+              "準線 $y = -c$"
+            ],
+            [
+              "$\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$",
+              "$y = mx \\pm \\sqrt{a^2 m^2 + b^2}$",
+              "$m \\in \\mathbb{R}$（另有 $x = \\pm a$）",
+              "$x^2 + y^2 = a^2 + b^2$"
+            ],
+            [
+              "$\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$",
+              "$y = mx \\pm \\sqrt{a^2 m^2 - b^2}$",
+              "$|m| > \\dfrac{b}{a}$（另有 $x = \\pm a$）",
+              "$x^2 + y^2 = a^2 - b^2$（需 $a > b$）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 EXT-M4-3：橢圓的蒙日圓 x² + y² = a² + b² 與兩條互相垂直切線的交點軌跡示意圖",
+          "alt_text": "橢圓的蒙日圓 x² + y² = a² + b² 與兩條互相垂直切線的交點軌跡示意圖",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 260\" width=\"500\" height=\"260\">\n  <defs>\n    <marker id=\"arrow-mg\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"500\" height=\"260\" fill=\"#ffffff\"/>\n  <!-- Axes centered at (210, 130) -->\n  <line x1=\"65\" y1=\"130\" x2=\"355\" y2=\"130\" stroke=\"#94a3b8\" stroke-width=\"1.2\" marker-end=\"url(#arrow-mg)\"/>\n  <line x1=\"210\" y1=\"245\" x2=\"210\" y2=\"15\" stroke=\"#94a3b8\" stroke-width=\"1.2\" marker-end=\"url(#arrow-mg)\"/>\n  <text x=\"360\" y=\"134\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">x</text>\n  <text x=\"205\" y=\"12\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">y</text>\n  <!-- Ellipse: a=80, b=60 -->\n  <ellipse cx=\"210\" cy=\"130\" rx=\"80\" ry=\"60\" fill=\"#dbeafe\" fill-opacity=\"0.35\" stroke=\"#1e40af\" stroke-width=\"2.2\"/>\n  <!-- Monge Circle: R = sqrt(80^2 + 60^2) = 100 -->\n  <circle cx=\"210\" cy=\"130\" r=\"100\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"6,4\"/>\n  <!-- Perpendicular tangents with slopes m1=1, m2=-1? Let's use P at angle 36.87 deg: (210+80, 130-60) = (290, 70) -->\n  <!-- At P(290, 70): vertical tangent x=290 (touches at (290,130)), horizontal tangent y=70 (touches at (210,70)) -->\n  <!-- Let's also show a tilted pair or clean right angle at P(290, 70)? Tilted looks even more general! -->\n  <!-- If m1 = 3/4, m2 = -4/3: k1 = sqrt(6400*(9/16)+3600) = sqrt(3600+3600) = 84.85. -->\n  <!-- Let's use clean angle: P(210+60, 130-80) = (270, 50) on circle R=100! -->\n  <!--Wait: for (60, -80) relative to center, slope equations: (60m - 80)^2? Let's just use P(290, 70) with x=290 & y=70 OR rotate! Actually P(210+80, 130-60)=(290,70) has exact tangents x=a, y=b, AND let's draw radius OP = 100 -->\n  <line x1=\"290\" y1=\"32\" x2=\"290\" y2=\"175\" stroke=\"#16a34a\" stroke-width=\"1.8\"/>\n  <line x1=\"140\" y1=\"70\" x2=\"325\" y2=\"70\" stroke=\"#16a34a\" stroke-width=\"1.8\"/>\n  <!-- Right angle mark at P(290, 70) -->\n  <polyline points=\"280,70 280,80 290,80\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <!-- Radius OP -->\n  <line x1=\"210\" y1=\"130\" x2=\"290\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"1.4\" stroke-dasharray=\"3,3\"/>\n  <circle cx=\"290\" cy=\"70\" r=\"4.5\" fill=\"#dc2626\"/>\n  <text x=\"298\" y=\"64\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">P (垂直切線交點)</text>\n  <circle cx=\"290\" cy=\"130\" r=\"3.5\" fill=\"#0f172a\"/>\n  <circle cx=\"210\" cy=\"70\" r=\"3.5\" fill=\"#0f172a\"/>\n  <text x=\"294\" y=\"144\" font-size=\"11\" fill=\"#0f172a\" font-family=\"sans-serif\">(a, 0)</text>\n  <text x=\"190\" y=\"63\" font-size=\"11\" fill=\"#0f172a\" font-family=\"sans-serif\">(0, b)</text>\n  <!-- Legend Box -->\n  <rect x=\"372\" y=\"65\" width=\"118\" height=\"122\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"382\" y=\"88\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">蒙日圓 (虛線)</text>\n  <text x=\"382\" y=\"108\" font-size=\"11\" fill=\"#334155\" font-family=\"sans-serif\">x² + y² = a² + b²</text>\n  <text x=\"382\" y=\"130\" font-size=\"11\" fill=\"#1e40af\" font-family=\"sans-serif\">橢圓半軸 a, b</text>\n  <text x=\"382\" y=\"152\" font-size=\"11\" fill=\"#16a34a\" font-family=\"sans-serif\">任兩垂直切線交點</text>\n  <text x=\"382\" y=\"170\" font-size=\"11\" fill=\"#16a34a\" font-family=\"sans-serif\">恆在此同心圓上</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要把斜率 $m$ 代入雙曲線斜率式切線 $y = mx \\pm \\sqrt{a^2 m^2 - b^2}$，對所有實數 $m$ 都能得到切線。",
+          "correction": "錯！必須檢查根號內 $a^2 m^2 - b^2 > 0$，即 $|m| > \\dfrac{b}{a}$。斜率介於 $-\\dfrac{b}{a}$ 與 $\\dfrac{b}{a}$ 之間的直線一定會貫穿雙曲線（或與之相交於兩點），不可能成為雙曲線的切線。"
+        },
+        {
+          "myth": "開口向上下的拋物線 $x^2 = 4cy$，其斜率式切線也是 $y = mx + \\dfrac{c}{m}$。",
+          "correction": "錯！$y = mx + \\dfrac{c}{m}$ 僅適用於 $y^2 = 4cx$（對稱軸為 $x$ 軸）。對於 $x^2 = 4cy$（對稱軸為 $y$ 軸），代入 $y = mx + k$ 求判別式為零後，切線應為 $y = mx - cm^2$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：利用斜率式切線求拋物線與圓的公切線",
+          "problem_md": "求拋物線 $\\Gamma_1: y^2 = 4x$ 與圓 $\\Gamma_2: (x - 1)^2 + y^2 = 9$ 的所有公切線方程式。",
+          "hint_md": "先檢查拋物線在頂點 $(0, 0)$ 的鉛直切線 $x = 0$ 是否為圓的切線，再設斜率為 $m$ 的拋物線切線 $y = mx + \\dfrac{1}{m}$，利用圓心到切線距離等於半徑求解 $m$。",
+          "solution_md": "1. **檢查鉛直公切線**：\n   拋物線 $y^2 = 4x$ 唯一的鉛直切線為 $x = 0$。圓 $\\Gamma_2$ 的圓心為 $(1, 0)$，半徑 $r = 3$。圓心到 $x = 0$ 的距離為 $1 \\ne 3$，故無鉛直公切線。\n2. **設斜率式切線並代入圓的相切條件**：\n   由 $y^2 = 4x$ 得 $c = 1$，設公切線方程式為：\n   $$y = mx + \\dfrac{1}{m} \\implies m^2 x - my + 1 = 0\\ (m \\ne 0)$$\n   因為此直線同時與圓 $\\Gamma_2$ 相切，故圓心 $(1, 0)$ 到該直線的距離等於半徑 $3$：\n   $$\\dfrac{|m^2(1) - m(0) + 1|}{\\sqrt{(m^2)^2 + (-m)^2}} = 3 \\implies \\dfrac{m^2 + 1}{\\sqrt{m^4 + m^2}} = 3$$\n   兩邊平方得：\n   $$(m^2 + 1)^2 = 9(m^4 + m^2) \\implies m^4 + 2m^2 + 1 = 9m^4 + 9m^2$$\n   $$8m^4 + 7m^2 - 1 = 0 \\implies (8m^2 - 1)(m^2 + 1) = 0$$\n   因 $m^2 + 1 > 0$，故 $m^2 = \\dfrac{1}{8}$，解得 $m = \\pm\\dfrac{\\sqrt{2}}{4}$。\n3. **寫出公切線方程式**：\n   代入 $y = mx + \\dfrac{1}{m}$，得兩條公切線為：\n   $$y = \\dfrac{\\sqrt{2}}{4}x + 2\\sqrt{2}\\quad \\text{與}\\quad y = -\\dfrac{\\sqrt{2}}{4}x - 2\\sqrt{2}$$",
+          "answer_md": "$y = \\dfrac{\\sqrt{2}}{4}x + 2\\sqrt{2}$ 與 $y = -\\dfrac{\\sqrt{2}}{4}x - 2\\sqrt{2}$"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：雙曲線的蒙日圓與垂直切線夾角性質",
+          "problem_md": "已知雙曲線 $\\Gamma: \\dfrac{x^2}{16} - \\dfrac{y^2}{7} = 1$，動點 $P$ 為 $\\Gamma$ 的兩條互相垂直切線的交點。\n(1) 求動點 $P$ 的軌跡方程式（蒙日圓）。\n(2) 若 $P$ 在第一象限且線段 $OP$（$O$ 為原點）與 $x$ 軸正向夾角為 $30^\\circ$，求 $P$ 點坐標。",
+          "hint_md": "直接套用（或由斜率式切線韋達定理推導）雙曲線蒙日圓方程式 $x^2 + y^2 = a^2 - b^2$，再利用極坐標求 $P$ 點坐標。",
+          "solution_md": "1. **推導雙曲線蒙日圓**：\n   設 $P(x, y)$ 為兩條互相垂直切線的交點，切線斜率為 $m$（$x \\ne \\pm 4$）。\n   由雙曲線斜率式切線 $y = mx \\pm \\sqrt{16m^2 - 7}$，移項平方整理得：\n   $$(x^2 - 16)m^2 - 2xy m + (y^2 + 7) = 0$$\n   因兩切線垂直，兩根乘積 $m_1 m_2 = -1$：\n   $$\\dfrac{y^2 + 7}{x^2 - 16} = -1 \\implies x^2 + y^2 = 16 - 7 = 9$$\n   又鉛直切線 $x = \\pm 4$ 無法與水平線（斜率 $0$ 違反 $|m| > \\dfrac{\\sqrt{7}}{4}$）構成垂直切線，故 $P$ 的軌跡為圓 $x^2 + y^2 = 9$（蒙日圓，半徑 $R = 3$）。\n2. **求 $P$ 點坐標**：\n   因 $P$ 在半徑為 $3$ 的圓 $x^2 + y^2 = 9$ 上，且極角為 $30^\\circ$，故：\n   $$P = (3\\cos 30^\\circ,\\ 3\\sin 30^\\circ) = \\left(\\dfrac{3\\sqrt{3}}{2},\\ \\dfrac{3}{2}\\right)$$",
+          "answer_md": "(1) $x^2+y^2=9$；(2) $P\\left(\\dfrac{3\\sqrt{3}}{2}, \\dfrac{3}{2}\\right)$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "已知拋物線 $\\Gamma: y^2 = 12x$ 的焦點為 $F$。一束光線由焦點 $F$ 發出，射向 $\\Gamma$ 上第一象限內的點 $P$，經反射後沿水平直線 $y = 6$ 向右射出。試問過點 $P$ 的切線與 $x$ 軸的交點坐標為何？",
+      "options": [
+        "(A) $(-6, 0)$",
+        "(B) $(-3, 0)$",
+        "(C) $(3, 0)$",
+        "(D) $(6, 0)$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "因為反射光線沿水平直線 $y = 6$ 射出，故反射點 $P$ 的 $y$ 坐標為 $6$。代入 $y^2 = 12x$ 得 $36 = 12x \\implies x = 3$，即 $P(3, 6)$。\n由拋物線切線公式，過 $P(3, 6)$ 的切線為：\n$$6y = 6(x + 3) \\implies y = x + 3$$\n令 $y = 0$，得 $x = -3$，故交點坐標為 $(-3, 0)$。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "設橢圓 $\\Gamma: \\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$ 的兩焦點為 $F_1, F_2$。一光線由 $F_1$ 出發，經橢圓上一點 $P$ 反射後通過 $F_2$。已知 $\\angle F_1 P F_2 = 60^\\circ$，且過點 $P$ 的切線為 $L$，則「兩焦點 $F_1, F_2$ 至切線 $L$ 的距離乘積 $d(F_1, L) \\cdot d(F_2, L)$」與「$\\triangle F_1 P F_2$ 面積」的比值為何？",
+      "options": [
+        "(A) $\\dfrac{\\sqrt{3}}{3}$",
+        "(B) $1$",
+        "(C) $\\dfrac{3}{2}$",
+        "(D) $\\sqrt{3}$"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "由橢圓光學與切線幾何性質，兩焦點至任一切線的距離乘積恆為 $d(F_1, L) \\cdot d(F_2, L) = b^2 = 16$。\n另一方面，在 $\\triangle F_1 P F_2$ 中，設 $|PF_1| = r_1,\\ |PF_2| = r_2$，則 $r_1 + r_2 = 2a = 10$，$|F_1 F_2| = 2c = 6$。由餘弦定理：\n$$36 = r_1^2 + r_2^2 - 2r_1 r_2 \\cos 60^\\circ = (r_1 + r_2)^2 - 3r_1 r_2 = 100 - 3r_1 r_2 \\implies r_1 r_2 = \\dfrac{64}{3}$$\n故 $\\triangle F_1 P F_2$ 的面積為：\n$$S = \\dfrac{1}{2} r_1 r_2 \\sin 60^\\circ = \\dfrac{1}{2} \\cdot \\dfrac{64}{3} \\cdot \\dfrac{\\sqrt{3}}{2} = \\dfrac{16\\sqrt{3}}{3}$$\n（亦可直接使用焦點三角形面積公式 $S = b^2 \\tan\\dfrac{\\theta}{2} = 16 \\tan 30^\\circ = \\dfrac{16\\sqrt{3}}{3}$）。\n所求比值為：\n$$\\dfrac{d(F_1, L) \\cdot d(F_2, L)}{S} = \\dfrac{16}{\\frac{16\\sqrt{3}}{3}} = \\sqrt{3}$$"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "已知一般二次曲線 $\\Gamma: 2x^2 - 3xy - 2y^2 + x - 7y + 5 = 0$，且點 $P(2, 1)$ 在 $\\Gamma$ 上，則過 $P(2, 1)$ 與 $\\Gamma$ 相切的直線方程式為何？",
+      "options": [
+        "(A) $6x - 17y + 5 = 0$",
+        "(B) $6x - 17y - 5 = 0$",
+        "(C) $5x - 17y + 7 = 0$",
+        "(D) $3x - 8y + 2 = 0$"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "將 $(x_0, y_0) = (2, 1)$ 代入切線統一公式：\n$$2(2x) - 3\\left(\\dfrac{2y + x}{2}\\right) - 2(1y) + \\dfrac{x + 2}{2} - 7\\left(\\dfrac{y + 1}{2}\\right) + 5 = 0$$\n兩邊同乘以 $2$：\n$$8x - 3(x + 2y) - 4y + (x + 2) - 7(y + 1) + 10 = 0$$\n合併同類項得：\n$$(8 - 3 + 1)x + (-6 - 4 - 7)y + (2 - 7 + 10) = 0 \\implies 6x - 17y + 5 = 0$$"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "single_choice",
+      "level": "advanced",
+      "question_md": "在坐標平面上，自橢圓 $\\Gamma: \\dfrac{x^2}{9} + \\dfrac{y^2}{4} = 1$ 的蒙日圓（兩條互相垂直切線交點所成之軌跡）上取一點 $P(3, 2)$，向 $\\Gamma$ 作兩條互相垂直的切線，切點分別為 $A$ 與 $B$。則切點弦 $AB$ 所在直線的方程式為何？",
+      "options": [
+        "(A) $3x + 2y - 6 = 0$",
+        "(B) $2x - 3y + 6 = 0$",
+        "(C) $2x + 3y - 6 = 0$",
+        "(D) $3x + 2y - 13 = 0$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "首先驗證 $P(3, 2)$ 在蒙日圓 $x^2 + y^2 = 9 + 4 = 13$ 上（$3^2 + 2^2 = 13$），且在橢圓外部。\n由極線（切點弦）公式，將極點 $P(3, 2)$ 代入橢圓對稱代換公式，即得切點弦 $AB$ 的方程式：\n$$\\dfrac{3x}{9} + \\dfrac{2y}{4} = 1 \\implies \\dfrac{x}{3} + \\dfrac{y}{2} = 1 \\implies 2x + 3y - 6 = 0$$"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "關於圓錐曲線的光學性質與切線，下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 拋物線 $y^2 = 4x$ 的焦點為 $(4, 0)$",
+        "(B) 由拋物面鏡焦點發出的光線，經鏡面反射後皆平行於對稱軸射出",
+        "(C) 橢圓 $\\dfrac{x^2}{9} + \\dfrac{y^2}{4} = 1$ 上一點 $(x_0, y_0)$ 處的切線方程式為 $\\dfrac{x_0 x}{9} + \\dfrac{y_0 y}{4} = 1$",
+        "(D) 橢圓 $\\dfrac{x^2}{9} + \\dfrac{y^2}{4} = 1$ 的蒙日圓（兩垂直切線交點的軌跡）半徑為 $\\sqrt{13}$",
+        "(E) 由雙曲線一焦點發出的光線，經雙曲線鏡面（內側）反射後必通過另一焦點"
+      ],
+      "answer": "(B)(C)(D)",
+      "answer_display": "(B)(C)(D)",
+      "explanation_md": "(A) $y^2 = 4cx$ 中 $4c = 4$，$c = 1$，焦點為 $(1, 0)$，錯誤。\n(B) 為拋物線的光學性質，正確。\n(C) 以 $x_0 x$ 取代 $x^2$、$y_0 y$ 取代 $y^2$ 即得切線，正確。\n(D) 蒙日圓方程式為 $x^2 + y^2 = a^2 + b^2 = 9 + 4 = 13$，半徑 $\\sqrt{13}$，正確。\n(E) 雙曲線反射後的光線，是其**反向延長線**通過另一焦點；會真正通過另一焦點的是橢圓，錯誤。"
+    },
+    {
+      "exercise_id": "ex6",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "設拋物線 $\\Gamma: y^2 = 4cx$（$c > 0$），焦點為 $F(c, 0)$。自準線 $x = -c$ 上任一點 $P(-c, t)$ 向 $\\Gamma$ 作兩條切線，切點分別為 $A(x_1, y_1)$ 與 $B(x_2, y_2)$。\n(1) 試利用極線公式寫出切點弦 $AB$ 的方程式，並說明直線 $AB$ 必通過焦點 $F$。\n(2) 證明兩條切線 $PA$ 與 $PB$ 互相垂直，並求線段 $|AB|$ 的最小值（以 $c$ 表示）。",
+      "answer": "(1) 2cx - ty - 2c^2 = 0，代入 F(c, 0) 恆成立；(2) 斜率乘積 m_1 m_2 = -1，|AB| 最小值為 4c",
+      "answer_display": "(1) $2cx - ty - 2c^2 = 0$（必過 $F$）；(2) $PA \\perp PB$，$|AB|_{\\min} = 4c$",
+      "explanation_md": "(1) **切點弦（極線）方程式**：\n將極點 $P(-c, t)$ 代入拋物線對稱代換式 $y_0 y = 2c(x + x_0)$，得切點弦 $AB$ 方程式為：\n$$ty = 2c(x - c) \\implies 2cx - ty - 2c^2 = 0$$\n將焦點 $F(c, 0)$ 代入左式：$2c(c) - t(0) - 2c^2 = 0$，恆成立，故切點弦 $AB$ 必通過焦點 $F$。\n\n(2) **垂直證明與最短弦長**：\n設過 $P(-c, t)$ 且與 $\\Gamma$ 相切之直線斜率為 $m$，則切線為 $y = mx + \\dfrac{c}{m}$。代入 $P(-c, t)$ 得：\n$$t = -cm + \\dfrac{c}{m} \\implies cm^2 + tm - c = 0$$\n判別式 $\\Delta = t^2 + 4c^2 > 0$，故必有兩相異實根 $m_1, m_2$。由韋達定理：\n$$m_1 m_2 = \\dfrac{-c}{c} = -1$$\n因此兩條切線 $PA$ 與 $PB$ 互相垂直。\n\n再求 $|AB|$ 最小值：由 (1) 知直線 $AB$ 過焦點 $F(c, 0)$，可設為 $x = ky + c$（其中 $k = \\dfrac{t}{2c}$），代入 $y^2 = 4cx$ 得：\n$$y^2 - 4cky - 4c^2 = 0 \\implies y_1 + y_2 = 4ck$$\n由拋物線定義，焦點弦長為：\n$$|AB| = |AF| + |BF| = (x_1 + c) + (x_2 + c) = k(y_1 + y_2) + 4c = 4c(k^2 + 1) \\ge 4c$$\n當 $k = 0$（即 $t = 0$，$P$ 在頂點左側 $(-c, 0)$）時，$|AB|$ 取得最小值 $4c$（即正焦弦長）。"
+    }
+  ]
+}

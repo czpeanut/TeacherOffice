@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "science",
     "subject_name": "自然（理化／地科）",
     "unit_code": "2",
@@ -23,11 +24,12 @@
       "化學方程式",
       "108課綱"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 50
   },
   "prerequisites": [
     "jh-8-sci-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -74,14 +76,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-carbon-atom",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-1-1：碳原子（¹²₆C）結構示意圖（質子數 6、中子數 6、電子數 6）",
           "alt_text": "碳原子中心原子核包含 6 個質子與 6 個中子，外圍電子軌道共分布 6 個負電電子",
           "code": "<svg viewBox=\"0 0 460 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Electron shells -->\n  <circle cx=\"170\" cy=\"100\" r=\"46\" fill=\"none\" stroke=\"#7f8c8d\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"170\" cy=\"100\" r=\"76\" fill=\"none\" stroke=\"#7f8c8d\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <!-- Nucleus -->\n  <circle cx=\"170\" cy=\"100\" r=\"20\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/>\n  <circle cx=\"164\" cy=\"94\" r=\"5\" fill=\"#c0392b\"/>\n  <circle cx=\"176\" cy=\"95\" r=\"5\" fill=\"#5d6d7e\"/>\n  <circle cx=\"165\" cy=\"106\" r=\"5\" fill=\"#5d6d7e\"/>\n  <circle cx=\"176\" cy=\"105\" r=\"5\" fill=\"#c0392b\"/>\n  <text x=\"162\" y=\"104\" font-size=\"9\" font-weight=\"bold\" fill=\"#fff\">6p,6n</text>\n  <!-- Inner electrons (2) -->\n  <circle cx=\"170\" cy=\"54\" r=\"5\" fill=\"#2471a3\"/>\n  <circle cx=\"170\" cy=\"146\" r=\"5\" fill=\"#2471a3\"/>\n  <!-- Outer electrons (4) -->\n  <circle cx=\"94\" cy=\"100\" r=\"5\" fill=\"#2471a3\"/>\n  <circle cx=\"246\" cy=\"100\" r=\"5\" fill=\"#2471a3\"/>\n  <circle cx=\"170\" cy=\"24\" r=\"5\" fill=\"#2471a3\"/>\n  <circle cx=\"170\" cy=\"176\" r=\"5\" fill=\"#2471a3\"/>\n  <!-- Legend & annotations -->\n  <circle cx=\"295\" cy=\"50\" r=\"6\" fill=\"#c0392b\"/><text x=\"308\" y=\"54\" font-size=\"12\" fill=\"#333\">質子 (p⁺)：6 個（原子序 = 6）</text>\n  <circle cx=\"295\" cy=\"80\" r=\"6\" fill=\"#5d6d7e\"/><text x=\"308\" y=\"84\" font-size=\"12\" fill=\"#333\">中子 (n⁰)：6 個（質量數 = 12）</text>\n  <circle cx=\"295\" cy=\"110\" r=\"6\" fill=\"#2471a3\"/><text x=\"308\" y=\"114\" font-size=\"12\" fill=\"#333\">電子 (e⁻)：6 個（電中性）</text>\n  <text x=\"288\" y=\"150\" font-size=\"12\" font-weight=\"bold\" fill=\"#1b4f72\">碳原子符號：¹²₆C</text>\n</svg>"
         },
         {
-          "visual_id": "vis-atom-timeline",
+          "visual_id": "v1-2",
           "kind": "timeline",
           "caption": "圖 2-1-2：原子模型與元素週期表發展歷程時間軸",
           "events": [
@@ -115,7 +117,8 @@
               "title": "查兌克發現中子",
               "description": "確認原子核內還存在不帶電、質量與質子相近的中子。"
             }
-          ]
+          ],
+          "alt_text": "原子模型與元素週期表發展歷程時間軸"
         }
       ],
       "common_mistakes": [
@@ -126,7 +129,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：原子與離子的粒子數換算",
           "problem_md": "已知某離子符號為 ${}^{27}_{13}\\text{Al}^{3+}$，則該離子內含有幾個質子、幾個中子與幾個電子？",
           "solution_md": "1. 左下角數字為原子序（質子數）$= 13$。\n2. 左上角數字為質量數 $= 27$，故中子數 $= 27 - 13 = 14$。\n3. 右上角「$3+$」表示帶 $3$ 個單位正電荷（即失去 $3$ 個電子），故電子數 $= 13 - 3 = 10$。",
@@ -193,10 +196,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-mole-bridge",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 2-1-3：質量、莫耳數與粒子個數換算橋樑（莫耳為核心）",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  M[物質質量 g] -->|除以 原子量或分子量| N[莫耳數 mol]\n  N -->|乘以 原子量或分子量| M\n  N -->|乘以 6×10²³| P[分子數 個]\n  P -->|除以 6×10²³| N\n  P -->|乘以 分子內原子數| A[原子總數 個]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  M[物質質量 g] -->|除以 原子量或分子量| N[莫耳數 mol]\n  N -->|乘以 原子量或分子量| M\n  N -->|乘以 6×10²³| P[分子數 個]\n  P -->|除以 6×10²³| N\n  P -->|乘以 分子內原子數| A[原子總數 個]",
+          "alt_text": "質量、莫耳數與粒子個數換算橋樑（莫耳為核心）"
         }
       ],
       "common_mistakes": [
@@ -207,7 +211,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：莫耳數、分子數與原子數綜合計算",
           "problem_md": "現有 $88\\ \\text{g}$ 的二氧化碳（$\\text{CO}_2$，原子量：$\\text{C}=12, \\text{O}=16$）。試求：(1) 含有多少莫耳 $\\text{CO}_2$ 分子？(2) 共有多少個原子？",
           "solution_md": "1. $\\text{CO}_2$ 分子量 $= 12 + 16 \\times 2 = 44$。\n2. 分子莫耳數 $n = \\frac{88}{44} = 2\\ \\text{mol}$。\n3. 每個 $\\text{CO}_2$ 分子由 $1$ 個碳原子與 $2$ 個氧原子（共 $3$ 個原子）組成，故原子總莫耳數 $= 2 \\times 3 = 6\\ \\text{mol}$。\n4. 原子總個數 $= 6 \\times (6 \\times 10^{23}) = 3.6 \\times 10^{24}$ 個。",
@@ -257,7 +261,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-mass-conservation",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 2-1-4：碳酸鈣與稀鹽酸反應的密閉與敞口系統質量對比圖",
           "alt_text": "左側為密封錐形瓶反應後二氧化碳未逸散故電子天平讀數不變，右側為敞口燒杯二氧化碳逸出使天平讀數減輕",
@@ -272,7 +276,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：化學計量與限量試劑反應計算",
           "problem_md": "甲烷燃燒的反應式為：$\\text{CH}_4 + a\\text{O}_2 \\rightarrow b\\text{CO}_2 + c\\text{H}_2\\text{O}$。請平衡係數 $a, b, c$；若將 $32\\ \\text{g}$ 甲烷與 $96\\ \\text{g}$ 氧氣點燃完全反應，最多可產生多少克二氧化碳？（原子量：$\\text{C}=12, \\text{H}=1, \\text{O}=16$）",
           "solution_md": "1. **平衡方程式**：左側 $1$ 碳、$4$ 氫，故 $b=1$、$c=2$；右側共 $2 + 2 = 4$ 個氧原子，故 $a = 2$。均衡反應式為：\n$$\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$$\n2. **換算反應物莫耳數**（$\\text{CH}_4$ 分子量 $=16$；$\\text{O}_2$ 分子量 $=32$）：\n   - $n_{\\text{CH}_4} = \\frac{32}{16} = 2\\ \\text{mol}$\n   - $n_{\\text{O}_2} = \\frac{96}{32} = 3\\ \\text{mol}$\n3. **判斷限量試劑**：由係數比 $1:2$ 知，$2\\ \\text{mol}\\ \\text{CH}_4$ 需 $4\\ \\text{mol}\\ \\text{O}_2$，但 $\\text{O}_2$ 只有 $3\\ \\text{mol}$ 不足，故**$\\text{O}_2$ 完全耗盡（限量試劑）**，僅有 $1.5\\ \\text{mol}\\ \\text{CH}_4$ 參與反應。\n4. 產生 $\\text{CO}_2$ 莫耳數 $= 1.5\\ \\text{mol}$，質量 $= 1.5 \\times 44 = 66\\ \\text{g}$。",
@@ -283,7 +287,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "有關元素週期表的敘述，下列何者**正確**？",
@@ -298,7 +302,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "某元素甲與氧氣完全燃燒後的反應式為：$2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}$。若將 $24\\ \\text{g}$ 的鎂完全燃燒，生成氧化鎂的總質量為 $40\\ \\text{g}$，則反應消耗了多少克的氧氣？",
@@ -313,7 +317,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "下列哪一物質所含的「**總原子數**」最多？（原子量：$\\text{H}=1, \\text{C}=12, \\text{N}=14, \\text{O}=16$）",
@@ -328,7 +332,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "某化合物的化學式為 $\\text{X}_2\\text{O}_3$，已知 $0.5\\ \\text{mol}$ 的 $\\text{X}_2\\text{O}_3$ 質量為 $80\\ \\text{g}$。若氧原子量為 $16$，則元素 $\\text{X}$ 的原子量為何？",

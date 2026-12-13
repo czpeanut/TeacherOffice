@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "2",
@@ -22,12 +23,13 @@
       "108課綱",
       "會考必考"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 50
   },
   "prerequisites": [
     "jh-8-math-03-02",
     "jh-9-math-02-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -72,7 +74,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：等腰三角形「三線合一」幾何證明",
           "problem_md": "已知：在 $\\triangle ABC$ 中，$\\overline{AB} = \\overline{AC}$，$D$ 為 $\\overline{BC}$ 的中點。\n求證：$\\overline{AD} \\perp \\overline{BC}$ 且 $\\overline{AD}$ 平分 $\\angle BAC$。",
           "hint_md": "比較 $\\triangle ABD$ 與 $\\triangle ACD$ 的三邊關係。",
@@ -118,7 +120,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-circumcenter-incenter",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 3-1-1：外心 O（三中垂線交點，到三頂點等距）與內心 I（三角平分線交點，到三邊等距）",
           "alt_text": "左圖呈現三角形與外接圓圓心 O，標示 OA=OB=OC=R；右圖呈現三角形與內切圓圓心 I，標示到三邊垂直半徑 r",
@@ -133,7 +135,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：直角三角形外心、內心半徑與角度計算",
           "problem_md": "1. 已知直角三角形的兩股長分別為 $6$ 與 $8$，求其外接圓半徑 $R$ 與內切圓半徑 $r$。\n2. 在銳角 $\\triangle ABC$ 中，若 $\\angle A = 70^\\circ$，$O$ 為外心、$I$ 為內心，求 $\\angle BOC$ 與 $\\angle BIC$。",
           "hint_md": "第 1 題先算斜邊長；第 2 題套用外心與內心的角度公式。",
@@ -189,7 +191,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-centroid",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 3-1-2：重心 G 的 2:1 比例與六等分面積性質",
           "alt_text": "三角形 ABC 的三條中線 AD、BE、CF 交於重心 G，標示 AG:GD = 2:1 與六塊等面積區域",
@@ -204,7 +206,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：直角三角形外心與重心的黃金組合",
           "problem_md": "在直角 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$，兩股長 $\\overline{AC} = 6$、$\\overline{BC} = 8$。若 $G$ 為 $\\triangle ABC$ 的重心，求 $\\overline{CG}$ 的長度。",
           "hint_md": "延長 $\\overline{CG}$ 交斜邊 $\\overline{AB}$ 於中點 $D$，$D$ 恰好是直角三角形的外心！",
@@ -216,7 +218,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在一個鈍角三角形中，下列哪一個點會落在三角形的**外部**？",
@@ -231,7 +233,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "已知 $\\triangle ABC$ 的面積為 $48$，周長為 $24$，若 $I$ 為 $\\triangle ABC$ 的內心，則其內切圓半徑 $r$ 為多少？",
@@ -240,7 +242,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "在直角 $\\triangle ABC$ 中，$\\angle B = 90^\\circ$，$\\overline{AB} = 5$，$\\overline{BC} = 12$。設 $O$ 為外心、$I$ 為內心、$G$ 為重心，求：\n1. 外接圓半徑 $R$。\n2. 內切圓半徑 $r$。\n3. $\\overline{BG}$ 的長度。",

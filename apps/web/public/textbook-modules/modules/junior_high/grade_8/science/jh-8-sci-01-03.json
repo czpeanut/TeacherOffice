@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "science",
     "subject_name": "自然（理化／地科）",
     "unit_code": "1",
@@ -24,11 +25,12 @@
       "視力矯正",
       "108課綱"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 50
   },
   "prerequisites": [
     "jh-8-sci-01-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -71,7 +73,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-reflection-law",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-3-1：光的反射定律示意圖（注意入射角與反射角皆為光線與法線的夾角）",
           "alt_text": "平面鏡上方繪有垂直法線，左側入射線以角度 theta_i 射向鏡面，右側反射線以相同角度 theta_r 射出",
@@ -90,7 +92,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：平面鏡的全身鏡長度與時鐘鏡像問題",
           "problem_md": "(1) 身高 $170\\ \\text{cm}$ 的阿明想在平面鏡中剛好看到自己的全身（從頭頂到腳底），平面鏡的高度至少需要多少公分？\n(2) 從平面鏡中看見牆上沒有數字的時鐘顯示為「$3$ 點 $20$ 分」，則真正的時間是幾點幾分？",
           "solution_md": "1. 利用光的反射幾何相似三角形推導，要看見全身所需的最小平面鏡高度恰好為身高的一半（且與人離鏡距離無關）：\n$$H_{\\text{鏡}} = \\frac{170}{2} = 85\\ \\text{cm}$$\n2. 平面鏡成像左右相反，真實時間與鏡中時間之和為 $12$ 時（$11$ 時 $60$ 分）：\n$$11\\text{ 時 }60\\text{ 分} - 3\\text{ 時 }20\\text{ 分} = 8\\text{ 時 }40\\text{ 分}$$",
@@ -139,7 +141,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-refraction-air-water",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-3-2：光由空氣斜射入水中的反射與折射光路圖",
           "alt_text": "光線由空氣進入水中介面，上方同時有一條弱反射線，下方水中的折射線偏向法線使折射角小於入射角",
@@ -154,7 +156,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：三層介質的光速與折射角度比較",
           "problem_md": "一束單色光依序穿過甲、乙、丙三種平行透明介質，測量到光線與法線的夾角分別為 $\\theta_{\\text{甲}} = 45^\\circ$、$\\theta_{\\text{乙}} = 25^\\circ$、$\\theta_{\\text{丙}} = 35^\\circ$。請排出光在這三種介質中的傳播速率大小順序。",
           "solution_md": "1. 光在越快的介質中，折射線越偏離法線，與法線夾角越大（**角度大 $\\leftrightarrow$ 光速快**）。\n2. 題意夾角大小關係為：$\\theta_{\\text{甲}}(45^\\circ) > \\theta_{\\text{丙}}(35^\\circ) > \\theta_{\\text{乙}}(25^\\circ)$。\n3. 因此光速大小順序為：**$v_{\\text{甲}} > v_{\\text{丙}} > v_{\\text{乙}}$**。",
@@ -235,17 +237,18 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-convex-lens-ray",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-3-3：凸透鏡成像光路圖（物體在 u > 2f 處，於異側 f 與 2f 間成倒立縮小實像）",
           "alt_text": "物體位於凸透鏡左側 2F 之外，三條特殊光線經折射後精確會聚於右側 F' 與 2F' 之間形成倒立縮小實像",
           "code": "<svg viewBox=\"0 0 520 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Principal axis -->\n  <line x1=\"20\" y1=\"110\" x2=\"500\" y2=\"110\" stroke=\"#555\" stroke-width=\"1.5\"/>\n  <!-- Convex lens -->\n  <path d=\"M 260,30 Q 278,110 260,190 Q 242,110 260,30 Z\" fill=\"#d6eaf8\" fill-opacity=\"0.7\" stroke=\"#2471a3\" stroke-width=\"2\"/>\n  <line x1=\"260\" y1=\"28\" x2=\"260\" y2=\"192\" stroke=\"#2471a3\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <!-- Focal marks: O=260, f=60 -> F=200, 2F=140, F'=320, 2F'=380 -->\n  <circle cx=\"140\" cy=\"110\" r=\"3\" fill=\"#333\"/><text x=\"132\" y=\"126\" font-size=\"11\" fill=\"#333\">2F</text>\n  <circle cx=\"200\" cy=\"110\" r=\"3\" fill=\"#333\"/><text x=\"195\" y=\"126\" font-size=\"11\" fill=\"#333\">F</text>\n  <circle cx=\"260\" cy=\"110\" r=\"3\" fill=\"#333\"/><text x=\"264\" y=\"125\" font-size=\"11\" fill=\"#333\">O</text>\n  <circle cx=\"320\" cy=\"110\" r=\"3\" fill=\"#333\"/><text x=\"316\" y=\"126\" font-size=\"11\" fill=\"#333\">F'</text>\n  <circle cx=\"380\" cy=\"110\" r=\"3\" fill=\"#333\"/><text x=\"373\" y=\"126\" font-size=\"11\" fill=\"#333\">2F'</text>\n  <!-- Object at x=80 (u=180), height=45 -> top (80,65) -->\n  <line x1=\"80\" y1=\"110\" x2=\"80\" y2=\"65\" stroke=\"#1b4f72\" stroke-width=\"3\"/>\n  <polygon points=\"80,65 75,74 85,74\" fill=\"#1b4f72\"/>\n  <text x=\"66\" y=\"56\" font-size=\"12\" font-weight=\"bold\" fill=\"#1b4f72\">物體</text>\n  <!-- Ray 1: parallel -> (260,65) -> (350,132.5) -->\n  <polyline points=\"80,65 260,65 368,146\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.8\"/>\n  <!-- Ray 2: through O(260,110) -> (350,132.5) -->\n  <line x1=\"80\" y1=\"65\" x2=\"380\" y2=\"140\" stroke=\"#1e8449\" stroke-width=\"1.8\"/>\n  <!-- Ray 3: through F(200,110) -> (260,132.5) -> (380,132.5) -->\n  <polyline points=\"80,65 260,132.5 380,132.5\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"1.8\"/>\n  <!-- Real Image at x=350 (v=90), bottom (350,132.5) -->\n  <line x1=\"350\" y1=\"110\" x2=\"350\" y2=\"132.5\" stroke=\"#d35400\" stroke-width=\"3\"/>\n  <polygon points=\"350,132.5 346,124.5 354,124.5\" fill=\"#d35400\"/>\n  <text x=\"330\" y=\"158\" font-size=\"12\" font-weight=\"bold\" fill=\"#d35400\">倒立縮小實像</text>\n</svg>"
         },
         {
-          "visual_id": "vis-eye-correction",
+          "visual_id": "v3-2",
           "kind": "mermaid",
           "caption": "圖 1-3-4：近視眼與遠視眼的成因與透鏡矯正流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  E[視力異常] --> M[近視眼：看不清遠物]\n  E --> H[遠視眼：看不清近物]\n  M --> M1[成像於視網膜前方]\n  M1 --> M2[配戴 凹透鏡 先發散光線]\n  H --> H1[成像於視網膜後方]\n  H1 --> H2[配戴 凸透鏡 先會聚光線]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  E[視力異常] --> M[近視眼：看不清遠物]\n  E --> H[遠視眼：看不清近物]\n  M --> M1[成像於視網膜前方]\n  M1 --> M2[配戴 凹透鏡 先發散光線]\n  H --> H1[成像於視網膜後方]\n  H1 --> H2[配戴 凸透鏡 先會聚光線]",
+          "alt_text": "近視眼與遠視眼的成因與透鏡矯正流程圖"
         }
       ],
       "common_mistakes": [
@@ -260,7 +263,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：利用成像大小反推凸透鏡焦距範圍",
           "problem_md": "小軒做凸透鏡成像實驗時，將蠟燭置於距離凸透鏡 $20\\ \\text{cm}$ 處，移動紙屏在透鏡另一側得到一個「**倒立放大**」的清晰燭火像。請問此凸透鏡的焦距 $f$ 可能在什麼範圍內？若將蠟燭改放在距離鏡面 $8\\ \\text{cm}$ 處，又會看到什麼像？",
           "solution_md": "1. 產生「倒立放大實像」的物距條件為 $f < u < 2f$。\n2. 代入物距 $u = 20\\ \\text{cm}$：\n$$f < 20 < 2f \\implies 10\\ \\text{cm} < f < 20\\ \\text{cm}$$\n3. 若蠟燭改放在 $u = 8\\ \\text{cm}$ 處，因為 $8 < 10 < f$，物體位於**一倍焦距以內（$u < f$）**，此時無法成像在紙屏上，但從紙屏側透過凸透鏡可看見**正立放大虛像**。",
@@ -271,7 +274,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "一束光線射向平面鏡，已知入射線與平面鏡面的夾角為 $35^\\circ$，則入射線與反射線之間的夾角為多少度？",
@@ -286,7 +289,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一種光學鏡片在任何物距下，永遠只能產生「正立、縮小的虛像」？",
@@ -301,7 +304,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "某同學做凸透鏡成像實驗，當蠟燭距離透鏡 $30\\ \\text{cm}$ 時，在另一側距離透鏡 $30\\ \\text{cm}$ 的紙屏上得到清晰的像。若將蠟燭向透鏡移近至距離透鏡 $18\\ \\text{cm}$ 處，紙屏要如何移動才能再次得到清晰的像？且像有何變化？",
@@ -316,7 +319,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "關於白光通過三稜鏡產生色散現象的敘述，下列何者**正確**？",

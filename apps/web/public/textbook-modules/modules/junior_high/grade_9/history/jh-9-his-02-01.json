@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "history",
     "subject_name": "歷史",
     "unit_code": "2",
@@ -29,6 +30,7 @@
   "prerequisites": [
     "jh-9-his-01-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -71,7 +73,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-atlantic-revolutions-timeline",
+          "visual_id": "v1-1",
           "kind": "timeline",
           "caption": "圖 2-1-1：近代大西洋雙元革命與維也納體系演變時間軸",
           "events": [
@@ -105,7 +107,8 @@
               "title": "歐洲革命與《共產黨宣言》",
               "description": "全歐多國爆發爭取憲政與民族統一的革命；同年馬克思發表《共產黨宣言》。"
             }
-          ]
+          ],
+          "alt_text": "近代大西洋雙元革命與維也納體系演變時間軸"
         }
       ],
       "common_mistakes": [
@@ -120,7 +123,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：近代人權文獻的比較與辨識",
           "problem_md": "史家稱 1789 年《人權與公民權宣言》與 1804 年《拿破崙法典》雖誕生於動盪的法國大革命前後，卻成為現代西方民法與人權憲政的重要基礎。請問這兩者共同核心價值為何？",
           "solution_md": "1. 《人權宣言》強調生而自由平等、法律面前人人平等、言論自由與主權在民。\n2. 《拿破崙法典》將革命成果法制化，廢除貴族封建特權，明確保障**公民法律平等、宗教寬容與私有財產權**。\n3. 兩者共同落實了啟蒙運動對「自由、平等與法治」的追求，並隨拿破崙軍隊傳遍歐陸各國。",
@@ -170,7 +173,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-industrial-revolution-chain",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 2-1-2：工業革命背景、技術變革與社會思想反應圖",
           "alt_text": "展示英國工業革命有利條件如何推動工廠與都市化，並衍生勞資貧富問題與社會主義思潮",
@@ -189,7 +192,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：工業革命與城鄉人口結構變遷",
           "problem_md": "英國在 1750 年時約有 80％ 人口居住於鄉村，但到了 1851 年人口普查，英國成為人類歷史上第一個「都市人口超過鄉村人口」的國家。請問造成此一人口空間移動的最核心機制為何？",
           "solution_md": "1. **推力（鄉村）**：「圈地運動」將大片公有牧地圍起進行商業化農牧，使大量小農失去土地與生計。\n2. **拉力（城市）**：第一次工業革命後，使用**蒸汽機**的工廠集中於煤鐵產區或交通樞紐城市（如曼徹斯特、伯明罕），提供大量雇傭工作機會，使人口急速向都市集中。",
@@ -244,7 +247,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-new-imperialism-logic",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 2-1-3：工業革命推動新帝國主義與國際衝突之因果圖",
           "alt_text": "呈現第二次工業革命產能過剩與社會達爾文主義如何驅使列強瓜分亞非，並埋下第一次世界大戰衝突根源",
@@ -263,7 +266,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：義大利與德意志統一方式的異同分析",
           "problem_md": "19 世紀下半葉，義大利與德意志幾乎同時完成國家統一，但兩者在過程中與鄰國的互動頗有相似之處。請問兩國在統一過程中共同面對並擊敗了哪一個阻礙統一的歐陸強權？",
           "solution_md": "兩國共同對抗並擊敗的歐陸保守強權皆為**奧地利（奧匈帝國）**。\n1. **義大利**：薩丁尼亞首相加富爾聯合法國對奧作戰，收復北義倫巴底地區。\n2. **德意志**：普魯士首相俾斯麥為排除奧地利在德意志邦聯的影響力，發動「普奧戰爭」（1866 年），建立不含奧地利的「小德意志」統一帝國。",
@@ -274,7 +277,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "18 世紀中葉，英國率先爆發工業革命並獲得「世界工廠」的稱號。請問下列哪一項「不是」促使英國率先工業化的有利條件？",
@@ -289,7 +292,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "法國大革命期間頒布了《人權與公民權宣言》，北美殖民地獨立戰爭期間發表了《獨立宣言》。請問這兩份歷史文獻共同深受下列哪一場歐洲思潮的影響？",
@@ -304,7 +307,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "1884 年歐洲列強在柏林召開會議，約定各國若想在某塊大陸取得殖民地主權，必須實際派軍隊或官員進行「有效占領」，藉此避免列強互相開戰並加速瓜分該大陸。請問這場會議瓜分的主要對象是哪一洲？",
@@ -319,7 +322,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "某位 19 世紀政治家在議會演講時宣稱：「當代重大問題不是透過演說和多數決議就能解決的……而必須依靠鐵和血來解決。」在他的主導下，他的國家在短短數年間接連擊敗丹麥、奧地利與法國，成功建立強盛帝國。請問這位政治家是誰？",

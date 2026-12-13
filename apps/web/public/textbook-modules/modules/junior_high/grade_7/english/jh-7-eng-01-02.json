@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "1",
@@ -22,11 +23,12 @@
       "this/that",
       "108課綱"
     ],
-    "estimated_minutes": 40
+    "estimated_minutes": 50
   },
   "prerequisites": [
     "jh-7-eng-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -79,7 +81,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：冠詞綜合填空",
           "problem_md": "請在空格中填入 `a`、`an`、`the` 或打 `X`（不填）：\n1. That is ____ orange eraser. ____ eraser is from Japan.\n2. Kevin is ____ honest boy, and he is in ____ junior high school uniform.",
           "hint_md": "第 1 題第一次提到用不定冠詞，第二次提到改用定冠詞；第 2 題注意 `honest` 的 `h` 不發音，而 `junior` 以 /dʒ/ 子音開頭。",
@@ -160,7 +162,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：單數句改寫為複數句",
           "problem_md": "將下列單數句改為複數句（數字以外的名詞與動詞皆須配合改寫）：\n1. `The woman has a cute baby.` → 改為 `Two ...`\n2. `Look! A yellow leaf is on the box.` → 改為 `Look! Some ...`",
           "hint_md": "注意 `woman`、`baby`、`leaf`、`box` 的複數拼法，並同步調整動詞 `is → are`。",
@@ -226,10 +228,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-demonstratives-flow",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：指示代名詞問句與答句主詞轉換關係圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  Q[問句主詞] --> S1[單數: this <br/>/ that]\n  Q --> P1[複數: these <br/>/ those]\n  S1 --> A1[問物品答句用:<br/> It is / it is]\n  S1 --> A2[問人答句用:<br/> He/She is]\n  P1 --> A3[無論人物答句皆用:<br/> They are / they are]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  Q[問句主詞] --> S1[單數: this <br/>/ that]\n  Q --> P1[複數: these <br/>/ those]\n  S1 --> A1[問物品答句用:<br/> It is / it is]\n  S1 --> A2[問人答句用:<br/> He/She is]\n  P1 --> A3[無論人物答句皆用:<br/> They are / they are]",
+          "alt_text": "指示代名詞問句與答句主詞轉換關係圖"
         }
       ],
       "common_mistakes": [
@@ -240,7 +243,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：指示代名詞問答與單複數互換",
           "problem_md": "依提示作答或改寫：\n1. `Is that your notebook?`（請寫出肯定簡答與否定簡答）\n2. `What is this? It is a cherry.`（整組改為複數句）",
           "hint_md": "第 1 題 `that` 在簡答中必須換成 `it`；第 2 題 `this` 的複數是 `these`，`cherry` 去 y 加 `ies`。",
@@ -252,7 +255,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "My brother has ____ new watch and ____ old umbrella.",
@@ -267,7 +270,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "A: What are ____ over there?\nB: ____ are my father's tomato plants.",
@@ -282,7 +285,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "下列哪一組單字的複數形「全部正確」？",
@@ -297,7 +300,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "請填入正確的冠詞（`a` 或 `an`）：\nWe only have (1)____ hour to finish (2)____ useful report.",

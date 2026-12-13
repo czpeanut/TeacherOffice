@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "civics",
     "subject_name": "公民與社會",
     "unit_code": "1",
@@ -30,6 +31,7 @@
   "prerequisites": [
     "jh-8-civ-02-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -78,10 +80,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-market-failure",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：市場失靈類型與政府干預工具心智圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[市場失靈：價格機能失靈] --> B[外部性]\n  A --> C[公共財：非排他與共享]\n  A --> D[獨占與資訊不對稱]\n  B --> B1[外部成本：課稅與開罰]\n  B --> B2[外部效益：政府補貼獎勵]\n  C --> C1[搭便車問題：政府稅收提供]\n  D --> D1[公平交易法與商品檢驗]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[市場失靈：價格機能失靈] --> B[外部性]\n  A --> C[公共財：非排他與共享]\n  A --> D[獨占與資訊不對稱]\n  B --> B1[外部成本：課稅與開罰]\n  B --> B2[外部效益：政府補貼獎勵]\n  C --> C1[搭便車問題：政府稅收提供]\n  D --> D1[公平交易法與商品檢驗]",
+          "alt_text": "市場失靈類型與政府干預工具心智圖"
         }
       ],
       "common_mistakes": [
@@ -92,7 +95,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：外部性與政府對策判別",
           "problem_md": "為降低空氣污染與心血管疾病風險，政府一方面對超標排放黑煙的貨車與工廠徵收「空氣污染防制費」，另一方面對汰換老舊機車改購電動機車的民眾提供每輛 $7{,}000$ 元購車補助。請問這兩項政策分別是針對哪一種市場失靈現象？",
           "hint_md": "區分「損害他人（外部成本）」與「減少污染、造福大家（外部效益）」。",
@@ -164,7 +167,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：租稅分類與公平原則判斷",
           "problem_md": "阿哲一家週末開車走國道去台東旅遊，過程中發生了四筆支出：(甲) 繳交國道電子收費（ETC）通行費 $200$ 元；(乙) 在超商買飲料拿到統一發票，內含 $5\\%$ 營業稅；(丙) 上個月爸爸剛繳完的年度房屋稅；(丁) 爸爸在便利商店因違規停車被開罰單 $900$ 元。請判斷：(1) 哪一項最符合「受益原則」？ (2) 哪一項屬於「間接稅（消費稅）」？ (3) 哪一項不屬於租稅收入？",
           "hint_md": "先區分「規費／使用費」、「罰鍰」與「稅收（消費稅 vs. 財產稅）」。",
@@ -210,7 +213,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-exchange-rate",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-2-2：新臺幣升值與貶值對臺灣進出口影響對照圖",
           "alt_text": "左右對照卡片圖，左側說明新台幣升值有利進口不利出口，右側說明新台幣貶值有利出口不利進口",
@@ -229,7 +232,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：匯率波動對不同族群之損益計算",
           "problem_md": "近期外匯市場上，美元兌新臺幣匯率從「$1$ 美元 $= 30$ 元新臺幣」變動為「$1$ 美元 $= 32$ 元新臺幣」。若有一家臺灣精密機械出口商在美國賣出價值 $10$ 萬美元的機器；同時有一位小美準備購買一台定價 $1{,}000$ 美元的美國進口筆電。請問：(1) 新臺幣是升值還是貶值？ (2) 兩人在匯率變動後換算成新臺幣分別多賺或少付（多付）多少元？",
           "hint_md": "分別以 $30$ 與 $32$ 乘以美元金額，比較新臺幣金額的變化。",
@@ -241,7 +244,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "夜晚街道上的路燈照亮所有經過的行人與車輛，無法阻擋沒繳稅的人享受照明，而且多一個人走過路燈下也不會減少其他人得到的亮光。在經濟學上，路燈屬於哪一種財貨？為何主要由政府提供？",
@@ -256,7 +259,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "我國現行「綜合所得稅」依據個人所得高低區分不同稅率級距（所得愈高者適用稅率愈高）。此種稅制設計最主要體現下列哪一項課稅原則與功能？",
@@ -271,7 +274,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "根據新聞報導：「受全球資金流動影響，新臺幣兌美元匯率由一個月前的 $1$ 美元兌 $32.5$ 元新臺幣，一路走強至今日的 $1$ 美元兌 $30.5$ 元新臺幣。」若不考慮其他因素，此波匯率變動對下列哪一類對象最有利？",
@@ -286,7 +289,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "某國政府為了協助國內剛起步的電動車產業抵禦外國低價電動車競爭，決定宣布對進口電動車「每年僅開放 $5{,}000$ 輛進入國內販售，超過數量即禁止進口」。請問該國政府採取了哪一種貿易保護措施？",

@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "3",
@@ -21,11 +22,12 @@
       "去分母",
       "108課綱"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 40
   },
   "prerequisites": [
     "jh-7-math-03-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -69,7 +71,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-balance-scale",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 3-2-1：以天平模型直觀理解等量公理求解 2x + 3 = 11",
           "alt_text": "兩個平衡天平圖示，左圖顯示 2x+3 平衡於 11，右圖顯示兩邊同減 3 後 2x 平衡於 8",
@@ -84,7 +86,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：已知方程式的解反求係數",
           "problem_md": "已知 $x = -2$ 是方程式 $3x + a = 2(x - 1)$ 的解，求 $a$ 的值。",
           "hint_md": "方程式的解代入原方程式必使等號成立，直接把 $x = -2$ 代入變成關於 $a$ 的方程式！",
@@ -140,7 +142,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：含分數與常數項的方程式求解",
           "problem_md": "解方程式 $\\frac{2x - 1}{3} - 1 = \\frac{x + 3}{2}$。",
           "hint_md": "兩邊每一項同乘 $[3, 2] = 6$，別忘了中間的 $1$ 也要乘 $6$！",
@@ -148,7 +150,7 @@
           "answer_md": "$x=17$"
         },
         {
-          "example_id": "ex-03",
+          "example_id": "e2-2",
           "title": "範例 3：含小數分式的方程式求解",
           "problem_md": "解方程式 $\\frac{0.3x - 0.2}{0.5} + 2 = \\frac{x + 4}{5}$。",
           "solution_md": "1. 先將左側第一項的分子、分母同乘 $10$ 化整（$2$ 與右側不動）：\n$$\\frac{3x - 2}{5} + 2 = \\frac{x + 4}{5}$$\n2. 等號兩邊每一項同乘 $5$ 去分母：\n$$(3x - 2) + 10 = x + 4$$\n3. 整理並求解：\n$$3x + 8 = x + 4 \\implies 2x = -4 \\implies x = -2$$",
@@ -159,7 +161,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "解一元一次方程式 $5x - 7 = 2x + 8$，得 $x$ 的值為何？",
@@ -174,7 +176,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "解方程式 $3(x - 4) = -2(x + 1)$，則 $x = $ ____。",
@@ -183,7 +185,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "若 $x = 3$ 是方程式 $ax - 5 = 2x + 1$ 的解，則 $a$ 的值為何？",
@@ -198,7 +200,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "解一元一次方程式 $\\frac{x + 2}{4} - \\frac{2x - 1}{6} = 1$。",

@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "geography",
     "subject_name": "地理",
     "unit_code": "1",
@@ -22,11 +23,12 @@
       "聖嬰現象",
       "108課綱"
     ],
-    "estimated_minutes": 60
+    "estimated_minutes": 35
   },
   "prerequisites": [
     "jh-7-geo-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -110,14 +112,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-landform-forces",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：內營力與外營力交互作用塑造地形之動態循環",
           "alt_text": "內營力抬升地表，外營力風化侵蝕搬運堆積趨向均衡",
           "code": "flowchart TD\n  A[內營力: <br/>板塊碰撞 / 火山 / 斷層] --> B[地表隆起: 山脈與高低落差]\n  B --> C[外營力啟動: 物理與化學風化]\n  C --> D[侵蝕與搬運:<br/> 河流 / 冰河 / 風 / 波浪]\n  D --> E[低窪處堆積:<br/> 沖積扇 / 平原 / 三角洲]"
         },
         {
-          "visual_id": "vis-river-landforms",
+          "visual_id": "v1-2",
           "kind": "svg",
           "caption": "圖 1-2-2：曲流凹岸侵蝕／凸岸堆積（左）與地殼抬升形成多階河階剖面（右）",
           "alt_text": "左側顯示河流曲流的水流方向，凹岸侵蝕陡峭、凸岸堆積平緩；右側顯示兩側對稱的階梯狀河階剖面",
@@ -136,7 +138,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：曲流聚落選址與防災判讀",
           "problem_md": "臺灣某河川中游呈現明顯的「$\\text{S}$」形曲流。地方政府計畫在河岸旁興建觀光自行車道與橋墩，並評估兩側村莊的邊坡安全。請問：（1）甲村位於水流急衝的凹岸側，乙村位於沙洲廣布的凸岸側，哪一個村莊最需要優先興建護岸堤防？（2）長遠來看，若洪水沖斷曲流頸部，截彎取直後會留下何種地形？",
           "hint_md": "回想離心力與河水流速對曲流兩岸的作用差異：凹岸為攻擊坡、凸岸為滑走坡。",
@@ -233,14 +235,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-planetary-winds",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-2-3：北半球氣壓帶、行星風系與季節移動影響帶示意圖",
           "alt_text": "呈現赤道0度至極地90度的氣壓帶、東北信風、盛行西風與極地東風方向",
           "code": "<svg viewBox=\"0 0 580 240\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <rect x=\"10\" y=\"10\" width=\"560\" height=\"220\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <!-- Latitude horizontal lines -->\n  <line x1=\"70\" y1=\"42\" x2=\"340\" y2=\"42\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"70\" y1=\"92\" x2=\"340\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"70\" y1=\"148\" x2=\"340\" y2=\"148\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"70\" y1=\"202\" x2=\"340\" y2=\"202\" stroke=\"#334155\" stroke-width=\"2\"/>\n\n  <!-- Latitude Labels -->\n  <text x=\"60\" y=\"46\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">90°N</text>\n  <text x=\"60\" y=\"96\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">60°N</text>\n  <text x=\"60\" y=\"152\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">30°N</text>\n  <text x=\"60\" y=\"206\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">0° 赤道</text>\n\n  <!-- Pressure labels -->\n  <rect x=\"85\" y=\"30\" width=\"96\" height=\"22\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\"/>\n  <text x=\"133\" y=\"45\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e40af\">極地高壓 (H)</text>\n\n  <rect x=\"85\" y=\"80\" width=\"96\" height=\"22\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/>\n  <text x=\"133\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#991b1b\">副極地低壓 (L)</text>\n\n  <rect x=\"85\" y=\"136\" width=\"96\" height=\"22\" rx=\"4\" fill=\"#ffedd5\" stroke=\"#ea580c\"/>\n  <text x=\"133\" y=\"151\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#9a3412\">副熱帶高壓 (H)</text>\n\n  <rect x=\"85\" y=\"190\" width=\"96\" height=\"22\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/>\n  <text x=\"133\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#991b1b\">ITCZ 赤道低壓 (L)</text>\n\n  <!-- Wind arrows (Coriolis deflects right in NH) -->\n  <!-- Polar Easterlies -->\n  <line x1=\"275\" y1=\"54\" x2=\"225\" y2=\"78\" stroke=\"#0284c7\" stroke-width=\"2.5\"/>\n  <polygon points=\"220,80 227,71 231,79\" fill=\"#0284c7\"/>\n  <text x=\"285\" y=\"69\" font-size=\"11\" font-weight=\"bold\" fill=\"#0369a1\">極地東風</text>\n\n  <!-- Westerlies -->\n  <line x1=\"220\" y1=\"134\" x2=\"275\" y2=\"106\" stroke=\"#15803d\" stroke-width=\"2.5\"/>\n  <polygon points=\"280,104 273,113 269,105\" fill=\"#15803d\"/>\n  <text x=\"285\" y=\"122\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">盛行西風 (西南風)</text>\n\n  <!-- NE Trade Winds -->\n  <line x1=\"275\" y1=\"162\" x2=\"225\" y2=\"188\" stroke=\"#b45309\" stroke-width=\"2.5\"/>\n  <polygon points=\"220,190 227,181 231,189\" fill=\"#b45309\"/>\n  <text x=\"285\" y=\"178\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">東北信風</text>\n\n  <!-- Right Info Box -->\n  <rect x=\"398\" y=\"30\" width=\"158\" height=\"182\" rx=\"6\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"477\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">季移與氣候關鍵</text>\n  <text x=\"410\" y=\"78\" font-size=\"11\" fill=\"#334155\">• 6月太陽直射北回歸線</text>\n  <text x=\"418\" y=\"96\" font-size=\"11\" fill=\"#dc2626\" font-weight=\"bold\">→ 全體氣壓風帶北移</text>\n  <text x=\"410\" y=\"124\" font-size=\"11\" fill=\"#334155\">• 12月太陽直射南回歸線</text>\n  <text x=\"418\" y=\"142\" font-size=\"11\" fill=\"#2563eb\" font-weight=\"bold\">→ 全體氣壓風帶南移</text>\n  <text x=\"410\" y=\"172\" font-size=\"11\" fill=\"#334155\">• 30°~40° 西岸地中海區：</text>\n  <text x=\"418\" y=\"190\" font-size=\"11\" fill=\"#7c2d12\" font-weight=\"bold\">夏副高乾、冬西風濕</text>\n</svg>"
         },
         {
-          "visual_id": "vis-foehn-effect",
+          "visual_id": "v2-2",
           "kind": "svg",
           "caption": "圖 1-2-4：地形雨與背風坡焚風（Foehn）絕熱溫度變化示意圖",
           "alt_text": "氣流由左側迎風坡上升成雲降水，以濕絕熱率每100公尺降0.5度；右側背風坡下沉，以乾絕熱率每100公尺升1度，形成高溫乾燥焚風",
@@ -259,7 +261,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：背風坡焚風溫度推算",
           "problem_md": "某股濕潤海風吹向一座高 $2{,}000$ 公尺的山脈，在迎風坡山腳（海拔 $0\\ \\text{m}$）時氣溫為 $26^\\circ\\text{C}$。氣流上升至海拔 $1{,}000\\ \\text{m}$ 時達到飽和開始成雲降雨，並持續翻越 $2{,}000\\ \\text{m}$ 山頂，隨後沿背風坡直下抵達海拔 $0\\ \\text{m}$ 的平原。若乾絕熱率為 $1.0^\\circ\\text{C}/100\\text{m}$，濕絕熱率為 $0.5^\\circ\\text{C}/100\\text{m}$，請問背風坡山腳的氣溫為幾度？",
           "hint_md": "分三段計算溫度：（1）迎風坡 $0 \\rightarrow 1{,}000\\ \\text{m}$ 未成雲（乾絕熱降溫）；（2）迎風坡 $1{,}000 \\rightarrow 2{,}000\\ \\text{m}$ 成雲（濕絕熱降溫）；（3）背風坡 $2{,}000 \\rightarrow 0\\ \\text{m}$ 下沉（全程乾絕熱增溫）。",
@@ -271,7 +273,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "臺灣東部花蓮秀姑巒溪下游在切穿海岸山脈後，展現了典型的「河川襲奪（搶水）」地貌，並使原北流的古河道形成水系斷離。造成河川襲奪現象最關鍵的河流作用為何？",
@@ -286,7 +288,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "某地區氣候資料顯示：1 月均溫為 $24^\\circ\\text{C}$、月降水量僅 $12\\ \\text{mm}$；7 月均溫為 $11^\\circ\\text{C}$、月降水量達 $135\\ \\text{mm}$。請問該地區最可能位於下列何處？",
@@ -301,7 +303,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "當強烈「聖嬰現象（El Niño）」發生時，下列關於太平洋東、西兩岸環境變化的敘述，何者正確？",
@@ -316,7 +318,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "南美洲西岸緯度約 $20^\\circ\\text{S}$ 的阿他加馬沙漠被稱為世界最乾燥的沙漠，而同緯度非洲東岸或南美洲東岸卻有大片森林分布。造成南美西岸極端乾燥的成因組合，**不包括**下列何者？",

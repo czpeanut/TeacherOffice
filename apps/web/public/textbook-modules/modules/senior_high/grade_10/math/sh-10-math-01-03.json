@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "1",
@@ -22,11 +23,12 @@
       "首數與尾數",
       "108課綱"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 45
   },
   "prerequisites": [
     "sh-10-math-01-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -75,7 +77,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-exponent-extension",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-3-1：指數從正整數擴充至實數的演進與底數限制",
           "alt_text": "正整數指數（任意實數底）擴充至零與負整數（非零底），再擴充至有理數與實數（正實數底）",
@@ -90,7 +92,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：分數指數與根式混合運算",
           "problem_md": "化簡並計算：$\\left(27^{\\frac{2}{3}} \\times 9^{-\\frac{1}{2}}\\right) \\div \\left(\\frac{1}{3}\\right)^{-2} + \\sqrt[3]{2\\sqrt{2}}$。",
           "hint_md": "全部統一化成以 $3$ 或 $2$ 為底的指數再進行次方加減。",
@@ -98,7 +100,7 @@
           "answer_md": "$\\dfrac{1}{3}+\\sqrt{2}$"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：指數對稱式求值",
           "problem_md": "已知 $a > 0$ 且 $a^{\\frac{1}{2}} + a^{-\\frac{1}{2}} = 3$，求 $a + a^{-1}$ 與 $a^2 + a^{-2}$ 的值。",
           "hint_md": "利用 $(u + u^{-1})^2 = u^2 + u^{-2} + 2$ 逐層平方。",
@@ -154,7 +156,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-log-characteristic",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-3-2：常用對數首數 n 與尾數 log a 的轉換與判讀架構",
           "alt_text": "展示 log x = n + log a 如何對應科學記號 a × 10^n，分別由首數 n 決定位數/小數位，由尾數 log a 決定最高位數字",
@@ -169,7 +171,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：常用對數估算大數的位數與最高位數字",
           "problem_md": "已知 $\\log 2 \\approx 0.3010$，$\\log 3 \\approx 0.4771$，試求 $6^{20}$ 是幾位數？且其最高位數字為何？",
           "hint_md": "先求 $\\log(6^{20}) = 20(\\log 2 + \\log 3)$，拆出整數首數與非負小數尾數。",
@@ -177,7 +179,7 @@
           "answer_md": "$16$ 位數，最高位數字 $3$"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：負對數（純小數）的首數與尾數轉換",
           "problem_md": "已知 $\\log 2 \\approx 0.3010$，$\\log 3 \\approx 0.4771$，求 $\\left(\\frac{1}{5}\\right)^{15}$ 在小數點後第幾位開始出現不為 $0$ 的數字？且該數字為何？",
           "hint_md": "注意 $\\log 5 = 1 - \\log 2 \\approx 0.6990$，負數小數務必借位把尾數變成正數！",
@@ -189,7 +191,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "計算 $\\left(\\frac{8}{27}\\right)^{-\\frac{2}{3}} \\times \\left(2\\frac{1}{4}\\right)^{\\frac{1}{2}}$ 的值為何？",
@@ -204,7 +206,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "已知 $a > 0$，化簡 $\\sqrt{a\\sqrt[3]{a\\sqrt{a}}} = a^k$，則有理數 $k = $？",
@@ -214,7 +216,7 @@
       "answer_display": "$\\dfrac{3}{4}$"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "設正實數 $x$ 滿足 $\\log x = -3.1549$，已知 $\\log 7 \\approx 0.8451$，則 $x$ 的科學記號表示法最接近下列何者？",
@@ -229,7 +231,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "設 $3^{100}$ 為 $a$ 位數，已知 $\\log 3 \\approx 0.4771$，$\\log 5 \\approx 0.6990$，求 $a$ 的值，並問 $3^{100}$ 的最高位數字為何？",

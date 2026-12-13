@@ -1,0 +1,355 @@
+{
+  "id": "sh-12-eng-02-01",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "下",
+    "course_type": "部定必修",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "2",
+    "unit_title": "第六冊：學測英文翻譯與作文實戰",
+    "section_code": "2-1",
+    "section_title": "高中英文翻譯與看圖／引導式作文結構實戰",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "高三英文",
+      "第六冊",
+      "學測翻譯",
+      "英文作文",
+      "看圖寫作",
+      "引導式作文"
+    ],
+    "estimated_minutes": 65
+  },
+  "learning_objectives": [
+    "能運用「斷句抓主幹 $\\rightarrow$ 定時態語態 $\\rightarrow$ 選核心片語 $\\rightarrow$ 修飾語歸位」四步驟，寫出零嚴重文法錯誤的學測中譯英句子",
+    "能掌握學測英文作文四大評分指標（內容、組織、文法句構、字彙拼字），並建構看圖寫作與引導式作文的兩段式黃金架構",
+    "能運用分詞構句、關係子句、轉折詞與精準動詞，將平淡單句升級為 16 分以上的高分段落"
+  ],
+  "prerequisites": [],
+  "prerequisite_notes": [
+    "高中三大子句（名詞、形容詞、副詞子句）與分詞構句基礎",
+    "英文基本時態（現在簡單、過去簡單、現在完成、未來式）正確運用"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：學測中譯英高分拆解步驟與零失分檢核",
+      "highlight_box": {
+        "label": "翻譯黃金口訣",
+        "content_md": "**「先找主詞與動詞，後放時間與地點；中文『是／有』別亂譯，主動被動要看清！」**\n學測中譯英每題 4 分（兩題共 8 分），採「以小題為單位、扣分制」（每個小錯扣 0.5 分）。確保**主詞動詞一致、時態正確、名詞單複數無誤**，就能穩拿 7 分以上！"
+      },
+      "markdown_content": "台灣學生寫中譯英最常犯的錯誤是「逐字硬翻」（Word-for-word translation），導致語序混亂或出現「雙動詞」。建議依以下四步驟拆解中文題目：\n\n1. **步驟一：斷句找主幹（S + V + O）**：\n   - 先找出全句真正的「主詞」與「主要動詞」。若中文出現兩個動作，必須決定哪一個當主要動詞，另一個改為**不定詞 `to V`**、**分詞 `V-ing`** 或以**連接詞**連接。\n   - 避雷：中文常說「**台灣有很多夜市**」，切忌寫成 *Taiwan has many night markets*（較中式），地道寫法應為 ***There are** many night markets in Taiwan*。\n\n2. **步驟二：判定時態與語態**：\n   - **普遍事實／習慣／社會現象** $\\rightarrow$ 現在簡單式（或現在完成式表「近年來已經……」：`In recent years, ... has/have + p.p.`）。\n   - **過去特定事件** $\\rightarrow$ 過去簡單式。\n   - **事物當主詞** $\\rightarrow$ 優先檢查是否為**被動語態**（如「這項政策已被廣泛實施」 $\\rightarrow$ *has been widely implemented*）。\n\n3. **步驟三：套用高頻學測翻譯句型**：\n   - `It is + adj. + for sb. to V`（對某人而言做某事是……的）\n   - `Not only + 助動詞 + S + V, but ... also ...`（不僅……而且……）\n   - `The + 比較級..., the + 比較級...`（越……越……）\n   - `With + N + V-ing / p.p.`（隨著……）\n\n4. **步驟四：交卷前 15 秒檢查清單**：\n   - 可數名詞單數不可裸奔（必加 `a/an/the` 或改複數 `-s`）；第三人稱單數動詞加 `-s`；拼字正確。",
+      "tables": [
+        {
+          "caption": "學測中譯英常見中式英文（Chinglish）與地道修正對照表",
+          "headers": [
+            "中文常見說法",
+            "常見錯誤譯法（Chinglish）",
+            "高分地道英文譯法"
+          ],
+          "rows": [
+            [
+              "雖然……但是……",
+              "*Although* ..., *but* ...（連接詞重複）",
+              "**Although** ..., ...（或 ..., **but** ...，只留一個）"
+            ],
+            [
+              "因為……所以……",
+              "*Because* ..., *so* ...（連接詞重複）",
+              "**Because** ..., ...（或 ..., **so** ...，只留一個）"
+            ],
+            [
+              "隨著科技進步",
+              "*Follow* technology progress",
+              "**With** the advancement of technology / **As** technology advances"
+            ],
+            [
+              "吸引很多觀光客",
+              "*attract* very *many* tourists",
+              "**attract** a large number of tourists / **draw** crowds of visitors"
+            ],
+            [
+              "養成……的習慣",
+              "*train* a habit of...",
+              "**develop / form** a habit of V-ing"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "mermaid",
+          "caption": "圖 2-1-1：學測中譯英四步解題流程圖",
+          "alt_text": "學測中譯英四步解題流程圖",
+          "code": "flowchart TD\n  A[1. 劃出主詞<br/>S 與動詞 V] --> B[2. 判定時態與主被動]\n  B --> C[3. 填入核心單字與片語]\n  C --> D[4. 檢查冠詞<br/>/ 單複數 / 拼字]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "受中文「雖然……但是……」、「因為……所以……」習慣影響，在英文同一句中同時寫出 `Although... but...` 或 `Because... so...`。",
+          "correction": "英文的 `although` 與 `but`、`because` 與 `so` 屬於不同類連接詞，**絕對不能同時出現在同一句中**，必須擇一保留。"
+        },
+        {
+          "myth": "將「我非常喜歡看電影」直接翻成 *I very like watching movies.*。",
+          "correction": "`very` 只能修飾形容詞或副詞，不能直接修飾一般動詞 `like`；應改為 *I like watching movies **very much / a lot*** 或 *I **really** enjoy watching movies.*"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：近年現象（現在完成式）與修飾語處理",
+          "problem_md": "請將下列中文翻譯成通順的英文：\n**「近年來，隨著線上購物的普及，越來越多消費者習慣在家比較不同產品的價格。」**",
+          "hint_md": "「近年來」用 `In recent years` 搭配現在完成式或現在簡單式；「隨著……普及」可用 `with the popularity of...`；「習慣……」用 `be used to V-ing` 或 `have become accustomed to V-ing`。",
+          "solution_md": "**參考譯文：**\n*In recent years, with the growing popularity of online shopping, more and more consumers have become accustomed to comparing the prices of different products at home.*\n\n**採分關鍵點：**\n1. `In recent years` + `have become accustomed to`（時態呼應）。\n2. `with the growing popularity of...`（精簡介系詞片語，避免雙動詞）。\n3. `to comparing`（`accustomed to` 的 `to` 為介系詞，後必接動名詞 `comparing`）。",
+          "answer_md": "In recent years, with the growing popularity of online shopping, more and more consumers have become accustomed to comparing the prices of different products at home."
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：虛主詞與因果／目的句型翻譯",
+          "problem_md": "請將下列中文翻譯成通順的英文：\n**「對青少年而言，培養良好的時間管理能力以平衡課業與休閒活動是很重要的。」**",
+          "hint_md": "套用 `It is essential/important for teenagers to...`，並用 `in order to` 或 `to balance...` 表目的。",
+          "solution_md": "**參考譯文：**\n*It is important for teenagers to develop good time-management skills in order to balance their schoolwork and leisure activities.*\n\n**採分關鍵點：**\n1. `It is important for teenagers to...`（虛主詞句型準確）。\n2. 「培養能力」用 `develop ... skills`（避免中式 `train ability`）。\n3. `balance A and B`（平衡 A 與 B 搭配正確）。",
+          "answer_md": "It is important for teenagers to develop good time-management skills in order to balance their schoolwork and leisure activities."
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：看圖寫作與引導式作文兩段式黃金架構",
+      "highlight_box": {
+        "label": "學測作文架構心法",
+        "content_md": "**「第一段抓緊題幹核心（敘事起承／論點立場），第二段展現轉折與深度（結局反思／具體例證）！」**\n學測英文作文滿分 20 分（內容 5、組織 5、文法句構 5、字彙拼字 5），篇幅建議寫滿 **150–200 字**（兩大段各約 4–6 句），切忌第一段寫得過長而導致第二段草草收尾。"
+      },
+      "markdown_content": "學測英文作文主要分為**看圖寫作（Picture-based Narrative）**與**引導式／主題論說文（Guided / Argumentative Essay）**兩大類型，兩者皆須嚴守清楚的兩段式結構：\n\n1. **看圖寫作（常見三格圖＋第四格問號，或雙圖對比）**：\n   - **第一段（描述圖面情境＋衝突發生）**：\n     - 交代時間、地點、人物與事件起因（多用**過去式**與**過去進行式**）。\n     - 善用感官細節與動作描寫，不要只是流水帳（例：不寫 *He was angry*，改寫 *His face turned red with frustration*）。\n   - **第二段（問題解決＋結局與省思）**：\n     - 若最後一格是問號，必須先明確寫出合理且正面的解決方案（轉折）。\n     - 結尾用 1–2 句帶出故事給主角或讀者的啟示（Lesson learned），與第一段首尾呼應。\n\n2. **引導式／主題論說文（如二選一立場、現象分析＋解決方法）**：\n   - **第一段（破題背景＋明確立場＋理由一）**：\n     - 1 句引出主題背景（Hook），第 2 句明確表態（Thesis Statement：直接回答題目要求，切勿模稜兩可）。\n     - 提出第一個核心論點並附具體例子或經驗（`First and foremost, ... For instance, ...`）。\n   - **第二段（理由二或讓步反駁＋具體做法＋強有力結語）**：\n     - 提出第二個論點（`Furthermore, ...`）或依題目要求說明具體做法／解決方案。\n     - 用 1 句總結全文立場（`In conclusion, ...` / `Ultimately, ...`），重申核心價值。",
+      "tables": [
+        {
+          "caption": "看圖寫作 vs. 引導式作文兩段式結構與時態配置表",
+          "headers": [
+            "作文類型",
+            "第一段任務與時態",
+            "第二段任務與時態",
+            "高分關鍵要訣"
+          ],
+          "rows": [
+            [
+              "看圖寫作（故事敘述）",
+              "人物背景 + 事件起因 + 衝突（過去簡單式 / 過去進行式）",
+              "轉折處理 + 結局（過去式）+ 心得啟示（現在式）",
+              "細節描寫生動、時間轉折自然、問號格合理收尾"
+            ],
+            [
+              "雙圖對比（現象比較）",
+              "客觀描述兩張圖片的關鍵差異與背後現象（現在式為主）",
+              "表達個人看法、偏好理由或改善建議（現在式 / 未來式）",
+              "第一段忌漏寫任一圖特徵；第二段緊扣自身理由"
+            ],
+            [
+              "引導式論說文",
+              "主題背景 + 明確立場（Thesis）+ 理由一與舉例（現在式）",
+              "理由二（或個人經驗／建議）+ 總結（現在式為主）",
+              "立場明確、論點有具體實例支撐、不離題"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 2-1-2：學測英文作文兩段式黃金規劃圖",
+          "alt_text": "學測英文作文兩段式黃金規劃圖",
+          "code": "flowchart TD\n  A[審題 2 分鐘：<br/>圈出所有題目要求] --> B[第一段：80-100 字]\n  A --> C[第二段：80-100 字]\n  B --> D[看圖：起承轉合衝突<br/>論說：立場 + 理由一 + 例證]\n  C --> E[看圖：合理結局 + 省思<br/>論說：理由二/建議 + 結論]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看圖寫作時，第一段寫故事用過去式，寫到一半突然變成現在式（時態跳來跳去）。",
+          "correction": "敘事故事（看圖寫作）原則上**全篇故事主體統一使用過去式**，僅有在第二段最後「發表普世心得或格言」時才轉回現在簡單式。"
+        },
+        {
+          "myth": "主題論說文只寫「空泛大道理」（如 *It is very good for us because it helps us a lot.*），缺乏具體細節。",
+          "correction": "「內容」要拿 4–5 分，必須具備**具體實例**（例如：具體科目、社團經驗、生活場景或真實社會現象），避免空洞套話。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：引導式作文第一段「破題與立場句」示範",
+          "problem_md": "題目要求：*說明高中生是否應該在課後從事打工（part-time jobs），第一段說明你的立場與原因。*\n請寫出一段具備「Hook + 明確立場 + 主題句」的開頭（約 3 句）。",
+          "hint_md": "先帶出現象，接著用 `In my view / From my perspective` 明確表態，再開啟第一個理由。",
+          "solution_md": "**高分示範：**\n*Nowadays, taking a part-time job after school has become increasingly common among high school students. From my perspective, working part-time brings far more benefits than drawbacks, provided it does not interfere with academic studies. First and foremost, a part-time job offers students invaluable real-world experience that cannot be learned from textbooks.*\n\n**亮點解析：** 首句破題簡潔；第二句以 `provided...`（只要不影響課業）展現思辨成熟度；第三句自然銜接第一個理由並使用關係子句補充。",
+          "answer_md": "Hook 點出打工普遍，接著表明立場（利大於弊，但不可影響課業），再以第一個理由（實務經驗）作主題句（示範答案）"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：看圖寫作「動作與情緒具體化」改寫",
+          "problem_md": "將平淡的流水帳句子升級為具畫面感的敘事句：\n原句：*Tom missed the bus. He was very sad and worried because he had an important exam.*",
+          "hint_md": "運用分詞構句與具體肢體／表情描寫取代單純的 `was very sad`。",
+          "solution_md": "**高分升級句：**\n*Watching the bus pull away from the stop, Tom felt his heart sink, as he was scheduled to take a crucial midterm exam in twenty minutes.*\n\n**亮點解析：** 用分詞構句 `Watching the bus pull away...` 開頭營造動態畫面，並以 `felt his heart sink`（心頭一沉）生動傳達焦慮感，同時自然帶出時間緊迫性。",
+          "answer_md": "Watching the bus pull away from the stop, Tom felt his heart sink, as he was scheduled to take a crucial midterm exam in twenty minutes."
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：句型升級與轉折詞精準運用（16+ 高分關鍵）",
+      "highlight_box": {
+        "label": "高分秘訣",
+        "content_md": "**「長短句交錯，每段至少展現 2 種進階句型！」**\n全篇只寫 `S + V + O` 單句即使零錯誤也只能拿 12–13 分；若能自然融入**分詞構句、非限定關係子句、虛受詞 `it`、或強調／倒裝句**，並搭配精準轉折詞，句構與字彙分數將大幅躍升！"
+      },
+      "markdown_content": "在確保文法正確的前提下，適度進行「句型升級」與「詞彙精準化」是衝刺作文 16–18 分的關鍵：\n\n1. **四大高實用度作文升級句型**：\n   - **分詞構句（簡潔有力）**：*Realizing the mistake he had made, Kevin apologized immediately.*\n   - **非限定關係子句 `, which`（延伸評論）**：*Many teens spend hours scrolling short videos, **which** gradually shortens their attention span.*\n   - **強調句 `It is ... that ...`（凸顯重點）**：***It is** mutual respect **that** keeps a friendship alive.*\n   - **負向副詞倒裝（論說文強化語氣）**：***Not only does** reading broaden our horizons, **but** it **also** sharpens our critical thinking.*\n\n2. **高頻基礎詞彙升級替換**：\n   - `important` $\\rightarrow$ `crucial / essential / vital / indispensable`\n   - `many` $\\rightarrow$ `numerous / a growing number of / a wide range of`\n   - `cause / make` $\\rightarrow$ `lead to / result in / give rise to / foster`\n   - `very good` $\\rightarrow$ `remarkable / beneficial / rewarding`\n   - `solve a problem` $\\rightarrow$ `address / tackle / resolve an issue`",
+      "tables": [
+        {
+          "caption": "作文段落功能轉折詞（Transitions）精選分類表",
+          "headers": [
+            "邏輯功能",
+            "基礎級（少用）",
+            "高分進階替換詞（優先使用）"
+          ],
+          "rows": [
+            [
+              "列舉／遞進",
+              "`First, Second, Also`",
+              "`First and foremost,`, `Moreover,`, `In addition,`, `Furthermore,`"
+            ],
+            [
+              "轉折／對比",
+              "`But`（放句首過於口語）",
+              "`However,`, `Nevertheless,`, `On the other hand,`, `Conversely,`"
+            ],
+            [
+              "舉例說明",
+              "`For example,`",
+              "`For instance,`, `Take ... for example,`, `To illustrate,`"
+            ],
+            [
+              "因果推論",
+              "`So`（放句首過於口語）",
+              "`Therefore,`, `Consequently,`, `As a result,`, `Hence,`"
+            ],
+            [
+              "總結收尾",
+              "`In the end,`",
+              "`In conclusion,`, `To sum up,`, `Ultimately,`, `All things considered,`"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 2-1-3：單句升級為高分複合句三路徑",
+          "alt_text": "單句升級為高分複合句三路徑",
+          "code": "flowchart TD\n  A[兩個平淡簡單句] --> B[路徑一：改為分詞構句<br/>V-ing..., S + V]\n  A --> C[路徑二：改為<br/>, which 非限定子句]\n  A --> D[路徑三：改為 Not only 倒裝<br/>或 It is... that 強調句]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "為了衝高分而硬塞背來的艱深單字或超長倒裝句，結果詞性錯誤或主詞動詞不一致。",
+          "correction": "閱卷老師重視**「自然且正確的多樣性」**。寧可用精準且百分之百拼對的中高階字彙（如 `crucial`, `address`, `foster`），也不要冒險寫出拼錯或搭配錯誤的冷僻字。"
+        },
+        {
+          "myth": "把 `So` 或 `But` 放在段落句首，或在句子中間直接用 `, however,` 連接兩個獨立句子（犯逗號拼接錯誤）。",
+          "correction": "`However` 與 `Therefore` 是**副詞**而非連接詞！連接兩個獨立子句時，前方必須用**句號（`.`）或分號（`;`）**，例如：`...; however, ...`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：兩句合併與分詞構句升級",
+          "problem_md": "請將下列兩句平淡單句合併為一句具高級感的主從或分詞構句：\n*He finished all his homework early. Then he helped his mother prepare dinner.*",
+          "hint_md": "兩動作有先後順序，且主詞皆為 `He`，可使用完成式分詞構句 `Having + p.p., ...`。",
+          "solution_md": "**升級示範：**\n***Having finished** all his homework early, he helped his mother prepare dinner.*\n\n**解析：** 利用 `Having + p.p.` 清楚表達「先完成作業、後幫忙煮飯」的先後時間關係，使句構緊湊流暢。",
+          "answer_md": "Having finished all his homework early, he helped his mother prepare dinner."
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：轉折副詞標點修正與語氣強化",
+          "problem_md": "找出下列作文句子中的標點與字彙問題，並改寫為高分版本：\n*Many students use AI to write essays, however, this will make their thinking ability very bad.*",
+          "hint_md": "修正 `however` 前方的逗號拼接錯誤，並將 `make their thinking ability very bad` 替換為精準動詞片語。",
+          "solution_md": "**高分改寫：**\n*Many students rely on AI to draft their essays**; however,** this habit may gradually **weaken / undermine** their critical thinking skills.*\n\n**解析：** 1. `however` 前方改用分號（`;`）；2. `use` 升級為 `rely on`；3. `make ... very bad` 精準替換為 `weaken / undermine their critical thinking skills`。",
+          "answer_md": "Many students rely on AI to draft their essays; however, this habit may gradually weaken their critical thinking skills."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一句中譯英沒有犯「中式英文（Chinglish）」或連接詞重複的錯誤？\n原句：「雖然這項計畫面臨許多困難，但團隊成員並未放棄。」",
+      "options": [
+        "(A) Although the project faced many difficulties, but the team members didn't give up.",
+        "(B) Despite the project faced many difficulties, the team members didn't give up.",
+        "(C) Although the project faced many difficulties, the team members didn't give up.",
+        "(D) Because the project faced many difficulties, so the team members didn't give up."
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "(A) `Although` 與 `but` 不可並存；(B) `Despite` 是介系詞，後方不可直接接完整子句 `the project faced...`；(D) `Because` 與 `so` 不可並存且語意不合；唯有 `(C)` 文法與語意完全正確。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "在英文論說文第二段中，下列哪一句的轉折副詞標點符號完全正確？",
+      "options": [
+        "(A) Convenience stores offer 24-hour service; however, they also generate massive amounts of plastic waste.",
+        "(B) Convenience stores offer 24-hour service, however, they also generate massive amounts of plastic waste.",
+        "(C) Convenience stores offer 24-hour service, therefore, they generate massive amounts of plastic waste.",
+        "(D) Although convenience stores offer 24-hour service; however, they generate massive amounts of plastic waste."
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "`however` 與 `therefore` 皆為副詞，不能單獨用逗號連接兩個獨立子句（(B)(C) 皆犯逗號拼接錯誤）；(D) 則同時混用 `Although` 與 `however` 導致句構殘缺。唯有 `(A)` 在 `however` 前使用分號 `;`，完全正確。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "在看圖寫作的敘事段落中，下列哪一個選項的時態與句構最自然且正確？",
+      "options": [
+        "(A) Suddenly, a stray dog runs across the street and is nearly hit by a scooter.",
+        "(B) Suddenly, a stray dog ran across the street and was nearly hitting by a scooter.",
+        "(C) Suddenly, a stray dog running across the street and was nearly hit by a scooter.",
+        "(D) Suddenly, a stray dog ran across the street and was nearly hit by a scooter."
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "看圖寫作故事主體應統一使用過去式：(A) 誤用現在式；(B) 小狗「差點被撞」應為被動 `was nearly hit`，不可用主動 `hitting`；(C) 缺少主要動詞（`running` 為分詞）；唯有 `(D)` 時態與被動語態皆正確。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "single_choice",
+      "level": "advanced",
+      "question_md": "欲將作文句子 *\"Regular exercise improves physical health, and it also relieves academic stress.\"* 升級為倒裝句以強化說服力，下列何者完全正確？",
+      "options": [
+        "(A) Not only regular exercise improves physical health, but it also relieves academic stress.",
+        "(B) Not only does regular exercise improve physical health, but it also relieves academic stress.",
+        "(C) Not only does regular exercise improves physical health, but also it relieves academic stress.",
+        "(D) Not only improves regular exercise physical health, but it also relieves academic stress."
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "否定／準否定詞 `Not only` 置於句首時，第一個子句必須倒裝（借用助動詞 `does` 並將後方動詞還原為原形 `improve`），第二個子句則維持正常語序。故選 `(B)`。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "short_answer",
+      "level": "advanced",
+      "question_md": "【學測中譯英實戰】請將下列中文句子翻譯為通順且文法正確的英文：\n**「規律的運動不僅能增強我們的免疫力，還能幫助我們有效舒緩課業壓力。」**",
+      "answer": "Regular exercise can not only strengthen our immune system, but also help us effectively relieve academic stress.",
+      "answer_display": "Regular exercise can not only strengthen our immune system, but also help us effectively relieve academic stress.",
+      "explanation_md": "核心採分點：(1) 主詞「規律的運動」`Regular exercise`；(2) `not only... but also...` 平行對稱結構（兩動詞皆為原形 `strengthen` 與 `help`）；(3) 關鍵字彙：「增強免疫力」`strengthen / boost our immune system`、「有效舒緩課業壓力」`effectively relieve academic stress / schoolwork pressure`。"
+    }
+  ]
+}

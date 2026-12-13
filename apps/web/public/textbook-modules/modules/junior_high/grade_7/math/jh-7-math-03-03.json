@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "3",
@@ -22,11 +23,12 @@
       "行程問題",
       "108課綱"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 45
   },
   "prerequisites": [
     "jh-7-math-03-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -70,10 +72,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-word-problem-flow",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 3-3-1：一元一次方程式應用題思考流程",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[\"1. 審題：<br/>找關鍵句與等量關係\"] --> B[\"2. 設 x：<br/>用 x 表示所有相關量\"]\n  B --> C[\"3. 列式與求解：<br/>解 ax = b\"]\n  C --> D[\"4. 驗算：<br/>確認合理性與所求目標\"]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[\"1. 審題：<br/>找關鍵句與等量關係\"] --> B[\"2. 設 x：<br/>用 x 表示所有相關量\"]\n  B --> C[\"3. 列式與求解：<br/>解 ax = b\"]\n  C --> D[\"4. 驗算：<br/>確認合理性與所求目標\"]",
+          "alt_text": "一元一次方程式應用題思考流程"
         }
       ],
       "common_mistakes": [
@@ -88,7 +91,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：折扣與利潤問題",
           "problem_md": "某件外套依成本加四成作為定價，週年慶時依定價打七五折售出，結果仍賺了 $150$ 元。請問這件外套的成本是多少元？",
           "hint_md": "設成本為 $x$ 元，先用 $x$ 表示定價與售價，再利用「售價 $-$ 成本 $=$ 賺 $150$」列式。",
@@ -96,7 +99,7 @@
           "answer_md": "$3000$ 元"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：年齡問題",
           "problem_md": "今年媽媽 $42$ 歲，女兒 $12$ 歲。請問**幾年後**，媽媽的年齡恰好是女兒年齡的 $3$ 倍？",
           "solution_md": "1. 設 $x$ 年後媽媽年齡是女兒的 $3$ 倍。\n2. $x$ 年後媽媽 $(42 + x)$ 歲，女兒 $(12 + x)$ 歲，列式：\n$$42 + x = 3(12 + x)$$\n3. 求解：$42 + x = 36 + 3x \\implies 6 = 2x \\implies x = 3$。\n答：**$3$ 年後**（屆時媽媽 $45$ 歲、女兒 $15$ 歲，恰好 $3$ 倍）。",
@@ -141,7 +144,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-motion-diagram",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 3-3-2：甲乙相向而行相遇問題線段關係示意圖",
           "alt_text": "線段 AB 上甲從 A 向右走、乙從 B 向左走並在 P 點相遇，總距離等於甲乙距離之和",
@@ -156,7 +159,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：分配盈不足問題",
           "problem_md": "童軍露營分配帳篷，若每頂帳篷住 $5$ 人，則有 $8$ 人沒有帳篷可住；若每頂帳篷住 $7$ 人，則最後一頂帳篷只住 $3$ 人（其餘皆住滿 $7$ 人）。請問共有幾頂帳篷、幾位童軍？",
           "hint_md": "「最後一頂只住 $3$ 人」代表有 $(x - 1)$ 頂住滿 $7$ 人，再加上最後那 $3$ 人（或是比全部住滿少 $4$ 人）。",
@@ -164,7 +167,7 @@
           "answer_md": "$6$ 頂帳篷，$38$ 位童軍"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：往返山路行程問題",
           "problem_md": "阿哲沿同一條步道登山，上山時速為 $2$ 公里，下山時速為 $4$ 公里，來回總共花了 $3$ 小時。請問這條步道單趟長幾公里？",
           "solution_md": "1. 設步道單趟長 $x$ 公里。\n2. 上山時間為 $\\frac{x}{2}$ 小時，下山時間為 $\\frac{x}{4}$ 小時，依總時間列式：\n$$\\frac{x}{2} + \\frac{x}{4} = 3$$\n3. 兩邊同乘 $4$：$2x + x = 12 \\implies 3x = 12 \\implies x = 4$。\n答：步道單趟長 **$4$ 公里**。",
@@ -175,7 +178,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "三個連續奇數的和是 $57$，則這三個奇數中**最大**的數為何？",
@@ -190,7 +193,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "姊姊有 $500$ 元，妹妹有 $260$ 元。姊姊給妹妹多少元後，姊姊剩下的錢會恰好是妹妹的 $1.5$ 倍？",
@@ -199,7 +202,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "一件商品按定價的八折出售可獲利 $200$ 元，若按定價的七折出售則會虧本 $100$ 元，請問這件商品的定價是多少元？",
@@ -214,7 +217,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "甲、乙兩人從相距 $21$ 公里的 $A, B$ 兩地同時出發相向而行。已知甲的時速為 $4$ 公里，乙的時速為 $3$ 公里，請問幾小時後兩人會相遇？",

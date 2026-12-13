@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "1",
@@ -22,8 +23,10 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 45
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -91,10 +94,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-rel-pronoun-flow",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-3-1：關係代名詞快速選填與省略判斷流程",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[鎖定先行詞] --> B{有逗點或介系詞在前?}\n  B -->|是| NO[禁用 that! <br/>人用 who/whom 物用 which]\n  B -->|否| C{含人+物 / 最高級 / 序數 / all?}\n  C -->|是| T[優先選用 that]\n  C -->|否| D{關係子句缺什麼成分?}\n  D -->|缺主詞| SUB[用主格 who/which/<br/>that 不可省]\n  D -->|缺受詞| OBJ[用受格 who/whom/w<br/>hich/that 可省略]\n  D -->|表所屬且後接名詞| POS[用所有格 whose]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[鎖定先行詞] --> B{有逗點或介系詞在前?}\n  B -->|是| NO[禁用 that! <br/>人用 who/whom 物用 which]\n  B -->|否| C{含人+物 / 最高級 / 序數 / all?}\n  C -->|是| T[優先選用 that]\n  C -->|否| D{關係子句缺什麼成分?}\n  D -->|缺主詞| SUB[用主格 who/which/<br/>that 不可省]\n  D -->|缺受詞| OBJ[用受格 who/whom/w<br/>hich/that 可省略]\n  D -->|表所屬且後接名詞| POS[用所有格 whose]",
+          "alt_text": "關係代名詞快速選填與省略判斷流程"
         }
       ],
       "common_mistakes": [
@@ -109,7 +113,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：先行詞限制與動詞單複數判斷",
           "problem_md": "單選題：*Look at the old man and his dog ______ walking slowly along the river.*\n(A) who is  (B) which are  (C) that is  (D) that are",
           "hint_md": "先行詞為 `the old man and his dog`（人＋動物＝複數概念）。",
@@ -117,7 +121,7 @@
           "answer_md": "(D)"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：逗點非限定用法與介系詞後關代",
           "problem_md": "單選題：*Mr. Wang, ______ son won the math contest, bought a house in ______ there is a big garden.*\n(A) whose; which  (B) who; that  (C) whose; that  (D) that; which",
           "hint_md": "第一格後方緊接名詞 `son`（Mr. Wang 的兒子）；第二格在介系詞 `in` 之後（禁用 `that`）。",
@@ -173,10 +177,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-which-vs-where",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-3-2：先行詞為地點或時間時，`which` 與 `where / when` 判斷樹",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[先行詞為地點或時間名詞] --> CHECK{檢查空格後方的關係子句}\n  CHECK -->|缺主詞或及物動詞缺受詞| REL[用關係代名詞 <br/>which / that]\n  CHECK -->|主詞與受詞都完整 不缺名詞成分| ADV[用關係副詞 <br/>where / when 或 介系詞 + which]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  S[先行詞為地點或時間名詞] --> CHECK{檢查空格後方的關係子句}\n  CHECK -->|缺主詞或及物動詞缺受詞| REL[用關係代名詞 <br/>which / that]\n  CHECK -->|主詞與受詞都完整 不缺名詞成分| ADV[用關係副詞 <br/>where / when 或 介系詞 + which]",
+          "alt_text": "先行詞為地點或時間時，`which` 與 `where / when` 判斷樹"
         }
       ],
       "common_mistakes": [
@@ -191,7 +196,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：`which` 與 `where` 陷阱辨析",
           "problem_md": "單選題：\n1. *Taipei is the city ______ I was born and raised.*\n2. *Taipei is the city ______ attracts millions of visitors every year.*\n(A) where; where  (B) which; which  (C) where; which  (D) which; where",
           "hint_md": "分別檢查兩題空格後方的子句：`I was born and raised` 缺不缺受詞？`attracts millions of visitors` 缺不缺主詞？",
@@ -199,7 +204,7 @@
           "answer_md": "(C)"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：介系詞片語與關係子句轉換",
           "problem_md": "單選題：*Who is the woman ______ a red dress talking to Mr. Chen?*\n(A) wears  (B) with  (C) in  (D) puts on",
           "hint_md": "句尾已有 `is` 作為主要動詞，此處需用介系詞表「穿著某件衣服或顏色」。",
@@ -211,7 +216,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "The wallet ______ I found on the bus yesterday belongs to my English teacher.",
@@ -226,7 +231,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "The girl ______ curly hair is standing next to the boy ______ a blue backpack.",
@@ -241,7 +246,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "The café ______ we had lunch yesterday is famous for its cheesecake, ______ my sister loves very much.",
@@ -256,7 +261,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "Ms. Lin is the only one of the teachers in our school who ______ been to Antarctica (南極洲).",

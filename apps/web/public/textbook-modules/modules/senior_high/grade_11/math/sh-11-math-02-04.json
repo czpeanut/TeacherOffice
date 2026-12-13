@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 11,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "2",
@@ -25,8 +26,10 @@
       "全機率定理",
       "貝氏定理"
     ],
-    "estimated_minutes": 60
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -75,7 +78,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-conditional-venn",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-4-1：條件機率 P(A|B) 的樣本空間縮小示意——分母限縮為事件 B，分子為交集 A∩B",
           "alt_text": "矩形樣本空間 S 內有圓形事件 A 與事件 B 交集，事件 B 塗淺藍色作為新分母，交集 A∩B 塗紅色斜線強調作為分子",
@@ -94,7 +97,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：條件機率計算與事件獨立性檢驗",
           "problem_md": "同時投擲兩粒公正骰子，觀察其點數。設事件 $A$ 為「兩粒骰子點數和為 $7$」，事件 $B$ 為「第一粒骰子點數為奇數」。試求：\n(1) $P(A)$ 與 $P(B)$。\n(2) 條件機率 $P(A \\mid B)$，並判斷事件 $A$ 與 $B$ 是否獨立？",
           "hint_md": "列出樣本空間 $36$ 種組合中屬於 $B$ 的 $18$ 種結果，數出其中點數和為 $7$ 的個數。",
@@ -135,7 +138,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-bayes-tree",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-4-2：貝氏定理機率樹狀圖——以工廠甲、乙產線抽檢不良品為例（分母為兩條不良分支之和）",
           "alt_text": "樹狀圖從總產量分出甲 0.6 與乙 0.4，甲分支再分不良 0.02 與良品 0.98；乙分支再分不良 0.05 與良品 0.95，標示目標分子與總不良率分母",
@@ -150,7 +153,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：工業品管中的貝氏定理計算",
           "problem_md": "某工廠由甲、乙兩部機器生產同一規格的電子零件，甲機器佔總產量的 $60\\%$、不良率為 $2\\%$；乙機器佔總產量的 $40\\%$、不良率為 $5\\%$。今從全廠總產品中隨機抽檢一個零件，發現是不良品，試求：\n(1) 抽檢到不良品的總機率。\n(2) 此不良品是由甲機器所生產的機率。",
           "hint_md": "以甲、乙機器作為樣本空間分割，依全機率定理算出總不良率作為分母。",
@@ -162,7 +165,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "設事件 $A$ 與事件 $B$ 為互相獨立的事件，已知 $P(A) = 0.4$ 且 $P(B) = 0.5$，則 $P(A \\cup B)$ 之值為何？",
@@ -177,7 +180,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "一袋中有 $3$ 顆紅球與 $2$ 顆白球，甲、乙兩人依序從袋中各取一球（取後不放回）。若已知乙取出的是紅球，則甲也是取出紅球的條件機率為何？（請以最簡分數作答）",
@@ -187,7 +190,7 @@
       "answer_display": "$\\dfrac{1}{2}$"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "advanced",
       "question_md": "某罕見疾病的盛行率為 $1\\%$。現有一種快篩試劑，對於真正罹患該疾病者有 $90\\%$ 的機率驗出陽性；對於健康者亦有 $5\\%$ 的機率誤判為陽性（偽陽性）。若小安使用此快篩驗出陽性，請問他確實罹患該疾病的機率為何？",

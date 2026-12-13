@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "4",
@@ -26,8 +27,10 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 60
+    "estimated_minutes": 50
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -71,7 +74,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-parallel-angles",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 4-1-1：平行線截角關係（L₁ // L₂）與閃電折線輔助線示意圖",
           "alt_text": "左圖顯示兩平行線 L1 與 L2 被截線所截的同位角、內錯角與同側內角標記；右圖顯示過折點 P 作平行輔助線的 M 字型",
@@ -86,7 +89,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：平行線判定與折線角度計算",
           "problem_md": "已知 $L_1 // L_2$，折線 $A-P-B$ 位於兩平行線之間，其中 $A$ 在 $L_1$ 上、$B$ 在 $L_2$ 上，若 $\\angle A$ 與 $L_1$ 向右夾角為 $38^\\circ$（朝右下），$\\angle B$ 與 $L_2$ 向右夾角為 $47^\\circ$（朝右上），求開口朝左的 $\\angle APB$ 度數。",
           "hint_md": "過頂點 $P$ 作一條同時平行於 $L_1$ 與 $L_2$ 的直線 $L_3$。",
@@ -148,7 +151,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：平行四邊形角度與對角線面積",
           "problem_md": "在平行四邊形 $ABCD$ 中，已知 $\\angle A = (3x + 15)^\\circ$，$\\angle B = (2x - 10)^\\circ$，且兩對角線 $\\overline{AC}$、$\\overline{BD}$ 交於 $O$ 點。若 $\\triangle AOB$ 的面積為 $12$，求 $\\angle C$ 的度數與平行四邊形 $ABCD$ 的面積。",
           "hint_md": "平行四邊形鄰角互補（$\\angle A + \\angle B = 180^\\circ$）、對角相等（$\\angle C = \\angle A$），且兩對角線平分出四塊等面積三角形。",
@@ -223,7 +226,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-quadrilateral-hierarchy",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 4-1-2：特殊四邊形分類與包含關係心智圖",
           "alt_text": "四邊形依平行對邊數分為平行四邊形與梯形與箏形，平行四邊形再分為矩形與菱形，交集為正方形的心智圖",
@@ -238,7 +241,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：菱形面積與等腰梯形高計算",
           "problem_md": "1. 已知菱形 $ABCD$ 的周長為 $52$，其中一條對角線 $\\overline{AC} = 10$，求菱形面積與另一條對角線 $\\overline{BD}$。\n2. 等腰梯形 $ABCD$ 中，$\\overline{AD} // \\overline{BC}$，$\\overline{AD} = 8$，$\\overline{BC} = 18$，腰長 $\\overline{AB} = \\overline{CD} = 13$，求此梯形的中線長與面積。",
           "hint_md": "第 1 題菱形四邊等長且對角線互相垂直平分；第 2 題從 $A, D$ 向下底作雙垂線（高），利用對稱性求底邊投影長。",
@@ -250,7 +253,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一組性質**同時**存在於「長方形」與「菱形」之中？",
@@ -265,7 +268,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "已知一梯形的面積為 $96$ 平方公分，高為 $8$ 公分，若上底為 $9$ 公分，則下底為多少公分？",
@@ -274,7 +277,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "在平行四邊形 $ABCD$ 中，$\\overline{AB} = 8$，$\\overline{BC} = 13$，作 $\\angle A$ 的角平分線交 $\\overline{BC}$ 於 $E$ 點，求線段 $\\overline{EC}$ 的長度。",

@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "english",
     "subject_name": "英文",
     "unit_code": "2",
@@ -25,7 +26,8 @@
     ],
     "estimated_minutes": 50
   },
-  "prerequisites": [
+  "prerequisites": [],
+  "prerequisite_notes": [
     "形容詞基本用法",
     "情狀副詞"
   ],
@@ -89,10 +91,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-comp-rules",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-1-1：形容詞與副詞比較級／最高級變化判斷流程",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[需要變化比較級或最高級] --> B{是否為不規則變化?}\n  B -->|good/bad/many/much/little/far| C[套用不規則表:<br/> better/worse/more/less]\n  B -->|否| D{是否為 -ly 副詞或多音節詞?}\n  D -->|是: carefully/delicious| E[前加 more / most]\n  D -->|否: 單音節或字尾 -y| F{字尾結構為何?}\n  F -->|子音+y| G[去y加 -ier <br/>/ -iest]\n  F -->|短母音+單子音| H[重複字尾加 <br/>-er / -est]\n  F -->|字尾 e| I[加 -r / -st]\n  F -->|其餘一般單字| J[直接加 -er / -est]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 30, 'padding': 8}}}%%\nflowchart TD\n  A[需要變化比較級或最高級] --> B{是否為不規則變化?}\n  B -->|good/bad/many/much/little/far| C[套用不規則表:<br/> better/worse/more/less]\n  B -->|否| D{是否為 -ly 副詞或多音節詞?}\n  D -->|是: carefully/delicious| E[前加 more / most]\n  D -->|否: 單音節或字尾 -y| F{字尾結構為何?}\n  F -->|子音+y| G[去y加 -ier <br/>/ -iest]\n  F -->|短母音+單子音| H[重複字尾加 <br/>-er / -est]\n  F -->|字尾 e| I[加 -r / -st]\n  F -->|其餘一般單字| J[直接加 -er / -est]",
+          "alt_text": "形容詞與副詞比較級／最高級變化判斷流程"
         }
       ],
       "common_mistakes": [
@@ -107,7 +110,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：形容詞與副詞詞性及比較級綜合填空",
           "problem_md": "1. Jason plays basketball ______ (good) than anyone else in his class.\n2. Of all the students, Tina wrote the report ______ (careful).",
           "hint_md": "先判斷空格要修飾的是「動詞（用副詞）」還是「名詞（用形容詞）」，再看比較範圍是兩者還是三者以上。",
@@ -167,7 +170,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：程度副詞與最高級範圍搭配",
           "problem_md": "1. Taking the high-speed rail is ______ faster than taking a bus.\n   (A) very  (B) much  (C) too  (D) more\n2. Which is ______ (heavy), an elephant or a hippo?",
           "hint_md": "第 1 題找能修飾比較級 `faster` 的程度副詞；第 2 題為「兩者擇一」的比較問句。",
@@ -229,7 +232,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：同義句轉換與比較對象對等",
           "problem_md": "1. Taipei is the biggest city in Taiwan.（用比較級改寫，保留原意）\n   Taipei is ______ than ______ ______ ______ in Taiwan.\n2. The ears of a rabbit are much longer than ______ of a cat.\n   (A) it  (B) that  (C) one  (D) those",
           "hint_md": "第 1 題注意 `city` 為單數；第 2 題比較的是複數名詞 `The ears`。",
@@ -241,7 +244,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "My sister gets up ______ than I do on weekdays because her school is farther from home.",
@@ -256,7 +259,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "The ______ you practice speaking English, the ______ you will be at it.",
@@ -271,7 +274,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "The population (人口) of India is much larger than ______ of Japan.",
@@ -286,7 +289,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "依提示改寫句子，保持原意：\nHarry Potter is more famous than all the other books in this library.\n$\\rightarrow$ Harry Potter is ______ ______ ______ book in this library.",

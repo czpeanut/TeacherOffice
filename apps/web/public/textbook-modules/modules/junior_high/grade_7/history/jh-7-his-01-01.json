@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "history",
     "subject_name": "歷史",
     "unit_code": "1",
@@ -27,6 +28,7 @@
     "estimated_minutes": 40
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -81,7 +83,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-prehistory-timeline",
+          "visual_id": "v1-1",
           "kind": "timeline",
           "caption": "圖 1-1-1：臺灣史前時代至歷史時代演進時間軸",
           "events": [
@@ -110,13 +112,15 @@
               "title": "進入歷史時代",
               "description": "荷蘭、西班牙與漢人陸續留下系統性文字紀錄，臺灣正式進入歷史時代。"
             }
-          ]
+          ],
+          "alt_text": "臺灣史前時代至歷史時代演進時間軸"
         },
         {
-          "visual_id": "vis-prehistory-mermaid",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 1-1-2：臺灣史前文化演進與判定線索心智圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"臺灣史前時代（無文字紀錄）\"] --> B[\"舊石器：長濱文化\"]\n  A --> C[\"新石器：磨製石器與陶器\"]\n  A --> D[\"金屬器：十三行文化\"]\n  B --> B1[\"打製石器、用火、採集漁獵\"]\n  C --> C1[\"早期：大坌坑（粗繩紋陶）\"]\n  C --> C2[\"晚期：圓山<br/>（貝塚）、卑南（石板棺玉器）\"]\n  D --> D1[\"煉鐵作坊、<br/>印紋陶、屈肢葬、開元通寶\"]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"臺灣史前時代（無文字紀錄）\"] --> B[\"舊石器：長濱文化\"]\n  A --> C[\"新石器：磨製石器與陶器\"]\n  A --> D[\"金屬器：十三行文化\"]\n  B --> B1[\"打製石器、用火、採集漁獵\"]\n  C --> C1[\"早期：大坌坑（粗繩紋陶）\"]\n  C --> C2[\"晚期：圓山<br/>（貝塚）、卑南（石板棺玉器）\"]\n  D --> D1[\"煉鐵作坊、<br/>印紋陶、屈肢葬、開元通寶\"]",
+          "alt_text": "臺灣史前文化演進與判定線索心智圖"
         }
       ],
       "common_mistakes": [
@@ -131,7 +135,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：從考古出土遺物判別史前文化",
           "problem_md": "考古隊在臺灣某遺址發掘出大量的貝殼堆積（貝塚）、磨製精緻的有段石锛，以及少量的碳化稻穀，但完全沒有發現任何鐵器與外來銅錢。根據這些線索，該遺址最可能屬於下列哪一個文化？\n(A) 長濱文化　(B) 大坌坑文化　(C) 圓山文化　(D) 十三行文化",
           "hint_md": "抓住三個關鍵字：「貝塚」、「磨製石器（無鐵器）」、「農業證據」。",
@@ -139,7 +143,7 @@
           "answer_md": "(C)"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：臺灣史前生活型態的演變順序",
           "problem_md": "若依時間先後排列臺灣史前人類的生活場景，下列排序何者正確？\n甲、使用高溫煉鐵技術打造鐵刀，並以玻璃珠飾品與外來商人交易\n乙、居住在海蝕洞穴，懂得用火烤食捕獲的魚貝，並以打製石片切割獸肉\n丙、在河海交界處定居，製作粗繩紋陶罐來儲存採集與初步種植的糧食",
           "hint_md": "分別對應「金屬器時代」、「舊石器時代」、「新石器時代早期」。",
@@ -205,10 +209,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-austronesian-mermaid",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-1-3：南島語族分布範圍與臺灣原住民族社會類型歸納",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"南島語族（依語言分類）\"] --> B[\"地理極點：<br/>北臺灣、南紐西蘭、西馬達加斯加、東復活節島\"]\n  A --> C[\"臺灣原住民族社會類型\"]\n  C --> C1[\"母系社會：阿美族、卑南族\"]\n  C --> C2[\"父系社會：<br/>泰雅族、布農族、賽夏族、鄒族\"]\n  C --> C3[\"貴族長嗣繼承：排灣族、魯凱族\"]\n  C --> C4[\"海洋漁團文化：<br/>達悟族（飛魚祭）\"]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"南島語族（依語言分類）\"] --> B[\"地理極點：<br/>北臺灣、南紐西蘭、西馬達加斯加、東復活節島\"]\n  A --> C[\"臺灣原住民族社會類型\"]\n  C --> C1[\"母系社會：阿美族、卑南族\"]\n  C --> C2[\"父系社會：<br/>泰雅族、布農族、賽夏族、鄒族\"]\n  C --> C3[\"貴族長嗣繼承：排灣族、魯凱族\"]\n  C --> C4[\"海洋漁團文化：<br/>達悟族（飛魚祭）\"]",
+          "alt_text": "南島語族分布範圍與臺灣原住民族社會類型歸納"
         }
       ],
       "common_mistakes": [
@@ -223,7 +228,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：由文化線索判斷原住民族群特徵",
           "problem_md": "某位原住民長老受訪時表示：「我們族裡無論長男還是長女，只要是第一個出生的孩子就能繼承家屋與頭目地位；在重要祭典時，頭目家族會配戴琉璃珠並展示百步蛇圖紋的雕刻。」請問這位長老最可能屬於哪一族？\n(A) 阿美族　(B) 泰雅族　(C) 排灣族　(D) 達悟族",
           "hint_md": "關鍵線索：「長嗣繼承（不分男女）」、「頭目貴族階層」、「百步蛇與琉璃珠」。",
@@ -235,7 +240,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "歷史學家在研究臺灣早期歷史時，通常以「是否有文字紀錄」作為史前時代與歷史時代的分水嶺。請問臺灣大約是在哪一個時期才正式進入歷史時代？",
@@ -250,7 +255,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "位於臺東縣的「卑南遺址」是臺灣新石器時代晚期極具代表性的考古遺址。下列哪一組出土遺物最能代表該文化的特色？",
@@ -265,7 +270,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "研究顯示，從太平洋東端的復活節島，一路向西到印度洋西岸的馬達加斯加島，許多島嶼居民在「數字一到十」、「太陽」、「水」等基本詞彙的發音上極為相似，且在臺灣保留了最古老且多樣化的詞彙分支。這項研究最能佐證下列哪一歷史推論？",
@@ -280,7 +285,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "清領時期官府將臺灣原住民族區分為「熟番」與「生番」，到了日治時期則多稱為「平埔族」與「高砂族」。比較這兩個時期的分類方式，其劃分背後最核心的差異為何？",

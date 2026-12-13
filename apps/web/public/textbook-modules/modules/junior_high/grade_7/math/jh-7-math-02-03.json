@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "2",
@@ -22,12 +23,13 @@
       "位數判斷",
       "108課綱"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 40
   },
   "prerequisites": [
     "jh-7-math-01-03",
     "jh-7-math-02-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -82,7 +84,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-powers-of-10",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-3-1：從 10³ 到 10⁻³ 的規律遞推，自然理解 10⁰ = 1 與負指數",
           "alt_text": "從左到右顯示 10 的 3 次方到 -3 次方每次除以 10 的數值變化圖",
@@ -97,7 +99,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：指數律化簡與換底",
           "problem_md": "化簡並以乘方形式表示：\n(1) $(2^3)^4 \\times 2^5 \\div 4^2$\n(2) $25^3 \\times 4^6$",
           "hint_md": "(1) 先把 $4$ 改寫為 $2^2$；(2) 把 $25 = 5^2$ 與 $4 = 2^2$ 拆開，湊成 $10$ 的次方！",
@@ -163,14 +165,14 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：科學記號的換算與乘除計算",
           "problem_md": "已知 $1$ 奈米 $= 10^{-9}$ 公尺。若某種病毒的直徑約為 $120$ 奈米，請問此直徑是多少公尺？（請以科學記號表示）",
           "solution_md": "1. $120$ 奈米 $= 120 \\times 10^{-9}$ 公尺。\n2. 將 $120$ 化為 $1.2 \\times 10^2$：\n$$1.2 \\times 10^2 \\times 10^{-9} = 1.2 \\times 10^{2 + (-9)} = 1.2 \\times 10^{-7}\\text{（公尺）}$$",
           "answer_md": "$1.2\\times10^{-7}$ 公尺"
         },
         {
-          "example_id": "ex-03",
+          "example_id": "e2-2",
           "title": "範例 3：科學記號的加減運算",
           "problem_md": "計算 $(3.6 \\times 10^6) + (4.5 \\times 10^5)$，並以科學記號表示結果。",
           "hint_md": "先將較小次方 $10^5$ 配合較大次方化成 $10^6$，或全化成 $10^5$ 後再調整。",
@@ -182,7 +184,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一個算式是**正確**的？",
@@ -197,7 +199,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "將 $0.000705$ 以科學記號表示為何？",
@@ -207,7 +209,7 @@
       "answer_display": "$7.05  \\times  10^{-4}$"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "已知 $a = 8.2 \\times 10^{-6}$、$b = 3.9 \\times 10^{-5}$、$c = 4.5 \\times 10^{-6}$，則 $a, b, c$ 三數的大小順序為何？",
@@ -222,7 +224,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "計算 $(6.4 \\times 10^{-3}) \\div (8 \\times 10^4)$，並以科學記號表示答案。",

@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "civics",
     "subject_name": "公民與社會",
     "unit_code": "2",
@@ -26,6 +27,7 @@
   "prerequisites": [
     "jh-7-civ-02-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -64,10 +66,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-civ-7-2-2",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-2-1：多元文化互動態度與志願結社公民參與路徑",
-          "code": "flowchart TD\n  A[多元文化社會] --> B[摒棄我族中心主義]\n  A --> C[培養文化相對觀點]\n  B --> D[消除刻板印象與偏見]\n  C --> D\n  D --> E[透過志願結社<br/>參與公共事務]"
+          "code": "flowchart TD\n  A[多元文化社會] --> B[摒棄我族中心主義]\n  A --> C[培養文化相對觀點]\n  B --> D[消除刻板印象與偏見]\n  C --> D\n  D --> E[透過志願結社<br/>參與公共事務]",
+          "alt_text": "多元文化互動態度與志願結社公民參與路徑"
         }
       ],
       "common_mistakes": [
@@ -82,14 +85,14 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：志願結社與公共參與辨識",
           "problem_md": "某社區居民自發組成「溪流守護隊」，定期淨溪並向市政府陳情改善工廠排放廢水問題。這展現了志願結社的哪兩項功能？",
           "solution_md": "1. **服務社會／凝聚社區力量**：自發性淨溪維護環境。\n2. **倡議與監督政府**：向政府陳情反映民意，督促公部門改善環保執法。",
           "answer_md": "服務社會、倡議與監督政府"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：職業團體與公益團體區分",
           "problem_md": "「中華民國醫師公會全國聯合會」與「台灣世界展望會」在團體性質上有何差異？",
           "solution_md": "醫師公會為保障同業權益與專業自律的**職業性團體**；世界展望會則是關懷弱勢兒童的**公益性志願團體**。",
@@ -140,7 +143,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：文化涵化與多元尊重實例",
           "problem_md": "臺灣街頭常見「泰式打拋豬蓋飯」或「韓式炸雞便當」，結合了異國料理風味與臺灣便當配菜習慣。這屬於哪一種文化現象？",
           "solution_md": "不同文化接觸後相互吸收並融合出新文化面貌，屬於**「文化涵化（文化融合）」**。",
@@ -151,7 +154,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "basic",
@@ -166,7 +169,7 @@
       "explanation_md": "志願結社強調人民基於自由意願、共同理念組成，且以非營利與公共或互助目標為主，選 (C)。"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",
@@ -181,7 +184,7 @@
       "explanation_md": "以自身文化為唯一標準去貶低其他文化的態度稱為「我族中心主義」，選 (B)。"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "fill_in",
       "answer_type": "fill_in",
       "level": "basic",
@@ -190,7 +193,7 @@
       "explanation_md": "《憲法》第 14 條明文保障人民有集會及「結社自由」。"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "answer_type": "single_choice",
       "level": "intermediate",

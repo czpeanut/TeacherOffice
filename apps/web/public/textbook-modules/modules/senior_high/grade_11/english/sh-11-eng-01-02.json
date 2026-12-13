@@ -1,0 +1,364 @@
+{
+  "id": "sh-11-eng-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "上",
+    "course_type": "部定必修",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "1",
+    "unit_title": "第三冊：倒裝句型與名詞子句",
+    "section_code": "1-2",
+    "section_title": "名詞子句、間接問句與同位語子句",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "高二英文",
+      "第三冊",
+      "名詞子句",
+      "間接問句",
+      "連鎖疑問句",
+      "同位語子句"
+    ],
+    "estimated_minutes": 65
+  },
+  "learning_objectives": [
+    "能正確運用 that 與 whether / if 引導名詞子句作為主詞、受詞、補語及虛主詞 it 的真實主詞，並掌握 that 的省略與不可省略時機",
+    "能將直接問句轉換為間接問句（直述語序），並熟練含 think、believe、suppose 等動詞的連鎖疑問句語序",
+    "能精準區辨抽象名詞後方所接的「同位語子句」與「關係子句」在結構完整性與關代／連接詞選用上的差異"
+  ],
+  "prerequisites": [
+    "sh-10-eng-02-02"
+  ],
+  "prerequisite_notes": [
+    "英文五大基本句型（主詞、及物動詞受詞、主詞補語）"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：that 與 whether / if 引導的名詞子句",
+      "highlight_box": {
+        "label": "核心重點",
+        "content_md": "1. **名詞子句當主詞**時一律視為**第三人稱單數**（後接單數動詞），或以虛主詞 **`It ... that / whether ...`** 置於句尾。\n2. **`that` 引導名詞子句**：當動詞受詞時可省略；但**置於句首當主詞**、**當主詞補語**、**作同位語**或**並列第二個受詞子句**時，**絕對不可省略**。\n3. **`whether` vs. `if`**：兩者皆表「是否」，但**句首主詞、介系詞後方、不定詞 `to V` 前、緊接 `or not`** 時，**只能用 `whether`**。"
+      },
+      "markdown_content": "名詞子句在句中扮演「名詞」的角色，可擔任主詞、動詞受詞、介系詞受詞或主詞補語：\n\n1. **`that` 引導直述事實的名詞子句**：\n   - **當主詞（`that` 不可省）**：***That** he survived the crash* is a miracle. $\\rightarrow$ 常用虛主詞改寫：*It is a miracle **that** he survived the crash.*\n   - **當受詞（單一受詞時 `that` 可省）**：*I believe **(that)** she is telling the truth.*\n   - **並列兩個受詞子句（第二個 `that` 不可省）**：*He explained **(that)** the traffic was terrible **and that** he missed the train.*（避免讀者誤以為後半句是主要子句的並列）。\n   - **當主詞補語（`that` 不可省）**：*The problem is **that** we are running out of time.*\n\n2. **`whether` 與 `if` 引導「是否……」的名詞子句**：\n   - 兩者皆不可與表示不確定語意的 `that` 混用，且兩者在動詞受詞位置（如 `wonder`, `ask`, `doubt`, `know`）常可互換：\n     *I wonder **whether / if** the flight will take off on time.*\n   - 但遇到下列四大情境時，**唯獨 `whether` 合法，禁用 `if`**：\n     1. **句首當主詞**：***Whether** he will accept the offer* remains uncertain.\n     2. **介系詞之後**：*Everything depends **on whether** we can raise enough funds.*\n     3. **緊接 `or not`**：*I don't know **whether or not** she likes spicy food.*（若 `or not` 放句尾，則 `if ... or not` 亦可）。\n     4. **接不定詞 `to V`**：*She couldn't decide **whether to stay** or leave.*",
+      "tables": [
+        {
+          "caption": "that、whether、if 引導名詞子句用法比較表",
+          "headers": [
+            "引導詞",
+            "語意功能",
+            "當句首主詞",
+            "當動詞受詞",
+            "介系詞之後",
+            "可否省略"
+          ],
+          "rows": [
+            [
+              "`that`",
+              "表「……這件事」（既定或陳述事實）",
+              "可（不可省）",
+              "可（單一受詞可省；第二個並列不可省）",
+              "不可（少數固定片語如 `in that`, `except that` 除外）",
+              "僅單一動詞受詞可省"
+            ],
+            [
+              "`whether`",
+              "表「是否……」（不確定／二選一）",
+              "可",
+              "可",
+              "可",
+              "不可省略"
+            ],
+            [
+              "`if`",
+              "表「是否……」（不確定）",
+              "不可",
+              "可",
+              "不可",
+              "不可省略"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "mermaid",
+          "caption": "圖 1-2-1：whether 與 if 名詞子句選用判斷圖",
+          "alt_text": "whether 與 if 名詞子句選用判斷圖",
+          "code": "flowchart TD\n  A[需要引導「是否」名詞子句] --> B{是否位於下列位置？<br/>句首主詞 / 介系詞後 / 接 to V / 緊接 or not}\n  B -->|是| C[必須使用 whether<br/>嚴禁使用 if]\n  B -->|否：一般動詞受詞位置| D[whether<br/>與 if 皆可使用]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到「是否」就一律使用 `if`，寫出 *If he comes tomorrow doesn't matter.* 或 *It depends on if he comes.*。",
+          "correction": "`if` 引導名詞子句時**不能置於句首當主詞**，也**不能接在介系詞後方**，上述兩句均須改用 `Whether`。"
+        },
+        {
+          "myth": "認為動詞後面的 `that` 永遠可以省略，寫出 *She told me she was tired and she wanted to go home.*（原意指她告訴我這兩件事）。",
+          "correction": "並列兩個 `that` 受詞子句時，第二個 `and that` 中的 `that` **不可省略**，否則後半句容易被誤讀為獨立的並列主要子句。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：名詞子句當主詞的單複數與 `whether` 限制",
+          "problem_md": "選出文法正確的選項：\n*______ the new policy will reduce carbon emissions or not ______ still being debated by experts.*\n(A) If / is　(B) Whether / is　(C) Whether / are　(D) That / are",
+          "hint_md": "主詞子句置於句首不能用 `If`；且整個名詞子句當主詞時動詞用單數。",
+          "solution_md": "**正解：(B) Whether / is**\n\n**解析：** 空格一位於句首作主詞，且句中有 `or not` 表不確定，不可用 `If` 或 `That`，須選 `Whether`；整個名詞子句作主詞視為單數，動詞須用單數 `is`。",
+          "answer_md": "(B) Whether / is"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：並列名詞子句 `that` 的保留規則",
+          "problem_md": "請找出下列句子中的文法瑕疵並修正：\n*The witness testified she had seen the suspect near the bank and he was carrying a black backpack.*",
+          "hint_md": "檢查「目擊者作證的兩件事」是否容易與主要子句混淆。",
+          "solution_md": "**修正：** *The witness testified **(that)** she had seen the suspect near the bank **and that** he was carrying a black backpack.*\n\n**解析：** `testified` 後接兩個平行的名詞子句，第一個 `that` 可省，但第二個並列子句前的 **`that` 必須保留**，以明確表示「他背著黑色背包」也是證詞內容，而非主要動詞。",
+          "answer_md": "第二個並列子句前補上 that：…near the bank and that he was carrying a black backpack."
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：間接問句與連鎖疑問句（Embedded & Chain Questions）",
+      "highlight_box": {
+        "label": "核心口訣",
+        "content_md": "**「間接問句用直述語序（`Wh- + S + V`），助動詞 `do/does/did` 要消掉。」**\n若主要子句動詞為 **`think / believe / suppose / guess / imagine`** 等表「推測、認為」的動詞，**疑問詞必須移至全句最前面**，形成連鎖疑問句：`Wh- + do you think + S + V...?`"
+      },
+      "markdown_content": "當疑問句被嵌入另一個句子中擔任名詞子句（主詞或受詞）時，稱為**間接問句（Indirect / Embedded Questions）**：\n\n1. **基本語序轉換（Wh- + S + V）**：\n   - 直接問句：*Where **does he live**?* $\\rightarrow$ 間接問句：*Could you tell me **where he lives**?*（消去 `does`，動詞改為 `lives`）\n   - 直接問句：*When **did the meeting start**?* $\\rightarrow$ 間接問句：*I don't know **when the meeting started**.*\n   - **例外（疑問詞本身就是主詞）**：若 `who / what / which` 本身即為主詞，語序維持不變！\n     - 直接：*Who broke the vase?* $\\rightarrow$ 間接：*Tell me **who broke the vase**.*\n\n2. **連鎖疑問句（Chain Questions）**：\n   - 當主要子句為 `Do you think / believe / suppose / imagine / guess` 等「Yes/No 問句」，但核心疑問焦點在於受詞子句的疑問詞時，英文習慣將疑問詞提到句首，形成**特殊疑問詞開頭**的句子（回答不可只答 Yes/No）：\n     - 錯誤：*Do you think **who** will win the championship?*\n     - 正確：***Who** do you think will win the championship?*\n     - 錯誤：*Do you suppose **what** caused the power outage?*\n     - 正確：***What** do you suppose caused the power outage?*",
+      "tables": [
+        {
+          "caption": "直接問句、一般間接問句與連鎖疑問句語序對照表",
+          "headers": [
+            "句型種類",
+            "主要子句動詞範例",
+            "正確語序結構",
+            "標準例句"
+          ],
+          "rows": [
+            [
+              "直接問句",
+              "無",
+              "`Wh- + 助動詞/be + S + V?`",
+              "**Where did** she go yesterday?"
+            ],
+            [
+              "一般間接問句",
+              "`know, ask, tell, wonder`",
+              "`主要子句 + Wh- + S + V`",
+              "I wonder **where she went** yesterday."
+            ],
+            [
+              "疑問詞當主詞之間接問句",
+              "`know, ask, tell, wonder`",
+              "`主要子句 + Wh-(S) + V`",
+              "Do you know **what happened** last night?"
+            ],
+            [
+              "連鎖疑問句",
+              "`think, believe, suppose, guess, imagine`",
+              "`Wh- + do you think + S + V?`",
+              "**Where do you think** she went yesterday?"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 1-2-2：間接問句與連鎖疑問句語序判斷圖",
+          "alt_text": "間接問句與連鎖疑問句語序判斷圖",
+          "code": "flowchart TD\n  A[合併疑問句為名詞子句] --> B{主要動詞是 think / believe<br/>suppose / guess / imagine？}\n  B -->|是且主要句為問句| C[將 Wh- 疑問詞移至句首<br/>Wh- + do you think + S + V]\n  B -->|否| D[維持 Wh- 在子句開頭<br/>主要句 + Wh- + S + V<br/>注意不可留 do/does/did]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "在間接問句中仍保留助動詞倒裝，寫出 *Please tell me what time does the train leave.*。",
+          "correction": "間接問句是名詞子句，必須恢復「主詞＋動詞」直述語序，應寫成 *Please tell me **what time the train leaves**.*。"
+        },
+        {
+          "myth": "碰到 `Do you think` 卻沒有把疑問詞搬到句首，寫出 *Do you think what he will say?*。",
+          "correction": "`think / believe / suppose` 引導的問句不可用 Yes/No 回答，疑問詞必須提前至句首：***What** do you think he will say?*"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：連鎖疑問句與一般間接問句辨析",
+          "problem_md": "選出文法完全正確的句子：\n(A) Do you know when will the concert begin?\n(B) Do you think who is the most qualified candidate?\n(C) Who do you suppose is the most qualified candidate?\n(D) Can you tell me why did he turn down the job?",
+          "hint_md": "逐一檢查：(1) 間接問句是否倒裝；(2) `think/suppose` 的疑問詞是否已移至句首。",
+          "solution_md": "**正解：(C) Who do you suppose is the most qualified candidate?**\n\n**解析：**\n- (A) `know` 後接間接問句不可倒裝，應為 `when the concert will begin`。\n- (B) `think` 須用連鎖疑問句，應將 `Who` 移至句首：`Who do you think...`。\n- (C) `suppose` 適用連鎖疑問句，將當主詞的 `Who` 移至句首，後方維持 `is the most qualified candidate`，完全正確。\n- (D) `tell me` 後接間接問句不可保留 `did`，應為 `why he turned down the job`。",
+          "answer_md": "(C)"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：合併直接問句為連鎖疑問句",
+          "problem_md": "請將下列兩句合併成一句連鎖疑問句：\n*What caused the system failure?* + *Do the engineers believe?*",
+          "hint_md": "`believe` 為連鎖疑問句動詞，須將 `What` 提到全句最前方。",
+          "solution_md": "**合併句：** ***What** do the engineers believe caused the system failure?*\n\n**解析：** `What` 原本即為 `caused` 的主詞，合併時移至句首，後方保留 `do the engineers believe`，其後緊接動詞 `caused the system failure`。",
+          "answer_md": "What do the engineers believe caused the system failure?"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：同位語子句（Appositive Clauses）與關係子句辨析",
+      "highlight_box": {
+        "label": "關鍵辨析",
+        "content_md": "**同位語子句 = `抽象名詞 + that + 完整子句（S + V + O）`**\n其中的 `that` 是**從屬連接詞**（只負責連接並說明名詞內容），**不可省略**，且**絕對不可代換為 `which`**！"
+      },
+      "markdown_content": "同位語子句用來具體說明前方「抽象名詞」的實質內容，兩者在語意上處於**等同（A = B）**關係。\n\n1. **常見可接同位語子句的抽象名詞**：\n   - `fact`（事實）、`news`（消息）、`rumor`（謠言）、`belief`（信念）、`idea`（想法）、`thought`（念頭）、`doubt`（懷疑）、`possibility`（可能性）、`evidence`（證據）、`fear`（恐懼）、`hope`（希望）、`report`（報導）。\n   - 例：*The **news that** our team won the championship thrilled the school.*（這個消息＝「我們隊贏得冠軍」這件事。）\n\n2. **「同位語子句 vs. 關係子句」必考比較**：\n   - 學測與段考最常在 `the news / the fact / the rumor` 後面挖空，考驗學生選 **`that`** 還是 **`which`**：\n     - **同位語子句**：後方子句**結構完整**（不缺主詞也不缺受詞），只能填 **`that`**（不可用 `which`，不可省）。\n     - **關係子句**：後方子句**不完整**（缺主詞或受詞），可用 **`that` 或 `which`**，當受詞時可省略。\n   - 對比示範：\n     - 同位語：*The rumor **that he will resign** proved false.*（`he will resign` 結構完整，不能用 `which`。）\n     - 關係子句：*The rumor **(that / which) he spread** proved false.*（`spread` 缺受詞 `the rumor`，故可用 `which` 或省略。）",
+      "tables": [
+        {
+          "caption": "同位語子句與關係子句四大核心差異比較表",
+          "headers": [
+            "比較維度",
+            "同位語子句（Appositive Clause）",
+            "關係子句（Relative Clause）"
+          ],
+          "rows": [
+            [
+              "前方名詞類型",
+              "限抽象名詞（`fact, news, belief, rumor, possibility` 等）",
+              "任何具體或抽象名詞皆可"
+            ],
+            [
+              "後方子句完整性",
+              "**完整**（主詞、動詞、受詞齊全，不缺成分）",
+              "**不完整**（必定缺少主詞、受詞或所有格）"
+            ],
+            [
+              "`that` 的詞性與功能",
+              "純從屬連接詞（無意義、不作成分）",
+              "關係代名詞（在子句中作 S 或 O）"
+            ],
+            [
+              "能否換成 `which`",
+              "**絕對不行**（即使前面是事物名詞也不可）",
+              "指物時**可以**換成 `which`"
+            ],
+            [
+              "`that` 能否省略",
+              "正式文法**不可省略**",
+              "當受詞時**可以省略**"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 1-2-3：抽象名詞後方子句性質判別圖",
+          "alt_text": "抽象名詞後方子句性質判別圖",
+          "code": "flowchart TD\n  A[抽象名詞 + 空格 + 子句] --> B{子句內 S+V+O<br/>是否完整無缺？}\n  B -->|完整無缺| C[同位語子句<br/>必選 that / 禁用 which]\n  B -->|缺主詞或受詞| D[關係子句<br/>可用 that 或 which]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "看到前面是 `the fact` 或 `the news`（指物），就以為可以寫 *The fact which he lied disappointed me.*。",
+          "correction": "`he lied` 是一個完整的不及物子句，這個子句是在說明 `the fact` 的內容（同位語），因此**必須用 `that`**，絕對不能用 `which`。"
+        },
+        {
+          "myth": "將同位語子句中的動詞誤與遠方的名詞搭配，或漏掉主要子句的動詞（把整個主詞＋同位語子句當成完整句）。",
+          "correction": "例如 *The possibility that AI will replace some jobs **worries** many workers.* 中，真正的主詞是單數 `The possibility`，其後必須有主要動詞 `worries`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：同一抽象名詞後接同位語 vs. 關係子句",
+          "problem_md": "請比較以下兩句，判斷空格能否填入 `which`：\n1. *The news ______ the concert had been canceled upset thousands of fans.*\n2. *The news ______ we heard on the radio this morning upset thousands of fans.*",
+          "hint_md": "分別檢查 `the concert had been canceled` 與 `we heard on the radio` 是否缺少受詞。",
+          "solution_md": "1. 第 1 句：**不可填 `which`，只能填 `that`**。後方 `the concert had been canceled` 被動語態完整不缺任何名詞成分，說明 `news` 的內容，為同位語子句。\n2. 第 2 句：**可填 `which` 或 `that`（亦可省略）**。後方及物動詞 `heard` 缺少受詞（heard the news），故為關係子句。",
+          "answer_md": "1. 不可，只能填 that（同位語子句）；2. 可填 which 或 that（關係子句，亦可省略）"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：長主詞含同位語子句之主詞動詞一致",
+          "problem_md": "選出最適當的選項：\n*There is growing evidence ______ regular aerobic exercise significantly improves memory.*\n(A) which　(B) what　(C) that　(D) where",
+          "hint_md": "`evidence` 為抽象名詞，檢查後方子句是否完整。",
+          "solution_md": "**正解：(C) that**\n\n**解析：** `regular aerobic exercise (S) significantly improves (V) memory (O)` 為完全齊備的主動子句，用以具體說明 `evidence` 的內容，屬於同位語子句，故唯獨 `(C) that` 符合文法。",
+          "answer_md": "(C) that"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "The success of this outdoor charity concert largely depends on ______ the weather stays clear throughout the weekend.",
+      "options": [
+        "(A) if",
+        "(B) whether",
+        "(C) that",
+        "(D) what"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "空格位於介系詞 `on` 之後，且句意表達「天氣是否維持晴朗」的不確定性；介系詞後方禁止使用 `if` 與名詞子句 `that`，`what` 則缺先行詞語意不符，故只能選 `(B) whether`。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "Before booking the flight, could you please check ______ the airline charges extra fees for oversized luggage?",
+      "options": [
+        "(A) whether",
+        "(B) that if",
+        "(C) does",
+        "(D) what"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "本句為 `check` 的受詞名詞子句，詢問「航空公司是否對超大行李收取額外費用」，須用直述語序且表達「是否」，故選 `(A) whether`。(B) `that if` 贅字；(C) 間接問句不可用助動詞 `does` 倒裝；(D) `what` 語意不合。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "______ contributed most to the sudden decline in local bee populations last spring?",
+      "options": [
+        "(A) Do scientists believe what",
+        "(B) What scientists believe",
+        "(C) Scientists believe what",
+        "(D) What do scientists believe"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "句尾有問號，且主要動詞為表示推測看法的 `believe`，必須使用連鎖疑問句結構：`Wh- + do + S + believe + (剩餘子句)`，將 `What` 移至全句最前方，故選 `(D) What do scientists believe`。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "single_choice",
+      "level": "advanced",
+      "question_md": "The widespread belief ______ drinking eight glasses of water a day is mandatory for everyone has recently been challenged by medical researchers.",
+      "options": [
+        "(A) which",
+        "(B) what",
+        "(C) that",
+        "(D) where"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "`The widespread belief` 為抽象名詞，後方子句 `drinking eight glasses of water a day (S) is (V) mandatory for everyone (SC)` 結構完全齊備，用以說明 `belief` 的實質內容，為同位語子句，只准使用連接詞 `(C) that`，不可用 `which`。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "short_answer",
+      "level": "intermediate",
+      "question_md": "請將下列兩句合併成一句含連鎖疑問句的英文句子：\n*Who will be appointed as the new team captain?*\n*Do the players suppose?*",
+      "answer": "Who do the players suppose will be appointed as the new team captain?",
+      "answer_display": "Who do the players suppose will be appointed as the new team captain?",
+      "explanation_md": "主要動詞為 `suppose`，合併為疑問句時須將疑問詞 `Who` 移至句首，後方保留 `do the players suppose`，再接剩餘子句動詞片語 `will be appointed as the new team captain?`。"
+    }
+  ]
+}

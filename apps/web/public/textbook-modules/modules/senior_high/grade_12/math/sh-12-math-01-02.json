@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 12,
-    "semester": "選修上",
+    "semester": "上",
+    "course_type": "加深加廣選修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "1",
@@ -24,10 +25,12 @@
       "三次函數",
       "108課綱"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 45
   },
   "prerequisites": [
-    "sh-12-math-01-01",
+    "sh-12-math-01-01"
+  ],
+  "prerequisite_notes": [
     "直線斜率與點斜式",
     "多項式函數基本圖形"
   ],
@@ -74,14 +77,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-secant-to-tangent",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-2-1：割線 PQ 隨 h → 0 逼近點 P(a, f(a)) 處的切線，割線斜率極限即為導數 f'(a)",
           "alt_text": "坐標平面上平滑曲線通過 P(a, f(a)) 與 Q(a+h, f(a+h))，標示割線 PQ、點 P 的切線及水平寬度 h 與垂直變化 Δy",
           "code": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Axes -->\n  <line x1=\"40\" y1=\"202\" x2=\"395\" y2=\"202\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"40\" y1=\"202\" x2=\"40\" y2=\"22\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"395,198 404,202 395,206\" fill=\"#1f2937\"/>\n  <polygon points=\"36,22 40,13 44,22\" fill=\"#1f2937\"/>\n  <!-- Right triangle for average rate -->\n  <line x1=\"160\" y1=\"168.8\" x2=\"290\" y2=\"168.8\" stroke=\"#6b7280\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"290\" y1=\"88.2\" x2=\"290\" y2=\"168.8\" stroke=\"#6b7280\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <!-- Curve y = 185 - 0.002*(x-70)^2 -->\n  <polyline points=\"80.0,184.8 95.0,183.8 110.0,181.8 125.0,179.0 140.0,175.2 155.0,170.6 170.0,165.0 185.0,158.6 200.0,151.2 215.0,143.0 230.0,133.8 245.0,123.8 260.0,112.8 275.0,101.0 290.0,88.2 305.0,74.6 320.0,60.0 335.0,44.6 350.0,28.2\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"2.6\"/>\n  <!-- Secant PQ -->\n  <line x1=\"125\" y1=\"190.5\" x2=\"340\" y2=\"57.2\" stroke=\"#d97706\" stroke-width=\"2\" stroke-dasharray=\"6,3\"/>\n  <!-- Tangent at P(160, 168.8) -->\n  <line x1=\"95\" y1=\"192.2\" x2=\"315\" y2=\"113.0\" stroke=\"#dc2626\" stroke-width=\"2.3\"/>\n  <!-- Points -->\n  <circle cx=\"160\" cy=\"168.8\" r=\"4.5\" fill=\"#dc2626\"/>\n  <circle cx=\"290\" cy=\"88.2\" r=\"4.5\" fill=\"#d97706\"/>\n  <!-- Labels -->\n  <text x=\"408\" y=\"206\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">x</text>\n  <text x=\"48\" y=\"20\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">y</text>\n  <text x=\"160\" y=\"218\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">a</text>\n  <text x=\"290\" y=\"218\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#d97706\">a + h</text>\n  <line x1=\"160\" y1=\"173\" x2=\"160\" y2=\"202\" stroke=\"#9ca3af\" stroke-width=\"1.1\" stroke-dasharray=\"2,2\"/>\n  <line x1=\"290\" y1=\"173\" x2=\"290\" y2=\"202\" stroke=\"#9ca3af\" stroke-width=\"1.1\" stroke-dasharray=\"2,2\"/>\n  <text x=\"122\" y=\"153\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">P(a, f(a))</text>\n  <text x=\"220\" y=\"76\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">Q(a+h, f(a+h))</text>\n  <text x=\"225\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#4b5563\">h</text>\n  <text x=\"298\" y=\"142\" font-size=\"12\" font-weight=\"bold\" fill=\"#4b5563\">Δy = f(a+h)-f(a)</text>\n  <text x=\"185\" y=\"114\" font-size=\"12\" font-weight=\"bold\" fill=\"#d97706\">割線 PQ (h → 0)</text>\n  <text x=\"320\" y=\"114\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">切線 (斜率 f'(a))</text>\n</svg>"
         },
         {
-          "visual_id": "vis-diff-continuity-flow",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 1-2-2：可微性與連續性之邏輯推論關係",
           "alt_text": "可微必定連續，連續不一定可微，不連續必定不可微的邏輯關係圖",
@@ -100,7 +103,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-12-01",
+          "example_id": "e1-1",
           "title": "範例 1：利用導數定義與連鎖律計算極限",
           "problem_md": "(1) 已知多項式函數 $f(x) = (x^2 + 1)^3$，求 $f'(1)$。\n(2) 設可微函數 $g(x)$ 滿足 $g(2) = 3,\\ g'(2) = -4$，求極限 $\\lim_{h\\to 0}\\frac{g(2 + 3h) - g(2 - h)}{2h}$。",
           "hint_md": "(1) 使用連鎖律微分；(2) 將分子拆減加上 $g(2)$ 湊成導數定義形式。",
@@ -108,7 +111,7 @@
           "answer_md": "(1) $f'(1)=24$；(2) $-8$"
         },
         {
-          "example_id": "ex-12-02",
+          "example_id": "e1-2",
           "title": "範例 2：過曲線外一點求三次函數的切線方程式",
           "problem_md": "求過點 $A(0, 2)$ 且與曲線 $y = x^3 - 3x + 4$ 相切的直線方程式。",
           "hint_md": "先檢查 $(0, 2)$ 不在曲線上，設切點為 $P(t, t^3 - 3t + 4)$，利用斜率相等解 $t$。",
@@ -170,7 +173,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-cubic-extrema-inflection",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-2-3：三次函數 f(x) = x³ - 3x 的極大值 (-1, 2)、反曲點 (0, 0)、極小值 (1, -2) 與凹凸性分布",
           "alt_text": "三次函數 S 型曲線圖，標示 (-1,2) 處局部極大值與水平切線、(0,0) 反曲點（凹向下轉凹向上）、(1,-2) 局部極小值與水平切線",
@@ -189,7 +192,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-12-03",
+          "example_id": "e2-1",
           "title": "範例 3：三次函數極值、反曲點與閉區間最大最小值",
           "problem_md": "設函數 $f(x) = x^3 - 3x^2 - 9x + 5$，求：\n(1) $f(x)$ 的遞增區間、遞減區間、局部極大值、局部極小值與反曲點坐標。\n(2) $f(x)$ 在閉區間 $[-2, 4]$ 上的絕對最大值與絕對最小值。",
           "hint_md": "先算 $f'(x) = 0$ 與 $f''(x) = 0$ 並列表分析正負號；第 (2) 題比較區間內臨界點與端點 $-2, 4$ 的函數值。",
@@ -197,7 +200,7 @@
           "answer_md": "(1) 遞增區間 $(-\\infty,-1]$ 與 $[3,\\infty)$，遞減區間 $[-1,3]$；局部極大值 $10$，局部極小值 $-22$，反曲點 $(1,-6)$；(2) 絕對最大值 $10$，絕對最小值 $-22$"
         },
         {
-          "example_id": "ex-12-04",
+          "example_id": "e2-2",
           "title": "範例 4：由極值條件反求多項式係數",
           "problem_md": "已知三次多項式 $f(x) = x^3 + ax^2 + bx + c$ 在 $x = 1$ 處有局部極大值 $6$，且在 $x = 2$ 處有反曲點，求 $a, b, c$ 的值。",
           "hint_md": "利用「極值點 $f'(1) = 0$」、「函數值 $f(1) = 6$」與「反曲點 $f''(2) = 0$」列出三條聯立方程式。",
@@ -209,7 +212,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-12-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "曲線 $y = x^3 - 2x^2 + 4x - 1$ 在點 $(1, 2)$ 處的切線方程式為何？",
@@ -224,7 +227,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-12-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "已知三次函數 $f(x) = 2x^3 - 9x^2 + 12x + k$ 的極大值與極小值相加等於 $19$，求實數 $k$ 的值。",
@@ -233,7 +236,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-12-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "關於函數 $f(x) = x^4 - 6x^2 + 8x + 1$ 的凹凸性與反曲點，下列敘述何者正確？",
@@ -248,7 +251,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-12-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "advanced",
       "question_md": "已知三次多項式 $f(x) = x^3 + px^2 + qx + r$ 沒有局部極值，且其反曲點為 $(1, 3)$，求 $f(2)$ 的最小值為多少？（若無唯一值，請表示出範圍）",

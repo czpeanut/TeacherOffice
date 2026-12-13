@@ -1,0 +1,379 @@
+{
+  "id": "sh-11-eng-02-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "下",
+    "course_type": "部定必修",
+    "subject": "english",
+    "subject_name": "英文",
+    "unit_code": "2",
+    "unit_title": "第四冊：複合關係代名詞與特殊構句",
+    "section_code": "2-2",
+    "section_title": "特殊構句（感官/使役動詞被動、S + V + O + OC 進階）",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "高二英文",
+      "第四冊",
+      "感官動詞",
+      "使役動詞",
+      "受詞補語",
+      "虛受詞it"
+    ],
+    "estimated_minutes": 65
+  },
+  "learning_objectives": [
+    "能掌握感官動詞與使役動詞在主動語態與被動語態中受詞補語（原形 V / to V / V-ing / p.p.）的正確轉換",
+    "能熟練運用 find, keep, leave, catch, have, get 等動詞的「S + V + O + OC」進階句型與「with + O + OC」附帶狀況結構",
+    "能正確寫出並辨析含虛受詞 it 的「S + V + it + OC + to V / that...」構句與高頻動名詞慣用語"
+  ],
+  "prerequisites": [],
+  "prerequisite_notes": [
+    "英文五大基本句型（尤其 S + V + O + OC 不完全及物動詞句型）",
+    "現在分詞（V-ing）表主動／進行、過去分詞（p.p.）表被動／完成概念"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：感官動詞與使役動詞的主動與被動轉換",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "**「主動省 `to`，被動還原 `to`！」**\n- 感官動詞（`see, watch, hear, feel, notice`）與使役動詞 `make` 在主動句後接原形動詞 `V`；一旦轉為**被動語態**，原形動詞 `V` **必須還原為 `to V`**（`be seen / heard / made to V`）。\n- 感官動詞若強調「動作正在進行」，主動用 `V-ing`，被動維持 `be seen / heard V-ing`。\n- 使役動詞 `let` 極少直接用 `be let to V`，被動語態通常改以 **`be allowed to V`** 替代。"
+      },
+      "markdown_content": "感官動詞與使役動詞屬於不完全及物動詞（`S + V + O + OC`），受詞補語（OC）的形式取決於**受詞（O）與補語動作之間的主被動關係**，以及**全句是否為被動語態**：\n\n1. **感官動詞（`see, watch, observe, notice, hear, listen to, feel`）**：\n   - **主動語態**：\n     - O 主動完成全過程：`S + 感官動詞 + O + V`（原形）\n     - O 正在進行動作：`S + 感官動詞 + O + V-ing`\n     - O 被動接受動作：`S + 感官動詞 + O + p.p.`\n     - 例：*I saw him **cross** / **crossing** the street.* ／ *I heard my name **called**.*\n   - **被動語態（將受詞提前作主詞）**：\n     - 原形 `V` **必須加回 `to`**：*He was seen **to cross** the street.*\n     - 進行 `V-ing` 維持不變：*He was seen **crossing** the street.*\n\n2. **使役動詞（`make, have, let, get`）**：\n   - **`make`（強迫／致使）**：\n     - 主動：`make + O + V / p.p. / adj.`（例：*The coach made us **run** five laps.*）\n     - 被動（**必還原 `to`**）：*We were made **to run** five laps by the coach.*\n   - **`have`（請／讓／使）**：\n     - 主動：`have + O + V / V-ing / p.p.`（通常不用於被動人稱主詞 `be had to V`）。\n   - **`let`（允許）**：\n     - 主動：`let + O + V`（被動補語為 `be + p.p.`，如 `let the work be done`）。\n     - 被動改寫：用 **`be allowed to V`** 或 **`be permitted to V`** 取代。\n   - **`get`（說服／使）**：\n     - 主動接 **`to V`**（不省 `to`）：*I finally got him **to apologize**.*",
+      "tables": [
+        {
+          "caption": "感官動詞與使役動詞主被動受詞補語對照表",
+          "headers": [
+            "動詞類別",
+            "主動語態結構",
+            "被動語態結構（O 為主詞）",
+            "被動例句示範"
+          ],
+          "rows": [
+            [
+              "感官動詞（事實／全過程）",
+              "`see / hear + O + V`",
+              "`be seen / heard + to V`",
+              "The thief was seen **to enter** the building."
+            ],
+            [
+              "感官動詞（進行中）",
+              "`see / hear + O + V-ing`",
+              "`be seen / heard + V-ing`",
+              "The thief was seen **entering** the building."
+            ],
+            [
+              "使役動詞 `make`",
+              "`make + O + V`",
+              "`be made + to V`",
+              "The workers were made **to work** overtime."
+            ],
+            [
+              "使役動詞 `let`",
+              "`let + O + V`",
+              "`be allowed / permitted + to V`",
+              "Students are not allowed **to bring** phones."
+            ],
+            [
+              "準使役動詞 `get`",
+              "`get + O + to V`",
+              "（較少轉被動）",
+              "We got the technician **to fix** the router."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "mermaid",
+          "caption": "圖 2-2-1：感官／使役動詞主被動補語選用流程圖",
+          "alt_text": "感官／使役動詞主被動補語選用流程圖",
+          "code": "flowchart TD\n  A[遇到感官動詞或 make] --> B{主要動詞為主動或被動？}\n  B -->|主動語態| C{O 與 OC 之關係？}\n  C -->|O 主動做| D[接原形 V 或 V-ing]\n  C -->|O 被動承受| E[接過去分詞 p.p.]\n  B -->|被動語態 be seen/made| F{動作性質？}\n  F -->|一般事實／強迫| G[必須還原 to V]\n  F -->|強調當下進行| H[維持 V-ing]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "知道 `make + O + V` 省去 `to`，因此轉成被動時也照樣不加 `to`，寫出 *We were made stay after school.*。",
+          "correction": "被動語態中若接原形動詞會造成雙動詞混淆，因此 **`be made` 與 `be seen / heard` 後方必須還原不定詞 `to V`**：*We were made **to stay** after school.*"
+        },
+        {
+          "myth": "將 `get` 當成與 `make / have` 相同的使役動詞，寫出 *I got him fix my bike.*。",
+          "correction": "`get` 接表主動的受詞補語時，**必須使用 `to V`**（`get + O + to V`），不可用原形動詞。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：使役與感官動詞的被動轉換",
+          "problem_md": "選出文法正確的選項：\n*Several protesters were heard ______ slogans outside the city hall, while bystanders were made ______ back behind the barrier.*\n(A) shout / step　(B) to shouting / to step　(C) shouting / to step　(D) shouted / stepping",
+          "hint_md": "第一格 `were heard` 表進行中動作可用 `V-ing`（或 `to V`）；第二格 `were made` 為被動使役，必接 `to V`。",
+          "solution_md": "**正解：(C) shouting / to step**\n\n**解析：** 第一格 `were heard` 表抗議者「正在高喊口號」（主動進行），用現在分詞 `shouting`；第二格 `were made` 為 `make` 的被動語態，後方原形動詞必須還原為不定詞 `to step`。",
+          "answer_md": "(C) shouting / to step"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：感官動詞後接過去分詞表被動",
+          "problem_md": "選出最適當的選項：\n*Standing on the stage, the singer felt her heart ______ rapidly as she heard her name ______.*\n(A) beat / calling　(B) beating / called　(C) to beat / to call　(D) beaten / called",
+          "hint_md": "心臟是「自己跳動（主動）」，名字是「被叫到（被動）」。",
+          "solution_md": "**正解：(B) beating / called**\n\n**解析：** `heart` 主動跳動，感官動詞 `felt` 後可接原形 `beat` 或進行中的 `beating`；`her name` 是「被呼叫」，屬於被動關係，故 `heard` 後須接過去分詞 `called`。",
+          "answer_md": "(B) beating / called"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：進階 S + V + O + OC 與「with + O + OC」構句",
+      "highlight_box": {
+        "label": "核心重點",
+        "content_md": "1. **`have / get + O + p.p.`** 具雙重語意：**委託專業人士完成某事**（如剪髮、修車），或**主詞意外遭遇不幸事件**（如錢包被偷）。\n2. **`find / keep / leave / catch + O + OC`** 常用於描述受詞持續處於某種狀態（`V-ing` / `p.p.` / `adj.`）。\n3. **`with + O + OC`** 表示「伴隨狀態／原因」，受詞與補語間為主動用 `V-ing`，被動用 `p.p.`，表狀態用 `adj./介系詞片語`。"
+      },
+      "markdown_content": "除了感官與使役動詞外，高中英文閱讀與寫作極常出現各類狀態動詞的 `S + V + O + OC` 構句及介系詞 `with` 引導的附帶狀況結構：\n\n1. **`have / get + 物/事 + p.p.` 的兩大語意**：\n   - **委託／安排他人完成**：*I need to **have my laptop repaired** before the presentation.*（我得請人修好筆電。）\n   - **遭遇不幸或意外事件（多用 `have`）**：*Jason **had his passport stolen** while traveling in Europe.*（傑森在歐洲旅遊時護照被偷了——非他主動委託。）\n\n2. **`find / keep / leave / catch + O + OC`**：\n   - **`find + O + V-ing / p.p. / adj.`（發現……處於某狀態）**：*When she woke up, she **found herself surrounded** by strangers.*\n   - **`keep / leave + O + V-ing / p.p. / adj.`（讓……保持／處於某狀態）**：*Don't **leave the tap running** while brushing your teeth.*\n   - **`catch + O + V-ing`（當場抓到某人正在做……）**：*The teacher **caught a student cheating** on the exam.*\n\n3. **`with + O + OC` 附帶狀況構句（作文加分利器）**：\n   - 結構：`with + 受詞 + V-ing（主動/進行）/ p.p.（被動/完成）/ adj. / 介系詞片語`\n   - 主動：***With winter approaching**, the days are getting shorter.*（隨著冬天逼近）\n   - 被動：*He sat quietly **with his arms folded**.*（雙臂交叉——手臂是「被交叉」的，用 `folded`）\n   - 狀態：*She ran out of the room **with the door wide open**.*",
+      "tables": [
+        {
+          "caption": "進階受詞補語與 with + O + OC 句型一覽表",
+          "headers": [
+            "句型架構",
+            "常見 OC 形式",
+            "語意功能",
+            "例句示範"
+          ],
+          "rows": [
+            [
+              "`have / get + O + p.p.`",
+              "過去分詞（p.p.）",
+              "委託完成；遭遇不幸",
+              "We **had the roof fixed** after the typhoon."
+            ],
+            [
+              "`find + O + OC`",
+              "`V-ing` / `p.p.` / `adj.`",
+              "發現……處於某狀態",
+              "They **found the village deserted**."
+            ],
+            [
+              "`keep / leave + O + OC`",
+              "`V-ing` / `p.p.` / `adj.`",
+              "使……維持或留置於某狀態",
+              "Please **keep the door locked** at night."
+            ],
+            [
+              "`catch + O + V-ing`",
+              "現在分詞（V-ing）",
+              "撞見、當場抓到某人正在做",
+              "Mom **caught me playing** games at midnight."
+            ],
+            [
+              "`with + O + OC`",
+              "`V-ing` / `p.p.` / `adj.` / `prep.`",
+              "表伴隨狀況、原因或背景",
+              "**With all the work finished**, we went home."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 2-2-2：with + O + OC 與受詞補語主被動判斷圖",
+          "alt_text": "with + O + OC 與受詞補語主被動判斷圖",
+          "code": "flowchart TD\n  A[with +<br/>受詞 O + 補語 OC] --> B{O 與動作的關係？}\n  B -->|O 主動發出動作| C[使用現在分詞 V-ing<br/>with tears flowing]\n  B -->|O 被動承受或已完成| D[使用過去分詞 p.p.<br/>with eyes closed]\n  B -->|單純靜態位置或性質| E[使用形容詞或介系詞片語<br/>with the light on]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "表達「雙手交叉」、「雙眼閉著」時，因為是人自己的身體部位，就誤用現在分詞，寫出 *with his eyes closing* 或 *with her legs crossing*。",
+          "correction": "身體部位是被大腦／主人「閉上、交叉」的，屬於**被動／完成狀態**，必須用過去分詞：**`with his eyes closed`**、**`with her legs crossed`**。"
+        },
+        {
+          "myth": "看到「把某事做完」，在 `have + 物` 後方誤接原形動詞，寫出 *I will have my hair cutted* 或 *have my car repair*。",
+          "correction": "物體是被修理、被剪的對象，必須用**過去分詞 `p.p.`**（注意 `cut` 三態同型），應為 `have my hair cut`、`have my car repaired`。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：`with + O + OC` 身體部位與自然現象辨析",
+          "problem_md": "選出最適當的選項完成句子：\n*______ the deadline drawing near, the team worked overnight with the office lights ______.*\n(A) With / burning　(B) As / burned　(C) With / to burn　(D) Because / burning",
+          "hint_md": "第一格後方為名詞片語 `the deadline drawing near`（非完整子句），不可用連接詞 `As` 或 `Because`；第二格燈光主動亮著（burn 表示發光／亮著）。",
+          "solution_md": "**正解：(A) With / burning**\n\n**解析：** 第一格後接「名詞 + 分詞」構成獨立分詞構句般的結構，須用介系詞 `With`（`As` 與 `Because` 為連接詞須接完整 S+V 子句）。第二格 `the office lights` 表「燈光持續亮著」（主動進行狀態），用現在分詞 `burning`。",
+          "answer_md": "(A) With / burning"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：`find + O + OC` 與 `have + O + p.p.` 綜合應用",
+          "problem_md": "請選出正確選項：\n*Returning from the trip, Lisa was shocked to find her apartment ______ into and had her valuables ______.*\n(A) breaking / stealing　(B) broken / stolen　(C) broken / stealing　(D) to break / stolen",
+          "hint_md": "`apartment` 是「被闖入（break into）」，`valuables` 是「被偷走（steal）」。",
+          "solution_md": "**正解：(B) broken / stolen**\n\n**解析：** `apartment` 與 `break into` 呈被動關係，故 `find + O + p.p.` 用 `broken`；`had her valuables stolen` 為 `have + O + p.p.` 表「遭遇貴重物品被竊」的不幸事件，故用 `stolen`。",
+          "answer_md": "(B) broken / stolen"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：虛受詞 it 構句（S + V + it + OC + to V / that...）",
+      "highlight_box": {
+        "label": "高分句型",
+        "content_md": "**`S + find / think / consider / make / feel + it + adj./N + to V / that 子句`**\n當不定詞片語（`to V`）或名詞子句（`that...`）擔任受詞且後方還有受詞補語時，**必須使用虛受詞 `it` 佔位**，將真正的受詞移至句尾，**不可省略 `it`**，亦不可改用 `that` 或 `this` 佔位。"
+      },
+      "markdown_content": "英文講求「尾重原則（End-weight）」，避免受詞過長導致受詞補語被擠到句尾而難以閱讀，因此發展出虛受詞 `it` 構句：\n\n1. **基本結構與常見動詞**：\n   - 適用動詞：**`find`（發現）、`think`（認為）、`consider`（認為）、`believe`（相信）、`feel`（覺得）、`make`（使得）**。\n   - 句型公式：`S + V + it + adj. / N + (for sb.) to V` 或 `S + V + it + adj. / N + that 子句`。\n   - 例 1：*Smartphones **make it convenient** for travelers **to navigate** unfamiliar cities.*\n     （智慧型手機讓旅人在陌生城市導航變得方便。）\n   - 例 2：*I **consider it an honor to be invited** to the ceremony.*\n     （我認為受邀參加典禮是一項榮幸。）\n   - 例 3：*The coach **made it clear that** tardiness would not be tolerated.*\n     （教練明確表示絕不容忍遲到。）\n\n2. **進階延伸：含介系詞的固定虛受詞片語**：\n   - `take it for granted that...`（視……為理所當然）\n   - `owe it to sb. that...`（把……歸功於某人）\n   - `keep it in mind that...`（牢記……）\n   - 例：*Many young people **take it for granted that** clean water is always available.*",
+      "tables": [
+        {
+          "caption": "虛受詞 it 構句常見動詞與翻譯套用表",
+          "headers": [
+            "核心動詞",
+            "常見補語搭配",
+            "真受詞類型",
+            "中譯英實戰範例"
+          ],
+          "rows": [
+            [
+              "`make`",
+              "`it + easy / difficult / possible / necessary`",
+              "`to V` / `that...`",
+              "AI **makes it possible to analyze** huge data."
+            ],
+            [
+              "`find`",
+              "`it + hard / challenging / rewarding`",
+              "`to V`",
+              "I **found it hard to wake up** early in winter."
+            ],
+            [
+              "`think / consider`",
+              "`it + important / essential / a duty`",
+              "`to V` / `that...`",
+              "We **consider it essential that** everyone vote."
+            ],
+            [
+              "`take`",
+              "`it + for granted`",
+              "`that...`",
+              "Never **take it for granted that** parents will pay."
+            ],
+            [
+              "`keep`",
+              "`it + in mind`",
+              "`that...`",
+              "**Keep it in mind that** practice makes perfect."
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 2-2-3：虛受詞 it 構句結構拆解圖",
+          "alt_text": "虛受詞 it 構句結構拆解圖",
+          "code": "flowchart TD\n  A[主詞 S +<br/>find/make/consider] --> B[虛受詞 it<br/>固定不可省] --> C[受詞補語 OC<br/>adj. 或 N] --> D[真受詞<br/>to V 或 that 子句]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "受中文語序影響，漏掉虛受詞 `it`，寫出 *The heavy rain made difficult to drive home.* 或 *I think important to learn English.*。",
+          "correction": "`make` 與 `think` 後方若有受詞補語（`difficult` / `important`）且真受詞為 `to V`，**必須放入 `it` 作為形式受詞**：*made **it** difficult to drive*、*think **it** important to learn*。"
+        },
+        {
+          "myth": "在 `make it + adj. + V-ing` 中誤把真受詞寫成動名詞，例如 *Technology makes it easy communicating with friends.*。",
+          "correction": "除了少數固定句型（如 `It's no use V-ing`）外，`S + V + it + OC` 結構的真受詞應優先使用**不定詞 `to V`** 或 **`that` 子句**。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：虛受詞 `it` 的語序與詞性檢驗",
+          "problem_md": "選出文法完全正確的句子：\n(A) Online platforms have made that easy for students to access lectures anytime.\n(B) Online platforms have made it easy for students to access lectures anytime.\n(C) Online platforms have made easy for students accessing lectures anytime.\n(D) Online platforms have made it easily for students to access lectures anytime.",
+          "hint_md": "檢查三個要點：(1) 虛受詞必須是 `it`；(2) `make + it + OC` 的補語是形容詞而非副詞；(3) 真受詞用 `to V`。",
+          "solution_md": "**正解：(B) Online platforms have made it easy for students to access lectures anytime.**\n\n**解析：** (A) 虛受詞不可用 `that`；(C) 漏掉虛受詞 `it`；(D) 受詞補語須用形容詞 `easy`，不可用副詞 `easily`。",
+          "answer_md": "(B)"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：固定片語 `take it for granted` 應用",
+          "problem_md": "請選出最適當的選項：\n*Having grown up in a peaceful country, many citizens ______ that freedom of speech requires constant protection.*\n(A) take for granted　(B) take it for granted　(C) make it granted　(D) consider it granted",
+          "hint_md": "`that` 子句為真受詞，中間須有虛受詞 `it` 佔位。",
+          "solution_md": "**正解：(B) take it for granted**\n\n**解析：** 「視……為理所當然」後方接 `that` 子句時，必須保留虛受詞 `it`，寫成 `take it for granted that...`，不可省略 `it`。",
+          "answer_md": "(B) take it for granted"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "During the intense rehearsal, the young actors were made ______ the opening scene over ten times until the director was satisfied.",
+      "options": [
+        "(A) practice",
+        "(B) practicing",
+        "(C) to practice",
+        "(D) practiced"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "使役動詞 `make` 轉為被動語態 `be made` 時，後方原本省略的 `to` 必須還原，形成 `be made to V`（被要求做某事），故選 `(C) to practice`。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "Before leaving for the camping trip, Kevin had his car ______ at the local garage to ensure the brakes were in good condition.",
+      "options": [
+        "(A) inspect",
+        "(B) inspecting",
+        "(C) to inspect",
+        "(D) inspected"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "車子 `his car` 是「被檢查」的對象，屬於委託他人完成某事的 `have + O + p.p.` 結構，故受詞補語須用過去分詞 `(D) inspected`。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "The exhausted marathon runner sat on the grass with his eyes ______ and sweat ______ down his forehead.",
+      "options": [
+        "(A) closed / streaming",
+        "(B) closing / streaming",
+        "(C) closed / streamed",
+        "(D) closing / streamed"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "在 `with + O + OC` 結構中，`his eyes` 是被閉上的（被動／完成狀態），須用過去分詞 `closed`；而 `sweat`（汗水）主動順著額頭流下，須用現在分詞 `streaming`，故選 `(A)`。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "single_choice",
+      "level": "advanced",
+      "question_md": "The new high-speed rail line has made ______ for commuters in southern Taiwan to travel to Taipei for business meetings within two hours.",
+      "options": [
+        "(A) possible",
+        "(B) it possible",
+        "(C) that possible",
+        "(D) it possibly"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "真受詞為句尾的不定詞片語 `to travel to Taipei...`，故動詞 `made` 後方必須以虛受詞 `it` 佔位，後接形容詞 `possible` 當受詞補語（不可用副詞 `possibly`），故選 `(B) it possible`。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "fill_in",
+      "level": "intermediate",
+      "question_md": "請將下列主動句改寫為被動句（每格限填一字）：\n主動句：*A security guard saw the suspect climb over the fence.*\n被動句：*The suspect was seen ______ ______ over the fence by a security guard.*",
+      "answer": "to climb",
+      "answer_display": "to climb",
+      "explanation_md": "感官動詞 `saw` 在主動句後接原形動詞 `climb`；轉為被動語態 `was seen` 時，原形動詞必須還原不定詞 `to`，故填入 `to climb`。"
+    }
+  ]
+}

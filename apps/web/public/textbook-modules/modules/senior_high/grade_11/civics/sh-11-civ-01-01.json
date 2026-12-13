@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 11,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "civics",
     "subject_name": "公民與社會",
     "unit_code": "1",
@@ -26,6 +27,8 @@
     ],
     "estimated_minutes": 55
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -69,7 +72,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-supply-demand-ceiling",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：有效價格上限（Pc < P*）對市場供需與社會剩餘之影響",
           "alt_text": "供需均衡圖中設定低於均衡價格 P* 的價格上限 Pc，造成超額需求 (Qd - Qs) 與三角形無謂損失 DWL",
@@ -88,7 +91,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：供需移動判讀與同時變動下的均衡推論",
           "problem_md": "近年全球原物料與蛋雞飼料價格大漲，同時逢春節烘焙業者對雞蛋的採購需求大幅攀升。若其他條件不變，在自由市場機制下，雞蛋的**均衡價格 $P^*$** 與**均衡交易量 $Q^*$** 會如何變化？",
           "hint_md": "先分別判斷飼料漲價影響哪一條曲線、烘焙旺季影響哪一條曲線，再綜合兩條曲線同時移動的結果（注意哪一個方向確定、哪一個方向不確定）。",
@@ -96,7 +99,7 @@
           "answer_md": "均衡價格上漲；均衡交易量不一定"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：農產品保證收購價（價格下限）與總剩餘計算",
           "problem_md": "假設某稻米市場的需求函數為 $P = 100 - Q$，供給函數為 $P = 20 + Q$（單位：元／公斤、萬公斤）。\n1. 求自由市場下的均衡價格 $P^*$、均衡交易量 $Q^*$ 及社會總剩餘。\n2. 若政府為保障農民所得，設定**最低保護價 $P_f = 70$ 元**（不採政府收購剩餘品，僅禁止低於 70 元交易），此時市場實際交易量為何？無謂損失（DWL）為多少？",
           "hint_md": "先令需求與供給相等求 $P^*$、$Q^*$；再將 $P_f = 70$ 代入需求與供給函數求 $Q_d$ 與 $Q_s$，實際交易量取較小者。",
@@ -157,14 +160,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-negative-externality",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-1-2：負外部性（外部成本）導致過度生產與無謂損失",
           "alt_text": "負外部性圖示中社會邊際成本 MSC 高於私人邊際成本 MPC，使市場均衡產量 Qm 大於社會最適產量 Q* 並產生無謂損失 DWL",
           "code": "<svg viewBox=\"0 0 460 320\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- DWL 無謂損失三角形 -->\n  <polygon points=\"180,120 220,150 220,90\" fill=\"#fadbd8\" stroke=\"#c0392b\" stroke-width=\"1.2\" stroke-dasharray=\"3,2\"/>\n  <!-- 坐標軸 -->\n  <line x1=\"65\" y1=\"25\" x2=\"65\" y2=\"270\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n  <line x1=\"65\" y1=\"270\" x2=\"415\" y2=\"270\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n  <text x=\"22\" y=\"28\" font-size=\"13\" font-weight=\"bold\" fill=\"#2c3e50\">P, 成本</text>\n  <text x=\"392\" y=\"292\" font-size=\"13\" font-weight=\"bold\" fill=\"#2c3e50\">Q (產量)</text>\n  <text x=\"50\" y=\"285\" font-size=\"12\" fill=\"#555\">0</text>\n  <!-- D = MSB, MPC, MSC -->\n  <line x1=\"80\" y1=\"45\" x2=\"360\" y2=\"255\" stroke=\"#2471a3\" stroke-width=\"2.5\"/>\n  <line x1=\"80\" y1=\"255\" x2=\"340\" y2=\"60\" stroke=\"#1e8449\" stroke-width=\"2.5\"/>\n  <line x1=\"80\" y1=\"195\" x2=\"300\" y2=\"30\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n  <text x=\"364\" y=\"256\" font-size=\"12\" font-weight=\"bold\" fill=\"#2471a3\">D = MSB</text>\n  <text x=\"344\" y=\"64\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">MPC (私人)</text>\n  <text x=\"304\" y=\"34\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">MSC (社會)</text>\n  <!-- 虛線與座標 -->\n  <line x1=\"65\" y1=\"120\" x2=\"180\" y2=\"120\" stroke=\"#c0392b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"180\" y1=\"120\" x2=\"180\" y2=\"270\" stroke=\"#c0392b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"65\" y1=\"150\" x2=\"220\" y2=\"150\" stroke=\"#1e8449\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"220\" y1=\"90\" x2=\"220\" y2=\"270\" stroke=\"#1e8449\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"180\" cy=\"120\" r=\"4\" fill=\"#c0392b\"/>\n  <circle cx=\"220\" cy=\"150\" r=\"4\" fill=\"#1e8449\"/>\n  <text x=\"162\" y=\"114\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">E*</text>\n  <text x=\"226\" y=\"164\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">Em</text>\n  <text x=\"40\" y=\"124\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">P*</text>\n  <text x=\"40\" y=\"154\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">Pm</text>\n  <text x=\"174\" y=\"287\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">Q*</text>\n  <text x=\"214\" y=\"287\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e8449\">Qm</text>\n  <!-- MEC 箭頭 -->\n  <line x1=\"115\" y1=\"225\" x2=\"115\" y2=\"172\" stroke=\"#7d3c98\" stroke-width=\"1.8\"/>\n  <polygon points=\"115,169 111,176 119,176\" fill=\"#7d3c98\"/>\n  <rect x=\"75\" y=\"188\" width=\"82\" height=\"18\" rx=\"3\" fill=\"#ffffff\" opacity=\"0.9\"/>\n  <text x=\"116\" y=\"201\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#6c3483\">外部成本 MEC</text>\n  <!-- DWL 指向線 -->\n  <line x1=\"210\" y1=\"118\" x2=\"254\" y2=\"118\" stroke=\"#922b21\" stroke-width=\"1.3\"/>\n  <text x=\"258\" y=\"122\" font-size=\"12\" font-weight=\"bold\" fill=\"#922b21\">DWL (過度生產損失)</text>\n</svg>"
         },
         {
-          "visual_id": "vis-market-failure-gov",
+          "visual_id": "v2-2",
           "kind": "mermaid",
           "caption": "圖 1-1-3：市場失靈診斷與政府治理權衡流程圖",
           "alt_text": "呈現外部性、公共財、不完全競爭與資訊不對稱四種市場失靈對應政策及需防範政府失靈之流程圖",
@@ -183,7 +186,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：負外部性矯正——皮古稅（碳費）與寇斯定理判讀",
           "problem_md": "甲造紙廠上游設廠排放未經處理的廢水，導致下游乙養殖漁場每年魚苗死亡損失 300 萬元。甲廠若加裝淨水設備完全消除污染，需花費 180 萬元。請問：\n1. 若政府對甲廠開徵相當於下游損害的環境稅（皮古稅），甲廠會選擇繳稅繼續排污，還是加裝淨水設備？\n2. 依據**寇斯定理**，若法律明確規定「下游漁場擁有乾淨水源財產權」，且雙方協商交易成本極低，結果會如何？若法律改規定「造紙廠擁有排污權」，最終淨水結果是否會改變？",
           "hint_md": "比較防污成本（180 萬）與污染損害（300 萬）；寇斯定理的核心在於無論初始產權歸誰，只要產權明確且交易成本低，皆可協商達成有效率配置（僅影響財富分配）。",
@@ -239,7 +242,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-lorenz-curve",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-1-4：羅倫茲曲線（Lorenz Curve）與吉尼係數面積示意圖",
           "alt_text": "橫軸為家庭戶數累積百分比、縱軸為所得累積百分比，呈現完全平等對角線與向下彎曲的羅倫茲曲線及吉尼係數區域 A 與 B",
@@ -258,7 +261,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-04",
+          "example_id": "e3-1",
           "title": "範例 4：GDP、GNI 與實質經濟成長率綜合計算",
           "problem_md": "某國 2024 年經濟統計資料如下（單位：億元）：民間消費 $1,200$、民間投資 $400$、政府購買 $350$、政府發放育兒津貼 $50$、商品與勞務出口 $600$、進口 $550$；該年本國國民在海外賺取要素所得 $80$、外國人在該國賺取要素所得 $30$。\n1. 請計算該國 2024 年的名目 GDP 與名目 GNI。\n2. 若該國 2023 年實質 GDP 為 $1,900$ 億元，2024 年物價指數（GDP 平減指數，2023 年 $= 100$）上升為 $102.5$，試估算 2024 年實質 GDP 約為多少億元？",
           "hint_md": "注意「育兒津貼」屬於移轉性支付不可計入 $G$；實質 GDP $=$ 名目 GDP $\\div$（物價指數 $/ 100$）。",
@@ -270,7 +273,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "某縣市發生嚴重的非洲豬瘟疫情（未波及雞肉產區），使消費者對豬肉產生食安疑慮，同時政府宣布將對養雞業者提供自動化雞舍購置補助。在其他條件不變下，下列關於「雞肉市場」短期變化的敘述，何者正確？",
@@ -285,7 +288,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於政府設定「有效價格上限（$P_c < P^*$）」對市場的影響，下列敘述何者**錯誤**？",
@@ -300,7 +303,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "某島嶼沿海原本為開放所有漁民自由捕撈的「共有漁場」，近年因漁船數量激增導致魚群枯竭，政府遂改採「總漁獲量上限＋核發可轉讓捕撈配額」制度。依經濟學財貨分類與市場失靈理論，下列分析何者最正確？",
@@ -315,7 +318,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "multi_choice",
       "level": "intermediate",
       "question_md": "下列哪些活動的金額**應計入**臺灣當年度的國內生產毛額（GDP）？（應選二項）",
@@ -331,7 +334,7 @@
       "answer_type": "multi_choice"
     },
     {
-      "exercise_id": "q-05",
+      "exercise_id": "ex5",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "某市政府擬將老舊的垃圾焚化廠遷移至人口較少且多為高齡務農居民的甲偏鄉，引發當地居民抗議。請從「市場失靈（外部性）」與「環境正義」兩個角度，說明居民抗議的理由並提出兩項具體的政策改善作法。",

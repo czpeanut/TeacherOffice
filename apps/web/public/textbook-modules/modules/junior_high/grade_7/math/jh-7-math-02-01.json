@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "2",
@@ -22,11 +23,12 @@
       "最小公倍數",
       "108課綱"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 55
   },
   "prerequisites": [
     "jh-7-math-01-03"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -86,7 +88,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：倍數判別法求未知數字",
           "problem_md": "已知五位數 $473\\square 2$ 同時是 $3$ 的倍數，也是 $11$ 的倍數，求 $\\square$ 內可填入的數字為何？",
           "hint_md": "先利用 $11$ 的倍數判別法縮小 $\\square$ 的可能值，再檢驗 $3$ 的倍數。",
@@ -137,7 +139,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-factor-tree",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-1-1：60 的樹狀圖質因數分解與標準分解式",
           "alt_text": "60 分解為 2 與 30，30 分解為 2 與 15，15 分解為 3 與 5 的樹狀圖",
@@ -152,7 +154,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：標準分解式與因數判斷",
           "problem_md": "將 $540$ 寫成標準分解式，並判斷下列何者是 $540$ 的因數：$2^2 \\times 3^2$、$2^3 \\times 5$、$3^3 \\times 5$。",
           "solution_md": "1. 用短除法分解 $540$：\n   $540 \\div 2 = 270$，$270 \\div 2 = 135$，$135 \\div 3 = 45$，$45 \\div 3 = 15$，$15 \\div 3 = 5$。\n   因此 $540 = 2^2 \\times 3^3 \\times 5$。\n2. 比較各質因數次方（不可超過 $2^2, 3^3, 5^1$）：\n   - $2^2 \\times 3^2$：各次方皆不超過 $\\implies$ **是因數**。\n   - $2^3 \\times 5$：$2$ 的次方 $3 > 2$ $\\implies$ **不是因數**。\n   - $3^3 \\times 5$：各次方皆不超過 $\\implies$ **是因數**。",
@@ -202,10 +204,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-gcd-lcm-flow",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 2-1-2：應用題判斷使用最大公因數或最小公倍數的思考流程",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[\"閱讀應用題\"] --> B{\"題意是把大東西拆小<br/>還是把小單位拼大?\"}\n  B -->|\"拆小、平分、裁切、分組\"| C[\"求公因數 <br/>/ 最大公因數 (a, b)\"]\n  B -->|\"拼大、週期相遇、同時發生\"| D[\"求公倍數 <br/>/ 最小公倍數 [a, b]\"]\n  C --> E[\"注意有餘數要先扣掉再求 <br/>(a, b)\"]\n  D --> F[\"注意同時多或不足的餘數調整\"]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[\"閱讀應用題\"] --> B{\"題意是把大東西拆小<br/>還是把小單位拼大?\"}\n  B -->|\"拆小、平分、裁切、分組\"| C[\"求公因數 <br/>/ 最大公因數 (a, b)\"]\n  B -->|\"拼大、週期相遇、同時發生\"| D[\"求公倍數 <br/>/ 最小公倍數 [a, b]\"]\n  C --> E[\"注意有餘數要先扣掉再求 <br/>(a, b)\"]\n  D --> F[\"注意同時多或不足的餘數調整\"]",
+          "alt_text": "應用題判斷使用最大公因數或最小公倍數的思考流程"
         }
       ],
       "common_mistakes": [
@@ -216,14 +219,14 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：標準分解式求 $(a,b)$ 與 $[a,b]$",
           "problem_md": "已知 $A = 2^3 \\times 3^2 \\times 5$，$B = 2^2 \\times 3^3 \\times 7$，請以標準分解式表示 $(A, B)$ 與 $[A, B]$。",
           "solution_md": "- $(A, B)$ 取共有質因數 $2, 3$ 的較小次方：\n  $$(A, B) = 2^2 \\times 3^2$$\n- $[A, B]$ 取所有質因數 $2, 3, 5, 7$ 的較大次方：\n  $$[A, B] = 2^3 \\times 3^3 \\times 5 \\times 7$$",
           "answer_md": "$(A,B)=2^2\\times3^2$；$[A,B]=2^3\\times3^3\\times5\\times7$"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e3-2",
           "title": "範例 4：分組與週期應用題",
           "problem_md": "甲、乙兩輛公車早上 $6:00$ 同時從總站發車，甲車每 $12$ 分鐘一班，乙車每 $18$ 分鐘一班。請問兩車下次同時發車是幾點幾分？",
           "hint_md": "「週期性同時再相遇」屬於最小公倍數問題，先求 $[12, 18]$。",
@@ -235,7 +238,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一個數是**質數**？",
@@ -250,7 +253,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "求 $48$ 與 $72$ 的最大公因數與最小公倍數之和為多少？",
@@ -259,7 +262,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "已知兩數 $A, B$ 的最大公因數為 $12$，最小公倍數為 $180$。若 $A = 36$，則 $B$ 為何？",
@@ -274,7 +277,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "有一塊長 $84$ 公分、寬 $60$ 公分的長方形紙板，要將它全部剪成大小相同的正方形（邊長為正整數公分，且不可有剩餘）。請問最少可以剪成幾塊正方形？",

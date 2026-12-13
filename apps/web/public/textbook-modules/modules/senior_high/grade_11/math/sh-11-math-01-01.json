@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 11,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "1",
@@ -24,8 +25,10 @@
       "和差角公式",
       "正餘弦疊合"
     ],
-    "estimated_minutes": 65
+    "estimated_minutes": 60
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -80,7 +83,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-radian-sector",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-1-1：1 弧度定義與扇形弧長、面積幾何示意圖",
           "alt_text": "圓心角為 theta 的扇形，半徑為 r，弧長為 s = r theta，當 s = r 時圓心角為 1 弧度",
@@ -99,7 +102,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：扇形周長定值求最大面積",
           "problem_md": "已知一扇形的周長為 $20$ 公分，問當半徑 $r$ 與圓心角 $\\theta$ 分別為多少時，此扇形有最大面積？最大面積為何？",
           "hint_md": "周長包含兩條半徑與一段弧長，可列出 $2r + s = 20$，再利用算幾不等式或二次函數配方。",
@@ -107,7 +110,7 @@
           "answer_md": "$r=5$ 公分，$\\theta=2$ 弧度，最大面積 $25$ 平方公分"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：弧度量三角函數比大小",
           "problem_md": "試比較 $\\sin 1$、$\\sin 2$、$\\sin 3$、$\\sin 4$ 的大小關係。",
           "solution_md": "利用 $\\frac{\\pi}{2} \\approx 1.57$、$\\pi \\approx 3.14$、$\\frac{3\\pi}{2} \\approx 4.71$：\n1. $1$ 與 $2$ 的對稱軸為 $x = \\frac{\\pi}{2} \\approx 1.57$。\n   - $|2 - 1.57| = 0.43 < |1 - 1.57| = 0.57$，故 $2$ 比 $1$ 更靠近 $\\frac{\\pi}{2}$，得 $\\sin 2 > \\sin 1 > 0$。\n2. $3 \\approx \\pi - 0.14$，位於第二象限且接近 $\\pi$，故 $0 < \\sin 3 = \\sin(\\pi - 3) \\approx \\sin(0.14) < \\sin 1$。\n3. $4$ 位於第三象限（$\\pi < 4 < \\frac{3\\pi}{2}$），故 $\\sin 4 < 0$。\n\n綜上可得：$\\sin 2 > \\sin 1 > \\sin 3 > \\sin 4$。",
@@ -164,7 +167,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-sin-cos-graph",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-1-2：y = sin(x) 與 y = cos(x) 在 [0, 2π] 區間圖形比較",
           "alt_text": "正弦函數與餘弦函數在 0 到 2 pi 區間的波形圖，顯示振幅為 1，週期為 2 pi",
@@ -183,7 +186,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：由波函數圖形反求參數",
           "problem_md": "某正弦波函數 $f(x) = a\\sin(bx + c) + d$（$a>0, b>0, 0 \\le c < 2\\pi$）的最大值為 $5$、最小值為 $-1$，在區間 $[0, 2\\pi]$ 內恰有 $2$ 個完整週期，且過點 $(0, 2)$ 並於該點呈遞增趨勢，試求 $a, b, c, d$。",
           "solution_md": "1. **求 $a$ 與 $d$**：\n   $$d = \\frac{5 + (-1)}{2} = 2, \\quad a = \\frac{5 - (-1)}{2} = 3$$\n2. **求 $b$**：\n   在 $[0, 2\\pi]$ 內有 $2$ 個週期，故週期 $T = \\frac{2\\pi}{2} = \\pi$。由 $\\frac{2\\pi}{b} = \\pi$ 得 $b = 2$。\n3. **求 $c$**：\n   代入 $(0, 2)$：$3\\sin(c) + 2 = 2 \\implies \\sin c = 0$，故 $c = 0$ 或 $\\pi$。\n   因在 $x=0$ 處函數呈遞增趨勢（斜率為正，同 $\\sin x$ 在 $x=0$ 的狀態），故 $c = 0$。\n\n   **結論**：$a = 3,\\ b = 2,\\ c = 0,\\ d = 2$，即 $f(x) = 3\\sin 2x + 2$。",
@@ -238,7 +241,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-trig-mindmap",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 1-1-3：和差角公式推導脈絡圖（數A）",
           "alt_text": "從餘弦差角公式推導出餘弦和角、正弦和差角、二倍角、降次與正餘弦疊合的邏輯關聯圖",
@@ -257,14 +260,14 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-04",
+          "example_id": "e3-1",
           "title": "範例 4：限角疊合求極值（數A）",
           "problem_md": "設 $0 \\le x \\le \\frac{\\pi}{2}$，試求函數 $f(x) = \\sin x + \\sqrt{3}\\cos x$ 的最大值與最小值。",
           "solution_md": "1. **進行疊合**（提出 $\\sqrt{1^2 + (\\sqrt{3})^2} = 2$）：\n   $$f(x) = 2\\left(\\frac{1}{2}\\sin x + \\frac{\\sqrt{3}}{2}\\cos x\\right) = 2\\left(\\sin x\\cos\\frac{\\pi}{3} + \\cos x\\sin\\frac{\\pi}{3}\\right) = 2\\sin\\left(x + \\frac{\\pi}{3}\\right)$$\n2. **決定新角度範圍**：\n   由 $0 \\le x \\le \\frac{\\pi}{2}$，得：\n   $$\\frac{\\pi}{3} \\le x + \\frac{\\pi}{3} \\le \\frac{5\\pi}{6}$$\n3. **在單位圓上檢視 $\\sin$ 值範圍**：\n   - 區間 $[\\frac{\\pi}{3}, \\frac{5\\pi}{6}]$ 包含最高點 $\\frac{\\pi}{2}$，故 $\\sin(x+\\frac{\\pi}{3})$ 最大值為 $1$（發生在 $x = \\frac{\\pi}{6}$）。\n   - 端點值：$\\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}$，$\\sin\\frac{5\\pi}{6} = \\frac{1}{2}$，故最小值為 $\\frac{1}{2}$（發生在 $x = \\frac{\\pi}{2}$）。\n\n   **結論**：最大值為 $2 \\times 1 = 2$，最小值為 $2 \\times \\frac{1}{2} = 1$。",
           "answer_md": "最大值 $2$，最小值 $1$"
         },
         {
-          "example_id": "ex-05",
+          "example_id": "e3-2",
           "title": "範例 5：倍角與降次公式綜合（數A）",
           "problem_md": "求函數 $g(x) = \\sin^2 x + \\sin x\\cos x$ 的最大最小值及週期。",
           "solution_md": "利用降次公式與二倍角公式化為同角 $2x$：\n$$g(x) = \\frac{1 - \\cos 2x}{2} + \\frac{1}{2}\\sin 2x = \\frac{1}{2}(\\sin 2x - \\cos 2x) + \\frac{1}{2}$$\n再疊合 $\\sin 2x - \\cos 2x = \\sqrt{2}\\sin\\left(2x - \\frac{\\pi}{4}\\right)$：\n$$g(x) = \\frac{\\sqrt{2}}{2}\\sin\\left(2x - \\frac{\\pi}{4}\\right) + \\frac{1}{2}$$\n因此：\n- **最大值**：$\\frac{\\sqrt{2} + 1}{2}$，**最小值**：$\\frac{1 - \\sqrt{2}}{2}$\n- **週期**：$T = \\frac{2\\pi}{2} = \\pi$",
@@ -275,7 +278,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "已知一扇形的半徑為 $6$，面積為 $12\\pi$，則此扇形的弧長為何？",
@@ -290,7 +293,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "（數A/數B共通）關於函數 $f(x) = -3\\cos\\left(2x - \\frac{\\pi}{4}\\right) + 1$，下列敘述何者**正確**？",
@@ -306,7 +309,7 @@
       "track": "共通"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "（數A/數B共通）方程式 $\\sin x = \\frac{x}{2\\pi}$ 在實數範圍內共有幾個實數解？",
@@ -316,7 +319,7 @@
       "track": "共通"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "（數A）若 $\\alpha, \\beta$ 皆為銳角，且 $\\sin\\alpha = \\frac{3}{5}$、$\\cos\\beta = \\frac{5}{13}$，試求 $\\cos(\\alpha + \\beta)$ 之值。",

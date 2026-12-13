@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "4",
@@ -21,11 +22,12 @@
       "無解與無限多組解",
       "108課綱"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 40
   },
   "prerequisites": [
     "jh-7-math-04-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -59,10 +61,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-system-methods",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：二元一次聯立方程式解法選擇心智圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"整理聯立方程式\"] --> B{\"是否有係數為 ±1<br/>或已寫成 y = ... ?\"}\n  B -->|\"是\"| C[\"優先用代入消去法\"]\n  B -->|\"否\"| D[\"兩式對齊用加減消去法\"]\n  C --> E[\"解出一元並回代求另一元\"]\n  D --> E"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[\"整理聯立方程式\"] --> B{\"是否有係數為 ±1<br/>或已寫成 y = ... ?\"}\n  B -->|\"是\"| C[\"優先用代入消去法\"]\n  B -->|\"否\"| D[\"兩式對齊用加減消去法\"]\n  C --> E[\"解出一元並回代求另一元\"]\n  D --> E",
+          "alt_text": "二元一次聯立方程式解法選擇心智圖"
         }
       ],
       "common_mistakes": [
@@ -73,7 +76,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：代入消去法求解",
           "problem_md": "解聯立方程式 $\\begin{cases} y = 3x - 5 \\\\ 2x + 3y = 18 \\end{cases}$。",
           "solution_md": "1. 將第一式 $y = 3x - 5$（加括號）代入第二式：\n$$2x + 3(3x - 5) = 18$$\n2. 解一元一次方程式：\n$$2x + 9x - 15 = 18 \\implies 11x = 33 \\implies x = 3$$\n3. 將 $x = 3$ 代回第一式：\n$$y = 3(3) - 5 = 4$$\n故聯立方程式的解為 **$x = 3,\\ y = 4$**。",
@@ -124,7 +127,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：加減消去法標準題",
           "problem_md": "解聯立方程式 $\\begin{cases} 3x + 2y = 12 \\\\ 5x - 3y = 1 \\end{cases}$。",
           "hint_md": "將第一式 $\\times 3$、第二式 $\\times 2$，使 $y$ 的係數變成 $+6$ 與 $-6$，再兩式相加！",
@@ -132,7 +135,7 @@
           "answer_md": "$x=2,\\ y=3$"
         },
         {
-          "example_id": "ex-03",
+          "example_id": "e2-2",
           "title": "範例 3：對稱係數巧解",
           "problem_md": "解聯立方程式 $\\begin{cases} 17x + 23y = 63 \\\\ 23x + 17y = 57 \\end{cases}$。",
           "solution_md": "1. 兩式相加：$40x + 40y = 120 \\implies x + y = 3$ ... (3)\n2. 第二式減第一式：$6x - 6y = -6 \\implies x - y = -1$ ... (4)\n3. 由 (3) + (4)：$2x = 2 \\implies x = 1$；代入 (3) 得 $y = 2$。\n答：**$x = 1,\\ y = 2$**。",
@@ -143,7 +146,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "解聯立方程式 $\\begin{cases} x = 2y - 1 \\\\ 3x - 4y = 5 \\end{cases}$，則 $x + y$ 的值為何？",
@@ -158,7 +161,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "basic",
       "question_md": "解聯立方程式 $\\begin{cases} 2x + 5y = 16 \\\\ 2x - 3y = 0 \\end{cases}$，則 $x = $ ____，$y = $ ____。（依序填寫，以逗號分隔）",
@@ -167,7 +170,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "若聯立方程式 $\\begin{cases} 3x - 2y = 6 \\\\ ax + 4y = 5 \\end{cases}$ **無解**，則 $a$ 的值為何？",
@@ -182,7 +185,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "解聯立方程式 $\\begin{cases} \\frac{x}{2} + \\frac{y}{3} = 4 \\\\ 0.3x - 0.2y = 0 \\end{cases}$。",

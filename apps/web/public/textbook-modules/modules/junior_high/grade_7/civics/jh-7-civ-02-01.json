@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "civics",
     "subject_name": "公民與社會",
     "unit_code": "2",
@@ -25,11 +26,12 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 50
   },
   "prerequisites": [
     "jh-7-civ-01-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -83,10 +85,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-civ-0201-norms",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-1-1：四大社會規範約束力光譜與互動關係",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[社會規範] --> B[非強制性規範：內在自律與輿論]\n  A --> C[強制性規範：國家公權力]\n  B --> B1[風俗習慣：禮儀節慶]\n  B --> B2[倫理道德：高標準良心]\n  B --> B3[宗教信仰：教義戒律]\n  C --> C1[法律：道德的最低底線]\n  B2 <-->|隨時代演進可入法或除罪化| C1"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[社會規範] --> B[非強制性規範：內在自律與輿論]\n  A --> C[強制性規範：國家公權力]\n  B --> B1[風俗習慣：禮儀節慶]\n  B --> B2[倫理道德：高標準良心]\n  B --> B3[宗教信仰：教義戒律]\n  C --> C1[法律：道德的最低底線]\n  B2 <-->|隨時代演進可入法或除罪化| C1",
+          "alt_text": "四大社會規範約束力光譜與互動關係"
         }
       ],
       "common_mistakes": [
@@ -101,7 +104,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：四種社會規範的生活情境判別",
           "problem_md": "阿哲過年時陪父母回鄉下祭祖（甲）；途中看到一位老奶奶提重物過馬路，便主動上前幫忙（乙）；路過路口時因為想趕快回家，闖紅燈差點撞到行人而被警察攔下開單（丙）。請問甲、乙、丙分別主要反映哪三種社會規範？",
           "hint_md": "依序判斷「傳統節慶禮俗」、「主動助人的良善行為」與「國家公權力處罰」。",
@@ -167,7 +170,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：文化態度與文化相對論界線分析",
           "problem_md": "班上轉來一位信奉伊斯蘭教的新同學阿米爾，營養午餐時他婉拒了排骨便當，表示自己只吃清真（Halal）餐點。同學小胖嘲笑說：「不吃豬肉很奇怪耶，來臺灣就應該跟大家吃一樣才對！」請問小胖的言論反映了什麼文化態度？老師該如何引導？",
           "hint_md": "分析小胖以多數人飲食標準貶低少數宗教文化的傾向，並提出合乎多元文化平權的觀點。",
@@ -218,10 +221,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-civ-0201-media-literacy",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 2-1-2：面對網路可疑訊息的媒體識讀查證流程",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[收到社群轉傳訊息或新聞] --> B[檢視來源與發布時間]\n  B --> C[區分客觀事實與主觀意見]\n  C --> D[跨媒體或事實查核中心比對]\n  D --> E{是否經查證屬實?}\n  E -->|否：疑似錯假訊息| F[不轉傳並可提醒親友]\n  E -->|是：確認來源可信| G[理性思考後再分享或討論]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[收到社群轉傳訊息或新聞] --> B[檢視來源與發布時間]\n  B --> C[區分客觀事實與主觀意見]\n  C --> D[跨媒體或事實查核中心比對]\n  D --> E{是否經查證屬實?}\n  E -->|否：疑似錯假訊息| F[不轉傳並可提醒親友]\n  E -->|是：確認來源可信| G[理性思考後再分享或討論]",
+          "alt_text": "面對網路可疑訊息的媒體識讀查證流程"
         }
       ],
       "common_mistakes": [
@@ -236,7 +240,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：區分新聞陳述中的「事實」與「意見」",
           "problem_md": "某新聞報導寫道：「(甲) 市立圖書館本月起延長週末開放時間至晚間九點；(乙) 許多國中生認為此政策十分貼心，能有效提升考前複習效率；(丙) 該報導同時在頁尾以極小字體標示『某某補習班特約專欄』。」請問：\n1. 甲與乙哪一句屬於「客觀事實」，哪一句包含「主觀意見」？\n2. 丙的作法提醒閱聽人需警覺哪一種媒體現象？",
           "hint_md": "可客觀查證時間與規定者為事實；涉及「認為貼心、有效」等評價語氣者為意見；商業贊助偽裝成新聞則屬置入性行銷。",
@@ -248,7 +252,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於風俗習慣、倫理道德、宗教信仰與法律四種社會規範的比較，下列敘述何者正確？",
@@ -263,7 +267,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "社群軟體常根據使用者的瀏覽紀錄自動推播類似立場的貼文，使人逐漸看不見不同觀點的聲音，進而加劇社會對立。這種現象最主要是受到下列哪一項機制影響？",
@@ -278,7 +282,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "某部落流傳數百年的傳統習俗規定「女性不得繼承家族任何土地，且違背父母安排的婚事將遭強制處罰」，當外界提出質疑時，部分族人主張應基於「文化相對論」完全保留。面對此爭議，從現代公民人權角度來看，下列哪一項觀點最恰當？",
@@ -293,7 +297,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "multi_choice",
       "level": "intermediate",
       "question_md": "小花在群組收到一則訊息：「某知名品牌鮮奶驗出劇毒物質，明天起全臺下架，快轉發給親朋好友！」下列哪些做法符合良好的「媒體識讀」素養？（請選出所有正確選項）",

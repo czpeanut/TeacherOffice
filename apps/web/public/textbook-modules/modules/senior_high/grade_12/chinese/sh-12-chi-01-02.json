@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 12,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "chinese",
     "subject_name": "國文",
     "unit_code": "1",
@@ -24,9 +25,10 @@
       "思辨寫作",
       "學測核心"
     ],
-    "estimated_minutes": 65
+    "estimated_minutes": 50
   },
-  "prerequisites": [
+  "prerequisites": [],
+  "prerequisite_notes": [
     "歷代重要詩詞文選篇目與時代背景",
     "高中古典散文與現代散文閱讀理解基礎"
   ],
@@ -90,7 +92,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-literature-timeline",
+          "visual_id": "v1-1",
           "kind": "timeline",
           "caption": "圖 1-2-1：中國古典韻文與小說主流體裁演變時間軸",
           "events": [
@@ -114,7 +116,8 @@
               "title": "元曲與明清章回／文言小說",
               "description": "元代雜劇與散曲大興；明清白話章回小說（《三國》《水滸》《紅樓夢》等）與文言短篇高峰《聊齋志異》並輝。"
             }
-          ]
+          ],
+          "alt_text": "中國古典韻文與小說主流體裁演變時間軸"
         }
       ],
       "common_mistakes": [
@@ -129,7 +132,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：範例一：古籍四部分類與書目判斷",
           "problem_md": "若依《四庫全書》經、史、子、集四部分類法，欲查閱下列四部典籍，正確的檢索部別依序為何？\n(1)《孟子》　(2)《世說新語》　(3)《資治通鑑》　(4)《昭明文選》",
           "hint_md": "留意《孟子》在宋代升格為經書後的分類變動，以及筆記小說的歸屬。",
@@ -180,7 +183,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-zhixing-flow",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-2-2：學測國寫「知性題」考場標準作業流程圖",
           "alt_text": "呈現知性題審題圈關鍵字、甲乙文本比較、第一小題精準作答與第二小題四段論證的步驟",
@@ -199,7 +202,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：範例二：知性題「立場表態＋讓步轉折」實戰示範",
           "problem_md": "假設題目詢問：「面對人工智慧（AI）快速代寫文本與輔助學習，高中生應將其視為『學習助力』或『思維警訊』？請以約 150 字示範一段兼具明確立場與讓步思辨的段落。」",
           "hint_md": "先亮出主立場（例如「應以謹慎界線為前提，將其定位為思維警訊與輔助的雙面刃，尤須警惕思考外包」），再用「誠然……然而……」完成讓步轉折。",
@@ -255,7 +258,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：範例三：情意題「Show, Don't Tell（以細節顯影情感）」改寫實戰",
           "problem_md": "請將下列平淡的敘述句進行「五感細節升格」：\n原句：「高三準備大考的夜晚非常安靜又讓人壓力很大，爸爸默默拿了一杯熱牛奶給我喝，讓我覺得很溫暖。」",
           "hint_md": "加入聽覺（筆尖、時鐘）、視覺（光影、杯緣水氣）、觸覺（杯壁溫度）與人物細微動作，避免直接出現「壓力很大」、「很溫暖」等抽象字眼。",
@@ -267,7 +270,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於中國傳統圖書四部分類（經、史、子、集），下列典籍與所屬部別的配對，何者**完全正確**？",
@@ -282,7 +285,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列史書體例與代表作的配對，何者**有誤**？",
@@ -297,7 +300,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "在學測國寫「知性題」第二小題的寫作策略中，下列哪一項做法最**不利於**獲得高分（A 級）？",
@@ -312,7 +315,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "multi_choice",
       "level": "intermediate",
       "question_md": "關於學測國寫「情意題」的審題與寫作技巧，下列敘述何者**正確**？（多選）",
@@ -328,7 +331,7 @@
       "answer_type": "multi_choice"
     },
     {
-      "exercise_id": "q-05",
+      "exercise_id": "ex5",
       "type": "short_answer",
       "level": "advanced",
       "question_md": "學測國寫微實戰（知性統整與立論）：某校擬取消「手機入校統一保管」制度，改由學生自主管理。贊成者認為可培養自律；反對者憂心課堂分心與社群成癮。請以約 100～140 字寫一段**「具明確立場且含讓步轉折」**的評析段落。",

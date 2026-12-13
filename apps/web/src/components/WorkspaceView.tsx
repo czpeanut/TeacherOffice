@@ -579,6 +579,18 @@ export function WorkspaceView({
               label: `【${gradeLabel}・${sub.subject_name}】${sec.section_code} ${sec.section_title}`,
               modulePath: sec.module_path,
             });
+            for (const ext of sec.extensions ?? []) {
+              if (items.some((it) => it.id === ext.id)) continue;
+              items.push({
+                id: ext.id,
+                stage,
+                gradeLabel,
+                subjectGroup,
+                subjectName: sub.subject_name,
+                label: `【課外補充・${sub.subject_name}】${ext.title.replace(/^【課外補充】\s*/, '')}`,
+                modulePath: ext.module_path,
+              });
+            }
           }
         }
       }

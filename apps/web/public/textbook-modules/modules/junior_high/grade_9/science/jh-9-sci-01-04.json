@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "science",
     "subject_name": "自然（理化／地科）",
     "unit_code": "1",
@@ -26,6 +27,7 @@
     "estimated_minutes": 50
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -72,7 +74,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-electrostatic-induction",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-4-1：利用帶負電棒進行「感應起電」的四個標準步驟",
           "alt_text": "步驟一帶負電棒靠近金屬球使近端帶正電遠端帶負電，步驟二接地使負電導走，步驟三斷開接地，步驟四移開負電棒使金屬球均勻帶正電",
@@ -87,7 +89,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：基本電荷與電量計算",
           "problem_md": "毛皮與塑膠尺互相摩擦後，塑膠尺帶 $-3.2 \\times 10^{-6}\\ \\text{C}$ 的電量。請問過程中約有多少個電子轉移？是由誰轉移到誰？",
           "hint_md": "帶負電代表「得到電子」，利用 $Q = N \\times e$ 計算電子數目 $N$。",
@@ -138,7 +140,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-series-parallel",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-4-2：串聯電路與並聯電路的電阻、電流與電表接法示意圖",
           "alt_text": "左側串聯電路安培計與R1、R2串接，右側並聯電路R1與R2並排連接且伏特計並聯測量電壓",
@@ -153,7 +155,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：電流計算與電量換算",
           "problem_md": "某導線在 $2$ 分鐘內共有 $360\\ \\text{C}$ 的電量通過橫截面，求導線上的平均電流為多少安培？相當於多少毫安培（$\\text{mA}$）？",
           "hint_md": "先將時間換算成「秒（$\\text{s}$）」，再代入 $I = \\frac{Q}{t}$。",
@@ -207,7 +209,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-ohms-law-vi",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-4-3：歐姆式導體的 V-I 關係圖（斜率越大代表電阻越大）",
           "alt_text": "橫軸為電流I、縱軸為電壓V的座標圖，甲直線斜率大於乙直線，代表電阻 R甲 大於 R乙",
@@ -222,7 +224,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：串並聯電路與歐姆定律綜合計算",
           "problem_md": "將電阻 $R_1 = 3\\ \\Omega$ 與 $R_2 = 6\\ \\Omega$ **並聯**後，接上電壓 $12\\ \\text{V}$ 的電池組。求：(1) 通過 $R_1$ 與 $R_2$ 的電流各為多少？(2) 流經電池的總電流與電路總電阻各為多少？",
           "hint_md": "並聯電路各支路電壓皆等於電池總電壓 $12\\ \\text{V}$。",
@@ -234,7 +236,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "甲、乙兩金屬球均置於絕緣架上，甲球帶正電、乙球不帶電。若將甲、乙兩球接觸後再分開，兩球的帶電情形與電荷移動方向為何？",
@@ -249,7 +251,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "一條均勻圓柱形銅導線的電阻為 $4\\ \\Omega$。若在定溫下將此導線拉長使長度變為原來的 $2$ 倍（總體積不變），則新導線的電阻變為多少歐姆？",
@@ -264,7 +266,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "將 $4\\ \\Omega$ 與 $8\\ \\Omega$ 兩個電阻器**串聯**後，接上 $24\\ \\text{V}$ 的電源，則 $8\\ \\Omega$ 電阻器兩端的電壓為多少伏特？",

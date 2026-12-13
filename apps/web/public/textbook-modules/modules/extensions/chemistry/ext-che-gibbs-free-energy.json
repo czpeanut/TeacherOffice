@@ -1,0 +1,369 @@
+{
+  "id": "ext-che-gibbs-free-energy",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "上",
+    "course_type": "延伸補充",
+    "subject": "chemistry",
+    "subject_name": "化學",
+    "unit_code": "ext",
+    "unit_title": "課外補充：化學熱力學進階專題",
+    "section_code": "EXT-C1",
+    "section_title": "【課外補充】吉布斯自由能（ΔG）、熵變與反應自發性判別",
+    "module_type": "extension",
+    "parent_section_id": "sh-11-che-01-02",
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "課外補充",
+      "化學奧林匹亞",
+      "化學熱力學",
+      "吉布斯自由能",
+      "熵變",
+      "凡特何夫方程式",
+      "反應自發性"
+    ],
+    "estimated_minutes": 65
+  },
+  "learning_objectives": [
+    "理解熵（S）的宏觀定義與波茲曼微觀統計意義，並運用熱力學第二定律判別孤立系統與化學反應之自發方向",
+    "熟練標準反應熵變 ΔS° 的計算與定性預測，特別是氣體莫耳數變化與物態轉變對熵的貢獻",
+    "掌握吉布斯自由能定義 ΔG = ΔH - TΔS，能透過 ΔH 與 ΔS 符號的四象限分析溫度對反應自發性的影響並求算轉折溫度",
+    "精通 ΔG = ΔG° + RT ln Q、ΔG° = -RT ln K、凡特何夫方程式及電化學關係 ΔG° = -nFE° 的綜合定量計算"
+  ],
+  "prerequisites": [],
+  "prerequisite_notes": [
+    "反應熱（焓變 ΔH）與赫斯定律",
+    "化學平衡常數 Kc、Kp 與反應商 Q 判別法",
+    "自然對數 ln 與指數運算基礎"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：熵（Entropy, S）與熱力學第二定律",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **熱力學第二定律（自發性總判據）**：\n   $$\\Delta S_{\\text{univ}} = \\Delta S_{\\text{sys}} + \\Delta S_{\\text{surr}} > 0 \\quad (\\text{自發過程})$$\n2. **環境熵變與系統焓變的關係（定溫定壓）**：$\\Delta S_{\\text{surr}} = -\\dfrac{\\Delta H_{\\text{sys}}}{T}$\n3. **標準反應熵變**：\n   $$\\Delta S_{\\text{rxn}}^\\circ = \\sum n\\,S^\\circ(\\text{產物}) - \\sum m\\,S^\\circ(\\text{反應物})$$\n（注意：依據熱力學第三定律，僅純物質完美晶體在 $0\\ \\text{K}$ 時 $S = 0$，元素在 $298\\ \\text{K}$ 之 $S^\\circ \\neq 0$。）"
+      },
+      "markdown_content": "### 一、為何放熱不是反應自發的唯一判據？\n許多自然或化學過程即使吸熱仍能自發進行，例如室溫下冰塊融化（$\\Delta H > 0$）、硝酸銨 $\\text{NH}_4\\text{NO}_3(s)$ 溶於水使溫度下降（$\\Delta H > 0$）。這顯示除了能量趨向降低（放熱）外，系統還有趨向「能量與物質分散」的傾向，度量此分散程度的狀態函數稱為**熵（Entropy, $S$）**。\n\n從微觀統計力學而言，波茲曼公式（Boltzmann equation）給出：\n$$S = k_B \\ln W$$\n其中 $k_B = 1.38 \\times 10^{-23}\\ \\text{J/K}$，$W$ 為系統在給定巨觀條件下所對應的**微觀狀態數（microstates）**。當粒子可佔據的空間體積變大、運動自由度增加或氣體莫耳數增多時，$W$ 急遽上升，$S$ 隨之增大。\n\n### 二、化學反應熵變 $\\Delta S$ 的定性預測與定溫相變\n1. **物態差異**：相同物質下，$S_{(g)} \\gg S_{(l)} > S_{(s)}$。\n2. **氣體莫耳數變化 $\\Delta n_g$**：若產物氣體總莫耳數大於反應物（$\\Delta n_g > 0$），通常 $\\Delta S > 0$。\n3. **定溫定壓可逆相變**：如熔化或汽化時，系統吸收的潛熱使熵增加：\n   $$\\Delta S_{\\text{trans}} = \\frac{\\Delta H_{\\text{trans}}}{T_{\\text{trans}}}$$\n   例如水在 $373.15\\ \\text{K}$、$1\\ \\text{atm}$ 沸騰時，$\\Delta H_{\\text{vap}} = +40.66\\ \\text{kJ/mol}$，則 $\\Delta S_{\\text{vap}} = \\frac{40660}{373.15} \\approx +109.0\\ \\text{J/(mol}\\cdot\\text{K)}$（特魯頓規則 Trouton's rule 指出多數非極性液體在正常沸點之 $\\Delta S_{\\text{vap}} \\approx 85\\text{–}88\\ \\text{J/(mol}\\cdot\\text{K)}$，水因氫鍵使液態有序度較高故數值偏大）。",
+      "tables": [
+        {
+          "caption": "常見物理與化學過程之系統熵變（ΔS）正負號判別表",
+          "headers": [
+            "過程類型",
+            "微觀自由度變化",
+            "$\\Delta S_{\\text{sys}}$ 符號",
+            "典型實例"
+          ],
+          "rows": [
+            [
+              "固體熔化或液體汽化",
+              "粒子排列由有序轉為自由移動",
+              "$\\Delta S > 0$",
+              "$\\text{H}_2\\text{O}(l) \\rightarrow \\text{H}_2\\text{O}(g)$"
+            ],
+            [
+              "氣體莫耳數增加（$\\Delta n_g > 0$）",
+              "氣體粒子數目增加，微狀態數大增",
+              "$\\Delta S > 0$",
+              "$\\text{CaCO}_3(s) \\rightarrow \\text{CaO}(s) + \\text{CO}_2(g)$"
+            ],
+            [
+              "氣體莫耳數減少（$\\Delta n_g < 0$）",
+              "氣體分子結合受限，自由度降低",
+              "$\\Delta S < 0$",
+              "$\\text{N}_2(g) + 3\\text{H}_2(g) \\rightarrow 2\\text{NH}_3(g)$"
+            ],
+            [
+              "氣體定溫膨脹或混合",
+              "粒子可活動體積擴大",
+              "$\\Delta S > 0$",
+              "$1\\ \\text{mol}\\ \\text{He}(g)$ 由 $1\\ \\text{L}$ 膨脹至 $2\\ \\text{L}$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 EXT-C1-1：純物質之標準莫耳熵 S° 隨絕對溫度 T 的變化曲線（含熔化與汽化相變躍升）",
+          "alt_text": "橫軸為絕對溫度 T、縱軸為莫耳熵 S°，曲線由 0 K 的 0 隨溫度平緩上升，於熔點 Tm 處垂直躍升 ΔHfus/Tm，於沸點 Tb 處大幅垂直躍升 ΔHvap/Tb",
+          "code": "<svg viewBox=\"0 0 600 240\" width=\"600\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"ah-k\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#1e293b\"/></marker>\n  </defs>\n  <!-- 坐標軸 -->\n  <line x1=\"60\" y1=\"195\" x2=\"530\" y2=\"195\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#ah-k)\"/>\n  <line x1=\"60\" y1=\"195\" x2=\"60\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#ah-k)\"/>\n  <text x=\"538\" y=\"200\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">T (K)</text>\n  <text x=\"32\" y=\"28\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">S°</text>\n  <text x=\"46\" y=\"208\" font-size=\"12\" fill=\"#475569\">0</text>\n\n  <!-- 固態、熔化、液態、汽化、氣態 -->\n  <path d=\"M 60 195 Q 115 188 155 162\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <line x1=\"155\" y1=\"162\" x2=\"155\" y2=\"130\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <path d=\"M 155 130 Q 220 112 290 98\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\"/>\n  <line x1=\"290\" y1=\"98\" x2=\"290\" y2=\"40\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <path d=\"M 290 40 Q 390 28 495 22\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/>\n\n  <!-- 輔助虛線與溫度標記 -->\n  <line x1=\"155\" y1=\"162\" x2=\"155\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"290\" y1=\"98\" x2=\"290\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <text x=\"155\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">T<tspan dy=\"3\" font-size=\"80%\">m</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"290\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">T<tspan dy=\"3\" font-size=\"80%\">b</tspan><tspan dy=\"-3\"></tspan></text>\n\n  <!-- 相變標註 -->\n  <text x=\"108\" y=\"165\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">固態 (s)</text>\n  <text x=\"165\" y=\"152\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">ΔS<tspan dy=\"3\" font-size=\"80%\">fus</tspan><tspan dy=\"-3\"> = ΔH</tspan><tspan dy=\"3\" font-size=\"80%\">fus</tspan><tspan dy=\"-3\">/T</tspan><tspan dy=\"3\" font-size=\"80%\">m</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"222\" y=\"100\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">液態 (l)</text>\n  <text x=\"300\" y=\"76\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">ΔS<tspan dy=\"3\" font-size=\"80%\">vap</tspan><tspan dy=\"-3\"> = ΔH</tspan><tspan dy=\"3\" font-size=\"80%\">vap</tspan><tspan dy=\"-3\">/T</tspan><tspan dy=\"3\" font-size=\"80%\">b</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"415\" y=\"42\" font-size=\"12\" font-weight=\"bold\" fill=\"#7c3aed\">氣態 (g)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "比照標準莫耳生成熱 $\\Delta H_f^\\circ$ 的規定，誤以為最安定元素（如 $\\text{O}_2(g)$、$\\text{C(graphite)}$）在 $298\\ \\text{K}$ 時的標準莫耳熵 $S^\\circ = 0$。",
+          "correction": "錯誤！在 $298\\ \\text{K}$ 下任何物質皆具有熱運動，故最安定元素的 $S^\\circ > 0$，計算反應熵變 $\\Delta S_{\\text{rxn}}^\\circ$ 時**必須代入所有元素與化合物的 $S^\\circ$ 數值**。"
+        },
+        {
+          "myth": "計算過程只要系統本身的熵增加（$\\Delta S_{\\text{sys}} > 0$），該反應就一定能自發進行。",
+          "correction": "錯誤！熱力學第二定律要求的是**宇宙總熵** $\\Delta S_{\\text{univ}} = \\Delta S_{\\text{sys}} + \\Delta S_{\\text{surr}} > 0$。若反應強烈吸熱（$\\Delta H \\gg 0$），環境熵減少量可能大於系統熵增加量，導致反應非自發。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：哈伯法合成氨在 298 K 下的宇宙總熵判別",
+          "problem_md": "考慮哈伯法合成氨反應：$\\text{N}_2(g) + 3\\text{H}_2(g) \\rightarrow 2\\text{NH}_3(g)$。已知在 $298\\ \\text{K}$、$1\\ \\text{bar}$ 下，$\\Delta H^\\circ = -92.2\\ \\text{kJ/mol}$，且標準莫耳熵分別為：$S^\\circ(\\text{N}_2(g)) = 191.6$、$S^\\circ(\\text{H}_2(g)) = 130.7$、$S^\\circ(\\text{NH}_3(g)) = 192.8\\ \\text{J/(mol}\\cdot\\text{K)}$。試計算 $\\Delta S_{\\text{sys}}^\\circ$、$\\Delta S_{\\text{surr}}^\\circ$ 與 $\\Delta S_{\\text{univ}}^\\circ$，並判斷此反應在 $298\\ \\text{K}$ 下是否自發。",
+          "hint_md": "注意 $\\Delta H^\\circ$ 的單位為 $\\text{kJ}$，而熵的單位為 $\\text{J/K}$，兩者相加前必須統一單位。",
+          "solution_md": "1. **計算系統標準熵變 $\\Delta S_{\\text{sys}}^\\circ$**：\n   $$\\Delta S_{\\text{sys}}^\\circ = 2(192.8) - [191.6 + 3(130.7)] = 385.6 - 583.7 = -198.1\\ \\text{J/(mol}\\cdot\\text{K)}$$\n（氣體莫耳數由 $4\\ \\text{mol}$ 減為 $2\\ \\text{mol}$，系統亂度降低，符合預期。）\n\n2. **計算環境熵變 $\\Delta S_{\\text{surr}}^\\circ$**：\n   $$\\Delta S_{\\text{surr}}^\\circ = -\\frac{\\Delta H_{\\text{sys}}^\\circ}{T} = -\\frac{-92.2 \\times 10^3\\ \\text{J/mol}}{298\\ \\text{K}} = +309.4\\ \\text{J/(mol}\\cdot\\text{K)}$$\n\n3. **計算宇宙總熵變 $\\Delta S_{\\text{univ}}^\\circ$**：\n   $$\\Delta S_{\\text{univ}}^\\circ = -198.1 + 309.4 = +111.3\\ \\text{J/(mol}\\cdot\\text{K)} > 0$$\n因 $\\Delta S_{\\text{univ}}^\\circ > 0$，故合成氨在 $298\\ \\text{K}$ 下為**熱力學自發反應**（雖然室溫下因活化能極高導致速率極慢）。",
+          "answer_md": "$\\Delta S_{\\text{univ}}^\\circ \\approx +111.3\\ \\text{J/(mol·K)} > 0$，為自發反應"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：理想氣體等溫膨脹與氣體混合熵計算",
+          "problem_md": "在定溫 $T$ 下，將 $1.0\\ \\text{mol}$ 理想氣體 $\\text{Ar}(g)$ 與 $2.0\\ \\text{mol}$ 理想氣體 $\\text{N}_2(g)$ 置於以隔板隔開的兩個等壓容器中（初壓均為 $P$）。抽出隔板使兩氣體等溫等壓充分混合，試求此混合過程的熵變 $\\Delta S_{\\text{mix}}$（以氣體常數 $R$ 表示）。",
+          "hint_md": "等溫下 $n\\ \\text{mol}$ 理想氣體體積由 $V_i$ 變為 $V_f$ 之熵變為 $\\Delta S = n R \\ln(V_f / V_i)$，混合時各氣體視為獨立膨脹至總體積 $V_{\\text{total}}$，故 $\\Delta S_{\\text{mix}} = -R\\sum n_i \\ln x_i$。",
+          "solution_md": "因兩氣體初壓與溫度相同，體積正比於莫耳數，設總莫耳數 $n_{\\text{tot}} = 1.0 + 2.0 = 3.0\\ \\text{mol}$，則莫耳分率分別為 $x_{\\text{Ar}} = \\frac{1}{3}$、$x_{\\text{N}_2} = \\frac{2}{3}$。\n\n抽去隔板後，各氣體相當於等溫膨脹至總體積（$\\frac{V_f}{V_i} = \\frac{1}{x_i}$），故總混合熵為：\n$$\\Delta S_{\\text{mix}} = -R \\left( n_{\\text{Ar}} \\ln x_{\\text{Ar}} + n_{\\text{N}_2} \\ln x_{\\text{N}_2} \\right)$$\n$$= -R \\left[ 1.0 \\ln\\left(\\frac{1}{3}\\right) + 2.0 \\ln\\left(\\frac{2}{3}\\right) \\right] = R \\left( \\ln 3 + 2\\ln\\frac{3}{2} \\right) = R \\ln\\left(\\frac{27}{4}\\right) \\approx 1.91 R$$",
+          "answer_md": "$\\Delta S_{\\text{mix}} = R\\ln\\dfrac{27}{4} \\approx 1.91R$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：吉布斯自由能（ΔG）與自發性四象限判別",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **吉布斯自由能變化（定溫定壓）**：\n   $$\\Delta G = \\Delta H - T\\Delta S = -T\\Delta S_{\\text{univ}}$$\n2. **自發性判據**：\n   - $\\Delta G < 0$：正反應自發進行（放能反應，exergonic）。\n   - $\\Delta G = 0$：系統達熱力學平衡狀態。\n   - $\\Delta G > 0$：正反應非自發（吸能反應，endergonic；逆反應自發）。\n3. **轉折平衡溫度估算**：當 $\\Delta H$ 與 $\\Delta S$ 同號時，$T_{\\text{eq}} \\approx \\dfrac{\\Delta H^\\circ}{\\Delta S^\\circ}$（假設 $\\Delta H^\\circ, \\Delta S^\\circ$ 不隨溫度劇烈變化）。"
+      },
+      "markdown_content": "### 一、從宇宙總熵到吉布斯自由能\n將 $\\Delta S_{\\text{univ}} = \\Delta S_{\\text{sys}} - \\frac{\\Delta H_{\\text{sys}}}{T}$ 兩側同乘以 $-T$（$T > 0$），即可定義僅需觀察「系統本身」性質的狀態函數變化量——**吉布斯自由能變化（Gibbs Free Energy Change, $\\Delta G$）**：\n$$\\Delta G = \\Delta H - T\\Delta S$$\n在定溫定壓下，$-\\Delta G$ 即代表系統在反應過程中所能對外作的**最大非膨脹功（最大有效功，如電功）**：$W_{\\text{max, non-PV}} = -\\Delta G$。\n\n### 二、$\\Delta H$ 與 $\\Delta S$ 符號的四象限溫度效應\n當我們假設反應在寬廣溫度範圍內 $\\Delta H^\\circ$ 與 $\\Delta S^\\circ$ 近似常數時（化學熱力學中的 **Ellingham 近似**），$\\Delta G^\\circ(T) = \\Delta H^\\circ - T\\Delta S^\\circ$ 為一條以 $T$ 為橫軸的直線，斜率為 $-\\Delta S^\\circ$、截距為 $\\Delta H^\\circ$：\n- **象限一（$\\Delta H < 0, \\Delta S > 0$）**：在**所有溫度**下均滿足 $\\Delta G < 0$，恆自發（如炸藥分解、雙氧水分解）。\n- **象限二（$\\Delta H > 0, \\Delta S < 0$）**：在**所有溫度**下均滿足 $\\Delta G > 0$，恆非自發（如 $\\text{O}_2$ 自發轉為 $\\text{O}_3$，須靠紫外線或放電作功）。\n- **象限三（$\\Delta H < 0, \\Delta S < 0$）**：放熱但熵減，**低溫（$T < T_{\\text{eq}}$）自發**、高溫非自發（如水結冰、哈伯法合成氨）。\n- **象限四（$\\Delta H > 0, \\Delta S > 0$）**：吸熱但熵增，**高溫（$T > T_{\\text{eq}}$）自發**、低溫非自發（如碳酸鈣熱分解、水沸騰）。",
+      "tables": [
+        {
+          "caption": "ΔH 與 ΔS 符號組合對 ΔG 及反應自發性的四象限對照表",
+          "headers": [
+            "$\\Delta H$ 符號",
+            "$\\Delta S$ 符號",
+            "$\\Delta G = \\Delta H - T\\Delta S$",
+            "自發性溫度條件",
+            "經典化學反應實例"
+          ],
+          "rows": [
+            [
+              "$< 0$（放熱）",
+              "$> 0$（熵增）",
+              "恆 $< 0$",
+              "所有溫度皆自發",
+              "$2\\text{H}_2\\text{O}_2(l) \\rightarrow 2\\text{H}_2\\text{O}(l) + \\text{O}_2(g)$"
+            ],
+            [
+              "$> 0$（吸熱）",
+              "$< 0$（熵減）",
+              "恆 $> 0$",
+              "所有溫度皆非自發",
+              "$3\\text{O}_2(g) \\rightarrow 2\\text{O}_3(g)$"
+            ],
+            [
+              "$< 0$（放熱）",
+              "$< 0$（熵減）",
+              "低溫 $< 0$；高溫 $> 0$",
+              "低溫自發（$T < \\frac{\\Delta H}{\\Delta S}$）",
+              "$\\text{N}_2(g) + 3\\text{H}_2(g) \\rightarrow 2\\text{NH}_3(g)$"
+            ],
+            [
+              "$> 0$（吸熱）",
+              "$> 0$（熵增）",
+              "低溫 $> 0$；高溫 $< 0$",
+              "高溫自發（$T > \\frac{\\Delta H}{\\Delta S}$）",
+              "$\\text{CaCO}_3(s) \\rightarrow \\text{CaO}(s) + \\text{CO}_2(g)$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 EXT-C1-2：吉布斯自由能變 ΔG° 對絕對溫度 T 的四象限線性趨勢圖（斜率 = -ΔS°）",
+          "alt_text": "繪製四條 ΔG° 對 T 的直線：恆負的綠線、恆正的紅線、隨溫度上升由負轉正的藍線（於 Teq 交於橫軸）、以及隨溫度上升由正轉負的紫線",
+          "code": "<svg viewBox=\"0 0 640 260\" width=\"640\" height=\"260\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrow-axis\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#1e293b\"/></marker>\n  </defs>\n  <rect x=\"62\" y=\"25\" width=\"340\" height=\"105\" fill=\"#fef2f2\" opacity=\"0.6\"/>\n  <rect x=\"62\" y=\"130\" width=\"340\" height=\"105\" fill=\"#ecfdf5\" opacity=\"0.6\"/>\n  <text x=\"70\" y=\"42\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">ΔG° &gt; 0 非自發區</text>\n  <text x=\"70\" y=\"228\" font-size=\"12\" font-weight=\"bold\" fill=\"#047857\">ΔG° &lt; 0 自發區</text>\n  <line x1=\"60\" y1=\"130\" x2=\"410\" y2=\"130\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrow-axis)\"/>\n  <line x1=\"60\" y1=\"240\" x2=\"60\" y2=\"18\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrow-axis)\"/>\n  <text x=\"412\" y=\"146\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">T (K)</text>\n  <text x=\"22\" y=\"22\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">ΔG°</text>\n  <text x=\"46\" y=\"135\" font-size=\"12\" fill=\"#475569\">0</text>\n  <line x1=\"60\" y1=\"90\" x2=\"390\" y2=\"45\" stroke=\"#dc2626\" stroke-width=\"2.6\"/>\n  <line x1=\"60\" y1=\"170\" x2=\"390\" y2=\"220\" stroke=\"#059669\" stroke-width=\"2.6\"/>\n  <line x1=\"60\" y1=\"195\" x2=\"390\" y2=\"70\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n  <line x1=\"60\" y1=\"65\" x2=\"390\" y2=\"195\" stroke=\"#7c3aed\" stroke-width=\"2.6\"/>\n  <circle cx=\"225\" cy=\"130\" r=\"4.5\" fill=\"#1e293b\"/>\n  <text x=\"225\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">T<tspan dy=\"3\" font-size=\"80%\">eq</tspan></text>\n  <text x=\"392\" y=\"42\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">①</text>\n  <text x=\"392\" y=\"74\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">③</text>\n  <text x=\"392\" y=\"200\" font-size=\"12\" font-weight=\"bold\" fill=\"#7c3aed\">④</text>\n  <text x=\"392\" y=\"226\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">②</text>\n  <rect x=\"458\" y=\"40\" width=\"176\" height=\"180\" rx=\"6\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/>\n  <line x1=\"468\" y1=\"66\" x2=\"488\" y2=\"66\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n  <text x=\"494\" y=\"62\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">① ΔH&gt;0, ΔS&lt;0</text>\n  <text x=\"494\" y=\"78\" font-size=\"12\" fill=\"#334155\">任何溫度皆非自發</text>\n  <line x1=\"468\" y1=\"106\" x2=\"488\" y2=\"106\" stroke=\"#059669\" stroke-width=\"3\"/>\n  <text x=\"494\" y=\"102\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">② ΔH&lt;0, ΔS&gt;0</text>\n  <text x=\"494\" y=\"118\" font-size=\"12\" fill=\"#334155\">任何溫度皆自發</text>\n  <line x1=\"468\" y1=\"146\" x2=\"488\" y2=\"146\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n  <text x=\"494\" y=\"142\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">③ ΔH&lt;0, ΔS&lt;0</text>\n  <text x=\"494\" y=\"158\" font-size=\"12\" fill=\"#334155\">T &lt; T<tspan dy=\"3\" font-size=\"80%\">eq</tspan><tspan dy=\"-3\"> 時自發</tspan></text>\n  <line x1=\"468\" y1=\"186\" x2=\"488\" y2=\"186\" stroke=\"#7c3aed\" stroke-width=\"3\"/>\n  <text x=\"494\" y=\"182\" font-size=\"12\" font-weight=\"bold\" fill=\"#7c3aed\">④ ΔH&gt;0, ΔS&gt;0</text>\n  <text x=\"494\" y=\"198\" font-size=\"12\" fill=\"#334155\">T &gt; T<tspan dy=\"3\" font-size=\"80%\">eq</tspan><tspan dy=\"-3\"> 時自發</tspan></text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "若某反應的 $\\Delta G^\\circ$ 負值非常大（例如 $-200\\ \\text{kJ/mol}$），代表該反應一定會瞬間劇烈發生。",
+          "correction": "錯誤！$\\Delta G$ 僅決定反應的**熱力學自發趨勢與平衡極限**，與**反應速率（動力學、活化能 $E_a$）**無關。例如鑽石在常溫常壓轉變為石墨之 $\\Delta G^\\circ < 0$，但因活化能極高，速率幾乎為零。"
+        },
+        {
+          "myth": "計算轉折溫度 $T_{\\text{eq}} = \\frac{\\Delta H^\\circ}{\\Delta S^\\circ}$ 時直接將表格上的 $\\Delta H^\\circ$（kJ）除以 $\\Delta S^\\circ$（J/K）。",
+          "correction": "錯誤！必須先將 $\\Delta H^\\circ$ 乘以 $1000$ 換算為 $\\text{J/mol}$（或將 $\\Delta S^\\circ$ 除以 $1000$ 換算為 $\\text{kJ/(mol}\\cdot\\text{K)}$），否則溫度結果會相差 $1000$ 倍。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：碳酸鈣熱分解的臨界自發溫度",
+          "problem_md": "石灰石主要成分碳酸鈣受熱分解：$\\text{CaCO}_3(s) \\rightarrow \\text{CaO}(s) + \\text{CO}_2(g)$。已知在 $298\\ \\text{K}$ 下，$\\Delta H^\\circ = +178.3\\ \\text{kJ/mol}$，$\\Delta S^\\circ = +160.5\\ \\text{J/(mol}\\cdot\\text{K)}$。假設 $\\Delta H^\\circ$ 與 $\\Delta S^\\circ$ 不隨溫度變化，試求：\n(1) 在 $298\\ \\text{K}$ 時的 $\\Delta G^\\circ$，此分解反應是否自發？\n(2) 欲使 $\\text{CO}_2(g)$ 平衡分壓達到 $1\\ \\text{bar}$（即 $\\Delta G^\\circ \\le 0$），溫度至少須加熱至多少攝氏度？",
+          "hint_md": "令 $\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ = 0$ 解出絕對溫度 $T_{\\text{eq}}$，再減去 $273.15$ 換算為攝氏度。",
+          "solution_md": "(1) 將 $\\Delta S^\\circ$ 換算為 $\\text{kJ/(mol}\\cdot\\text{K)}$ 得 $+0.1605\\ \\text{kJ/(mol}\\cdot\\text{K)}$，代入 $T = 298\\ \\text{K}$：\n$$\\Delta G^\\circ(298\\ \\text{K}) = 178.3 - 298 \\times 0.1605 = 178.3 - 47.8 = +130.5\\ \\text{kJ/mol} > 0$$\n故在室溫 $298\\ \\text{K}$ 下此分解反應**非自發**。\n\n(2) 令 $\\Delta G^\\circ = 0$ 求轉折溫度 $T_{\\text{eq}}$：\n$$T_{\\text{eq}} = \\frac{\\Delta H^\\circ}{\\Delta S^\\circ} = \\frac{178.3 \\times 10^3\\ \\text{J/mol}}{160.5\\ \\text{J/(mol}\\cdot\\text{K)}} \\approx 1111\\ \\text{K}$$\n換算為攝氏溫度：$1111 - 273.15 \\approx 838^\\circ\\text{C}$。因此工業上煆燒石灰石須加熱至約 $840^\\circ\\text{C}$ 以上。",
+          "answer_md": "(1) $\\Delta G^\\circ \\approx +130.5\\ \\text{kJ/mol}$，非自發；(2) 約 $1111\\ \\text{K}$（約 $838^\\circ\\text{C}$）"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：熱力學耦合反應（Coupled Reactions）與冶金還原",
+          "problem_md": "在某高溫下，直接熱分解氧化銅(I)：$2\\text{Cu}_2\\text{O}(s) \\rightarrow 4\\text{Cu}(s) + \\text{O}_2(g)$ 的標準自由能變為 $\\Delta G_1^\\circ = +292\\ \\text{kJ/mol}$。若改以焦炭 $\\text{C}(s)$ 還原，已知碳氧化反應 $\\text{C}(s) + \\text{O}_2(g) \\rightarrow \\text{CO}_2(g)$ 在該溫度下之 $\\Delta G_2^\\circ = -394\\ \\text{kJ/mol}$。試利用熱力學耦合原理求總反應 $2\\text{Cu}_2\\text{O}(s) + \\text{C}(s) \\rightarrow 4\\text{Cu}(s) + \\text{CO}_2(g)$ 之 $\\Delta G_{\\text{total}}^\\circ$，並說明焦炭為何能順利還原氧化亞銅。",
+          "hint_md": "吉布斯自由能 $G$ 為狀態函數，可比照赫斯定律進行反應式與 $\\Delta G^\\circ$ 的代數相加。",
+          "solution_md": "由於 $G$ 為狀態函數，將兩個熱化學反應直接相加消去中間產物 $\\text{O}_2(g)$：\n$$\\begin{aligned}\n2\\text{Cu}_2\\text{O}(s) &\\rightarrow 4\\text{Cu}(s) + \\text{O}_2(g) & \\Delta G_1^\\circ &= +292\\ \\text{kJ/mol} \\\\\n\\text{C}(s) + \\text{O}_2(g) &\\rightarrow \\text{CO}_2(g) & \\Delta G_2^\\circ &= -394\\ \\text{kJ/mol} \\\\\n\\hline\n2\\text{Cu}_2\\text{O}(s) + \\text{C}(s) &\\rightarrow 4\\text{Cu}(s) + \\text{CO}_2(g) & \\Delta G_{\\text{total}}^\\circ &= -102\\ \\text{kJ/mol}\n\\end{aligned}$$\n原本 $\\Delta G_1^\\circ > 0$ 的非自發分解反應，透過與高放能的碳燃燒反應（$\\Delta G_2^\\circ \\ll 0$）耦合後，總自由能變為負值（$-102\\ \\text{kJ/mol} < 0$），使金屬冶煉還原得以自發進行。",
+          "answer_md": "$\\Delta G_{\\text{total}}^\\circ = -102\\ \\text{kJ/mol} < 0$，耦合後可自發還原"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：ΔG°、化學平衡常數 K 與凡特何夫方程式",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **非標準態自由能與反應商 $Q$**：$\\Delta G = \\Delta G^\\circ + RT \\ln Q$\n2. **標準自由能與平衡常數 $K$**：\n   $$\\Delta G^\\circ = -RT \\ln K = -2.303\\,RT \\log_{10} K$$\n（$R = 8.314\\ \\text{J/(mol}\\cdot\\text{K)}$，$298.15\\ \\text{K}$ 時 $2.303\\,RT \\approx 5.71\\ \\text{kJ/mol}$）\n3. **凡特何夫方程式（van 't Hoff equation）**：\n   $$\\ln\\left(\\frac{K_2}{K_1}\\right) = -\\frac{\\Delta H^\\circ}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)$$\n4. **電化學與熱力學連結**：$\\Delta G^\\circ = -nFE^\\circ$（$F = 96485\\ \\text{C/mol}$）"
+      },
+      "markdown_content": "### 一、為何 $Q < K$ 反應向右進行？\n任何非標準態下的反應自由能變 $\\Delta G$ 與標準自由能變 $\\Delta G^\\circ$（所有氣體分壓為 $1\\ \\text{bar}$、溶質濃度為 $1\\ \\text{M}$）之關係為 $\\Delta G = \\Delta G^\\circ + RT\\ln Q$。當系統達到平衡時，$\\Delta G = 0$ 且 $Q = K$，代回即得 $\\Delta G^\\circ = -RT\\ln K$。\n\n將 $\\Delta G^\\circ = -RT\\ln K$ 代回第一式，可得到極具物理意義的表示式：\n$$\\Delta G = RT\\ln\\left(\\frac{Q}{K}\\right)$$\n- 若 $Q < K$，則 $\\ln(Q/K) < 0 \\implies \\Delta G < 0$，反應自發向右進行。\n- 若 $Q > K$，則 $\\ln(Q/K) > 0 \\implies \\Delta G > 0$，反應自發向左進行。\n- 即使某反應 $\\Delta G^\\circ > 0$（代表平衡時 $K < 1$），只要起始反應物夠多使 $Q < K$，反應依然能自發向右進行直到達平衡！\n\n### 二、凡特何夫方程式與勒沙特列原理的定量統一\n結合 $\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ$ 與 $\\Delta G^\\circ = -RT\\ln K$，同除以 $-RT$ 可得：\n$$\\ln K = -\\frac{\\Delta H^\\circ}{R}\\left(\\frac{1}{T}\\right) + \\frac{\\Delta S^\\circ}{R}$$\n此式顯示 $\\ln K$ 與 $\\frac{1}{T}$ 呈線性關係，斜率為 $-\\frac{\\Delta H^\\circ}{R}$：\n- **吸熱反應（$\\Delta H^\\circ > 0$）**：溫度 $T$ 升高時，$\\frac{1}{T}$ 變小，$-\\frac{\\Delta H^\\circ}{RT}$ 變大，故平衡常數 $K$ 增大。\n- **放熱反應（$\\Delta H^\\circ < 0$）**：溫度 $T$ 升高時，$K$ 減小。這正是高中課綱勒沙特列原理在熱力學上的嚴格數學證明。",
+      "tables": [
+        {
+          "caption": "298 K 下標準吉布斯自由能變（ΔG°）與平衡常數（K）之數量級對照表",
+          "headers": [
+            "$\\Delta G^\\circ$（$\\text{kJ/mol}$）",
+            "平衡常數 $K$（$298\\ \\text{K}$）",
+            "平衡組成特徵"
+          ],
+          "rows": [
+            [
+              "$-57.1$",
+              "$1.0 \\times 10^{10}$",
+              "幾乎完全轉化為產物"
+            ],
+            [
+              "$-5.71$",
+              "$10$",
+              "產物略佔優勢"
+            ],
+            [
+              "$0$",
+              "$1.0$",
+              "反應物與產物相當"
+            ],
+            [
+              "$+5.71$",
+              "$0.10$",
+              "反應物略佔優勢"
+            ],
+            [
+              "$+57.1$",
+              "$1.0 \\times 10^{-10}$",
+              "幾乎不進行正向反應，極度偏向反應物"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 EXT-C1-3：定溫定壓下系統吉布斯自由能 G 隨反應進度 ξ 變化曲線（凹向上極小值即化學平衡點）",
+          "alt_text": "橫軸為反應進度 ξ（從純反應物 0 到純產物 1），縱軸為系統自由能 G。曲線向下凹陷，左端為純反應物 G°R，右端為純產物 G°P，最低點斜率 dG/dξ = 0 即平衡點 Q = K",
+          "code": "<svg viewBox=\"0 0 610 240\" width=\"610\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arr-blk\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#1e293b\"/></marker>\n    <marker id=\"arr-purp\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#7c3aed\"/></marker>\n  </defs>\n  <!-- 坐標軸 -->\n  <line x1=\"70\" y1=\"200\" x2=\"500\" y2=\"200\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr-blk)\"/>\n  <line x1=\"70\" y1=\"200\" x2=\"70\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr-blk)\"/>\n  <text x=\"510\" y=\"204\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">反應進度 ξ</text>\n  <text x=\"52\" y=\"28\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">G</text>\n\n  <!-- G(ξ) 向下凹曲線 -->\n  <path d=\"M 70 55 C 180 155, 290 190, 350 170 C 400 154, 435 125, 460 100\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.8\"/>\n  <line x1=\"460\" y1=\"100\" x2=\"460\" y2=\"200\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"70\" y1=\"100\" x2=\"460\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"70\" y1=\"55\" x2=\"460\" y2=\"55\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n\n  <!-- 端點與 ΔG° -->\n  <circle cx=\"70\" cy=\"55\" r=\"4\" fill=\"#1d4ed8\"/>\n  <text x=\"70\" y=\"216\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">純反應物</text>\n  <circle cx=\"460\" cy=\"100\" r=\"4\" fill=\"#1d4ed8\"/>\n  <text x=\"460\" y=\"216\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">純產物</text>\n  <line x1=\"482\" y1=\"55\" x2=\"482\" y2=\"97\" stroke=\"#7c3aed\" stroke-width=\"2\" marker-end=\"url(#arr-purp)\"/>\n  <text x=\"490\" y=\"81\" font-size=\"12\" font-weight=\"bold\" fill=\"#7c3aed\">ΔG° &lt; 0</text>\n\n  <!-- 最低點（平衡點） -->\n  <circle cx=\"310\" cy=\"175\" r=\"5\" fill=\"#dc2626\"/>\n  <line x1=\"255\" y1=\"175\" x2=\"365\" y2=\"175\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <line x1=\"310\" y1=\"175\" x2=\"310\" y2=\"200\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <text x=\"310\" y=\"216\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">平衡 (Q = K, ΔG = 0)</text>\n  <text x=\"165\" y=\"118\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">Q &lt; K (ΔG &lt; 0, 向右)</text>\n  <text x=\"405\" y=\"158\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">Q &gt; K (ΔG &gt; 0, 向左)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "只要某反應的標準自由能變 $\\Delta G^\\circ < 0$，就表示無論反應物與產物濃度為何，反應都一定向右進行。",
+          "correction": "錯誤！$\\Delta G^\\circ$ 僅反映「標準狀態（各物種皆 $1\\ \\text{bar}$ 或 $1\\ \\text{M}$）」的趨勢，真正的瞬時進行方向必須由非標準態的 $\\Delta G = \\Delta G^\\circ + RT\\ln Q$（亦即比較 $Q$ 與 $K$）來決定。"
+        },
+        {
+          "myth": "計算 $\\Delta G^\\circ = -RT\\ln K$ 或凡特何夫方程式時，誤將理想氣體常數代入 $R = 0.082\\ \\text{atm}\\cdot\\text{L/(mol}\\cdot\\text{K)}$。",
+          "correction": "錯誤！由於 $\\Delta G^\\circ$ 與 $\\Delta H^\\circ$ 使用能量單位焦耳（$\\text{J}$）或千焦（$\\text{kJ}$），熱力學計算中 $R$ 必須代入 $8.314\\ \\text{J/(mol}\\cdot\\text{K)}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：標準自由能計算平衡常數 Kp 與非標準態方向判別",
+          "problem_md": "在 $298\\ \\text{K}$ 下，反應 $\\text{N}_2(g) + 3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g)$ 之標準吉布斯自由能變為 $\\Delta G^\\circ = -33.0\\ \\text{kJ/mol}$。已知 $R = 8.314\\ \\text{J/(mol}\\cdot\\text{K)}$、$e^{13.32} \\approx 6.1 \\times 10^5$。\n(1) 求此反應在 $298\\ \\text{K}$ 下的熱力學平衡常數 $K_p$。\n(2) 若某時刻密閉容器內各氣體分壓為 $P_{\\text{N}_2} = 1.0\\ \\text{bar}$、$P_{\\text{H}_2} = 1.0\\ \\text{bar}$、$P_{\\text{NH}_3} = 1000\\ \\text{bar}$，求此時的 $\\Delta G$ 並判別反應進行方向。",
+          "hint_md": "由 $\\Delta G^\\circ = -RT\\ln K_p$ 解出 $K_p$；再計算反應商 $Q_p = \\frac{P_{\\text{NH}_3}^2}{P_{\\text{N}_2} P_{\\text{H}_2}^3}$ 並代入 $\\Delta G = \\Delta G^\\circ + RT\\ln Q_p$。",
+          "solution_md": "(1) 將 $\\Delta G^\\circ = -33000\\ \\text{J/mol}$ 代入 $\\Delta G^\\circ = -RT\\ln K_p$：\n$$\\ln K_p = -\\frac{-33000}{8.314 \\times 298} \\approx +13.32 \\implies K_p = e^{13.32} \\approx 6.1 \\times 10^5$$\n\n(2) 計算此時反應商 $Q_p$：\n$$Q_p = \\frac{(1000)^2}{(1.0)(1.0)^3} = 1.0 \\times 10^6$$\n代入 $\\Delta G = \\Delta G^\\circ + RT\\ln Q_p$（其中 $\\ln 10^6 \\approx 13.82$）：\n$$\\Delta G = -33.0 + (8.314 \\times 10^{-3} \\times 298 \\times 13.82) \\approx -33.0 + 34.2 = +1.2\\ \\text{kJ/mol} > 0$$\n因 $Q_p > K_p$（$\\Delta G > 0$），反應將**向左（逆反應方向）**自發進行。",
+          "answer_md": "(1) $K_p \\approx 6.1 \\times 10^5$；(2) $\\Delta G \\approx +1.2\\ \\text{kJ/mol}$，反應向左進行"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：利用凡特何夫方程式求標準反應焓 ΔH° 與標準反應熵 ΔS°",
+          "problem_md": "已知某可逆氣相異構化反應 $\\text{A}(g) \\rightleftharpoons \\text{B}(g)$ 在 $300\\ \\text{K}$ 時的平衡常數為 $K_1 = 2.0$，在 $400\\ \\text{K}$ 時平衡常數增為 $K_2 = 16.0$。假設 $\\Delta H^\\circ$ 與 $\\Delta S^\\circ$ 在此溫度區間為定值，試求此反應的 $\\Delta H^\\circ$（以 $\\text{kJ/mol}$ 表示）與 $\\Delta S^\\circ$（以 $\\text{J/(mol}\\cdot\\text{K)}$ 表示）。（已知 $\\ln 2 \\approx 0.693$，$R = 8.314\\ \\text{J/(mol}\\cdot\\text{K)}$）",
+          "hint_md": "先用凡特何夫方程式 $\\ln(K_2/K_1) = -\\frac{\\Delta H^\\circ}{R}(\\frac{1}{T_2} - \\frac{1}{T_1})$ 求出 $\\Delta H^\\circ$，再代回 $300\\ \\text{K}$ 的 $\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ = -RT\\ln K_1$ 求 $\\Delta S^\\circ$。",
+          "solution_md": "1. **計算標準反應焓 $\\Delta H^\\circ$**：\n   $$\\ln\\left(\\frac{16.0}{2.0}\\right) = \\ln 8 = 3\\ln 2 \\approx 2.079$$\n代入凡特何夫方程式：\n   $$2.079 = -\\frac{\\Delta H^\\circ}{8.314}\\left(\\frac{1}{400} - \\frac{1}{300}\\right) = -\\frac{\\Delta H^\\circ}{8.314}\\left(-\\frac{1}{1200}\\right)$$\n解得：\n   $$\\Delta H^\\circ = 2.079 \\times 8.314 \\times 1200 \\approx 20742\\ \\text{J/mol} \\approx +20.7\\ \\text{kJ/mol}$$\n\n2. **計算標準反應熵 $\\Delta S^\\circ$**：\n在 $T_1 = 300\\ \\text{K}$ 下，$\\Delta G_1^\\circ = -RT_1\\ln K_1 = -8.314 \\times 300 \\times 0.693 \\approx -1728\\ \\text{J/mol}$。\n由 $\\Delta G_1^\\circ = \\Delta H^\\circ - T_1\\Delta S^\\circ$ 得：\n   $$\\Delta S^\\circ = \\frac{\\Delta H^\\circ - \\Delta G_1^\\circ}{T_1} = \\frac{20742 - (-1728)}{300} = \\frac{22470}{300} = +74.9\\ \\text{J/(mol}\\cdot\\text{K)}$$",
+          "answer_md": "$\\Delta H^\\circ \\approx +20.7\\ \\text{kJ/mol}$，$\\Delta S^\\circ \\approx +74.9\\ \\text{J/(mol·K)}$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "依據吉布斯自由能判據 $\\Delta G = \\Delta H - T\\Delta S$，下列哪一個反應（已知皆為放熱或吸熱如各選項所述）在**任何溫度**下皆能自發進行？",
+      "options": [
+        "(A) $\\text{N}_2(g) + 3\\text{H}_2(g) \\rightarrow 2\\text{NH}_3(g) \\quad (\\Delta H^\\circ < 0)$",
+        "(B) $2\\text{H}_2\\text{O}_2(l) \\rightarrow 2\\text{H}_2\\text{O}(l) + \\text{O}_2(g) \\quad (\\Delta H^\\circ < 0)$",
+        "(C) $\\text{CaCO}_3(s) \\rightarrow \\text{CaO}(s) + \\text{CO}_2(g) \\quad (\\Delta H^\\circ > 0)$",
+        "(D) $3\\text{O}_2(g) \\rightarrow 2\\text{O}_3(g) \\quad (\\Delta H^\\circ > 0)$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "反應在**所有溫度**下皆自發的熱力學條件為 $\\Delta H < 0$（放熱）且 $\\Delta S > 0$（熵增），使 $\\Delta G = \\Delta H - T\\Delta S$ 恆小於零。\n- (A) 氣體莫耳數由 $4$ 減為 $2$（$\\Delta S < 0$），僅低溫自發。\n- (B) 放熱（$\\Delta H < 0$）且液態產生氣態氧氣（$\\Delta n_g = +1 > 0 \\implies \\Delta S > 0$），故在**所有溫度**皆自發。\n- (C) 吸熱且熵增（$\\Delta H > 0, \\Delta S > 0$），僅高溫自發。\n- (D) 吸熱且氣體莫耳數減少（$\\Delta H > 0, \\Delta S < 0$），任何溫度皆非自發。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "在某溫度 $T$ 下，可逆反應 $\\text{X}(g) \\rightleftharpoons 2\\text{Y}(g)$ 之標準吉布斯自由能變 $\\Delta G^\\circ > 0$。下列關於此反應的敘述，何者正確？",
+      "options": [
+        "(A) 此反應的平衡常數 $K_p < 1$，但若起始僅通入純 $\\text{X}(g)$，反應仍會向右進行至達平衡",
+        "(B) 在溫度 $T$ 下，無論起始分壓為何，此反應絕對無法向右進行",
+        "(C) 達到平衡時，系統的總吉布斯自由能變為 $\\Delta G = \\Delta G^\\circ > 0$",
+        "(D) 若在起始狀態下加入催化劑，可使 $\\Delta G^\\circ$ 變為負值而驅動反應"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "- (A) 正確！由 $\\Delta G^\\circ = -RT\\ln K_p > 0$ 可知 $\\ln K_p < 0 \\implies 0 < K_p < 1$。若起始僅有純 $\\text{X}(g)$（$P_{\\text{Y}} = 0$），此時反應商 $Q_p = 0 < K_p$，故 $\\Delta G = RT\\ln(Q_p/K_p) < 0$，反應仍會自發向右進行直到 $Q_p = K_p$。\n- (B) 錯誤，只要 $Q_p < K_p$ 即可向右進行。\n- (C) 錯誤，平衡時 $\\Delta G = 0$，而非 $\\Delta G^\\circ$。\n- (D) 錯誤，催化劑僅降低活化能以加快反應速率，無法改變狀態函數 $\\Delta G^\\circ$ 與平衡常數 $K_p$。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "某冶金還原反應的標準反應焓為 $\\Delta H^\\circ = +126.0\\ \\text{kJ/mol}$，標準反應熵為 $\\Delta S^\\circ = +150.0\\ \\text{J/(mol}\\cdot\\text{K)}$。假設 $\\Delta H^\\circ$ 與 $\\Delta S^\\circ$ 不隨溫度變化，則在標準態下，此反應轉為自發進行的最低絕對溫度約為多少 $\\text{K}$？",
+      "options": [
+        "(A) $0.84\\ \\text{K}$",
+        "(B) $420\\ \\text{K}$",
+        "(C) $630\\ \\text{K}$",
+        "(D) $840\\ \\text{K}$"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "此反應為 $\\Delta H^\\circ > 0$ 且 $\\Delta S^\\circ > 0$，須於高溫下自發（$\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ < 0$）。\n轉折平衡溫度為：\n$$T_{\\text{eq}} = \\frac{\\Delta H^\\circ}{\\Delta S^\\circ} = \\frac{126.0 \\times 10^3\\ \\text{J/mol}}{150.0\\ \\text{J/(mol}\\cdot\\text{K)}} = 840\\ \\text{K}$$\n故溫度須高於 $840\\ \\text{K}$ 方能自發進行。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "single_choice",
+      "level": "advanced",
+      "question_md": "已知純液體 $\\text{M}$ 在溫度 $T_1 = 300\\ \\text{K}$ 時的飽和蒸氣壓為 $P_1$，當溫度升高至 $T_2 = 350\\ \\text{K}$ 時，飽和蒸氣壓增為 $P_2 = e^2 P_1$。若蒸發焓 $\\Delta H_{\\text{vap}}^\\circ$ 在此區間可視為定值，則液體 $\\text{M}$ 的標準莫耳蒸發焓約為多少？（氣體常數 $R = 8.314\\ \\text{J/(mol}\\cdot\\text{K)}$）",
+      "options": [
+        "(A) $17.5\\ \\text{kJ/mol}$",
+        "(B) $24.9\\ \\text{kJ/mol}$",
+        "(C) $34.9\\ \\text{kJ/mol}$",
+        "(D) $69.8\\ \\text{kJ/mol}$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "液體蒸發平衡 $\\text{M}(l) \\rightleftharpoons \\text{M}(g)$ 的平衡常數即為飽和蒸氣壓（以 bar 為單位）$K_p = P$。代入凡特何夫方程式（即克勞修斯－克拉佩龍方程式）：\n$$\\ln\\left(\\frac{P_2}{P_1}\\right) = -\\frac{\\Delta H_{\\text{vap}}^\\circ}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)$$\n代入 $\\ln(e^2) = 2$、$T_1 = 300\\ \\text{K}$、$T_2 = 350\\ \\text{K}$：\n$$2 = -\\frac{\\Delta H_{\\text{vap}}^\\circ}{8.314}\\left(\\frac{1}{350} - \\frac{1}{300}\\right) = \\frac{\\Delta H_{\\text{vap}}^\\circ}{8.314} \\cdot \\frac{50}{300 \\times 350} = \\frac{\\Delta H_{\\text{vap}}^\\circ}{8.314 \\times 2100}$$\n解得：\n$$\\Delta H_{\\text{vap}}^\\circ = 2 \\times 8.314 \\times 2100 = 34918.8\\ \\text{J/mol} \\approx 34.9\\ \\text{kJ/mol}$$"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "在 $298\\ \\text{K}$ 下，氯化銀溶解平衡 $\\text{AgCl}(s) \\rightleftharpoons \\text{Ag}^+(aq) + \\text{Cl}^-(aq)$ 的標準吉布斯自由能變為 $\\Delta G^\\circ = +55.66\\ \\text{kJ/mol}$。已知在此溫度下 $2.303\\,RT = 5.71\\ \\text{kJ/mol}$，且 $10^{-0.75} \\approx 0.18$。試求 $298\\ \\text{K}$ 時 $\\text{AgCl}(s)$ 的溶度積常數 $K_{sp}$（以科學記號表示，取兩位有效數字）。",
+      "answer": "1.8e-10",
+      "answer_display": "$1.8 \\times 10^{-10}$",
+      "explanation_md": "利用標準自由能變與平衡常數之關係 $\\Delta G^\\circ = -2.303\\,RT \\log_{10} K_{sp}$：\n$$\\log_{10} K_{sp} = -\\frac{\\Delta G^\\circ}{2.303\\,RT} = -\\frac{55.66}{5.71} \\approx -9.75$$\n將對數拆解為整數與正小數部分：\n$$\\log_{10} K_{sp} = -9.75 = -10 + 0.25 \\quad (\\text{或寫為 } -9 - 0.75)$$\n因此：\n$$K_{sp} = 10^{-9} \\times 10^{-0.75} \\approx 0.18 \\times 10^{-9} = 1.8 \\times 10^{-10}$$"
+    }
+  ]
+}

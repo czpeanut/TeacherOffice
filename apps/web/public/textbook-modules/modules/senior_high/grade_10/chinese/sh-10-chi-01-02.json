@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "chinese",
     "subject_name": "國文",
     "unit_code": "1",
@@ -24,8 +25,10 @@
       "108課綱",
       "學測核心選文"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -116,7 +119,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-hongmen-seating",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：〈鴻門宴〉權力消長與危機攻防流程圖",
           "alt_text": "呈現鴻門宴從曹無傷告密、項伯洩密、范增舉玦、項莊舞劍到樊噲闖帳與劉邦脫身的攻防流程",
@@ -135,7 +138,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：鴻門宴座位禮儀與人物心理剖析",
           "problem_md": "〈鴻門宴〉中有一段簡短的座位描寫：「項王、項伯東嚮坐，亞父南嚮坐——亞父者，范增也——沛公北嚮坐，張良西嚮侍。」\n1. 為什麼「項伯」能夠與項王同享最尊的東向坐？這與整場鴻門宴的結局有何關係？\n2. 這段座位安排如何反映劉邦與項羽兩人的性格差異？",
           "hint_md": "結合室內宴飲座次尊卑，以及項伯在宴前與宴中所扮演的角色來推論。",
@@ -209,7 +212,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-peach-blossom-structure",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 1-2-2：〈桃花源記〉「寫實→幻境→失落」三層空間結構圖",
           "alt_text": "呈現桃花源記由武陵漁人入桃花林、穿小口見桃源、返家告太守卻迷路及劉子驥病終的空間結構",
@@ -228,7 +231,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：〈桃花源記〉寫作筆法與「漁人背約」深層意涵",
           "problem_md": "閱讀〈桃花源記〉末段：\n> 「此中人語云：『不足為外人道也。』既出，得其船，便扶向路，處處誌之。及郡下，詣太守，說如此。太守即遣人隨其往，尋向所誌，遂迷，不復得路。南陽劉子驥，高尚士也，聞之，欣然規往。未果，尋病終。後遂無問津者。」\n\n1. 桃源中人為什麼要叮嚀漁人「不足為外人道也」？漁人「處處誌之」又反映出什麼心態？\n2. 作者最後為什麼要特別提到歷史人物「劉子驥」欲往而病終？",
           "hint_md": "思考「世俗權力／貪婪」與「純淨烏托邦」之間的衝突，以及「高士」與「太守、漁人」的對比。",
@@ -240,7 +243,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於司馬遷《史記》與〈鴻門宴〉的相關敘述，下列何者**正確**？",
@@ -255,7 +258,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列〈桃花源記〉文句中，「」內的詞語何者古今意義**幾乎相同**（未發生明顯詞義轉移）？",
@@ -270,7 +273,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "下列各組文句中，「」內字詞的意義與用法前後**相同**的是哪一組？",
@@ -285,7 +288,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "在〈鴻門宴〉中，劉邦曾對張良說：「如今人方為刀俎，我為魚肉，何辭為？」\n1. 請說明這句話中「刀俎」與「魚肉」分別比喻誰？\n2. 為什麼劉邦在逃離鴻門時不向項羽辭行，反而在回到霸上軍營後立刻「立誅殺曹無傷」？這反映出他什麼樣的政治手腕？",

@@ -1,0 +1,333 @@
+{
+  "id": "sh-11-che-01-02",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 11,
+    "semester": "上",
+    "course_type": "加深加廣選修",
+    "subject": "chemistry",
+    "subject_name": "化學",
+    "unit_code": "1",
+    "unit_title": "選修化學 I（物質與反應）",
+    "section_code": "1-2",
+    "section_title": "反應熱（赫斯定律）與化學平衡常數 Kc、Kp 計算",
+    "module_type": "core",
+    "parent_section_id": null,
+    "difficulty": 4,
+    "tags": [
+      "108課綱",
+      "選修化學I",
+      "反應熱",
+      "赫斯定律",
+      "化學平衡",
+      "Kc與Kp",
+      "卡計",
+      "中和熱"
+    ],
+    "estimated_minutes": 55
+  },
+  "learning_objectives": [
+    "區分標準莫耳生成熱、標準莫耳燃燒熱與鍵能，並能利用赫斯定律進行反應熱加減與倍率換算",
+    "正確寫出勻相與異相可逆反應的濃度平衡常數 Kc 與壓力平衡常數 Kp 表示式",
+    "熟練 Kc 與 Kp 的數學換算關係，並運用反應商 Q 與 ICE 平衡表計算平衡濃度、分壓及轉化率",
+    "能說明簡易卡計的原理，運用 $q = mc\\Delta T$ 由實驗數據計算中和熱與溶解熱，並分析熱量散失造成的誤差"
+  ],
+  "prerequisites": [],
+  "prerequisite_notes": [
+    "化學計量與莫耳數換算",
+    "理想氣體方程式 PV = nRT 與道爾頓分壓定律",
+    "熱化學方程式基本符號（吸熱與放熱）"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：反應熱、標準生成熱與赫斯定律",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **利用標準莫耳生成熱（$\\Delta H_f^\\circ$）計算反應熱**：\n   $$\\Delta H_{\\text{rxn}}^\\circ = \\sum n\\,\\Delta H_f^\\circ(\\text{產物}) - \\sum m\\,\\Delta H_f^\\circ(\\text{反應物})$$\n（最安定元素在 $25^\\circ\\text{C}, 1\\ \\text{atm}$ 下之 $\\Delta H_f^\\circ = 0$）。\n2. **利用平均鍵能（$BE$）估算反應熱**：\n   $$\\Delta H_{\\text{rxn}} \\approx \\sum BE(\\text{斷鍵}) - \\sum BE(\\text{成鍵})$$"
+      },
+      "markdown_content": "### 一、焓變（$\\Delta H$）與熱化學方程式\n在定壓條件下，化學反應吸收或放出的熱量稱為**反應熱（焓變 $\\Delta H = H_{\\text{產物}} - H_{\\text{反應物}}$）**：\n- $\\Delta H < 0$：放熱反應（系統能量降低，周圍溫度上升）。\n- $\\Delta H > 0$：吸熱反應（系統能量升高，周圍溫度下降）。\n- **熱化學方程式運算原則**：\n  1. 必須標註物質狀態（$(s), (l), (g), (aq)$），狀態不同則 $\\Delta H$ 不同。\n  2. 方程式係數乘以 $k$ 倍，則 $\\Delta H$ 也乘以 $k$ 倍；方程式逆寫，則 $\\Delta H$ 變號。\n\n### 二、赫斯定律（Hess's Law）\n由於焓（$H$）為**狀態函數**，化學反應的反應熱僅取決於反應物與產物的始末狀態，與中間經歷的途徑或步驟數目無關。若一個總反應可拆解為數個分步反應之和，則總反應熱等於各分步反應熱的代數和：$\\Delta H_{\\text{總}} = \\Delta H_1 + \\Delta H_2 + \\cdots$。",
+      "tables": [
+        {
+          "caption": "計算反應熱的三種標準途徑與公式方向比較表",
+          "headers": [
+            "計算依據",
+            "公式結構",
+            "基準規定",
+            "適用限制"
+          ],
+          "rows": [
+            [
+              "標準生成熱 ($\\Delta H_f^\\circ$)",
+              "$\\sum \\Delta H_f^\\circ(\\text{產}) - \\sum \\Delta H_f^\\circ(\\text{反})$",
+              "最安定元素 $\\Delta H_f^\\circ = 0$",
+              "精確值（須查同溫壓數據）"
+            ],
+            [
+              "標準燃燒熱 ($\\Delta H_c^\\circ$)",
+              "$\\sum \\Delta H_c^\\circ(\\text{反}) - \\sum \\Delta H_c^\\circ(\\text{產})$",
+              "完全燃燒產物 $\\Delta H_c^\\circ = 0$",
+              "精確值（常為負值放熱）"
+            ],
+            [
+              "平均鍵能 ($BE$)",
+              "$\\sum BE(\\text{反，斷鍵}) - \\sum BE(\\text{產，成鍵})$",
+              "單一氣態共價鍵斷裂吸熱",
+              "估算值（限氣態分子適用）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 1-2-1：赫斯定律反應焓循環圖（碳完全燃燒與不完全燃燒路徑）",
+          "alt_text": "展示 C(s) + O2(g) 直接生成 CO2(g) 的反應熱 ΔH1 等於先生成 CO(g) 再氧化為 CO2(g) 的 ΔH2 + ΔH3",
+          "code": "<svg viewBox=\"0 0 540 230\" width=\"540\" height=\"230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#334155\"/></marker>\n  </defs>\n  <line x1=\"60\" y1=\"210\" x2=\"60\" y2=\"20\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#ah)\"/>\n  <text x=\"32\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\" transform=\"rotate(-90 32,115)\">焓 H (kJ)</text>\n  <line x1=\"90\" y1=\"45\" x2=\"470\" y2=\"45\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>\n  <text x=\"280\" y=\"35\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">C(s) + O<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">(g)</tspan></text>\n  <line x1=\"280\" y1=\"115\" x2=\"470\" y2=\"115\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <text x=\"375\" y=\"105\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">CO(g) + ½ O<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">(g)</tspan></text>\n  <line x1=\"90\" y1=\"190\" x2=\"470\" y2=\"190\" stroke=\"#059669\" stroke-width=\"2.5\"/>\n  <text x=\"280\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#047857\">CO<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">(g)</tspan></text>\n  <line x1=\"150\" y1=\"45\" x2=\"150\" y2=\"182\" stroke=\"#dc2626\" stroke-width=\"2.5\" marker-end=\"url(#ah)\"/>\n  <text x=\"162\" y=\"120\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">ΔH<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"> = -393.5 kJ</tspan></text>\n  <line x1=\"340\" y1=\"45\" x2=\"340\" y2=\"107\" stroke=\"#2563eb\" stroke-width=\"2.2\" marker-end=\"url(#ah)\"/>\n  <text x=\"352\" y=\"82\" font-size=\"12\" fill=\"#1d4ed8\">ΔH<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"> = -110.5 kJ</tspan></text>\n  <line x1=\"340\" y1=\"115\" x2=\"340\" y2=\"182\" stroke=\"#2563eb\" stroke-width=\"2.2\" marker-end=\"url(#ah)\"/>\n  <text x=\"352\" y=\"155\" font-size=\"12\" fill=\"#1d4ed8\">ΔH<tspan dy=\"3\" font-size=\"80%\">3</tspan><tspan dy=\"-3\"> = -283.0 kJ</tspan></text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "利用標準燃燒熱求反應熱時，也是用「產物總和減反應物總和」。",
+          "correction": "錯！只有「生成熱」是產物減反應物；若題目給定的是**燃燒熱**（或**鍵能**），公式必為**反應物總和減產物總和**。"
+        },
+        {
+          "myth": "所有元素的標準生成熱都等於 0。",
+          "correction": "錯！只有該元素在 $25^\\circ\\text{C}$、$1\\ \\text{atm}$ 下的**最安定同素異形體**生成熱才為 0（例如 $\\text{C}$ 必須是石墨而非鑽石，$\\text{O}$ 必須是 $\\text{O}_2(g)$ 而非 $\\text{O}_3(g)$）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：利用赫斯定律推求目標反應的反應熱",
+          "problem_md": "已知下列兩熱化學方程式：\n(1) $\\text{N}_2(g) + \\text{O}_2(g) \\to 2\\text{NO}(g), \\quad \\Delta H_1 = +180\\ \\text{kJ}$\n(2) $2\\text{NO}_2(g) \\to 2\\text{NO}(g) + \\text{O}_2(g), \\quad \\Delta H_2 = +112\\ \\text{kJ}$\n試求反應 $\\text{N}_2(g) + 2\\text{O}_2(g) \\to 2\\text{NO}_2(g)$ 的反應熱 $\\Delta H$ 為多少 $\\text{kJ}$？",
+          "hint_md": "觀察目標方程式中 $\\text{NO}_2(g)$ 位於產物且係數為 $2$，因此需將第 (2) 式逆寫後與第 (1) 式相加。",
+          "solution_md": "1. **調整方程式**：\n   - 保留第 (1) 式：$\\text{N}_2(g) + \\text{O}_2(g) \\to 2\\text{NO}(g), \\quad \\Delta H_1 = +180\\ \\text{kJ}$\n   - 第 (2) 式逆寫：$\\text{2NO}(g) + \\text{O}_2(g) \\to 2\\text{NO}_2(g), \\quad \\Delta H_2' = -112\\ \\text{kJ}$\n2. **相加消去中間物 $2\\text{NO}(g)$**：\n   $$\\text{N}_2(g) + 2\\text{O}_2(g) \\to 2\\text{NO}_2(g)$$\n   $$\\Delta H = \\Delta H_1 + \\Delta H_2' = 180 + (-112) = +68\\ \\text{kJ}$$",
+          "answer_md": "$\\Delta H = +68\\ \\text{kJ}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：化學平衡常數 Kc、Kp 與反應商 Q 計算",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "對一般可逆反應 $a\\text{A}(g) + b\\text{B}(g) \\rightleftharpoons c\\text{C}(g) + d\\text{D}(g)$：\n$$K_c = \\frac{[\\text{C}]^c[\\text{D}]^d}{[\\text{A}]^a[\\text{B}]^b}, \\qquad K_p = \\frac{P_{\\text{C}}^c P_{\\text{D}}^d}{P_{\\text{A}}^a P_{\\text{B}}^b}$$\n**換算關係**：\n$$K_p = K_c (RT)^{\\Delta n_g}, \\quad \\Delta n_g = (c + d) - (a + b)$$\n（僅計算**氣體**係數差，當 $P$ 用 $\\text{atm}$、濃度用 $\\text{M}$ 時，$R = 0.082\\ \\text{atm}\\cdot\\text{L/(mol}\\cdot\\text{K)}$）。"
+      },
+      "markdown_content": "### 一、平衡常數的特性與表示規則\n當可逆反應達到**動態平衡**時，正反應速率等於逆反應速率（$r_f = r_r \\neq 0$），各物種濃度不再隨時間改變：\n1. **純固體 $(s)$ 與純液體 $(l)$ 不寫入**：因為純固體或純液體的密度固定，其莫耳濃度可視為定值並已併入常數 $K$ 中。\n2. **溫度為唯一影響因素**：平衡常數 $K_c$ 與 $K_p$ 僅隨**溫度**改變，不受壓力、體積、初始濃度或催化劑影響。\n3. **方程式變換對 $K$ 的影響**：\n   - 係數乘以 $n$ 倍 $\\implies K' = K^n$\n   - 反應逆寫 $\\implies K' = \\dfrac{1}{K}$\n   - 兩反應相加 $\\implies K_{\\text{總}} = K_1 \\times K_2$\n\n### 二、反應商 $Q$ 與平衡移動方向\n將任意時刻的濃度或分壓代入平衡常數表示式所得之值稱為**反應商（$Q$）**：\n- 若 $Q < K$：反應物過多，反應**向右進行**（正反應速率 $>$ 逆反應速率）直到 $Q = K$。\n- 若 $Q = K$：系統已達平衡。\n- 若 $Q > K$：產物過多，反應**向左進行**（逆反應速率 $>$ 正反應速率）直到 $Q = K$。",
+      "tables": [
+        {
+          "caption": "平衡常數運算規則與反應商 Q 方向判讀表",
+          "headers": [
+            "比較或運算項目",
+            "數學關係",
+            "物理意義"
+          ],
+          "rows": [
+            [
+              "方程式係數 $\\times n$",
+              "$K_{\\text{新}} = K_{\\text{原}}^n$",
+              "濃度／分壓指數同步變為 $n$ 次方"
+            ],
+            [
+              "反應逆寫",
+              "$K_{\\text{逆}} = 1 / K_{\\text{正}}$",
+              "分子與分母互換"
+            ],
+            [
+              "反應商 $Q < K$",
+              "正反應較快",
+              "反應向右生成更多產物"
+            ],
+            [
+              "反應商 $Q > K$",
+              "逆反應較快",
+              "反應向左消耗產物"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "mermaid",
+          "caption": "圖 1-2-2：ICE 平衡表計算 Kc 與 Kp 標準解題流程圖",
+          "alt_text": "ICE 平衡表計算 Kc 與 Kp 標準解題流程圖",
+          "code": "flowchart TD\n  A[寫出平衡方程式並<br/>略去純固體/液體] --> B[比較反應商<br/>Q 與 K 判斷移動方向]\n  B --> C[建立 ICE 表：<br/>初態 I / 變化量 C / 平衡態 E]\n  C --> D[將平衡濃度或分壓代入<br/>Kc 或 Kp]\n  D --> E{題目需換算 Kc 與 Kp？}\n  E -->|是| F[計算氣體係數差<br/>Δn 並代入<br/>Kp = Kc ×（RT）的 Δn 次方]\n  E -->|否| G[確認單位與有效數字完成作答]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "異相平衡 $\\text{CaCO}_3(s) \\rightleftharpoons \\text{CaO}(s) + \\text{CO}_2(g)$ 的平衡常數應寫成 $K_c = \\dfrac{[\\text{CaO}][\\text{CO}_2]}{[\\text{CaCO}_3]}$。",
+          "correction": "錯！純固體 $\\text{CaCO}_3(s)$ 與 $\\text{CaO}(s)$ 不得寫入平衡常數表示式，正確寫法為 $K_c = [\\text{CO}_2]$、$K_p = P_{\\text{CO}_2}$。"
+        },
+        {
+          "myth": "在平衡系統中加入催化劑會改變平衡常數 $K$，使產率提高。",
+          "correction": "錯！催化劑僅同幅降低正逆反應活化能，加速達到平衡的時間，並**不會改變平衡常數 $K$** 或平衡組成。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：利用 ICE 表計算哈伯法製氨之平衡常數 Kp",
+          "problem_md": "在定溫 $500\\ \\text{K}$ 下，將 $1.0\\ \\text{atm}$ 的 $\\text{N}_2(g)$ 與 $3.0\\ \\text{atm}$ 的 $\\text{H}_2(g)$ 充入固定體積密閉容器中發生反應：$\\text{N}_2(g) + 3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g)$。達平衡時測得容器總壓為 $3.2\\ \\text{atm}$，試求此反應在該溫度下的 $K_p$ 值。",
+          "hint_md": "設 $\\text{N}_2$ 反應消耗的分壓為 $x\\ \\text{atm}$，依係數比例列出平衡時各氣體分壓，利用總壓 $3.2\\ \\text{atm}$ 解出 $x$。",
+          "solution_md": "1. **建立分壓 ICE 表（單位：$\\text{atm}$）**：\n   - 初壓（I）：$P_{\\text{N}_2} = 1.0$，$P_{\\text{H}_2} = 3.0$，$P_{\\text{NH}_3} = 0$\n   - 變化（C）：$-x$，$-3x$，$+2x$\n   - 平衡（E）：$1.0 - x$，$3.0 - 3x$，$2x$\n2. **利用總壓求 $x$**：\n   $$P_{\\text{總}} = (1.0 - x) + (3.0 - 3x) + 2x = 4.0 - 2x = 3.2 \\implies 2x = 0.8 \\implies x = 0.4\\ \\text{atm}$$\n3. **求平衡分壓與 $K_p$**：\n平衡分壓分別為 $P_{\\text{N}_2} = 0.6\\ \\text{atm}$，$P_{\\text{H}_2} = 1.8\\ \\text{atm}$，$P_{\\text{NH}_3} = 0.8\\ \\text{atm}$。\n   $$K_p = \\frac{P_{\\text{NH}_3}^2}{P_{\\text{N}_2} \\cdot P_{\\text{H}_2}^3} = \\frac{(0.8)^2}{0.6 \\times (1.8)^3} = \\frac{0.64}{0.6 \\times 5.832} \\approx 0.183\\ \\text{atm}^{-2}$$",
+          "answer_md": "$K_p \\approx 0.183\\ \\text{atm}^{-2}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：卡計實驗與反應熱的測定",
+      "highlight_box": {
+        "label": "核心重點",
+        "content_md": "以**卡計**（量熱計）測定反應熱：溶液吸收或放出的熱量 $q = m\\,c\\,\\Delta T$。放熱反應使溶液溫度**上升**，反應熱 $\\Delta H = -\\dfrac{q}{n}$（$n$ 為限量試劑或生成水的莫耳數）。熱量散失會使測得的 $|\\Delta H|$ 偏小。"
+      },
+      "markdown_content": "### 1. 測定原理\n簡易卡計常以保麗龍杯加蓋製成，假設反應放出的熱全部由溶液吸收：\n$$q_{\\text{溶液}} = m\\,c\\,\\Delta T$$\n- $m$：混合後溶液的**總質量**（稀溶液常以密度 $1.00\\ \\text{g/mL}$ 換算）\n- $c$：溶液比熱，常取水的 $4.18\\ \\text{J/(g}\\cdot{}^\\circ\\text{C)}$\n- 若考慮卡計本身吸熱，則 $q = (m\\,c + C_{\\text{卡計}})\\,\\Delta T$\n\n### 2. 由熱量換算反應熱\n反應放出的熱等於溶液吸收的熱，因此 $\\Delta H = -\\dfrac{q_{\\text{溶液}}}{n}$。溫度上升為放熱（$\\Delta H < 0$），溫度下降為吸熱（$\\Delta H > 0$）。\n\n### 3. 常見測定與誤差來源\n- 強酸與強鹼的**中和熱**約為 $-56\\ \\text{kJ/mol}$（以生成 1 mol 水計，各版本取值約 $-56$ 至 $-57$）。\n- **溶解熱**：$\\text{NaOH(s)}$ 溶解放熱、$\\text{NH}_4\\text{NO}_3\\text{(s)}$ 溶解吸熱（冷敷袋原理）。\n- 誤差：熱量散失、杯體吸熱、溫度計讀數延遲，都會使 $\\Delta T$ 偏小，測得的 $|\\Delta H|$ 偏小。",
+      "tables": [
+        {
+          "caption": "卡計實驗常見測定項目與結果判讀表",
+          "headers": [
+            "測定項目",
+            "實驗操作",
+            "溶液溫度變化",
+            "反應熱正負"
+          ],
+          "rows": [
+            [
+              "強酸強鹼中和熱",
+              "等體積 HCl 與 NaOH 混合",
+              "上升",
+              "$\\Delta H < 0$（放熱）"
+            ],
+            [
+              "NaOH 溶解熱",
+              "固體 NaOH 溶於水",
+              "上升",
+              "$\\Delta H < 0$（放熱）"
+            ],
+            [
+              "NH₄NO₃ 溶解熱",
+              "固體 NH₄NO₃ 溶於水",
+              "下降",
+              "$\\Delta H > 0$（吸熱）"
+            ],
+            [
+              "金屬與酸反應熱",
+              "鎂帶放入稀鹽酸",
+              "上升",
+              "$\\Delta H < 0$（放熱）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "mermaid",
+          "caption": "圖 1-2-3：簡易卡計測定反應熱流程圖",
+          "alt_text": "簡易卡計測定反應熱流程圖",
+          "code": "flowchart TD\n  A[\"量取反應物<br/>記錄初溫\"] --> B[\"混合並攪拌<br/>記錄最高或最低溫\"]\n  B --> C[\"計算溶液熱量<br/>q = m c ΔT\"]\n  C --> D[\"換算反應熱<br/>ΔH = −q ÷ n\"]\n  D --> E[\"檢討熱散失<br/>與杯體吸熱\"]"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "溶液溫度上升，表示反應吸收了熱量，所以 $\\Delta H > 0$。",
+          "correction": "溫度上升是因為**反應放出熱量被溶液吸收**，反應本身為放熱，$\\Delta H < 0$。判讀時要分清「溶液」與「反應系統」兩個角色。"
+        },
+        {
+          "myth": "計算 $q = mc\\Delta T$ 時，$m$ 只代入其中一種反應物溶液的質量。",
+          "correction": "反應熱被**混合後的全部溶液**吸收，$m$ 應代入混合後溶液的總質量（例如 50 mL 酸加 50 mL 鹼，共約 100 g）。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 3：由卡計數據計算中和熱",
+          "problem_md": "將 $50.0\\ \\text{mL}$ 的 $1.00\\ \\text{M}$ 鹽酸與 $50.0\\ \\text{mL}$ 的 $1.00\\ \\text{M}$ 氫氧化鈉溶液（初溫皆為 $25.0^\\circ\\text{C}$）在保麗龍杯卡計中混合，測得最高溫度為 $31.7^\\circ\\text{C}$。設溶液密度為 $1.00\\ \\text{g/mL}$、比熱為 $4.18\\ \\text{J/(g}\\cdot{}^\\circ\\text{C)}$，忽略卡計吸熱，求中和熱（kJ/mol）。",
+          "hint_md": "先算溶液總質量與 $\\Delta T$，再除以生成水的莫耳數。",
+          "solution_md": "1. 溶液總質量 $m = 100.0\\ \\text{mL} \\times 1.00\\ \\text{g/mL} = 100.0\\ \\text{g}$，$\\Delta T = 31.7 - 25.0 = 6.7^\\circ\\text{C}$。\n2. 溶液吸熱 $q = 100.0 \\times 4.18 \\times 6.7 = 2800.6\\ \\text{J} \\approx 2.80\\ \\text{kJ}$。\n3. 生成水的莫耳數 $n = 1.00 \\times 0.0500 = 0.0500\\ \\text{mol}$。\n4. 中和熱 $\\Delta H = -\\dfrac{2.80\\ \\text{kJ}}{0.0500\\ \\text{mol}} = -56.0\\ \\text{kJ/mol}$。",
+          "answer_md": "中和熱 $\\Delta H \\approx -56.0\\ \\text{kJ/mol}$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "下列哪一項熱化學變化的反應熱 $\\Delta H^\\circ$ 可直接代表產物的「標準莫耳生成熱」？",
+      "options": [
+        "(A) $\\text{H}_2(g) + \\text{Cl}_2(g) \\to 2\\text{HCl}(g)$",
+        "(B) $\\text{C}(\\text{鑽石}) + \\text{O}_2(g) \\to \\text{CO}_2(g)$",
+        "(C) $\\text{C}(\\text{石墨}) + \\frac{1}{2}\\text{O}_2(g) \\to \\text{CO}(g)$",
+        "(D) $\\text{CO}(g) + \\frac{1}{2}\\text{O}_2(g) \\to \\text{CO}_2(g)$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "標準莫耳生成熱必須是由「最安定元素」在標準狀態下反應生成「1 莫耳」純物質。(A) 生成 2 莫耳；(B) 鑽石非碳的最安定態；(D) 反應物為化合物而非元素；唯 (C) 符合所有條件。"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "在絕對溫度 $T$ 下，異相平衡反應 $\\text{CaCO}_3(s) \\rightleftharpoons \\text{CaO}(s) + \\text{CO}_2(g)$ 的壓力平衡常數 $K_p$ 與濃度平衡常數 $K_c$ 之間的關係為何？",
+      "options": [
+        "(A) $K_p = K_c (RT)$",
+        "(B) $K_p = K_c$",
+        "(C) $K_p = K_c (RT)^{-1}$",
+        "(D) $K_p = K_c (RT)^2$"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "僅計算氣體的係數差：產物氣體只有 $1\\ \\text{mol}\\ \\text{CO}_2(g)$，反應物氣體為 $0$，故 $\\Delta n_g = 1 - 0 = 1$。代入 $K_p = K_c (RT)^{\\Delta n_g}$ 即得 $K_p = K_c(RT)$。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "multi_choice",
+      "level": "intermediate",
+      "question_md": "已知某定溫下可逆反應 $\\text{A}(g) + 2\\text{B}(g) \\rightleftharpoons 2\\text{C}(g)$ 的平衡常數 $K_c = 4.0$。下列敘述哪些正確？（應選三項）",
+      "options": [
+        "(A) 若在同溫下改寫為 $2\\text{C}(g) \\rightleftharpoons \\text{A}(g) + 2\\text{B}(g)$，則新平衡常數為 $0.25$",
+        "(B) 若某時刻測得各物種濃度均為 $1.0\\ \\text{M}$，則此時反應正向右進行",
+        "(C) 若縮小容器體積使壓力增大，則該反應的 $K_c$ 值會變大",
+        "(D) 在相同溫度下，此反應的 $K_p = \\dfrac{4.0}{RT}$",
+        "(E) 加入適量的催化劑可以同時增大正反應與逆反應的平衡常數"
+      ],
+      "answer": "(A)(B)(D)",
+      "answer_display": "(A)(B)(D)",
+      "explanation_md": "(A) 逆反應平衡常數為原值的倒數 $1/4.0 = 0.25$。(B) 此時反應商 $Q_c = \\dfrac{1.0^2}{1.0 \\times 1.0^2} = 1.0 < K_c$，故反應向右進行。(C)(E) $K_c$ 僅受溫度影響，體積與催化劑皆不改變 $K_c$。(D) $\\Delta n_g = 2 - (1 + 2) = -1$，故 $K_p = K_c(RT)^{-1} = \\dfrac{4.0}{RT}$。"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "fill_in",
+      "level": "basic",
+      "question_md": "已知反應 $\\text{C}(\\text{石墨}) + \\text{O}_2(g) \\to \\text{CO}_2(g), \\Delta H = -393.5\\ \\text{kJ}$ 及 $\\text{C}(\\text{石墨}) + \\frac{1}{2}\\text{O}_2(g) \\to \\text{CO}(g), \\Delta H = -110.5\\ \\text{kJ}$。試求反應 $\\text{CO}(g) + \\frac{1}{2}\\text{O}_2(g) \\to \\text{CO}_2(g)$ 的 $\\Delta H$ 為多少 $\\text{kJ}$？",
+      "answer": "-283.0 kJ",
+      "answer_display": "$-283.0\\ \\text{kJ}$",
+      "explanation_md": "將第一式減去第二式即得目標反應：$\\Delta H = (-393.5) - (-110.5) = -283.0\\ \\text{kJ}$。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "在定溫下將足量的 $\\text{PCl}_5(g)$ 放入一密閉容器中發生解離反應：$\\text{PCl}_5(g) \\rightleftharpoons \\text{PCl}_3(g) + \\text{Cl}_2(g)$。若達平衡時測得容器總壓為 $1.5\\ \\text{atm}$，且 $\\text{PCl}_5(g)$ 的解離度為 $50\\%$，試求此反應在該溫度下的平衡常數 $K_p$（單位：$\\text{atm}$）。",
+      "answer": "0.5 atm",
+      "answer_display": "$0.5\\ \\text{atm}$",
+      "explanation_md": "設初始 $\\text{PCl}_5$ 莫耳數為 $1\\ \\text{mol}$，解離度 $50\\%$ 表示反應消耗 $0.5\\ \\text{mol}$。\n平衡時各氣體莫耳數：$\\text{PCl}_5 = 0.5\\ \\text{mol}$、$\\text{PCl}_3 = 0.5\\ \\text{mol}$、$\\text{Cl}_2 = 0.5\\ \\text{mol}$，總莫耳數為 $1.5\\ \\text{mol}$。\n各氣體平衡莫耳分率均為 $\\dfrac{0.5}{1.5} = \\dfrac{1}{3}$，故平衡分壓皆為 $1.5 \\times \\dfrac{1}{3} = 0.5\\ \\text{atm}$。\n代入 $K_p = \\dfrac{P_{\\text{PCl}_3} \\cdot P_{\\text{Cl}_2}}{P_{\\text{PCl}_5}} = \\dfrac{0.5 \\times 0.5}{0.5} = 0.5\\ \\text{atm}$。"
+    },
+    {
+      "exercise_id": "ex6",
+      "type": "short_answer",
+      "level": "advanced",
+      "question_md": "以簡易卡計測定強酸與強鹼的中和熱時，若將保麗龍杯改成未加蓋的鋁杯，測得的中和熱「絕對值」會偏大還是偏小？請說明原因。",
+      "answer": "偏小；鋁杯導熱佳且吸熱，未加蓋又使熱量散失，量得的溫度上升 ΔT 偏小，計算出的放熱量與中和熱絕對值都偏小",
+      "answer_display": "偏小：熱量散失與杯體吸熱使 $\\Delta T$ 偏小",
+      "explanation_md": "1. 中和反應放熱，溶液吸收的熱量以 $q = mc\\Delta T$ 計算，中和熱 $\\Delta H = -\\dfrac{q}{n}$。\n2. 鋁為熱的良導體，杯體本身會吸收部分熱量，並把熱量快速傳導到外界；未加蓋又增加蒸發與對流散熱。\n3. 實際留在溶液中的熱量變少，量到的最高溫偏低、$\\Delta T$ 偏小，算出的 $q$ 偏小，因此中和熱的絕對值偏小（例如應得約 $-56\\ \\text{kJ/mol}$，卻只量到 $-50\\ \\text{kJ/mol}$ 左右）。"
+    }
+  ]
+}

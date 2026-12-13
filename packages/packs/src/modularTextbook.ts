@@ -8,13 +8,35 @@ export interface TextbookSectionRef {
   section_title: string;
   module_path: string;
   status?: string;
+  /** 該節的課外補充模組 */
+  extensions?: TextbookSectionExtension[];
+}
+
+export interface TextbookSectionExtension {
+  id: string;
+  title: string;
+  module_path: string;
+  status?: string;
 }
 
 export interface TextbookUnit {
   unit_code: string;
   unit_title: string;
+  /** 上／下／全 */
   semester: string;
+  /** 部定必修／加深加廣選修／延伸補充（v3.1 起） */
+  course_type?: string;
   sections: TextbookSectionRef[];
+}
+
+/** 課外補充標題去掉「【課外補充】」前綴 */
+export function extensionShortTitle(title: string): string {
+  return title.replace(/^【課外補充】\s*/, '').trim();
+}
+
+/** 單元標籤：必修只顯示學期，選修加註類型 */
+export function unitSemesterLabel(unit: Pick<TextbookUnit, 'semester' | 'course_type'>): string {
+  return unit.course_type && unit.course_type !== '部定必修' ? `${unit.semester}・${unit.course_type}` : unit.semester;
 }
 
 export interface TextbookSubject {

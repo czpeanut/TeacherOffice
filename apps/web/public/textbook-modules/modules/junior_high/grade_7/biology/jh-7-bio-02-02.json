@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "biology",
     "subject_name": "生物",
     "unit_code": "2",
@@ -30,6 +31,7 @@
   "prerequisites": [
     "jh-7-bio-02-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -73,10 +75,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-nervous-pathway",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-2-1：意識反應（上）與脊髓反射（下）神經傳導路徑比較圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  S1[受器：眼睛見尺落下] --> N1[感覺神經元] --> B1[大腦：意識判斷] --> M1[運動神經元] --> E1[動器：手指捏住尺]\n  S2[受器：手觸熱鍋] --> N2[感覺神經元] --> SP[脊髓：反射中樞] --> M2[運動神經元] --> E2[動器：手立刻縮回]\n  SP -.->|訊號隨後上傳| B2[大腦：感覺到燙]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  S1[受器：眼睛見尺落下] --> N1[感覺神經元] --> B1[大腦：意識判斷] --> M1[運動神經元] --> E1[動器：手指捏住尺]\n  S2[受器：手觸熱鍋] --> N2[感覺神經元] --> SP[脊髓：反射中樞] --> M2[運動神經元] --> E2[動器：手立刻縮回]\n  SP -.->|訊號隨後上傳| B2[大腦：感覺到燙]",
+          "alt_text": "意識反應（上）與脊髓反射（下）神經傳導路徑比較圖"
         }
       ],
       "common_mistakes": [
@@ -91,7 +94,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：手被針刺到後縮回並大叫「好痛」的神經分析",
           "problem_md": "小花不慎被針刺到手指，立刻縮手並隨即大喊「好痛！」。若某位病人因車禍導致**胸段脊髓完全斷裂**（大腦與腦幹完好），當用針刺他的腳底時，會出現下列何種現象？\n(A) 腳會縮回，且大腦感覺到痛\n(B) 腳不會縮回，但大腦感覺到痛\n(C) 腳會縮回，但大腦感覺不到痛\n(D) 腳不會縮回，且大腦感覺不到痛",
           "solution_md": "正確答案為 **(C)**。\n1. 腳底反射中樞位於斷裂處下方的腰薦段脊髓，該局部反射弧仍完整，因此腳底受刺激**仍會產生縮腳反射**。\n2. 但因胸段脊髓斷裂，痛覺訊號無法經由脊髓向上傳遞至大腦，故病人**感覺不到痛**，大腦也無法下達隨意動腳的指令。",
@@ -178,10 +181,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-plant-tropism",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 2-2-2：植物對環境刺激的感應分類（向性 vs. 膨壓運動）",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[植物對環境的感應] --> B[向性：生長素分布不均]\n  A --> C[膨壓運動：水分進出細胞]\n  B --> B1[莖正向光性：背光側生長快]\n  B --> B2[根正向地性、莖負向地性]\n  B --> B3[捲鬚向觸性]\n  C --> C1[含羞草觸發運動與睡眠運動]\n  C --> C2[捕蠅草捕蟲與氣孔開閉]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[植物對環境的感應] --> B[向性：生長素分布不均]\n  A --> C[膨壓運動：水分進出細胞]\n  B --> B1[莖正向光性：背光側生長快]\n  B --> B2[根正向地性、莖負向地性]\n  B --> B3[捲鬚向觸性]\n  C --> C1[含羞草觸發運動與睡眠運動]\n  C --> C2[捕蠅草捕蟲與氣孔開閉]",
+          "alt_text": "植物對環境刺激的感應分類（向性 vs. 膨壓運動）"
         }
       ],
       "common_mistakes": [
@@ -196,7 +200,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：將盆栽橫放觀察根與莖的向地性",
           "problem_md": "將一株萌芽的綠豆苗橫放在完全黑暗的紙箱中數天，其莖會向上彎曲生長、根會向下彎曲生長。試問在此過程中，重力使生長素主要累積在植物體的哪一側？並說明為何根與莖彎曲方向相反。",
           "solution_md": "1. 受地球引力影響，生長素會向**近地側（下側）**集中。\n2. 對於**莖**而言，較高濃度的生長素能促進細胞延長，下側長得比上側快，因此莖**向上彎曲（負向地性）**。\n3. 對於**根**而言，根對生長素較敏感，下側高濃度生長素反而**抑制**細胞生長，使上側長得比下側快，因此根**向下彎曲（正向地性）**。",
@@ -274,7 +278,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-blood-sugar",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 2-2-3：人體進食與運動／飢餓時血糖濃度變化及激素調節示意圖",
           "alt_text": "血糖濃度曲線在進食後上升並由胰島素調降，在飢餓或運動下降後由升糖素與腎上腺素調升回正常基準線",
@@ -293,7 +297,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：進食與運動對血糖及激素的影響",
           "problem_md": "小翔早上 $7:00$ 吃完早餐後去上學，$10:00$ 在體育課進行 $800$ 公尺跑步測驗。試回答：\n(1) 早餐後 $7:30$ 小翔血液中哪一種激素濃度會明顯升高？\n(2) 跑步測驗時需要大量能量，此時體內哪兩種激素會協助肝糖分解成葡萄糖供肌肉使用？",
           "solution_md": "(1) 早餐消化吸收後血糖升高，刺激胰島分泌大量**胰島素**，促使血糖進入細胞利用並轉存成肝糖。\n(2) 劇烈運動耗能且伴隨交感興奮，**升糖素**與**腎上腺素**分泌增加，促使肝糖快速分解為葡萄糖釋入血液。",
@@ -304,7 +308,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一項人體反射動作的控制中樞與其他三者**不同**？",
@@ -319,7 +323,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "「入芝蘭之室，久而不聞其香」主要是因為長時間處於同一氣味環境下，人體發生了哪一種生理現象？",
@@ -334,7 +338,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "關於人體內分泌腺與植物感應的敘述，下列何者**正確**？",
@@ -349,7 +353,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "動物代謝蛋白質後產生的含氮廢物「氨」具有高度毒性，人類體內會先由________將氨轉變為毒性較低的尿素，再經由血液運送到________過濾形成尿液排出體外。（兩格答案請以頓號「、」分隔）",

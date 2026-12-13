@@ -1,0 +1,339 @@
+{
+  "id": "ext-phy-gauss-ampere",
+  "version": "1.0.0",
+  "meta": {
+    "stage": "senior_high",
+    "grade": 12,
+    "semester": "下",
+    "course_type": "延伸補充",
+    "subject": "physics",
+    "subject_name": "物理",
+    "unit_code": "ext",
+    "unit_title": "課外補充：競賽物理電磁學專題",
+    "section_code": "EXT-P2",
+    "section_title": "【課外補充】高斯定律與安培環路定律（對稱場計算）",
+    "module_type": "extension",
+    "parent_section_id": "sh-12-phy-02-01",
+    "difficulty": 5,
+    "tags": [
+      "108課綱",
+      "課外補充",
+      "物理奧林匹亞",
+      "高斯定律",
+      "安培環路定律",
+      "對稱場計算",
+      "電通量",
+      "磁場能量密度"
+    ],
+    "estimated_minutes": 65
+  },
+  "learning_objectives": [
+    "理解電通量與靜電場高斯定律的積分形式，並能依據電荷分佈的球對稱、柱對稱與面對稱特性選取適當的高斯面",
+    "運用高斯定律求解實心球、空心球殼、非均勻電荷密度圓柱及無限大平面內外的電場分佈，並結合疊加原理處理偏心空腔問題",
+    "掌握安培環路定律與磁場環流概念，精確推導同軸電纜、螺線管、環形螺線管（Toroid）與無限大平面電流片之磁場",
+    "結合電場能量密度、磁場能量密度與表面應力（靜電壓與磁壓）觀念，解決物理奧林匹亞等級之靜電能、拉力與自感係數計算"
+  ],
+  "prerequisites": [],
+  "prerequisite_notes": [
+    "庫侖定律與靜電場疊加原理",
+    "必歐－沙伐定律（Biot-Savart Law）與載流導線磁場方向判別",
+    "微積分基礎（球殼、圓柱殼面積分與體積分概念）"
+  ],
+  "concepts": [
+    {
+      "concept_id": "c1",
+      "title": "觀念一：電通量與高斯定律（Gauss's Law）",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **高斯定律（積分形式）**：\n   $$\\Phi_E = \\oint_S \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}$$\n其中 $Q_{\\text{enc}}$ 為封閉高斯面 $S$ 內部所包圍的**淨電荷代數和**，$\\varepsilon_0 = \\frac{1}{4\\pi k_e} \\approx 8.85 \\times 10^{-12}\\ \\text{C}^2/(\\text{N}\\cdot\\text{m}^2)$。\n2. **基本關係**：高斯定律對任何封閉曲面恆成立，但僅當電荷分佈具備高度對稱性（球、無限長柱、無限大平面）時，方能將 $E$ 提出積分號外求場強。"
+      },
+      "markdown_content": "### 一、電通量與高斯面的選取原則\n電通量 $\\Phi_E$ 度量電場線穿過某曲面的淨通量。對於封閉曲面 $S$，微元面積向量 $d\\vec{A}$ 的方向規定為**由封閉曲面內部垂直指向外部**。若某處電場線穿出曲面（$\\vec{E} \\cdot d\\vec{A} > 0$）則貢獻正通量；穿入則貢獻負通量。\n\n雖然高斯定律 $\\oint_S \\vec{E} \\cdot d\\vec{A} = Q_{\\text{enc}}/\\varepsilon_0$ 永遠正確，但要直接利用它反解電場大小 $E$，必須滿足兩項幾何條件：\n1. **方向平行或垂直**：在高斯面的每一部分，電場 $\\vec{E}$ 要麼處處垂直於曲面（$\\vec{E} \\parallel d\\vec{A}$，使得 $\\vec{E} \\cdot d\\vec{A} = E\\,dA$），要麼處處與曲面相切（$\\vec{E} \\perp d\\vec{A}$，通量為 $0$）。\n2. **量值均勻**：在 $\\vec{E} \\parallel d\\vec{A}$ 的曲面上，電場量值 $E$ 必須處處相等，才能寫成 $\\int E\\,dA = E A$。\n\n### 二、導體的靜電平衡與表面電場\n處於靜電平衡的導體內部電場恆為零（$\\vec{E}_{\\text{in}} = \\vec{0}$），所有淨電荷必分佈於導體外表面（或空腔內壁）。在導體外表面緊鄰處取一跨過表面的極扁小圓柱形高斯面（藥盒面，Pillbox），因內部 $E=0$ 且側面無通量，可得導體表面外緊鄰處電場為：\n$$E_{\\text{surface}} = \\frac{\\sigma}{\\varepsilon_0}$$\n相較於孤立無限大均勻帶電薄平面（兩側對稱穿出）的電場 $E = \\frac{\\sigma}{2\\varepsilon_0}$，導體表面因一側電場為零，通量全集中於外側，故多出 $2$ 倍。",
+      "tables": [
+        {
+          "caption": "三大高對稱性電荷分佈之高斯面選取與電場公式對照表",
+          "headers": [
+            "對稱類型",
+            "電荷分佈特徵",
+            "高斯面選取",
+            "電場公式（含內外區間）"
+          ],
+          "rows": [
+            [
+              "球對稱",
+              "點電荷、均勻球殼、球對稱體密度 $\\rho(r)$",
+              "同心球面（面積 $4\\pi r^2$）",
+              "球外：$E = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$；均勻實心球內：$E = \\frac{\\rho r}{3\\varepsilon_0}$"
+            ],
+            [
+              "柱對稱",
+              "無限長帶電直線、圓柱殼、柱對稱 $\\rho(r)$",
+              "同軸圓柱面（側面積 $2\\pi r L$，兩端面無通量）",
+              "柱外：$E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$；均勻實心柱內：$E = \\frac{\\rho r}{2\\varepsilon_0}$"
+            ],
+            [
+              "面對稱",
+              "無限大均勻帶電薄平面（面密度 $\\sigma$）",
+              "垂直平面的對稱圓柱（兩底面積各 $A$）",
+              "空間各處：$E = \\frac{\\sigma}{2\\varepsilon_0}$（方向垂直平面向外）"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v1-1",
+          "kind": "svg",
+          "caption": "圖 EXT-P2-1：均勻帶電實心球（半徑 R，總電荷 Q）之高斯球面選取與電場強度 E(r) 隨徑向距離 r 變化圖",
+          "alt_text": "左側繪製半徑為 R 的均勻帶電球體及內外兩個同心虛線高斯球面，右側繪製 E(r) 在 r < R 線性上升至最大值、r > R 依 1/r² 衰減的函數圖形",
+          "code": "<svg viewBox=\"0 0 600 240\" width=\"600\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arrow-b\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"arrow-k\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#1e293b\"/></marker>\n  </defs>\n  <!-- 左側：球對稱與高斯面 -->\n  <circle cx=\"130\" cy=\"120\" r=\"65\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n  <circle cx=\"130\" cy=\"120\" r=\"38\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <circle cx=\"130\" cy=\"120\" r=\"95\" fill=\"none\" stroke=\"#059669\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n  <circle cx=\"130\" cy=\"120\" r=\"2.5\" fill=\"#0f172a\"/>\n  <!-- 半徑標示 -->\n  <line x1=\"130\" y1=\"120\" x2=\"195\" y2=\"120\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n  <text x=\"162\" y=\"114\" font-size=\"12\" fill=\"#1d4ed8\" font-weight=\"bold\">R</text>\n  <line x1=\"130\" y1=\"120\" x2=\"156\" y2=\"93\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n  <text x=\"148\" y=\"99\" font-size=\"11\" fill=\"#dc2626\">r<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\"></tspan></text>\n  <line x1=\"130\" y1=\"120\" x2=\"63\" y2=\"53\" stroke=\"#059669\" stroke-width=\"1.4\"/>\n  <text x=\"80\" y=\"63\" font-size=\"11\" fill=\"#059669\">r<tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\"></tspan></text>\n  <!-- 電場線 -->\n  <line x1=\"130\" y1=\"25\" x2=\"130\" y2=\"8\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#arrow-b)\"/>\n  <line x1=\"130\" y1=\"215\" x2=\"130\" y2=\"232\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#arrow-b)\"/>\n  <line x1=\"225\" y1=\"120\" x2=\"242\" y2=\"120\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#arrow-b)\"/>\n  <line x1=\"35\" y1=\"120\" x2=\"18\" y2=\"120\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#arrow-b)\"/>\n  <text x=\"130\" y=\"236\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">內部高斯面 (r<tspan dy=\"3\" font-size=\"80%\">1</tspan><tspan dy=\"-3\">) 與外部高斯面 (r</tspan><tspan dy=\"3\" font-size=\"80%\">2</tspan><tspan dy=\"-3\">)</tspan></text>\n\n  <!-- 右側：E(r) 曲線圖 -->\n  <line x1=\"300\" y1=\"200\" x2=\"570\" y2=\"200\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrow-k)\"/>\n  <line x1=\"300\" y1=\"200\" x2=\"300\" y2=\"25\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrow-k)\"/>\n  <text x=\"572\" y=\"205\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">r</text>\n  <text x=\"292\" y=\"22\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">E(r)</text>\n  <!-- 曲線：線性上升至 (390, 60)，再 1/r^2 下降 -->\n  <line x1=\"300\" y1=\"200\" x2=\"390\" y2=\"60\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <path d=\"M 390 60 Q 430 140 555 182\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\"/>\n  <line x1=\"390\" y1=\"60\" x2=\"390\" y2=\"200\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"300\" y1=\"60\" x2=\"390\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <text x=\"390\" y=\"216\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">R</text>\n  <text x=\"294\" y=\"64\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">E<tspan dy=\"3\" font-size=\"80%\">max</tspan><tspan dy=\"-3\"></tspan></text>\n  <text x=\"355\" y=\"135\" font-size=\"12\" fill=\"#dc2626\" font-weight=\"bold\">E ∝ r</text>\n  <text x=\"460\" y=\"120\" font-size=\"12\" fill=\"#059669\" font-weight=\"bold\">E ∝ 1/r<tspan dy=\"-4\" font-size=\"80%\">2</tspan><tspan dy=\"4\"></tspan></text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "若高斯面內包圍的淨電荷 $Q_{\\text{enc}} = 0$，則高斯面上每一點的電場必為零（$\\vec{E} = \\vec{0}$）。",
+          "correction": "錯誤！$Q_{\\text{enc}} = 0$ 僅保證「總電通量 $\\oint \\vec{E}\\cdot d\\vec{A} = 0$」（穿入與穿出的電場線相抵），高斯面上的 $\\vec{E}$ 是由內外**所有**電荷共同決定的，外部電荷仍可在高斯面上產生非零電場。"
+        },
+        {
+          "myth": "只要知道總電荷 $Q$，高斯定律就可以用來求出有限長帶電棒或圓盤軸線上的電場。",
+          "correction": "錯誤！有限長帶電棒或圓盤邊緣效應顯著，無法找到一個能讓 $E$ 處處等值且垂直（或平行）的封閉高斯面，必須回歸庫侖定律分段積分求解。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e1-1",
+          "title": "範例 1：非均勻球對稱帶電球的內外電場",
+          "problem_md": "一絕緣實心球半徑為 $R$，其體電荷密度隨距球心距離 $r$ 呈線性分佈：$\\rho(r) = \\rho_0 \\frac{r}{R}$（$0 \\le r \\le R$），其中 $\\rho_0$ 為正常數。試利用高斯定律求：\n(1) 球內部（$r < R$）之電場強度 $E(r)$。\n(2) 球外部（$r > R$）之電場強度 $E(r)$。",
+          "hint_md": "由於 $\\rho(r)$ 僅與 $r$ 有關，仍具球對稱性，可取半徑為 $r$ 的同心球面為高斯面，利用球殼體積微元 $dV = 4\\pi r'^2 dr'$ 積分求 $Q_{\\text{enc}}$。",
+          "solution_md": "因電荷分佈具球對稱性，取半徑為 $r$ 的同心球面為高斯面，左式通量恆為 $\\oint \\vec{E} \\cdot d\\vec{A} = E(r) \\cdot 4\\pi r^2$。\n\n(1) 當 $r < R$ 時，高斯面內包圍的電荷為：\n$$Q_{\\text{enc}} = \\int_0^r \\rho(r') \\cdot 4\\pi r'^2\\,dr' = \\frac{4\\pi \\rho_0}{R} \\int_0^r r'^3\\,dr' = \\frac{\\pi \\rho_0 r^4}{R}$$\n代入高斯定律 $E(r) \\cdot 4\\pi r^2 = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}$，得：\n$$E(r) = \\frac{\\rho_0 r^2}{4\\varepsilon_0 R} \\quad (r < R)$$\n\n(2) 當 $r > R$ 時，高斯面包含整顆球的總電荷：\n$$Q_{\\text{total}} = \\frac{\\pi \\rho_0 R^4}{R} = \\pi \\rho_0 R^3$$\n代入高斯定律，得：\n$$E(r) = \\frac{Q_{\\text{total}}}{4\\pi \\varepsilon_0 r^2} = \\frac{\\rho_0 R^3}{4\\varepsilon_0 r^2} \\quad (r > R)$$",
+          "answer_md": "(1) $E = \\dfrac{\\rho_0 r^2}{4\\varepsilon_0 R}$；(2) $E = \\dfrac{\\rho_0 R^3}{4\\varepsilon_0 r^2}$"
+        },
+        {
+          "example_id": "e1-2",
+          "title": "範例 2：偏心球形空腔內的均勻電場（疊加原理）",
+          "problem_md": "一半徑為 $R$ 的均勻帶電實心絕緣球，體電荷密度為 $+\\rho$，球心位於 $O$ 點。今在球內部挖去一半徑為 $a$（$a < R$）的球形空腔，空腔球心位於 $O'$ 點，設向量 $\\overrightarrow{OO'} = \\vec{d}$。試證明空腔內部任一點的電場為一均勻電場，並求其表示式。",
+          "hint_md": "將「有空腔的 $+\\rho$ 球」視為「完整實心 $+\\rho$ 大球」與「位於 $O'$、半徑為 $a$ 之實心 $-\\rho$ 小球」的疊加。",
+          "solution_md": "利用疊加原理，完整實心球（體密度 $+\\rho$）在內部任一點 $P$（位置向量 $\\vec{r} = \\overrightarrow{OP}$）產生的電場可由高斯定律寫為向量形式：\n$$\\vec{E}_1(P) = \\frac{\\rho}{3\\varepsilon_0}\\vec{r}$$\n填補空腔之假想負電小球（體密度 $-\\rho$，球心 $O'$）在空腔內部 $P$ 點（相對於 $O'$ 的位置向量 $\\vec{r}' = \\overrightarrow{O'P}$）產生的電場為：\n$$\\vec{E}_2(P) = \\frac{-\\rho}{3\\varepsilon_0}\\vec{r}'$$\n由向量幾何關係可知 $\\vec{r} = \\vec{d} + \\vec{r}'$，即 $\\vec{r} - \\vec{r}' = \\vec{d}$。兩電場疊加得空腔內總電場：\n$$\\vec{E}_{\\text{cavity}}(P) = \\vec{E}_1(P) + \\vec{E}_2(P) = \\frac{\\rho}{3\\varepsilon_0}(\\vec{r} - \\vec{r}') = \\frac{\\rho \\vec{d}}{3\\varepsilon_0}$$\n此結果與 $P$ 點位置無關，故空腔內部為**量值定值、方向平行 $\\overrightarrow{OO'}$** 的均勻電場。",
+          "answer_md": "$\\vec{E} = \\dfrac{\\rho \\vec{d}}{3\\varepsilon_0}$，均勻電場，方向平行 $\\overrightarrow{OO'}$"
+        }
+      ]
+    },
+    {
+      "concept_id": "c2",
+      "title": "觀念二：安培環路定律（Ampère's Circuital Law）與對稱磁場",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **安培環路定律（靜磁場適用）**：\n   $$\\oint_C \\vec{B} \\cdot d\\vec{\\ell} = \\mu_0 I_{\\text{enc}}$$\n其中 $\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{T}\\cdot\\text{m/A}$ 為真空磁導率，$I_{\\text{enc}}$ 為穿過以封閉環路 $C$ 為邊界的任意曲面的淨電流代數和。\n2. **符號規則（右手定則）**：右手四指沿著環路 $C$ 的積分方向彎曲，大拇指所指方向定義為正電流穿過曲面的方向。"
+      },
+      "markdown_content": "### 一、磁場環流與對稱安培環路\n靜電場是保守場（$\\oint \\vec{E} \\cdot d\\vec{\\ell} = 0$），但穩恆電流產生的靜磁場是非保守場，磁力線必為封閉曲線（$\\oint \\vec{B} \\cdot d\\vec{A} = 0$），其沿封閉環路的線積分（環流）正比於環路內所包圍的淨電流。\n\n欲利用安培環路定律直接求出磁場大小 $B$，須尋求一個封閉環路 $C$，使環路各段滿足下列條件之一：\n- $\\vec{B}$ 處處相切於環路且量值 $B$ 為常數（$\\int \\vec{B} \\cdot d\\vec{\\ell} = B L$）。\n- $\\vec{B}$ 處處垂直於環路或 $\\vec{B} = \\vec{0}$（$\\int \\vec{B} \\cdot d\\vec{\\ell} = 0$）。\n\n### 二、四大經典對稱電流分佈之磁場\n1. **無限長均勻載流圓柱（半徑 $R$、總電流 $I$）**：\n   - 柱外（$r > R$）：$B(r) = \\frac{\\mu_0 I}{2\\pi r}$。\n   - 柱內（$r < R$）：電流密度 $J = \\frac{I}{\\pi R^2}$，$I_{\\text{enc}} = I\\frac{r^2}{R^2}$，故 $B(r) = \\frac{\\mu_0 I r}{2\\pi R^2}$。\n2. **理想長直螺線管（單位長度匝數 $n$、電流 $I$）**：\n   - 管外磁場趨近於零；管內為均勻磁場 $B = \\mu_0 n I$。\n3. **環形螺線管（Toroid，總匝數 $N$、內半徑 $a$、外半徑 $b$）**：\n   - 環芯內部（$a < r < b$）：$B(r) = \\frac{\\mu_0 N I}{2\\pi r}$（呈 $1/r$ 遞減，非均勻）；環芯內外兩側（$r < a$ 或 $r > b$）磁場為零。\n4. **無限大均勻平面電流片（面電流密度 $K$，即單位寬度通過之電流）**：\n   - 取垂直電流方向、跨過電流片的矩形安培環路（平行電流片邊長為 $L$），兩側磁場方向相反但等大，故 $2 B L = \\mu_0 K L \\implies B = \\frac{\\mu_0 K}{2}$（與距平面的距離無關）。",
+      "tables": [
+        {
+          "caption": "靜電高斯定律與靜磁安培環路定律之對稱結構比較表",
+          "headers": [
+            "比較項目",
+            "靜電高斯定律",
+            "靜磁安培環路定律"
+          ],
+          "rows": [
+            [
+              "積分形式",
+              "$\\oint_S \\vec{E}\\cdot d\\vec{A} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}$",
+              "$\\oint_C \\vec{B}\\cdot d\\vec{\\ell} = \\mu_0 I_{\\text{enc}}$"
+            ],
+            [
+              "幾何載體",
+              "二維封閉曲面 $S$（高斯面）",
+              "一維封閉曲線 $C$（安培環路）"
+            ],
+            [
+              "場源項",
+              "曲面內淨電荷 $Q_{\\text{enc}}$",
+              "環路內淨穿過電流 $I_{\\text{enc}}$"
+            ],
+            [
+              "適用高對稱體",
+              "球對稱、無限長柱對稱、無限大平面",
+              "無限長圓柱／同軸電纜、無限長螺線管、環形螺線管、無限大電流片"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 EXT-P2-2：無限大均勻平面電流片（電流垂直紙面向外，面電流密度 K）與跨過平面之矩形安培環路",
+          "alt_text": "中央水平線代表垂直紙面向外流出的平面電流片，上方磁場向左、下方磁場向右，並以順時針矩形虛線環路包圍長度 L 的區段",
+          "code": "<svg viewBox=\"0 0 560 220\" width=\"560\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"ah-red\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#dc2626\"/></marker>\n    <marker id=\"ah-green\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#059669\"/></marker>\n  </defs>\n  <!-- 電流片 -->\n  <line x1=\"40\" y1=\"110\" x2=\"520\" y2=\"110\" stroke=\"#94a3b8\" stroke-width=\"6\"/>\n  <!-- 垂直紙面向外點符號 -->\n  <g fill=\"#1d4ed8\">\n    <circle cx=\"80\" cy=\"110\" r=\"5\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"80\" cy=\"110\" r=\"2\"/>\n    <circle cx=\"140\" cy=\"110\" r=\"5\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"110\" r=\"2\"/>\n    <circle cx=\"200\" cy=\"110\" r=\"5\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"200\" cy=\"110\" r=\"2\"/>\n    <circle cx=\"260\" cy=\"110\" r=\"5\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"260\" cy=\"110\" r=\"2\"/>\n    <circle cx=\"320\" cy=\"110\" r=\"5\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"320\" cy=\"110\" r=\"2\"/>\n    <circle cx=\"380\" cy=\"110\" r=\"5\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"380\" cy=\"110\" r=\"2\"/>\n    <circle cx=\"440\" cy=\"110\" r=\"5\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><circle cx=\"440\" cy=\"110\" r=\"2\"/>\n  </g>\n  <text x=\"485\" y=\"100\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">K (流出紙面)</text>\n\n  <!-- 安培環路（逆時針：上向左，下向右） -->\n  <rect x=\"150\" y=\"50\" width=\"220\" height=\"120\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n  <line x1=\"280\" y1=\"50\" x2=\"240\" y2=\"50\" stroke=\"#059669\" stroke-width=\"2\" marker-end=\"url(#ah-green)\"/>\n  <line x1=\"240\" y1=\"170\" x2=\"280\" y2=\"170\" stroke=\"#059669\" stroke-width=\"2\" marker-end=\"url(#ah-green)\"/>\n  <text x=\"260\" y=\"40\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">邊長 L (逆時針環路 C)</text>\n\n  <!-- 上下方磁場 B -->\n  <line x1=\"340\" y1=\"25\" x2=\"180\" y2=\"25\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#ah-red)\"/>\n  <text x=\"165\" y=\"30\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">B (向左)</text>\n  <line x1=\"180\" y1=\"195\" x2=\"340\" y2=\"195\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#ah-red)\"/>\n  <text x=\"355\" y=\"200\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">B (向右)</text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "無限大均勻平面電流片產生的磁場，隨距離平方或距離一次方遞減。",
+          "correction": "錯誤！對無限大均勻電流片而言，無論距離多遠，磁場量值均為定值 $B = \\frac{\\mu_0 K}{2}$，此性質與無限大均勻帶電平面電場 $E = \\frac{\\sigma}{2\\varepsilon_0}$ 完全對偶。"
+        },
+        {
+          "myth": "在環形螺線管（Toroid）內部，磁場就像長直螺線管一樣是均勻的。",
+          "correction": "錯誤！由安培環路定律 $B(2\\pi r) = \\mu_0 N I$ 可知，環形螺線管內部的磁場強度 $B = \\frac{\\mu_0 N I}{2\\pi r}$ 與半徑 $r$ 成反比，內側磁場較強、外側較弱，僅當環芯半徑遠大於截面半徑時才近似均勻。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e2-1",
+          "title": "範例 1：非均勻電流密度同軸電纜的磁場分佈",
+          "problem_md": "一條長直同軸電纜由半徑為 $a$ 的實心內導體與半徑為 $b$（$b > a$）的極薄外圓柱殼組成。內導體通有沿軸向流出紙面的非均勻電流，其電流密度為 $J(r) = J_0 \\frac{r}{a}$（$0 \\le r \\le a$，$J_0$ 為正常數）；外圓柱殼通有等大反向（流入紙面）的總電流 $I$。試求：\n(1) 內導體的總電流 $I$（以 $J_0, a$ 表示）。\n(2) 空間各區域（$r < a$、$a < r < b$、$r > b$）的磁場量值 $B(r)$。",
+          "hint_md": "利用同心圓環微元 $dA = 2\\pi r' dr'$ 積分求 $I_{\\text{enc}}$，再套用圓形安培環路 $B(2\\pi r) = \\mu_0 I_{\\text{enc}}$。",
+          "solution_md": "(1) 將內導體截面分割為半徑 $r'$、寬度 $dr'$ 的同心圓環，積分得總電流：\n$$I = \\int_0^a J(r') \\cdot 2\\pi r'\\,dr' = \\frac{2\\pi J_0}{a} \\int_0^a r'^2\\,dr' = \\frac{2}{3}\\pi J_0 a^2$$\n\n(2) 由軸對稱性，取半徑為 $r$ 的同心圓為安培環路：\n- **當 $r < a$**：\n$$I_{\\text{enc}}(r) = \\int_0^r J_0 \\frac{r'}{a} \\cdot 2\\pi r'\\,dr' = \\frac{2\\pi J_0 r^3}{3a} = I\\left(\\frac{r}{a}\\right)^3$$\n代入 $B(2\\pi r) = \\mu_0 I_{\\text{enc}}$，得：\n$$B(r) = \\frac{\\mu_0 J_0 r^2}{3a} = \\frac{\\mu_0 I r^2}{2\\pi a^3} \\quad (r < a)$$\n- **當 $a < r < b$**：僅包含內導體總電流 $I$：\n$$B(r) = \\frac{\\mu_0 I}{2\\pi r} \\quad (a < r < b)$$\n- **當 $r > b$**：包含等大反向的內外電流，$I_{\\text{enc}} = I - I = 0$，故：\n$$B(r) = 0 \\quad (r > b)$$",
+          "answer_md": "(1) $I = \\dfrac{2\\pi J_0 a^2}{3}$；(2) $r<a$：$B=\\dfrac{\\mu_0 I r^2}{2\\pi a^3}$；$a<r<b$：$B=\\dfrac{\\mu_0 I}{2\\pi r}$；$r>b$：$B=0$"
+        },
+        {
+          "example_id": "e2-2",
+          "title": "範例 2：偏心圓柱空腔載流導線內的均勻磁場",
+          "problem_md": "一半徑為 $R$ 的長直實心圓柱導線，軸線沿 $+z$ 方向通過 $O$ 點，截面通有均勻電流密度 $\\vec{J} = J\\hat{z}$。今沿平行軸線方向挖去一半徑為 $a$ 的圓柱形空腔，空腔軸線位於 $O'$ 點，且截面位移向量為 $\\overrightarrow{OO'} = \\vec{d}$（$d + a < R$）。試證明空腔內任一點的磁場為均勻磁場，並求其量值。",
+          "hint_md": "將挖去空腔的導線視為「完整 $+\\vec{J}$ 實心圓柱」與「位於 $O'$、電流密度 $-\\vec{J}$ 實心小圓柱」的疊加，並將圓柱內磁場寫成叉積形式 $\\vec{B} = \\frac{\\mu_0}{2} \\vec{J} \\times \\vec{r}$。",
+          "solution_md": "對於半徑 $R$、均勻電流密度 $\\vec{J}$ 的完整長直圓柱，其內部距軸線位置向量 $\\vec{r}$ 處的磁場大小為 $B = \\frac{\\mu_0 J r}{2}$，方向由右手定則知垂直於 $\\vec{J}$ 與 $\\vec{r}$，即：\n$$\\vec{B}_1(P) = \\frac{\\mu_0}{2}(\\vec{J} \\times \\vec{r})$$\n同理，位於 $O'$、電流密度為 $-\\vec{J}$ 的假想小圓柱，在空腔內 $P$ 點（相對於 $O'$ 的位置向量 $\\vec{r}'$）產生的磁場為：\n$$\\vec{B}_2(P) = \\frac{\\mu_0}{2}(-\\vec{J} \\times \\vec{r}')$$\n由向量加法 $\\vec{r} - \\vec{r}' = \\vec{d}$，疊加後空腔內總磁場為：\n$$\\vec{B}_{\\text{cavity}}(P) = \\vec{B}_1(P) + \\vec{B}_2(P) = \\frac{\\mu_0}{2}\\vec{J} \\times (\\vec{r} - \\vec{r}') = \\frac{\\mu_0}{2}(\\vec{J} \\times \\vec{d})$$\n因 $\\vec{J} \\perp \\vec{d}$，故空腔內處處為均勻磁場，其量值為：\n$$B_{\\text{cavity}} = \\frac{\\mu_0 J d}{2}$$",
+          "answer_md": "$B = \\dfrac{\\mu_0 J d}{2}$，空腔內為均勻磁場"
+        }
+      ]
+    },
+    {
+      "concept_id": "c3",
+      "title": "觀念三：場能量密度、靜電壓與磁壓（奧林匹亞進階應用）",
+      "highlight_box": {
+        "label": "核心公式",
+        "content_md": "1. **電場能量密度與磁場能量密度**：\n   $$u_E = \\frac{1}{2}\\varepsilon_0 E^2, \\qquad u_B = \\frac{B^2}{2\\mu_0}$$\n2. **導體表面靜電壓（向外張力）**：$P_E = \\frac{\\sigma^2}{2\\varepsilon_0} = \\frac{1}{2}\\varepsilon_0 E_{\\text{out}}^2$\n3. **表面電流磁壓（向外推力）**：$P_B = \\frac{B^2}{2\\mu_0} = \\frac{1}{2}\\mu_0 K^2$"
+      },
+      "markdown_content": "### 一、表面電荷受力為何必須乘以「平均電場」？\n考慮一帶電導體表面面密度為 $\\sigma$ 的極小面積微元 $dA$（帶電 $dq = \\sigma\\,dA$）。導體外部緊鄰處總電場為 $E_{\\text{out}} = \\frac{\\sigma}{\\varepsilon_0}$、內部為 $E_{\\text{in}} = 0$。\n\n若直接將 $dq$ 乘上總電場 $E_{\\text{out}}$，會犯下「電荷對自己施力」的錯誤！實際上，總電場由兩部分疊加而成：\n1. 微元 $dA$ 自身產生的電場（視為局部無限大平面）：外側為 $+\\frac{\\sigma}{2\\varepsilon_0}$，內側為 $-\\frac{\\sigma}{2\\varepsilon_0}$。\n2. 其餘所有電荷產生的電場 $E_{\\text{other}}$：在跨過極薄表面時連續不變。\n\n因導體內部總電場為零，故 $E_{\\text{other}} - \\frac{\\sigma}{2\\varepsilon_0} = 0 \\implies E_{\\text{other}} = \\frac{\\sigma}{2\\varepsilon_0} = \\frac{E_{\\text{in}} + E_{\\text{out}}}{2}$。\n因此，微元 $dA$ 所受的淨靜電力（永遠垂直表面向外）與靜電壓強（Electrostatic Pressure）為：\n   $$dF = dq \\cdot E_{\\text{other}} = (\\sigma\\,dA)\\left(\\frac{\\sigma}{2\\varepsilon_0}\\right) \\implies P_E = \\frac{dF}{dA} = \\frac{\\sigma^2}{2\\varepsilon_0}$$\n\n### 二、電磁場能量密度與自感計算\n在許多競賽題中，直接計算電荷系統之間的庫侖位能或電流系統的磁通量相當繁瑣。此時，可先利用**高斯定律**求空間各處 $E(r)$ 或**安培環路定律**求 $B(r)$，再將場能量密度對全空間積分：\n$$U_E = \\int_{\\text{all space}} \\frac{1}{2}\\varepsilon_0 E^2\\,dV, \\qquad U_B = \\int_{\\text{all space}} \\frac{B^2}{2\\mu_0}\\,dV = \\frac{1}{2}L I^2$$\n此法不僅能避開點電荷自能發散的問題，更是求解同軸電纜、雙導線或環形螺線管**自感係數 $L$** 最穩健的途徑。",
+      "tables": [
+        {
+          "caption": "電場與磁場之能量密度、表面應力及典型系統總能量彙整表",
+          "headers": [
+            "物理量",
+            "靜電場表示式",
+            "靜磁場表示式"
+          ],
+          "rows": [
+            [
+              "場能量密度",
+              "$u_E = \\frac{1}{2}\\varepsilon_0 E^2$",
+              "$u_B = \\frac{B^2}{2\\mu_0}$"
+            ],
+            [
+              "表面應力（壓強）",
+              "$P_E = \\frac{\\sigma^2}{2\\varepsilon_0}$（靜電張力）",
+              "$P_B = \\frac{\\mu_0 K^2}{2} = \\frac{B^2}{2\\mu_0}$（磁壓）"
+            ],
+            [
+              "對稱系統範例總能量",
+              "均勻球殼：$U_E = \\frac{Q^2}{8\\pi\\varepsilon_0 R}$",
+              "長直螺線管（體積 $V$）：$U_B = \\frac{1}{2}\\mu_0 n^2 I^2 V$"
+            ]
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 EXT-P2-3：導體表面電荷微元 dA 的電場疊加分析（自身場與其餘電荷場 E其餘）",
+          "alt_text": "繪製導體表面微元 dA 兩側的電場分解，顯示內部因 E其餘 與自身場大小相等方向相反使總電場為零，外部兩者同向相加",
+          "code": "<svg viewBox=\"0 0 540 210\" width=\"540\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n  <defs>\n    <marker id=\"arr-b\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"arr-r\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L6,3 z\" fill=\"#dc2626\"/></marker>\n  </defs>\n  <!-- 導體內部區域 -->\n  <rect x=\"40\" y=\"30\" width=\"210\" height=\"150\" fill=\"#e2e8f0\"/>\n  <text x=\"105\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">導體內部 (E<tspan dy=\"3\" font-size=\"80%\">總</tspan><tspan dy=\"-3\"> = 0)</tspan></text>\n  <text x=\"390\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">導體外部 (E<tspan dy=\"3\" font-size=\"80%\">總</tspan><tspan dy=\"-3\"> = σ/ε</tspan><tspan dy=\"3\" font-size=\"80%\">0</tspan><tspan dy=\"-3\">)</tspan></text>\n\n  <!-- 表面電荷微元 dA -->\n  <line x1=\"250\" y1=\"30\" x2=\"250\" y2=\"180\" stroke=\"#475569\" stroke-width=\"2.5\"/>\n  <rect x=\"244\" y=\"85\" width=\"12\" height=\"40\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n  <text x=\"250\" y=\"198\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">面微元 dA (+σ)</text>\n\n  <!-- 內部箭頭相消 -->\n  <line x1=\"215\" y1=\"95\" x2=\"155\" y2=\"95\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#arr-r)\"/>\n  <text x=\"185\" y=\"87\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">自身場 σ/(2ε<tspan dy=\"3\" font-size=\"80%\">0</tspan><tspan dy=\"-3\">)</tspan></text>\n  <line x1=\"155\" y1=\"120\" x2=\"215\" y2=\"120\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arr-b)\"/>\n  <text x=\"185\" y=\"138\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">E<tspan dy=\"3\" font-size=\"80%\">other</tspan><tspan dy=\"-3\"> = σ/(2ε</tspan><tspan dy=\"3\" font-size=\"80%\">0</tspan><tspan dy=\"-3\">)</tspan></text>\n\n  <!-- 外部箭頭同向 -->\n  <line x1=\"285\" y1=\"95\" x2=\"365\" y2=\"95\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#arr-r)\"/>\n  <text x=\"390\" y=\"99\" font-size=\"11\" fill=\"#dc2626\">自身場 σ/(2ε<tspan dy=\"3\" font-size=\"80%\">0</tspan><tspan dy=\"-3\">)</tspan></text>\n  <line x1=\"285\" y1=\"120\" x2=\"365\" y2=\"120\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arr-b)\"/>\n  <text x=\"390\" y=\"124\" font-size=\"11\" fill=\"#2563eb\">E<tspan dy=\"3\" font-size=\"80%\">other</tspan><tspan dy=\"-3\"> = σ/(2ε</tspan><tspan dy=\"3\" font-size=\"80%\">0</tspan><tspan dy=\"-3\">)</tspan></text>\n</svg>"
+        }
+      ],
+      "common_mistakes": [
+        {
+          "myth": "計算帶電導體表面電荷微元所受靜電力時，直接寫成 $dF = (\\sigma\\,dA) E_{\\text{out}} = \\frac{\\sigma^2}{\\varepsilon_0} dA$。",
+          "correction": "錯誤！$E_{\\text{out}}$ 包含微元自身產生的電場，電荷不能對自己施力。正確應取內外電場平均值 $\\frac{E_{\\text{in}} + E_{\\text{out}}}{2} = \\frac{\\sigma}{2\\varepsilon_0}$，故正確靜電壓強為 $\\frac{\\sigma^2}{2\\varepsilon_0}$。"
+        }
+      ],
+      "worked_examples": [
+        {
+          "example_id": "e3-1",
+          "title": "範例 1：均勻帶電球殼的靜電能與兩半球間斥力",
+          "problem_md": "一半徑為 $R$ 的絕緣薄球殼均勻帶有總電荷 $Q$。試求：\n(1) 利用場能量密度積分求此帶電球殼的總靜電能 $U_E$。\n(2) 若沿赤道面將球殼切為兩個半球，欲使兩半球緊貼而不分開，至少需施予多大的外力 $F$？",
+          "hint_md": "(1) 球殼內 $E=0$，僅對 $r > R$ 的空間積分 $\\frac{1}{2}\\varepsilon_0 E^2 (4\\pi r^2 dr)$。(2) 利用靜電壓 $P_E = \\frac{\\sigma^2}{2\\varepsilon_0}$ 對半球面投影面積分。",
+          "solution_md": "(1) 由高斯定律知，球殼內部（$r < R$）電場 $E=0$，外部（$r > R$）電場 $E(r) = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$。將能量密度對全空間積分：\n$$U_E = \\int_R^\\infty \\frac{1}{2}\\varepsilon_0 \\left(\\frac{Q}{4\\pi\\varepsilon_0 r^2}\\right)^2 (4\\pi r^2\\,dr) = \\frac{Q^2}{8\\pi\\varepsilon_0} \\int_R^\\infty \\frac{dr}{r^2} = \\frac{Q^2}{8\\pi\\varepsilon_0 R}$$\n\n(2) 球殼表面面電荷密度為 $\\sigma = \\frac{Q}{4\\pi R^2}$，靜電向外壓強為 $P_E = \\frac{\\sigma^2}{2\\varepsilon_0}$。根據流體靜力學投影定理，垂直於赤道面的淨推力等於均勻壓強乘以赤道圓截面投影面積 $\\pi R^2$：\n$$F = P_E \\cdot (\\pi R^2) = \\frac{1}{2\\varepsilon_0}\\left(\\frac{Q}{4\\pi R^2}\\right)^2 (\\pi R^2) = \\frac{Q^2}{32\\pi\\varepsilon_0 R^2}$$",
+          "answer_md": "(1) $U_E = \\dfrac{Q^2}{8\\pi\\varepsilon_0 R}$；(2) $F = \\dfrac{Q^2}{32\\pi\\varepsilon_0 R^2}$"
+        },
+        {
+          "example_id": "e3-2",
+          "title": "範例 2：長直同軸電纜單位長度自感係數",
+          "problem_md": "一長直同軸電纜由半徑為 $a$ 的極薄內圓柱殼與半徑為 $b$（$b > a$）的外圓柱殼構成，兩者通有大小為 $I$、方向相反的穩恆電流。試利用磁場能量密度法，求此同軸電纜單位長度的自感係數 $L/\\ell$。",
+          "hint_md": "先用安培環路定律求出各區域 $B(r)$，再取長度 $\\ell$ 的電纜，對環形柱殼體積微元 $dV = 2\\pi r\\ell\\,dr$ 積分求總磁能 $U_B = \\frac{1}{2} L I^2$。",
+          "solution_md": "由安培環路定律可知，僅在兩圓柱殼之間的空間（$a < r < b$）存在非零磁場：\n$$B(r) = \\frac{\\mu_0 I}{2\\pi r} \\quad (a < r < b)$$\n取長度為 $\\ell$ 的電纜，其儲存的總磁場能量為：\n$$U_B = \\int_a^b \\frac{B(r)^2}{2\\mu_0} (2\\pi r \\ell\\,dr) = \\int_a^b \\frac{1}{2\\mu_0}\\left(\\frac{\\mu_0 I}{2\\pi r}\\right)^2 (2\\pi r \\ell\\,dr) = \\frac{\\mu_0 I^2 \\ell}{4\\pi} \\int_a^b \\frac{dr}{r} = \\frac{\\mu_0 I^2 \\ell}{4\\pi} \\ln\\left(\\frac{b}{a}\\right)$$\n對照電感儲能公式 $U_B = \\frac{1}{2} L I^2$，即得單位長度自感係數：\n$$\\frac{L}{\\ell} = \\frac{\\mu_0}{2\\pi} \\ln\\left(\\frac{b}{a}\\right)$$",
+          "answer_md": "$\\dfrac{L}{\\ell} = \\dfrac{\\mu_0}{2\\pi}\\ln\\dfrac{b}{a}$"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex1",
+      "type": "single_choice",
+      "level": "basic",
+      "question_md": "將一帶電量為 $+q$ 的點電荷置於邊長為 $a$ 的正立方體其中一個頂點處（極限趨近於該頂點，可視為在立方體內部頂角無限靠近處，或考慮由 $8$ 個同尺寸正立方體拼成邊長 $2a$ 的大立方體）。請問穿過此正立方體**未包含該頂點**的其中一個面的電通量為多少？",
+      "options": [
+        "(A) $\\dfrac{q}{24\\varepsilon_0}$",
+        "(B) $\\dfrac{q}{8\\varepsilon_0}$",
+        "(C) $\\dfrac{q}{6\\varepsilon_0}$",
+        "(D) $\\dfrac{q}{12\\varepsilon_0}$"
+      ],
+      "answer": "(A)",
+      "answer_display": "(A)",
+      "explanation_md": "將 $8$ 個邊長為 $a$ 的小正立方體拼成一個邊長為 $2a$ 的大正立方體，使點電荷 $+q$ 恰好位於大正立方體的正中心。由高斯定律，穿過大正立方體的總電通量為 $\\frac{q}{\\varepsilon_0}$。\n\n大正立方體共有 $6$ 個大面，每個大面又由 $4$ 個小正方形面組成（共 $24$ 個小外側面）。由於電荷位於中心且具高度對稱性，穿過每個小外側面的電通量完全相等，故穿過一個未包含頂點之小面的電通量為：\n$$\\Phi_E = \\frac{1}{24}\\left(\\frac{q}{\\varepsilon_0}\\right) = \\frac{q}{24\\varepsilon_0}$$\n（註：包含該頂點的三個面，因電場線完全平行於該三個面，故電通量為 $0$。）"
+    },
+    {
+      "exercise_id": "ex2",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "兩塊極大的平行絕緣薄板相距 $d$，左板均勻帶負電 $-\\sigma$，右板均勻帶正電 $+3\\sigma$（$\\sigma > 0$）。若空間為真空，則兩板之間區域與左板左側區域的電場強度量值分別為多少？",
+      "options": [
+        "(A) 板間 $\\dfrac{\\sigma}{\\varepsilon_0}$；左側 $\\dfrac{2\\sigma}{\\varepsilon_0}$",
+        "(B) 板間 $\\dfrac{3\\sigma}{2\\varepsilon_0}$；左側 $\\dfrac{\\sigma}{2\\varepsilon_0}$",
+        "(C) 板間 $\\dfrac{2\\sigma}{\\varepsilon_0}$；左側 $\\dfrac{\\sigma}{\\varepsilon_0}$",
+        "(D) 板間 $\\dfrac{\\sigma}{2\\varepsilon_0}$；左側 $\\dfrac{\\sigma}{\\varepsilon_0}$"
+      ],
+      "answer": "(C)",
+      "answer_display": "(C)",
+      "explanation_md": "孤立無限大帶電薄板產生之均勻電場量值為 $E = \\frac{|\\sigma_{\\text{plate}}|}{2\\varepsilon_0}$。取向右為正方向：\n- 左板（$-\\sigma$）：在板間產生向左電場 $E_1 = -\\frac{\\sigma}{2\\varepsilon_0}$；在左側產生向右電場 $E_1' = +\\frac{\\sigma}{2\\varepsilon_0}$。\n- 右板（$+3\\sigma$）：在板間及左側皆產生向左電場 $E_2 = -\\frac{3\\sigma}{2\\varepsilon_0}$。\n\n由疊加原理：\n1. **兩板之間**：$E_{\\text{between}} = -\\frac{\\sigma}{2\\varepsilon_0} - \\frac{3\\sigma}{2\\varepsilon_0} = -\\frac{2\\sigma}{\\varepsilon_0}$，量值為 $\\frac{2\\sigma}{\\varepsilon_0}$。\n2. **左板左側**：$E_{\\text{left}} = +\\frac{\\sigma}{2\\varepsilon_0} - \\frac{3\\sigma}{2\\varepsilon_0} = -\\frac{\\sigma}{\\varepsilon_0}$，量值為 $\\frac{\\sigma}{\\varepsilon_0}$。"
+    },
+    {
+      "exercise_id": "ex3",
+      "type": "single_choice",
+      "level": "intermediate",
+      "question_md": "一長直實心圓柱導體半徑為 $R$，其電流密度隨距軸心距離 $r$ 的變化為 $J(r) = J_0 \\left(1 - \\dfrac{r}{R}\\right)$（$0 \\le r \\le R$）。試求在導體表面（$r = R$）處與四分之一半徑處（$r = \\dfrac{R}{4}$）的磁場量值比 $\\dfrac{B(R)}{B(R/4)}$ 為何？",
+      "options": [
+        "(A) $\\dfrac{4}{5}$",
+        "(B) $\\dfrac{8}{5}$",
+        "(C) $\\dfrac{16}{15}$",
+        "(D) $\\dfrac{5}{8}$"
+      ],
+      "answer": "(B)",
+      "answer_display": "(B)",
+      "explanation_md": "由安培環路定律 $B(r) \\cdot 2\\pi r = \\mu_0 I_{\\text{enc}}(r)$，先計算半徑 $r$ 內包圍的電流：\n$$I_{\\text{enc}}(r) = \\int_0^r J_0 \\left(1 - \\frac{r'}{R}\\right) (2\\pi r'\\,dr') = 2\\pi J_0 \\left(\\frac{r^2}{2} - \\frac{r^3}{3R}\\right)$$\n因此 $B(r) = \\mu_0 J_0 \\left(\\frac{r}{2} - \\frac{r^2}{3R}\\right)$。分別代入 $r = R$ 與 $r = \\frac{R}{4}$：\n- $B(R) = \\mu_0 J_0 R \\left(\\frac{1}{2} - \\frac{1}{3}\\right) = \\frac{1}{6}\\mu_0 J_0 R$\n- $B(R/4) = \\mu_0 J_0 R \\left(\\frac{1}{8} - \\frac{1}{48}\\right) = \\frac{5}{48}\\mu_0 J_0 R$\n\n兩者相除得：\n$$\\frac{B(R)}{B(R/4)} = \\frac{1/6}{5/48} = \\frac{8}{5}$$"
+    },
+    {
+      "exercise_id": "ex4",
+      "type": "single_choice",
+      "level": "advanced",
+      "question_md": "兩個半徑均為 $R$ 的均勻帶電實心絕緣球，分別帶有體電荷密度 $+\\rho$ 與 $-\\rho$，兩球心距離為 $d$（$0 < d < 2R$），使兩球部分交疊。已知由 $+\\rho$ 球心指向 $-\\rho$ 球心的向量為 $\\vec{d}$。則在兩球交疊的公共區域內，任一點的電場強度為何？",
+      "options": [
+        "(A) 隨位置線性變化，最大值為 $\\dfrac{\\rho d}{\\varepsilon_0}$",
+        "(B) 方向由 $-\\rho$ 球心指向 $+\\rho$ 球心，量值為 $\\dfrac{\\rho d}{3\\varepsilon_0}$",
+        "(C) 處處為零",
+        "(D) 方向由 $+\\rho$ 球心指向 $-\\rho$ 球心，量值為 $\\dfrac{\\rho d}{3\\varepsilon_0}$"
+      ],
+      "answer": "(D)",
+      "answer_display": "(D)",
+      "explanation_md": "設 $+\\rho$ 球心為 $O_1$，$-\\rho$ 球心為 $O_2$，且 $\\overrightarrow{O_1 O_2} = \\vec{d}$。在交疊區域內任取一點 $P$：\n- $+\\rho$ 球在 $P$ 點產生的電場：$\\vec{E}_+ = \\frac{\\rho}{3\\varepsilon_0}\\overrightarrow{O_1 P}$\n- $-\\rho$ 球在 $P$ 點產生的電場：$\\vec{E}_- = \\frac{-\\rho}{3\\varepsilon_0}\\overrightarrow{O_2 P}$\n\n兩者疊加：\n$$\\vec{E}_{\\text{net}}(P) = \\frac{\\rho}{3\\varepsilon_0}(\\overrightarrow{O_1 P} - \\overrightarrow{O_2 P}) = \\frac{\\rho}{3\\varepsilon_0}\\overrightarrow{O_1 O_2} = \\frac{\\rho \\vec{d}}{3\\varepsilon_0}$$\n故交疊區內處處為均勻電場，量值為 $\\frac{\\rho d}{3\\varepsilon_0}$，方向與 $\\vec{d}$ 同向（由 $+\\rho$ 球心指向 $-\\rho$ 球心）。"
+    },
+    {
+      "exercise_id": "ex5",
+      "type": "calculation",
+      "level": "advanced",
+      "question_md": "一半徑為 $R$ 的均勻帶電實心絕緣球，總電荷量為 $Q$。試利用高斯定律求出球內外的電場 $E(r)$ 後，再藉由電場能量密度 $u_E = \\frac{1}{2}\\varepsilon_0 E^2$ 積分計算此實心帶電球的**總靜電自能** $U_E$（以 $Q, R, \\varepsilon_0$ 表示）。",
+      "answer": "3Q^2/(20*pi*epsilon_0*R)",
+      "answer_display": "$\\dfrac{3Q^2}{20\\pi\\varepsilon_0 R}$",
+      "explanation_md": "1. **求球內外電場**：\n由高斯定律，均勻帶電實心球內外電場分別為：\n- 球內（$r < R$）：$E_{\\text{in}}(r) = \\frac{Q r}{4\\pi\\varepsilon_0 R^3}$\n- 球外（$r > R$）：$E_{\\text{out}}(r) = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$\n\n2. **對全空間積分電場能量密度**：\n將空間分為球內與球外兩部分積分（體積微元 $dV = 4\\pi r^2\\,dr$）：\n- 球內能量：\n   $$U_{\\text{in}} = \\int_0^R \\frac{1}{2}\\varepsilon_0 \\left(\\frac{Qr}{4\\pi\\varepsilon_0 R^3}\\right)^2 (4\\pi r^2\\,dr) = \\frac{Q^2}{8\\pi\\varepsilon_0 R^6}\\int_0^R r^4\\,dr = \\frac{Q^2}{40\\pi\\varepsilon_0 R}$$\n- 球外能量：\n   $$U_{\\text{out}} = \\int_R^\\infty \\frac{1}{2}\\varepsilon_0 \\left(\\frac{Q}{4\\pi\\varepsilon_0 r^2}\\right)^2 (4\\pi r^2\\,dr) = \\frac{Q^2}{8\\pi\\varepsilon_0}\\int_R^\\infty \\frac{dr}{r^2} = \\frac{Q^2}{8\\pi\\varepsilon_0 R}$$\n\n3. **總靜電能**：\n   $$U_E = U_{\\text{in}} + U_{\\text{out}} = \\frac{Q^2}{40\\pi\\varepsilon_0 R} + \\frac{5Q^2}{40\\pi\\varepsilon_0 R} = \\frac{6Q^2}{40\\pi\\varepsilon_0 R} = \\frac{3Q^2}{20\\pi\\varepsilon_0 R}$$"
+    }
+  ]
+}

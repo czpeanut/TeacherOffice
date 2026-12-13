@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "history",
     "subject_name": "歷史",
     "unit_code": "1",
@@ -23,8 +24,10 @@
       "三大普世宗教",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 55
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -78,7 +81,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-river-civilization-flow",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-1-1：大河流域從定居農業到國家文明演進流程圖",
           "alt_text": "展示大河沖積平原農業定居、糧食剩餘、階級分工、國家法律與文字曆法誕生的因果流程圖",
@@ -97,7 +100,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：史料判讀《漢摩拉比法典》的社會結構",
           "problem_md": "某古文明法典記載：「若自由民毀損另一自由民之眼，則應毀其眼；若毀損奴隸之眼，則僅須賠償該奴隸身價之一半。」請問這段條文最能反映該古文明的哪一項特徵？",
           "hint_md": "觀察條文中「自由民」與「奴隸」受到傷害時，法律處罰是否相同。",
@@ -105,7 +108,7 @@
           "answer_md": "《漢摩拉比法典》，反映階級不平等"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：古埃及曆法與自然環境的關聯",
           "problem_md": "古埃及人很早就發展出精確的「太陽曆」（將一年分為 365 天）與土地幾何測量技術，這主要與下列哪一項地理環境條件最密切相關？",
           "solution_md": "與**尼羅河定期氾濫**密切相關。\n1. 埃及人必須精準預測尼羅河氾濫的季節（與天狼星升起及太陽週期同步），因此發展出**太陽曆**指導農耕。\n2. 每次洪水退去後土地界線被沖毀，必須重新丈量劃分田地，進而促成**幾何測量與數學**的發達。",
@@ -160,7 +163,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-classical-mediterranean-timeline",
+          "visual_id": "v2-1",
           "kind": "timeline",
           "caption": "圖 1-1-2：希臘羅馬古典文明重要演變時間軸",
           "events": [
@@ -199,7 +202,8 @@
               "title": "西羅馬帝國滅亡",
               "description": "遭日耳曼人滅亡，史學上常以此作為歐洲上古史結束、中古時期開端。"
             }
-          ]
+          ],
+          "alt_text": "希臘羅馬古典文明重要演變時間軸"
         }
       ],
       "common_mistakes": [
@@ -214,7 +218,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：羅馬法制從城邦走向帝國的演變",
           "problem_md": "羅馬法律早期為解決貴族與平民衝突而頒布《十二表法》，但僅適用於羅馬公民；隨著版圖橫跨地中海，羅馬又發展出《萬民法》。請問促成此法律轉變的最主要原因為何？",
           "solution_md": "隨著羅馬不斷對外擴張並統一地中海周邊各民族，帝國境內出現大量非羅馬公民的商業往來與民事糾紛。\n為了有效管理多元民族並維護統治秩序，羅馬司法官整合各地習慣與自然法原則，制定適用於帝國境內所有自由人的**《萬民法》**，進而對後世歐陸法系產生深遠影響。",
@@ -267,7 +271,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-three-religions-spread",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 1-1-3：三大普世宗教源流與主要傳播方向示意圖",
           "alt_text": "圖示佛教從古印度分南北兩線傳播，及猶太教一神傳統衍生基督教與伊斯蘭教的關係",
@@ -286,7 +290,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-04",
+          "example_id": "e3-1",
           "title": "範例 4：宗教建築與文化傳播的空間辨識",
           "problem_md": "伊斯坦堡（古稱君士坦丁堡）有一座著名的「聖索菲亞大教堂」，最初為東羅馬帝國皇帝所建的教堂，後來在鄂圖曼土耳其帝國時期改建為清真寺，增加了四座高聳的宣禮塔。這座建築的歷史變遷，依序見證了哪兩種宗教文明在此地的交替？",
           "solution_md": "1. 東羅馬帝國（拜占庭帝國）信奉基督教中的**希臘正教（東正教）**，故聖索菲亞大教堂原為宏偉的東正教大教堂（具圓頂與馬賽克鑲嵌畫特色）。\n2. 1453 年鄂圖曼土耳其人滅亡東羅馬帝國後，將其改為**伊斯蘭教**清真寺，因此呈現基督教與伊斯蘭教兩大文明在同一空間交疊的歷史見證。",
@@ -297,7 +301,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "某上古文明擅長使用蘆葦桿在泥版上壓印出筆畫呈三角形的文字，並制定了人類史上極具代表性的成文法典《漢摩拉比法典》。請問該文明發源於下列哪一地區？",
@@ -312,7 +316,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "歷史課堂上老師介紹某一時期：「當時一位偉大的征服者橫掃波斯與埃及，使希臘語成為地中海東岸的通用語言，埃及的亞歷山卓城更成為東西方學術交流的中心。」請問這個時期是指？",
@@ -327,7 +331,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "關於羅馬皇帝君士坦丁大帝頒布的《米蘭詔書》（西元 313 年），下列敘述何者正確？",
@@ -342,7 +346,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "西元 8 世紀中葉，唐朝軍隊與「大食」在中亞發生一場重要戰役，這場戰役不僅止步唐朝西進勢力，更促成中國造紙術西傳至中東與歐洲。請問史書中的「大食」是指信仰哪一宗教的帝國？",

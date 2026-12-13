@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 11,
-    "semester": "選修下",
+    "semester": "下",
+    "course_type": "加深加廣選修",
     "subject": "physics",
     "subject_name": "物理",
     "unit_code": "2",
@@ -25,8 +26,10 @@
       "理想氣體方程式",
       "氣體動力論"
     ],
-    "estimated_minutes": 70
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -70,7 +73,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-gravity-energy",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-2-1：圓軌道衛星的動能 K(r)、重力位能 U(r) 與總力學能 E(r) 隨軌道半徑 r 之變化曲線",
           "alt_text": "以無窮遠為零位能線，上方綠色曲線為動能 K = +GMm/(2r) 大於零；下方紅色曲線為位能 U = -GMm/r 恆為負；中間藍色曲線為總能 E = -GMm/(2r)，顯示半徑愈大總力學能愈大且趨近零",
@@ -89,7 +92,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：鉛直面圓周運動與力學能守恆",
           "problem_md": "將質量 $m = 1\\text{ kg}$ 的小球繫於長度 $R = 1\\text{ m}$ 的輕繩一端，使小球在鉛直面內作圓周運動（忽略空氣阻力，取 $g = 10\\text{ m/s}^2$）。試求：\n(1) 欲使小球恰好能安全通過圓軌道最高點，小球在最低點時的速率至少應為何？\n(2) 在上述臨界條件下，小球通過最低點瞬間所受的繩張力為其重力的幾倍？",
           "hint_md": "恰能通過最高點時繩張力 $T_{\\text{頂}} = 0$，先求最高點最小速率，再利用力學能守恆推算最低點速率。",
@@ -150,7 +153,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-pv-processes",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-2-2：理想氣體 P-V 圖——比較等壓膨脹（矩形面積作功）、等溫線與更陡峭的絕熱膨脹線",
           "alt_text": "P-V 座標圖上繪出三條從同一初狀態出發向右膨脹的曲線：上方水平線為等壓過程、中間藍色雙曲線為等溫線、最下方急降紅色曲線為絕熱線，並標示圖下面積即氣體對外作功",
@@ -169,7 +172,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：定容氣體變溫之壓力、方均根速率與內能計算",
           "problem_md": "一體積固定為 $V = 0.02\\text{ m}^3$ 的密閉剛性鋼瓶中，裝有溫度為 $27^\\circ\\text{C}$、壓力為 $P_1 = 1.5 \\times 10^5\\text{ Pa}$ 的單原子理想氣體（絕對溫標換算取 $T = t + 273$）。若將氣體加熱使溫度升高至 $327^\\circ\\text{C}$，求：\n(1) 加熱後鋼瓶內的最終壓力 $P_2$。\n(2) 氣體分子的方均根速率 $v_{\\text{rms}}$ 變為原來的幾倍？\n(3) 氣體總內能增加了多少焦耳（$\\text{J}$）？",
           "hint_md": "先將攝氏溫度轉換為絕對溫度 $T_1, T_2$；定容下 $P \\propto T$，$v_{\\text{rms}} \\propto \\sqrt{T}$，單原子氣體內能 $U = \\frac{3}{2}PV$。",
@@ -181,7 +184,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在相同溫度下，將氦氣（莫耳質量 $4\\text{ g/mol}$）與甲烷氣體（莫耳質量 $16\\text{ g/mol}$）混合置於密閉容器中，皆可視為理想氣體。則氦氣分子與甲烷分子的「平均移動動能比」及「方均根速率比」依序分別為何？",
@@ -196,7 +199,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "已知從地球表面發射物體脫離地球重力束縛所需的脫離速度約為 $11.2\\text{ km/s}$。若天文學家發現某顆類地行星的質量為地球的 $2$ 倍、半徑為地球的 $8$ 倍，則從該行星表面出發的脫離速度約為多少 $\\text{km/s}$？",
@@ -205,7 +208,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "質量 $2\\text{ kg}$ 的木塊從靜止開始沿著高度為 $5\\text{ m}$ 的粗糙斜坡頂端滑下，到達斜坡底端時測得速率為 $8\\text{ m/s}$（取 $g = 10\\text{ m/s}^2$）。則下滑過程中，摩擦力對木塊作了多少焦耳（$\\text{J}$）的功？",

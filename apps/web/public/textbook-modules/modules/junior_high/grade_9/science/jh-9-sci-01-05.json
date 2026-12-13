@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "science",
     "subject_name": "自然（理化／地科）",
     "unit_code": "1",
@@ -24,9 +25,10 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 50
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -70,7 +72,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-earth-layers",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-5-1：地球內部成分分層與岩石圈、軟流圈位置示意圖",
           "alt_text": "地球剖面從地殼、上部地函組成的岩石圈、下方可流動的軟流圈，一路深入到下部地函與外核、內核",
@@ -85,7 +87,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：河流侵蝕基準面與興建水庫的影響",
           "problem_md": "某條原本處於侵蝕與沉積動態平衡的河流，人類在其上游興建了一座大型水庫攔截水流與泥沙。試問水庫興建後，**下游河床**與**河口三角洲**最可能發生什麼變化？",
           "hint_md": "思考「上游泥沙供應被攔截」後，下游河水含沙量降低、搬運能力剩餘的效應。",
@@ -139,14 +141,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-plate-boundaries",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-5-2：張裂性板塊邊界（中洋脊）與聚合性板塊邊界（海溝與島弧）剖面圖",
           "alt_text": "軟流圈熱對流上升處形成張裂性的中洋脊並產生新海洋地殼，對流下降處海洋板塊隱沒於大陸板塊下方形成海溝與火山島弧",
           "code": "<svg viewBox=\"0 0 540 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Sea level -->\n  <rect x=\"20\" y=\"62\" width=\"500\" height=\"22\" fill=\"#dbeafe\" opacity=\"0.7\"/>\n  <line x1=\"20\" y1=\"62\" x2=\"520\" y2=\"62\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <!-- Divergent Mid-Ocean Ridge (Left-Center x=145) -->\n  <path d=\"M 30 92 L 120 92 L 145 74 L 170 92 L 320 92\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <path d=\"M 30 92 L 30 112 L 340 112 L 320 92 Z\" fill=\"#475569\"/>\n  <!-- Subducting Oceanic Plate (Right) -->\n  <polygon points=\"320,92 385,155 365,168 300,112\" fill=\"#475569\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <!-- Continental Plate (Far Right) -->\n  <path d=\"M 335 88 L 365 88 L 385 52 L 425 48 L 515 48 L 515 102 L 350 102 Z\" fill=\"#d6d3d1\" stroke=\"#57534e\" stroke-width=\"2\"/>\n  <!-- Volcano on Continent/Arc -->\n  <polygon points=\"420,48 436,24 452,48\" fill=\"#a8a29e\" stroke=\"#57534e\" stroke-width=\"1.5\"/>\n  <path d=\"M 436 24 Q 445 12 456 16\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"3,2\"/>\n  <!-- Asthenosphere & Convection Arrows -->\n  <rect x=\"20\" y=\"112\" width=\"500\" height=\"75\" fill=\"#ffedd5\" opacity=\"0.65\"/>\n  <!-- Upwelling at ridge -->\n  <line x1=\"145\" y1=\"168\" x2=\"145\" y2=\"100\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n  <polygon points=\"145,94 139,104 151,104\" fill=\"#dc2626\"/>\n  <line x1=\"145\" y1=\"125\" x2=\"85\" y2=\"125\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <polygon points=\"80,125 89,120 89,130\" fill=\"#dc2626\"/>\n  <line x1=\"145\" y1=\"125\" x2=\"260\" y2=\"125\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n  <polygon points=\"265,125 256,120 256,130\" fill=\"#dc2626\"/>\n  <!-- Labels -->\n  <text x=\"145\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">張裂性邊界（中洋脊）</text>\n  <text x=\"145\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" fill=\"#9a3412\">熱對流上升、新地殼生成</text>\n  <text x=\"325\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">聚合性邊界（海溝）</text>\n  <text x=\"460\" y=\"74\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#44403c\">大陸板塊</text>\n  <text x=\"435\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" fill=\"#9a3412\">海洋板塊密度大、隱沒至下方</text>\n</svg>"
         },
         {
-          "visual_id": "vis-tectonics-timeline",
+          "visual_id": "v2-2",
           "kind": "timeline",
           "caption": "圖 1-5-3：板塊構造學說發展重要里程碑",
           "events": [
@@ -165,7 +167,8 @@
               "title": "板塊構造學說正式確立",
               "description": "整合大陸漂移與海底擴張，提出岩石圈分為數個板塊，受軟流圈熱對流驅動。"
             }
-          ]
+          ],
+          "alt_text": "板塊構造學說發展重要里程碑"
         }
       ],
       "common_mistakes": [
@@ -176,7 +179,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：臺灣板塊邊界與地震深度判讀",
           "problem_md": "某次強烈地震發生於臺灣東部外海，震央位於花東縱谷以東。請問該處屬於哪兩個板塊的什麼類型邊界？若地震發生在花東外海向東延伸至沖繩南方海域，為何該帶常出現深源地震？",
           "hint_md": "回憶臺灣東側是菲律賓海板塊，西側是歐亞板塊，兩者互相推擠。",
@@ -230,10 +233,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-rock-cycle",
+          "visual_id": "v3-1",
           "kind": "mermaid",
           "caption": "圖 1-5-4：三大岩類的岩石循環示意圖",
-          "code": "flowchart TD\n  M[\"岩漿\"] -->|\"冷卻凝固\"| IG[\"火成岩\"]\n  IG -->|\"風化侵蝕沉積成岩\"| SED[\"沉積岩\"]\n  IG -->|\"高溫高壓未熔融\"| MET[\"變質岩\"]\n  SED -->|\"高溫高壓未熔融\"| MET\n  MET -->|\"風化侵蝕沉積成岩\"| SED\n  MET -->|\"深埋高溫熔融\"| M\n  SED -->|\"深埋高溫熔融\"| M\n  IG -->|\"深埋高溫熔融\"| M"
+          "code": "flowchart TD\n  M[\"岩漿\"] -->|\"冷卻凝固\"| IG[\"火成岩\"]\n  IG -->|\"風化侵蝕沉積成岩\"| SED[\"沉積岩\"]\n  IG -->|\"高溫高壓未熔融\"| MET[\"變質岩\"]\n  SED -->|\"高溫高壓未熔融\"| MET\n  MET -->|\"風化侵蝕沉積成岩\"| SED\n  MET -->|\"深埋高溫熔融\"| M\n  SED -->|\"深埋高溫熔融\"| M\n  IG -->|\"深埋高溫熔融\"| M",
+          "alt_text": "三大岩類的岩石循環示意圖"
         }
       ],
       "common_mistakes": [
@@ -244,7 +248,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：礦物硬度與岩石種類鑑定",
           "problem_md": "某地質學家在野外採集到兩塊標本：甲標本外觀呈白色、滴稀鹽酸會產生氣泡且可見明顯的粒狀結晶互相嵌合，無層理；乙標本含有明顯的貝殼化石與水平層狀構造。試判斷甲、乙分別屬於何種岩石？",
           "hint_md": "會與稀鹽酸起泡的成分為碳酸鈣（$\\text{CaCO}_3$），再依「有無層理、化石與結晶嵌合」區分沉積岩或變質岩。",
@@ -256,7 +260,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列關於「板塊」的敘述，何者最符合現代板塊構造學說？",
@@ -271,7 +275,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "在岩石循環中，當「沉積岩」被深埋至地底受到高溫與高壓作用（但尚未熔融成岩漿）後，會轉變為何種岩石？",
@@ -286,7 +290,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "某河道呈 S 形彎曲（曲流），若甲處位於河道彎曲的外側（凹岸），乙處位於河道彎曲的內側（凸岸）。請問甲、乙兩處的水流速度何者較快？哪一處較適合興建港口或房屋（較不易被掏空）？",

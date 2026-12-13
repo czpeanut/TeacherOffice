@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 12,
-    "semester": "選修下",
+    "semester": "下",
+    "course_type": "加深加廣選修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "2",
@@ -24,8 +25,10 @@
       "選修數學甲",
       "108課綱"
     ],
-    "estimated_minutes": 65
+    "estimated_minutes": 35
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "sh-12-math-02-02-c-01",
@@ -79,7 +82,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-math-2-2-parabola",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 2-2-1：向右開口拋物線 y² = 4cx 之焦點 F(c,0)、準線 x = -c、正焦弦長 4c 與定義 PF = d(P, L)",
           "alt_text": "坐標平面上頂點在原點的向右開口拋物線，標示左側準線 x = -c、焦點 F(c,0)、過 F 垂直軸的正焦弦 AB 以及動點 P 到 F 與到準線的等長線段",
@@ -98,7 +101,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-12-math-02-02-ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：拋物線標準式化簡與定義求最小距離和",
           "problem_md": "已知拋物線 $\\Gamma: y^2 - 4y - 8x + 20 = 0$。\n(1) 求 $\\Gamma$ 的頂點坐標、焦點坐標、準線方程式與正焦弦長。\n(2) 若 $P$ 為 $\\Gamma$ 上任意動點，定點 $A(7, 5)$，求 $\\overline{PF} + \\overline{PA}$ 的最小值。",
           "hint_md": "(1) 先對 $y$ 配方法化為 $(y-k)^2 = 4c(x-h)$；(2) 利用拋物線定義 $\\overline{PF} = d(P, L)$ 將折線距離轉化為點 $A$ 到準線的垂距。",
@@ -166,7 +169,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-math-2-2-ellipse-hyperbola",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-2-2：(a) 橢圓中 a² = b² + c² 的直角三角形幾何關係；(b) 雙曲線中 c² = a² + b² 與漸近線 y = ±(b/a)x",
           "alt_text": "左圖為水平橢圓，標示長半軸 a、短半軸 b、焦距 c 構成直角三角形；右圖為水平雙曲線與兩條交叉漸近線，標示矩形對角線半長 c",
@@ -185,7 +188,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "sh-12-math-02-02-ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：橢圓與雙曲線的焦點三角形與正弦/餘弦定理應用",
           "problem_md": "已知雙曲線 $\\Gamma: \\frac{x^2}{9} - \\frac{y^2}{16} = 1$ 的兩焦點為 $F_1, F_2$，點 $P$ 為雙曲線右支上一點且滿足 $\\angle F_1 P F_2 = 60^\\circ$。求：\n(1) $\\Gamma$ 的兩條漸近線方程式；\n(2) $\\triangle PF_1F_2$ 的面積。",
           "hint_md": "(1) 將標準式常數項 $1$ 改為 $0$ 因式分解；(2) 設 $\\overline{PF_1} = m, \\overline{PF_2} = n$，利用雙曲線定義 $m - n = 2a$ 與餘弦定理列出 $m^2 + n^2 - 2mn\\cos 60^\\circ = (2c)^2$，搭配配方即可直接求出 $mn$！",
@@ -197,7 +200,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "sh-12-math-02-02-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "拋物線 $x^2 = -12y$ 的焦點坐標與準線方程式分別為何？",
@@ -212,7 +215,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "sh-12-math-02-02-q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "已知橢圓 $\\frac{x^2}{25} + \\frac{y^2}{k} = 1$（$k > 0$）的一焦點為 $(3, 0)$，求此橢圓的正焦弦長。（填最簡分數或小數）",
@@ -222,7 +225,7 @@
       "answer_display": "$\\dfrac{32}{5}$"
     },
     {
-      "exercise_id": "sh-12-math-02-02-q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "advanced",
       "question_md": "一雙曲線與雙曲線 $\\frac{x^2}{9} - \\frac{y^2}{16} = 1$ 有相同的漸近線，且通過點 $(3, 4\\sqrt{2})$，求此雙曲線的焦距長（兩焦點距離 $2c$）。",

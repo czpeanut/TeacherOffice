@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 8,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "science",
     "subject_name": "自然（理化／地科）",
     "unit_code": "2",
@@ -23,11 +24,12 @@
       "酸鹼中和",
       "108課綱"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 50
   },
   "prerequisites": [
     "jh-8-sci-02-01"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -71,10 +73,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-redox-reaction",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-2-1：碳粉還原氧化銅的氧化還原關係圖（2CuO + C → 2Cu + CO₂）",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  CuO[氧化銅 CuO] -->|失去氧 → 還原反應| Cu[銅 Cu]\n  CuO -->|使對方氧化| OA[CuO 是 氧化劑]\n  C[碳 C] -->|得到氧 → 氧化反應| CO2[二氧化碳 CO₂]\n  C -->|使對方還原| RA[C 是 還原劑]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  CuO[氧化銅 CuO] -->|失去氧 → 還原反應| Cu[銅 Cu]\n  CuO -->|使對方氧化| OA[CuO 是 氧化劑]\n  C[碳 C] -->|得到氧 → 氧化反應| CO2[二氧化碳 CO₂]\n  C -->|使對方還原| RA[C 是 還原劑]",
+          "alt_text": "碳粉還原氧化銅的氧化還原關係圖（2CuO + C → 2Cu + CO₂）"
         }
       ],
       "common_mistakes": [
@@ -89,7 +92,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：由置換反應推論金屬與氧化物活性順序",
           "problem_md": "現有甲、乙、丙三種金屬及其氧化物甲O、乙O、丙O。已知：(1) 甲 $+$ 乙O $\\rightarrow$ 甲O $+$ 乙；(2) 丙 $+$ 甲O $\\rightarrow$ 無反應；(3) 丙 $+$ 乙O $\\rightarrow$ 丙O $+$ 乙。請問三種金屬對氧的活性大小為何？何者為最強的還原劑？",
           "solution_md": "1. 由 (1) 甲能搶走乙O的氧 $\\implies$ 活性：**甲 $>$ 乙**。\n2. 由 (2) 丙搶不走甲O的氧 $\\implies$ 活性：**甲 $>$ 丙**。\n3. 由 (3) 丙能搶走乙O的氧 $\\implies$ 活性：**丙 $>$ 乙**。\n4. 綜合比較活性大小：**甲 $>$ 丙 $>$ 乙**。活性越大的金屬越容易搶氧氧化，故最強還原劑為**甲**。",
@@ -144,7 +147,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-electrolyte-cacl2",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 2-2-2：氯化鈣（CaCl₂）水溶液解離與通電後離子移動方向示意圖",
           "alt_text": "燒杯內左右兩側插有負極與正極碳棒，帶正電的鈣離子 Ca2+ 移向負極，兩倍數量的氯離子 Cl- 移向正極",
@@ -163,7 +166,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：氯化鈣水溶液的解離離子數與電量計算",
           "problem_md": "將 $0.2\\ \\text{mol}$ 的氯化鈣（$\\text{CaCl}_2$）完全溶於水中配成溶液，試求水溶液中：(1) 鈣離子（$\\text{Ca}^{2+}$）與氯離子（$\\text{Cl}^-$）各有多少莫耳？(2) 兩者所帶總電量之比為何？",
           "solution_md": "1. 解離方程式：$\\text{CaCl}_2 \\rightarrow \\text{Ca}^{2+} + 2\\text{Cl}^-$。\n2. 離子莫耳數：$0.2\\ \\text{mol}\\ \\text{CaCl}_2$ 解離後產生 **$0.2\\ \\text{mol}\\ \\text{Ca}^{2+}$** 與 $0.2 \\times 2 = \\mathbf{0.4\\ \\text{mol}\\ \\text{Cl}^-}$。\n3. 總電量比較：$\\text{Ca}^{2+}$ 總正電 $= 0.2 \\times (+2) = +0.4\\ \\text{mol}$ 基本電荷；$\\text{Cl}^-$ 總負電 $= 0.4 \\times (-1) = -0.4\\ \\text{mol}$ 基本電荷，電量大小比為 **$1:1$**（維持電中性）。",
@@ -218,7 +221,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-ph-scale",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 2-2-3：25 °C 下 pH 值標尺、廣用試紙顏色變化與常見物質酸鹼性對照圖",
           "alt_text": "從 pH 0 到 pH 14 的彩色水平標尺，左側為胃酸與檸檬等酸性，中央 pH 7 為純水中性，右側為小蘇打與氫氧化鈉等鹼性",
@@ -237,7 +240,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e3-1",
           "title": "範例 3：酸鹼濃度換算與中和計量",
           "problem_md": "在 $25{}^\\circ\\text{C}$ 時，將 $10\\ \\text{mL}$、$\\text{pH} = 1$ 的鹽酸（$\\text{HCl}$）溶液加水稀釋至 $1000\\ \\text{mL}$。試問：(1) 稀釋後的鹽酸溶液 $\\text{pH}$ 值為多少？(2) 若要將這 $1000\\ \\text{mL}$ 稀釋後的鹽酸完全中和成中性，需要加入多少莫耳的氫氧化鈉（$\\text{NaOH}$）？",
           "solution_md": "1. 體積由 $10\\ \\text{mL}$ 稀釋至 $1000\\ \\text{mL}$，體積變為原來的 $100$ 倍（$10^2$ 倍），故強酸 $[\\text{H}^+]$ 降為原來的 $\\frac{1}{100}$，$\\text{pH}$ 值增加 $2$：\n$$\\text{pH} = 1 + 2 = 3$$\n2. 原鹽酸莫耳濃度 $[\\text{H}^+] = 10^{-1} = 0.1\\ \\text{M}$，體積 $10\\ \\text{mL} = 0.01\\ \\text{L}$，含 $\\text{H}^+$ 總莫耳數為：\n$$n_{\\text{H}^+} = 0.1 \\times 0.01 = 0.001\\ \\text{mol}$$\n（稀釋不改變溶質莫耳數，因此完全中和需要 **$0.001\\ \\text{mol}$ 的 $\\text{NaOH}$**。）",
@@ -248,7 +251,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "有關化學反應 $2\\text{Mg} + \\text{CO}_2 \\xrightarrow{\\Delta} 2\\text{MgO} + \\text{C}$ 的敘述，下列何者**正確**？",
@@ -263,7 +266,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列四種物質分別溶於純水後，哪一杯水溶液**無法使燈泡發亮**（非電解質）？",
@@ -278,7 +281,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "在燒杯中裝有 $50\\ \\text{mL}$ 的氫氧化鈉（$\\text{NaOH}$）溶液與數滴酚酞指示劑，隨後用滴管逐滴加入稀鹽酸（$\\text{HCl}$）直到溶液剛好變色。關於此過程的敘述，下列何者**正確**？",
@@ -293,7 +296,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "在 $25{}^\\circ\\text{C}$ 下，有甲、乙兩杯鹽酸水溶液，甲杯的 $\\text{pH} = 2$，乙杯的 $\\text{pH} = 4$。請問甲杯中的氫離子濃度 $[\\text{H}^+]$ 是乙杯的幾倍？",

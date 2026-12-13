@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 9,
     "semester": "上",
+    "course_type": "部定必修",
     "subject": "civics",
     "subject_name": "公民與社會",
     "unit_code": "1",
@@ -24,9 +25,10 @@
       "108課綱",
       "會考核心"
     ],
-    "estimated_minutes": 50
+    "estimated_minutes": 40
   },
   "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -60,10 +62,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-scarcity-choice",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-1-1：稀少性、選擇、機會成本與比較利益分工邏輯圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[資源有限、慾望無窮：稀少性] --> B[必須做出選擇]\n  B --> C[產生機會成本：放棄之最高價值]\n  C --> C1[含外顯成本＋隱藏成本]\n  C --> C2[不含已無法追回的沉沒成本]\n  C --> D[比較利益法則]\n  D --> E[各自生產機會成本較低者並交換，<br/>創造雙贏]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 26, 'padding': 6}}}%%\nflowchart TD\n  A[資源有限、慾望無窮：稀少性] --> B[必須做出選擇]\n  B --> C[產生機會成本：放棄之最高價值]\n  C --> C1[含外顯成本＋隱藏成本]\n  C --> C2[不含已無法追回的沉沒成本]\n  C --> D[比較利益法則]\n  D --> E[各自生產機會成本較低者並交換，<br/>創造雙贏]",
+          "alt_text": "稀少性、選擇、機會成本與比較利益分工邏輯圖"
         }
       ],
       "common_mistakes": [
@@ -78,7 +81,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：創業選擇之機會成本計算",
           "problem_md": "小陳目前在公司上班，月薪為 $45{,}000$ 元；他名下還有一間店面，若出租每月可收取租金 $25{,}000$ 元。現在小陳決定辭掉工作，收回該店面自行創業開咖啡廳，並預估每月購買咖啡豆、水電與工讀生薪資等營業支出合計為 $50{,}000$ 元。請問小陳每月開咖啡廳的「機會成本」共為多少元？",
           "hint_md": "把「實際支出的外顯成本」加上「因創業而放棄的薪水與租金等隱藏成本」。",
@@ -86,7 +89,7 @@
           "answer_md": "$120{,}000$ 元"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：比較利益法則計算誰該做什麼",
           "problem_md": "大雄與靜香合作製作校慶園遊會海報與飯糰。一小時內，大雄可畫 $2$ 張海報或包 $6$ 個飯糰；靜香可畫 $3$ 張海報或包 $12$ 個飯糰。請問誰在「包飯糰」上具有比較利益？",
           "hint_md": "分別算出兩人「每包 $1$ 個飯糰」必須放棄幾張海報（機會成本），機會成本較低者具比較利益。",
@@ -127,7 +130,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-supply-demand",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-1-2：市場均衡價格機能（左）與供給減少導致曲線左移（右）示意圖",
           "alt_text": "左側為供需交叉圖顯示均衡點E、高於均衡價格的供過於求與低於均衡價格的供不應求；右側顯示供給曲線由S1左移至S2後均衡價格上升且均衡數量減少",
@@ -146,7 +149,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：供需表判讀與市場均衡變動",
           "problem_md": "下表為某水果市場每公斤之價格與供需數量表：\n- 價格 $20$ 元：$Q_d = 100$ 公斤，$Q_s = 40$ 公斤\n- 價格 $30$ 元：$Q_d = 80$ 公斤，$Q_s = 60$ 公斤\n- 價格 $40$ 元：$Q_d = 70$ 公斤，$Q_s = 70$ 公斤\n- 價格 $50$ 元：$Q_d = 50$ 公斤，$Q_s = 90$ 公斤\n請問：(1) 此水果的市場均衡價格與均衡數量各為何？ (2) 當市價為 $20$ 元時，市場會出現何種現象？",
           "hint_md": "找出 $Q_d = Q_s$ 的價格即為均衡價格；並比較 $20$ 元時 $Q_d$ 與 $Q_s$ 的大小。",
@@ -158,7 +161,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "周末下午，阿明有三個只能擇一的活動計畫：甲、到飲料店打工 $4$ 小時（時薪 $200$ 元，可賺 $800$ 元）；乙、和朋友去看電影（票價 $300$ 元，他主觀認為電影帶來的滿足感價值 $600$ 元）；丙、留在家裡幫媽媽整理書房（媽媽給零用錢 $500$ 元）。若阿明最後選擇「回家整理書房」，請問他的機會成本為何？",
@@ -173,7 +176,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一種情況會造成台灣夜市「雞排」的**需求曲線**整條向右移動（需求增加）？",
@@ -188,7 +191,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "每年夏季遇到強烈颱風侵襲中南部產區後，高麗菜價格往往大幅飆升且市場交易量減少。若以供需圖形分析此現象，下列推論何者正確？",
@@ -203,7 +206,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "甲、乙兩位廚師每天工時相同。若全力做蛋糕，甲每天可做 $10$ 個、乙每天可做 $6$ 個；若全力烤餅乾，甲每天可烤 $20$ 盒、乙每天可烤 $18$ 盒。依據比較利益法則，甲烤 $1$ 盒餅乾的機會成本為多少個蛋糕？（請填最簡分數，如 `1/2`）",

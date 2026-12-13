@@ -5,6 +5,7 @@
     "stage": "junior_high",
     "grade": 7,
     "semester": "下",
+    "course_type": "部定必修",
     "subject": "chinese",
     "subject_name": "國文",
     "unit_code": "2",
@@ -22,12 +23,13 @@
       "感官摹寫",
       "108課綱"
     ],
-    "estimated_minutes": 45
+    "estimated_minutes": 35
   },
   "prerequisites": [
     "jh-7-chi-01-01",
     "jh-7-chi-01-02"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -76,10 +78,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-modern-poem-reading",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 2-2-1：現代詩賞析四步驟流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[1.朗讀感受節奏] --> B[2.圈出關鍵物象與感官]\n  B --> C[3.連結物象背後的情感象徵]\n  C --> D[4.推敲留白與全詩主旨]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 28, 'padding': 6}}}%%\nflowchart TD\n  A[1.朗讀感受節奏] --> B[2.圈出關鍵物象與感官]\n  B --> C[3.連結物象背後的情感象徵]\n  C --> D[4.推敲留白與全詩主旨]",
+          "alt_text": "現代詩賞析四步驟流程圖"
         }
       ],
       "common_mistakes": [
@@ -136,7 +139,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e2-1",
           "title": "範例 1：意象與感官摹寫分析（楊喚〈夏夜〉）",
           "problem_md": "閱讀楊喚〈夏夜〉節選：\n> 「當街燈亮起來向村莊道過晚安，\n> 夏天的夜就輕輕地來了。\n> 來了！來了！\n> 從山坡上輕輕地爬下來了。\n> ……\n> 只有綠色的小河還醒著，\n> 低聲地歌唱著溜過彎彎的小橋。」\n\n請問這段詩句如何透過「聽覺、視覺」與「動靜對比」，營造出夏夜的氛圍？",
           "hint_md": "注意最後兩句「只有……還醒著」與前面萬物入睡的對比，以及小河「低聲地歌唱」。",
@@ -144,7 +147,7 @@
           "answer_md": "視覺擬人與聽覺摹寫，以小河之動襯托夏夜之靜，營造靜謐祥和"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e2-2",
           "title": "範例 2：借景抒情的情感判別",
           "problem_md": "閱讀下面這段現代詩，推測詩人當下最可能的心境為何？\n> 「教室的鐘聲走遠了\n> 走廊上只剩粉筆灰在斜陽裡緩緩飄落\n> 我把你的名字摺進課本最後一頁\n> 窗外，鳳凰花正一朵朵點燃六月的告別」\n\n(A) 考前複習的緊張焦慮\n(B) 畢業離別的不捨與淡淡惆悵\n(C) 放暑假外出旅遊的興奮期待\n(D) 對老師嚴厲管教的抱怨",
           "hint_md": "抓住詩中的關鍵意象：「斜陽」、「六月」、「鳳凰花」、「告別」、「把名字摺進課本」。",
@@ -156,7 +159,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "關於「現代詩」的特色敘述，下列何者**正確**？",
@@ -171,7 +174,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "「太陽公公疲倦地拉上夜幕，路燈眨著橘黃色的眼睛，靜靜守護回家的路。」這段文字主要結合了哪兩種技巧來營造意象？",
@@ -186,7 +189,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "下列哪一個句子最能體現「**借景抒情**」的寫作手法？",
@@ -201,7 +204,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "short_answer",
       "level": "intermediate",
       "question_md": "閱讀白靈〈風箏〉節選：「扶搖直上，小小的希望能懸得多高呢／長長一生莫非這樣一場遊戲吧／細細一線，卻想與整座天空拔河」。請寫出這段詩句如何運用「風箏」這個具體物象，寄託詩人對人生的體悟？",

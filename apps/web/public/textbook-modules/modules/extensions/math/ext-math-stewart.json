@@ -5,6 +5,7 @@
     "stage": "senior_high",
     "grade": 10,
     "semester": "下",
+    "course_type": "延伸補充",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "EXT-G",
@@ -22,11 +23,12 @@
       "課外補充",
       "解三角形"
     ],
-    "estimated_minutes": 40
+    "estimated_minutes": 35
   },
   "prerequisites": [
     "sh-10-math-04-03"
   ],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "ext-stewart-c-01",
@@ -38,7 +40,7 @@
       "markdown_content": "蘇格蘭數學家馬修・史都華（Matthew Stewart）於 1746 年提出這條公式。在高一學完「**餘弦定理**」後，只需 3 行代數運算就能推導完成，是求解任意分點線段（中線、角平分線、三等分點連線）的萬用公式！\n\n### 餘弦定理推導過程\n設 $\\angle ADB = \\theta$，則 $\\angle ADC = 180^\\circ - \\theta$，利用互補角餘弦性質 $\\cos(180^\\circ - \\theta) = -\\cos\\theta$：\n1. 在 $\\triangle ABD$ 中由餘弦定理：\n   $$c^2 = d^2 + m^2 - 2dm\\cos\\theta \\implies \\cos\\theta = \\frac{d^2 + m^2 - c^2}{2dm}$$\n2. 在 $\\triangle ACD$ 中由餘弦定理：\n   $$b^2 = d^2 + n^2 - 2dn\\cos(180^\\circ - \\theta) = d^2 + n^2 + 2dn\\cos\\theta \\implies \\cos\\theta = \\frac{b^2 - d^2 - n^2}{2dn}$$\n3. 令兩式相等並交叉消去 $2d$：\n   $$n(d^2 + m^2 - c^2) = m(b^2 - d^2 - n^2)$$\n   $$b^2 m + c^2 n = (m+n)d^2 + mn(m+n) = a(d^2 + mn)$$\n   整理展開即得：$man + dad = bmb + cnc$（其中 $a = m+n$）。\n\n### 口訣記憶：「男 (man) 人 + 爸 (dad) 爸 = bmb + cnc」\n把 $a(d^2+mn) = man + dad$ 記成英文單字 **man + dad**，右側則是兩側邊平方分別乘上「**對側**」的分段（$b$ 乘對面的 $m$、$c$ 乘對面的 $n$）！",
       "visuals": [
         {
-          "visual_id": "vis-stewart-diagram",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 EXT-M5-1：史都華定理標準符號與角度示意圖（m + n = a，∠ADB 與 ∠ADC 互補）",
           "alt_text": "三角形 ABC 底邊 BC 上有一點 D，標示邊長 a、b、c、塞瓦線 d、底邊分段 m 與 n 以及互補角 θ 與 180°-θ",
@@ -53,7 +55,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ext-stewart-ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：史都華定理直接求一般分點連線長",
           "problem_md": "在 $\\triangle ABC$ 中，已知 $\\overline{AB} = 7, \\overline{AC} = 9, \\overline{BC} = 8$。點 $D$ 在 $\\overline{BC}$ 上且 $\\overline{BD} = 2, \\overline{DC} = 6$，求 $\\overline{AD}$ 的長度。",
           "hint_md": "依序確認 $a=8, b=9, c=7, m=2, n=6$，小心交叉配對 $b^2 m + c^2 n = a(d^2 + mn)$。",
@@ -109,7 +111,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-stewart-flow",
+          "visual_id": "v2-1",
           "kind": "mermaid",
           "caption": "圖 EXT-M5-2：從餘弦定理出發的三角形線段公式推導脈絡",
           "alt_text": "由餘弦定理推導史都華定理，再特化出中線長公式與內角平分線長公式",
@@ -124,7 +126,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ext-stewart-ex-02",
+          "example_id": "e2-1",
           "title": "範例 2：中線長公式與內角平分線長公式應用",
           "problem_md": "設 $\\triangle ABC$ 的三邊長為 $a=\\overline{BC}=7,\\ b=\\overline{CA}=6,\\ c=\\overline{AB}=8$，求：\n(1) $\\overline{BC}$ 邊上的中線長 $m_a$（可用根號表示）。\n(2) $\\angle A$ 的內角平分線長 $l_a$。",
           "hint_md": "第 (1) 題代中線長公式；第 (2) 題先用內分比性質將 $a=7$ 依 $c:b = 8:6$ 拆成 $m, n$，再代 $l_a^2 = bc - mn$。",
@@ -136,7 +138,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "ext-stewart-q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "已知 $\\triangle ABC$ 的三邊長分別為 $4, 6, 8$，則長度為 $8$ 的邊上之中線長為何？",
@@ -151,7 +153,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "ext-stewart-q-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "在 $\\triangle ABC$ 中，$\\overline{AB} = 5, \\overline{AC} = 7, \\overline{BC} = 6$。點 $D$ 在 $\\overline{BC}$ 上且 $\\overline{BD} : \\overline{DC} = 1 : 2$，求 $\\overline{AD}$ 的長度。",
@@ -160,7 +162,7 @@
       "answer_type": "fill_in"
     },
     {
-      "exercise_id": "ext-stewart-q-03",
+      "exercise_id": "ex3",
       "type": "calculation",
       "level": "advanced",
       "question_md": "在 $\\triangle ABC$ 中，$\\overline{AB} = 9, \\overline{AC} = 12, \\overline{BC} = 14$。若 $\\angle A$ 的內角平分線交 $\\overline{BC}$ 於 $D$ 點，求 $\\overline{AD}$ 的長度。",

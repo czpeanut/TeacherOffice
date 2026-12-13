@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 12,
-    "semester": "選修上",
+    "semester": "上",
+    "course_type": "加深加廣選修",
     "subject": "chemistry",
     "subject_name": "化學",
     "unit_code": "1",
@@ -24,8 +25,10 @@
       "選修化學",
       "108課綱"
     ],
-    "estimated_minutes": 60
+    "estimated_minutes": 65
   },
+  "prerequisites": [],
+  "prerequisite_notes": [],
   "concepts": [
     {
       "concept_id": "c-01",
@@ -98,10 +101,11 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-functional-group-id-flow",
+          "visual_id": "v1-1",
           "kind": "mermaid",
           "caption": "圖 1-2-1：未知含氧有機化合物（醇、酚、醚、醛、酮、羧酸）系統鑑別流程圖",
-          "code": "%%{init: {'flowchart': {'nodeSpacing': 18, 'rankSpacing': 34, 'padding': 10}}}%%\nflowchart TD\n  S[待測液] --> T1[加入 NaHCO₃ 水溶液]\n  T1 -->|產生 CO₂ 氣泡| A[羧酸 -COOH]\n  T1 -->|無氣泡| T2[加入 FeCl₃ 水溶液]\n  T2 -->|呈紫色| B[酚類 Ar-OH]\n  T2 -->|無變色| T3[加入多侖或斐林試劑]\n  T3 -->|產生銀鏡或磚紅沉澱| C[醛類 -CHO]\n  T3 -->|無反應| T4[加入金屬鈉 Na]\n  T4 -->|冒出 H₂ 氣泡| D[醇類 R-OH]\n  T4 -->|無氣泡| E[醚類或酮類]"
+          "code": "%%{init: {'flowchart': {'nodeSpacing': 18, 'rankSpacing': 34, 'padding': 10}}}%%\nflowchart TD\n  S[待測液] --> T1[加入 NaHCO₃ 水溶液]\n  T1 -->|產生 CO₂ 氣泡| A[羧酸 -COOH]\n  T1 -->|無氣泡| T2[加入 FeCl₃ 水溶液]\n  T2 -->|呈紫色| B[酚類 Ar-OH]\n  T2 -->|無變色| T3[加入多侖或斐林試劑]\n  T3 -->|產生銀鏡或磚紅沉澱| C[醛類 -CHO]\n  T3 -->|無反應| T4[加入金屬鈉 Na]\n  T4 -->|冒出 H₂ 氣泡| D[醇類 R-OH]\n  T4 -->|無氣泡| E[醚類或酮類]",
+          "alt_text": "未知含氧有機化合物（醇、酚、醚、醛、酮、羧酸）系統鑑別流程圖"
         }
       ],
       "common_mistakes": [
@@ -120,7 +124,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-01",
+          "example_id": "e1-1",
           "title": "範例 1：四種同分子量附近含氧化合物的化學鑑別與沸點排序",
           "problem_md": "現有甲、乙、丙、丁四瓶未標示的液態有機物，分別為：**正丁醇**、**丁醛**、**乙酸乙酯**、**丁酸**（其中前三者分子量相近）。\n(1) 請依序排出**正丁醇**、**丁醛**、**丁酸**、**正戊烷**（分子量約 $72$–$74$）四者常壓沸點由高到低的順序。\n(2) 若僅用 $\\text{NaHCO}_3(aq)$、多侖試劑與金屬鈉三種試劑，如何依序區分這四瓶樣品？",
           "hint_md": "先比較分子間作用力（雙聚體氫鍵 $>$ 一般氫鍵 $>$ 偶極力 $>$ 凡得瓦力）；再依酸性與還原性逐一篩選。",
@@ -128,7 +132,7 @@
           "answer_md": "(1) 丁酸 $>$ 正丁醇 $>$ 丁醛 $>$ 正戊烷；(2) 加 $\\text{NaHCO}_3$ 冒泡者為丁酸 → 多侖試劑生銀鏡者為丁醛 → 加鈉產生 $\\text{H}_2$ 者為正丁醇，無反應者為乙酸乙酯"
         },
         {
-          "example_id": "ex-02",
+          "example_id": "e1-2",
           "title": "範例 2：柳酸（水楊酸）與阿斯匹靈的官能基反應分析",
           "problem_md": "柳酸（$2$-羥基苯甲酸）分子同時具有苯環、$-\\text{COOH}$ 與酚基（$-\\text{OH}$）。將柳酸與乙酐反應可製得常見解熱鎮痛劑**阿斯匹靈（乙醯柳酸）**。\n(1) 請寫出柳酸與足量 $\\text{NaHCO}_3(aq)$ 及足量 $\\text{NaOH}(aq)$ 完全反應時，每莫耳柳酸分別消耗幾莫耳鹼？\n(2) 如何利用簡單的試管檢驗確認柳酸是否已完全反應生成阿斯匹靈？",
           "solution_md": "1. **消耗鹼的莫耳數分析**：\n   - 與 $\\text{NaHCO}_3(aq)$ 反應時，僅**羧基（$-\\text{COOH}$）**能反應（酚基酸性弱於碳酸不反應），故每莫耳柳酸消耗 **$1\\ \\text{mol}\\ \\text{NaHCO}_3$**。\n   - 與 $\\text{NaOH}(aq)$ 反應時，**羧基（$-\\text{COOH}$）**與**酚基（$-\\text{OH}$）**皆可中和成鈉鹽，故每莫耳柳酸共消耗 **$2\\ \\text{mol}\\ \\text{NaOH}$**。\n2. **純度／反應完全度檢驗**：\n   - 柳酸轉變為阿斯匹靈時，原本的酚基（$-\\text{OH}$）已被乙醯化轉為酯基（$-\\text{OCOCH}_3$）。\n   - 取產物加入幾滴 **$\\text{FeCl}_3(aq)$**，若溶液**不呈現紫色**，表示已無未反應的柳酸殘留。",
@@ -189,7 +193,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-stereoisomers",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-2-2：立體異構物比較示意圖（左：順/反-2-丁烯幾何異構；右：乳酸對掌中心之鏡像異構）",
           "alt_text": "左側呈現順-2-丁烯與反-2-丁烯雙鍵兩側甲基位置差異；右側呈現乳酸中心碳連接四個不同基團且左右互為不可重疊鏡像",
@@ -212,7 +216,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-03",
+          "example_id": "e2-1",
           "title": "範例 3：利用不飽和度枚舉 $\\text{C}_3\\text{H}_6\\text{O}_2$ 的所有穩定構造異構物",
           "problem_md": "某化合物分子式為 $\\text{C}_3\\text{H}_6\\text{O}_2$，且題幹限定結構不含不穩定的過氧化物（$-\\text{O}-\\text{O}-$）及烯醇（$\\text{C}=\\text{C}-\\text{OH}$）。試計算其不飽和度，並列出所有可能屬於**羧酸**與**酯類**的構造異構物。",
           "hint_md": "先算 $\\text{IHD} = 3 + 1 - \\frac{6}{2} = 1$，代表分子必有一個 $\\text{C}=\\text{O}$ 雙鍵或環。",
@@ -220,7 +224,7 @@
           "answer_md": "不飽和度 $1$；丙酸、甲酸乙酯、乙酸甲酯，共 $3$ 種"
         },
         {
-          "example_id": "ex-04",
+          "example_id": "e2-2",
           "title": "範例 4：判斷分子中的手性碳數目與順反異構可能性",
           "problem_md": "已知某有機分子的結構簡式為：$\\text{CH}_3-\\text{CH}=\\text{CH}-\\text{CH}(\\text{OH})-\\text{CH}_2\\text{CH}_3$（即 $4$-己烯-$3$-醇）。\n(1) 該分子含有幾個手性碳（對掌中心）？\n(2) 此分子同時考慮幾何異構與光學異構，理論上共有幾種立體異構物？",
           "solution_md": "1. **逐一檢查各碳原子連接基團**：\n   - $\\text{C}1$（$-\\text{CH}_3$）、$\\text{C}2$ 與 $\\text{C}3$（$sp^2$ 雙鍵碳）、$\\text{C}5$（$-\\text{CH}_2-$）、$\\text{C}6$（$-\\text{CH}_3$）皆未連接四個相異基團。\n   - **$\\text{C}4$（$-\\text{CH}(\\text{OH})-$）**分別連接：$-\\text{H}$、$-\\text{OH}$、$-\\text{CH}_2\\text{CH}_3$ 與 $-\\text{CH}=\\text{CHCH}_3$ 四個完全不同的基團，故含有 **$1$ 個手性碳**。\n2. **計算立體異構物總數**：\n   - $\\text{C}2=\\text{C}3$ 雙鍵兩端各接不同基團（$-\\text{H}$ 與 $-\\text{CH}_3$；$-\\text{H}$ 與 $-\\text{CH}(\\text{OH})\\text{CH}_2\\text{CH}_3$），故可產生 **順式 / 反式** $2$ 種幾何組態。\n   - 每個幾何組態的 $\\text{C}4$ 手性碳各有 $R$ / $S$（或右旋 / 左旋）$2$ 種光學組態。\n   - 因此總立體異構物數為 $2 \\times 2 = 4$ 種。",
@@ -287,7 +291,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-polymer-structure",
+          "visual_id": "v3-1",
           "kind": "svg",
           "caption": "圖 1-2-3：熱塑性聚合物（線狀／支鏈）與熱固性聚合物（網狀交聯）之微觀結構與性質比較",
           "alt_text": "左側為線狀及支鏈狀聚合物分子鏈相互平行堆疊但無共價交聯，加熱可軟化重塑；右側為網狀聚合物各鏈間以共價鍵交聯成三維結構，加熱不會熔化",
@@ -310,7 +314,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-05",
+          "example_id": "e3-1",
           "title": "範例 5：由聚合物重複單元反推單體與計算縮合聚合分子量",
           "problem_md": "保特瓶材質 **PET（聚對苯二甲酸乙二酯）**的重複結構單元為：\n$$-[\\text{O}-\\text{CH}_2-\\text{CH}_2-\\text{O}-\\text{CO}-\\text{C}_6\\text{H}_4-\\text{CO}]-$$\n(1) 請寫出合成 PET 的兩種單體名稱與化學式，並指出此反應屬於加成聚合或縮合聚合。\n(2) 若某批 PET 的平均分子量約為 $2.88 \\times 10^4\\ \\text{g/mol}$，則其平均聚合度 $n$ 約為多少？（原子量：$\\text{C}=12$、$\\text{H}=1$、$\\text{O}=16$）",
           "hint_md": "從重複單元中的酯基 $-\\text{CO}-\\text{O}-$ 切斷，酸端補回 $-\\text{OH}$，醇端補回 $-\\text{H}$。",
@@ -318,7 +322,7 @@
           "answer_md": "(1) 單體為乙二醇與對苯二甲酸，屬縮合聚合；(2) $n=150$"
         },
         {
-          "example_id": "ex-06",
+          "example_id": "e3-2",
           "title": "範例 6：三肽縮合脫水與胺基酸酸鹼兩性離子分析",
           "problem_md": "甘胺酸（$\\text{H}_2\\text{N}-\\text{CH}_2-\\text{COOH}$，分子量 $75$）與丙胺酸（$\\text{H}_2\\text{N}-\\text{CH}(\\text{CH}_3)-\\text{COOH}$，分子量 $89$）為兩種常見 $\\alpha$-胺基酸。\n(1) 若將 $2$ 分子甘胺酸與 $1$ 分子丙胺酸縮合形成一條直線型「三肽」，此過程共脫去幾分子水？所得三肽的分子量為何？\n(2) 兩者分子在中性純水中主要以何種結構存在？",
           "solution_md": "1. **三肽形成與分子量計算**：\n   - $3$ 個胺基酸以直線連結會形成 $3 - 1 = 2$ 個胜肽鍵（$-\\text{CONH}-$），因此共脫去 **$2$ 分子 $\\text{H}_2\\text{O}$**（$2 \\times 18 = 36$）。\n   - 三肽分子量為單體總和扣除脫去水分子重：\n$$M_{\\text{三肽}} = (2 \\times 75 + 89) - 36 = 239 - 36 = 203$$\n2. **水溶液存在型態**：\n   - 在中性水溶液中，羧基質子轉移至胺基上，主要以同時帶正負電荷的**兩性離子**（如 $^+\\text{H}_3\\text{N}-\\text{CH}_2-\\text{COO}^-$）形式存在，因此熔點較高且易溶於水。",
@@ -329,7 +333,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列哪一組試劑可以用來明確區分「乙酸（$\\text{CH}_3\\text{COOH}$）」與「苯酚（$\\text{C}_6\\text{H}_5\\text{OH}$）」兩種水溶液？",
@@ -344,7 +348,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-02",
+      "exercise_id": "ex2",
       "type": "single_choice",
       "level": "basic",
       "question_md": "下列有機化合物中，何者具有**順反（幾何）異構物**？",
@@ -359,7 +363,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-03",
+      "exercise_id": "ex3",
       "type": "multi_choice",
       "level": "intermediate",
       "question_md": "關於合成聚合物性質與反應的敘述，下列哪些**正確**？（應選兩項）",
@@ -375,7 +379,7 @@
       "answer_type": "multi_choice"
     },
     {
-      "exercise_id": "q-04",
+      "exercise_id": "ex4",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "下列有機分子中，何者分子結構內含有**手性碳（對掌中心）**，因此具有鏡像（光學）異構物？",
@@ -390,7 +394,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-05",
+      "exercise_id": "ex5",
       "type": "calculation",
       "level": "intermediate",
       "question_md": "已知某線狀聚氯乙烯（PVC，單體為 $\\text{CH}_2=\\text{CHCl}$，原子量：$\\text{C}=12$、$\\text{H}=1$、$\\text{Cl}=35.5$）樣品的平均分子量測得為 $5.00 \\times 10^4\\ \\text{g/mol}$，試求此聚氯乙烯的平均聚合度（四捨五入取整數）。",

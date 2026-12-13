@@ -4,7 +4,8 @@
   "meta": {
     "stage": "senior_high",
     "grade": 12,
-    "semester": "選修上",
+    "semester": "上",
+    "course_type": "加深加廣選修",
     "subject": "math",
     "subject_name": "數學",
     "unit_code": "1",
@@ -23,11 +24,13 @@
       "旋轉體體積",
       "108課綱"
     ],
-    "estimated_minutes": 55
+    "estimated_minutes": 45
   },
   "prerequisites": [
     "sh-12-math-01-01",
-    "sh-12-math-01-02",
+    "sh-12-math-01-02"
+  ],
+  "prerequisite_notes": [
     "Σ 求和公式（一次方、平方、立方和）"
   ],
   "concepts": [
@@ -73,14 +76,14 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-riemann-sum",
+          "visual_id": "v1-1",
           "kind": "svg",
           "caption": "圖 1-3-1：遞增函數在 [a, b] 上的下和 Lₙ（藍色實心矩形）與上和 Uₙ（含橘色虛線框）隨 n → ∞ 夾擠出定積分",
           "alt_text": "遞增曲線下方繪製 6 個藍色左端點矩形表示下和，上方多出的橘色虛線矩形表示上和與下和的差值",
           "code": "<svg viewBox=\"0 0 430 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;font-family:sans-serif;\">\n  <!-- Lower sum rectangles (left endpoints) -->\n  <rect x=\"90\" y=\"163.8\" width=\"45\" height=\"31.2\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/>\n  <rect x=\"135\" y=\"157.7\" width=\"45\" height=\"37.3\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/>\n  <rect x=\"180\" y=\"146.3\" width=\"45\" height=\"48.7\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/>\n  <rect x=\"225\" y=\"129.6\" width=\"45\" height=\"65.4\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/>\n  <rect x=\"270\" y=\"107.7\" width=\"45\" height=\"87.3\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/>\n  <rect x=\"315\" y=\"80.5\" width=\"45\" height=\"114.5\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/>\n  <!-- Upper sum excess caps (right endpoints) -->\n  <rect x=\"90\" y=\"157.7\" width=\"45\" height=\"6.1\" fill=\"#fef3c7\" fill-opacity=\"0.7\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"135\" y=\"146.3\" width=\"45\" height=\"11.4\" fill=\"#fef3c7\" fill-opacity=\"0.7\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"180\" y=\"129.6\" width=\"45\" height=\"16.7\" fill=\"#fef3c7\" fill-opacity=\"0.7\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"225\" y=\"107.7\" width=\"45\" height=\"21.9\" fill=\"#fef3c7\" fill-opacity=\"0.7\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"270\" y=\"80.5\" width=\"45\" height=\"27.2\" fill=\"#fef3c7\" fill-opacity=\"0.7\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"315\" y=\"48.0\" width=\"45\" height=\"32.5\" fill=\"#fef3c7\" fill-opacity=\"0.7\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>\n  <!-- Axes -->\n  <line x1=\"45\" y1=\"195\" x2=\"395\" y2=\"195\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <line x1=\"45\" y1=\"195\" x2=\"45\" y2=\"22\" stroke=\"#1f2937\" stroke-width=\"2\"/>\n  <polygon points=\"395,191 404,195 395,199\" fill=\"#1f2937\"/>\n  <polygon points=\"41,22 45,13 49,22\" fill=\"#1f2937\"/>\n  <!-- Curve y = 165 - 0.0013*(x-60)^2 -->\n  <polyline points=\"60.0,165.0 90.0,163.8 112.5,161.4 135.0,157.7 157.5,152.6 180.0,146.3 202.5,138.6 225.0,129.6 247.5,119.3 270.0,107.7 292.5,94.8 315.0,80.5 337.5,64.9 360.0,48.0 375.0,36.0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.6\"/>\n  <!-- Labels -->\n  <text x=\"408\" y=\"199\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">x</text>\n  <text x=\"53\" y=\"20\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\">y</text>\n  <text x=\"90\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">a</text>\n  <text x=\"360\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1f2937\">b</text>\n  <text x=\"247.5\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">Δx = (b-a)/n</text>\n  <text x=\"65\" y=\"42\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">藍色實心：下和 Lₙ</text>\n  <text x=\"65\" y=\"62\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">橘色虛線框：上和 Uₙ 誤差 (f(b)-f(a))Δx</text>\n  <text x=\"365\" y=\"30\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">y = f(x)</text>\n</svg>"
         },
         {
-          "visual_id": "vis-ftc-bridge",
+          "visual_id": "v1-2",
           "kind": "mermaid",
           "caption": "圖 1-3-2：微積分基本定理將「切線斜率（微分）」與「曲線下面積（積分）」建立互逆關係",
           "alt_text": "黎曼和極限定義定積分，透過反導函數建立微積分基本定理連結導數與積分的流程圖",
@@ -99,7 +102,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-13-01",
+          "example_id": "e1-1",
           "title": "範例 1：利用定積分求黎曼和型無窮級數極限",
           "problem_md": "求極限 $\\lim_{n\\to\\infty}\\frac{1}{n}\\left[\\left(1 + \\frac{1}{n}\\right)^2 + \\left(1 + \\frac{2}{n}\\right)^2 + \\cdots + \\left(1 + \\frac{n}{n}\\right)^2\\right]$。",
           "hint_md": "先寫成 $\\Sigma$ 求和形式，將 $\\frac{k}{n}$ 對應為 $x$，或將 $1 + \\frac{k}{n}$ 對應為 $[1, 2]$ 區間的 $x$。",
@@ -107,7 +110,7 @@
           "answer_md": "$\\dfrac{7}{3}$"
         },
         {
-          "example_id": "ex-13-02",
+          "example_id": "e1-2",
           "title": "範例 2：變上限積分方程式與對稱區間奇偶函數",
           "problem_md": "(1) 計算定積分 $\\int_{-2}^{2} (5x^3 - 3x^2 + 4x + 6)\\,dx$。\n(2) 已知連續函數 $f(x)$ 滿足 $\\int_1^x f(t)\\,dt = x^3 - 2x^2 + ax$，求實數 $a$ 與函數 $f(x)$。",
           "hint_md": "(1) 先利用奇偶函數對稱性質消去奇次項；(2) 先代 $x=1$ 使左式為 $0$ 求 $a$，再兩邊對 $x$ 微分求 $f(x)$。",
@@ -163,7 +166,7 @@
       ],
       "visuals": [
         {
-          "visual_id": "vis-area-between-curves",
+          "visual_id": "v2-1",
           "kind": "svg",
           "caption": "圖 1-3-3：拋物線 y = 4 - x² 與直線 y = x + 2 所圍封閉面積，以寬度 dx、高度 f(x) - g(x) 的鉛直微元累加而成",
           "alt_text": "開口向下的拋物線與斜直線交於 x=-2 與 x=1 兩點，中間淡青色陰影區域並標示一鉛直微元矩形",
@@ -182,7 +185,7 @@
       ],
       "worked_examples": [
         {
-          "example_id": "ex-13-03",
+          "example_id": "e2-1",
           "title": "範例 3：拋物線與直線所圍封閉區域面積",
           "problem_md": "求拋物線 $y = 4 - x^2$ 與直線 $y = x + 2$ 所圍成封閉區域的面積。",
           "hint_md": "先聯立求兩交點之 $x$ 坐標，確認在區間內拋物線在直線上上方，再計算定積分（亦可用 $\\frac{|a|}{6}(\\beta - \\alpha)^3$ 驗算）。",
@@ -190,7 +193,7 @@
           "answer_md": "$\\dfrac{9}{2}$"
         },
         {
-          "example_id": "ex-13-04",
+          "example_id": "e2-2",
           "title": "範例 4：圓錐旋轉體體積（數甲圓盤法推導圓錐體積公式）",
           "problem_md": "試將連接原點 $(0, 0)$ 與點 $(h, r)$（$h > 0, r > 0$）的線段繞 $x$ 軸旋轉一圈，利用定積分求所得直圓錐的體積。",
           "hint_md": "先寫出直線方程式 $y = \\frac{r}{h}x$，再套用繞 $x$ 軸旋轉體體積公式 $V = \\pi\\int_0^h [f(x)]^2\\,dx$。",
@@ -202,7 +205,7 @@
   ],
   "exercises": [
     {
-      "exercise_id": "q-13-01",
+      "exercise_id": "ex1",
       "type": "single_choice",
       "level": "basic",
       "question_md": "求定積分 $\\int_1^3 (3x^2 - 4x + 2)\\,dx$ 的值為何？",
@@ -217,7 +220,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-13-02",
+      "exercise_id": "ex2",
       "type": "fill_in",
       "level": "intermediate",
       "question_md": "利用定積分求極限 $\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{k=1}^{n}\\left(\\frac{k}{n}\\right)^3$ 的值。",
@@ -227,7 +230,7 @@
       "answer_display": "$\\dfrac{1}{4}$"
     },
     {
-      "exercise_id": "q-13-03",
+      "exercise_id": "ex3",
       "type": "single_choice",
       "level": "intermediate",
       "question_md": "曲線 $y = x^2 - 4$ 與 $x$ 軸及直線 $x = 0, x = 3$ 所圍成區域的總面積為何？",
@@ -242,7 +245,7 @@
       "answer_type": "single_choice"
     },
     {
-      "exercise_id": "q-13-04",
+      "exercise_id": "ex4",
       "type": "calculation",
       "level": "advanced",
       "question_md": "（數甲）求由拋物線 $y = x^2$ 與水平線 $y = 4$ 所圍成的平面區域，繞 $x$ 軸旋轉一圈所得旋轉體的體積。",
