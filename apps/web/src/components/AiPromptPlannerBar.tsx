@@ -29,12 +29,6 @@ interface AiPromptPlannerBarProps {
   onConfirmCreate: (payload: CreateHandoutSubmitPayload & { avoidPracticed?: boolean }) => Promise<void>;
 }
 
-const EXAMPLE_PROMPTS = [
-  '國八上數學 1-1 和 1-2 隨堂考，20 題，選擇 12、填充 5、計算 3，偏基礎',
-  '國七數學 1-2 正負數加減觀念講義，含例題與基礎練習',
-  '國八自然 1-1 質量與密度複習考卷，A4 雙欄 15 題',
-];
-
 const LEVEL_LABELS: Array<{ id: ExerciseLevel; label: string }> = [
   { id: 'basic', label: '基礎' },
   { id: 'intermediate', label: '中等' },
@@ -155,36 +149,19 @@ export function AiPromptPlannerBar({
           }}
           placeholder="輸入需求，例：幫我出國八數學 1-1 和 1-2 的隨堂考，20 題偏基礎，給 801 班"
           data-ai-prompt-input=""
-          className="h-10 flex-1 border border-slate-300 bg-slate-50 px-3 text-sm focus:border-[#12766e] focus:bg-white focus:outline-none"
+          className="h-10 w-full min-w-0 flex-none sm:flex-1 border border-slate-300 bg-slate-50 px-3 text-sm focus:border-[#12766e] focus:bg-white focus:outline-none"
         />
         <Button
           type="button"
           disabled={!prompt.trim() || planning}
           onClick={() => void handlePlan()}
           data-ai-plan-btn=""
-          className="h-10 shrink-0 justify-center"
+          className="h-10 w-full sm:w-auto shrink-0 justify-center"
         >
           <Send className="h-4 w-4" />
           {planning ? '規劃中…' : 'AI 規劃規格'}
         </Button>
       </div>
-
-      {/* Quick preset prompts */}
-      {!spec && (
-        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] text-slate-500">試試看：</span>
-          {EXAMPLE_PROMPTS.map((ex) => (
-            <button
-              key={ex}
-              type="button"
-              onClick={() => void handlePlan(ex)}
-              className="border border-slate-300 bg-slate-50 px-2 py-0.5 text-[11px] text-slate-700 hover:border-[#12766e] hover:text-[#12766e] cursor-pointer text-left"
-            >
-              {ex}
-            </button>
-          ))}
-        </div>
-      )}
 
       {error && (
         <div className="mt-2 border border-rose-300 bg-rose-50 px-3 py-2 text-xs text-rose-700">

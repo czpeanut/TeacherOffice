@@ -439,8 +439,8 @@ export function App() {
           aria-label="施測對象設定"
           data-home-audience-bar=""
         >
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 min-w-0 flex-none sm:flex-1">
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-800 shrink-0">
                 <Users className="h-4 w-4 text-[#12766e]" />
                 施測對象
@@ -450,7 +450,7 @@ export function App() {
                 value={selectedAudience}
                 onChange={(e) => updateSelectedAudience(e.target.value)}
                 data-home-audience-select=""
-                className="h-9 min-w-[190px] flex-1 sm:flex-initial border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900 focus:border-[#12766e] focus:outline-none"
+                className="h-9 min-w-0 flex-1 sm:flex-initial sm:min-w-[190px] border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900 focus:border-[#12766e] focus:outline-none"
               >
                 <option value="">不選擇對象（不記錄班級）</option>
                 {audiences.map((aud) => {
@@ -467,7 +467,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => updateSelectedAudience('')}
-                  className="border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-600 hover:border-slate-900 hover:text-slate-900 cursor-pointer"
+                  className="shrink-0 border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-600 hover:border-slate-900 hover:text-slate-900 cursor-pointer"
                 >
                   取消選取
                 </button>
@@ -476,7 +476,7 @@ export function App() {
 
             <div className="flex flex-wrap items-center gap-2">
               {quickAddOpen ? (
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
                   <input
                     type="text"
                     autoFocus
@@ -501,7 +501,7 @@ export function App() {
                     }}
                     placeholder="輸入班級名稱，如 801"
                     data-home-audience-add-input=""
-                    className="h-9 w-40 border border-slate-900 bg-white px-2.5 text-sm focus:outline-none"
+                    className="h-9 min-w-0 flex-1 sm:w-40 sm:flex-none border border-slate-900 bg-white px-2.5 text-sm focus:outline-none"
                   />
                   <Button
                     type="button"
