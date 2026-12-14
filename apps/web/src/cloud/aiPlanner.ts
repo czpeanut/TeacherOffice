@@ -317,6 +317,21 @@ function localHeuristicPlan(
   };
 }
 
+async function extractEdgeError(error: unknown, data: unknown): Promise<string> {
+  if (error) {
+    const errObj = error as { message?: string; context?: Response };
+    const ctx = errObj.context;
+    if (ctx && typeof ctx.text === 'function') {
+      const bodyText = await ctx.text().catch(() => '');
+      return `HTTP ${ctx.status} ${bodyText || errObj.message || ''}`.trim();
+    }
+    return errObj.message || String(error);
+  }
+  const d = data as { error?: string; detail?: string } | null;
+  if (d?.error) return `${d.error}${d.detail ? `: ${d.detail}` : ''}`;
+  return 'unknown_error';
+}
+
 export async function generateAiPlan(params: {
   prompt: string;
   selectedAudience: string;
@@ -324,10 +339,149 @@ export async function generateAiPlan(params: {
   getBackend?: () => Promise<SupabaseBackend>;
 }): Promise<AiPlannedSpec> {
   const { prompt, selectedAudience, bank, getBackend } = params;
-  const hints = detectHintsFromPrompt(prompt);
-
   const index = await fetchTextbookIndex();
   const allModules = flattenTextbookIndex(index);
+
+  let fallbackReason: string | undefined;
+
+  // Step 1 & 2: Gemini-first 2-step planning when signed in
+  if (getBackend && bank.state === 'ready') {
+    try {
+      const backend = await getBackend();
+
+      // Step 1: Let Gemini classify intent (docMode, subject, stage, grade, publisher, counts, layout)
+      const classifyRes = await backend.client.functions.invoke('ai-plan', {
+        body: { mode: 'classify', prompt, selectedAudience },
+      });
+
+      if (!classifyRes.error && classifyRes.data?.plan) {
+        const intent = classifyRes.data.plan;
+        const subject = (intent.subject as Subject) || 'math';
+        const grade = Number(intent.grade) || (intent.stage === 'senior_high' ? 10 : 8);
+        const stage: 'junior_high' | 'senior_high' =
+          intent.stage === 'senior_high' || grade >= 10 ? 'senior_high' : 'junior_high';
+        const publisher = String(intent.publisher ?? '').trim();
+
+        // Load FULL catalog for the classified stage + subject (no keyword guessing!)
+        const stageModules = allModules.filter((m) => m.subject === subject && m.stage === stage);
+        const catalogModules =
+          stageModules.length > 0 ? stageModules : allModules.filter((m) => m.subject === subject);
+
+        const gradesToLoad = stage === 'senior_high' ? [10, 11, 12] : [7, 8, 9];
+        const lists = await Promise.all(gradesToLoad.map((g) => bank.source.index(g).catch(() => [])));
+        let catalogBank = lists.flat().filter((u) => normalizeSubjectCode(u.subj) === subject);
+        if (publisher) {
+          const pubFiltered = catalogBank.filter((u) => u.pub.includes(publisher));
+          if (pubFiltered.length > 0) catalogBank = pubFiltered;
+        }
+        // Sort matching grade first, keep compact list
+        catalogBank.sort((a, b) => (a.g === grade ? 0 : 1) - (b.g === grade ? 0 : 1));
+        const bankForSelect = catalogBank.slice(0, 120);
+
+        // Step 2: Let Gemini pick exact module paths & bank unit IDs from the full stage+subject catalog
+        const selectRes = await backend.client.functions.invoke('ai-plan', {
+          body: {
+            mode: 'select',
+            prompt,
+            intent: { docMode: intent.docMode, subject, stage, grade, publisher },
+            textbookModules: catalogModules.map((m) => ({
+              id: m.id,
+              path: m.path,
+              grade: m.grade,
+              subject: m.subject,
+              title: m.title,
+            })),
+            bankUnits: bankForSelect.map((u) => ({
+              id: u.id,
+              grade: u.g,
+              subject: u.subj,
+              publisher: u.pub,
+              chapter: `${u.code} ${u.title}`.trim(),
+            })),
+          },
+        });
+
+        if (!selectRes.error && selectRes.data?.plan) {
+          const sel = selectRes.data.plan;
+          const typeCounts: Partial<Record<ExerciseType, number>> = {};
+          if (Number(intent.singleChoice) > 0) typeCounts.single_choice = Number(intent.singleChoice);
+          if (Number(intent.multiChoice) > 0) typeCounts.multi_choice = Number(intent.multiChoice);
+          if (Number(intent.fillIn) > 0) typeCounts.fill_in = Number(intent.fillIn);
+          if (Number(intent.shortAnswer) > 0) typeCounts.short_answer = Number(intent.shortAnswer);
+          if (Number(intent.calculation) > 0) typeCounts.calculation = Number(intent.calculation);
+
+          const validPaths = new Set(allModules.map((m) => m.path));
+          const validBankIds = new Set(catalogBank.map((u) => u.id));
+          const selectedModulePaths = Array.isArray(sel.selectedModulePaths)
+            ? sel.selectedModulePaths.filter((x: string) => validPaths.has(x))
+            : [];
+          const bankUnitIds = Array.isArray(sel.bankUnitIds)
+            ? sel.bankUnitIds.filter((x: string) => validBankIds.has(x))
+            : [];
+
+          const selectedPathSet = new Set(selectedModulePaths);
+          const uiModules = [
+            ...allModules.filter((m) => selectedPathSet.has(m.path)),
+            ...catalogModules.filter((m) => !selectedPathSet.has(m.path)),
+          ].slice(0, 30);
+
+          const selectedBankSet = new Set(bankUnitIds);
+          const uiBankUnits = [
+            ...catalogBank.filter((u) => selectedBankSet.has(u.id)),
+            ...catalogBank.filter((u) => !selectedBankSet.has(u.id)),
+          ].slice(0, 30);
+
+          const u1 = classifyRes.data.usage ?? { promptTokens: 0, candidatesTokens: 0 };
+          const u2 = selectRes.data.usage ?? { promptTokens: 0, candidatesTokens: 0 };
+
+          return {
+            source: 'gemini',
+            model: selectRes.data.model ?? classifyRes.data.model ?? 'gemini-3.5-flash-lite',
+            usage: {
+              promptTokens: (u1.promptTokens ?? 0) + (u2.promptTokens ?? 0),
+              candidatesTokens: (u1.candidatesTokens ?? 0) + (u2.candidatesTokens ?? 0),
+            },
+            docMode: intent.docMode === 'exam' ? 'exam' : 'handout',
+            title: String(sel.title || intent.title || 'AI 規劃講義'),
+            subject,
+            grade,
+            stage,
+            layout: intent.layout ?? (intent.docMode === 'exam' ? 'exam-single' : 'handout'),
+            styleTheme: intent.styleTheme ?? 'buxiban',
+            audience: String(intent.audience ?? selectedAudience ?? '').trim(),
+            selectedModulePaths,
+            bankUnitIds,
+            examLevels:
+              Array.isArray(intent.examLevels) && intent.examLevels.length > 0
+                ? intent.examLevels
+                : ['basic', 'intermediate'],
+            examTypeCounts: typeCounts,
+            includeExamples: intent.includeExamples !== false,
+            includeBasicExercises: intent.includeBasicExercises !== false,
+            includeDetail: Boolean(intent.includeDetail),
+            avoidPracticed: intent.avoidPracticed !== false,
+            reasoning: String(sel.reasoning || intent.reasoning || ''),
+            warnings: Array.from(
+              new Set([
+                ...(Array.isArray(intent.warnings) ? intent.warnings.map(String) : []),
+                ...(Array.isArray(sel.warnings) ? sel.warnings.map(String) : []),
+              ]),
+            ),
+            candidateModules: uiModules,
+            candidateBankUnits: uiBankUnits,
+          };
+        }
+        fallbackReason = await extractEdgeError(selectRes.error, selectRes.data);
+      } else {
+        fallbackReason = await extractEdgeError(classifyRes.error, classifyRes.data);
+      }
+    } catch (err) {
+      fallbackReason = err instanceof Error ? err.message : String(err);
+    }
+  }
+
+  // Offline / unauthenticated / error fallback only
+  const hints = detectHintsFromPrompt(prompt);
   const candidateModules = filterModulesForPrompt(
     allModules,
     hints.grade,
@@ -336,15 +490,10 @@ export async function generateAiPlan(params: {
     hints.sectionCodes,
   );
   const promptKeywords = extractPromptKeywords(prompt);
-
   let candidateBankUnits: OleqsBankUnitMeta[] = [];
   if (bank.state === 'ready') {
     const gradesToLoad =
-      hints.grade && hints.grade >= 10
-        ? [10, 11, 12]
-        : hints.grade
-          ? [hints.grade]
-          : [8, 10, 11];
+      hints.grade && hints.grade >= 10 ? [10, 11, 12] : hints.grade ? [hints.grade] : [8, 10, 11];
     try {
       const lists = await Promise.all(gradesToLoad.map((g) => bank.source.index(g).catch(() => [])));
       const bankList = lists.flat();
@@ -352,119 +501,16 @@ export async function generateAiPlan(params: {
         ? bankList.filter((u) => normalizeSubjectCode(u.subj) === hints.subject)
         : bankList;
       if (pool.length === 0) pool = bankList;
-
-      const scoredBank = pool.map((u) => {
-        const text = `${u.code} ${u.title} ${u.ch} ${u.book}`;
-        let score = scoreTextByKeywords(text, promptKeywords, hints.sectionCodes);
-        if (hints.publisher && u.pub.includes(hints.publisher)) score += 12;
-        if (hints.grade && u.g === hints.grade) score += 5;
-        return { u, score };
-      });
-      scoredBank.sort((a, b) => b.score - a.score);
-      candidateBankUnits = scoredBank.slice(0, 35).map((x) => x.u);
+      candidateBankUnits = pool
+        .map((u) => ({
+          u,
+          score: scoreTextByKeywords(`${u.code} ${u.title} ${u.ch} ${u.book}`, promptKeywords, hints.sectionCodes),
+        }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 30)
+        .map((x) => x.u);
     } catch {
       candidateBankUnits = [];
-    }
-  }
-
-  let fallbackReason: string | undefined;
-
-  // Try Supabase Edge Function (Gemini) when signed in
-  if (getBackend && bank.state === 'ready') {
-    try {
-      const backend = await getBackend();
-      const { data, error } = await backend.client.functions.invoke('ai-plan', {
-        body: {
-          prompt,
-          selectedAudience,
-          textbookModules: candidateModules.map((m) => ({
-            id: m.id,
-            path: m.path,
-            grade: m.grade,
-            subject: m.subject,
-            title: m.title,
-          })),
-          bankUnits: candidateBankUnits.map((u) => ({
-            id: u.id,
-            grade: u.g,
-            subject: u.subj,
-            publisher: u.pub,
-            chapter: `${u.code} ${u.title}`.trim(),
-          })),
-        },
-      });
-
-      if (!error && data?.plan) {
-        const p = data.plan;
-        const grade = Number(p.grade) || hints.grade || 8;
-        const subject = (p.subject as Subject) || hints.subject || 'math';
-        const typeCounts: Partial<Record<ExerciseType, number>> = {};
-        if (Number(p.singleChoice) > 0) typeCounts.single_choice = Number(p.singleChoice);
-        if (Number(p.multiChoice) > 0) typeCounts.multi_choice = Number(p.multiChoice);
-        if (Number(p.fillIn) > 0) typeCounts.fill_in = Number(p.fillIn);
-        if (Number(p.shortAnswer) > 0) typeCounts.short_answer = Number(p.shortAnswer);
-        if (Number(p.calculation) > 0) typeCounts.calculation = Number(p.calculation);
-
-        const validPaths = new Set(allModules.map((m) => m.path));
-        const validBankIds = new Set(candidateBankUnits.map((u) => u.id));
-        const selectedModulePaths = Array.isArray(p.selectedModulePaths)
-          ? p.selectedModulePaths.filter((x: string) => validPaths.has(x))
-          : [];
-        const bankUnitIds = Array.isArray(p.bankUnitIds)
-          ? p.bankUnitIds.filter((x: string) => validBankIds.has(x))
-          : [];
-
-        const selectedPathSet = new Set(selectedModulePaths);
-        const uiModules = [
-          ...allModules.filter((m) => selectedPathSet.has(m.path)),
-          ...candidateModules.filter((m) => !selectedPathSet.has(m.path) && m.subject === subject),
-        ].slice(0, 24);
-
-        const selectedBankSet = new Set(bankUnitIds);
-        const uiBankUnits = [
-          ...candidateBankUnits.filter((u) => selectedBankSet.has(u.id)),
-          ...candidateBankUnits.filter((u) => !selectedBankSet.has(u.id) && normalizeSubjectCode(u.subj) === subject),
-        ].slice(0, 24);
-
-        return {
-          source: 'gemini',
-          model: data.model ?? 'gemini-3.5-flash-lite',
-          usage: data.usage,
-          docMode: p.docMode === 'exam' ? 'exam' : 'handout',
-          title: String(p.title || 'AI 規劃講義'),
-          subject,
-          grade,
-          stage: grade >= 10 ? 'senior_high' : 'junior_high',
-          layout: p.layout ?? (p.docMode === 'exam' ? 'exam-single' : 'handout'),
-          styleTheme: p.styleTheme ?? 'buxiban',
-          audience: String(p.audience ?? selectedAudience ?? '').trim(),
-          selectedModulePaths,
-          bankUnitIds,
-          examLevels: Array.isArray(p.examLevels) && p.examLevels.length > 0 ? p.examLevels : ['basic', 'intermediate'],
-          examTypeCounts: typeCounts,
-          includeExamples: p.includeExamples !== false,
-          includeBasicExercises: p.includeBasicExercises !== false,
-          includeDetail: Boolean(p.includeDetail),
-          avoidPracticed: p.avoidPracticed !== false,
-          reasoning: String(p.reasoning ?? ''),
-          warnings: Array.isArray(p.warnings) ? p.warnings.map(String) : [],
-          candidateModules: uiModules,
-          candidateBankUnits: uiBankUnits,
-        };
-      }
-      if (error) {
-        const ctx = (error as { context?: Response }).context;
-        if (ctx && typeof ctx.text === 'function') {
-          const bodyText = await ctx.text().catch(() => '');
-          fallbackReason = `HTTP ${ctx.status} ${bodyText || error.message}`;
-        } else {
-          fallbackReason = error.message;
-        }
-      } else if (data?.error) {
-        fallbackReason = `${data.error}${data.detail ? `: ${data.detail}` : ''}`;
-      }
-    } catch (err) {
-      fallbackReason = err instanceof Error ? err.message : String(err);
     }
   }
 
