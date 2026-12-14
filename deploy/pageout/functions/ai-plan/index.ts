@@ -248,8 +248,10 @@ Deno.serve(async (req) => {
         '4. layout：exam 預設 exam-single（雙欄小考選 exam-a4，B4 段考選 exam-b4）；handout 預設 handout。',
         '5. examLevels：未指定難度預設 ["basic", "intermediate"]；偏基礎 ["basic"]；進階／資優 ["intermediate", "advanced"]。',
         '6. 題型題數（singleChoice, multiChoice, fillIn, shortAnswer, calculation, trueFalse）：若為 exam 且未指定題數，預設出約 12–15 題合理配比；若為 handout 題數皆為 0。',
-        '7. avoidPracticed：預設 true（除非老師說不避開寫過的）。',
-        '8. publisher：若老師有提到康軒／翰林／南一／龍騰／三民／泰宇則填入，否則空字串。',
+        '7. includeDetail：預設為 false（只出題目與簡答）；只有當老師明確要求「附詳解／含詳解／附解析」時才設為 true。',
+        '8. avoidPracticed：預設 true（除非老師說不避開寫過的）。',
+        '9. publisher：若老師有提到康軒／翰林／南一／龍騰／三民／泰宇則填入，否則空字串。',
+        '10. warnings：此步驟尚未載入題庫清單，請固定回傳空陣列 []，勿警告題庫為空。',
       ].join('\n');
 
       const userContent = [

@@ -376,7 +376,7 @@ export async function generateAiPlan(params: {
         }
         // Sort matching grade first, keep compact list
         catalogBank.sort((a, b) => (a.g === grade ? 0 : 1) - (b.g === grade ? 0 : 1));
-        const bankForSelect = catalogBank.slice(0, 120);
+        const bankForSelect = catalogBank.slice(0, 60);
 
         // Step 2: Let Gemini pick exact module paths & bank unit IDs from the full stage+subject catalog
         const selectRes = await backend.client.functions.invoke('ai-plan', {
@@ -458,15 +458,10 @@ export async function generateAiPlan(params: {
             examTypeCounts: typeCounts,
             includeExamples: intent.includeExamples !== false,
             includeBasicExercises: intent.includeBasicExercises !== false,
-            includeDetail: Boolean(intent.includeDetail),
+            includeDetail: /詳解|解析|含過程/.test(prompt) ? Boolean(intent.includeDetail) : false,
             avoidPracticed: intent.avoidPracticed !== false,
             reasoning: String(sel.reasoning || intent.reasoning || ''),
-            warnings: Array.from(
-              new Set([
-                ...(Array.isArray(intent.warnings) ? intent.warnings.map(String) : []),
-                ...(Array.isArray(sel.warnings) ? sel.warnings.map(String) : []),
-              ]),
-            ),
+            warnings: Array.isArray(sel.warnings) ? sel.warnings.map(String) : [],
             candidateModules: uiModules,
             candidateBankUnits: uiBankUnits,
           };
