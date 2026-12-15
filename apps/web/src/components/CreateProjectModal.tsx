@@ -83,6 +83,8 @@ interface CreateProjectModalProps {
   bank?: BankAccess;
   /** 本機儲存（讀取班級練習紀錄） */
   storage?: StorageAdapter;
+  /** 首頁預選的施測對象（空字串代表不選擇對象） */
+  initialAudience?: string;
 }
 
 const GRADE_SHORT_LABELS: Record<number, string> = {
@@ -168,7 +170,7 @@ const NO_STORAGE = {
   loadChapter: async () => null,
 } as unknown as StorageAdapter;
 
-export function CreateProjectModal({ mode, onClose, onCreate, bank, storage }: CreateProjectModalProps) {
+export function CreateProjectModal({ mode, onClose, onCreate, bank, storage, initialAudience = '' }: CreateProjectModalProps) {
   const bankReady = bank?.state === 'ready';
   const docMode: DocMode = mode ?? 'handout';
   const isExam = docMode === 'exam';
@@ -223,7 +225,8 @@ export function CreateProjectModal({ mode, onClose, onCreate, bank, storage }: C
     setLayout(mode === 'exam' ? 'exam-single' : 'handout');
     setNameEdited(false);
     setSubmitting(false);
-  }, [mode]);
+    setAudience(initialAudience);
+  }, [mode, initialAudience]);
 
   useEffect(() => {
     if (!mode || step !== 'scope' || textbookIndex) return;
@@ -1214,14 +1217,25 @@ export function CreateProjectModal({ mode, onClose, onCreate, bank, storage }: C
               </div>
 
               <div className="border border-slate-300 bg-slate-50 p-3" data-create-audience-block="">
-                <label className="mb-1 block text-xs font-bold text-slate-700">施測對象（選填）</label>
+                <div className="mb-1 flex items-center justify-between gap-2">
+                  <label className="block text-xs font-bold text-slate-700">施測對象（選填）</label>
+                  {audience.trim() && (
+                    <button
+                      type="button"
+                      onClick={() => setAudience('')}
+                      className="text-[11px] font-medium text-slate-500 underline hover:text-slate-900 cursor-pointer"
+                    >
+                      改為不選擇對象
+                    </button>
+                  )}
+                </div>
                 <input
                   type="text"
                   list="pageout-create-audience"
                   value={audience}
                   maxLength={40}
                   onChange={(e) => setAudience(e.target.value)}
-                  placeholder="班級名稱，例如：801、九年三班"
+                  placeholder="留空即不選擇對象；或輸入班級名稱，例如：801、九年三班"
                   className="h-9 w-full border border-slate-300 bg-white px-3 text-sm focus:border-slate-900 focus:outline-none"
                   data-create-audience=""
                 />
