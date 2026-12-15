@@ -1,4 +1,4 @@
-import { looksLikeMermaidFlowchart, mermaidToSvg, renderMathToHtml } from '@lectern/math';
+import { looksLikeMermaidFlowchart, mermaidToSvg, renderMathToHtml, scopeSvgIds } from '@lectern/math';
 import type { ChapterDoc, DocumentStyleTheme, LayoutPreset, ProjectMeta } from '@lectern/model';
 
 export type PrintEdition = 'student' | 'teacher' | 'answer-sheet';
@@ -506,7 +506,7 @@ export function renderNodeToHtml(
       }</div>${bodyHtml}</div>`;
     }
     case 'figure': {
-      const svg = String(node.attrs?.svgMarkup ?? '');
+      const svg = scopeSvgIds(String(node.attrs?.svgMarkup ?? ''));
       const imageUrl = String(node.attrs?.imageDataUrl ?? '');
       const imageWidth = Number(node.attrs?.imageWidth ?? 0);
       const imageStyle =

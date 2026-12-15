@@ -79,3 +79,4 @@ function escapeHtml(raw: string): string {
 }
 
 export { looksLikeMermaidFlowchart, mermaidToSvg } from './mermaidToSvg.js';
+export { scopeSvgIds } from './svgIds.js';
