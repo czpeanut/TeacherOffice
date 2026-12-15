@@ -19,12 +19,106 @@ export function formatPracticeDate(iso: string): string {
   return Number.isNaN(d.getTime()) ? '' : `${d.getMonth() + 1}/${d.getDate()}`;
 }
 
-/** 本機所有專案用過的施測對象（班級）名稱 */
-export async function listAudiences(storage: StorageAdapter): Promise<string[]> {
-  const projects = await storage.listProjects();
-  return [...new Set(projects.map((p) => p.audience?.trim()).filter((a): a is string => Boolean(a)))].sort((a, b) =>
+const SAVED_AUDIENCES_KEY = 'pageout:audiences';
+
+export function readSavedAudiences(): string[] {
+  try {
+    const raw = localStorage.getItem(SAVED_AUDIENCES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return [...new Set(parsed.map((x) => (typeof x === 'string' ? x.trim().slice(0, 40) : '')).filter(Boolean))].sort(
+      (a, b) => a.localeCompare(b, 'zh-Hant'),
+    );
+  } catch {
+    return [];
+  }
+}
+
+export function writeSavedAudiences(list: string[]): string[] {
+  const cleaned = [...new Set(list.map((x) => x.trim().slice(0, 40)).filter(Boolean))].sort((a, b) =>
     a.localeCompare(b, 'zh-Hant'),
   );
+  try {
+    localStorage.setItem(SAVED_AUDIENCES_KEY, JSON.stringify(cleaned));
+  } catch {
+    // ignore storage quota errors
+  }
+  return cleaned;
+}
+
+export function addSavedAudience(name: string): string[] {
+  const trimmed = name.trim().slice(0, 40);
+  if (!trimmed) return readSavedAudiences();
+  return writeSavedAudiences([...readSavedAudiences(), trimmed]);
+}
+
+/** 本機所有已儲存與專案使用過的施測對象（班級）名稱 */
+export async function listAudiences(storage: StorageAdapter): Promise<string[]> {
+  const projects = await storage.listProjects();
+  const fromProjects = projects.map((p) => p.audience?.trim()).filter((a): a is string => Boolean(a));
+  const fromSaved = readSavedAudiences();
+  return [...new Set([...fromSaved, ...fromProjects])].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+}
+
+export interface AudienceStat {
+  name: string;
+  projectCount: number;
+  lastUpdatedAt: string | null;
+}
+
+export async function loadAllAudienceStats(storage: StorageAdapter): Promise<AudienceStat[]> {
+  const projects = await storage.listProjects();
+  const names = await listAudiences(storage);
+  return names.map((name) => {
+    const matched = projects.filter((p) => p.audience?.trim() === name);
+    const latest = matched.reduce<string | null>(
+      (acc, p) => (!acc || p.updatedAt > acc ? p.updatedAt : acc),
+      null,
+    );
+    return {
+      name,
+      projectCount: matched.length,
+      lastUpdatedAt: latest,
+    };
+  });
+}
+
+export async function renameAudienceEverywhere(
+  storage: StorageAdapter,
+  oldName: string,
+  newName: string,
+): Promise<void> {
+  const from = oldName.trim();
+  const to = newName.trim().slice(0, 40);
+  if (!from || !to || from === to) return;
+
+  const saved = readSavedAudiences().filter((a) => a !== from);
+  writeSavedAudiences([...saved, to]);
+
+  const projects = await storage.listProjects();
+  for (const p of projects) {
+    if (p.audience?.trim() === from) {
+      await storage.saveProjectMeta({ ...p, audience: to });
+    }
+  }
+}
+
+export async function deleteAudienceEverywhere(storage: StorageAdapter, name: string): Promise<void> {
+  const target = name.trim();
+  if (!target) return;
+
+  const saved = readSavedAudiences().filter((a) => a !== target);
+  writeSavedAudiences(saved);
+
+  const projects = await storage.listProjects();
+  for (const p of projects) {
+    if (p.audience?.trim() === target) {
+      const { audience: _removed, ...rest } = p;
+      void _removed;
+      await storage.saveProjectMeta(rest);
+    }
+  }
 }
 
 /** 彙整同一施測對象過去專案（排除目前專案）寫過的題目 */

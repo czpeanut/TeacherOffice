@@ -159,10 +159,17 @@
       "visuals": [
         {
           "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 4-2-2：廣義角三角函數在四個象限的正負",
+          "alt_text": "單位圓上標示 150° 角；第一象限全為正、第二象限 sin 正、第三象限 tan 正、第四象限 cos 正。",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 288\" width=\"560\" height=\"288\" font-family=\"sans-serif\">\n<rect width=\"560\" height=\"288\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n<defs><marker id=\"ax\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#334155\"/></marker><marker id=\"mr\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#dc2626\"/></marker></defs><line x1=\"80.0\" y1=\"140.0\" x2=\"480.0\" y2=\"140.0\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#ax)\"/>\n<line x1=\"280.0\" y1=\"255.0\" x2=\"280.0\" y2=\"25.0\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#ax)\"/>\n<circle cx=\"280\" cy=\"140\" r=\"90\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><text x=\"420.0\" y=\"80.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">第一象限</text>\n<text x=\"420.0\" y=\"100.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\">全為正</text>\n<text x=\"140.0\" y=\"80.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">第二象限</text>\n<text x=\"140.0\" y=\"100.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">sin 正</text>\n<text x=\"140.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">第三象限</text>\n<text x=\"140.0\" y=\"230.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b45309\">tan 正</text>\n<text x=\"420.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">第四象限</text>\n<text x=\"420.0\" y=\"230.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">cos 正</text>\n<line x1=\"280.0\" y1=\"140.0\" x2=\"202.1\" y2=\"95.0\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/>\n<circle cx=\"202.1\" cy=\"95.0\" r=\"4\" fill=\"#7c3aed\"/><path d=\"M310,140 A30,30 0 0 0 254.0,125.0\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"2\"/><text x=\"288.0\" y=\"102.0\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#6d28d9\">150°</text>\n<g><text font-size=\"12\" fill=\"rgb(51, 65, 85)\" font-family=\"sans-serif\" xml:space=\"preserve\" x=\"106.16\" y=\"268.00\">例：sin150° = sin(180° − 30°) = sin30° = </text><text font-size=\"12\" fill=\"rgb(51, 65, 85)\" font-family=\"sans-serif\" xml:space=\"preserve\" x=\"326.98\" y=\"261.28\">1</text><text font-size=\"12\" fill=\"rgb(51, 65, 85)\" font-family=\"sans-serif\" xml:space=\"preserve\" x=\"326.98\" y=\"275.92\">2</text><text font-size=\"12\" fill=\"rgb(51, 65, 85)\" font-family=\"sans-serif\" xml:space=\"preserve\" x=\"335.82\" y=\"268.00\">（第二象限 sin 為正）</text><line x1=\"325.68\" x2=\"334.96\" y1=\"264.16\" y2=\"264.16\" stroke=\"rgb(51, 65, 85)\" stroke-width=\"0.90\"/></g>\n</svg>"
+        },
+        {
+          "visual_id": "v2-2",
           "kind": "mermaid",
-          "caption": "圖 4-2-2：廣義角三角比化簡標準流程圖",
+          "caption": "圖 4-2-3：廣義角三角比化簡標準流程圖",
           "code": "flowchart TD\n  A[\"讀取三角比 f(90°·k ± θ)\"] --> B[\"視 θ 為銳角<br/>判定 90°·k ± θ 所在象限\"]\n  B --> C[\"決定正負號：<br/>看原函數 f 在該象限之符號\"]\n  C --> D{\"k 為奇數或偶數\"}\n  D -- k 為偶數 --> E[\"函數名稱不變\"]\n  D -- k 為奇數 --> F[\"sin 與 cos 互換\"]",
-          "alt_text": "圖 4-2-2：廣義角三角比化簡標準流程圖"
+          "alt_text": "圖 4-2-3：廣義角三角比化簡標準流程圖"
         }
       ],
       "common_mistakes": [
@@ -195,9 +202,9 @@
         {
           "visual_id": "v3-1",
           "kind": "svg",
-          "caption": "圖 4-2-3：極坐標 [r, θ] 與直角坐標 (r cos θ, r sin θ) 幾何對應圖",
+          "caption": "圖 4-2-4：極坐標 [r, θ] 與直角坐標 (r cos θ, r sin θ) 幾何對應圖",
           "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 220\" width=\"420\" height=\"220\">\n  <defs>\n    <marker id=\"arrow-423\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect width=\"420\" height=\"220\" fill=\"#ffffff\"/>\n  <line x1=\"40\" y1=\"175\" x2=\"380\" y2=\"175\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#arrow-423)\"/>\n  <line x1=\"90\" y1=\"205\" x2=\"90\" y2=\"20\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#arrow-423)\"/>\n  <!-- 點 P(290, 65) -->\n  <line x1=\"90\" y1=\"175\" x2=\"290\" y2=\"65\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n  <line x1=\"290\" y1=\"65\" x2=\"290\" y2=\"175\" stroke=\"#94a3b8\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <rect x=\"278\" y=\"163\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  <path d=\"M 135 175 A 45 45 0 0 0 129 154\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <circle cx=\"290\" cy=\"65\" r=\"4.5\" fill=\"#2563eb\"/>\n  <text x=\"384\" y=\"179\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">x（極軸）</text>\n  <text x=\"85\" y=\"14\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">y</text>\n  <text x=\"74\" y=\"190\" font-size=\"11\" fill=\"#334155\" font-family=\"sans-serif\">O</text>\n  <text x=\"142\" y=\"165\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\" font-family=\"sans-serif\">θ</text>\n  <text x=\"180\" y=\"110\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\" font-family=\"sans-serif\">r</text>\n  <text x=\"265\" y=\"52\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\" font-family=\"sans-serif\">P[r, θ] = (r cos θ, r sin θ)</text>\n  <text x=\"175\" y=\"193\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">x = r cos θ</text>\n  <text x=\"298\" y=\"125\" font-size=\"12\" fill=\"#334155\" font-family=\"sans-serif\">y = r sin θ</text>\n</svg>",
-          "alt_text": "圖 4-2-3：極坐標 [r, θ] 與直角坐標 (r cos θ, r sin θ) 幾何對應圖"
+          "alt_text": "圖 4-2-4：極坐標 [r, θ] 與直角坐標 (r cos θ, r sin θ) 幾何對應圖"
         }
       ],
       "common_mistakes": [

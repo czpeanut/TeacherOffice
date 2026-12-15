@@ -219,10 +219,17 @@
       "visuals": [
         {
           "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 2-2-3：抗體的 Y 形結構",
+          "alt_text": "抗體由兩條重鏈與兩條輕鏈組成 Y 形，兩臂末端為抗原結合位（可變區），柄部為恆定區。",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 250\" width=\"560\" height=\"250\" font-family=\"sans-serif\">\n<rect width=\"560\" height=\"250\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n<polygon points=\"260,230 260,130 200,60 215,50 272,118 288,118 345,50 360,60 300,130 300,230\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><polygon points=\"245,230 245,140 182,72 192,62 255,128\" fill=\"#fde68a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><polygon points=\"315,230 315,140 378,72 368,62 305,128\" fill=\"#fde68a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><circle cx=\"198\" cy=\"46\" r=\"14\" fill=\"#fca5a5\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"362\" cy=\"46\" r=\"14\" fill=\"#fca5a5\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">抗原結合位</text>\n<text x=\"140.0\" y=\"58.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">（可變區）</text>\n<text x=\"330\" y=\"150.0\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">重鏈</text>\n<text x=\"140.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#a16207\">輕鏈</text>\n<text x=\"280.0\" y=\"244\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">恆定區（決定抗體類型）</text>\n</svg>"
+        },
+        {
+          "visual_id": "v3-2",
           "kind": "mermaid",
-          "caption": "圖 2-2-3：專一性免疫雙路徑活化與記憶細胞生成網絡圖",
+          "caption": "圖 2-2-4：專一性免疫雙路徑活化與記憶細胞生成網絡圖",
           "code": "flowchart TD\n  A[抗原呈現細胞<br/>APC 吞噬並呈現抗原] --> B[活化輔助型<br/>T 細胞 TH 分泌細胞激素]\n  B --> C[活化 B 細胞：體液免疫]\n  B --> D[活化胞毒型 T 細胞 TC：<br/>細胞免疫]\n  C --> E[漿細胞：分泌抗體中和病原]\n  C --> F[記憶 B 細胞]\n  D --> G[毒殺受感染宿主細胞]\n  D --> H[記憶 T 細胞]",
-          "alt_text": "圖 2-2-3：專一性免疫雙路徑活化與記憶細胞生成網絡圖"
+          "alt_text": "圖 2-2-4：專一性免疫雙路徑活化與記憶細胞生成網絡圖"
         }
       ],
       "common_mistakes": [

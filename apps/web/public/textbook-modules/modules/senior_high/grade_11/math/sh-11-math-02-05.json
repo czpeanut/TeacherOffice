@@ -332,7 +332,7 @@
       "exercise_id": "ex5",
       "type": "fill_in",
       "level": "intermediate",
-      "question_md": "在單點透視圖中，設視點到畫面的距離為 $d$。若有一根立柱放在畫面後方距離 $z_1 = d$ 處，其畫面投影高度為 $h_1$；另一根相同高度的立柱放在畫面後方距離 $z_2 = 3d$ 處，其畫面投影高度為 $h_2$，則比值 $\\dfrac{h_1}{h_2}$ 為$\\underline{\\hspace{2.5cm}}$。",
+      "question_md": "在單點透視圖中（模型參考圖 2-5-2），設視點到畫面的距離為 $d$。若有一根立柱放在畫面後方距離 $z_1 = d$ 處，其畫面投影高度為 $h_1$；另一根相同高度的立柱放在畫面後方距離 $z_2 = 3d$ 處，其畫面投影高度為 $h_2$，則比值 $\\dfrac{h_1}{h_2}$ 為$\\underline{\\hspace{2.5cm}}$。",
       "answer": "2",
       "answer_display": "$2$",
       "explanation_md": "設實物高為 $H$，則：\n$$h_1 = H \\cdot \\dfrac{d}{d + d} = \\dfrac{H}{2}, \\qquad h_2 = H \\cdot \\dfrac{d}{d + 3d} = \\dfrac{H}{4}$$\n因此比值 $\\dfrac{h_1}{h_2} = \\dfrac{H/2}{H/4} = 2$。"

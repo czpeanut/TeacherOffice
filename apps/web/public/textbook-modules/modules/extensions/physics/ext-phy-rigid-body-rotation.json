@@ -150,8 +150,15 @@
       "visuals": [
         {
           "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 EXT-P3-2：斜面上的純滾動：速度分布與靜摩擦力",
+          "alt_text": "沿斜面純滾動的圓柱，接觸點速度為 0、質心 vcm、頂點 2vcm；靜摩擦力沿斜面向上，vcm=ωR，acm=g sinθ/(1+β)。",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 280\" width=\"560\" height=\"280\" font-family=\"sans-serif\">\n<rect width=\"560\" height=\"280\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n<defs><marker id=\"mr\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#dc2626\"/></marker><marker id=\"mg\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#16a34a\"/></marker><marker id=\"mb\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#2563eb\"/></marker></defs><polygon points=\"40,250 520,250 520.0,26.2\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"264.4\" cy=\"92.4\" r=\"48\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2.5\"/><circle cx=\"264.4\" cy=\"92.4\" r=\"3.5\" fill=\"#0f172a\"/><line x1=\"264.4\" y1=\"92.4\" x2=\"214.6\" y2=\"115.6\" stroke=\"#2563eb\" stroke-width=\"3\" marker-end=\"url(#mb)\"/>\n<text x=\"206.6\" y=\"105.6\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">v꜀ₘ</text>\n<line x1=\"244.1\" y1=\"48.9\" x2=\"144.4\" y2=\"95.4\" stroke=\"#2563eb\" stroke-width=\"3\" marker-end=\"url(#mb)\"/>\n<text x=\"138.4\" y=\"87.4\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">2v꜀ₘ（頂點）</text>\n<circle cx=\"284.7\" cy=\"135.9\" r=\"5\" fill=\"#dc2626\"/><text x=\"296.7\" y=\"157.9\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">接觸點 v = 0</text>\n<line x1=\"282.9\" y1=\"136.7\" x2=\"339.1\" y2=\"110.5\" stroke=\"#16a34a\" stroke-width=\"3\" marker-end=\"url(#mg)\"/>\n<text x=\"352.1\" y=\"124.3\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">靜摩擦力 fₛ（沿斜面向上）</text>\n<path d=\"M294.4,62.4 A42,42 0 0 0 234.4,62.4\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"2\" marker-end=\"url(#mr)\"/><text x=\"264.4\" y=\"30.4\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#6d28d9\">ω</text>\n<text x=\"140.0\" y=\"236.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#334155\">θ</text>\n<text x=\"400.0\" y=\"50.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">純滾動：v꜀ₘ = ωR</text>\n<g><text font-size=\"13\" fill=\"rgb(51, 65, 85)\" font-family=\"sans-serif\" xml:space=\"preserve\" x=\"363.16\" y=\"74.00\">a꜀ₘ = </text><text font-size=\"13\" fill=\"rgb(51, 65, 85)\" font-family=\"sans-serif\" xml:space=\"preserve\" x=\"399.80\" y=\"66.72\">g sinθ</text><text font-size=\"13\" fill=\"rgb(51, 65, 85)\" font-family=\"sans-serif\" xml:space=\"preserve\" x=\"402.38\" y=\"82.58\">1 + β</text><line x1=\"398.39\" x2=\"435.90\" y1=\"69.84\" y2=\"69.84\" stroke=\"rgb(51, 65, 85)\" stroke-width=\"0.91\"/></g>\n</svg>"
+        },
+        {
+          "visual_id": "v2-2",
           "kind": "mermaid",
-          "caption": "圖 EXT-P3-2：斜面純滾動力學能轉換與動力學分析圖",
+          "caption": "圖 EXT-P3-3：斜面純滾動力學能轉換與動力學分析圖",
           "alt_text": "流程圖展示重力位能轉換為移動動能與轉動動能，並決定抵達底端速率",
           "code": "flowchart TD\n    A[\"斜面頂端<br/>重力位能 Mgh\"] --> B[\"移動動能 ½Mv²\"]\n    A --> C[\"轉動動能<br/>½Iω² = ½βMv²\"]\n    B & C --> D[\"底端質心速率<br/>v = √(2gh / (1+β))\"]"
         }
@@ -216,8 +223,15 @@
       "visuals": [
         {
           "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 EXT-P3-4：轉盤上的人走向中心：角動量守恆",
+          "alt_text": "人站在 r=2.0 m 處時 I=400+50×2²=600、ω₀=2.0 rad/s；走到中心後 I=400，由 600×2=400×ω 得 ω=3.0 rad/s。",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 240\" width=\"560\" height=\"240\" font-family=\"sans-serif\">\n<rect width=\"560\" height=\"240\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n<defs><marker id=\"mr\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#dc2626\"/></marker></defs><circle cx=\"140\" cy=\"115\" r=\"85\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"115\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"220\" cy=\"115\" r=\"11\" fill=\"#f97316\" stroke=\"#9a3412\"/><path d=\"M200,55 A85,85 0 0 0 80,55\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" marker-end=\"url(#mr)\"/><text x=\"140.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">ω₀ = 2.0 rad/s</text>\n<text x=\"140.0\" y=\"222.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">人在 r = 2.0 m：I = 400 + 50×2² = 600</text>\n<circle cx=\"420\" cy=\"115\" r=\"85\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"2\"/><circle cx=\"420\" cy=\"115\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"420\" cy=\"115\" r=\"11\" fill=\"#f97316\" stroke=\"#9a3412\"/><path d=\"M480,55 A85,85 0 0 0 360,55\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" marker-end=\"url(#mr)\"/><text x=\"420.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">ω = 3.0 rad/s</text>\n<text x=\"420.0\" y=\"222.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">人走到中心：I = 400</text>\n<line x1=\"140.0\" y1=\"115.0\" x2=\"220.0\" y2=\"115.0\" stroke=\"#475569\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n<text x=\"180.0\" y=\"108.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">2.0 m</text>\n<text x=\"280.0\" y=\"120.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">L = Iω 守恆</text>\n<text x=\"280.0\" y=\"140.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">600×2 = 400×ω</text>\n</svg>"
+        },
+        {
+          "visual_id": "v3-2",
           "kind": "mermaid",
-          "caption": "圖 EXT-P3-3：合外力矩為零時轉動慣量減小導致角速度與動能上升之因果圖",
+          "caption": "圖 EXT-P3-5：合外力矩為零時轉動慣量減小導致角速度與動能上升之因果圖",
           "alt_text": "因果圖顯示內力作正功使轉動慣量下降、角速度倍增且轉動動能增加",
           "code": "flowchart TD\n    A[合外力矩 ∑τ_ext = 0] --> B[角動量 L = Iω 守恆]\n    B --> C[內力收縮使 I 減小為 1/k]\n    C --> D[角速度 ω 增為 k 倍，<br/>轉動動能 K =<br/>L²/2I 增為 k 倍]"
         }

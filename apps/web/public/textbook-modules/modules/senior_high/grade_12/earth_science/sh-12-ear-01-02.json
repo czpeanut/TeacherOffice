@@ -141,10 +141,17 @@
       "visuals": [
         {
           "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 1-2-2：秘魯沿岸的湧升流",
+          "alt_text": "東南信風沿海岸吹，艾克曼傳輸使表層水離岸，富營養鹽深層冷水湧升，浮游生物大增形成秘魯漁場。",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" width=\"560\" height=\"260\" font-family=\"sans-serif\">\n<rect width=\"560\" height=\"260\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n<defs><marker id=\"mb\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#2563eb\"/></marker><marker id=\"mk\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#0f172a\"/></marker><marker id=\"mr\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#dc2626\"/></marker></defs><rect x=\"20\" y=\"70\" width=\"400\" height=\"170\" fill=\"#bfdbfe\"/><polygon points=\"420,70 540,40 540,240 420,240\" fill=\"#d6d3d1\" stroke=\"#78716c\"/><text x=\"480.0\" y=\"100.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#44403c\">南美洲</text>\n<text x=\"220.0\" y=\"26.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">南半球東南信風沿海岸吹（指入圖面）</text>\n<line x1=\"380.0\" y1=\"90.0\" x2=\"230.0\" y2=\"90.0\" stroke=\"#2563eb\" stroke-width=\"2.5\" marker-end=\"url(#mb)\"/>\n<text x=\"300.0\" y=\"82.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">艾克曼傳輸：表層水離岸</text>\n<line x1=\"380.0\" y1=\"220.0\" x2=\"405.0\" y2=\"110.0\" stroke=\"#0f172a\" stroke-width=\"2.5\" marker-end=\"url(#mk)\"/>\n<text x=\"360\" y=\"170.0\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">湧升</text>\n<line x1=\"200.0\" y1=\"220.0\" x2=\"370.0\" y2=\"220.0\" stroke=\"#0f172a\" stroke-width=\"2\" marker-end=\"url(#mk)\"/>\n<text x=\"260.0\" y=\"212.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">深層冷水（富營養鹽）</text>\n<text x=\"140.0\" y=\"140.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\">浮游生物大增 → 秘魯漁場</text>\n</svg>"
+        },
+        {
+          "visual_id": "v2-2",
           "kind": "mermaid",
-          "caption": "圖 1-2-2：南美洲秘魯沿岸信風誘發湧升流與漁業生態關聯圖",
+          "caption": "圖 1-2-3：南美洲秘魯沿岸信風誘發湧升流與漁業生態關聯圖",
           "code": "flowchart TD\n  A[南半球東南信風<br/>沿秘魯海岸向北吹拂] --> B[艾克曼淨傳輸向風向左側90度<br/>表層海水被推離海岸向西移動]\n  B --> C[近岸表層水位略降<br/>深層冰冷海水上湧補充 湧升流]\n  C --> D[深海豐富營養鹽帶至透光層<br/>浮游植物大量繁生 形成優良漁場]",
-          "alt_text": "圖 1-2-2：南美洲秘魯沿岸信風誘發湧升流與漁業生態關聯圖"
+          "alt_text": "圖 1-2-3：南美洲秘魯沿岸信風誘發湧升流與漁業生態關聯圖"
         }
       ],
       "common_mistakes": [
@@ -212,10 +219,17 @@
       "visuals": [
         {
           "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 1-2-4：正常年與聖嬰年太平洋海況比較",
+          "alt_text": "正常年東風信風強，暖水堆積西太平洋、秘魯沿岸湧升冷水；聖嬰年信風減弱，暖水東移、湧升減弱，東太平洋多雨。",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 300\" width=\"560\" height=\"300\" font-family=\"sans-serif\">\n<rect width=\"560\" height=\"300\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n<defs><marker id=\"mk\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#0f172a\"/></marker><marker id=\"mr\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#dc2626\"/></marker></defs><text x=\"280.0\" y=\"23.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">正常年：暖水堆積西太平洋，秘魯沿岸湧升冷水</text>\n<rect x=\"40\" y=\"85\" width=\"480\" height=\"40\" fill=\"#bfdbfe\"/><ellipse cx=\"150\" cy=\"97\" rx=\"90\" ry=\"12\" fill=\"#fca5a5\"/><text x=\"40.0\" y=\"145.0\" text-anchor=\"start\" font-size=\"11\" fill=\"#334155\">西太平洋（印尼）</text>\n<text x=\"520.0\" y=\"145.0\" text-anchor=\"end\" font-size=\"11\" fill=\"#334155\">東太平洋（秘魯）</text>\n<line x1=\"470.0\" y1=\"75.0\" x2=\"110.0\" y2=\"75.0\" stroke=\"#0f172a\" stroke-width=\"2\" marker-end=\"url(#mk)\"/>\n<text x=\"290.0\" y=\"67.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">東風信風強</text>\n<path d=\"M110,65 Q110,35 160,35\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"110.0\" y=\"35.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1d4ed8\">上升・多雨</text>\n<line x1=\"20.0\" y1=\"150.0\" x2=\"540.0\" y2=\"150.0\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n<text x=\"280.0\" y=\"168.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">聖嬰年：信風減弱，暖水向東擴展、湧升減弱</text>\n<rect x=\"40\" y=\"230\" width=\"480\" height=\"40\" fill=\"#bfdbfe\"/><ellipse cx=\"380\" cy=\"242\" rx=\"90\" ry=\"12\" fill=\"#fca5a5\"/><text x=\"40.0\" y=\"290.0\" text-anchor=\"start\" font-size=\"11\" fill=\"#334155\">西太平洋（印尼）</text>\n<text x=\"520.0\" y=\"290.0\" text-anchor=\"end\" font-size=\"11\" fill=\"#334155\">東太平洋（秘魯）</text>\n<line x1=\"200.0\" y1=\"220.0\" x2=\"420.0\" y2=\"220.0\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#mr)\"/>\n<text x=\"310.0\" y=\"212.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">信風減弱、暖水東移</text>\n<text x=\"420.0\" y=\"190.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">東太平洋多雨、秘魯漁獲減少</text>\n</svg>"
+        },
+        {
+          "visual_id": "v3-2",
           "kind": "mermaid",
-          "caption": "圖 1-2-3：全球暖化中「冰雪反照率正回饋」與「海洋酸化」連鎖效應圖",
+          "caption": "圖 1-2-5：全球暖化中「冰雪反照率正回饋」與「海洋酸化」連鎖效應圖",
           "code": "flowchart TD\n  A[人為溫室氣體排放增加<br/>大氣長波輻射吸收增強] --> B[全球平均氣溫上升]\n  B --> C[極區海冰與冰川面積縮減<br/>深色海洋與陸地裸露]\n  C --> D[地表反照率 Albedo 下降<br/>吸收更多太陽短波輻射]\n  D --> B\n  A --> E[過量二氧化碳溶於海洋<br/>形成碳酸釋出氫離子 海洋酸化]",
-          "alt_text": "圖 1-2-3：全球暖化中「冰雪反照率正回饋」與「海洋酸化」連鎖效應圖"
+          "alt_text": "圖 1-2-5：全球暖化中「冰雪反照率正回饋」與「海洋酸化」連鎖效應圖"
         }
       ],
       "common_mistakes": [

@@ -20,7 +20,7 @@ import {
   Sigma,
   Trash2,
 } from 'lucide-react';
-import { looksLikeMermaidFlowchart, mermaidToSvg, renderMathToHtml } from '@lectern/math';
+import { looksLikeMermaidFlowchart, mermaidToSvg, renderMathToHtml, scopeSvgIds } from '@lectern/math';
 import { useEditorContext } from '../EditorContext.js';
 import { resolveStyleTheme } from '../themePresets.js';
 import {
@@ -2088,7 +2088,9 @@ function FigureView({ node, updateAttributes, deleteNode }: NodeViewProps) {
   const caption = (node.attrs.caption as string) ?? '';
   const mermaidCode = (node.attrs.mermaidCode as string) ?? '';
   // 流程圖保留原始碼，每次依最新排版（橫式 SOP）重新繪製
-  const svgMarkup = mermaidCode ? mermaidToSvg(mermaidCode) : ((node.attrs.svgMarkup as string) ?? '');
+  const svgMarkup = mermaidCode
+    ? mermaidToSvg(mermaidCode)
+    : scopeSvgIds((node.attrs.svgMarkup as string) ?? '');
   const imageDataUrl = (node.attrs.imageDataUrl as string) ?? '';
   const widthPercent = Number(node.attrs.widthPercent ?? 60);
   /** 圖片固定寬度（版面百分比，0＝依原尺寸，最高 16rem） */

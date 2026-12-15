@@ -92,6 +92,13 @@
           "caption": "圖 1-6-1：酸雨的形成途徑",
           "alt_text": "流程圖：燃煤釋放二氧化硫，高溫燃燒產生氮氧化物，兩者在大氣中氧化並溶於水形成硫酸與硝酸，降下成為 pH 小於 5.0 的酸雨",
           "code": "flowchart TD\n    A[\"燃煤（含硫）\"] --> B[\"SO₂\"]\n    C[\"高溫燃燒<br/>汽機車、電廠\"] --> D[\"NOₓ\"]\n    B --> E[\"氧化並溶於水<br/>形成硫酸\"]\n    D --> F[\"氧化並溶於水<br/>形成硝酸\"]\n    E & F --> G[\"酸雨<br/>pH ＜ 5.0\"]"
+        },
+        {
+          "visual_id": "v1-2",
+          "kind": "svg",
+          "caption": "圖 1-6-2：溫室效應的能量收支示意圖",
+          "alt_text": "太陽短波輻射（可見光）穿過大氣加熱地表，地表放出長波紅外線，部分逸散到太空，部分被二氧化碳、甲烷、氧化亞氮與水氣組成的溫室氣體層吸收後再輻射回地表。",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 250\" width=\"560\" height=\"250\" font-family=\"sans-serif\">\n<rect width=\"560\" height=\"250\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n<defs><marker id=\"my\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#f59e0b\"/></marker><marker id=\"mrr\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#dc2626\"/></marker></defs>\n<circle cx=\"60\" cy=\"50\" r=\"26\" fill=\"#fde047\" stroke=\"#f59e0b\" stroke-width=\"2\"/><text x=\"60\" y=\"95\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#92400e\">太陽</text>\n<rect x=\"20\" y=\"105\" width=\"520\" height=\"34\" fill=\"#bae6fd\" opacity=\"0.5\"/><text x=\"400\" y=\"127\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">溫室氣體層（CO₂、CH₄、N₂O、H₂O）</text>\n<rect x=\"20\" y=\"200\" width=\"520\" height=\"38\" fill=\"#a3e635\" opacity=\"0.6\"/><text x=\"280\" y=\"225\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#365314\">地表</text>\n<line x1=\"90\" y1=\"70\" x2=\"170\" y2=\"195\" stroke=\"#f59e0b\" stroke-width=\"3\" marker-end=\"url(#my)\"/><text x=\"110\" y=\"170\" text-anchor=\"middle\" font-size=\"12\" fill=\"#92400e\">短波輻射</text>\n<text x=\"110\" y=\"186\" text-anchor=\"middle\" font-size=\"12\" fill=\"#92400e\">（可見光）</text>\n<line x1=\"250\" y1=\"198\" x2=\"250\" y2=\"60\" stroke=\"#dc2626\" stroke-width=\"2.5\" marker-end=\"url(#mrr)\"/><text x=\"258\" y=\"60\" text-anchor=\"start\" font-size=\"12\" fill=\"#dc2626\">部分逸散至太空</text>\n<path d=\"M320,198 L330,128 L345,195\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" marker-end=\"url(#mrr)\"/><text x=\"360\" y=\"185\" text-anchor=\"start\" font-size=\"12\" fill=\"#dc2626\">被吸收後再輻射回地表</text>\n<text x=\"300\" y=\"160\" text-anchor=\"middle\" font-size=\"12\" fill=\"#dc2626\">長波紅外線</text>\n</svg>"
         }
       ],
       "common_mistakes": [
@@ -160,7 +167,7 @@
         {
           "visual_id": "v2-1",
           "kind": "mermaid",
-          "caption": "圖 1-6-2：優養化的連鎖效應",
+          "caption": "圖 1-6-3：優養化的連鎖效應",
           "alt_text": "流程圖：肥料與含磷清潔劑使水中氮磷增加，藻類大量繁殖遮蔽陽光，藻類死亡後被微生物分解消耗氧氣，溶氧量下降導致魚類死亡、水質發臭",
           "code": "flowchart TD\n    A[\"肥料、含磷清潔劑<br/>排入水體\"] --> B[\"氮、磷營養鹽增加\"]\n    B --> C[\"藻類大量繁殖<br/>形成藻華\"]\n    C --> D[\"藻類死亡<br/>微生物分解耗氧\"]\n    D --> E[\"溶氧量 DO 下降<br/>BOD 上升\"]\n    E --> F[\"魚類死亡<br/>水質發黑發臭\"]"
         }
@@ -231,7 +238,7 @@
         {
           "visual_id": "v3-1",
           "kind": "mermaid",
-          "caption": "圖 1-6-3：評估化學製程是否「綠色」的思考流程",
+          "caption": "圖 1-6-4：評估化學製程是否「綠色」的思考流程",
           "alt_text": "流程圖：評估製程時依序檢查原子經濟是否夠高、是否使用有毒溶劑或原料、能否在溫和條件下進行、產物是否可分解，全部符合者較符合綠色化學",
           "code": "flowchart TD\n    A[\"評估一個化學製程\"] --> B{\"原子經濟高嗎？\"}\n    B -- \"否\" --> X[\"改用加成反應<br/>或回收副產物\"]\n    B -- \"是\" --> C{\"使用有毒溶劑<br/>或原料嗎？\"}\n    C -- \"是\" --> Y[\"改用水或<br/>較安全的替代物\"]\n    C -- \"否\" --> D{\"能在溫和條件<br/>下進行嗎？\"}\n    D -- \"否\" --> Z[\"開發催化劑<br/>降低能耗\"]\n    D -- \"是\" --> E[\"較符合綠色化學\"]"
         }
