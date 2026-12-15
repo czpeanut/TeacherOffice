@@ -211,10 +211,17 @@
       "visuals": [
         {
           "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 2-6-3：兩平面的夾角（兩面角）",
+          "alt_text": "平面 E1、E2 交於直線 L，在 L 上同一點於兩平面內各作垂直 L 的射線，其夾角 θ 為兩面角，cosθ=|n1·n2|/(|n1||n2|)。",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" width=\"560\" height=\"260\" font-family=\"sans-serif\">\n<rect width=\"560\" height=\"260\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n<polygon points=\"60,200 300,200 420,140 180,140\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"330.0\" y=\"176.0\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">平面 E₁</text>\n<polygon points=\"60,200 300,200 330,60 90,60\" fill=\"#fde68a\" opacity=\"0.75\" stroke=\"#ca8a04\" stroke-width=\"2\"/><text x=\"100.0\" y=\"80.0\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#92400e\">平面 E₂</text>\n<line x1=\"60.0\" y1=\"200.0\" x2=\"300.0\" y2=\"200.0\" stroke=\"#0f172a\" stroke-width=\"3\"/>\n<text x=\"310.0\" y=\"214.0\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">交線 L</text>\n<line x1=\"200.0\" y1=\"200.0\" x2=\"215.0\" y2=\"100.0\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n<line x1=\"200.0\" y1=\"200.0\" x2=\"260.0\" y2=\"170.0\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n<path d=\"M205,170 Q222,168 228,184\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"232.0\" y=\"160.0\" text-anchor=\"start\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">θ</text>\n<text x=\"470.0\" y=\"80.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">兩面角 θ：</text>\n<text x=\"470.0\" y=\"104.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">在交線上同一點，</text>\n<text x=\"470.0\" y=\"124.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">於兩平面內各作</text>\n<text x=\"470.0\" y=\"144.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">垂直交線的射線</text>\n<g><text font-size=\"12\" fill=\"rgb(220, 38, 38)\" font-weight=\"700\" font-family=\"sans-serif\" xml:space=\"preserve\" x=\"428.22\" y=\"170.00\">cosθ = </text><text font-size=\"12\" fill=\"rgb(220, 38, 38)\" font-weight=\"700\" font-family=\"sans-serif\" xml:space=\"preserve\" x=\"472.59\" y=\"163.28\">|n₁·n₂|</text><text font-size=\"12\" fill=\"rgb(220, 38, 38)\" font-weight=\"700\" font-family=\"sans-serif\" xml:space=\"preserve\" x=\"471.23\" y=\"177.92\">|n₁||n₂|</text><line x1=\"469.93\" x2=\"510.91\" y1=\"166.16\" y2=\"166.16\" stroke=\"rgb(220, 38, 38)\" stroke-width=\"0.90\"/></g>\n<text x=\"470.0\" y=\"190.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">（法向量求銳角時）</text>\n</svg>"
+        },
+        {
+          "visual_id": "v3-2",
           "kind": "mermaid",
-          "caption": "圖 2-6-3：空間兩面角問題解題策略選擇流程",
+          "caption": "圖 2-6-4：空間兩面角問題解題策略選擇流程",
           "code": "flowchart TD\n  A[\"判斷題目給定條件形式\"] --> B{\"給定立體幾何圖形<br/>還是平面方程式？\"}\n  B -->|\"立體圖形（四面體、摺紙）\"| C[\"在交線取中點或垂足 M<br/>分別在兩面作交線垂線 MA, MB\"]\n  C --> D[\"在 △AMB 中套用<br/>餘弦定理求 cos θ\"]\n  B -->|\"坐標平面方程式 E1, E2\"| E[\"取出法向量 n1, n2<br/>計算 |n1 · n2| / (|n1||n2|)\"]\n  E --> F[\"依幾何視角確認<br/>取銳角或補角（鈍角）\"]",
-          "alt_text": "圖 2-6-3：空間兩面角問題解題策略選擇流程"
+          "alt_text": "圖 2-6-4：空間兩面角問題解題策略選擇流程"
         }
       ],
       "common_mistakes": [

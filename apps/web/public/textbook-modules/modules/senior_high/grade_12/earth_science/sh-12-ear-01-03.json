@@ -213,10 +213,17 @@
       "visuals": [
         {
           "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 1-3-3：哈伯定律：退行速度與距離成正比",
+          "alt_text": "星系退行速度 v 對距離 d 的散布點近似通過原點的直線 v=H₀d，斜率為哈伯常數，顯示宇宙膨脹。",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 250\" width=\"560\" height=\"250\" font-family=\"sans-serif\">\n<rect width=\"560\" height=\"250\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n<defs><marker id=\"ax\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#334155\"/></marker></defs><line x1=\"70.0\" y1=\"210.0\" x2=\"530.0\" y2=\"210.0\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#ax)\"/>\n<line x1=\"70.0\" y1=\"210.0\" x2=\"70.0\" y2=\"30.0\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#ax)\"/>\n<text x=\"526.0\" y=\"230.0\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">距離 d (Mpc)</text>\n<text x=\"76.0\" y=\"34.0\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">退行速度 v (km/s)</text>\n<circle cx=\"90.0\" cy=\"202.1\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"120.0\" cy=\"189.6\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"150.0\" cy=\"177.0\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"180.0\" cy=\"163.2\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"210.0\" cy=\"153.0\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"240.0\" cy=\"137.9\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"270.0\" cy=\"141.7\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"300.0\" cy=\"122.2\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"330.0\" cy=\"99.2\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"360.0\" cy=\"94.4\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"390.0\" cy=\"74.9\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"420.0\" cy=\"87.8\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"450.0\" cy=\"64.8\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"480.0\" cy=\"61.8\" r=\"4.5\" fill=\"#2563eb\"/><line x1=\"70.0\" y1=\"210.0\" x2=\"510.0\" y2=\"40.6\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<text x=\"330.0\" y=\"60.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#dc2626\">v = H₀ d</text>\n<text x=\"330.0\" y=\"82.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">斜率 H₀：哈伯常數</text>\n<text x=\"330.0\" y=\"100.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">愈遠的星系退行愈快 → 宇宙膨脹</text>\n</svg>"
+        },
+        {
+          "visual_id": "v3-2",
           "kind": "mermaid",
-          "caption": "圖 1-3-3：大霹靂至今之宇宙熱歷史演化時間軸關聯圖",
+          "caption": "圖 1-3-4：大霹靂至今之宇宙熱歷史演化時間軸關聯圖",
           "code": "flowchart TD\n  A[大霹靂奇點起始 t=0<br/>極高溫高密度並開始暴脹] --> B[最初 3 分鐘：太初核合成<br/>形成約75%氫與25%氦原子核]\n  B --> C[約 38 萬年：復合時期<br/>電子與原子核結合 宇宙變透明<br/>釋出宇宙微波背景輻射 CMB]\n  C --> D[數億年後：第一代恆星與星系誕生<br/>暗物質重力協助結構聚集]\n  D --> E[約 138 億年至今：暗能量主導<br/>宇宙進入加速膨脹階段]",
-          "alt_text": "圖 1-3-3：大霹靂至今之宇宙熱歷史演化時間軸關聯圖"
+          "alt_text": "圖 1-3-4：大霹靂至今之宇宙熱歷史演化時間軸關聯圖"
         }
       ],
       "common_mistakes": [

@@ -139,8 +139,15 @@
       "visuals": [
         {
           "visual_id": "v2-1",
+          "kind": "svg",
+          "caption": "圖 EXT-P4-2：渺子穿越大氣層：時間膨脹與長度收縮兩種觀點",
+          "alt_text": "左為地面系：渺子以約 0.995c 飛行，壽命因時間膨脹而延長；右為渺子靜止系：大氣層向上衝來，厚度由 6.6 km 收縮為 0.66 km，γ=10。",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 270\" width=\"560\" height=\"270\" font-family=\"sans-serif\">\n<rect width=\"560\" height=\"270\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n<defs><marker id=\"mr\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#dc2626\"/></marker><marker id=\"mb\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#2563eb\"/></marker></defs><text x=\"140.0\" y=\"26.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">地面系：時間膨脹</text>\n<text x=\"420.0\" y=\"26.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">渺子靜止系：長度收縮</text>\n<rect x=\"60\" y=\"40\" width=\"160\" height=\"190\" fill=\"#dbeafe\" opacity=\"0.6\"/><line x1=\"40.0\" y1=\"230.0\" x2=\"240.0\" y2=\"230.0\" stroke=\"#65a30d\" stroke-width=\"4\"/>\n<text x=\"140.0\" y=\"252.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#365314\">地面</text>\n<line x1=\"140.0\" y1=\"50.0\" x2=\"140.0\" y2=\"220.0\" stroke=\"#dc2626\" stroke-width=\"2.5\" marker-end=\"url(#mr)\"/>\n<circle cx=\"140\" cy=\"50\" r=\"7\" fill=\"#dc2626\"/><text x=\"150.0\" y=\"140.0\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">大氣層 6.6 km</text>\n<text x=\"152\" y=\"72.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#991b1b\">渺子 v ≈ 0.995c</text>\n<rect x=\"340\" y=\"190\" width=\"160\" height=\"40\" fill=\"#dbeafe\" opacity=\"0.6\"/><line x1=\"320.0\" y1=\"230.0\" x2=\"520.0\" y2=\"230.0\" stroke=\"#65a30d\" stroke-width=\"4\"/>\n<text x=\"420.0\" y=\"252.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#365314\">地面迎面而來</text>\n<circle cx=\"420\" cy=\"170\" r=\"7\" fill=\"#dc2626\"/><text x=\"432.0\" y=\"174.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#991b1b\">渺子靜止</text>\n<line x1=\"500.0\" y1=\"140.0\" x2=\"500.0\" y2=\"185.0\" stroke=\"#2563eb\" stroke-width=\"2.5\" marker-end=\"url(#mb)\"/>\n<text x=\"470.0\" y=\"130.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1d4ed8\">大氣層向上衝來</text>\n<text x=\"420.0\" y=\"212.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">厚度只剩 0.66 km</text>\n<text x=\"280.0\" y=\"120.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">γ = 10</text>\n</svg>"
+        },
+        {
+          "visual_id": "v2-2",
           "kind": "mermaid",
-          "caption": "圖 EXT-P4-2：高空渺子穿越地球大氣層的雙重視角互補圖",
+          "caption": "圖 EXT-P4-3：高空渺子穿越地球大氣層的雙重視角互補圖",
           "alt_text": "對比地面系時間膨脹與渺子系長度收縮的等價性",
           "code": "flowchart TD\n    A[高空渺子抵達地表] --> B[地面系：大氣 6.6 km，渺子壽命 22 μs]\n    A --> C[渺子系：壽命 2.2 μs，大氣收縮為 0.66 km]"
         }
@@ -205,8 +212,15 @@
       "visuals": [
         {
           "visual_id": "v3-1",
+          "kind": "svg",
+          "caption": "圖 EXT-P4-4：相對論能量、動量與靜止能量的直角三角形",
+          "alt_text": "直角三角形兩股為 pc（動量項）與 m₀c²（靜止能量），斜邊為總能量 E，即 E²=(pc)²+(m₀c²)²。",
+          "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 240\" width=\"560\" height=\"240\" font-family=\"sans-serif\">\n<rect width=\"560\" height=\"240\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n<polygon points=\"120,200 420,200 420,60\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2.5\"/><polyline points=\"405,200 405,185 420,185\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.5\"/><text x=\"270.0\" y=\"224.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">pc（動量項）</text>\n<text x=\"430.0\" y=\"135.0\" text-anchor=\"start\" font-size=\"14\" font-weight=\"bold\" fill=\"#15803d\">m₀c²（靜止能量）</text>\n<text x=\"240.0\" y=\"118.0\" text-anchor=\"end\" font-size=\"15\" font-weight=\"bold\" fill=\"#dc2626\">E（總能量）</text>\n<text x=\"280.0\" y=\"30.0\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0f172a\">E² = (pc)² + (m₀c²)²</text>\n</svg>"
+        },
+        {
+          "visual_id": "v3-2",
           "kind": "mermaid",
-          "caption": "圖 EXT-P4-3：相對論能量、動量與靜止質量關係圖",
+          "caption": "圖 EXT-P4-5：相對論能量、動量與靜止質量關係圖",
           "alt_text": "流程圖展示總能量由靜止能量與動量項共同構成",
           "code": "flowchart TD\n    A[\"靜止能量 m₀c²\"] --> C[\"總能量<br/>E = √((pc)² + (m₀c²)²)\"]\n    B[\"動量項 pc\"] --> C\n    C --> D[\"動能<br/>K = (γ − 1)m₀c²\"]"
         }
