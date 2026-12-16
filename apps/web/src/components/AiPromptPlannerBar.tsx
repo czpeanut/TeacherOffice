@@ -28,6 +28,7 @@ interface AiPromptPlannerBarProps {
   bank: BankAccess;
   getBackend?: () => Promise<SupabaseBackend>;
   onConfirmCreate: (payload: CreateHandoutSubmitPayload & { avoidPracticed?: boolean }) => Promise<void>;
+  onClose?: () => void;
 }
 
 const LEVEL_LABELS: Array<{ id: ExerciseLevel; label: string }> = [
@@ -42,6 +43,7 @@ export function AiPromptPlannerBar({
   bank,
   getBackend,
   onConfirmCreate,
+  onClose,
 }: AiPromptPlannerBarProps) {
   const [prompt, setPrompt] = useState('');
   const [planningMode, setPlanningMode] = useState<'auto' | 'manual' | null>(null);
@@ -133,15 +135,27 @@ export function AiPromptPlannerBar({
             自動教材／考卷產生器
           </h2>
         </div>
-        {bank.state !== 'ready' && (
-          <button
-            type="button"
-            onClick={bank.onLogin}
-            className="text-[11px] font-medium text-[#12766e] underline hover:opacity-80 cursor-pointer"
-          >
-            登入雲端啟用 Gemini 與段考題庫
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          {bank.state !== 'ready' && (
+            <button
+              type="button"
+              onClick={bank.onLogin}
+              className="text-[11px] font-medium text-[#12766e] underline hover:opacity-80 cursor-pointer"
+            >
+              登入雲端啟用 Gemini 與段考題庫
+            </button>
+          )}
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="收合全自動輸出"
+              className="border border-slate-300 bg-white p-1 text-slate-500 hover:border-slate-900 hover:text-slate-900 cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-2">

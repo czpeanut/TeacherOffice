@@ -29,6 +29,7 @@ import {
   HardDrive,
   Plus,
   SlidersHorizontal,
+  Sparkles,
   Trash2,
   Users,
   Wifi,
@@ -94,7 +95,6 @@ export function App() {
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [quickAddName, setQuickAddName] = useState('');
   const [aiPlannerVisible, setAiPlannerVisible] = useState(false);
-  const [audienceIconClicks, setAudienceIconClicks] = useState(0);
   const [layoutLoading, setLayoutLoading] = useState<string | null>(null);
   const [online, setOnline] = useState(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true,
@@ -444,23 +444,7 @@ export function App() {
           <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2 min-w-0 flex-none sm:flex-1">
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-800 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next = audienceIconClicks + 1;
-                    if (next >= 3) {
-                      setAiPlannerVisible((v) => !v);
-                      setAudienceIconClicks(0);
-                    } else {
-                      setAudienceIconClicks(next);
-                    }
-                  }}
-                  aria-label="施測對象圖示"
-                  data-audience-icon-trigger=""
-                  className="inline-flex items-center justify-center p-0 bg-transparent border-0 text-[#12766e] cursor-pointer"
-                >
-                  <Users className="h-4 w-4" />
-                </button>
+                <Users className="h-4 w-4 text-[#12766e]" />
                 施測對象
               </span>
               <select
@@ -580,17 +564,7 @@ export function App() {
           </p>
         </section>
 
-        {aiPlannerVisible && (
-          <AiPromptPlannerBar
-            selectedAudience={selectedAudience}
-            audiences={audiences}
-            bank={bankAccess}
-            getBackend={async () => (await loadCloud()).backend}
-            onConfirmCreate={handleCreateProject}
-          />
-        )}
-
-        <section className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="新增">
+        <section className="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="新增">
           <button
             type="button"
             onClick={() => setCreateMode('handout')}
@@ -621,7 +595,42 @@ export function App() {
             </span>
             <Plus className="h-6 w-6 shrink-0 transition-transform group-hover:rotate-90" />
           </button>
+          <button
+            type="button"
+            onClick={() => setAiPlannerVisible((v) => !v)}
+            data-create-open="auto"
+            aria-expanded={aiPlannerVisible}
+            className={`group flex items-center gap-4 border-2 p-4 sm:p-5 text-left transition-all hover:shadow-[5px_5px_0px_#0f172a] cursor-pointer ${
+              aiPlannerVisible
+                ? 'border-[#12766e] bg-teal-50 text-slate-950 shadow-[4px_4px_0px_#12766e]'
+                : 'border-[#12766e] bg-white text-slate-950'
+            }`}
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-[#12766e] bg-[#12766e]/10 text-[#12766e]">
+              <Sparkles className="h-6 w-6" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-lg sm:text-xl font-extrabold">全自動輸出</span>
+              <span className="block text-xs sm:text-sm text-slate-500">輸入需求自動規劃講義或考卷</span>
+            </span>
+            <Plus
+              className={`h-6 w-6 shrink-0 text-[#12766e] transition-transform ${
+                aiPlannerVisible ? 'rotate-45' : 'group-hover:rotate-90'
+              }`}
+            />
+          </button>
         </section>
+
+        {aiPlannerVisible && (
+          <AiPromptPlannerBar
+            selectedAudience={selectedAudience}
+            audiences={audiences}
+            bank={bankAccess}
+            getBackend={async () => (await loadCloud()).backend}
+            onConfirmCreate={handleCreateProject}
+            onClose={() => setAiPlannerVisible(false)}
+          />
+        )}
 
         <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <h2 className="text-base sm:text-lg font-extrabold text-slate-950">我的講義與試卷</h2>
