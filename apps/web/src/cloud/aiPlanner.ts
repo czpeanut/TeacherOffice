@@ -53,13 +53,36 @@ export interface AiPlannedSpec {
 
 export function normalizeSubjectCode(raw: string): Subject {
   const s = raw.toLowerCase();
-  if (s.includes('math')) return 'math';
-  if (s.includes('eng')) return 'english';
-  if (s.includes('chi')) return 'chinese';
-  if (s.includes('sci') || s.includes('phy') || s.includes('che') || s.includes('bio') || s.includes('earth')) {
+  if (s.includes('math') || s.includes('數學')) return 'math';
+  if (s.includes('eng') || s.includes('英文') || s.includes('英語')) return 'english';
+  if (s.includes('chi') || s.includes('國文') || s.includes('國語')) return 'chinese';
+  if (
+    s.includes('sci') ||
+    s.includes('phy') ||
+    s.includes('che') ||
+    s.includes('bio') ||
+    s.includes('earth') ||
+    s.includes('自然') ||
+    s.includes('理化') ||
+    s.includes('物理') ||
+    s.includes('化學') ||
+    s.includes('生物') ||
+    s.includes('地科')
+  ) {
     return 'science';
   }
-  if (s.includes('soc') || s.includes('his') || s.includes('geo') || s.includes('civ')) return 'social';
+  if (
+    s.includes('soc') ||
+    s.includes('his') ||
+    s.includes('geo') ||
+    s.includes('civ') ||
+    s.includes('社會') ||
+    s.includes('歷史') ||
+    s.includes('地理') ||
+    s.includes('公民')
+  ) {
+    return 'social';
+  }
   return 'math';
 }
 
@@ -409,6 +432,11 @@ export async function generateAiPlan(params: {
           if (Number(intent.fillIn) > 0) typeCounts.fill_in = Number(intent.fillIn);
           if (Number(intent.shortAnswer) > 0) typeCounts.short_answer = Number(intent.shortAnswer);
           if (Number(intent.calculation) > 0) typeCounts.calculation = Number(intent.calculation);
+          if (intent.docMode === 'exam' && Object.keys(typeCounts).length === 0) {
+            typeCounts.single_choice = 8;
+            typeCounts.fill_in = 4;
+            typeCounts.calculation = 2;
+          }
 
           const validPaths = new Set(allModules.map((m) => m.path));
           const validBankIds = new Set(catalogBank.map((u) => u.id));

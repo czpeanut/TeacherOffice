@@ -80,11 +80,14 @@ export function AiPromptPlannerBar({
   const handleConfirm = async () => {
     if (!spec) return;
     setCreating(true);
+    setError(null);
     try {
       const payload = specToCreatePayload(spec);
       await onConfirmCreate({ ...payload, avoidPracticed: spec.avoidPracticed });
       setSpec(null);
       setPrompt('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '產出文件失敗，請稍後再試');
     } finally {
       setCreating(false);
     }
@@ -247,13 +250,19 @@ export function AiPromptPlannerBar({
                   <button
                     key={m}
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
+                      const hasCounts = Object.values(spec.examTypeCounts).some((v) => (v ?? 0) > 0);
                       setSpec({
                         ...spec,
                         docMode: m,
                         layout: m === 'exam' ? 'exam-single' : 'handout',
-                      })
-                    }
+                        styleTheme: m === 'exam' ? 'buxiban' : 'buxiban',
+                        examTypeCounts:
+                          m === 'exam' && !hasCounts
+                            ? { single_choice: 8, fill_in: 4, calculation: 2 }
+                            : spec.examTypeCounts,
+                      });
+                    }}
                     className={`py-1.5 text-xs font-bold cursor-pointer ${
                       spec.docMode === m ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
                     }`}
@@ -420,8 +429,10 @@ export function AiPromptPlannerBar({
                 {(
                   [
                     { key: 'single_choice', label: '單選' },
+                    { key: 'multi_choice', label: '多選' },
                     { key: 'fill_in', label: '填充' },
                     { key: 'calculation', label: '計算' },
+                    { key: 'short_answer', label: '簡答' },
                   ] as const
                 ).map(({ key, label }) => (
                   <label key={key} className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-700">
@@ -445,6 +456,15 @@ export function AiPromptPlannerBar({
                   </label>
                 ))}
               </div>
+
+              <label className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={spec.includeDetail}
+                  onChange={(e) => setSpec({ ...spec, includeDetail: e.target.checked })}
+                />
+                教師版附完整詳解
+              </label>
 
               {spec.audience && (
                 <label className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-700 cursor-pointer">
