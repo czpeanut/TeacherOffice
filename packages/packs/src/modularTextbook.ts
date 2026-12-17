@@ -1070,6 +1070,8 @@ const LEVEL_ORDER: ExerciseLevel[] = ['basic', 'intermediate', 'advanced'];
 
 export interface AssistedExamOptions {
   levels: ExerciseLevel[];
+  /** 每種難度指定題數配比（選填；有設定時優先依配比抽題） */
+  levelCounts?: Partial<Record<ExerciseLevel, number>>;
   /** 每種題型最多放幾題；未指定則全放，0 代表不放 */
   typeCounts?: Partial<Record<ExerciseType, number>>;
   /** 個別章節（模組 id）排除的題型 */
@@ -1098,10 +1100,19 @@ export function countExercisesByType(
   return out;
 }
 
-/** 依範圍、題型、難度挑出題目（各章節輪流取，同章節由易到難） */
+/** 依範圍、題型、難度挑出題目（各章節輪流取，同章節由易到難；若有 levelCounts 則依難度配比取題） */
 export function pickExamExercises(modules: TextbookModule[], options: AssistedExamOptions): PickedExamGroup[] {
   const levels = new Set(options.levels);
   const modIndex = new Map(modules.map((m, i) => [m.id, i]));
+  const hasLevelCounts =
+    options.levelCounts &&
+    LEVEL_ORDER.some((lv) => (options.levelCounts?.[lv] ?? 0) > 0);
+  const levelRemaining: Record<ExerciseLevel, number> = {
+    basic: options.levelCounts?.basic ?? 0,
+    intermediate: options.levelCounts?.intermediate ?? 0,
+    advanced: options.levelCounts?.advanced ?? 0,
+  };
+
   const out: PickedExamGroup[] = [];
   for (const type of EXAM_TYPE_ORDER) {
     const perModule = modules.map((mod) => {
@@ -1115,12 +1126,54 @@ export function pickExamExercises(modules: TextbookModule[], options: AssistedEx
     const limit = Math.min(available, options.typeCounts?.[type] ?? available);
     if (limit <= 0) continue;
     const picked: PickedExamGroup['items'] = [];
-    for (let round = 0; picked.length < limit; round++) {
-      for (const list of perModule) {
-        if (round < list.length && picked.length < limit) picked.push(list[round]);
+    const pickedIds = new Set<string>();
+
+    if (hasLevelCounts) {
+      // First pass: pick up to each level's remaining quota
+      for (const lv of LEVEL_ORDER) {
+        if (picked.length >= limit) break;
+        const lvPerMod = perModule.map((list) => list.filter((item) => item.ex.level === lv));
+        for (let round = 0; picked.length < limit && levelRemaining[lv] > 0; round++) {
+          let addedInRound = false;
+          for (const list of lvPerMod) {
+            if (round < list.length && picked.length < limit && levelRemaining[lv] > 0) {
+              const item = list[round];
+              const key = `${item.mod.id}::${item.ex.exercise_id}`;
+              if (!pickedIds.has(key)) {
+                pickedIds.add(key);
+                picked.push(item);
+                levelRemaining[lv] -= 1;
+                addedInRound = true;
+              }
+            }
+          }
+          if (!addedInRound) break;
+        }
       }
     }
-    picked.sort((a, b) => (modIndex.get(a.mod.id) ?? 0) - (modIndex.get(b.mod.id) ?? 0));
+
+    // Fill remaining up to limit (when no levelCounts or a level didn't have enough questions)
+    for (let round = 0; picked.length < limit; round++) {
+      let addedInRound = false;
+      for (const list of perModule) {
+        if (round < list.length && picked.length < limit) {
+          const item = list[round];
+          const key = `${item.mod.id}::${item.ex.exercise_id}`;
+          if (!pickedIds.has(key)) {
+            pickedIds.add(key);
+            picked.push(item);
+            addedInRound = true;
+          }
+        }
+      }
+      if (!addedInRound) break;
+    }
+
+    picked.sort((a, b) => {
+      const modDiff = (modIndex.get(a.mod.id) ?? 0) - (modIndex.get(b.mod.id) ?? 0);
+      if (modDiff !== 0) return modDiff;
+      return LEVEL_ORDER.indexOf(a.ex.level) - LEVEL_ORDER.indexOf(b.ex.level);
+    });
     out.push({ type, items: picked });
   }
   return out;

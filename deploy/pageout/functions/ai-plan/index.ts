@@ -61,6 +61,9 @@ const CLASSIFY_SCHEMA = {
       type: 'ARRAY',
       items: { type: 'STRING', enum: ['basic', 'intermediate', 'advanced'] },
     },
+    basicCount: { type: 'INTEGER' },
+    intermediateCount: { type: 'INTEGER' },
+    advancedCount: { type: 'INTEGER' },
     singleChoice: { type: 'INTEGER' },
     multiChoice: { type: 'INTEGER' },
     fillIn: { type: 'INTEGER' },
@@ -246,12 +249,13 @@ Deno.serve(async (req) => {
         '2. subject：從數學（math）、自然（science，含物理/化學/生物/地科）、國文（chinese）、英文（english）、社會（social，含歷史/地理/公民）中擇一。',
         '3. stage 與 grade：國中為 junior_high（7=國七, 8=國八, 9=國九），高中為 senior_high（10=高一, 11=高二, 12=高三）。若未指明但單元明顯屬高中（如向量、微積分、指對數）請選 senior_high。',
         '4. layout：exam 預設 exam-single（雙欄小考選 exam-a4，B4 段考選 exam-b4）；handout 預設 handout。',
-        '5. examLevels：未指定難度預設 ["basic", "intermediate"]；偏基礎 ["basic"]；進階／資優 ["intermediate", "advanced"]。',
+        '5. examLevels 與難度配比（basicCount, intermediateCount, advancedCount）：若老師指定各難度題數（例如「五題基礎，兩題中等，三題困難」），請分別填入 basicCount=5, intermediateCount=2, advancedCount=3，並將所有非零難度放入 examLevels；若未指定配比則三者皆為 0，examLevels 預設 ["basic", "intermediate"]（偏基礎 ["basic"]；進階／資優 ["intermediate", "advanced"]）。',
         '6. 題型題數（singleChoice, multiChoice, fillIn, shortAnswer, calculation, trueFalse）：若為 exam 且未指定題數，預設出約 12–15 題合理配比；若為 handout 題數皆為 0。',
         '7. includeDetail：預設為 false（只出題目與簡答）；只有當老師明確要求「附詳解／含詳解／附解析」時才設為 true。',
         '8. avoidPracticed：預設 true（除非老師說不避開寫過的）。',
-        '9. publisher：若老師有提到康軒／翰林／南一／龍騰／三民／泰宇則填入，否則空字串。',
-        '10. warnings：此步驟尚未載入題庫清單，請固定回傳空陣列 []，勿警告題庫為空。',
+        '9. audience：只有當老師明確指定班級代號（如 801班、高一忠）或上方已有預設施測對象時才填入；若只說「國二」「高一」則留空字串 ""。',
+        '10. publisher：若老師有提到康軒／翰林／南一／龍騰／三民／泰宇則填入，否則空字串。',
+        '11. warnings：此步驟尚未載入題庫清單，請固定回傳空陣列 []，勿警告題庫為空。',
       ].join('\n');
 
       const userContent = [

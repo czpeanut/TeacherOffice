@@ -62,6 +62,8 @@ export interface CreateHandoutSubmitPayload {
   includeDetail?: boolean;
   /** 考卷：要放入的難度 */
   examLevels?: ExerciseLevel[];
+  /** 考卷：各難度指定題數配比（選填） */
+  examLevelCounts?: Partial<Record<ExerciseLevel, number>>;
   /** 考卷：各題型題數（0 = 不放） */
   examTypeCounts?: Partial<Record<ExerciseType, number>>;
   /** 考卷：個別章節（模組 id）排除的題型 */

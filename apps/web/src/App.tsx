@@ -178,19 +178,63 @@ export function App() {
           ? Promise.all(payload.selectedModulePaths.map((p) => fetchTextbookModule(p)))
           : Promise.resolve([]),
         payload.bankUnitIds?.length
-          ? bankSource
-              .pick({
-                unitIds: payload.bankUnitIds,
-                levels: payload.examLevels ?? ['basic'],
-                typeCounts: payload.examTypeCounts ?? {},
-                excluded: [
-                  ...practicedRefs,
-                  ...payload.bankUnitIds.flatMap((id) =>
-                    (payload.excludedTypesByModule?.[`oleqs-${id}`] ?? []).map((t) => `${id}::${t}`),
-                  ),
-                ],
-              })
-              .then((result) => oleqsResultToModules(result))
+          ? (async () => {
+              const excluded = [
+                ...practicedRefs,
+                ...payload.bankUnitIds!.flatMap((id) =>
+                  (payload.excludedTypesByModule?.[`oleqs-${id}`] ?? []).map((t) => `${id}::${t}`),
+                ),
+              ];
+              const lvlCounts = payload.examLevelCounts;
+              const activeLvls = (['basic', 'intermediate', 'advanced'] as const).filter(
+                (lv) => (lvlCounts?.[lv] ?? 0) > 0,
+              );
+              if (lvlCounts && activeLvls.length > 0) {
+                const totalLvl = activeLvls.reduce((s, lv) => s + (lvlCounts[lv] ?? 0), 0);
+                const perLevelResults = await Promise.all(
+                  activeLvls.map((lv) => {
+                    const lvQuota = lvlCounts[lv] ?? 0;
+                    const scaledCounts: Record<string, number> = {};
+                    const rawCounts = payload.examTypeCounts ?? {};
+                    const entries = Object.entries(rawCounts).filter(([, v]) => (v ?? 0) > 0);
+                    if (entries.length === 0) {
+                      scaledCounts.single_choice = lvQuota;
+                    } else {
+                      const totalTypes = entries.reduce((s, [, v]) => s + (v ?? 0), 0) || totalLvl;
+                      let assigned = 0;
+                      entries.forEach(([t, v], idx) => {
+                        const c =
+                          idx === entries.length - 1
+                            ? Math.max(0, lvQuota - assigned)
+                            : Math.round(((v ?? 0) / totalTypes) * lvQuota);
+                        if (c > 0) scaledCounts[t] = c;
+                        assigned += c;
+                      });
+                    }
+                    return bankSource.pick({
+                      unitIds: payload.bankUnitIds!,
+                      levels: [lv],
+                      typeCounts: scaledCounts,
+                      excluded,
+                    });
+                  }),
+                );
+                const unitMap = new Map(perLevelResults.flatMap((r) => r.units.map((u) => [u.id, u])));
+                const qMap = new Map(perLevelResults.flatMap((r) => r.questions.map((q) => [q.id, q])));
+                return oleqsResultToModules({
+                  units: Array.from(unitMap.values()),
+                  questions: Array.from(qMap.values()),
+                });
+              }
+              return bankSource
+                .pick({
+                  unitIds: payload.bankUnitIds!,
+                  levels: payload.examLevels ?? ['basic'],
+                  typeCounts: payload.examTypeCounts ?? {},
+                  excluded,
+                })
+                .then((result) => oleqsResultToModules(result));
+            })()
           : Promise.resolve([]),
         new Promise<void>((resolve) => setTimeout(resolve, payload.manual ? 200 : 550)),
       ]);
@@ -219,6 +263,7 @@ export function App() {
           ? payload.docMode === 'exam'
             ? buildAssistedExamContent(modules, payload.name, {
                 levels: payload.examLevels ?? ['basic'],
+                levelCounts: payload.examLevelCounts,
                 typeCounts: payload.examTypeCounts,
                 excludedTypesByModule: payload.excludedTypesByModule,
                 includeDetail: payload.includeDetail ?? false,

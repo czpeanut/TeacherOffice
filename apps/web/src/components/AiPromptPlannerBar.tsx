@@ -420,23 +420,82 @@ export function AiPromptPlannerBar({
           {/* Exam counts & difficulty */}
           {spec.docMode === 'exam' && (
             <div className="flex flex-wrap items-center gap-3 border border-slate-200 bg-white p-2.5 text-xs">
-              <div className="flex items-center gap-1.5">
-                <span className="font-bold text-slate-700">難度：</span>
-                {LEVEL_LABELS.map((lv) => {
-                  const active = spec.examLevels.includes(lv.id);
-                  return (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-bold text-slate-700">
+                  {spec.examLevelCounts ? '難度配比：' : '難度：'}
+                </span>
+                {spec.examLevelCounts ? (
+                  <>
+                    {LEVEL_LABELS.map((lv) => (
+                      <label
+                        key={lv.id}
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-700"
+                      >
+                        {lv.label}
+                        <input
+                          type="number"
+                          min={0}
+                          max={40}
+                          value={spec.examLevelCounts?.[lv.id] ?? 0}
+                          onChange={(e) => {
+                            const val = Math.max(0, Number(e.target.value) || 0);
+                            const nextCounts = { ...spec.examLevelCounts, [lv.id]: val };
+                            const nextLevels = LEVEL_LABELS.filter((x) => (nextCounts[x.id] ?? 0) > 0).map(
+                              (x) => x.id,
+                            );
+                            setSpec({
+                              ...spec,
+                              examLevelCounts: nextCounts,
+                              examLevels: nextLevels.length > 0 ? nextLevels : ['basic'],
+                            });
+                          }}
+                          className="h-7 w-11 border border-slate-300 px-1 text-center text-xs"
+                        />
+                      </label>
+                    ))}
                     <button
-                      key={lv.id}
                       type="button"
-                      onClick={() => toggleLevel(lv.id)}
-                      className={`border px-2 py-0.5 text-[11px] cursor-pointer ${
-                        active ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-300 text-slate-600'
-                      }`}
+                      onClick={() => setSpec({ ...spec, examLevelCounts: undefined })}
+                      className="text-[10px] text-slate-500 underline hover:text-slate-900 cursor-pointer ml-1"
                     >
-                      {lv.label}
+                      不限配比
                     </button>
-                  );
-                })}
+                  </>
+                ) : (
+                  <>
+                    {LEVEL_LABELS.map((lv) => {
+                      const active = spec.examLevels.includes(lv.id);
+                      return (
+                        <button
+                          key={lv.id}
+                          type="button"
+                          onClick={() => toggleLevel(lv.id)}
+                          className={`border px-2 py-0.5 text-[11px] cursor-pointer ${
+                            active ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-300 text-slate-600'
+                          }`}
+                        >
+                          {lv.label}
+                        </button>
+                      );
+                    })}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSpec({
+                          ...spec,
+                          examLevelCounts: {
+                            basic: spec.examLevels.includes('basic') ? 5 : 0,
+                            intermediate: spec.examLevels.includes('intermediate') ? 3 : 0,
+                            advanced: spec.examLevels.includes('advanced') ? 2 : 0,
+                          },
+                        })
+                      }
+                      className="text-[10px] text-[#12766e] underline hover:opacity-80 cursor-pointer ml-1"
+                    >
+                      指定配比
+                    </button>
+                  </>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-2">

@@ -38,6 +38,7 @@ export interface AiPlannedSpec {
   selectedModulePaths: string[];
   bankUnitIds: string[];
   examLevels: ExerciseLevel[];
+  examLevelCounts?: Partial<Record<ExerciseLevel, number>>;
   examTypeCounts: Partial<Record<ExerciseType, number>>;
   includeExamples: boolean;
   includeBasicExercises: boolean;
@@ -285,11 +286,40 @@ function localHeuristicPlan(
   if (/B4|b4|段考/.test(prompt)) layout = 'exam-b4';
   else if (/雙欄/.test(prompt)) layout = 'exam-a4';
 
-  const examLevels: ExerciseLevel[] = /進階|難|資優/.test(prompt)
-    ? ['intermediate', 'advanced']
-    : /基礎|簡單/.test(prompt)
-      ? ['basic']
-      : ['basic', 'intermediate'];
+  const zhNum: Record<string, number> = {
+    一: 1, 二: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10,
+  };
+  const parseCnt = (s: string) => (/^\d+$/.test(s) ? Number(s) : (zhNum[s] ?? 0));
+  const extractLvlCnt = (lvlRegex: string): number => {
+    const m1 = prompt.match(new RegExp(`(\\d+|[一二兩三四五六七八九十])\\s*題?\\s*(?:${lvlRegex})`));
+    if (m1) return parseCnt(m1[1]);
+    const m2 = prompt.match(new RegExp(`(?:${lvlRegex})\\s*(\\d+|[一二兩三四五六七八九十])\\s*題?`));
+    if (m2) return parseCnt(m2[1]);
+    return 0;
+  };
+  const basicCnt = extractLvlCnt('基礎|簡單');
+  const interCnt = extractLvlCnt('中等|普通');
+  const advCnt = extractLvlCnt('困難|進階|難|資優');
+  const hasLevelCounts = basicCnt > 0 || interCnt > 0 || advCnt > 0;
+  const examLevelCounts: Partial<Record<ExerciseLevel, number>> | undefined = hasLevelCounts
+    ? {
+        ...(basicCnt > 0 ? { basic: basicCnt } : {}),
+        ...(interCnt > 0 ? { intermediate: interCnt } : {}),
+        ...(advCnt > 0 ? { advanced: advCnt } : {}),
+      }
+    : undefined;
+
+  const examLevels: ExerciseLevel[] = hasLevelCounts
+    ? ([
+        ...(basicCnt > 0 ? ['basic'] : []),
+        ...(interCnt > 0 ? ['intermediate'] : []),
+        ...(advCnt > 0 ? ['advanced'] : []),
+      ] as ExerciseLevel[])
+    : /進階|難|資優/.test(prompt)
+      ? ['intermediate', 'advanced']
+      : /基礎|簡單/.test(prompt)
+        ? ['basic']
+        : ['basic', 'intermediate'];
 
   const audienceMatch = prompt.match(/([國高七八九十一二三0-9A-Za-z\u4e00-\u9fa5]{2,8}班|\b\d{3}\b)/);
   const audience = selectedAudience || (audienceMatch ? audienceMatch[1] : '');
@@ -328,6 +358,7 @@ function localHeuristicPlan(
     selectedModulePaths: matchedMods.map((m) => m.path),
     bankUnitIds: matchedBank.map((u) => u.id),
     examLevels,
+    examLevelCounts,
     examTypeCounts,
     includeExamples: true,
     includeBasicExercises: true,
@@ -462,6 +493,35 @@ export async function generateAiPlan(params: {
           const u1 = classifyRes.data.usage ?? { promptTokens: 0, candidatesTokens: 0 };
           const u2 = selectRes.data.usage ?? { promptTokens: 0, candidatesTokens: 0 };
 
+          const bCnt = Math.max(0, Number(intent.basicCount) || 0);
+          const iCnt = Math.max(0, Number(intent.intermediateCount) || 0);
+          const aCnt = Math.max(0, Number(intent.advancedCount) || 0);
+          const hasLevelCounts = bCnt > 0 || iCnt > 0 || aCnt > 0;
+          const examLevelCounts: Partial<Record<ExerciseLevel, number>> | undefined = hasLevelCounts
+            ? {
+                ...(bCnt > 0 ? { basic: bCnt } : {}),
+                ...(iCnt > 0 ? { intermediate: iCnt } : {}),
+                ...(aCnt > 0 ? { advanced: aCnt } : {}),
+              }
+            : undefined;
+          const baseLevels: ExerciseLevel[] =
+            Array.isArray(intent.examLevels) && intent.examLevels.length > 0
+              ? intent.examLevels
+              : ['basic', 'intermediate'];
+          const examLevels: ExerciseLevel[] = hasLevelCounts
+            ? ([
+                ...(bCnt > 0 ? ['basic'] : []),
+                ...(iCnt > 0 ? ['intermediate'] : []),
+                ...(aCnt > 0 ? ['advanced'] : []),
+              ] as ExerciseLevel[])
+            : baseLevels;
+
+          const rawAudience = String(intent.audience ?? selectedAudience ?? '').trim();
+          const audience =
+            !selectedAudience && /^(國[七八九一二三]|高[一二三]|學生|國二學生|國一學生|國三學生|高一學生|高二學生|高三學生)$/.test(rawAudience)
+              ? ''
+              : rawAudience;
+
           return {
             source: 'gemini',
             model: selectRes.data.model ?? classifyRes.data.model ?? 'gemini-3.5-flash-lite',
@@ -476,13 +536,11 @@ export async function generateAiPlan(params: {
             stage,
             layout: intent.layout ?? (intent.docMode === 'exam' ? 'exam-single' : 'handout'),
             styleTheme: intent.styleTheme ?? 'buxiban',
-            audience: String(intent.audience ?? selectedAudience ?? '').trim(),
+            audience,
             selectedModulePaths,
             bankUnitIds,
-            examLevels:
-              Array.isArray(intent.examLevels) && intent.examLevels.length > 0
-                ? intent.examLevels
-                : ['basic', 'intermediate'],
+            examLevels,
+            examLevelCounts,
             examTypeCounts: typeCounts,
             includeExamples: intent.includeExamples !== false,
             includeBasicExercises: intent.includeBasicExercises !== false,
@@ -560,6 +618,7 @@ export function specToCreatePayload(spec: AiPlannedSpec): CreateHandoutSubmitPay
     includeBasicExercises: spec.includeBasicExercises,
     includeDetail: spec.includeDetail,
     examLevels: spec.examLevels,
+    examLevelCounts: spec.examLevelCounts,
     examTypeCounts: spec.examTypeCounts,
     bankUnitIds: spec.bankUnitIds,
     audience: spec.audience.trim() || undefined,
